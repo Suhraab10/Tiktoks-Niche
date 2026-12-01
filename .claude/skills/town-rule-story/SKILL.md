@@ -151,6 +151,11 @@ Vorlage: `videos/02-monte-knossi/` (größere Stadt, Spline-Kamera `camSpline`, 
 5. **Großes Finale statt kleinem Gag:** z. B. ein riesiges Las-Vegas-Casino (Neon, Lauflichter, Scheinwerfer) + Halle voller Automaten, Figuren gehen gemeinsam hinein.
 6. **Ende mit Frage an die Zuschauer (vierte Wand):** Figuren schauen in die Kamera, Erzähler stellt eine offene Frage („Welcher Streamer wäre noch arbeitslos, wenn …?“) + Karte „Schreib's in die Kommentare!“ → Kommentare = Reichweite.
 7. **Insider der Community** einbauen (z. B. Knossi als Postbote mit „Scheiß“-Paketen, „Alge!“, „Ka-Ching!“, Monte: „Rein in die Olga!“).
+8. **Sprüche echter Personen = stumme Lücke:** Statt einer Ersatzstimme ~1 s Stille (Olga 1,3 s, Alge 0,9 s, Ka-Ching 1,0 s) + Mundbewegung (Gesicht wechselt ~11×/s offen/zu). Der Creator setzt die Originalsounds selbst ein. In den Lücken keine eigenen SFX. Umsetzung: `skript.json` → `"silent": true`, `tools/build_voice.py` erzeugt Stille + Wort-Zeiten, `assets/words.js` steuert die Lippen.
+9. **Pausen zum Einblenden:** an Gag-Höhepunkten (z. B. Paket geht auf) 1–2 s Sprechpause (`"pause_after"`), Bild läuft weiter mit Reaktion (Knossi ekelt sich → dreht sich weg → kotzt).
+10. **Stimmung am Anfang:** Sonnenuntergang bis fast dunkel, Laternen und Fenster an (Env `dusk`) – Monte am Bahnhof wirkt dramatischer.
+11. **Musik:** Hintergrundmusik aus dem Referenzvideo des Creators. Stimme entfernen mit `tools/mdx_separate.py` + UVR-Modell `UVR-MDX-NET-Inst_HQ_3.onnx` (GitHub-Release `TRvlvr/model_repo`, läuft nur mit numpy + onnxruntime, kein Torch). Danach `loudnorm` auf −20 LUFS, im Mix Volume ~0,32. Beim Posten am besten den Originalsound aus der TikTok-Bibliothek verknüpfen (Rechte).
+12. **Monte-Details:** Cap mit „M“, Camo-Ärmel, Goldkette, Ring, Tasche; Gesichtstattoos auf seiner linken Seite: Ranke an der Wange, lila Riss („Rift“) an der Schläfe, kleine Krone auf der Backe. Monte ist aus Buxtehude → Bahnhofsschild „BUXTEHUDE Hauptbahnhof“.
 
 ## Checkliste – gut vs. schwach (jede Idee 0/1 bewerten)
 
