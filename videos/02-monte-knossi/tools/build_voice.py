@@ -3,7 +3,7 @@ import json, subprocess, os
 def dur(p): return float(subprocess.check_output(["ffprobe","-v","error","-show_entries","format=duration","-of","csv=p=0",p]))
 S = json.load(open("skript.json"))
 CAP = 0.28
-GAP_AFTER = {2: 0.2, 3: 0.35, 4: 0.2, 5: 0.3, 6: 0.2, 7: 0.4, 8: 0.55, 9: 0.3}
+GAP_AFTER = {0: 0.25, 3: 0.2, 4: 0.35, 5: 0.25, 6: 0.15, 7: 0.4, 8: 0.25, 9: 0.3, 10: 0.2, 11: 0.45}
 os.makedirs("assets/voice/tmp", exist_ok=True)
 parts, words, t = [], [], 0.0
 for i, seg in enumerate(S):

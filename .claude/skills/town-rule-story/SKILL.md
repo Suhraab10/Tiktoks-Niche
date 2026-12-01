@@ -80,7 +80,7 @@ Regeln: Totale ↔ Nah abwechseln. Bei Schock: Schnitt auf Nahaufnahme. Bei Twis
 
 - **Genau ein Wort** gleichzeitig, synchron zur Stimme (Wort-Zeitstempel aus der Transkription).
 - Schrift: sehr fett, abgerundet (z. B. „Lilita One“ / „Fredoka Bold“ als `@font-face` in `assets/fonts/`).
-- Farbe **Neon-Gelbgrün #E8FF3A**, dunkle Kontur (~6 px) + Schlagschatten.
+- Farbe **Weiß** (Wunsch des Creators, ersetzt das Gelbgrün der Referenzen), schwarze Kontur (~12 px) + Schlagschatten. Zitate von Figuren: weiß mit roter Kontur.
 - Position: horizontal mittig, ~60–65 % Bildhöhe (innerhalb der TikTok-Safe-Zone 288–1248 px).
 - Schlüsselwörter (Regelwort, Zahlen, Twist) **größer** mit kurzem Pop (Scale 1 → 1.15 → 1).
 - Kein Tool-Wasserzeichen.
@@ -142,6 +142,16 @@ Vorlage: `videos/02-monte-knossi/` (größere Stadt, Spline-Kamera `camSpline`, 
 - **Größere Stadt:** Häuser 18–28 hoch mit Balkonen und Schornsteinen, zweite Reihe 26–40 als Skyline, Hügel am Horizont. **Zweite Reihe nicht auf Plätze stellen**, sonst stecken Drohnenkameras in Häusern (einfarbige Frames).
 - **Innenräume** (Streaming-Zimmer) brauchen viel Licht (PointLight ~140, Hemi 1.1), und die Kamera darf nicht hinter Möbeln stehen.
 
+## Feste Vorgaben des Creators (ab Video 02 v2)
+
+1. **Einstieg immer von oben:** Shot 1 = Luftaufnahme über die Stadt (schräg, Skyline am Horizont), dann Sturzflug hinein. Die Hauptfigur erscheint erst danach, aber **innerhalb der ersten 5 Sekunden**. Nie direkt auf der Figur starten.
+2. **Welt mit Leben:** Hochhaus-Skyline im Hintergrund, Wolken, Vogelschwärme, Tauben, fahrende Autos, Passanten; kräftiges Sonnenlicht mit Schatten + Umgebungslicht (RoomEnvironment).
+3. **Kein Clipping:** Nichts darf durch etwas anderes gehen (Hände durch Glas, Köpfe ineinander, Kamera in Wänden/Bäumen/Hügeln). Interieurs weit weg bzw. unter die Erde legen (y = -200), damit Horizont-Hügel nicht hineinragen. Jeden Shot im Kontaktbogen prüfen.
+4. **Untertitel weiß.**
+5. **Großes Finale statt kleinem Gag:** z. B. ein riesiges Las-Vegas-Casino (Neon, Lauflichter, Scheinwerfer) + Halle voller Automaten, Figuren gehen gemeinsam hinein.
+6. **Ende mit Frage an die Zuschauer (vierte Wand):** Figuren schauen in die Kamera, Erzähler stellt eine offene Frage („Welcher Streamer wäre noch arbeitslos, wenn …?“) + Karte „Schreib's in die Kommentare!“ → Kommentare = Reichweite.
+7. **Insider der Community** einbauen (z. B. Knossi als Postbote mit „Scheiß“-Paketen, „Alge!“, „Ka-Ching!“, Monte: „Rein in die Olga!“).
+
 ## Checkliste – gut vs. schwach (jede Idee 0/1 bewerten)
 
 | Kriterium | Gut | Schwach |
@@ -155,7 +165,7 @@ Vorlage: `videos/02-monte-knossi/` (größere Stadt, Spline-Kamera `camSpline`, 
 | Kinoreifes Licht, satt, Nacht oder Sonne | ✅ | ❌ grau, flach |
 | ≥8 Perspektiven, Schnitt alle 2–3 s, Kamera in Bewegung | ✅ | ❌ statisch, zentriert |
 | Detailreiche Welt + Menschenmengen | ✅ | ❌ leere Sets |
-| Gelbgrüne Ein-Wort-Untertitel | ✅ | ❌ weiß/blau |
+| Weiße Ein-Wort-Untertitel mit schwarzer Kontur, unter der Bildmitte | ✅ | ❌ auf der Brust der Figur |
 | Stimme ab 0,0 s, ~170 WPM, Musikteppich, keine Wasserzeichen | ✅ | ❌ |
 
 **Bei ≤8/11 Punkten: Idee überarbeiten, bevor produziert wird.**
