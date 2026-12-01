@@ -1,17 +1,17 @@
 <template>
   <style> #root { position: absolute; inset: 0; pointer-events: none; } .blitz { position: absolute; inset: 0; opacity: 0; } #schwarz { position: absolute; inset: 0; background: #000; opacity: 0; } </style>
   <div id="root" data-composition-id="uebergang" data-width="1080" data-height="1920">
-    <div id="blitz0" class="clip blitz" data-start="7.28" data-duration="1.0" data-track-index="0" style="background:#ffffff"></div>
-    <div id="blitz1" class="clip blitz" data-start="23.58" data-duration="1.0" data-track-index="0" style="background:#cfe2ff"></div>
-    <div id="blitz2" class="clip blitz" data-start="45.88" data-duration="1.0" data-track-index="0" style="background:#ffffff"></div>
-    <div id="schwarz" class="clip" data-start="55.40" data-duration="10.60" data-track-index="1"></div>
+    <div id="blitz0" class="clip blitz" data-start="5.52" data-duration="1.0" data-track-index="0" style="background:#ffffff"></div>
+    <div id="blitz1" class="clip blitz" data-start="16.60" data-duration="1.0" data-track-index="0" style="background:#cfe2ff"></div>
+    <div id="blitz2" class="clip blitz" data-start="31.73" data-duration="1.0" data-track-index="0" style="background:#ffffff"></div>
+    <div id="schwarz" class="clip" data-start="38.23" data-duration="6.20" data-track-index="1"></div>
   </div>
   <script>
     const tl = gsap.timeline({ paused: true });
-    tl.fromTo("#blitz0", { opacity: 0 }, { opacity: 0.9, duration: 0.12, ease: "power2.in" }, 7.28); tl.to("#blitz0", { opacity: 0, duration: 0.8, ease: "power2.out" }, 7.40);
-    tl.fromTo("#blitz1", { opacity: 0 }, { opacity: 0.8, duration: 0.12, ease: "power2.in" }, 23.58); tl.to("#blitz1", { opacity: 0, duration: 0.8, ease: "power2.out" }, 23.70);
-    tl.fromTo("#blitz2", { opacity: 0 }, { opacity: 1.0, duration: 0.12, ease: "power2.in" }, 45.88); tl.to("#blitz2", { opacity: 0, duration: 0.8, ease: "power2.out" }, 46.00);
-    tl.fromTo("#schwarz", { opacity: 0 }, { opacity: 1, duration: 1.0, ease: "power1.inOut" }, 55.40);
+    tl.fromTo("#blitz0", { opacity: 0 }, { opacity: 0.9, duration: 0.12, ease: "power2.in" }, 5.52); tl.to("#blitz0", { opacity: 0, duration: 0.8, ease: "power2.out" }, 5.64);
+    tl.fromTo("#blitz1", { opacity: 0 }, { opacity: 0.8, duration: 0.12, ease: "power2.in" }, 16.60); tl.to("#blitz1", { opacity: 0, duration: 0.8, ease: "power2.out" }, 16.72);
+    tl.fromTo("#blitz2", { opacity: 0 }, { opacity: 1.0, duration: 0.12, ease: "power2.in" }, 31.73); tl.to("#blitz2", { opacity: 0, duration: 0.8, ease: "power2.out" }, 31.85);
+    tl.fromTo("#schwarz", { opacity: 0 }, { opacity: 1, duration: 1.0, ease: "power1.inOut" }, 38.23);
     window.__timelines["uebergang"] = tl;
   </script>
 </template>

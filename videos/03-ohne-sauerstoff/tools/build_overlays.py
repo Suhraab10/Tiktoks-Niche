@@ -63,12 +63,13 @@ sub_html = f'''<template>
 '''
 open("compositions/untertitel.html", "w").write(sub_html)
 # ---------- CountdownHud ----------
+SLOW = f"ZEIT VERLANGSAMT ~{round((T['rueck'] - T['event']) / 5)}×"
 phases = [
   (0, T["event"], "SAUERSTOFF VERSCHWINDET IN", "21 % DER LUFT SIND SAUERSTOFF", T["event"], 0.0, ""),
-  (T["event"], T["beton"], "SAUERSTOFF KEHRT ZURÜCK IN", "LUFTDRUCK FÄLLT UM ~21 % • KEIN FEUER", 5.0, 4.0, "ZEIT VERLANGSAMT ~8×"),
-  (T["beton"], T["wasser"], "SAUERSTOFF KEHRT ZURÜCK IN", "BETON & GLAS VERLIEREN IHRE BINDUNG", 3.999, 3.0, "ZEIT VERLANGSAMT ~8×"),
-  (T["wasser"], T["koerper"], "SAUERSTOFF KEHRT ZURÜCK IN", "H₂O OHNE O = WASSERSTOFFGAS", 2.999, 2.0, "ZEIT VERLANGSAMT ~8×"),
-  (T["koerper"], T["rueck"], "SAUERSTOFF KEHRT ZURÜCK IN", "KÖRPERMASSE: ~65 % SAUERSTOFF", 1.999, 0.0, "ZEIT VERLANGSAMT ~8×"),
+  (T["event"], T["beton"], "SAUERSTOFF KEHRT ZURÜCK IN", "LUFTDRUCK FÄLLT UM ~21 % • KEIN FEUER", 5.0, 4.0, SLOW),
+  (T["beton"], T["wasser"], "SAUERSTOFF KEHRT ZURÜCK IN", "BETON & GLAS VERLIEREN IHRE BINDUNG", 3.999, 3.0, SLOW),
+  (T["wasser"], T["koerper"], "SAUERSTOFF KEHRT ZURÜCK IN", "H₂O OHNE O = WASSERSTOFFGAS", 2.999, 2.0, SLOW),
+  (T["koerper"], T["rueck"], "SAUERSTOFF KEHRT ZURÜCK IN", "KÖRPERMASSE: ~65 % SAUERSTOFF", 1.999, 0.0, SLOW),
   (T["rueck"], T["outro"] - 0.3, "SAUERSTOFF ZURÜCK", "NACH 5 SEKUNDEN OHNE SAUERSTOFF", None, None, ""),
 ]
 hud = f'''<template>

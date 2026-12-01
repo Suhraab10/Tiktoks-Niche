@@ -158,6 +158,11 @@ Vorlage: `videos/02-monte-knossi/` (größere Stadt, Spline-Kamera `camSpline`, 
 12. **Monte-Details:** Cap mit „M“, Camo-Ärmel, Goldkette, Ring, Tasche; Gesichtstattoos auf seiner linken Seite: Ranke an der Wange, lila Riss („Rift“) an der Schläfe, kleine Krone auf der Backe. Monte ist aus Buxtehude → Bahnhofsschild „BUXTEHUDE Hauptbahnhof“.
 
 
+## Tempo (Vorgabe des Creators, ab Video 03 v2)
+
+- Sprecher **schnell**: ElevenLabs `speed: 1.2` (Maximum), `style 0.45`, Pausen zwischen Sätzen 0,25–0,6 s, Pausen im Satz max. 0,2 s (`CAP = 0.2`). Ergebnis ≈ 155 Wörter/Min Netto, Video ~45 s statt 66 s.
+- Szenen folgen den Satzzeiten (`assets/timing.js`); nach neuem Voiceover Zeitmarken automatisch umrechnen (Wort-Mapping alt → neu) und Outro auf 5 s kürzen.
+
 ## Standard-Hook für ALLE Videos: „WAS WÄRE, WENN …“ (Vorgabe des Creators)
 
 Jedes Video beginnt mit dem Satz **„Was wäre, wenn …?“** – gesprochen ab 0,0 s und als lebendige Animation:
