@@ -128,6 +128,20 @@ Vorlage zum Kopieren: `videos/01-keine-spielhallen/` (Welt-Baukasten, `makeChar`
   - Requisiten (Umschlag, Münze) außerhalb des Bildausschnitts → Position relativ zur Kamera berechnen.
 - Software-WebGL (SwiftShader) rendert, aber langsam: 46 s ≈ 1.380 Frames.
 
+## Video 02 „Monte & Knossi ohne Casinos“ – Learnings
+
+Vorlage: `videos/02-monte-knossi/` (größere Stadt, Spline-Kamera `camSpline`, Blinzeln, Kronen-Wechsel Pappe→Gold, mehrere Sprecher).
+
+- **Hook mit bekannten Personen:** Frame 0 zeigt die bekannte Figur in der „Was wäre wenn“-Lage (Monte sitzt mit Pappbecher am Bahnhof) + Frage im ersten Satz („Was wäre, wenn es nie Casinos gegeben hätte?“).
+- **Echte Personen = Parodie im Klötzchen-Stil:** Wiedererkennung über Outfit-Merkmale (Cap mit Buchstaben statt echtem Logo, Camo-Ärmel, Kette, Tattoo; Krone, blonder Schwung). Keine echten Markenlogos.
+  - **Keine Stimmklone/-imitationen realer Personen.** Insider-Sprüche („Rein in die Olga!“, „Ka-Ching!“, „Alge!“) werden von eigenen Charakterstimmen gesprochen. Originalclips nur, wenn der Creator die Rechte hat und sie selbst einschneidet.
+  - Satire klar als Hypothese formulieren („würde wahrscheinlich …“), keine falschen Tatsachenbehauptungen.
+- **Mehrere Sprecher:** Jedes Segment einzeln bei ElevenLabs (mit `previous_text`/`next_text` für flüssige Betonung), dann `tools/build_voice.py`: Pausen kürzen, Comedy-Pausen per `GAP_AFTER`, **Wortzeiten mit den echten Dateilängen berechnen** (sonst driften die Untertitel). Bewährt: Erzähler Liam, Charakter A „Callum“ (`N2lVS1w4EtoT3dr4eOWO`, style 0.75), Charakter B „Charlie“ (`IKne3meq5aSn9XLyUdCD`, style 0.85).
+- **Untertitel für Zitate:** weiß mit roter Kontur, größer – Erzähler bleibt gelbgrün. Wörter > 10 Zeichen kleiner setzen (Safe-Zone).
+- **„Flüssiger“:** Kamera über Catmull-Rom-Splines mit Sinus-Easing, nie stehend; Figuren blinzeln und atmen; Schnitte auf Wörter.
+- **Größere Stadt:** Häuser 18–28 hoch mit Balkonen und Schornsteinen, zweite Reihe 26–40 als Skyline, Hügel am Horizont. **Zweite Reihe nicht auf Plätze stellen**, sonst stecken Drohnenkameras in Häusern (einfarbige Frames).
+- **Innenräume** (Streaming-Zimmer) brauchen viel Licht (PointLight ~140, Hemi 1.1), und die Kamera darf nicht hinter Möbeln stehen.
+
 ## Checkliste – gut vs. schwach (jede Idee 0/1 bewerten)
 
 | Kriterium | Gut | Schwach |
