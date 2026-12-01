@@ -106,6 +106,28 @@ CLI: `NODE_USE_ENV_PROXY=1 npx -y hyperframes@0.10.4 <befehl>` im Projektordner 
 8. `npx hyperframes check --json` → Fehler beheben → `snapshot --review` → Preview → Render als MP4.
 9. **Caption + 3–5 Hashtags** auf Deutsch (#geschichte #animation #roblox #storytime #fyp).
 
+## Variante „Was wäre, wenn X nie erfunden worden wäre“ (Comedy)
+
+Formel: „In dieser Stadt wurde **X** nie erfunden.“ → 2–3 lustige Folgen bei Alltagsfiguren (Papa, Onkel …) mit Bild-Gag → „Aber am krassesten ist **[Figur]**“ (die extremste Wandlung, z. B. der Bahnhofs-Obdachlose besitzt jetzt den Bahnhof) → Running Gag mit Lokalkolorit (Deutsche Bahn ist pünktlich – „Ja. Wirklich pünktlich.“) → Figur erklärt den Grund in wörtlicher Rede → **Twist: X taucht zum ersten Mal auf** und die Figur steht schon davor. Comedy-Pausen (vor der Pointe) dürfen ~0,5 s bleiben.
+Figuren mit Würde zeigen: Der Witz geht auf Kosten von X (z. B. Spielhallen), nie auf Kosten von Armut.
+
+## Produktions-Learnings (Video 01 „Keine Spielhallen“)
+
+Vorlage zum Kopieren: `videos/01-keine-spielhallen/` (Welt-Baukasten, `makeChar`, Gesichter, `SHOTS`-Array, Münz-/Splash-Partikel, Captions-Generator `tools/build_captions.py`).
+
+- **Stimme: ElevenLabs** (Wunsch des Creators). Free-Plan: API nur mit Premade-Stimmen (Library-Stimmen → 402). Bewährt: **Liam** `TX3LPaxmHKxFdv7VOQHJ`, `eleven_multilingual_v2`, `language_code: "de"`, `speed 1.12, stability 0.35, style 0.5` → Whisper erkennt 100 % der Wörter. Endpoint `/with-timestamps` liefert Zeichen-Zeitstempel → Wörter → Untertitel.
+- **Pausen kürzen** auf 0,3 s (Comedy-Pausen 0,45–0,6 s), Wortzeiten mitverschieben (Skript im Projekt).
+- **Musik:** ElevenLabs-Music-API ist nicht im Free-Plan → `sound-generation` mit `loop: true` (20 s Loop) + 10 s Spannungs-Bed fürs Ende. SFX ebenfalls über `sound-generation`.
+- **Netzwerk im Cloud-Container:** CDNs sind gesperrt → three.js, Addons, GSAP und die Schrift (Lilita One, Google Fonts) **lokal in `assets/`** ablegen; Node braucht `NODE_USE_ENV_PROXY=1`.
+- **Schrift zuerst laden** (FontFace), dann erst Canvas-Texturen (Schilder) zeichnen und `film.js` importieren.
+- **Häufigste Bildfehler** → nach jeder Änderung `snapshot --at <Mitte jedes Shots>` als Kontaktbogen prüfen:
+  - Kamera steckt in Säule/Wand/Dach → schwarzes oder einfarbiges Bild. Säulen an den Rand, Kamerawege um Gebäude herum planen.
+  - Laternen/Requisiten vor Gesichtern.
+  - Gesicht genau hinter dem Untertitel → Köpfe ins **obere Drittel** legen.
+  - PointLight + Bloom überbelichten schnell → Intensität 4–9, Emissive ≤ 1,6.
+  - Requisiten (Umschlag, Münze) außerhalb des Bildausschnitts → Position relativ zur Kamera berechnen.
+- Software-WebGL (SwiftShader) rendert, aber langsam: 46 s ≈ 1.380 Frames.
+
 ## Checkliste – gut vs. schwach (jede Idee 0/1 bewerten)
 
 | Kriterium | Gut | Schwach |
