@@ -50,15 +50,11 @@ sub_html = f'''<template>
     #outro .quelle {{ margin: 60px auto 0; max-width: 640px; font-family: "Inter", sans-serif; font-size: 24px; line-height: 1.4; color: #a3adc2; }}
   </style>
   <div id="root" data-composition-id="untertitel" data-width="1080" data-height="1920">
-{title}
 {outro}
 {chr(10).join(subs)}
   </div>
   <script>
     const tl = gsap.timeline({{ paused: true }});
-    tl.fromTo("#titel-in", {{ opacity: 0, scale: 0.92 }}, {{ opacity: 1, scale: 1, duration: 0.6, ease: "power2.out" }}, 0.05);
-    tl.fromTo("#o2", {{ scale: 0.8 }}, {{ scale: 1.08, duration: 1.2, ease: "sine.inOut", yoyo: true, repeat: 4 }}, 0.1);
-    tl.to("#titel-in", {{ opacity: 0, y: -30, duration: 0.4, ease: "power1.in" }}, {T["event"] - 0.55:.2f});
     tl.fromTo("#outro-in", {{ opacity: 0, y: 30 }}, {{ opacity: 1, y: 0, duration: 0.8, ease: "power2.out" }}, {T["outro"]:.2f});
 {chr(10).join(tl)}
     window.__timelines["untertitel"] = tl;

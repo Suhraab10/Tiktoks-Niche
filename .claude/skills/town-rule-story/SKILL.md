@@ -157,6 +157,21 @@ Vorlage: `videos/02-monte-knossi/` (größere Stadt, Spline-Kamera `camSpline`, 
 11. **Musik:** Hintergrundmusik aus dem Referenzvideo des Creators. Stimme entfernen mit `tools/mdx_separate.py` + UVR-Modell `UVR-MDX-NET-Inst_HQ_3.onnx` (GitHub-Release `TRvlvr/model_repo`, läuft nur mit numpy + onnxruntime, kein Torch). Danach `loudnorm` auf −20 LUFS, im Mix Volume ~0,32. Beim Posten am besten den Originalsound aus der TikTok-Bibliothek verknüpfen (Rechte).
 12. **Monte-Details:** Cap mit „M“, Camo-Ärmel, Goldkette, Ring, Tasche; Gesichtstattoos auf seiner linken Seite: Ranke an der Wange, lila Riss („Rift“) an der Schläfe, kleine Krone auf der Backe. Monte ist aus Buxtehude → Bahnhofsschild „BUXTEHUDE Hauptbahnhof“.
 
+
+## Standard-Hook für ALLE Videos: „WAS WÄRE, WENN …“ (Vorgabe des Creators)
+
+Jedes Video beginnt mit dem Satz **„Was wäre, wenn …?“** – gesprochen ab 0,0 s und als lebendige Animation:
+- **WAS – WÄRE – WENN** knallt Wort für Wort synchron zur Stimme rein (Lilita One, weiß, dunkle Kontur, blaues Leuchten; Scale 2,8→1 mit Blur, Schockwellen-Ring, kurzer Bild-Ruckler, Impact-Sound pro Wort).
+- Der Rest der Frage baut sich Wort für Wort darunter auf (Serif kursiv); das **Thema-Wort** leuchtet farbig, pulsiert, das Thema-Icon fällt federnd herein (Swoosh).
+- Bis zum Ereignis „atmet“ der Hook (Scale 1↔1,035), dann fliegt er Richtung Kamera raus (Scale 1,7 + Blur) – zeitgleich mit dem Weiß-Blitz.
+- Position zwischen HUD (oben links) und Untertiteln: `top: 560px`, Breite 760 px.
+- Vorlage: `templates/build_hook.py` → ins Projekt `tools/` kopieren, `hook.json` anlegen (`{"highlight": "Sauerstoff", "icon": "O<sub>2</sub>", "ende": 7.4}`), `python3 tools/build_hook.py`.
+
+## Format „Was wäre, wenn X für 5 Sekunden …“ (ab Video 03)
+
+Siehe `references/inspiration-what-if.md`. Bausteine aus Video 03 (`videos/03-ohne-sauerstoff/`): Countdown-HUD oben links (`hud.html`, Phasen mit Statuszeile/Unterzeile, „ZEIT VERLANGSAMT ~8×“), Serif-Satz-Untertitel mit dunkler Hinterlegung, Formelkarten, Weiß-Blitz-Übergänge, Drahtgitter-Look (Ebene 0 dunkel + Kanten auf Ebene 1), Endkarte mit Fakt + Kommentarfrage + Quellenhinweis. Generator: `templates/build_overlays.py`.
+- Fakten vor dem Bauen prüfen und falsche Angaben aus Prompts weglassen (z. B. „21 % weniger Luftdruck“ ≈ 2.000 m Höhe, nicht 3.000 m).
+
 ## Checkliste – gut vs. schwach (jede Idee 0/1 bewerten)
 
 | Kriterium | Gut | Schwach |
