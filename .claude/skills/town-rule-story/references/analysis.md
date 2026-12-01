@@ -41,3 +41,9 @@ Scene changes were measured with an ffmpeg scene threshold of 0.3, which does no
 7. **6 dB quieter** than the good videos.
 
 Note: the "And me?" pattern (V3) also shows up in V4 – so the beat itself isn't the problem; it only works when it's followed by escalating plans/stages and a big payoff.
+
+## Audio of V1 (footprints), measured from the separately supplied .m4a
+- 141.7 s, AAC stereo 44.1 kHz, integrated loudness **-19.0 LUFS**.
+- Narration: 389 words in 137.4 s → **~170 words/min (2.83 words/s)**, the first word at **0.00 s**, median gap between words 0 s, longest pause only 0.64 s → pauses were cut out hard.
+- Voice: median pitch ~176 Hz, range 115–262 Hz → expressive, dramatic storyteller.
+- Mid/side: mid -16.3 dB, side -33.2 dB → voice is centered/mono; a quiet stereo music bed runs underneath **without interruption** (the bass range is never empty, no silence).

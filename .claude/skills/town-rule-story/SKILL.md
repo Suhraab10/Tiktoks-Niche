@@ -1,103 +1,125 @@
 ---
 name: town-rule-story
-description: Creates viral TikTok videos in the "In this town…" niche — blocky 3D characters (Roblox-like look), a supernatural town rule, a first-person story of 90–150 s, one-word captions. Use this skill whenever a new video, script, shot list, scene prompts or a review of a video idea for this TikTok channel is needed. Includes the checklist that separates good (millions of views) from weak (<1,000 views) videos.
+description: Erstellt virale deutsche TikTok-Videos in der Nische "In dieser Stadt…" – Klötzchen-3D-Figuren (Roblox-artiger Look), eine übernatürliche Stadtregel, Ich-Erzähler, Ein-Wort-Untertitel – gebaut und gerendert mit HyperFrames (HTML + Three.js). Nutze diesen Skill immer, wenn für diesen Kanal ein neues Video, Skript, eine Shotliste, Kameraplanung oder eine Bewertung einer Videoidee gebraucht wird. Enthält die Checkliste, die gute (Millionen Views) von schwachen (<1.000 Views) Videos unterscheidet.
 ---
 
-# "In this town…" – TikTok video skill
+# „In dieser Stadt…“ – TikTok-Video-Skill
 
-Reference analysis of the 4 example videos: `references/analysis.md` (read it first if you need details).
+- **Sprache:** Mit dem Creator immer **Deutsch** sprechen. Skript, Voiceover, Untertitel, Schilder im Bild: **Deutsch**.
+- **Werkzeug:** Videos werden **in Claude Code mit HyperFrames** gebaut und gerendert (siehe Abschnitt „Produktion“).
+- Referenzanalyse der 4 Beispielvideos: `references/analysis.md`.
 
-## Core formula (why the good videos go viral)
+## Kernformel (warum die guten Videos viral gehen)
 
-1. **A supernatural rule that applies to EVERYONE in the town**, shown visually in the first second.
-   - ✅ "In this town everyone's footprints glow at night — but their color reveals what they really are."
-   - ✅ "In this town your shadow shows your future."
-   - ✅ "In this town every time someone says your name you get one dollar."
-   - ❌ "In this town every time you say 'I'm fine' it rains." → a personal emotional metaphor, no mystery, no stakes, no world to explore.
-2. **The rule has a hidden danger or a gap** that makes you curious right away (red footprints = "nobody knows what leaves them"; people suddenly lose their shadow; "nobody ever says MY name").
-3. **First person ("I", "my parents", "my best friend")** — the viewer experiences the town through a kid/teen.
-4. **Length 90–150 seconds**, at least 3 escalation stages. Under 60 s = no arc = no retention (the weak video is 38 s).
-5. **The ending is a twist or a big payoff**, not a soft moral (horror cliffhanger, town is saved/destroyed, underdog becomes a millionaire).
+1. **Übernatürliche Regel, die für ALLE in der Stadt gilt**, in Sekunde 0 visuell gezeigt.
+   - ✅ „In dieser Stadt leuchten nachts die Fußspuren von allen – und ihre Farbe verrät, was du wirklich bist.“
+   - ✅ „In dieser Stadt zeigt dein Schatten deine Zukunft.“
+   - ✅ „In dieser Stadt bekommst du jedes Mal einen Euro, wenn jemand deinen Namen sagt.“
+   - ❌ „In dieser Stadt regnet es jedes Mal, wenn du ‚mir geht's gut‘ sagst.“ → persönliche Gefühls-Metapher, kein Geheimnis, keine Gefahr.
+2. **Die Regel hat eine versteckte Gefahr oder Lücke** (rote Spuren = „niemand weiß, wer sie hinterlässt“; Leute verlieren plötzlich ihren Schatten; „niemand sagt MEINEN Namen“).
+3. **Ich-Perspektive** eines Kindes/Teenagers („ich“, „meine Eltern“, „mein bester Freund“).
+4. **Mindestens 3 Eskalationsstufen** und ein **Twist / großer Payoff** am Ende – nie eine weiche Moral.
+5. Länge: Standard 90–150 s. **Kurzformat 45 s** ist möglich (siehe Beat-Sheet), dann aber trotzdem Regel → System → Wendepunkt → Eskalation → Twist, nur komprimiert.
 
-## Story structure (beat sheet, ~130 words/min narration)
+## Beat-Sheet
 
-| # | Beat | Time | Content | Example (footprints) |
-|---|------|------|---------|-----------------------|
-| 1 | **Hook/rule** | 0–4 s | "In this town + rule." Show the rule visually at the same moment. | "In this town everyone's footprints glow at night…" |
-| 2 | **Rule system / worldbuilding** | 4–20 s | 2–4 variants of the rule with color/symbol code. The last variant is the scary/special one. | Blue = humans, green = animals, white = the dead … **red = nobody knows** |
-| 3 | **Personal anchor** | 20–35 s | The narrator's connection: a rule from the parents, a personal problem, a "And me?" moment. | "My parents taught me one rule: if you ever see red footprints — run." |
-| 4 | **"But something strange…"** | 35–50 s | An anomaly breaks the routine. Use the literal phrase "But one morning/night something strange happened". | Parents leave the house every night at midnight. |
-| 5 | **Investigation / escalation** | 50–100 s | The narrator acts, each step bigger than the last (the trail gets bigger, more people lose their shadow…). | Follows the red footprints into the forest; they keep getting bigger. |
-| 6 | **Reveal/twist** | 100–125 s | The truth, visually spectacular (transformation, collapse, money rain). | The parents turn into creatures. |
-| 7 | **Ending** | last 5–15 s | A cliffhanger line in direct speech OR an emotional/triumphant payoff that ties back to the rule. | "Sweetheart… you weren't supposed to see this." |
+Sprechtempo der Referenz: **~170 Wörter/Min (2,8 Wörter/s)** → 45 s ≈ **120–130 Wörter**, 140 s ≈ 390 Wörter.
 
-Narration rules:
-- Short main clauses, simple English (the videos are in English; on request write German in parallel).
-- Repeat the key word of the rule often (footprints ×10+, shadow, dollar/name) — the caption makes it the visual anchor.
-- Direct speech for drama ("We don't have much time. It's starting.").
-- Concrete numbers ("16 years", "$1,000,000", "50 points", "exactly midnight").
-- No meta reference, no "animated by AI", no "prompt in bio".
+| # | Beat | Langformat | **45-s-Format** | Inhalt |
+|---|------|-----------|-----------------|--------|
+| 1 | **Hook/Regel** | 0–4 s | 0–3 s | „In dieser Stadt …“ + Regel, gleichzeitig im Bild. |
+| 2 | **System** | 4–20 s | 3–10 s | 2–3 Varianten mit Farb-/Symbolcode, die letzte ist die gefährliche. |
+| 3 | **Persönlicher Anker** | 20–35 s | 10–15 s | Regel der Eltern / eigenes Problem / „Und ich?“ |
+| 4 | **„Aber eines Nachts…“** | 35–50 s | 15–20 s | Anomalie bricht die Routine. |
+| 5 | **Eskalation** | 50–100 s | 20–35 s | Erzähler handelt, jede Stufe größer. |
+| 6 | **Enthüllung** | 100–125 s | 35–42 s | Wahrheit, visuell spektakulär. |
+| 7 | **Ende** | letzte 5–15 s | 42–45 s | Cliffhanger in wörtlicher Rede ODER Triumph, der an die Regel anknüpft. |
 
-## Visual style (must match the good videos)
+Sprachregeln (Deutsch):
+- Kurze Hauptsätze, gesprochene Sprache, keine Schachtelsätze. Präteritum fürs Erzählen ist ok („Ich folgte den Spuren“), wörtliche Rede im Präsens.
+- Schlüsselwort der Regel oft wiederholen (Fußspuren, Schatten, Euro…).
+- Konkrete Zahlen („16 Jahre“, „genau Mitternacht“, „1.000.000 €“).
+- Kein Meta-Hinweis, kein „mit KI animiert“, kein „Prompt in Bio“.
 
-**Characters**
-- Blocky, Roblox-like figures (square heads, cylinder/box limbs), but **high-quality, cinematic renders** — not flat "low effort".
-- Expressive faces (big eyes, raised eyebrows, open mouth on shock) — they carry the emotion in close-ups.
-- **The protagonist has a fixed signature outfit in a signal color** (orange puffer vest, orange hoodie with a "HELLO my name is HUSS" name tag) → recognizable in every shot.
-- Many extras/crowds in wide shots (the town feels alive).
+## Visueller Stil
 
-**World & lighting**
-- A complete, detailed town: main street, bakery, school, town hall, park, forest, mountains around it. Shop signs with names (SWEET TOOTH, BAKERY, LUMEN LOTTO, LIKE'S PARTY).
-- Genre-dependent lighting, always **saturated and high-contrast**:
-  - Mystery/horror: night, deep blue, volumetric fog, glowing street lamps, neon emission (red/cyan/green), bloom, reflections on wet asphalt.
-  - Wonder/drama: bright sunny day, strong hard shadows, a candy-colored town (gabled houses in pink/turquoise/yellow), lush green hills.
-  - Money/comedy: bright pastel and gold tones, a party at night with string lights.
-- **The rule is always visible as a VFX element**: glowing footprints, shadows on walls that do something different from the figure, golden "+$1" coins above heads, confetti.
+**Figuren**
+- Klötzchen-Figuren (quadratischer Kopf, Quader-Torso und -Glieder) – in Three.js aus Boxen gebaut, mit weichen Kanten (RoundedBox), Gesicht als Textur (große Augen, Brauen, Mund) mit Zuständen: neutral, Angst, Schock, Freude, Wut.
+- **Protagonist mit festem Signatur-Outfit in Signalfarbe** (z. B. orange Pufferweste) – in jeder Szene identisch.
+- Viele Statisten in Totalen (Stadt wirkt lebendig); nie alle gleichzeitig synchron bewegen.
 
-**Camera & editing**
-- Hook shot: a drone/dolly shot down the main street or over the town, moving immediately (never static).
-- Mix: wide establishing shots ↔ medium shots ↔ emotional close-ups of the face ↔ POV/over-the-shoulder ↔ inserts (clock at midnight, a check, a name tag).
-- A new image every **~2–4 s** (scene change on every clause); camera always in slight motion (push-in, tracking, orbit).
-- Low angles for threat/size, top shots for big events (crowds, town collapse).
+**Welt & Licht** – immer **satt und kontrastreich**:
+- Mystery/Horror: Nacht, tiefes Blau, Nebel (`FogExp2`), leuchtende Laternen, Neon-Emission (rot/cyan/grün), Bloom auf den hellsten Punkten, Spiegelungen auf nassem Asphalt.
+- Wunder/Drama: Sonne, harte Schatten, bonbonfarbene Giebelhäuser, grüne Hügel.
+- Geld/Comedy: helle Pastell- und Goldtöne.
+- **Die Regel ist immer als VFX sichtbar** (leuchtende Spuren, Schatten, schwebende Münzen …).
+- Deutsche Schilder in der Stadt (BÄCKEREI, SCHULE, RATHAUS, Ladennamen).
 
-**Captions (very important, identical in all 3 good videos)**
-- **Exactly one word** at a time, synced to the narration.
-- Font: very bold, rounded sans-serif (e.g. "Lilita One"/"Fredoka Bold"/"Baloo"), lowercase as spoken.
-- Color: **neon yellow-green (#E8FF3A)** with a dark outline/drop shadow.
-- Position: horizontally centered, ~60–75 % of the frame height (below center).
-- Key words (rule word, numbers, twist words) are displayed **larger** (pop scale).
-- No watermarks of tools, no logo overlays except the TikTok handle.
+## Kamera-Katalog (Pflicht: ständig wechseln!)
 
-**Audio**
-- Narrator voice (AI TTS is fine), clear, slightly dramatic, steady pace ~2.2 words/s.
-- Atmospheric music bed matching the genre (mystery synth/pad, uplifting for wonder).
-- Loudness ~ -14 LUFS / mean volume ≈ -22 dB (the weak video was 6 dB quieter).
+Nie zwei Shots hintereinander aus derselben Perspektive. In 45 s **mindestens 8 verschiedene Perspektiven**, Schnitt alle **2–3 s**, Kamera **immer in Bewegung**.
 
-## Workflow for a new video
-
-1. **Find 3 rule ideas**, score each against the checklist below, recommend the best one.
-2. **Write the script** using the beat sheet (90–150 s ≈ 200–330 words). Mark the time per beat.
-3. **Shot list**: per sentence/clause one shot with: `#`, `Time`, `Narration`, `Shot type & camera movement`, `Setting & lighting`, `Characters & expression`, `VFX/rule element`, `Caption highlight`.
-4. **Generation prompts** for each shot (image/video AI) using this base prompt:
-   > "Cinematic 3D render, blocky Roblox-style characters with expressive cartoon faces, highly detailed toy-like town, [LIGHTING], volumetric light, bloom, saturated colors, shallow depth of field, vertical 9:16, [SHOT TYPE], [ACTION]"
-   - Write a fixed character description for the protagonist and copy it **verbatim** into every prompt (consistency).
-5. **Caption/edit spec**: one-word captions per the style above, an end card with the TikTok handle.
-6. **Title/caption + 3–5 hashtags** (e.g. #story #animation #roblox #storytime #fyp).
-
-## Checklist – good vs. weak (score every idea 0/1)
-
-| Criterion | Good (viral) | Weak (flop) |
+| Perspektive | Wann | Bewegung |
 |---|---|---|
-| Rule applies to the whole town and has a mystery/danger | ✅ | ❌ only a personal mood |
-| Rule visible in the first second as a VFX element | ✅ | ⚠️ |
-| Taxonomy/system (several variants, one is dangerous) | ✅ | ❌ |
-| "But something strange happened" turning point | ✅ | ❌ |
-| ≥3 escalation stages, 90–150 s | ✅ | ❌ 38 s |
-| Twist/big payoff instead of a soft moral | ✅ | ❌ "I'm fine → umbrella" |
-| Cinematic lighting, saturated, night or bright sun | ✅ | ❌ grey, overcast, flat |
-| Moving camera, varied shot sizes, cut every 2–4 s | ✅ | ❌ static, centered |
-| Detailed world + crowds | ✅ | ❌ small, empty sets |
-| Yellow-green one-word captions, below center | ✅ | ❌ white/blue, on the chest |
-| No tool watermark / "made with AI" notice | ✅ | ❌ "made with visualizemy.com", "animated by Claude" |
+| **Drohnenflug** über Dächer / die Straße entlang | Hook, Ortswechsel | schneller Vorwärtsflug, leichtes Absinken |
+| **Vogelperspektive** (top-down, 90°) | Muster zeigen (Spuren-Pfade, Menschenmengen, Stadtgrundriss) | langsame Rotation oder Steigflug |
+| **Hohe Schräge** (45° von oben) | Überblick über eine Szene | seitlicher Dolly |
+| **Over-the-Shoulder** hinter dem Protagonisten | er entdeckt etwas | Push-in an der Schulter vorbei |
+| **POV** des Protagonisten (Taschenlampe, Hände) | Spannung, Suche | leichtes Handkamera-Wackeln (geseedet) |
+| **POV einer anderen Figur / des Monsters** | Bedrohung, „jemand beobachtet“ | aus Versteck, hinter Ästen/Fenster |
+| **Froschperspektive** (Untersicht) | Größe, Bedrohung, Triumph | langsamer Tilt nach oben |
+| **Bodenkamera** auf Fußhöhe | die Regel am Boden (Spuren!) | Tracking neben den Füßen |
+| **Nahaufnahme Gesicht** | Emotion, Reaktion | langsamer Push-in, Reaktion halten |
+| **Detail/Insert** (Uhr 0:00, Zettel, Türklinke) | Fakten, Zeit | Mini-Zoom |
+| **Orbit** um Figur(en) | Enthüllung, Verwandlung | 90–180° Kreisfahrt |
+| **Fenster-/Durchblick** (durch Tür, Zaun, Äste) | Heimlichkeit | seitlicher Slide |
 
-**At ≤8/11 points: rework the idea before it gets produced.**
+Regeln: Totale ↔ Nah abwechseln. Bei Schock: Schnitt auf Nahaufnahme. Bei Twist: Orbit oder Froschperspektive. Letzter Shot: Gesicht oder Bedrohung von hinten.
+
+## Untertitel
+
+- **Genau ein Wort** gleichzeitig, synchron zur Stimme (Wort-Zeitstempel aus der Transkription).
+- Schrift: sehr fett, abgerundet (z. B. „Lilita One“ / „Fredoka Bold“ als `@font-face` in `assets/fonts/`).
+- Farbe **Neon-Gelbgrün #E8FF3A**, dunkle Kontur (~6 px) + Schlagschatten.
+- Position: horizontal mittig, ~60–65 % Bildhöhe (innerhalb der TikTok-Safe-Zone 288–1248 px).
+- Schlüsselwörter (Regelwort, Zahlen, Twist) **größer** mit kurzem Pop (Scale 1 → 1.15 → 1).
+- Kein Tool-Wasserzeichen.
+
+## Audio (gemessen an der Referenz)
+
+- Stimme: lebendig erzählend, mittlere Lage (Grundton ~175 Hz, große Melodiebögen 115–260 Hz), **~170 Wörter/Min**, startet bei **0,0 s**, Pausen max. ~0,6 s (Pausen kürzen!).
+- Stimme mittig/mono, darunter **durchgehend leiser Musikteppich** (Pads/Synth je nach Genre, ca. 15–18 dB unter der Stimme).
+- Gesamtlautheit ≈ **−19 LUFS** (Referenz-Audio), keine Stille.
+- Sounds auf sichtbare Aktionen (Tür, Schritte, Ast knackt, Atmen).
+
+## Produktion mit HyperFrames
+
+CLI: `NODE_USE_ENV_PROXY=1 npx -y hyperframes@0.10.4 <befehl>` im Projektordner (die Plugin-Version verlangt eine noch nicht veröffentlichte CLI; `NODE_USE_ENV_PROXY=1` ist im Cloud-Container nötig, damit Node den Proxy nutzt). Plugin-Skills: `hyperframes`, `media-use`, `hyperframes-cli` (unter `~/.claude/plugins/marketplaces/hyperframes/skills/`).
+
+1. **Idee:** 3 Regel-Ideen, mit Checkliste bewerten, beste empfehlen (oder Thema des Creators nehmen).
+2. **Skript** nach Beat-Sheet, Wörter zählen (45 s ≈ 125 Wörter).
+3. **Shotliste**: pro Satz ein Shot mit `#`, `Zeit`, `Text`, `Perspektive aus dem Kamera-Katalog`, `Kamerabewegung`, `Licht`, `Figuren & Ausdruck`, `VFX`. Prüfen: keine Perspektive zweimal hintereinander.
+4. **Projekt**: `npx hyperframes init videos/<slug> --skip-skills`, **1080×1920, 30 fps**.
+5. **Voiceover** (Deutsch) über `media-use` (HeyGen-Stimme, `--type voice`), danach `npx hyperframes transcribe` für Wort-Zeitstempel → Untertitel und Schnitte daran ausrichten.
+6. **3D-Szene** in Three.js (`references/runtimes.md` von hyperframes): eine Stadt-Welt, Figuren-Rig (Position, Gliederwinkel, Gesichtszustand als Keyframes), Kamera pro Shot als Keyframe-Pfad. Alles deterministisch aus der Timeline-Zeit (`hf-seek`), Zufall nur geseedet.
+7. **Musik + SFX** über `media-use` (`bgm`, `sfx`), unter die Stimme mischen.
+8. `npx hyperframes check --json` → Fehler beheben → `snapshot --review` → Preview → Render als MP4.
+9. **Caption + 3–5 Hashtags** auf Deutsch (#geschichte #animation #roblox #storytime #fyp).
+
+## Checkliste – gut vs. schwach (jede Idee 0/1 bewerten)
+
+| Kriterium | Gut | Schwach |
+|---|---|---|
+| Regel gilt für die ganze Stadt, mit Geheimnis/Gefahr | ✅ | ❌ nur persönliche Stimmung |
+| Regel in Sekunde 0 als VFX sichtbar | ✅ | ⚠️ |
+| System (mehrere Varianten, eine ist gefährlich) | ✅ | ❌ |
+| „Aber eines Nachts…“-Wendepunkt | ✅ | ❌ |
+| ≥3 Eskalationsstufen | ✅ | ❌ |
+| Twist/großer Payoff statt weicher Moral | ✅ | ❌ |
+| Kinoreifes Licht, satt, Nacht oder Sonne | ✅ | ❌ grau, flach |
+| ≥8 Perspektiven, Schnitt alle 2–3 s, Kamera in Bewegung | ✅ | ❌ statisch, zentriert |
+| Detailreiche Welt + Menschenmengen | ✅ | ❌ leere Sets |
+| Gelbgrüne Ein-Wort-Untertitel | ✅ | ❌ weiß/blau |
+| Stimme ab 0,0 s, ~170 WPM, Musikteppich, keine Wasserzeichen | ✅ | ❌ |
+
+**Bei ≤8/11 Punkten: Idee überarbeiten, bevor produziert wird.**
