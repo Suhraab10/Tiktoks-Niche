@@ -6,7 +6,16 @@ CAP = 0.28
 GAP_AFTER = {0: 0.25, 3: 0.2, 4: 0.35, 5: 0.25, 6: 0.15, 7: 0.4, 8: 0.25, 9: 0.3, 10: 0.2, 11: 0.45}
 os.makedirs("assets/voice/tmp", exist_ok=True)
 parts, words, t = [], [], 0.0
+SIL = {"Rein in die Olga!": 1.3, "Alge!": 0.9, "Ka-Ching!": 1.0}
 for i, seg in enumerate(S):
+    if seg.get("silent"):
+        d = SIL.get(seg["text"], 1.0); toks = seg["text"].split(); out = f"assets/voice/tmp/p{i:02d}.wav"
+        subprocess.run(["ffmpeg", "-v", "error", "-y", "-f", "lavfi", "-i", "anullsrc=r=44100:cl=mono", "-t", str(d), out], check=True)
+        for k, w in enumerate(toks): words.append({"w": w, "s": round(t + 0.05 + k * (d - 0.1) / len(toks), 3), "e": round(t + 0.05 + (k + 1) * (d - 0.1) / len(toks), 3), "who": seg["who"], "silent": True})
+        parts.append(out); t += dur(out)
+        g = GAP_AFTER.get(i, 0.12); sil = f"assets/voice/tmp/s{i:02d}.wav"
+        subprocess.run(["ffmpeg", "-v", "error", "-y", "-f", "lavfi", "-i", "anullsrc=r=44100:cl=mono", "-t", str(g), sil], check=True); parts.append(sil); t += dur(sil)
+        continue
     al = json.load(open(f"assets/voice/seg{i:02d}.json"))
     ws, cur = [], None
     for c, s, e in zip(al["characters"], al["character_start_times_seconds"], al["character_end_times_seconds"]):
@@ -30,7 +39,7 @@ for i, seg in enumerate(S):
     subprocess.run(["ffmpeg", "-v", "error", "-y", "-i", f"assets/voice/seg{i:02d}.mp3", "-filter_complex", f, "-map", "[o]", out], check=True)
     parts.append(out); t += dur(out)
     if i + 1 < len(S):
-        g = GAP_AFTER.get(i, 0.12); sil = f"assets/voice/tmp/s{i:02d}.wav"
+        g = seg.get("pause_after", GAP_AFTER.get(i, 0.12)); sil = f"assets/voice/tmp/s{i:02d}.wav"
         subprocess.run(["ffmpeg", "-v", "error", "-y", "-f", "lavfi", "-i", "anullsrc=r=44100:cl=mono", "-t", str(g), sil], check=True)
         parts.append(sil); t += dur(sil)
 open("assets/voice/tmp/list.txt", "w").write("".join(f"file '{os.path.basename(p)}'\n" for p in parts))

@@ -1,15 +1,59 @@
 [
- {"who":"N","text":"Was wäre, wenn es nie Casinos gegeben hätte?"},
- {"who":"N","text":"Dann würde MontanaBlack wahrscheinlich genau hier sitzen. Am Bahnhof. Mit Pappbecher."},
- {"who":"N","text":"Keine Slot-Streams. Keine Millionen. Kein Lambo."},
- {"who":"N","text":"Jeden Morgen zählt Monte sein Kleingeld. Zwei Euro zwanzig. Er wirft alles in den Becher und sagt nur:"},
- {"who":"M","text":"Rein in die Olga!"},
- {"who":"N","text":"Und Knossi? Der König des Internets? Ist jetzt Postbote. Er bringt Pakete. Und in jedem Paket ist... Scheiße."},
- {"who":"N","text":"Beschwert sich jemand, heißt es nur:"},
- {"who":"K","text":"Alge!"},
- {"who":"N","text":"Aber eines Morgens war am Bahnhof alles anders. Lichter. Musik. Ein riesiges Casino."},
- {"who":"K","text":"Ka-Ching!"},
- {"who":"N","text":"Die beiden gingen sofort rein. Und Monte überlegt schon, seine Niere zu verkaufen."},
- {"who":"M","text":"Rein in die Olga!"},
- {"who":"N","text":"Und jetzt du: Welcher Streamer wäre noch arbeitslos, wenn es keine Casinos gäbe? Schreib's in die Kommentare!"}
+ {
+  "who": "N",
+  "text": "Was wäre, wenn es nie Casinos gegeben hätte?"
+ },
+ {
+  "who": "N",
+  "text": "Dann würde MontanaBlack wahrscheinlich genau hier sitzen. Am Hauptbahnhof in Buxtehude. Mit Pappbecher."
+ },
+ {
+  "who": "N",
+  "text": "Keine Slot-Streams. Keine Millionen. Kein Lambo."
+ },
+ {
+  "who": "N",
+  "text": "Jeden Morgen zählt Monte sein Kleingeld. Zwei Euro zwanzig. Er wirft alles in den Becher und sagt nur:"
+ },
+ {
+  "who": "M",
+  "text": "Rein in die Olga!",
+  "silent": true
+ },
+ {
+  "who": "N",
+  "text": "Und Knossi? Der König des Internets? Ist jetzt Postbote. Er bringt Pakete. Und in jedem Paket ist... Scheiße.",
+  "pause_after": 1.7
+ },
+ {
+  "who": "N",
+  "text": "Beschwert sich jemand, heißt es nur:"
+ },
+ {
+  "who": "K",
+  "text": "Alge!",
+  "silent": true
+ },
+ {
+  "who": "N",
+  "text": "Aber eines Morgens war am Bahnhof alles anders. Lichter. Musik. Ein riesiges Casino."
+ },
+ {
+  "who": "K",
+  "text": "Ka-Ching!",
+  "silent": true
+ },
+ {
+  "who": "N",
+  "text": "Die beiden gingen sofort rein. Und Monte überlegt schon, seine Niere zu verkaufen."
+ },
+ {
+  "who": "M",
+  "text": "Rein in die Olga!",
+  "silent": true
+ },
+ {
+  "who": "N",
+  "text": "Und jetzt du: Welcher Streamer wäre noch arbeitslos, wenn es keine Casinos gäbe? Schreib's in die Kommentare!"
+ }
 ]

@@ -8,8 +8,9 @@ import { UnrealBloomPass } from "./lib/addons/UnrealBloomPass.js";
 import { ShaderPass } from "./lib/addons/ShaderPass.js";
 import { OutputPass } from "./lib/addons/OutputPass.js";
 import { RoomEnvironment } from "./lib/addons/RoomEnvironment.js";
+import { WORDS } from "./words.js";
 
-const W = 1080, H = 1920, DURATION = 52.5;
+const W = 1080, H = 1920, DURATION = 53.5;
 const canvas = document.getElementById("film-canvas");
 
 // ---------- Hilfen ----------
@@ -46,17 +47,19 @@ scene.fog = new THREE.FogExp2("#d6ecff", 0.0028);
 const hemi = new THREE.HemisphereLight("#cfe8ff", "#86a565", 1.15); scene.add(hemi);
 const sun = new THREE.DirectionalLight("#fff1d6", 2.7); sun.castShadow = true; sun.shadow.mapSize.set(2048, 2048); sun.shadow.bias = -0.0004; sun.shadow.normalBias = 0.04;
 Object.assign(sun.shadow.camera, { near: 1, far: 320 }); scene.add(sun, sun.target);
-function sunFocus(x, z, r = 40) { sun.target.position.set(x, 0, z); sun.position.set(x - 55, 100, z + 40); const c = sun.shadow.camera; c.left = -r; c.right = r; c.top = r; c.bottom = -r; c.updateProjectionMatrix(); }
+function sunFocus(x, z, r = 40) { sun.target.position.set(x, 0, z); if (sunLow) sun.position.set(x - 110, 34, z + 70); else sun.position.set(x - 55, 100, z + 40); const c = sun.shadow.camera; c.left = -r; c.right = r; c.top = r; c.bottom = -r; c.updateProjectionMatrix(); }
 const lamps = [];
+const DUSK_WIN = new THREE.Color("#ffbf6b"), DAY_WIN = new THREE.Color("#0a1a40");
 const ENV = {
+  dusk: { top: "#121a3e", hor: "#ff7a4a", fog: "#5a4560", fd: 0.0024, hs: "#7a70b8", hg: "#231a2a", hi: 0.26, sc: "#ff7a3a", si: 0.6, exp: 0.66, sunLow: true },
   day: { top: "#2a76e0", hor: "#bfe0ff", fog: "#c6def5", fd: 0.0012, hs: "#cfe8ff", hg: "#6f8f52", hi: 0.75, sc: "#ffe6c2", si: 3.0, exp: 0.92 },
   vegas: { top: "#0b0f33", hor: "#5a2a7a", fog: "#2a1a44", fd: 0.0035, hs: "#6a5ab8", hg: "#1a1028", hi: 0.55, sc: "#9a8cff", si: 0.5, exp: 1.1 },
   hall: { top: "#14081f", hor: "#14081f", fog: "#1a0b26", fd: 0.0, hs: "#ff9ad5", hg: "#2a0e20", hi: 0.9, sc: "#ffd2a0", si: 0.3, exp: 1.05 },
   room: { top: "#10131f", hor: "#10131f", fog: "#0c0e16", fd: 0.0, hs: "#7a8ac0", hg: "#2a2a36", hi: 1.1, sc: "#8fa8ff", si: 0.4, exp: 1.0 },
   dawn: { top: "#2b3d7a", hor: "#ff9f7e", fog: "#e9a48c", fd: 0.004, hs: "#ffbfa3", hg: "#3c3552", hi: 0.8, sc: "#ff9455", si: 1.8, exp: 1.0 },
 };
-let curEnv = null;
-function setEnv(k) { if (curEnv === k) return; curEnv = k; const e = ENV[k]; skyU.top.value.set(e.top); skyU.hor.value.set(e.hor); scene.fog.color.set(e.fog); scene.fog.density = e.fd; hemi.color.set(e.hs); hemi.groundColor.set(e.hg); hemi.intensity = e.hi; sun.color.set(e.sc); sun.intensity = e.si; renderer.toneMappingExposure = e.exp; lamps.forEach((l) => (l.material.emissiveIntensity = k === "dawn" || k === "vegas" ? 2.2 : 0)); scene.environmentIntensity = k === "day" ? 0.28 : 0.22; }
+let curEnv = null; let sunLow = false;
+function setEnv(k) { if (curEnv === k) return; curEnv = k; const e = ENV[k]; sunLow = !!e.sunLow; winGlass.emissive.copy(k === "day" ? DAY_WIN : DUSK_WIN); winGlass.emissiveIntensity = k === "day" ? 0.4 : 0.9; skyU.top.value.set(e.top); skyU.hor.value.set(e.hor); scene.fog.color.set(e.fog); scene.fog.density = e.fd; hemi.color.set(e.hs); hemi.groundColor.set(e.hg); hemi.intensity = e.hi; sun.color.set(e.sc); sun.intensity = e.si; renderer.toneMappingExposure = e.exp; lamps.forEach((l) => (l.material.emissiveIntensity = k === "dawn" || k === "vegas" || k === "dusk" ? 2.4 : 0)); duskLights.forEach((l) => (l.intensity = k === "dusk" ? 45 : 0)); scene.environmentIntensity = k === "day" ? 0.28 : 0.22; }
 const composer = new EffectComposer(renderer); composer.setPixelRatio(1); composer.setSize(W, H);
 composer.addPass(new RenderPass(scene, camera));
 composer.addPass(new UnrealBloomPass(new THREE.Vector2(W / 2, H / 2), 0.4, 0.5, 0.9));
@@ -86,14 +89,15 @@ function faceTex(expr, blink = false, tattoo = false) {
   const key = expr + blink + tattoo; if (faceCache.has(key)) return faceCache.get(key);
   const t = canvasTex(256, 256, (c) => {
     const ink = "#1d1a1a"; c.fillStyle = ink; c.strokeStyle = ink; c.lineCap = "round"; c.lineJoin = "round";
-    const eyeY = 108, dx = 46, shock = expr === "shock" || expr === "tempted";
+    const eyeY = 108, dx = 46, shock = expr === "shock" || expr === "tempted" || expr === "puke";
+    if (expr === "disgust" || expr === "puke") { const g = c.createLinearGradient(0, 120, 0, 256); g.addColorStop(0, "rgba(120,200,80,0)"); g.addColorStop(1, "rgba(110,190,70,0.75)"); c.fillStyle = g; c.fillRect(0, 0, 256, 256); c.fillStyle = ink; }
     for (const s of [-1, 1]) { const x = 128 + s * dx;
       if (blink) { c.lineWidth = 9; c.beginPath(); c.moveTo(x - 16, eyeY + 4); c.lineTo(x + 16, eyeY + 4); c.stroke(); }
       else if (expr === "grin" || expr === "happy" || expr === "shout") { c.lineWidth = 11; c.beginPath(); c.arc(x, eyeY + 10, 17, Math.PI * 1.15, Math.PI * 1.85); c.stroke(); }
       else { c.beginPath(); c.ellipse(x, eyeY + (expr === "sad" ? 4 : 0), shock ? 19 : 16, shock ? 27 : expr === "sad" ? 18 : 21, 0, 0, Math.PI * 2); c.fill(); c.fillStyle = "#fff"; c.beginPath(); c.arc(x - 5, eyeY - 8, 6, 0, Math.PI * 2); c.fill(); c.fillStyle = ink; } }
     c.lineWidth = 10; const brow = (x1, y1, x2, y2) => { c.beginPath(); c.moveTo(x1, y1); c.lineTo(x2, y2); c.stroke(); };
     if (shock) { brow(64, 62, 102, 56); brow(154, 56, 192, 62); } else if (expr === "sad") { brow(66, 78, 100, 68); brow(156, 68, 190, 78); }
-    else if (expr === "smug" || expr === "sly") { brow(66, 76, 102, 74); brow(154, 60, 190, 70); } else if (expr === "angry") { brow(64, 66, 104, 82); brow(152, 82, 192, 66); } else { brow(68, 74, 100, 70); brow(156, 70, 188, 74); }
+    else if (expr === "smug" || expr === "sly") { brow(66, 76, 102, 74); brow(154, 60, 190, 70); } else if (expr === "angry" || expr === "angryC") { brow(64, 66, 104, 82); brow(152, 82, 192, 66); } else if (expr === "disgust") { brow(64, 70, 102, 82); brow(154, 82, 192, 70); } else { brow(68, 74, 100, 70); brow(156, 70, 188, 74); }
     c.lineWidth = 9;
     if (expr === "neutral") { c.beginPath(); c.arc(128, 160, 24, Math.PI * 0.2, Math.PI * 0.8); c.stroke(); }
     else if (expr === "happy" || expr === "shout") { c.fillStyle = "#5a1a1a"; c.beginPath(); c.moveTo(expr === "shout" ? 84 : 88, 154); c.quadraticCurveTo(128, expr === "shout" ? 240 : 224, expr === "shout" ? 172 : 168, 154); c.closePath(); c.fill(); c.stroke(); c.fillStyle = "#ff7d8c"; c.beginPath(); c.ellipse(128, expr === "shout" ? 200 : 190, 18, 9, 0, 0, Math.PI * 2); c.fill(); c.fillStyle = "#fff"; c.fillRect(96, 156, 64, 12); }
@@ -103,7 +107,11 @@ function faceTex(expr, blink = false, tattoo = false) {
     else if (expr === "sad") { c.beginPath(); c.arc(128, 196, 26, Math.PI * 1.2, Math.PI * 1.8); c.stroke(); }
     else if (expr === "smug") { c.beginPath(); c.moveTo(96, 166); c.quadraticCurveTo(140, 186, 168, 154); c.stroke(); }
     else if (expr === "angry") { c.fillStyle = "#5a1a1a"; c.beginPath(); c.ellipse(128, 178, 26, 14, 0, 0, Math.PI * 2); c.fill(); c.lineWidth = 6; c.stroke(); }
-    if (tattoo) { c.strokeStyle = "#3a4a5a"; c.lineWidth = 3; c.beginPath(); c.moveTo(196, 122); c.bezierCurveTo(206, 140, 192, 156, 202, 176); c.bezierCurveTo(208, 190, 198, 200, 204, 214); c.stroke(); for (let k = 0; k < 4; k++) { c.beginPath(); c.arc(200 + (k % 2 ? 4 : -2), 140 + k * 18, 3, 0, 7); c.stroke(); } }
+    else if (expr === "angryC") { c.beginPath(); c.moveTo(100, 178); c.lineTo(156, 178); c.stroke(); }
+    else if (expr === "disgust") { c.lineWidth = 8; c.beginPath(); c.moveTo(92, 176); for (let x = 92; x <= 164; x += 12) c.lineTo(x, 176 + (((x - 92) / 12) % 2 ? -8 : 8)); c.stroke(); c.fillStyle = "#7bd35a"; c.beginPath(); c.ellipse(78, 150, 14, 9, 0, 0, 7); c.fill(); c.beginPath(); c.ellipse(178, 150, 14, 9, 0, 0, 7); c.fill(); }
+    else if (expr === "puke") { c.fillStyle = "#3a1a10"; c.beginPath(); c.ellipse(128, 182, 30, 30, 0, 0, 7); c.fill(); c.fillStyle = "#8fd14f"; c.beginPath(); c.ellipse(128, 196, 24, 16, 0, 0, 7); c.fill(); }
+    if (tattoo) { c.save(); c.strokeStyle = "#6a4bd8"; c.fillStyle = "rgba(150,120,255,0.55)"; c.lineWidth = 3; c.beginPath(); c.moveTo(212, 62); c.lineTo(222, 74); c.lineTo(214, 82); c.lineTo(226, 94); c.lineTo(216, 100); c.lineTo(224, 112); c.lineTo(210, 104); c.lineTo(216, 92); c.lineTo(204, 84); c.lineTo(212, 74); c.closePath(); c.fill(); c.stroke(); c.restore();
+      c.save(); c.strokeStyle = "#2f3a48"; c.lineWidth = 2.5; c.beginPath(); c.moveTo(172, 150); c.lineTo(172, 140); c.lineTo(178, 145); c.lineTo(183, 136); c.lineTo(188, 145); c.lineTo(194, 140); c.lineTo(194, 150); c.closePath(); c.stroke(); for (const x of [172, 183, 194]) { c.beginPath(); c.arc(x, x === 183 ? 133 : 137, 2, 0, 7); c.stroke(); } c.restore(); c.strokeStyle = "#3a4a5a"; c.lineWidth = 3; c.beginPath(); c.moveTo(196, 122); c.bezierCurveTo(206, 140, 192, 156, 202, 176); c.bezierCurveTo(208, 190, 198, 200, 204, 214); c.stroke(); for (let k = 0; k < 4; k++) { c.beginPath(); c.arc(200 + (k % 2 ? 4 : -2), 140 + k * 18, 3, 0, 7); c.stroke(); } }
   });
   faceCache.set(key, t); return t;
 }
@@ -262,7 +270,7 @@ const priceM = new THREE.Mesh(new THREE.PlaneGeometry(2.6, 1.0), new THREE.MeshS
 const stone = M("#e9dcc5", { roughness: 0.9 });
 plane(60, 90, M("#a9a39a", { roughness: 0.95 }), 40, 0.05, -30);
 scene.add(at(box(22, 22, 64, stone, 0.3), 71, 11, -30)); scene.add(at(box(16, 14, 16, M("#d8c6a8"), 0.3), 70, 29, -30)); scene.add(at(prism(18, 7, 18, M("#3d5a99")), 70, 36, -30));
-wallSign(signTex("HAUPTBAHNHOF", { w: 1536, h: 256, bg: "#1f3b73", fg: "#ffffff", fs: 170, r: 30 }), 20, 3.3, 59.85, 16.5, -30, -Math.PI / 2);
+wallSign(signTex("BUXTEHUDE\nHauptbahnhof", { w: 1536, h: 400, bg: "#1f3b73", fg: "#ffffff", fs: 160, r: 30 }), 20, 5.2, 59.85, 16.2, -30, -Math.PI / 2, 0.25);
 const clockTex = canvasTex(256, 256, (c) => { c.fillStyle = "#fff"; c.beginPath(); c.arc(128, 128, 120, 0, 7); c.fill(); c.lineWidth = 12; c.strokeStyle = "#222"; c.stroke(); for (let i = 0; i < 12; i++) { const a = (i / 12) * Math.PI * 2; c.lineWidth = 8; c.beginPath(); c.moveTo(128 + Math.sin(a) * 95, 128 - Math.cos(a) * 95); c.lineTo(128 + Math.sin(a) * 110, 128 - Math.cos(a) * 110); c.stroke(); } c.lineWidth = 12; c.beginPath(); c.moveTo(128, 128); c.lineTo(128, 50); c.stroke(); c.beginPath(); c.moveTo(128, 128); c.lineTo(180, 158); c.stroke(); });
 const clk = new THREE.Mesh(new THREE.CircleGeometry(3.6, 40), new THREE.MeshStandardMaterial({ map: clockTex })); clk.position.set(61.9, 29, -30); clk.rotation.y = -Math.PI / 2; scene.add(clk);
 for (let i = 0; i < 7; i++) { const zz = -51 + i * 7; scene.add(at(box(0.4, 7, 4, i === 3 ? M("#7b4a2a") : winGlass), 59.9, 3.5, zz)); scene.add(at(box(0.5, 0.7, 4.8, white), 59.9, 7.3, zz)); scene.add(at(box(0.4, 4, 3.4, winGlass), 59.9, 11, zz)); }
@@ -362,6 +370,8 @@ const thinkTex = canvasTex(512, 420, (c) => { c.fillStyle = "#ffffff"; c.strokeS
   c.font = `64px "${FONT}"`; c.textAlign = "center"; c.fillStyle = "#1a8f3a"; c.fillText("5.000 €?", 380, 260); });
 const thought = new THREE.Sprite(new THREE.SpriteMaterial({ map: thinkTex, transparent: true, depthWrite: false })); thought.scale.set(5.2, 4.3, 1); scene.add(thought); thought.visible = false;
 
+const PUKE = 90; const puke = new THREE.InstancedMesh(new THREE.SphereGeometry(0.16, 8, 6), new THREE.MeshStandardMaterial({ color: "#8fd14f", roughness: 0.3, emissive: "#3a6a10", emissiveIntensity: 0.3 }), PUKE); puke.frustumCulled = false; scene.add(puke);
+function pukeAt(t, t0, o, dir) { for (let i = 0; i < PUKE; i++) { const r = mulberry32(8800 + i); const tau = t - t0 - (i / PUKE) * 1.0; if (tau < 0 || tau > 0.9 || t < t0) { dummy.position.set(0, -60, 0); dummy.scale.setScalar(0.001); } else { const sp = 4 + r() * 2; dummy.position.set(o.x + dir.x * sp * tau + (r() - 0.5) * 0.4, Math.max(0.05, o.y + (1 + r()) * tau - 9 * tau * tau), o.z + dir.z * sp * tau + (r() - 0.5) * 0.4); dummy.scale.setScalar(0.6 + r() * 0.8); } dummy.updateMatrix(); puke.setMatrixAt(i, dummy.matrix); } puke.instanceMatrix.needsUpdate = true; }
 // ---------- Besetzung ----------
 const monte = makeChar({ shirt: "#151517", sleeveMat: CAMO, pants: "#141416", hair: "#8a6a3a", hairStyle: "short", cap: true, chain: true, ring: true, bag: true, hoodie: true, camoShoulders: true, patches: true, tattoo: true, skin: SKIN[4], face: "sad", seed: 2, shoes: "#f2f2f2" });
 const knossi = makeChar({ shirt: "#1f4e9c", pants: "#1b2b5a", hair: "#d9a95c", hairStyle: "swoop", crown: true, post: true, headW: 1.72, skin: SKIN[0], face: "grin", seed: 5, shoes: "#111" });
@@ -388,116 +398,124 @@ function camSpline(lt, d, pts, tgts, e = ease.sine, fov0 = 55, fov1 = fov0) {
 const crowdSpots = crowd.map((_, i) => { const r = mulberry32(300 + i); return { x: 30 + r() * 18, z: -50 + r() * 44, dir: r() < 0.5 ? 1 : -1, ph: r() * 6.28, sp: 2 + r() * 1.5 }; });
 function stationCrowd(t, count = 14) { crowd.slice(0, count).forEach((c, i) => { const s = crowdSpots[i]; let z = s.z + s.dir * t * s.sp; z = -60 + ((z + 60) % 60 + 60) % 60; c.place(s.x, 0, z, s.dir > 0 ? 0 : Math.PI); c.walk(t * 7 + s.ph, 0.9); }); }
 const MONTE_SIT = V(57.8, 0, -24.4);
+const duskLights = [[50, -22], [50, -34], [44, -10]].map(([x, z]) => { const l = new THREE.PointLight("#ffb35c", 0, 26, 1.4); l.position.set(x, 8.5, z); scene.add(l); const p2 = new THREE.Group(); p2.add(at(cyl(0.15, 0.2, 8, M("#2d2d38")), 0, 4, 0)); const b2 = sph(0.5, new THREE.MeshStandardMaterial({ color: "#fff3c4", emissive: "#ffcf6b", emissiveIntensity: 0 })); b2.position.y = 8.2; p2.add(b2); lamps.push(b2); p2.position.set(x, 0, z); scene.add(p2); return l; });
 function monteSitting(t, expr = "sad", extra = {}) { monte.place(MONTE_SIT.x, 0, MONTE_SIT.z, -Math.PI / 2); monte.setFace(expr); monte.sit(t, extra); }
 function streetCrowd(t, z0, z1, count = 10, off = 0) { crowd.slice(off, off + count).forEach((c, i) => { const r = mulberry32(900 + i + off); const dir = r() < 0.5 ? 1 : -1; const z = lerp(z0, z1, r()) + dir * t * 2.4; c.place((r() < 0.5 ? -1 : 1) * (10.6 + r() * 2.2), 0, z, dir > 0 ? 0 : Math.PI); c.walk(t * 7 + i, 0.9); }); }
 function hallCrowd(t) { crowd.slice(0, 12).forEach((c, i) => { const [x, z, f] = slotSpots[(i * 4 + 1) % SLOTS]; const n = V(Math.sin(f), 0, Math.cos(f)); c.place(x + n.x * 2.6, -200, z + n.z * 2.6, f + Math.PI); c.idle(t, { aRx: -1.3 + Math.sin(t * 3 + i) * 0.15, aLx: -0.4 }); c.setFace(i % 2 ? "happy" : "grin"); }); }
 
 // ---------- Shots (Zeiten = Wort-Zeitstempel aus assets/voice/words.json) ----------
 const SHOTS = [
-  { s: 0.0, e: 2.85, env: "day", f(lt, t) { // Von oben auf die Stadt, Sturzflug Richtung Bahnhof
+  { s: 0.0, e: 2.85, env: "dusk", f(lt, t) { // Von oben auf die Stadt, Sturzflug Richtung Bahnhof
       sunFocus(40, -30, 60); stationCrowd(t, 20); monteSitting(t, "sad");
       camSpline(lt, 2.85, [V(-20, 120, 110), V(5, 98, 40), V(20, 85, -10)], [V(10, 30, -220), V(25, 0, -70), V(45, 0, -30)], ease.sine, 60, 58); } },
-  { s: 2.85, e: 5.55, env: "day", f(lt, t) { // Weiter runter bis vor Monte
+  { s: 2.85, e: 5.65, env: "dusk", f(lt, t) { // Weiter runter bis vor Monte
       sunFocus(50, -26, 35); stationCrowd(t, 20); monteSitting(t, "sad");
-      camSpline(lt, 2.7, [V(20, 85, -10), V(36, 30, -18), V(48, 7, -22), V(52.4, 3.8, -23.2)], [V(45, 0, -30), V(55, 1, -27), V(57.6, 2.8, -24.4), V(57.8, 3.4, -24.4)], ease.out, 58, 44); } },
-  { s: 5.55, e: 6.62, env: "day", f(lt, t) { // Froschperspektive weit: Monte klein vor dem großen Bahnhof
+      camSpline(lt, 2.8, [V(20, 85, -10), V(36, 30, -18), V(48, 7, -22), V(52.4, 3.8, -23.2)], [V(45, 0, -30), V(55, 1, -27), V(57.6, 2.8, -24.4), V(57.8, 3.4, -24.4)], ease.out, 58, 44); } },
+  { s: 5.65, e: 7.35, env: "dusk", f(lt, t) { // Froschperspektive weit: Monte klein vor dem großen Bahnhof
       sunFocus(52, -26, 40); stationCrowd(t, 20); monteSitting(t, "sad");
-      camSpline(lt, 1.07, [V(44.5, 0.8, -15.5), V(44.0, 0.9, -16.5)], [V(58, 9, -27), V(58, 10.5, -27.5)], ease.sine, 60, 58); } },
-  { s: 6.62, e: 7.7, env: "day", f(lt, t) { // Detail Pappbecher (Kamera gleitet)
+      camSpline(lt, 1.7, [V(44.5, 0.8, -15.5), V(44.0, 0.9, -16.5)], [V(58, 9, -27), V(58, 10.5, -27.5)], ease.sine, 60, 58); } },
+  { s: 7.35, e: 8.58, env: "dusk", f(lt, t) { // Detail Pappbecher (Kamera gleitet)
       sunFocus(52, -24, 20); monteSitting(t, "sad");
-      camSpline(lt, 1.08, [V(53.0, 3.4, -20.4), V(53.4, 3.0, -21.0)], [V(55.6, 0.9, -22.4)], ease.sine, 44, 38); } },
-  { s: 7.7, e: 8.75, env: "room", f(lt, t) { // Keine Slot-Streams
+      camSpline(lt, 1.23, [V(53.0, 3.4, -20.4), V(53.4, 3.0, -21.0)], [V(55.6, 0.9, -22.4)], ease.sine, 44, 38); } },
+  { s: 8.58, e: 9.63, env: "room", f(lt, t) { // Keine Slot-Streams
       sunFocus(300, 300, 15); camSpline(lt, 1.05, [V(298.6, 5.0, 302.0), V(299.4, 4.9, 299.8)], [V(300, 4.7, 294.4)], ease.sine, 54, 46);
       for (let i = 0; i < 80; i++) { const r = mulberry32(i); dummy.position.set((r() - 0.5) * 10, 1 + ((r() * 7 + t * 0.15 * (0.5 + r())) % 7), (r() - 0.5) * 10); dummy.rotation.set(0, 0, 0); dummy.scale.setScalar(1); dummy.updateMatrix(); dust.setMatrixAt(i, dummy.matrix); } dust.instanceMatrix.needsUpdate = true; } },
-  { s: 8.75, e: 9.72, env: "day", f(lt, t) { // Keine Millionen: Portemonnaie auf dem Boden, Motte
+  { s: 9.63, e: 10.6, env: "dusk", f(lt, t) { // Keine Millionen: Portemonnaie auf dem Boden, Motte
       sunFocus(52, -24, 20); monteSitting(t, "sad", { aLx: -0.9, aRx: -0.9 });
       wallet.visible = true; wallet.position.set(55.2, 0.1, -25.0); wallet.rotation.set(0, Math.PI / 2, 0); wlHinge.rotation.x = lerp(0, -2.6, ease.out(clamp(lt / 0.3)));
       moth.visible = lt > 0.25; const mt = clamp((lt - 0.25) / 0.7); moth.position.set(55.2 - mt * 1.0, 0.5 + mt * 3.0 + Math.sin(mt * 18) * 0.15, -25.0 + Math.sin(mt * 9) * 0.5); const fl = Math.sin(t * 60) * 0.9; mwlG.rotation.z = fl; mwrG.rotation.z = -fl; moth.rotation.set(0.6, 0, 0);
       camSpline(lt, 0.97, [V(53.2, 4.6, -26.6), V(53.4, 4.9, -26.4)], [V(55.2, 0.4, -25.0), V(55.0, 1.6, -25.0)], ease.sine, 50, 46); } },
-  { s: 9.72, e: 11.2, env: "day", f(lt, t) { // Kein Lambo: Monte drückt sich an die Scheibe (Hände an der Scheibe, nicht durch)
+  { s: 10.6, e: 12.08, env: "dusk", f(lt, t) { // Kein Lambo: Monte drückt sich an die Scheibe (Hände an der Scheibe, nicht durch)
       sunFocus(-18, -45, 20); monte.place(-12.75, 0, -45.6, -Math.PI / 2); monte.setFace("sad"); monte.pose({ aLx: -2.45, aRx: -2.45, aLz: 0.22, aRz: -0.22, bx: 0.0, hx: 0.05 });
       camSpline(lt, 1.48, [V(-26.6, 2.6, -47.6), V(-25.8, 2.9, -47.0)], [V(-12.75, 4.8, -45.6)], ease.sine, 50, 46); } },
-  { s: 11.2, e: 14.65, env: "day", f(lt, t) { // Monte zählt Kleingeld
+  { s: 12.08, e: 15.53, env: "dusk", f(lt, t) { // Monte zählt Kleingeld
       sunFocus(52, -24, 20); monteSitting(t, "neutral", { aLx: -1.3, aRx: -1.25, aLz: 0.35, aRz: -0.35, hx: 0.45 });
       const hp = new THREE.Vector3(); monte.arms[0].children[1].getWorldPosition(hp);
       handCoins.forEach((c, i) => { const appear = 2.0 + i * 0.3; c.visible = lt > appear; const k = ease.back(clamp((lt - appear) / 0.25)); c.position.set(hp.x - 0.1, hp.y + 0.32 + i * 0.09, hp.z + (i - 1) * 0.36); c.scale.setScalar(Math.max(0.01, k)); });
       camSpline(lt, 3.45, [V(51.6, 3.8, -23.4), V(52.4, 3.6, -23.7)], [V(56.0, 2.9, -24.3)], ease.sine, 42, 36); } },
-  { s: 14.65, e: 17.3, env: "day", f(lt, t) { // Bodenkamera am Becher: Münzen fliegen rein
+  { s: 15.53, e: 18.23, env: "dusk", f(lt, t) { // Bodenkamera am Becher: Münzen fliegen rein
       sunFocus(52, -24, 20); const throwT = clamp((lt - 1.3) / 0.5); monteSitting(t, lt > 1.2 ? "happy" : "neutral", { aRx: lerp(-1.25, -2.0, ease.back(throwT)), aLx: -0.6, hx: 0.3 });
       handCoins.forEach((c, i) => { const u = clamp((lt - 1.35 - i * 0.07) / 0.45); const s0 = V(55.9, 2.9 + i * 0.09, -24.2 + (i - 1) * 0.36), s1 = V(55.6, 1.25, -22.4); c.visible = u < 0.98; c.position.set(lerp(s0.x, s1.x, u), lerp(s0.y, s1.y, u) + Math.sin(u * Math.PI) * 1.3, lerp(s0.z, s1.z, u)); c.rotation.set(u * 9, 0, u * 5); });
-      camSpline(lt, 2.65, [V(52.6, 0.8, -20.6), V(53.0, 0.9, -21.0)], [V(55.8, 1.6, -22.6), V(56.4, 2.4, -23.4)], ease.sine, 52, 48); } },
-  { s: 17.3, e: 19.75, env: "day", f(lt, t) { // "Rein in die Olga!"
+      camSpline(lt, 2.7, [V(52.6, 0.8, -20.6), V(53.0, 0.9, -21.0)], [V(55.8, 1.6, -22.6), V(56.4, 2.4, -23.4)], ease.sine, 52, 48); } },
+  { s: 18.23, e: 19.85, env: "dusk", f(lt, t) { // "Rein in die Olga!"
       sunFocus(52, -24, 20); monteSitting(t, "shout", { aRx: -2.6, aRz: -0.4, aLz: 0.3, hx: -0.1 + Math.sin(t * 10) * 0.03, bx: -0.2 });
       const punch = lt > 0.95 ? ease.out(clamp((lt - 0.95) / 0.18)) : 0;
-      camSpline(lt, 2.45, [V(52.8, 4.4, -24.0), V(53.4, 4.4, -24.2)], [V(57.8, 4.4, -24.4)], ease.sine, lerp(44, 33, punch)); camera.position.add(shake(t, 0.04 + punch * 0.05, 3));
-      coinBurst([{ t0: 18.3, dur: 1.3, count: 24, seed: 3, o: V(55.6, 1.2, -22.4), dir: V(0, 0, 0), speed: 0, spread: 3, up: 9, scale: 0.6 }], t); } },
-  { s: 19.75, e: 20.6, env: "day", f(lt, t) { // "Und Knossi?" – Totale Straße, Autos, Knossi läuft mit Paketen
+      camSpline(lt, 1.62, [V(52.8, 4.4, -24.0), V(53.4, 4.4, -24.2)], [V(57.8, 4.4, -24.4)], ease.sine, lerp(44, 33, punch)); camera.position.add(shake(t, 0.04 + punch * 0.05, 3));
+      coinBurst([{ t0: 19.17, dur: 1.3, count: 24, seed: 3, o: V(55.6, 1.2, -22.4), dir: V(0, 0, 0), speed: 0, spread: 3, up: 9, scale: 0.6 }], t); } },
+  { s: 19.85, e: 20.69, env: "dusk", f(lt, t) { // "Und Knossi?" – Totale Straße, Autos, Knossi läuft mit Paketen
       sunFocus(-8, -10, 40); streetCrowd(t, -40, 20, 10, 2); knossi.place(-11.4, 0, -14 + lt * 2.2, 0); knossi.walk(t * 6.5, 0.8, { aRx: -1.3, aLx: -1.3 });
       parcel.visible = true; parcel.position.set(-11.4, 2.6, -14 + lt * 2.2 + 1.5); parcel.rotation.set(0, 0, 0);
-      camSpline(lt, 0.85, [V(9, 12, 18), V(6, 10, 12)], [V(-10, 3, -12), V(-10, 3.5, -11)], ease.sine, 50, 46); } },
-  { s: 20.6, e: 22.08, env: "day", f(lt, t) { // "Der König des Internets?" – Froschperspektive, Krone glänzt
-      sunFocus(-10, -8, 25); knossi.place(-11.4, 0, -10, Math.PI / 2 - 0.3); knossi.setFace("smug"); knossi.idle(t, { aLz: 0.5, aRz: -0.5, hx: -0.15 }); sparkle(t, 20.8, V(-11.4, 7.9, -10), 1.3, 8);
+      camSpline(lt, 0.84, [V(9, 12, 18), V(6, 10, 12)], [V(-10, 3, -12), V(-10, 3.5, -11)], ease.sine, 50, 46); } },
+  { s: 20.69, e: 22.17, env: "day", f(lt, t) { // "Der König des Internets?" – Froschperspektive, Krone glänzt
+      sunFocus(-10, -8, 25); knossi.place(-11.4, 0, -10, Math.PI / 2 - 0.3); knossi.setFace("smug"); knossi.idle(t, { aLz: 0.5, aRz: -0.5, hx: -0.15 }); sparkle(t, 20.89, V(-11.4, 7.9, -10), 1.3, 8);
       camSpline(lt, 1.48, [V(-7.8, 0.8, -8.2), V(-8.2, 0.7, -8.8)], [V(-11.4, 6.0, -10), V(-11.4, 7.0, -10)], ease.sine, 54, 50); } },
-  { s: 22.08, e: 23.48, env: "day", f(lt, t) { // "Ist jetzt Postbote." – seitliche Kamerafahrt mitlaufend
+  { s: 22.17, e: 23.57, env: "day", f(lt, t) { // "Ist jetzt Postbote." – seitliche Kamerafahrt mitlaufend
       sunFocus(-8, -8, 30); const z = -14 + lt * 3.0; knossi.place(-11.0, 0, z, 0); knossi.setFace("grin"); knossi.walk(t * 6.5, 0.9, { aRx: -1.3, aLx: -1.3 });
       parcel.visible = true; parcel.position.set(-11.0, 2.55, z + 1.55); parcel.rotation.set(0, 0, 0); streetCrowd(t, -30, 10, 6, 10);
       camSpline(lt, 1.4, [V(-1.5, 5.4, z - 2.0), V(-1.5, 5.4, z + 0.2)], [V(-11.0, 4.4, z), V(-11.0, 4.4, z + 1.2)], ease.lin, 50, 50); } },
-  { s: 23.48, e: 24.52, env: "day", f(lt, t) { // "Er bringt Pakete." – hohe Schräge: Paket vor die Tür
+  { s: 23.57, e: 24.61, env: "day", f(lt, t) { // "Er bringt Pakete." – hohe Schräge: Paket vor die Tür
       sunFocus(-12, -5, 25); knossi.place(-12.4, 0, -6.6, -Math.PI / 2); knossi.setFace("grin"); const d = ease.out(clamp(lt / 0.6)); knossi.pose({ aRx: lerp(-1.3, -0.9, d), aLx: lerp(-1.3, -0.9, d), bx: lerp(0, 0.35, d) });
       parcel.visible = true; parcel.position.set(lerp(-14.0, -14.2, d), lerp(2.3, 0.05, d), -6.6); parcel.rotation.set(0, Math.PI / 2, 0);
       camSpline(lt, 1.04, [V(-4.5, 11, -1.5), V(-5.5, 10, -2.5)], [V(-13.2, 1.5, -6.4)], ease.sine, 50, 46); } },
-  { s: 24.52, e: 27.08, env: "day", f(lt, t) { // "Und in jedem Paket ist... Scheiße." – Oma öffnet, Kot mit Fliegen
+  { s: 24.61, e: 26.95, env: "day", f(lt, t) { // "Und in jedem Paket ist... Scheiße." – Oma öffnet, Kot mit Fliegen
       sunFocus(-12, -5, 20); oma.place(-14.6, 0, -4.6, Math.PI / 2 - 0.2); oma.setFace(lt > 1.65 ? "shock" : "neutral"); oma.pose({ aLx: -0.9, aRx: -0.9, bx: 0.3, hx: 0.35 });
       parcel.visible = true; parcel.position.set(-13.2, 0.05, -5.2); parcel.rotation.set(0, Math.PI / 2, 0); const op = ease.back(clamp((lt - 0.6) / 0.4)); flapA.rotation.x = op * 2.2; flapB.rotation.x = -op * 2.2;
       const pu = ease.back(clamp((lt - 1.6) / 0.35)); poop.visible = lt > 1.55; poop.position.set(-13.2, 0.4 + pu * 0.9, -5.2); poop.scale.setScalar(0.4 + pu * 0.6); poop.rotation.y = -Math.PI / 2 + Math.sin(t * 3) * 0.1;
       flies.forEach((f, i) => { f.visible = lt > 1.7; const a = t * (5 + i) + i * 1.3; f.position.set(-13.2 + Math.cos(a) * 0.9, 2.0 + Math.sin(t * 7 + i) * 0.35, -5.2 + Math.sin(a) * 0.9); });
       stinks.forEach((s2, i) => { s2.visible = lt > 1.8; const k = ((t * 0.8 + i * 0.33) % 1); s2.position.set(-13.2 + (i - 1) * 0.5, 2.0 + k * 1.2, -5.2); s2.material.opacity = Math.sin(k * Math.PI); });
-      camSpline(lt, 2.56, [V(-8.6, 5.0, -1.2), V(-9.8, 4.0, -2.6)], [V(-13.4, 2.2, -5.0), V(-13.2, 1.5, -5.2)], ease.sine, 48, 42); } },
-  { s: 27.08, e: 29.2, env: "day", f(lt, t) { // "Beschwert sich jemand..." – seitlicher Two-Shot
+      camSpline(lt, 2.34, [V(-8.6, 5.0, -1.2), V(-9.8, 4.0, -2.6)], [V(-13.4, 2.2, -5.0), V(-13.2, 1.5, -5.2)], ease.sine, 48, 42); } },
+  { s: 26.95, e: 28.57, env: "day", f(lt, t) { // Pause zum Einblenden: Knossi ekelt sich und kotzt allmählich
+      sunFocus(-12, -5, 20); const turn = ease.io(clamp((lt - 0.35) / 0.35)); const ry = lerp(-Math.PI / 2 + 0.35, 0.45, turn); knossi.place(-10.6, 0, -4.4, ry); const bend = ease.io(clamp((lt - 0.7) / 0.3));
+      knossi.setFace(lt < 0.8 ? "disgust" : "puke"); knossi.pose({ aLx: -0.6, aRx: -0.6, aLz: 0.5, aRz: -0.5, bx: lerp(0, 0.22, bend), hx: lerp(0, 0.3, bend) + Math.sin(t * 22) * (lt < 0.7 ? 0.03 : 0) });
+      parcel.visible = true; parcel.position.set(-13.2, 0.05, -5.2); parcel.rotation.set(0, Math.PI / 2, 0); flapA.rotation.x = 2.2; flapB.rotation.x = -2.2; poop.visible = true; poop.position.set(-13.2, 1.3, -5.2); poop.scale.setScalar(1); poop.rotation.y = -Math.PI / 2;
+      flies.forEach((f, i) => { f.visible = true; const a = t * (5 + i) + i * 1.3; f.position.set(-13.2 + Math.cos(a) * 0.9, 2.0 + Math.sin(t * 7 + i) * 0.35, -5.2 + Math.sin(a) * 0.9); });
+      const hp = new THREE.Vector3(); knossi.face.getWorldPosition(hp); pukeAt(t, 27.8, V(hp.x + Math.sin(ry) * 0.5, hp.y - 0.5, hp.z + Math.cos(ry) * 0.5), V(Math.sin(ry) * 0.7, 0, Math.cos(ry) * 0.7));
+      camSpline(lt, 1.62, [V(-15.0, 6.0, 7.2), V(-14.6, 5.8, 6.4)], [V(-11.0, 3.6, -4.0), V(-10.8, 3.2, -3.8)], ease.sine, 50, 48); camera.position.add(shake(t, lt > 0.7 ? 0.04 : 0.015, 6)); } },
+  { s: 28.57, e: 30.79, env: "day", f(lt, t) { // "Beschwert sich jemand..." – seitlicher Two-Shot
       sunFocus(-12, -5, 20); oma.place(-14.4, 0, -4.4, Math.PI / 2); oma.setFace("angry"); oma.pose({ aRx: -2.4 + Math.sin(t * 12) * 0.3, aRz: -0.2, hy: Math.sin(t * 8) * 0.1 });
       knossi.place(-10.4, 0, -4.6, -Math.PI / 2); knossi.setFace("smug"); knossi.idle(t, { aLz: 0.2, aRz: -0.2 });
       parcel.visible = true; parcel.position.set(-12.4, 0.05, -5.6); parcel.rotation.set(0, Math.PI / 2, 0); flapA.rotation.x = 2.2; flapB.rotation.x = -2.2; poop.visible = true; poop.position.set(-12.4, 1.3, -5.6); poop.scale.setScalar(1); poop.rotation.y = 0;
-      camSpline(lt, 2.12, [V(-12.4, 4.2, 6.5), V(-12.4, 4.4, 5.0)], [V(-12.4, 3.6, -4.6)], ease.sine, 48, 44); } },
-  { s: 29.2, e: 30.6, env: "day", f(lt, t) { // "Alge!" – Knossi zeigt in die Kamera
+      camSpline(lt, 2.22, [V(-12.4, 4.2, 6.5), V(-12.4, 4.4, 5.0)], [V(-12.4, 3.6, -4.6)], ease.sine, 48, 44); } },
+  { s: 30.79, e: 32.07, env: "day", f(lt, t) { // "Alge!" – Knossi zeigt in die Kamera
       sunFocus(-12, -5, 20); knossi.place(-10.4, 0, -4.6, -Math.PI / 2 + 0.6); knossi.setFace("angry"); knossi.pose({ aRx: -1.55, aRz: 0.1, hx: 0.05, bx: 0.08 });
-      const k = ease.out(clamp(lt / 0.25)); camSpline(lt, 1.4, [V(-15.0, 6.4, -0.8), V(-14.4, 6.3, -1.4)], [V(-10.4, 5.8, -4.6)], ease.sine, lerp(48, 38, k)); camera.position.add(shake(t, 0.05, 8)); } },
-  { s: 30.6, e: 33.12, env: "vegas", f(lt, t) { // Blaue Stunde: Drohne über die Stadt, in der Ferne ein Leuchten
+      const k = ease.out(clamp(lt / 0.25)); camSpline(lt, 1.28, [V(-15.0, 6.4, -0.8), V(-14.4, 6.3, -1.4)], [V(-10.4, 5.8, -4.6)], ease.sine, lerp(48, 38, k)); camera.position.add(shake(t, 0.05, 8)); } },
+  { s: 32.07, e: 34.59, env: "vegas", f(lt, t) { // Blaue Stunde: Drohne über die Stadt, in der Ferne ein Leuchten
       sunFocus(40, -30, 50); vegas.visible = true; updateVegas(t, 1); towers.forEach((m) => (m.emissiveIntensity = 0.5));
       camSpline(lt, 2.52, [V(110, 85, -90), V(86, 62, -60), V(64, 48, -44)], [V(40, 10, -30), V(46, 22, -30), V(49, 26, -30)], ease.sine, 58, 54); } },
-  { s: 33.12, e: 34.65, env: "vegas", f(lt, t) { // "Lichter. Musik." – Neon geht an, Lauflichter
+  { s: 34.59, e: 36.12, env: "vegas", f(lt, t) { // "Lichter. Musik." – Neon geht an, Lauflichter
       sunFocus(46, -30, 30); vegas.visible = true; updateVegas(t, clamp((lt + 0.1) / 0.9)); towers.forEach((m) => (m.emissiveIntensity = 0.5));
       camSpline(lt, 1.53, [V(60, 22, -18), V(60, 24, -22)], [V(49.7, 34, -30), V(49.7, 36, -30)], ease.sine, 50, 46); } },
-  { s: 34.65, e: 36.42, env: "vegas", f(lt, t) { // "Ein riesiges Casino." – Froschperspektive, Monte & Knossi winzig davor
+  { s: 36.12, e: 37.94, env: "vegas", f(lt, t) { // "Ein riesiges Casino." – Froschperspektive, Monte & Knossi winzig davor
       sunFocus(52, -30, 40); vegas.visible = true; updateVegas(t, 1); towers.forEach((m) => (m.emissiveIntensity = 0.5));
       monte.place(56, 0, -31.5, Math.PI / 2 * -1 + Math.PI); monte.setFace("shock"); monte.idle(t, { hx: -0.4 }); knossi.place(56, 0, -28.5, Math.PI / 2); knossi.setFace("shock"); knossi.idle(t, { hx: -0.4 });
       monte.root.rotation.y = -Math.PI / 2; knossi.root.rotation.y = -Math.PI / 2;
-      camSpline(lt, 1.77, [V(66, 1.0, -36), V(65, 1.2, -34)], [V(50, 22, -30), V(50, 26, -30)], ease.sine, 64, 60); } },
-  { s: 36.42, e: 38.15, env: "vegas", f(lt, t) { // "Ka-Ching!" – Knossi nah, Lichter spiegeln sich
+      camSpline(lt, 1.82, [V(66, 1.0, -36), V(65, 1.2, -34)], [V(50, 22, -30), V(50, 26, -30)], ease.sine, 64, 60); } },
+  { s: 37.94, e: 39.2, env: "vegas", f(lt, t) { // "Ka-Ching!" – Knossi nah, Lichter spiegeln sich
       sunFocus(52, -30, 20); vegas.visible = true; updateVegas(t, 1);
       knossi.place(56, 0, -28.5, -Math.PI / 2); knossi.setFace("shout"); const up = ease.back(clamp(lt / 0.25)); knossi.pose({ aLz: lerp(0.1, 2.5, up), aRz: lerp(-0.1, -2.5, up), hx: -0.15 });
-      sparkle(t, 36.5, V(56, 8.0, -28.5), 1.6, 12); coinBurst([{ t0: 36.45, dur: 1.6, count: 40, seed: 9, o: V(56, 12, -28.5), dir: V(0, 0, 0), speed: 0, spread: 5, up: 1, scale: 0.7 }], t);
-      camSpline(lt, 1.73, [V(51.6, 5.4, -26.4), V(52.0, 5.6, -26.8)], [V(56, 6.0, -28.5)], ease.sine, 46, 40); camera.position.add(shake(t, 0.03, 4)); } },
-  { s: 38.15, e: 39.95, env: "vegas", f(lt, t) { // "Die beiden gingen sofort rein." – von hinten auf dem roten Teppich
+      sparkle(t, 38.01, V(56, 8.0, -28.5), 1.6, 12); coinBurst([{ t0: 37.97, dur: 1.6, count: 40, seed: 9, o: V(56, 12, -28.5), dir: V(0, 0, 0), speed: 0, spread: 5, up: 1, scale: 0.7 }], t);
+      camSpline(lt, 1.26, [V(51.6, 5.4, -26.4), V(52.0, 5.6, -26.8)], [V(56, 6.0, -28.5)], ease.sine, 46, 40); camera.position.add(shake(t, 0.03, 4)); } },
+  { s: 39.2, e: 40.98, env: "vegas", f(lt, t) { // "Die beiden gingen sofort rein." – von hinten auf dem roten Teppich
       sunFocus(52, -30, 20); vegas.visible = true; updateVegas(t, 1); const x = lerp(53.6, 50.4, lt / 1.8);
       monte.place(x, 0, -31.6, -Math.PI / 2); monte.setFace("happy"); monte.walk(t * 7, 1); knossi.place(x + 0.2, 0, -28.4, -Math.PI / 2); knossi.setFace("grin"); knossi.walk(t * 7 + 1.5, 1);
-      camSpline(lt, 1.8, [V(58.8, 8.5, -11.5), V(58.0, 8.0, -13.5)], [V(49, 6, -30), V(48.5, 6, -30)], ease.lin, 56, 54); } },
-  { s: 39.95, e: 42.9, env: "hall", f(lt, t) { // Halle: Orbit, Monte denkt an seine Niere
+      camSpline(lt, 1.78, [V(58.8, 8.5, -11.5), V(58.0, 8.0, -13.5)], [V(49, 6, -30), V(48.5, 6, -30)], ease.lin, 56, 54); } },
+  { s: 40.98, e: 43.98, env: "hall", f(lt, t) { // Halle: Orbit, Monte denkt an seine Niere
       updateHall(t); hallCrowd(t); const c = V(0, -200, 6);
       monte.place(c.x - 1.6, c.y, c.z, 0.3); monte.setFace(lt > 1.4 ? "sly" : "shock"); monte.idle(t, { aRx: lt > 1.4 ? -2.3 : 0, aRz: -0.3, hx: -0.15 });
       knossi.place(c.x + 1.8, c.y, c.z - 0.4, -0.3); knossi.setFace("happy"); knossi.idle(t, { aLz: 2.4, aRz: -2.4 });
       thought.visible = lt > 1.45; const tb = ease.back(clamp((lt - 1.45) / 0.3)); thought.position.set(c.x - 1.6, c.y + 9.5, c.z + 0.6); thought.scale.set(4.2 * tb, 3.5 * tb, 1);
       const a = -0.5 + lt * 0.28; camera.position.set(c.x + Math.sin(a) * 11, c.y + 6.0 + lt * 0.4, c.z + Math.cos(a) * 11); camera.up.set(0, 1, 0); camera.lookAt(c.x, c.y + 6.2, c.z); camera.fov = 56; camera.updateProjectionMatrix(); } },
-  { s: 42.9, e: 44.85, env: "hall", f(lt, t) { // "Rein in die Olga!" – Nah im Casino
+  { s: 43.98, e: 45.7, env: "hall", f(lt, t) { // "Rein in die Olga!" – Nah im Casino
       updateHall(t); hallCrowd(t); const c = V(0, -200, 6);
       monte.place(c.x - 1.6, c.y, c.z, 0.2); monte.setFace("shout"); monte.pose({ aRx: -2.7, aRz: -0.3, aLz: 0.3, hx: -0.1 + Math.sin(t * 10) * 0.03 });
-      coinBurst([{ t0: 43.5, dur: 1.4, count: 50, seed: 11, o: V(c.x - 1.6, c.y + 13, c.z), dir: V(0, 0, 0), speed: 0, spread: 6, up: 1, scale: 0.7 }], t);
+      coinBurst([{ t0: 44.71, dur: 1.4, count: 50, seed: 11, o: V(c.x - 1.6, c.y + 13, c.z), dir: V(0, 0, 0), speed: 0, spread: 6, up: 1, scale: 0.7 }], t);
       const punch = lt > 0.65 ? ease.out(clamp((lt - 0.65) / 0.18)) : 0;
-      camSpline(lt, 1.95, [V(c.x - 0.2, c.y + 5.0, c.z + 5.6), V(c.x - 0.6, c.y + 5.0, c.z + 5.0)], [V(c.x - 1.6, c.y + 5.2, c.z)], ease.sine, lerp(48, 36, punch)); camera.position.add(shake(t, 0.04 + punch * 0.05, 2)); } },
-  { s: 44.85, e: 52.5, env: "hall", f(lt, t) { // Vierte Wand: beide schauen in die Kamera
+      camSpline(lt, 1.72, [V(c.x - 0.2, c.y + 5.0, c.z + 5.6), V(c.x - 0.6, c.y + 5.0, c.z + 5.0)], [V(c.x - 1.6, c.y + 5.2, c.z)], ease.sine, lerp(48, 36, punch)); camera.position.add(shake(t, 0.04 + punch * 0.05, 2)); } },
+  { s: 45.7, e: 53.5, env: "hall", f(lt, t) { // Vierte Wand: beide schauen in die Kamera
       updateHall(t); hallCrowd(t); const c = V(0, -200, 6);
       monte.place(c.x - 1.7, c.y, c.z, 0.12); monte.setFace(lt > 0.5 ? "smug" : "neutral"); monte.idle(t, { aRx: lt > 0.4 && lt < 2.6 ? -1.55 : -0.1, aRz: lt > 0.4 && lt < 2.6 ? 0.15 : -0.05 });
       knossi.place(c.x + 1.9, c.y, c.z, -0.12); knossi.setFace(lt > 1.4 ? "sly" : "grin"); knossi.idle(t, { aLz: lt > 1.3 ? 0.9 : 0.1, aRz: lt > 1.3 ? -0.9 : -0.1, hz: lt > 1.3 ? 0.15 : 0 });
-      camSpline(lt, 7.65, [V(c.x, c.y + 5.8, c.z + 13.5), V(c.x, c.y + 5.6, c.z + 10.5)], [V(c.x, c.y + 5.0, c.z)], ease.sine, 50, 44); camera.position.add(shake(t, 0.01, 7)); } },
+      camSpline(lt, 7.8, [V(c.x, c.y + 5.8, c.z + 13.5), V(c.x, c.y + 5.6, c.z + 10.5)], [V(c.x, c.y + 5.0, c.z)], ease.sine, 50, 44); camera.position.add(shake(t, 0.01, 7)); } },
 ];
 
 // ---------- renderAt ----------
@@ -512,7 +530,10 @@ function renderAt(t) {
   setEnv(shot.env); coinBurst([], t);
   clouds.forEach((c) => { const u = c.userData; c.position.set(((u.x + t * 3 + 400) % 800) - 400, u.y, u.z); c.visible = shot.env === "day"; });
   updateBirds(t); updateCars(t); updatePigeons(t); birds.forEach((b) => (b.visible = shot.env === "day")); pigeons.forEach((p) => (p.visible = shot.env === "day"));
+  pukeAt(-99, 0, V(0, 0, 0), V(0, 0, 0));
   shot.f(lt, t);
+  const talk = WORDS.find((w) => w.silent && t >= w.s - 0.05 && t < w.e + 0.05);
+  if (talk) { const who = talk.who === "M" ? monte : knossi; const open = Math.floor(t * 11) % 2 === 0; const CL = { shout: "grin", angry: "angryC", happy: "smug", grin: "smug", sly: "smug" }; if (who.root.visible) { if (!CL[who.expr]) who.setFace("shout"); if (!open) who.setFace(CL[who.expr] || "grin"); } }
   for (const a of actors) if (a.root.visible) a.applyFace(t);
   composer.render();
 }
