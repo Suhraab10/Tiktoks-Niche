@@ -1,0 +1,32 @@
+<template>
+  <style>
+    #root { position: absolute; inset: 0; pointer-events: none; }
+    #hud { position: absolute; left: 130px; top: 300px; width: 640px; padding: 14px 20px 16px; border-radius: 18px; background: rgba(4,8,20,.42); }
+    #hud-status { font-family: "Inter", sans-serif; font-weight: 700; font-size: 27px; letter-spacing: 3px; color: #e8f0ff; text-shadow: 0 2px 8px rgba(0,0,0,.9); }
+    #hud-timer { margin-top: 4px; font-family: "JetBrains Mono", monospace; font-weight: 700; font-size: 92px; line-height: 1; color: #ffffff; text-shadow: 0 0 18px rgba(140,190,255,.7), 0 3px 10px rgba(0,0,0,.9); }
+    #hud-sub { margin-top: 12px; font-family: "Inter", sans-serif; font-weight: 600; font-size: 24px; letter-spacing: 2px; color: #9fd0ff; text-shadow: 0 2px 8px rgba(0,0,0,.95); }
+    #hud-slow { margin-top: 8px; font-family: "JetBrains Mono", monospace; font-size: 20px; letter-spacing: 2px; color: #ffb36b; text-shadow: 0 2px 8px rgba(0,0,0,.95); }
+  </style>
+  <div id="root" data-composition-id="hud" data-width="1080" data-height="1920">
+    <div id="hud" class="clip" data-start="0" data-duration="56.30" data-track-index="0">
+      <div id="hud-status"></div><div id="hud-timer"></div><div id="hud-sub"></div><div id="hud-slow"></div>
+    </div>
+  </div>
+  <script>
+    // Countdown als reine Funktion der Zeit (deterministisch beim Seeken)
+    const PH = [[0, 7.4, "SAUERSTOFF VERSCHWINDET IN", "21 % DER LUFT SIND SAUERSTOFF", 7.4, 0.0, ""], [7.4, 23.7, "SAUERSTOFF KEHRT ZURÜCK IN", "LUFTDRUCK FÄLLT UM ~21 % • KEIN FEUER", 5.0, 4.0, "ZEIT VERLANGSAMT ~8×"], [23.7, 33.0, "SAUERSTOFF KEHRT ZURÜCK IN", "BETON & GLAS VERLIEREN IHRE BINDUNG", 3.999, 3.0, "ZEIT VERLANGSAMT ~8×"], [33.0, 39.7, "SAUERSTOFF KEHRT ZURÜCK IN", "H₂O OHNE O = WASSERSTOFFGAS", 2.999, 2.0, "ZEIT VERLANGSAMT ~8×"], [39.7, 46.0, "SAUERSTOFF KEHRT ZURÜCK IN", "KÖRPERMASSE: ~65 % SAUERSTOFF", 1.999, 0.0, "ZEIT VERLANGSAMT ~8×"], [46.0, 56.300000000000004, "SAUERSTOFF ZURÜCK", "NACH 5 SEKUNDEN OHNE SAUERSTOFF", null, null, ""]];
+    const el = (id) => document.getElementById(id);
+    function fmt(v) { v = Math.max(0, v); const s = Math.floor(v), ms = Math.floor((v - s) * 1000 + 1e-6); return "0:" + String(s).padStart(2, "0") + "." + String(ms).padStart(3, "0"); }
+    function draw(t) {
+      const p = PH.find((q) => t >= q[0] && t < q[1]) || PH[PH.length - 1];
+      el("hud-status").textContent = p[2]; el("hud-sub").textContent = p[3]; el("hud-slow").textContent = p[6];
+      el("hud-timer").textContent = p[4] === null ? "" : fmt(p[4] + (p[5] - p[4]) * Math.min(1, (t - p[0]) / (p[1] - p[0])));
+    }
+    const proxy = { t: 0 };
+    const tl = gsap.timeline({ paused: true });
+    tl.fromTo(proxy, { t: 0 }, { t: 56.60, duration: 56.60, ease: "none", onUpdate: () => draw(proxy.t) }, 0);
+    tl.fromTo("#hud", { opacity: 0 }, { opacity: 1, duration: 0.4 }, 0);
+    draw(0);
+    window.__timelines["hud"] = tl;
+  </script>
+</template>
