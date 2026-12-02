@@ -9,7 +9,8 @@ import re, sys, json, math, subprocess, statistics, os, tempfile
 
 ZIEL = -24.0
 src_video, out_video = sys.argv[1], sys.argv[2]
-ABSTAND = float(sys.argv[3]) if len(sys.argv) > 3 else 12.0
+ABSTAND = float(sys.argv[3]) if len(sys.argv) > 3 else 16.0  # Feedback: 12 dB war noch zu laut
+SPITZE = 6.0  # kein Effekt-Knall (400 ms) darf lauter sein als Stimme − SPITZE dB
 idx = open("index.html").read()
 clips = []
 for tag in re.findall(r"<audio [^>]*></audio>", idx):
@@ -54,6 +55,12 @@ for w in W[1:]:
 wins.append((cur[0]["s"], cur[-1]["e"]))
 gaps = [lufs(vo, a, max(0.5, b - a)) - lufs(bo, a, max(0.5, b - a)) for a, b in wins if b - a > 0.6]
 gain = statistics.median(gaps) - ABSTAND
+def momentary(f):
+    err = subprocess.run(["ffmpeg", "-nostats", "-i", f, "-af", "ebur128=framelog=verbose", "-f", "null", "-"], capture_output=True, text=True).stderr
+    return [float(x) for x in re.findall(r"M:\s*(-?[\d.]+)", err)]
+mb = sorted(momentary(bo)); spitze_bo = mb[int(len(mb) * 0.99)] if mb else -70
+voice_i = lufs(vo); extra = min(0.0, (voice_i - SPITZE) - (spitze_bo + gain))
+print(f"Effekt-Spitzen (99 %) {spitze_bo + gain:.1f} LUFS vs. Stimme {voice_i:.1f} LUFS → zusätzlich {extra:+.1f} dB"); gain += extra
 print(f"Median-Abstand vorher {statistics.median(gaps):.1f} dB → Hintergrund {gain:+.1f} dB")
 # 2) Endmix
 inputs, g = build(gain)

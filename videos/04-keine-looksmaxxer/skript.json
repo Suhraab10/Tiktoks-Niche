@@ -1,17 +1,81 @@
 [
- {"who":"N","text":"Was wäre, wenn es keine Looksmaxxer gäbe?","pause_after":0.35},
- {"who":"N","text":"Stell dir vor, du wachst eines Morgens auf … und plötzlich gibt es keine Looksmaxxer mehr.","pause_after":0.3},
- {"who":"N","text":"Keine Jawline-Checks, kein Mewing, und niemand, der dich wegen deiner Knochenstruktur bewertet.","pause_after":0.45},
- {"who":"N","text":"Die Menschen gehen wieder ganz normal auf die Straße. Niemand zieht mehr sein Handy raus, um sein Side Profile zu überprüfen.","pause_after":0.3},
- {"who":"N","text":"Und plötzlich können Männer wieder lachen, ohne dabei ihre Jawline anzuspannen.","pause_after":0.5},
- {"who":"N","text":"Doch einer hat es besonders schwer getroffen … Bramal.","pause_after":0.6},
- {"who":"N","text":"Er steht vor dem Spiegel. Kein Mewing mehr. Keine Looks-Ratings. Keine Mogger-Vergleiche. Er schaut sich an und flüstert:","pause_after":0.25},
- {"who":"B","text":"Chat … bin ich cooked?","silent":true,"pause_after":0.4},
- {"who":"N","text":"Und Enzo? Enzo versucht verzweifelt, die alte Welt wiederherzustellen. Er läuft durch die Stadt und sucht jemanden, der noch weiß, was Hunter Eyes sind.","pause_after":0.25},
- {"who":"E","text":"Bruder, wo sind die Claviculars? Wo sind die Mogger? Wo ist mein Pre-Workout?","silent":true,"pause_after":0.4},
- {"who":"N","text":"Doch das Schlimmste passiert erst am nächsten Morgen. Die Jugendlichen gehen wieder normal zum Friseur. Niemand fragt mehr nach einem Low Taper Fade.","pause_after":0.3},
- {"who":"N","text":"Niemand kennt mehr den Begriff PSL-Rating. Und zum ersten Mal seit Jahren wird ein Junge nicht mehr gefragt, ob er Looksmaxxing betreibt.","pause_after":0.55},
- {"who":"N","text":"Doch tief im Internet gibt es noch Hoffnung. Ein letzter Looksmaxxer sitzt in seinem Zimmer. Er öffnet TikTok, schaut in die Kamera und sagt die Worte, die alles verändern sollten …","pause_after":0.35},
- {"who":"L","text":"Gentlemen … we are so back.","pause_after":0.9},
- {"who":"N","text":"Und genau in diesem Moment … begann alles von vorne.","pause_after":0.1}
+ {
+  "who": "N",
+  "text": "Was wäre, wenn es keine Looksmaxxer gäbe?",
+  "pause_after": 0.35
+ },
+ {
+  "who": "N",
+  "text": "Stell dir vor, du wachst eines Morgens auf … und plötzlich gibt es keine Looksmaxxer mehr.",
+  "pause_after": 0.3
+ },
+ {
+  "who": "N",
+  "text": "Keine Jawline-Checks, kein Mewing, und niemand, der dich wegen deiner Knochenstruktur bewertet.",
+  "pause_after": 0.45
+ },
+ {
+  "who": "N",
+  "text": "Die Menschen gehen wieder ganz normal auf die Straße. Niemand zieht mehr sein Handy raus, um sein Side Profile zu überprüfen.",
+  "pause_after": 0.3,
+  "drop": true
+ },
+ {
+  "who": "N",
+  "text": "Und plötzlich können Männer wieder lachen, ohne dabei ihre Jawline anzuspannen.",
+  "pause_after": 0.5,
+  "drop": true
+ },
+ {
+  "who": "N",
+  "text": "Doch einer hat es besonders schwer getroffen … Bramal.",
+  "pause_after": 0.6
+ },
+ {
+  "who": "N",
+  "text": "Er steht vor dem Spiegel. Kein Mewing mehr. Keine Looks-Ratings. Keine Mogger-Vergleiche. Er schaut sich an und flüstert:",
+  "pause_after": 0.25
+ },
+ {
+  "who": "B",
+  "text": "Chat … bin ich cooked?",
+  "silent": true,
+  "pause_after": 0.4
+ },
+ {
+  "who": "N",
+  "text": "Und Enzo? Enzo versucht verzweifelt, die alte Welt wiederherzustellen. Er läuft durch die Stadt und sucht jemanden, der noch weiß, was Hunter Eyes sind.",
+  "pause_after": 0.25
+ },
+ {
+  "who": "E",
+  "text": "Bruder, wo sind die Claviculars? Wo sind die Mogger? Wo ist mein Pre-Workout?",
+  "silent": true,
+  "pause_after": 0.4
+ },
+ {
+  "who": "N",
+  "text": "Doch das Schlimmste passiert erst am nächsten Morgen. Die Jugendlichen gehen wieder normal zum Friseur. Niemand fragt mehr nach einem Low Taper Fade.",
+  "pause_after": 0.3
+ },
+ {
+  "who": "N",
+  "text": "Niemand kennt mehr den Begriff PSL-Rating. Und zum ersten Mal seit Jahren wird ein Junge nicht mehr gefragt, ob er Looksmaxxing betreibt.",
+  "pause_after": 0.55
+ },
+ {
+  "who": "N",
+  "text": "Doch tief im Internet gibt es noch Hoffnung. Ein letzter Looksmaxxer sitzt in seinem Zimmer. Er öffnet TikTok, schaut in die Kamera und sagt die Worte, die alles verändern sollten …",
+  "pause_after": 0.35
+ },
+ {
+  "who": "L",
+  "text": "Gentlemen … we are so back.",
+  "pause_after": 0.9
+ },
+ {
+  "who": "N",
+  "text": "Und genau in diesem Moment … begann alles von vorne.",
+  "pause_after": 0.1
+ }
 ]

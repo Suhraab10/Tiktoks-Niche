@@ -51,7 +51,7 @@ function setEnv(k) { if (curEnv === k) return; curEnv = k; const e = ENV[k]; sky
 const composer = new EffectComposer(renderer); composer.setPixelRatio(1); composer.setSize(W, H);
 composer.addPass(new RenderPass(scene, camera));
 const bloom = new UnrealBloomPass(new THREE.Vector2(W / 2, H / 2), 0.35, 0.6, 0.85); composer.addPass(bloom);
-const grade = new ShaderPass({ uniforms: { tDiffuse: { value: null }, vig: { value: 0.42 }, dark: { value: 0 }, warm: { value: 0.06 }, grain: { value: 0.035 }, time: { value: 0 } },
+const grade = new ShaderPass({ uniforms: { tDiffuse: { value: null }, vig: { value: 0.42 }, dark: { value: 0 }, warm: { value: 0.06 }, grain: { value: 0.012 }, time: { value: 0 } },
   vertexShader: "varying vec2 vUv; void main(){ vUv=uv; gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.); }",
   fragmentShader: `uniform sampler2D tDiffuse; uniform float vig; uniform float dark; uniform float warm; uniform float grain; uniform float time; varying vec2 vUv;
     float h(vec2 p){ return fract(sin(dot(p, vec2(12.9898,78.233)) + time*37.1) * 43758.5453); }
@@ -71,16 +71,16 @@ function plane(w, d, m, x, y, z) { const p = new THREE.Mesh(new THREE.PlaneGeome
 function noiseTex(base, var1, n = 6000, size = 256, rep = [1, 1]) { return canvasTex(size, size, (c) => { c.fillStyle = base; c.fillRect(0, 0, size, size); const r = mulberry32(size + n); for (let i = 0; i < n; i++) { c.fillStyle = var1[Math.floor(r() * var1.length)]; c.globalAlpha = 0.15 + r() * 0.3; c.fillRect(r() * size, r() * size, 1 + r() * 3, 1 + r() * 3); } c.globalAlpha = 1; }, rep); }
 const asphalt = new THREE.MeshStandardMaterial({ map: noiseTex("#3c3e44", ["#2c2e33", "#4a4c52", "#55575c"], 9000, 256, [8, 60]), roughness: 0.92 });
 const pavement = new THREE.MeshStandardMaterial({ map: canvasTex(256, 256, (c) => { c.fillStyle = "#b9b2a8"; c.fillRect(0, 0, 256, 256); c.strokeStyle = "#8f887e"; c.lineWidth = 3; for (let i = 0; i <= 256; i += 64) { c.beginPath(); c.moveTo(i, 0); c.lineTo(i, 256); c.stroke(); c.beginPath(); c.moveTo(0, i); c.lineTo(256, i); c.stroke(); } }, [3, 60]), roughness: 0.85 });
-const winTexDay = canvasTex(256, 512, (c) => { c.fillStyle = "#8c8478"; c.fillRect(0, 0, 256, 512); const r = mulberry32(7); for (let y = 0; y < 16; y++) for (let x = 0; x < 6; x++) { const lit = r() > 0.7; c.fillStyle = lit ? "#ffd89a" : r() > 0.5 ? "#2b3f5c" : "#3a5272"; c.fillRect(10 + x * 41, 10 + y * 31, 32, 22); c.fillStyle = "rgba(255,255,255,.18)"; c.fillRect(10 + x * 41, 10 + y * 31, 32, 4); } });
+const winTexDay = canvasTex(256, 512, (c) => { c.fillStyle = "#f4f2ee"; c.fillRect(0, 0, 256, 512); const r = mulberry32(7); for (let y = 0; y < 16; y++) for (let x = 0; x < 6; x++) { const lit = r() > 0.7; c.fillStyle = lit ? "#ffd89a" : r() > 0.5 ? "#2b3f5c" : "#3a5272"; c.fillRect(10 + x * 41, 10 + y * 31, 32, 22); c.fillStyle = "rgba(255,255,255,.18)"; c.fillRect(10 + x * 41, 10 + y * 31, 32, 4); } });
 winTexDay.wrapS = winTexDay.wrapT = THREE.RepeatWrapping;
 const winEm = canvasTex(256, 512, (c) => { c.fillStyle = "#000"; c.fillRect(0, 0, 256, 512); const r = mulberry32(7); for (let y = 0; y < 16; y++) for (let x = 0; x < 6; x++) { const lit = r() > 0.7; r(); c.fillStyle = lit ? "#ffcf80" : "#000"; c.fillRect(10 + x * 41, 10 + y * 31, 32, 22); } });
 winEm.wrapS = winEm.wrapT = THREE.RepeatWrapping;
 const winMat = new THREE.MeshStandardMaterial({ map: winTexDay, emissiveMap: winEm, emissive: "#ffffff", emissiveIntensity: 0.12, roughness: 0.5, metalness: 0.2 });
 const FACADE = ["#8c8478", "#a89a86", "#6f7680", "#b9a48c", "#5d6670", "#9aa3ad", "#7d6a5a"];
-function tower(x, z, w, d, h, seed) { const r = mulberry32(seed); const mats = []; const tint = new THREE.Color(FACADE[Math.floor(r() * FACADE.length)]);
+function tower(x, z, w, d, h, seed) { const r = mulberry32(seed); const mats = []; const tint = new THREE.Color().setHSL((seed * 0.6180339 + r() * 0.08) % 1, 0.5 + r() * 0.2, 0.55 + r() * 0.1, THREE.SRGBColorSpace); r(); // bunt: jedes Haus eigener Farbton
   const m = winMat.clone(); m.color = tint; const map = winTexDay.clone(); map.needsUpdate = true; map.repeat.set(Math.max(1, Math.round(w / 9)), Math.max(1, Math.round(h / 18))); m.map = map; const em = winEm.clone(); em.needsUpdate = true; em.repeat.copy(map.repeat); m.emissiveMap = em; towerMats.push(m);
   const b = box(w, h, d, m); b.position.set(x, h / 2, z); scene.add(b);
-  if (r() > 0.5) { const top = box(w * 0.7, 4 + r() * 8, d * 0.7, M("#6f6a64")); top.position.set(x, h + 2, z); scene.add(top); }
+  if (r() > 0.5) { const top = box(w * 0.7, 4 + r() * 8, d * 0.7, M("#" + new THREE.Color().copy(tint).multiplyScalar(0.75).getHexString())); top.position.set(x, h + 2, z); scene.add(top); }
   if (r() > 0.6) scene.add(mesh(new THREE.CylinderGeometry(0.3, 0.15, 12, 8), M("#999"), x, h + 8, z));
   return b; }
 const towerMats = [];
@@ -290,18 +290,8 @@ shot(T.vorhang, T.keine, "innen", (lt, t, d) => { // Vorhang auf, Licht flutet r
   const o = ease.io(clamp(lt / 0.8)); curtL.position.x = 1.2 - o * 1.4; curtR.position.x = 5.2 + o * 1.4; morningLight.intensity = 30 + o * 220;
   du.place(bed.position.x + 3.2, IY, -3.8, Math.PI); du.idle(t, { aLx: -1.5 + o, aRx: -1.5 + o, aLz: 0.6, aRz: -0.6 }); du.face("smile", 0, t);
   camSpline(lt, d, [R0(bed, -1, 5.6, 2.5), R0(bed, 0, 5.2, 1.5)], [R0(bed, 3.2, 4, -5.9)], ease.sine, 52, 50); });
-shot(T.keine, T.strasse, "morgen", (lt, t, d) => { // Kran-Fahrt runter in die Straße (Begriffe werden durchgestrichen)
+shot(T.keine, T.doch, "morgen", (lt, t, d) => { // Kran-Fahrt runter in die Straße (Begriffe werden durchgestrichen)
   sunFocus(0, 0, -30, 50); streetLife(t); camSpline(lt, d, [V(5, 45, 30), V(3, 18, 10), V(2, 6, -2)], [V(0, 10, -60), V(0, 3, -40), V(0, 3, -30)], ease.sine, 54, 50); });
-shot(T.strasse, T.handy, "morgen", (lt, t, d) => { // Leute gehen normal: Tracking auf dem Gehweg
-  sunFocus(10, 0, -20, 35); streetLife(t); camSpline(lt, d, [V(5.2, 3.8, -30 + lt * 2.2), V(5.4, 3.9, -26 + lt * 2.2)], [V(11.2, 3.2, -44 + lt * 2.2)], ease.lin, 52, 52); });
-shot(T.handy, T.lachen, "morgen", (lt, t, d) => { // Handy weg in die Tasche, lächeln
-  sunFocus(10, 0, -12, 20); const c = crowd[2]; streetLife(t, 18, [2]); c.place(11.4, 0.15, -12, -0.4); const k = ease.io(clamp((lt - 0.6) / 0.6));
-  c.idle(t, { aRx: lerp(-1.7, -0.15, k), eR: lerp(-1.6, -0.2, k), aRz: lerp(-0.2, -0.25, k), hx: lerp(0.35, 0, k) }); c.face(lt > 1.2 ? "smile" : "neutral", 0, t);
-  camSpline(lt, d, [V(9.6, 6.5, -7.6), V(10.0, 6.3, -8.4)], [V(11.4, 5.6, -12)], ease.sine, 40, 36); });
-shot(T.lachen, T.doch, "morgen", (lt, t, d) => { // Männer lachen am Café-Tisch
-  sunFocus(12, 0, -8, 18); streetLife(t, 12, [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11].filter((i) => walkers[i].x > 0)); const tbl = [12, 0.15, -8]; cafeTable.visible = true;
-  [[13.2, -6.6, 2.6], [10.6, -6.8, -2.5], [12, -10, 0]].forEach(([x, z, ry], i) => { const c = crowd[13 + i]; c.place(x, tbl[1], z, ry); c.sit(t, { sx: -0.25 + Math.sin(t * 8 + i) * 0.08, hx: -0.3 + Math.sin(t * 9 + i) * 0.06, aLx: -0.7, aRx: -0.7 }); c.face("laugh", 0, t + i); });
-  camSpline(lt, d, [V(8.6, 7.6, -1.6), V(9.0, 7.2, -2.4)], [V(12, 3.6, -8.2)], ease.sine, 48, 44); });
 shot(T.doch, T.bramal, "morgen", (lt, t, d) => { // Drohne zieht hoch zu einem Fenster – „Doch einer …“
   sunFocus(-20, 30, -40, 40); streetLife(t); camSpline(lt, d, [V(0, 6, 10), V(-4, 22, -10), V(-12, 34, -36)], [V(0, 8, -40), V(-14, 30, -46), V(-15, 34, -46)], ease.io, 52, 44); grade.uniforms.dark.value = clamp((lt - d + 0.4) / 0.4); });
 shot(T.bramal, T.chat, "innen", (lt, t, d) => { // Bramal vor dem Spiegel

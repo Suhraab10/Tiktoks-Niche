@@ -8,6 +8,7 @@ os.makedirs("assets/voice/tmp", exist_ok=True)
 parts, words, t = [], [], 0.0
 SIL = {"Chat … bin ich cooked?": 1.7, "Bruder, wo sind die Claviculars? Wo sind die Mogger? Wo ist mein Pre-Workout?": 3.8}
 for i, seg in enumerate(S):
+    if seg.get("drop"): continue  # Szene rausgeschnitten
     if seg.get("silent"):
         d = SIL.get(seg["text"], 1.0); toks = seg["text"].split(); out = f"assets/voice/tmp/p{i:02d}.wav"
         subprocess.run(["ffmpeg", "-v", "error", "-y", "-f", "lavfi", "-i", "anullsrc=r=44100:cl=mono", "-t", str(d), out], check=True)

@@ -147,7 +147,9 @@ Vorlage: `videos/02-monte-knossi/` (größere Stadt, Spline-Kamera `camSpline`, 
 1. **Einstieg immer von oben:** Shot 1 = Luftaufnahme über die Stadt (schräg, Skyline am Horizont), dann Sturzflug hinein. Die Hauptfigur erscheint erst danach, aber **innerhalb der ersten 5 Sekunden**. Nie direkt auf der Figur starten.
 2. **Welt mit Leben:** Hochhaus-Skyline im Hintergrund, Wolken, Vogelschwärme, Tauben, fahrende Autos, Passanten; kräftiges Sonnenlicht mit Schatten + Umgebungslicht (RoomEnvironment).
 3. **Kein Clipping:** Nichts darf durch etwas anderes gehen (Hände durch Glas, Köpfe ineinander, Kamera in Wänden/Bäumen/Hügeln). Interieurs weit weg bzw. unter die Erde legen (y = -200), damit Horizont-Hügel nicht hineinragen. Jeden Shot im Kontaktbogen prüfen.
-4. **Untertitel weiß.**
+4. **Untertitel (ab Video 04 v2): ohne Hintergrundbox**, mittig knapp unter der Bildmitte (`top 1040px`, Höhe 260), fette Schrift (Lilita One 82 px) **weiß** mit dicker schwarzer Kontur + Schatten, Häppchen à max. 4 Wörter, Wort-für-Wort-Pop. **Satzende-Wörter und Schlüsselbegriffe gelb** (`#ffe11a`). **Sparsam passende Symbole** (Emoji, Noto Color Emoji lokal in `assets/fonts`) über dem Untertitel an Schlüsselwörtern, max. ~1 pro 6 s, jedes nur einmal (z. B. 🗿 Looksmaxxer, 🦴 Knochenstruktur, 🪞 Spiegel, 💀 cooked, 👀 Hunter Eyes, 💈 Friseur, 📊 Rating, 📱 TikTok, 🔥 „we are so back“). Sprecher-Label bei Zitaten klein in Rot darüber. Vorlage: `videos/04-keine-looksmaxxer/tools/build_overlays.py`.
+13. **Bunte Stadt:** Hochhäuser **alle unterschiedlich und bunt** (kein Grau/Braun): Fassadentextur hell (`#f4f2ee`), Tönung pro Haus `setHSL(seed·0,618 mod 1, 0,5–0,7, 0,55–0,65)`.
+14. **Direkt zur Sache:** Keine Füll-Szenen („Leute gehen wieder normal auf die Straße …“) – nach der Prämisse sofort zur ersten bekannten Figur. Szenen streicht man über `"drop": true` in `skript.json`.
 5. **Großes Finale statt kleinem Gag:** z. B. ein riesiges Las-Vegas-Casino (Neon, Lauflichter, Scheinwerfer) + Halle voller Automaten, Figuren gehen gemeinsam hinein.
 6. **Ende mit Frage an die Zuschauer (vierte Wand):** Figuren schauen in die Kamera, Erzähler stellt eine offene Frage („Welcher Streamer wäre noch arbeitslos, wenn …?“) + Karte „Schreib's in die Kommentare!“ → Kommentare = Reichweite.
 7. **Insider der Community** einbauen (z. B. Knossi als Postbote mit „Scheiß“-Paketen, „Alge!“, „Ka-Ching!“, Monte: „Rein in die Olga!“).
@@ -160,8 +162,10 @@ Vorlage: `videos/02-monte-knossi/` (größere Stadt, Spline-Kamera `camSpline`, 
 
 ## Ton-Mix (Vorgabe des Creators: Sprecher muss immer klar hörbar sein)
 
-- Nach jedem Render **immer** `python3 tools/mix_audio.py renders/<video>.mp4 renders/<video>-final.mp4` (Vorlage `templates/mix_audio.py`): normalisiert jede SFX-/Musikdatei, komprimiert den Hintergrund, duckt ihn unter der Stimme und kalibriert automatisch auf **12 dB Abstand** (Median) zwischen Stimme und Hintergrund in den Sprechfenstern; Endmix −15 LUFS.
-- Die Ausgabe „Kontrolle: … min / median / max“ prüfen: min ≥ 8 dB.
+- Nach jedem Render **immer** `python3 tools/mix_audio.py renders/<video>.mp4 renders/<video>-final.mp4` (Vorlage `templates/mix_audio.py`): normalisiert jede SFX-/Musikdatei, komprimiert den Hintergrund, duckt ihn unter der Stimme und kalibriert automatisch auf **16 dB Abstand** (Median; 12 dB war dem Creator bei Video 04 noch zu laut) zwischen Stimme und Hintergrund in den Sprechfenstern; Endmix −15 LUFS.
+- Zusätzlich: Effekt-Knaller (99 %-Perzentil der 400-ms-Lautheit) liegen mindestens 6 dB unter der Stimme. SFX-`data-volume` grundsätzlich niedrig (0,15–0,35), Musik ~0,26.
+- Die Ausgabe „Kontrolle: … min / median / max“ prüfen: min ≥ 12 dB.
+- Film-Grain klein halten (`grain 0.012`), sonst wird der Render riesig (Video 04: 800 MB). Für den Versand mit `libx264 -crf 20 -maxrate 12M` neu kodieren.
 - Hintergrund: Video 03 v2 hatte Effekte bis 12 dB *über* dem Sprecher (ElevenLabs-Voiceover liegt nur bei ~−23 LUFS) → deshalb nie die rohen `data-volume`-Werte allein vertrauen.
 
 ## Tempo (Vorgabe des Creators, ab Video 03 v2)

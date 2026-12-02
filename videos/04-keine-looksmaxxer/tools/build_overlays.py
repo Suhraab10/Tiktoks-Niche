@@ -5,32 +5,45 @@ S = json.load(open("skript.json"))
 FONTS = '@font-face { font-family: "EB Garamond Italic"; src: url("assets/fonts/EBGaramondItalic.ttf") format("truetype"); } @font-face { font-family: "Lilita One"; src: url("assets/fonts/LilitaOne.ttf") format("truetype"); }'
 NAMES = {"B": "BRAMAL", "E": "ENZO", "L": "DER LETZTE LOOKSMAXXER"}
 
-# ---------- Untertitel: satzweise ----------
-subs, tl = [], []
-items = []
+# ---------- Untertitel: TikTok-Stil, ohne Box, mittig etwas unterhalb der Mitte ----------
+# Chunks à max. 4 Wörter, Wort-für-Wort-Pop; Satzende-Wörter + Schlüsselbegriffe gelb; sparsame Looksmaxxing-Symbole.
+GELB = ("looksmaxx", "mewing", "jawline", "mogger", "psl", "hunter", "bramal", "enzo", "cooked", "fade", "claviculars", "tiktok", "back")
+EMOJI = {"looksmaxxer": "🗿", "knochenstruktur": "🦴", "spiegel": "🪞", "cooked": "💀", "hunter": "👀", "pre-workout": "💊", "friseur": "💈",
+         "psl-rating": "📊", "tiktok": "📱", "back": "🔥", "verzweifelt": "😰"}
+used, items = set(), []
 for k, ws in enumerate(SEG):
-    if k == 0: continue  # Hook übernimmt Satz 1
+    if k == 0 or not ws: continue  # Hook übernimmt Satz 1
     who = S[k]["who"]; cur = []
-    for w in ws:
+    for j, w in enumerate(ws):
         cur.append(w)
-        if re.search(r"[.?!…:]$", w[0]) and who == "N":
+        nxt = ws[j + 1] if j + 1 < len(ws) else None
+        if len(cur) >= 4 or re.search(r"[.?!…:,]$", w[0]) or (nxt and nxt[1] - w[2] > 0.45):
             items.append((who, cur)); cur = []
     if cur: items.append((who, cur))
+subs, tl = [], []
 for n, (who, ws) in enumerate(items):
-    s = max(0.1, ws[0][1] - 0.08); e = ws[-1][2] + 0.25
-    if n + 1 < len(items): e = min(e + 0.4, items[n + 1][1][0][1] - 0.06)
-    txt = " ".join(w[0] for w in ws)
-    sid = f"u{n}"; quote = who != "N"
-    body = (f'<span class="who">{NAMES[who]}</span>„{html.escape(txt)}“' if quote else html.escape(txt))
-    subs.append(f'    <div id="{sid}" class="clip sub{" q" if quote else ""}" data-start="{s:.2f}" data-duration="{e - s:.2f}" data-track-index="0"><p id="{sid}-t">{body}</p></div>')
-    tl.append(f'    tl.fromTo("#{sid}-t", {{ opacity: 0, y: 12 }}, {{ opacity: 1, y: 0, duration: 0.2, ease: "power2.out" }}, {s:.2f}); tl.to("#{sid}-t", {{ opacity: 0, duration: 0.15 }}, {e - 0.16:.2f});')
+    s = max(0.1, ws[0][1] - 0.06); e = ws[-1][2] + 0.3
+    if n + 1 < len(items): e = min(e + 0.3, items[n + 1][1][0][1] - 0.07)
+    sid = f"u{n}"; spans, emo = [], ""
+    for j, (w, ws_, we) in enumerate(ws):
+        c = w.strip(".,?!…:„“").lower()
+        gelb = re.search(r"[.?!…]$", w) or any(c.startswith(g) for g in GELB)
+        spans.append(f'<span id="{sid}w{j}" class="w{" y" if gelb else ""}">{html.escape(w)}</span>')
+        tl.append(f'    tl.fromTo("#{sid}w{j}", {{ opacity: 0, scale: 1.45, y: 10 }}, {{ opacity: 1, scale: 1, y: 0, duration: 0.14, ease: "back.out(3)" }}, {max(s, ws_ - 0.04):.2f});')
+        for key, em in EMOJI.items():
+            if c.startswith(key) and key not in used and not emo:
+                used.add(key); emo = f'<div id="{sid}e" class="emo">{em}</div>'
+                tl.append(f'    tl.fromTo("#{sid}e", {{ opacity: 0, scale: 0.2, rotation: -25 }}, {{ opacity: 1, scale: 1, rotation: 8, duration: 0.3, ease: "back.out(3)" }}, {max(s, ws_ - 0.04):.2f}); tl.to("#{sid}e", {{ rotation: -8, y: -10, duration: 0.5, ease: "sine.inOut", yoyo: true, repeat: 1 }}, {ws_ + 0.3:.2f});')
+    label = f'<span class="who">{NAMES[who]}</span>' if who != "N" else ""
+    subs.append(f'    <div id="{sid}" class="clip sub{" q" if who != "N" else ""}" data-start="{s:.2f}" data-duration="{e - s:.2f}" data-track-index="0">{emo}<p id="{sid}-t">{label}{" ".join(spans)}</p></div>')
+    tl.append(f'    tl.to("#{sid}-t", {{ opacity: 0, scale: 0.92, duration: 0.07 }}, {e - 0.08:.2f});')
 
 # ---------- Begriff-Karten (werden rot durchgestrichen) ----------
 def at(k, prefix, nth=0):
     hits = [w for w in SEG[k] if w[0].strip(".,?!…:„“").lower().startswith(prefix.lower())]
     return hits[nth][1]
-TERMS = [(2, "Jawline", "JAWLINE-CHECK"), (2, "Mewing", "MEWING"), (2, "Knochen", "KNOCHENSTRUKTUR: 6/10"), (3, "Side", "SIDE PROFILE"),
-         (4, "Jawline", "JAWLINE ANSPANNEN"), (6, "Mewing", "MEWING"), (6, "Looks", "LOOKS-RATING"), (6, "Mogger", "MOGGER-VERGLEICH"),
+TERMS = [(2, "Jawline", "JAWLINE-CHECK"), (2, "Mewing", "MEWING"), (2, "Knochen", "KNOCHENSTRUKTUR: 6/10"),
+         (6, "Mewing", "MEWING"), (6, "Looks", "LOOKS-RATING"), (6, "Mogger", "MOGGER-VERGLEICH"),
          (8, "Hunter", "HUNTER EYES?"), (10, "Low", "LOW TAPER FADE"), (11, "PSL", "PSL-RATING"), (11, "Looksmaxxing", "LOOKSMAXXING?")]
 cards, ctl = [], []
 times = [at(k, p) for k, p, _ in TERMS]
@@ -54,15 +67,19 @@ out = f'''<template>
   <style>
     {FONTS}
     #root {{ position: absolute; inset: 0; pointer-events: none; }}
-    .sub {{ position: absolute; left: 124px; width: 652px; top: 1060px; height: 200px; display: flex; align-items: center; justify-content: center; }}
-    .sub p {{ margin: 0; padding: 10px 22px 14px; border-radius: 22px; background: rgba(6,6,10,.55); text-align: center; font-family: "EB Garamond Italic", serif; font-style: italic; font-size: 50px; line-height: 1.15; color: #f6f3ee; text-shadow: 0 2px 8px rgba(0,0,0,.95); }}
-    .sub.q p {{ font-family: "Inter", sans-serif; font-style: normal; font-weight: 800; font-size: 46px; color: #fff; background: rgba(150,20,30,.72); }}
-    .sub .who {{ display: block; font-size: 22px; letter-spacing: 4px; font-weight: 700; color: #ffd0d0; margin-bottom: 4px; }}
+    @font-face {{ font-family: "Emoji"; src: url("assets/fonts/NotoColorEmoji.ttf"); }}
+    .sub {{ position: absolute; left: 110px; width: 860px; top: 1040px; height: 260px; display: flex; flex-direction: column; align-items: center; justify-content: center; }}
+    .sub p {{ margin: 0; text-align: center; font-family: "Lilita One", sans-serif; font-size: 82px; line-height: 1.08; letter-spacing: 1px; color: #fff;
+      -webkit-text-stroke: 9px #000; paint-order: stroke fill; text-shadow: 0 6px 0 rgba(0,0,0,.85), 0 0 22px rgba(0,0,0,.55); }}
+    .sub .w {{ display: inline-block; }}
+    .sub .y {{ color: #ffe11a; }}
+    .sub .who {{ display: block; margin: 0 auto 8px; font-family: "Inter", sans-serif; font-weight: 900; font-size: 26px; letter-spacing: 5px; color: #ff4d5a; -webkit-text-stroke: 5px #000; text-shadow: 0 2px 6px rgba(0,0,0,.9); }}
+    .emo {{ position: absolute; top: -110px; font-family: "Emoji"; font-size: 104px; line-height: 1; filter: drop-shadow(0 6px 10px rgba(0,0,0,.6)); }}
     .karte {{ position: absolute; left: 124px; width: 760px; top: 720px; display: flex; justify-content: center; }}
     .kin {{ position: relative; padding: 16px 34px; border-radius: 14px; background: rgba(10,10,14,.78); border: 3px solid rgba(255,255,255,.85); }}
     .kin span {{ font-family: "Lilita One", sans-serif; font-size: 64px; letter-spacing: 1px; color: #fff; text-shadow: 0 3px 0 rgba(0,0,0,.6); }}
     .kin i {{ position: absolute; left: -12px; right: -12px; top: 50%; height: 12px; margin-top: -6px; background: #ff2d3a; border-radius: 6px; transform-origin: left center; box-shadow: 0 0 18px rgba(255,40,60,.9); }}
-    .tag {{ position: absolute; left: 124px; top: 920px; }}
+    .tag {{ position: absolute; left: 124px; top: 500px; }}
     .tin {{ padding: 12px 28px 14px 22px; border-left: 10px solid #ff2d3a; background: rgba(8,8,12,.8); }}
     .tin b {{ display: block; font-family: "Lilita One", sans-serif; font-size: 72px; color: #fff; letter-spacing: 2px; line-height: 1; }}
     .tin small {{ display: block; margin-top: 6px; font-family: "Inter", sans-serif; font-weight: 600; font-size: 24px; letter-spacing: 2px; color: #ff9aa2; }}
