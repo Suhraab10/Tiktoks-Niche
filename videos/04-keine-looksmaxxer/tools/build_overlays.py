@@ -3,11 +3,11 @@ import json, re, html
 D = json.load(open("tools/_timing.json")); T = D["T"]; SEG = D["seg"]
 S = json.load(open("skript.json"))
 FONTS = '@font-face { font-family: "EB Garamond Italic"; src: url("assets/fonts/EBGaramondItalic.ttf") format("truetype"); } @font-face { font-family: "Lilita One"; src: url("assets/fonts/LilitaOne.ttf") format("truetype"); }'
-NAMES = {"B": "BRAMAL", "E": "ENZO", "L": "DER LETZTE LOOKSMAXXER"}
+NAMES = {"B": "BRAMAL", "E": "ENZO", "L": "CLAVICULAR"}
 
 # ---------- Untertitel: TikTok-Stil, ohne Box, mittig etwas unterhalb der Mitte ----------
 # Chunks à max. 4 Wörter, Wort-für-Wort-Pop; Satzende-Wörter + Schlüsselbegriffe gelb; sparsame Looksmaxxing-Symbole.
-GELB = ("looksmaxx", "mewing", "jawline", "mogger", "psl", "hunter", "bramal", "enzo", "cooked", "fade", "claviculars", "tiktok", "back")
+GELB = ("looksmaxx", "mewing", "jawline", "mogger", "psl", "hunter", "bramal", "enzo", "cooked", "fade", "clavicular", "tiktok", "back")
 EMOJI = {"looksmaxxer": "🗿", "knochenstruktur": "🦴", "spiegel": "🪞", "cooked": "💀", "hunter": "👀", "pre-workout": "💊", "friseur": "💈",
          "psl-rating": "📊", "tiktok": "📱", "back": "🔥", "verzweifelt": "😰"}
 used, items = set(), []
@@ -42,8 +42,8 @@ for n, (who, ws) in enumerate(items):
 def at(k, prefix, nth=0):
     hits = [w for w in SEG[k] if w[0].strip(".,?!…:„“").lower().startswith(prefix.lower())]
     return hits[nth][1]
-TERMS = [(2, "Jawline", "JAWLINE-CHECK"), (2, "Mewing", "MEWING"), (2, "Knochen", "KNOCHENSTRUKTUR: 6/10"),
-         (6, "Mewing", "MEWING"), (6, "Looks", "LOOKS-RATING"), (6, "Mogger", "MOGGER-VERGLEICH"),
+TERMS = [(2, "Mewing", "MEWING"), (2, "Jawline", "JAWLINE-CHECK"), (2, "Knochen", "KNOCHENSTRUKTUR: 6/10"),
+         (6, "Looks", "LOOKS-RATING"), (6, "Mogger", "MOGGER-VERGLEICH"),
          (8, "Hunter", "HUNTER EYES?"), (10, "Low", "LOW TAPER FADE"), (11, "PSL", "PSL-RATING"), (11, "Looksmaxxing", "LOOKSMAXXING?")]
 cards, ctl = [], []
 times = [at(k, p) for k, p, _ in TERMS]
@@ -55,7 +55,7 @@ for n, ((k, p, label), t0) in enumerate(zip(TERMS, times)):
     ctl.append(f'    tl.fromTo("#{cid}-x", {{ scaleX: 0 }}, {{ scaleX: 1, duration: 0.18, ease: "power3.out" }}, {t0 + 0.35:.2f}); tl.to("#{cid}-in", {{ opacity: 0, y: -20, duration: 0.15 }}, {t1 - 0.16:.2f});')
 
 # ---------- Namens-Einblendungen ----------
-tags = [("BRAMAL", at(5, "Bramal"), T["chat"] - 0.1, "Looksmaxxer · Spiegel-Experte"), ("ENZO", T["enzo"] + 0.2, T["sucht"] + 1.2, "Looksmaxxer · Hunter Eyes")]
+tags = [("BRAMAL", at(5, "Bramal"), T["chat"] - 0.1, "Looksmaxxer · Spiegel-Experte"), ("ENZO", T["enzo"] + 0.2, T["sucht"] + 1.2, "Looksmaxxer · Hunter Eyes"), ("CLAVICULAR", at(12, "Clavicular") - 0.1, T["back"] - 0.1, "Der letzte Looksmaxxer")]
 tg, ttl = [], []
 for n, (name, s0, e0, sub) in enumerate(tags):
     tg.append(f'    <div id="n{n}" class="clip tag" data-start="{s0:.2f}" data-duration="{e0 - s0:.2f}" data-track-index="2"><div id="n{n}-in" class="tin"><b>{name}</b><small>{sub}</small></div></div>')

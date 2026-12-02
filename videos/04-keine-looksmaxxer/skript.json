@@ -2,17 +2,23 @@
  {
   "who": "N",
   "text": "Was wäre, wenn es keine Looksmaxxer gäbe?",
-  "pause_after": 0.35
+  "pause_after": 0.25,
+  "tts": "[excited] Was wäre, wenn es keine Looksmaxxer gäbe?",
+  "voice": "TX3LPaxmHKxFdv7VOQHJ"
  },
  {
   "who": "N",
-  "text": "Stell dir vor, du wachst eines Morgens auf … und plötzlich gibt es keine Looksmaxxer mehr.",
-  "pause_after": 0.3
+  "text": "Stell dir vor, du wachst auf … und es gibt keine Looksmaxxer mehr!",
+  "pause_after": 0.2,
+  "tts": "[amazed] Stell dir vor, du wachst auf … und es gibt keine Looksmaxxer mehr!",
+  "voice": "TX3LPaxmHKxFdv7VOQHJ"
  },
  {
   "who": "N",
-  "text": "Keine Jawline-Checks, kein Mewing, und niemand, der dich wegen deiner Knochenstruktur bewertet.",
-  "pause_after": 0.45
+  "text": "Kein Mewing. Keine Jawline-Checks. Niemand bewertet mehr deine Knochenstruktur!",
+  "pause_after": 0.25,
+  "tts": "[excited] Kein Mewing. Keine Jawline-Checks. Niemand bewertet mehr deine Knochenstruktur!",
+  "voice": "TX3LPaxmHKxFdv7VOQHJ"
  },
  {
   "who": "N",
@@ -28,54 +34,72 @@
  },
  {
   "who": "N",
-  "text": "Doch einer hat es besonders schwer getroffen … Bramal.",
-  "pause_after": 0.6
+  "text": "Doch einen trifft es besonders hart … Bramal!",
+  "pause_after": 0.35,
+  "tts": "[dramatic] Doch einen trifft es besonders hart … Bramal!",
+  "voice": "TX3LPaxmHKxFdv7VOQHJ"
  },
  {
   "who": "N",
-  "text": "Er steht vor dem Spiegel. Kein Mewing mehr. Keine Looks-Ratings. Keine Mogger-Vergleiche. Er schaut sich an und flüstert:",
-  "pause_after": 0.25
+  "text": "Er steht vor dem Spiegel. Keine Looks-Ratings. Keine Mogger-Vergleiche. Er schaut sich an und flüstert:",
+  "pause_after": 0.2,
+  "tts": "[sad] Er steht vor dem Spiegel. Keine Looks-Ratings. Keine Mogger-Vergleiche. Er schaut sich an und flüstert:",
+  "voice": "TX3LPaxmHKxFdv7VOQHJ"
  },
  {
   "who": "B",
   "text": "Chat … bin ich cooked?",
-  "silent": true,
-  "pause_after": 0.4
+  "pause_after": 0.4,
+  "tts": "[whispers] Chat … bin ich cooked?",
+  "voice": "bIHbv24MWmeRgasZH58o"
  },
  {
   "who": "N",
-  "text": "Und Enzo? Enzo versucht verzweifelt, die alte Welt wiederherzustellen. Er läuft durch die Stadt und sucht jemanden, der noch weiß, was Hunter Eyes sind.",
-  "pause_after": 0.25
+  "text": "Und Enzo? Enzo versucht verzweifelt, die alte Welt wiederherzustellen. Er rennt durch die Stadt und sucht jemanden, der noch weiß, was Hunter Eyes sind!",
+  "pause_after": 0.2,
+  "tts": "[laughs] Und Enzo? Enzo versucht verzweifelt, die alte Welt wiederherzustellen. Er rennt durch die Stadt und sucht jemanden, der noch weiß, was Hunter Eyes sind!",
+  "voice": "TX3LPaxmHKxFdv7VOQHJ"
  },
  {
   "who": "E",
-  "text": "Bruder, wo sind die Claviculars? Wo sind die Mogger? Wo ist mein Pre-Workout?",
-  "silent": true,
-  "pause_after": 0.4
+  "text": "Bruder, wo sind die Claviculars?! Wo sind die Mogger?! Wo ist mein Pre-Workout?!",
+  "pause_after": 0.3,
+  "tts": "[desperate] Bruder, wo sind die Claviculars?! Wo sind die Mogger?! Wo ist mein Pre-Workout?!",
+  "voice": "IKne3meq5aSn9XLyUdCD"
  },
  {
   "who": "N",
-  "text": "Doch das Schlimmste passiert erst am nächsten Morgen. Die Jugendlichen gehen wieder normal zum Friseur. Niemand fragt mehr nach einem Low Taper Fade.",
-  "pause_after": 0.3
+  "text": "Doch das Schlimmste passiert erst am nächsten Morgen. Die Jugendlichen gehen wieder ganz normal zum Friseur. Niemand fragt mehr nach einem Low Taper Fade!",
+  "pause_after": 0.3,
+  "tts": "[serious] Doch das Schlimmste passiert erst am nächsten Morgen. Die Jugendlichen gehen wieder ganz normal zum Friseur. Niemand fragt mehr nach einem Low Taper Fade!",
+  "voice": "TX3LPaxmHKxFdv7VOQHJ"
  },
  {
   "who": "N",
   "text": "Niemand kennt mehr den Begriff PSL-Rating. Und zum ersten Mal seit Jahren wird ein Junge nicht mehr gefragt, ob er Looksmaxxing betreibt.",
-  "pause_after": 0.55
+  "pause_after": 0.55,
+  "tts": "[shocked] Niemand kennt mehr den Begriff PSL-Rating. Und zum ersten Mal seit Jahren wird ein Junge nicht mehr gefragt, ob er Looksmaxxing betreibt.",
+  "voice": "TX3LPaxmHKxFdv7VOQHJ"
  },
  {
   "who": "N",
-  "text": "Doch tief im Internet gibt es noch Hoffnung. Ein letzter Looksmaxxer sitzt in seinem Zimmer. Er öffnet TikTok, schaut in die Kamera und sagt die Worte, die alles verändern sollten …",
-  "pause_after": 0.35
+  "text": "Doch tief im Internet gibt es noch Hoffnung. Ein letzter Looksmaxxer sitzt in seinem Zimmer: Clavicular. Er öffnet TikTok, schaut in die Kamera und sagt die Worte, die alles verändern sollten …",
+  "pause_after": 0.3,
+  "tts": "[mysterious] Doch tief im Internet gibt es noch Hoffnung. Ein letzter Looksmaxxer sitzt in seinem Zimmer: Clavicular. Er öffnet TikTok, schaut in die Kamera und sagt die Worte, die alles verändern sollten …",
+  "voice": "TX3LPaxmHKxFdv7VOQHJ"
  },
  {
   "who": "L",
   "text": "Gentlemen … we are so back.",
-  "pause_after": 0.9
+  "pause_after": 0.6,
+  "tts": "[confident] Gentlemen … we are so back.",
+  "voice": "N2lVS1w4EtoT3dr4eOWO"
  },
  {
   "who": "N",
   "text": "Und genau in diesem Moment … begann alles von vorne.",
-  "pause_after": 0.1
+  "pause_after": 0.1,
+  "tts": "[dramatic] Und genau in diesem Moment … begann alles von vorne.",
+  "voice": "TX3LPaxmHKxFdv7VOQHJ"
  }
 ]

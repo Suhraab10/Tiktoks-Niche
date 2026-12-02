@@ -1,3 +1,3 @@
 // automatisch erzeugt von tools/build_timing.py
-export const T = {"wach": 2.2, "vorhang": 4.31, "keine": 6.45, "doch": 12.09, "bramal": 15.77, "chat": 22.27, "enzo": 24.37, "sucht": 27.97, "enzoRuf": 31.99, "morgen2": 36.04, "friseur": 38.2, "psl": 42.56, "hoffnung": 49.51, "zimmer": 51.76, "back": 56.49, "schwarz": 63.48, "wieder": 63.98, "outro": 67.29, "ende": 71.79};
-export const TALK = [{"who": "B", "s": 22.52, "e": 24.12}, {"who": "E", "s": 32.19, "e": 35.89}, {"who": "L", "s": 59.61, "e": 63.23}];
+export const T = {"wach": 2.39, "vorhang": 4.02, "keine": 5.68, "doch": 10.77, "bramal": 13.99, "chat": 20.46, "enzo": 22.71, "sucht": 26.94, "enzoRuf": 30.29, "morgen2": 35.07, "friseur": 37.53, "psl": 43.07, "hoffnung": 50.23, "zimmer": 52.99, "back": 59.6, "schwarz": 65.39, "wieder": 65.62, "outro": 69.49, "ende": 73.99};
+export const TALK = [{"who": "B", "s": 20.71, "e": 22.48}, {"who": "E", "s": 30.49, "e": 34.94}, {"who": "L", "s": 62.62, "e": 65.14}];
