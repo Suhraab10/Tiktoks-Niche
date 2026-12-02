@@ -34,6 +34,7 @@ def build(bus_gain_db):
         if c["fi"]: f.append(f"afade=t=in:st=0:d={c['fi']}")
         if c["fo"]: f.append(f"afade=t=out:st={max(0, c['dur'] - c['fo']):.3f}:d={c['fo']}")
         f.append(f"adelay={int(c['start'] * 1000)}|{int(c['start'] * 1000)}")
+        if c["id"] == "voice": f.append(f"apad=whole_dur={total}")  # sonst kappt der Sidechain den Hintergrund am Stimmen-Ende
         lbl = f"c{i}"; parts.append(f"[{i}:a]{','.join(f)}[{lbl}]")
         if c["id"] == "voice": voice_lbl = lbl
         else: bus.append(lbl)
@@ -45,7 +46,8 @@ def build(bus_gain_db):
 tmp = tempfile.mkdtemp(); vo, bo = os.path.join(tmp, "vo.wav"), os.path.join(tmp, "bo.wav")
 inputs, g = build(0.0)
 subprocess.run(["ffmpeg", "-v", "error", "-y"] + inputs + ["-filter_complex", g + f";[v1]atrim=0:{total}[vo];[ducked]atrim=0:{total}[bo]", "-map", "[vo]", vo, "-map", "[bo]", bo], check=True)
-W = json.load(open("assets/voice/words.json")); wins, cur = [], [W[0]]
+W = [w for w in json.load(open("assets/voice/words.json")) if not w.get("silent")]  # stumme Zitat-Lücken nicht messen
+wins, cur = [], [W[0]]
 for w in W[1:]:
     if w["s"] - cur[-1]["e"] > 0.5 or w["s"] - cur[0]["s"] > 3.0: wins.append((cur[0]["s"], cur[-1]["e"])); cur = [w]
     else: cur.append(w)
