@@ -521,7 +521,7 @@ shot(T.motorrad, T.times, TS, (lt, t, d) => { hideTS(); tsCrowd(t, "solo"); hero
 shot(T.times, T.herum, TS, (lt, t, d) => { hideTS(); tsCrowd(t, "scream", { lt: lt + 0.3 }); heroPose({ scream: 1, up: 1 }); kumpelPose({ scream: 1, up: 1 }); drawCountdown("AAAH!", "50.000", "#ff3a3a", "#1a0208");
   camSpline(lt, d, [V(2, 2.5, -14), V(6, 14, -26), V(10, 42, -52)], [V(0, 1.5, -2), V(0, 0, -10), V(0, 0, -40)], ease.io, 52, 58); camera.position.add(shake(t, 0.04, 5)); farMode.sc = 1; grade.uniforms.ab.value = 0.4; finishTS(t, 30); });
 // 7) Um dich herum: 120 dB – Held hält sich die Ohren zu
-shot(T.herum, T.tauben, TS, (lt, t, d) => { hideTS(); tsCrowd(t, "scream", { lt: 2 }); heroPose({ cover: smooth(0, 0.3, lt), squint: 0.8, brow: 0.6, scream: 0, talk: 0.15, lean: 0.1 }); kumpelPose({ scream: 1, up: 1, look_up: 0.3 });
+shot(T.herum, T.herumE, TS, (lt, t, d) => { hideTS(); tsCrowd(t, "scream", { lt: 2 }); heroPose({ cover: smooth(0, 0.3, lt), squint: 0.8, brow: 0.6, scream: 0, talk: 0.15, lean: 0.1 }); kumpelPose({ scream: 1, up: 1, look_up: 0.3 });
   const hp = V(0, 1.6, 0); camSpline(lt, d, [V(0.5, 1.65, -1.5), V(0.25, 1.62, -1.1)], [hp], ease.sine, 46, 42); camera.position.add(shake(t, 0.025, 7));
   const pulse = 0.5 + 0.5 * Math.sin(t * 8); grade.uniforms.red.value = 0.35 + 0.3 * pulse * smooth(2.0, 2.6, lt); grade.uniforms.ab.value = 0.5; farMode.sc = 1; finishTS(t); });
 // 8) Tauben schießen in den Himmel
@@ -531,7 +531,7 @@ shot(T.tauben, T.alarm, TS, (lt, t, d) => { hideTS(); tsCrowd(t, "scream", { lt:
 shot(T.alarm, T.watch, TS, (lt, t, d) => { hideTS(); tsCrowd(t, "scream", { lt: 2 }); updatePigeons(t, T.tauben + 0.1); const on = Math.sin(t * 14) > 0 ? 1 : 0; taxi.userData.blink.forEach((b) => (b.material.emissiveIntensity = on * 2.2)); taxi.userData.pl.intensity = on * 14;
   camSpline(lt, d, [V(12.5, 1.3, -33.5), V(13.2, 1.5, -35)], [V(17.5, 0.9, -40)], ease.sine, 48, 44); camera.position.add(shake(t, 0.015, 3)); farMode.sc = 1; finishTS(t); });
 // 10) Smartwatch warnt
-shot(T.watch, T.welt, TS, (lt, t, d) => { hideTS(); tsCrowd(t, "scream", { lt: 2 }); drawWatch(Math.floor(t * 4)); const wp = V(0.15, 1.3, -0.55); wrist.position.copy(wp).add(shake(t, 0.003, 3)); wrist.rotation.set(0, 0, 0);
+shot(T.watch, T.watchE, TS, (lt, t, d) => { hideTS(); tsCrowd(t, "scream", { lt: 2 }); drawWatch(Math.floor(t * 4)); const wp = V(0.15, 1.3, -0.55); wrist.position.copy(wp).add(shake(t, 0.003, 3)); wrist.rotation.set(0, 0, 0);
   const u = ease.sine(clamp(lt / d)); const sc0 = wp.clone().add(V(0, 0.07, 0.06)); camera.position.copy(sc0).add(V(0, lerp(0.3, 0.2, u), lerp(0.16, 0.1, u))); camera.up.set(0, 0, -1); camera.lookAt(sc0.clone().add(V(0, 0, 0.03))); camera.fov = 40; camera.updateProjectionMatrix(); farMode.sc = 1; finishTS(t); });
 // 11) Kamera schießt in den Himmel
 shot(T.welt, T.globus, TS, (lt, t, d) => { hideTS(); tsCrowd(t, "scream", { lt: 2 }); heroPose({ scream: 1, up: 1 }); kumpelPose({ scream: 1, up: 1 });
@@ -553,7 +553,7 @@ shot(T.berlin, T.zahnarzt, RM, (lt, t, d) => { rmHide(); const g = ubahn.positio
 shot(T.zahnarzt, T.pilot, RM, (lt, t, d) => { rmHide(); const g = dent.position.x; patient.vis = true; patient.pose = { x: g, z: -0.35, ry: 0, sit: 1, seatY: 0.75, hrx: 0.0, lean: -0.55, scream: 1, look_up: 0.2, arms: [[-0.6, -0.2, -0.3, 0], [-0.6, 0.2, -0.3, 0]] };
   dentist.vis = true; dentist.pose = { x: g + 0.7, z: 0.2, ry: -Math.PI / 2 - 0.3, scream: 1, up: 1, look_up: 0.3, lean: -0.15 };
   camSpline(lt, d, [V(g - 1.6, 1.6, 2.2), V(g - 1.2, 1.55, 1.7)], [V(g + 0.2, 1.2, -0.1)], ease.sine, 50, 46); camera.position.add(shake(t, 0.02, 5)); rmFinish(t); });
-shot(T.pilot, T.iss, RM, (lt, t, d) => { rmHide(); const g = cock.position.x; pilot.vis = true; pilot.pose = { x: g - 0.75, z: 0.25, ry: Math.PI, sit: 1, seatY: 0.6, scream: 1, up: 1, look_up: 0.3 }; copilot.vis = true; copilot.pose = { x: g + 0.75, z: 0.25, ry: Math.PI, sit: 1, seatY: 0.6, scream: 1, cover: 1, look_up: 0.2 };
+shot(T.pilot, T.pilotE, RM, (lt, t, d) => { rmHide(); const g = cock.position.x; pilot.vis = true; pilot.pose = { x: g - 0.75, z: 0.25, ry: Math.PI, sit: 1, seatY: 0.6, scream: 1, up: 1, look_up: 0.3 }; copilot.vis = true; copilot.pose = { x: g + 0.75, z: 0.25, ry: Math.PI, sit: 1, seatY: 0.6, scream: 1, cover: 1, look_up: 0.2 };
   camSpline(lt, d, [V(g - 0.2, 1.55, -1.2), V(g - 0.25, 1.5, -0.95)], [V(g - 0.4, 1.35, 0.4)], ease.sine, 66, 60); camera.position.add(shake(t, 0.03, 8)); rmFinish(t); });
 // 17–18) ISS über der Erde – im All kein Schall
 function issPose(t) { const p = DV.clone().multiplyScalar(107); iss.position.copy(p); iss.lookAt(0, 0, 0); iss.rotateX(Math.PI / 2); iss.rotateY(t * 0.05); }

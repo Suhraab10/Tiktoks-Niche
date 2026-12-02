@@ -6,7 +6,8 @@ FONTS = '@font-face { font-family: "EB Garamond Italic"; src: url("assets/fonts/
 NAMES = {"F": "DEIN KUMPEL"}
 for k, ws in enumerate(SEG):
     disp = S[k]["text"].split()
-    if len(disp) == len(ws): SEG[k] = [(d, a, b) for d, (_, a, b) in zip(disp, ws)]
+    SEG[k] = [(disp[j], a, b) for (_, a, b, j) in ws]
+ORDER = sorted([k for k in range(len(SEG)) if SEG[k]], key=lambda k: SEG[k][0][1])
 
 # ---------- Untertitel: TikTok-Stil, ohne Box, mittig etwas unterhalb der Mitte ----------
 # Chunks à max. 4 Wörter, Wort-für-Wort-Pop; Satzende-Wörter + Schlüsselbegriffe gelb; sparsame Looksmaxxing-Symbole.
@@ -14,7 +15,8 @@ GELB = ("dezibel", "schrei", "times", "schmerzgrenze", "milliarden", "astronaute
 EMOJI = {"tauben": "🕊️", "autoalarmanlagen": "🚨", "smartwatches": "⌚", "welt": "🌍", "tokio": "🗼", "u-bahn": "🚇", "zahnarzt": "🦷", "pilot": "✈️",
          "astronauten": "🚀", "kreis": "⭕", "babys": "👶", "kumpel": "🤝", "kommentare": "💬"}
 used, items = set(), []
-for k, ws in enumerate(SEG):
+for k in ORDER:
+    ws = SEG[k]
     if k == 0 or not ws: continue  # Hook übernimmt Satz 1
     who = S[k]["who"]; cur = []
     for j, w in enumerate(ws):
@@ -45,13 +47,11 @@ for n, (who, ws) in enumerate(items):
 def at(k, prefix, nth=0):
     hits = [w for w in SEG[k] if w[0].strip(".,?!…:„“").lower().startswith(prefix.lower())]
     return hits[nth][1]
-CARDS = [(at(1, "Motorrad") - 0.05, T["times"] - 0.1, "🏍️", "MOTORRAD ≈ 100 dB", ""),
-         (at(2, "Schmerzgrenze") - 0.05, T["tauben"] - 0.1, "⚠️", "SCHMERZGRENZE", "red"),
+CARDS = [(at(4, "8") - 0.05, T["zahnarzt"] - 0.1, "🌍", "8.000.000.000 SCHREIEN", ""),
          (at(6, "Weltall") - 0.1, T["innen"] - 0.1, "🔇", "IM ALL: 0 dB", ""),
-         (at(7, "50") - 0.05, T["rech"] - 0.1, "📏", "50 KILOMETER", ""),
-         (at(8, "194") - 0.05, T["langsam"] - 0.1, "💥", "MAX. IN LUFT: 194 dB", "red"),
-         (T["langsam"] + 0.15, at(9, "Der") - 0.1, "🐢", "SCHALL: 343 m/s", ""),
-         (at(9, "Minute") - 0.1, T["donner"] - 0.1, "⏱️", "25 KM ≈ 73 SEKUNDEN", ""),
+         (T["km"] + 0.3, T["rech"] - 0.1, "📏", "EIN KREIS, 50 KM BREIT", ""),
+         (at(8, "194") - 0.05, T["langsam"] - 0.1, "💥", "DRUCKWELLE!", "red"),
+         (at(9, "Minute") - 0.1, T["donner"] - 0.1, "🐢", "ÜBER 1 MINUTE UNTERWEGS", ""),
          (at(10, "Pfeifen") - 0.05, T["aufhoeren"] - 0.1, "", "PIIIIIIEP …", "white")]
 cards, ctl = [], []
 for n, (t0, t1, em, label, cls) in enumerate(CARDS):
@@ -144,9 +144,8 @@ hud = f'''<template>
     const N = document.getElementById("hud-n"), DB = document.getElementById("hud-db"), F = document.getElementById("fill"), L2 = document.getElementById("l2"), MK = document.getElementById("mark");
     const sm = (a, b, x) => {{ const u = Math.min(1, Math.max(0, (x - a) / (b - a))); return u * u * (3 - 2 * u); }};
     const fmt = (v) => Math.round(v).toLocaleString("de-DE");
-    function people(t) {{ if (t < T.schrei) return 0; if (t < T.einzeln) return 50000 * sm(T.schrei, T.schrei + 0.5, t); if (t < T.times) return 1;
-      if (t < T.welt) return 1 + 49999 * sm(T.times, T.times + 1.8, t); if (t < T.still) return 50000 + (8e9 - 50000) * Math.pow(sm(T.welt, T.tokio - 0.3, t), 2.2); return 0; }}
-    function db(t) {{ if (t < T.schrei) return 72; if (t < T.einzeln) return 72 + 48 * sm(T.schrei, T.schrei + 0.4, t); if (t < T.times) return 100; if (t < T.weltall) return 100 + 20 * sm(T.times, T.herum + 0.5, t);
+    function people(t) {{ if (t < T.schrei || t >= T.still) return 0; return 8e9 * Math.pow(sm(T.schrei, T.globus + 1.2, t), 3); }}
+    function db(t) {{ if (t < T.schrei) return 72; if (t < T.weltall) return 72 + 48 * sm(T.schrei, T.schrei + 0.4, t);
       if (t < T.kreis) return t < T.innen ? 0 : 120; if (t < T.rech) return 120; if (t < T.langsam) return 120 + 79 * sm(T.rech, T.rech + 2.2, t); if (t < T.still) return 199 - 79 * sm(T.langsam, T.langsam + 1, t); return 30; }}
     const proxy = {{ t: 0 }}; const tl = gsap.timeline({{ paused: true }});
     tl.fromTo(proxy, {{ t: 0 }}, {{ t: {T["ende"]:.2f}, duration: {T["ende"]:.2f}, ease: "none", onUpdate: () => {{ const t = proxy.t; const p = people(t), d = db(t);
