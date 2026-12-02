@@ -22,7 +22,7 @@ def lufs(f, ss=None, t=None):
     cmd = ["ffmpeg", "-nostats"] + (["-ss", str(ss), "-t", str(t)] if ss is not None else []) + ["-i", f, "-af", "ebur128", "-f", "null", "-"]
     m = re.findall(r"I:\s+(-?[\d.]+) LUFS", subprocess.run(cmd, capture_output=True, text=True).stderr); return float(m[-1]) if m else -70.0
 cache = {}
-def build(bus_gain_db):
+def build(bus_gain_db, fixes=()):
     inputs, parts, voice_lbl, bus = [], [], None, []
     for i, c in enumerate(clips):
         inputs += ["-i", c["src"]]
@@ -40,7 +40,7 @@ def build(bus_gain_db):
         if c["id"] == "voice": voice_lbl = lbl
         else: bus.append(lbl)
     g = ";".join(parts)
-    g += f";{''.join('[' + b + ']' for b in bus)}amix=inputs={len(bus)}:normalize=0:duration=longest,acompressor=threshold=0.12:ratio=3:attack=10:release=250,volume={bus_gain_db:.2f}dB[bus]"
+    g += f";{''.join('[' + b + ']' for b in bus)}amix=inputs={len(bus)}:normalize=0:duration=longest,acompressor=threshold=0.12:ratio=3:attack=10:release=250,volume={bus_gain_db:.2f}dB" + "".join(f",volume={d:.2f}dB:enable='between(t,{a:.2f},{b:.2f})'" for a, b, d in fixes) + "[bus]"
     g += f";[{voice_lbl}]asplit=2[v1][vkey];[bus][vkey]sidechaincompress=threshold=0.04:ratio=3:attack=20:release=400[ducked]"
     return inputs, g
 # 1) Kalibrieren: Stimme und Hintergrund getrennt rendern und in den Sprechfenstern messen
@@ -62,13 +62,25 @@ mb = sorted(momentary(bo)); spitze_bo = mb[int(len(mb) * 0.99)] if mb else -70
 voice_i = lufs(vo); extra = min(0.0, (voice_i - SPITZE) - (spitze_bo + gain))
 print(f"Effekt-Spitzen (99 %) {spitze_bo + gain:.1f} LUFS vs. Stimme {voice_i:.1f} LUFS → zusätzlich {extra:+.1f} dB"); gain += extra
 print(f"Median-Abstand vorher {statistics.median(gaps):.1f} dB → Hintergrund {gain:+.1f} dB")
+# 1b) Fenster unter MIN dB gezielt nachregeln (nur dort Hintergrund leiser)
+MIN = 12.5; fixes = []
+LW = [w for w in wins if w[1] - w[0] > 0.6]
+for _ in range(3):
+    inputs, g = build(gain, fixes)
+    subprocess.run(["ffmpeg", "-v", "error", "-y"] + inputs + ["-filter_complex", g + f";[v1]atrim=0:{total}[vo];[ducked]atrim=0:{total}[bo]", "-map", "[vo]", vo, "-map", "[bo]", bo], check=True)
+    neu = [(a - 0.3, b + 0.3, (lufs(vo, a, max(0.5, b - a)) - lufs(bo, a, max(0.5, b - a))) - MIN) for a, b in LW]
+    neu = [(a, b, d - 0.5) for a, b, d in neu if d < 0]
+    if not neu: break
+    fixes += neu; print("nachgeregelt:", ", ".join(f"{a:.1f}–{b:.1f} s {d:+.1f} dB" for a, b, d in neu))
 # 2) Endmix
-inputs, g = build(gain)
+inputs, g = build(gain, fixes)
 g += f";[v1][ducked]amix=inputs=2:normalize=0:duration=longest,atrim=0:{total},loudnorm=I=-15:TP=-1.5:LRA=9[mix]"
 subprocess.run(["ffmpeg", "-v", "error", "-y", "-i", src_video] + inputs + ["-filter_complex", g, "-map", "0:v", "-map", "[mix]", "-c:v", "copy", "-c:a", "aac", "-b:a", "192k", "-shortest", out_video], check=True)
 # 3) Kontrolle
-inputs, g = build(gain)
+inputs, g = build(gain, fixes)
 subprocess.run(["ffmpeg", "-v", "error", "-y"] + inputs + ["-filter_complex", g + f";[v1]atrim=0:{total}[vo];[ducked]atrim=0:{total}[bo]", "-map", "[vo]", vo, "-map", "[bo]", bo], check=True)
 gaps2 = [lufs(vo, a, max(0.5, b - a)) - lufs(bo, a, max(0.5, b - a)) for a, b in wins if b - a > 0.6]
+for (a, b), g_ in zip([w for w in wins if w[1] - w[0] > 0.6], gaps2):
+    if g_ < 12: print(f"  schwach: {a:.2f}–{b:.2f} s → {g_:.1f} dB")
 print(f"Kontrolle: Abstand Stimme ↔ Hintergrund in {len(gaps2)} Sprechfenstern: min {min(gaps2):.1f} / median {statistics.median(gaps2):.1f} / max {max(gaps2):.1f} dB")
 print("fertig:", out_video)
