@@ -25,6 +25,7 @@ for k in ORDER:
         if len(cur) >= 4 or re.search(r"[.?!…:,]$", w[0]) or (nxt and nxt[1] - w[2] > 0.45):
             items.append((who, cur)); cur = []
     if cur: items.append((who, cur))
+items = [it for it in items if it[1][0][1] < T["karte"] - 0.05]  # Endkarte übernimmt den letzten Satz
 subs, tl = [], []
 for n, (who, ws) in enumerate(items):
     s = max(0.1, ws[0][1] - 0.06); e = ws[-1][2] + 0.3
