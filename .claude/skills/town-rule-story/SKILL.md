@@ -158,6 +158,12 @@ Vorlage: `videos/02-monte-knossi/` (größere Stadt, Spline-Kamera `camSpline`, 
 12. **Monte-Details:** Cap mit „M“, Camo-Ärmel, Goldkette, Ring, Tasche; Gesichtstattoos auf seiner linken Seite: Ranke an der Wange, lila Riss („Rift“) an der Schläfe, kleine Krone auf der Backe. Monte ist aus Buxtehude → Bahnhofsschild „BUXTEHUDE Hauptbahnhof“.
 
 
+## Ton-Mix (Vorgabe des Creators: Sprecher muss immer klar hörbar sein)
+
+- Nach jedem Render **immer** `python3 tools/mix_audio.py renders/<video>.mp4 renders/<video>-final.mp4` (Vorlage `templates/mix_audio.py`): normalisiert jede SFX-/Musikdatei, komprimiert den Hintergrund, duckt ihn unter der Stimme und kalibriert automatisch auf **12 dB Abstand** (Median) zwischen Stimme und Hintergrund in den Sprechfenstern; Endmix −15 LUFS.
+- Die Ausgabe „Kontrolle: … min / median / max“ prüfen: min ≥ 8 dB.
+- Hintergrund: Video 03 v2 hatte Effekte bis 12 dB *über* dem Sprecher (ElevenLabs-Voiceover liegt nur bei ~−23 LUFS) → deshalb nie die rohen `data-volume`-Werte allein vertrauen.
+
 ## Tempo (Vorgabe des Creators, ab Video 03 v2)
 
 - Sprecher **schnell**: ElevenLabs `speed: 1.2` (Maximum), `style 0.45`, Pausen zwischen Sätzen 0,25–0,6 s, Pausen im Satz max. 0,2 s (`CAP = 0.2`). Ergebnis ≈ 155 Wörter/Min Netto, Video ~45 s statt 66 s.
