@@ -56,7 +56,7 @@ wins.append((cur[0]["s"], cur[-1]["e"]))
 gaps = [lufs(vo, a, max(0.5, b - a)) - lufs(bo, a, max(0.5, b - a)) for a, b in wins if b - a > 0.6]
 gain = statistics.median(gaps) - ABSTAND
 def momentary(f):
-    err = subprocess.run(["ffmpeg", "-nostats", "-i", f, "-af", "ebur128=framelog=verbose", "-f", "null", "-"], capture_output=True, text=True).stderr
+    err = subprocess.run(["ffmpeg", "-nostats", "-loglevel", "verbose", "-i", f, "-af", "ebur128", "-f", "null", "-"], capture_output=True, text=True).stderr
     return [float(x) for x in re.findall(r"M:\s*(-?[\d.]+)", err)]
 mb = sorted(momentary(bo)); spitze_bo = mb[int(len(mb) * 0.99)] if mb else -70
 voice_i = lufs(vo); extra = min(0.0, (voice_i - SPITZE) - (spitze_bo + gain))
