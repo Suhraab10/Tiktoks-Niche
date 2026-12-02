@@ -17,8 +17,6 @@ SFX = [
   ("pig", "pigeons", T["tauben"] + 0.05, 2.5, 0.30, ""),
   ("alarm", "caralarm", T["alarm"], T["watch"] - T["alarm"] + 0.1, 0.20, 'data-fade-out="0.3"'),
   ("watch", "watch", T["watch"] + 0.15, 1.0, 0.30, ""), ("watch2", "ping", T["watch"] + 1.3, 1.0, 0.18, ""),
-  ("space2", "space", T["iss"], T["innen"] - T["iss"], 0.24, 'data-fade-in="0.2" data-fade-out="0.3"'),
-  ("astro", "office", T["innen"], 2.0, 0.20, ""),
   ("sw4", "whoosh", T["kreis"] - 0.15, 1.5, 0.25, ""),
   ("riser", "riser", T["rech"], 3.0, 0.24, 'data-fade-out="0.4"'),
   ("scr199", "scream2", T["rech"], T["druck"] - T["rech"], 0.26, 'data-fade-out="0.4"'),

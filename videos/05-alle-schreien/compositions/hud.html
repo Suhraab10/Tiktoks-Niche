@@ -11,13 +11,13 @@
     #mark { position: absolute; top: -8px; width: 4px; height: 32px; background: #fff; left: 97%; }
   </style>
   <div id="root" data-composition-id="hud" data-width="1080" data-height="1920">
-    <div id="hud" class="clip" data-start="5.38" data-duration="55.51" data-track-index="0">
+    <div id="hud" class="clip" data-start="5.38" data-duration="48.25" data-track-index="0">
       <div class="hl" id="l1">MENSCHEN, DIE SCHREIEN</div><div id="hud-n">0</div>
       <div class="hl" id="l2" style="margin-top:10px">LAUTSTÄRKE BEI DIR</div><div id="hud-db">72 dB</div><div id="bar"><div id="fill"></div><div id="mark"></div></div>
     </div>
   </div>
   <script>
-    const T = {"drei": 2.94, "zwei": 3.81, "eins": 4.79, "schrei": 5.38, "welt": 8.72, "globus": 9.61, "zahnarzt": 11.51, "pilot": 13.0, "tauben": 15.12, "alarm": 17.19, "watch": 19.41, "iss": 23.57, "weltall": 26.16, "innen": 28.47, "kreis": 30.83, "km": 33.39, "rech": 35.05, "druck": 38.18, "langsam": 41.6, "donner": 44.88, "still": 47.96, "pfeifen": 49.57, "aufhoeren": 51.93, "babys": 53.67, "kumpel": 56.05, "was": 60.03, "frage": 60.89, "karte": 64.2, "einzeln": 8.72, "motorrad": 8.72, "times": 8.72, "herum": 8.72, "herumE": 8.72, "tokio": 11.51, "berlin": 11.51, "pilotE": 15.12, "watchE": 23.57, "luft": 36.62, "rand": 43.08, "schrei2": 6.88, "ende": 67.77};
+    const T = {"drei": 2.94, "zwei": 3.81, "eins": 4.79, "schrei": 5.38, "welt": 8.72, "globus": 9.61, "zahnarzt": 11.51, "pilot": 13.0, "tauben": 15.12, "alarm": 17.19, "watch": 19.41, "kreis": 23.57, "km": 26.14, "rech": 27.79, "druck": 30.92, "langsam": 34.34, "donner": 37.62, "still": 40.7, "pfeifen": 42.31, "aufhoeren": 44.67, "babys": 46.41, "kumpel": 48.79, "was": 52.77, "frage": 53.63, "karte": 56.94, "einzeln": 8.72, "motorrad": 8.72, "times": 8.72, "herum": 8.72, "herumE": 8.72, "tokio": 11.51, "berlin": 11.51, "iss": 23.57, "weltall": 23.57, "innen": 23.57, "pilotE": 15.12, "watchE": 23.57, "luft": 29.36, "rand": 35.82, "schrei2": 6.88, "ende": 60.51};
     const N = document.getElementById("hud-n"), DB = document.getElementById("hud-db"), F = document.getElementById("fill"), L2 = document.getElementById("l2"), MK = document.getElementById("mark");
     const sm = (a, b, x) => { const u = Math.min(1, Math.max(0, (x - a) / (b - a))); return u * u * (3 - 2 * u); };
     const fmt = (v) => Math.round(v).toLocaleString("de-DE");
@@ -25,12 +25,12 @@
     function db(t) { if (t < T.schrei) return 72; if (t < T.weltall) return 72 + 48 * sm(T.schrei, T.schrei + 0.4, t);
       if (t < T.kreis) return t < T.innen ? 0 : 120; if (t < T.rech) return 120; if (t < T.langsam) return 120 + 79 * sm(T.rech, T.rech + 2.2, t); if (t < T.still) return 199 - 79 * sm(T.langsam, T.langsam + 1, t); return 30; }
     const proxy = { t: 0 }; const tl = gsap.timeline({ paused: true });
-    tl.fromTo(proxy, { t: 0 }, { t: 67.77, duration: 67.77, ease: "none", onUpdate: () => { const t = proxy.t; const p = people(t), d = db(t);
+    tl.fromTo(proxy, { t: 0 }, { t: 60.51, duration: 60.51, ease: "none", onUpdate: () => { const t = proxy.t; const p = people(t), d = db(t);
       N.textContent = fmt(p); DB.textContent = Math.round(d) + " dB" + (d >= 194 ? "  ⚠" : "");
       DB.style.color = d >= 120 ? "#ff5a66" : "#ffffff"; F.style.width = Math.min(100, d / 2.0) + "%"; MK.style.display = t > T.rech && t < T.still ? "block" : "none";
       L2.textContent = t >= T.weltall && t < T.innen ? "LAUTSTÄRKE IM ALL" : "LAUTSTÄRKE BEI DIR"; } }, 0);
     tl.fromTo("#hud", { opacity: 0, x: -40 }, { opacity: 1, x: 0, duration: 0.3 }, 5.38);
-    tl.fromTo("#hud-db", { scale: 1 }, { scale: 1.2, duration: 0.15, yoyo: true, repeat: 5 }, 36.85);
+    tl.fromTo("#hud-db", { scale: 1 }, { scale: 1.2, duration: 0.15, yoyo: true, repeat: 5 }, 29.59);
     window.__timelines["hud"] = tl;
   </script>
 </template>

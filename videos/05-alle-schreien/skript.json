@@ -65,7 +65,8 @@
   "tts": "[mysterious] Nur die Astronauten im All bekommen nichts mit. Im Weltall gibt es keinen Schall. [laughs] Die schreien sich nur gegenseitig an.",
   "pause_after": 0.3,
   "voice": "TX3LPaxmHKxFdv7VOQHJ",
-  "order": 4
+  "order": 4,
+  "drop": true
  },
  {
   "who": "N",

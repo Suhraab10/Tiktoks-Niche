@@ -49,7 +49,6 @@ def at(k, prefix, nth=0):
     hits = [w for w in SEG[k] if w[0].strip(".,?!…:„“").lower().startswith(prefix.lower())]
     return hits[nth][1]
 CARDS = [(at(4, "8") - 0.05, T["zahnarzt"] - 0.1, "🌍", "8.000.000.000 SCHREIEN", ""),
-         (at(6, "Weltall") - 0.1, T["innen"] - 0.1, "🔇", "IM ALL: 0 dB", ""),
          (T["km"] + 0.3, T["rech"] - 0.1, "📏", "EIN KREIS, 50 KM BREIT", ""),
          (at(8, "194") - 0.05, T["langsam"] - 0.1, "💥", "DRUCKWELLE!", "red"),
          (at(9, "Minute") - 0.1, T["donner"] - 0.1, "🐢", "ÜBER 1 MINUTE UNTERWEGS", ""),
