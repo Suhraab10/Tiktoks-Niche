@@ -1,0 +1,449 @@
+<template>
+  <style>
+    @font-face { font-family: "EB Garamond Italic"; src: url("assets/fonts/EBGaramondItalic.ttf") format("truetype"); } @font-face { font-family: "Lilita One"; src: url("assets/fonts/LilitaOne.ttf") format("truetype"); }
+    #root { position: absolute; inset: 0; pointer-events: none; }
+    @font-face { font-family: "Emoji"; src: url("assets/fonts/NotoColorEmoji.ttf"); }
+    .sub { position: absolute; left: 110px; width: 860px; top: 1040px; height: 260px; display: flex; flex-direction: column; align-items: center; justify-content: center; }
+    .sub p { margin: 0; text-align: center; font-family: "Lilita One", sans-serif; font-size: 82px; line-height: 1.08; letter-spacing: 1px; color: #fff;
+      -webkit-text-stroke: 9px #000; paint-order: stroke fill; text-shadow: 0 6px 0 rgba(0,0,0,.85), 0 0 22px rgba(0,0,0,.55); }
+    .sub .w { display: inline-block; }
+    .sub .y { color: #ffe11a; }
+    .sub .who { display: block; margin: 0 auto 8px; font-family: "Inter", sans-serif; font-weight: 900; font-size: 26px; letter-spacing: 5px; color: #ff4d5a; -webkit-text-stroke: 5px #000; text-shadow: 0 2px 6px rgba(0,0,0,.9); }
+    .emo { position: absolute; top: -110px; font-family: "Emoji"; font-size: 104px; line-height: 1; filter: drop-shadow(0 6px 10px rgba(0,0,0,.6)); }
+    .karte { position: absolute; left: 124px; width: 760px; top: 760px; display: flex; justify-content: center; }
+    .count { position: absolute; left: 0; width: 1080px; top: 640px; display: flex; justify-content: center; }
+    .count b { display: inline-block; font-family: "Lilita One", sans-serif; font-size: 300px; line-height: 1; color: #fff; -webkit-text-stroke: 16px #0b1430; paint-order: stroke fill; text-shadow: 0 0 50px rgba(120,190,255,.95), 0 12px 0 rgba(0,0,0,.6); }
+    .count b.scr { font-size: 170px; color: #ff3a3a; -webkit-text-stroke: 14px #1a0004; text-shadow: 0 0 60px rgba(255,40,40,1), 0 10px 0 rgba(0,0,0,.6); }
+    .kin { position: relative; display: flex; align-items: center; gap: 18px; padding: 16px 34px; border-radius: 18px; background: rgba(10,10,14,.78); border: 3px solid rgba(255,255,255,.85); }
+    .kin i { font-style: normal; font-family: "Emoji"; font-size: 64px; }
+    .kin.red { border-color: #ff3a4a; box-shadow: 0 0 40px rgba(255,40,60,.7); }
+    .kin.red span { color: #ff5a66; }
+    .kin.white { background: none; border: none; }
+    .kin.white span { font-size: 96px; -webkit-text-stroke: 10px #000; paint-order: stroke fill; }
+    .kin span { font-family: "Lilita One", sans-serif; font-size: 64px; letter-spacing: 1px; color: #fff; text-shadow: 0 3px 0 rgba(0,0,0,.6); }
+    .tag { position: absolute; left: 124px; top: 500px; }
+    .tin { padding: 12px 28px 14px 22px; border-left: 10px solid #ff2d3a; background: rgba(8,8,12,.8); }
+    .tin b { display: block; font-family: "Lilita One", sans-serif; font-size: 72px; color: #fff; letter-spacing: 2px; line-height: 1; }
+    .tin small { display: block; margin-top: 6px; font-family: "Inter", sans-serif; font-weight: 600; font-size: 24px; letter-spacing: 2px; color: #ff9aa2; }
+    #ende { position: absolute; left: 124px; width: 830px; top: 470px; display: flex; justify-content: center; text-align: center; }
+    #ende-in { padding: 34px 30px 40px; border-radius: 30px; background: rgba(6,8,16,.72); }
+    #ende h2 { margin: 0; font-family: "Lilita One", sans-serif; font-weight: 400; font-size: 92px; line-height: 1.08; color: #fff; }
+    #ende h2 span { color: #ffe11a; }
+    #ende p { margin: 30px 0 0; font-family: "Lilita One", "Emoji", sans-serif; font-size: 58px; line-height: 1.25; color: #fff; }
+    #ende p b { color: #ffe11a; font-weight: 400; }
+  </style>
+  <div id="root" data-composition-id="untertitel" data-width="1080" data-height="1920">
+    <div id="u0" class="clip sub" data-start="8.78" data-duration="1.55" data-track-index="0"><p id="u0-t"><span id="u0w0" class="w">Ein</span> <span id="u0w1" class="w">einzelner</span> <span id="u0w2" class="w y">Schrei:</span></p></div>
+    <div id="u1" class="clip sub" data-start="10.34" data-duration="1.13" data-track-index="0"><p id="u1-t"><span id="u1w0" class="w y">100</span> <span id="u1w1" class="w y">Dezibel.</span></p></div>
+    <div id="u2" class="clip sub" data-start="11.48" data-duration="0.84" data-track-index="0"><p id="u2-t"><span id="u2w0" class="w">So</span> <span id="u2w1" class="w">laut</span> <span id="u2w2" class="w">wie</span> <span id="u2w3" class="w">ein</span></p></div>
+    <div id="u3" class="clip sub" data-start="12.33" data-duration="1.69" data-track-index="0"><p id="u3-t"><span id="u3w0" class="w">Motorrad</span> <span id="u3w1" class="w">direkt</span> <span id="u3w2" class="w">neben</span> <span id="u3w3" class="w y">dir!</span></p></div>
+    <div id="u4" class="clip sub" data-start="14.03" data-duration="0.70" data-track-index="0"><p id="u4-t"><span id="u4w0" class="w">Aber</span> <span id="u4w1" class="w">hier</span> <span id="u4w2" class="w">am</span> <span id="u4w3" class="w y">Times</span></p></div>
+    <div id="u5" class="clip sub" data-start="14.75" data-duration="1.51" data-track-index="0"><p id="u5-t"><span id="u5w0" class="w">Square</span> <span id="u5w1" class="w y">schreien</span> <span id="u5w2" class="w y">50.000</span> <span id="u5w3" class="w">Menschen</span></p></div>
+    <div id="u6" class="clip sub" data-start="16.26" data-duration="0.63" data-track-index="0"><p id="u6-t"><span id="u6w0" class="w">auf</span> <span id="u6w1" class="w y">einmal.</span></p></div>
+    <div id="u7" class="clip sub" data-start="16.90" data-duration="0.98" data-track-index="0"><p id="u7-t"><span id="u7w0" class="w">Um</span> <span id="u7w1" class="w">dich</span> <span id="u7w2" class="w">herum:</span></p></div>
+    <div id="u8" class="clip sub" data-start="17.90" data-duration="1.27" data-track-index="0"><p id="u8-t"><span id="u8w0" class="w y">120</span> <span id="u8w1" class="w y">Dezibel.</span></p></div>
+    <div id="u9" class="clip sub" data-start="19.18" data-duration="1.38" data-track-index="0"><p id="u9-t"><span id="u9w0" class="w">Die</span> <span id="u9w1" class="w y">Schmerzgrenze!</span></p></div>
+    <div id="u10" class="clip sub" data-start="20.56" data-duration="1.50" data-track-index="0"><div id="u10e" class="emo">🕊️</div><p id="u10-t"><span id="u10w0" class="w">Tausende</span> <span id="u10w1" class="w y">Tauben</span> <span id="u10w2" class="w">schießen</span> <span id="u10w3" class="w">in</span></p></div>
+    <div id="u11" class="clip sub" data-start="22.07" data-duration="0.53" data-track-index="0"><p id="u11-t"><span id="u11w0" class="w">den</span> <span id="u11w1" class="w y">Himmel.</span></p></div>
+    <div id="u12" class="clip sub" data-start="22.61" data-duration="1.73" data-track-index="0"><div id="u12e" class="emo">🚨</div><p id="u12-t"><span id="u12w0" class="w">Die</span> <span id="u12w1" class="w">ersten</span> <span id="u12w2" class="w">Autoalarmanlagen</span> <span id="u12w3" class="w">gehen</span></p></div>
+    <div id="u13" class="clip sub" data-start="24.35" data-duration="0.47" data-track-index="0"><p id="u13-t"><span id="u13w0" class="w y">los.</span></p></div>
+    <div id="u14" class="clip sub" data-start="24.83" data-duration="2.10" data-track-index="0"><div id="u14e" class="emo">⌚</div><p id="u14-t"><span id="u14w0" class="w">Und</span> <span id="u14w1" class="w">Millionen</span> <span id="u14w2" class="w y">Smartwatches</span> <span id="u14w3" class="w">warnen:</span></p></div>
+    <div id="u15" class="clip sub" data-start="26.94" data-duration="0.88" data-track-index="0"><p id="u15-t"><span id="u15w0" class="w">Achtung,</span></p></div>
+    <div id="u16" class="clip sub" data-start="27.83" data-duration="1.16" data-track-index="0"><p id="u16-t"><span id="u16w0" class="w">gefährlicher</span> <span id="u16w1" class="w y">Lärm!</span></p></div>
+    <div id="u17" class="clip sub" data-start="29.01" data-duration="0.64" data-track-index="0"><p id="u17-t"><span id="u17w0" class="w">Doch</span> <span id="u17w1" class="w">es</span> <span id="u17w2" class="w">passiert</span> <span id="u17w3" class="w">nicht</span></p></div>
+    <div id="u18" class="clip sub" data-start="29.66" data-duration="0.61" data-track-index="0"><p id="u18-t"><span id="u18w0" class="w">nur</span> <span id="u18w1" class="w y">hier.</span></p></div>
+    <div id="u19" class="clip sub" data-start="30.29" data-duration="0.86" data-track-index="0"><div id="u19e" class="emo">🌍</div><p id="u19-t"><span id="u19w0" class="w">Auf</span> <span id="u19w1" class="w">der</span> <span id="u19w2" class="w">ganzen</span> <span id="u19w3" class="w">Welt</span></p></div>
+    <div id="u20" class="clip sub" data-start="31.16" data-duration="1.26" data-track-index="0"><p id="u20-t"><span id="u20w0" class="w y">schreien</span> <span id="u20w1" class="w">gerade</span> <span id="u20w2" class="w y">8</span> <span id="u20w3" class="w y">Milliarden</span></p></div>
+    <div id="u21" class="clip sub" data-start="32.43" data-duration="0.63" data-track-index="0"><p id="u21-t"><span id="u21w0" class="w y">Menschen.</span></p></div>
+    <div id="u22" class="clip sub" data-start="33.08" data-duration="1.64" data-track-index="0"><div id="u22e" class="emo">🗼</div><p id="u22-t"><span id="u22w0" class="w">In</span> <span id="u22w1" class="w">Tokio</span> <span id="u22w2" class="w">im</span> <span id="u22w3" class="w y">Büro.</span></p></div>
+    <div id="u23" class="clip sub" data-start="34.72" data-duration="1.17" data-track-index="0"><p id="u23-t"><span id="u23w0" class="w">In</span> <span id="u23w1" class="w">Berlin</span> <span id="u23w2" class="w">in</span> <span id="u23w3" class="w">der</span></p></div>
+    <div id="u24" class="clip sub" data-start="35.90" data-duration="0.54" data-track-index="0"><div id="u24e" class="emo">🚇</div><p id="u24-t"><span id="u24w0" class="w y">U-Bahn.</span></p></div>
+    <div id="u25" class="clip sub" data-start="36.45" data-duration="1.46" data-track-index="0"><div id="u25e" class="emo">🦷</div><p id="u25-t"><span id="u25w0" class="w">Beim</span> <span id="u25w1" class="w y">Zahnarzt.</span></p></div>
+    <div id="u26" class="clip sub" data-start="37.93" data-duration="1.36" data-track-index="0"><div id="u26e" class="emo">✈️</div><p id="u26-t"><span id="u26w0" class="w">Sogar</span> <span id="u26w1" class="w">der</span> <span id="u26w2" class="w">Pilot</span> <span id="u26w3" class="w">im</span></p></div>
+    <div id="u27" class="clip sub" data-start="39.30" data-duration="0.76" data-track-index="0"><p id="u27-t"><span id="u27w0" class="w y">Cockpit.</span></p></div>
+    <div id="u28" class="clip sub" data-start="40.07" data-duration="0.98" data-track-index="0"><div id="u28e" class="emo">🚀</div><p id="u28-t"><span id="u28w0" class="w">Nur</span> <span id="u28w1" class="w">die</span> <span id="u28w2" class="w y">Astronauten</span> <span id="u28w3" class="w">im</span></p></div>
+    <div id="u29" class="clip sub" data-start="41.05" data-duration="1.53" data-track-index="0"><p id="u29-t"><span id="u29w0" class="w">All</span> <span id="u29w1" class="w">bekommen</span> <span id="u29w2" class="w">nichts</span> <span id="u29w3" class="w y">mit.</span></p></div>
+    <div id="u30" class="clip sub" data-start="42.59" data-duration="1.48" data-track-index="0"><p id="u30-t"><span id="u30w0" class="w">Im</span> <span id="u30w1" class="w">Weltall</span> <span id="u30w2" class="w">gibt</span> <span id="u30w3" class="w">es</span></p></div>
+    <div id="u31" class="clip sub" data-start="44.08" data-duration="0.85" data-track-index="0"><p id="u31-t"><span id="u31w0" class="w">keinen</span> <span id="u31w1" class="w y">Schall.</span></p></div>
+    <div id="u32" class="clip sub" data-start="44.94" data-duration="1.15" data-track-index="0"><p id="u32-t"><span id="u32w0" class="w">Die</span> <span id="u32w1" class="w y">schreien</span> <span id="u32w2" class="w">sich</span> <span id="u32w3" class="w">nur</span></p></div>
+    <div id="u33" class="clip sub" data-start="46.11" data-duration="1.21" data-track-index="0"><p id="u33-t"><span id="u33w0" class="w">gegenseitig</span> <span id="u33w1" class="w y">an.</span></p></div>
+    <div id="u34" class="clip sub" data-start="47.33" data-duration="0.65" data-track-index="0"><p id="u34-t"><span id="u34w0" class="w">Und</span> <span id="u34w1" class="w">jetzt</span> <span id="u34w2" class="w">stell</span> <span id="u34w3" class="w">dir</span></p></div>
+    <div id="u35" class="clip sub" data-start="47.99" data-duration="0.51" data-track-index="0"><p id="u35-t"><span id="u35w0" class="w">vor,</span></p></div>
+    <div id="u36" class="clip sub" data-start="48.51" data-duration="1.22" data-track-index="0"><p id="u36-t"><span id="u36w0" class="w">alle</span> <span id="u36w1" class="w y">8</span> <span id="u36w2" class="w y">Milliarden</span> <span id="u36w3" class="w">stehen</span></p></div>
+    <div id="u37" class="clip sub" data-start="49.74" data-duration="1.55" data-track-index="0"><p id="u37-t"><span id="u37w0" class="w">an</span> <span id="u37w1" class="w">einem</span> <span id="u37w2" class="w">einzigen</span> <span id="u37w3" class="w y">Ort.</span></p></div>
+    <div id="u38" class="clip sub" data-start="51.29" data-duration="1.48" data-track-index="0"><div id="u38e" class="emo">⭕</div><p id="u38-t"><span id="u38w0" class="w">Ein</span> <span id="u38w1" class="w">Kreis</span> <span id="u38w2" class="w">aus</span> <span id="u38w3" class="w">Menschen,</span></p></div>
+    <div id="u39" class="clip sub" data-start="52.79" data-duration="1.54" data-track-index="0"><p id="u39-t"><span id="u39w0" class="w y">50</span> <span id="u39w1" class="w">Kilometer</span> <span id="u39w2" class="w y">breit.</span></p></div>
+    <div id="u40" class="clip sub" data-start="54.34" data-duration="1.15" data-track-index="0"><p id="u40-t"><span id="u40w0" class="w">Rein</span> <span id="u40w1" class="w">rechnerisch</span> <span id="u40w2" class="w">wären</span> <span id="u40w3" class="w">das</span></p></div>
+    <div id="u41" class="clip sub" data-start="55.49" data-duration="1.64" data-track-index="0"><p id="u41-t"><span id="u41w0" class="w y">199</span> <span id="u41w1" class="w y">Dezibel!</span></p></div>
+    <div id="u42" class="clip sub" data-start="57.14" data-duration="0.55" data-track-index="0"><p id="u42-t"><span id="u42w0" class="w">Mehr,</span></p></div>
+    <div id="u43" class="clip sub" data-start="57.70" data-duration="1.01" data-track-index="0"><p id="u43-t"><span id="u43w0" class="w">als</span> <span id="u43w1" class="w">Luft</span> <span id="u43w2" class="w">überhaupt</span> <span id="u43w3" class="w">tragen</span></p></div>
+    <div id="u44" class="clip sub" data-start="58.72" data-duration="0.41" data-track-index="0"><p id="u44-t"><span id="u44w0" class="w y">kann.</span></p></div>
+    <div id="u45" class="clip sub" data-start="59.14" data-duration="1.32" data-track-index="0"><p id="u45-t"><span id="u45w0" class="w">Ab</span> <span id="u45w1" class="w y">194</span> <span id="u45w2" class="w">ist</span> <span id="u45w3" class="w">es</span></p></div>
+    <div id="u46" class="clip sub" data-start="60.47" data-duration="0.75" data-track-index="0"><p id="u46-t"><span id="u46w0" class="w">kein</span> <span id="u46w1" class="w">Schall</span> <span id="u46w2" class="w">mehr,</span></p></div>
+    <div id="u47" class="clip sub" data-start="61.23" data-duration="1.34" data-track-index="0"><p id="u47-t"><span id="u47w0" class="w">sondern</span> <span id="u47w1" class="w">eine</span> <span id="u47w2" class="w y">Druckwelle!</span></p></div>
+    <div id="u48" class="clip sub" data-start="62.58" data-duration="1.35" data-track-index="0"><p id="u48-t"><span id="u48w0" class="w">Aber</span> <span id="u48w1" class="w">Schall</span> <span id="u48w2" class="w">ist</span> <span id="u48w3" class="w y">langsam.</span></p></div>
+    <div id="u49" class="clip sub" data-start="63.93" data-duration="1.08" data-track-index="0"><p id="u49-t"><span id="u49w0" class="w">Der</span> <span id="u49w1" class="w y">Schrei</span> <span id="u49w2" class="w">vom</span> <span id="u49w3" class="w">Rand</span></p></div>
+    <div id="u50" class="clip sub" data-start="65.02" data-duration="1.11" data-track-index="0"><p id="u50-t"><span id="u50w0" class="w">braucht</span> <span id="u50w1" class="w">über</span> <span id="u50w2" class="w">eine</span> <span id="u50w3" class="w">Minute</span></p></div>
+    <div id="u51" class="clip sub" data-start="66.14" data-duration="1.04" data-track-index="0"><p id="u51-t"><span id="u51w0" class="w">bis</span> <span id="u51w1" class="w">zu</span> <span id="u51w2" class="w y">dir.</span></p></div>
+    <div id="u52" class="clip sub" data-start="67.19" data-duration="0.89" data-track-index="0"><p id="u52-t"><span id="u52w0" class="w">Er</span> <span id="u52w1" class="w">rollt</span> <span id="u52w2" class="w">über</span> <span id="u52w3" class="w">die</span></p></div>
+    <div id="u53" class="clip sub" data-start="68.10" data-duration="2.18" data-track-index="0"><p id="u53-t"><span id="u53w0" class="w">Menge</span> <span id="u53w1" class="w">wie</span> <span id="u53w2" class="w">endloser</span> <span id="u53w3" class="w y">Donner.</span></p></div>
+    <div id="u54" class="clip sub" data-start="70.29" data-duration="1.58" data-track-index="0"><p id="u54-t"><span id="u54w0" class="w">Dann</span> <span id="u54w1" class="w">wird</span> <span id="u54w2" class="w">es</span> <span id="u54w3" class="w y">still.</span></p></div>
+    <div id="u55" class="clip sub" data-start="71.88" data-duration="1.13" data-track-index="0"><p id="u55-t"><span id="u55w0" class="w">Alle</span> <span id="u55w1" class="w">hören</span> <span id="u55w2" class="w">nur</span> <span id="u55w3" class="w">noch</span></p></div>
+    <div id="u56" class="clip sub" data-start="73.01" data-duration="1.22" data-track-index="0"><p id="u56-t"><span id="u56w0" class="w">ein</span> <span id="u56w1" class="w y">Pfeifen.</span></p></div>
+    <div id="u57" class="clip sub" data-start="74.24" data-duration="1.09" data-track-index="0"><p id="u57-t"><span id="u57w0" class="w">Die</span> <span id="u57w1" class="w">Menschen</span> <span id="u57w2" class="w">hören</span> <span id="u57w3" class="w">auf</span></p></div>
+    <div id="u58" class="clip sub" data-start="75.34" data-duration="0.63" data-track-index="0"><p id="u58-t"><span id="u58w0" class="w">zu</span> <span id="u58w1" class="w y">schreien.</span></p></div>
+    <div id="u59" class="clip sub" data-start="75.98" data-duration="1.34" data-track-index="0"><div id="u59e" class="emo">👶</div><p id="u59-t"><span id="u59w0" class="w">Die</span> <span id="u59w1" class="w y">Babys</span> <span id="u59w2" class="w">und</span> <span id="u59w3" class="w y">Hunde</span></p></div>
+    <div id="u60" class="clip sub" data-start="77.33" data-duration="0.31" data-track-index="0"><p id="u60-t"><span id="u60w0" class="w y">…</span></p></div>
+    <div id="u61" class="clip sub" data-start="77.65" data-duration="0.72" data-track-index="0"><p id="u61-t"><span id="u61w0" class="w y">nicht.</span></p></div>
+    <div id="u62" class="clip sub" data-start="78.38" data-duration="0.43" data-track-index="0"><p id="u62-t"><span id="u62w0" class="w">Du</span> <span id="u62w1" class="w">drehst</span> <span id="u62w2" class="w">dich</span> <span id="u62w3" class="w">zu</span></p></div>
+    <div id="u63" class="clip sub" data-start="78.82" data-duration="1.20" data-track-index="0"><div id="u63e" class="emo">🤝</div><p id="u63-t"><span id="u63w0" class="w">deinem</span> <span id="u63w1" class="w">Kumpel</span> <span id="u63w2" class="w">und</span> <span id="u63w3" class="w">sagst:</span></p></div>
+    <div id="u64" class="clip sub" data-start="80.03" data-duration="0.44" data-track-index="0"><p id="u64-t"><span id="u64w0" class="w">Alter,</span></p></div>
+    <div id="u65" class="clip sub" data-start="80.48" data-duration="0.90" data-track-index="0"><p id="u65-t"><span id="u65w0" class="w">war</span> <span id="u65w1" class="w">das</span> <span id="u65w2" class="w y">krass.</span></p></div>
+    <div id="u66" class="clip sub" data-start="81.39" data-duration="0.92" data-track-index="0"><p id="u66-t"><span id="u66w0" class="w">Und</span> <span id="u66w1" class="w">er</span> <span id="u66w2" class="w">so:</span></p></div>
+    <div id="u67" class="clip sub q" data-start="82.32" data-duration="0.92" data-track-index="0"><p id="u67-t"><span class="who">DEIN KUMPEL</span><span id="u67w0" class="w y">WAS?!</span></p></div>
+    <div id="u68" class="clip sub" data-start="83.25" data-duration="0.59" data-track-index="0"><p id="u68-t"><span id="u68w0" class="w">Und</span> <span id="u68w1" class="w">jetzt</span> <span id="u68w2" class="w">du:</span></p></div>
+    <div id="u69" class="clip sub" data-start="83.85" data-duration="1.24" data-track-index="0"><p id="u69-t"><span id="u69w0" class="w y">Was</span> <span id="u69w1" class="w">würdest</span> <span id="u69w2" class="w">DU</span> <span id="u69w3" class="w y">schreien,</span></p></div>
+    <div id="u70" class="clip sub" data-start="85.10" data-duration="0.71" data-track-index="0"><p id="u70-t"><span id="u70w0" class="w">wenn</span> <span id="u70w1" class="w">die</span> <span id="u70w2" class="w">ganze</span> <span id="u70w3" class="w">Welt</span></p></div>
+    <div id="u71" class="clip sub" data-start="85.82" data-duration="0.68" data-track-index="0"><p id="u71-t"><span id="u71w0" class="w y">mitschreit?</span></p></div>
+    <div id="u72" class="clip sub" data-start="86.51" data-duration="1.23" data-track-index="0"><div id="u72e" class="emo">💬</div><p id="u72-t"><span id="u72w0" class="w y">Schreib&#x27;s</span> <span id="u72w1" class="w">in</span> <span id="u72w2" class="w">die</span> <span id="u72w3" class="w y">Kommentare!</span></p></div>
+    <div id="k0" class="clip karte" data-start="12.34" data-duration="1.53" data-track-index="1"><div id="k0-in" class="kin "><i>🏍️</i><span>MOTORRAD ≈ 100 dB</span></div></div>
+    <div id="k1" class="clip karte" data-start="19.41" data-duration="0.99" data-track-index="1"><div id="k1-in" class="kin red"><i>⚠️</i><span>SCHMERZGRENZE</span></div></div>
+    <div id="k2" class="clip karte" data-start="43.00" data-duration="1.80" data-track-index="1"><div id="k2-in" class="kin "><i>🔇</i><span>IM ALL: 0 dB</span></div></div>
+    <div id="k3" class="clip karte" data-start="52.80" data-duration="1.38" data-track-index="1"><div id="k3-in" class="kin "><i>📏</i><span>50 KILOMETER</span></div></div>
+    <div id="k4" class="clip karte" data-start="59.53" data-duration="2.89" data-track-index="1"><div id="k4-in" class="kin red"><i>💥</i><span>MAX. IN LUFT: 194 dB</span></div></div>
+    <div id="k5" class="clip karte" data-start="62.67" data-duration="1.22" data-track-index="1"><div id="k5-in" class="kin "><i>🐢</i><span>SCHALL: 343 m/s</span></div></div>
+    <div id="k6" class="clip karte" data-start="65.75" data-duration="1.30" data-track-index="1"><div id="k6-in" class="kin "><i>⏱️</i><span>25 KM ≈ 73 SEKUNDEN</span></div></div>
+    <div id="k7" class="clip karte" data-start="73.20" data-duration="0.90" data-track-index="1"><div id="k7-in" class="kin white"><span>PIIIIIIEP …</span></div></div>
+    <div id="c0" class="clip count" data-start="2.89" data-duration="0.87" data-track-index="2"><b id="c0-in" class="">3</b></div>
+    <div id="c1" class="clip count" data-start="3.76" data-duration="0.98" data-track-index="2"><b id="c1-in" class="">2</b></div>
+    <div id="c2" class="clip count" data-start="4.74" data-duration="0.59" data-track-index="2"><b id="c2-in" class="">1</b></div>
+    <div id="c3" class="clip count" data-start="5.33" data-duration="2.10" data-track-index="2"><b id="c3-in" class="scr">AAAAAH!</b></div>
+
+    <div id="ende" class="clip" data-start="86.47" data-duration="3.57" data-track-index="3"><div id="ende-in">
+      <h2>Was würdest <span>DU</span> schreien?</h2><p><b>Schreib's in die Kommentare!</b> 💬</p></div></div>
+  </div>
+  <script>
+    const tl = gsap.timeline({ paused: true });
+    tl.fromTo("#u0w0", { opacity: 0, scale: 1.45, y: 10 }, { opacity: 1, scale: 1, y: 0, duration: 0.14, ease: "back.out(3)" }, 8.80);
+    tl.fromTo("#u0w1", { opacity: 0, scale: 1.45, y: 10 }, { opacity: 1, scale: 1, y: 0, duration: 0.14, ease: "back.out(3)" }, 8.90);
+    tl.fromTo("#u0w2", { opacity: 0, scale: 1.45, y: 10 }, { opacity: 1, scale: 1, y: 0, duration: 0.14, ease: "back.out(3)" }, 9.45);
+    tl.to("#u0-t", { opacity: 0, scale: 0.92, duration: 0.07 }, 10.25);
+    tl.fromTo("#u1w0", { opacity: 0, scale: 1.45, y: 10 }, { opacity: 1, scale: 1, y: 0, duration: 0.14, ease: "back.out(3)" }, 10.36);
+    tl.fromTo("#u1w1", { opacity: 0, scale: 1.45, y: 10 }, { opacity: 1, scale: 1, y: 0, duration: 0.14, ease: "back.out(3)" }, 10.79);
+    tl.to("#u1-t", { opacity: 0, scale: 0.92, duration: 0.07 }, 11.39);
+    tl.fromTo("#u2w0", { opacity: 0, scale: 1.45, y: 10 }, { opacity: 1, scale: 1, y: 0, duration: 0.14, ease: "back.out(3)" }, 11.50);
+    tl.fromTo("#u2w1", { opacity: 0, scale: 1.45, y: 10 }, { opacity: 1, scale: 1, y: 0, duration: 0.14, ease: "back.out(3)" }, 11.92);
+    tl.fromTo("#u2w2", { opacity: 0, scale: 1.45, y: 10 }, { opacity: 1, scale: 1, y: 0, duration: 0.14, ease: "back.out(3)" }, 12.10);
+    tl.fromTo("#u2w3", { opacity: 0, scale: 1.45, y: 10 }, { opacity: 1, scale: 1, y: 0, duration: 0.14, ease: "back.out(3)" }, 12.21);
+    tl.to("#u2-t", { opacity: 0, scale: 0.92, duration: 0.07 }, 12.24);
+    tl.fromTo("#u3w0", { opacity: 0, scale: 1.45, y: 10 }, { opacity: 1, scale: 1, y: 0, duration: 0.14, ease: "back.out(3)" }, 12.35);
+    tl.fromTo("#u3w1", { opacity: 0, scale: 1.45, y: 10 }, { opacity: 1, scale: 1, y: 0, duration: 0.14, ease: "back.out(3)" }, 12.77);
+    tl.fromTo("#u3w2", { opacity: 0, scale: 1.45, y: 10 }, { opacity: 1, scale: 1, y: 0, duration: 0.14, ease: "back.out(3)" }, 13.19);
+    tl.fromTo("#u3w3", { opacity: 0, scale: 1.45, y: 10 }, { opacity: 1, scale: 1, y: 0, duration: 0.14, ease: "back.out(3)" }, 13.60);
+    tl.to("#u3-t", { opacity: 0, scale: 0.92, duration: 0.07 }, 13.94);
+    tl.fromTo("#u4w0", { opacity: 0, scale: 1.45, y: 10 }, { opacity: 1, scale: 1, y: 0, duration: 0.14, ease: "back.out(3)" }, 14.05);
+    tl.fromTo("#u4w1", { opacity: 0, scale: 1.45, y: 10 }, { opacity: 1, scale: 1, y: 0, duration: 0.14, ease: "back.out(3)" }, 14.12);
+    tl.fromTo("#u4w2", { opacity: 0, scale: 1.45, y: 10 }, { opacity: 1, scale: 1, y: 0, duration: 0.14, ease: "back.out(3)" }, 14.37);
+    tl.fromTo("#u4w3", { opacity: 0, scale: 1.45, y: 10 }, { opacity: 1, scale: 1, y: 0, duration: 0.14, ease: "back.out(3)" }, 14.53);
+    tl.to("#u4-t", { opacity: 0, scale: 0.92, duration: 0.07 }, 14.66);
+    tl.fromTo("#u5w0", { opacity: 0, scale: 1.45, y: 10 }, { opacity: 1, scale: 1, y: 0, duration: 0.14, ease: "back.out(3)" }, 14.77);
+    tl.fromTo("#u5w1", { opacity: 0, scale: 1.45, y: 10 }, { opacity: 1, scale: 1, y: 0, duration: 0.14, ease: "back.out(3)" }, 15.05);
+    tl.fromTo("#u5w2", { opacity: 0, scale: 1.45, y: 10 }, { opacity: 1, scale: 1, y: 0, duration: 0.14, ease: "back.out(3)" }, 15.36);
+    tl.fromTo("#u5w3", { opacity: 0, scale: 1.45, y: 10 }, { opacity: 1, scale: 1, y: 0, duration: 0.14, ease: "back.out(3)" }, 15.99);
+    tl.to("#u5-t", { opacity: 0, scale: 0.92, duration: 0.07 }, 16.17);
+    tl.fromTo("#u6w0", { opacity: 0, scale: 1.45, y: 10 }, { opacity: 1, scale: 1, y: 0, duration: 0.14, ease: "back.out(3)" }, 16.28);
+    tl.fromTo("#u6w1", { opacity: 0, scale: 1.45, y: 10 }, { opacity: 1, scale: 1, y: 0, duration: 0.14, ease: "back.out(3)" }, 16.42);
+    tl.to("#u6-t", { opacity: 0, scale: 0.92, duration: 0.07 }, 16.81);
+    tl.fromTo("#u7w0", { opacity: 0, scale: 1.45, y: 10 }, { opacity: 1, scale: 1, y: 0, duration: 0.14, ease: "back.out(3)" }, 16.92);
+    tl.fromTo("#u7w1", { opacity: 0, scale: 1.45, y: 10 }, { opacity: 1, scale: 1, y: 0, duration: 0.14, ease: "back.out(3)" }, 17.22);
+    tl.fromTo("#u7w2", { opacity: 0, scale: 1.45, y: 10 }, { opacity: 1, scale: 1, y: 0, duration: 0.14, ease: "back.out(3)" }, 17.34);
+    tl.to("#u7-t", { opacity: 0, scale: 0.92, duration: 0.07 }, 17.81);
+    tl.fromTo("#u8w0", { opacity: 0, scale: 1.45, y: 10 }, { opacity: 1, scale: 1, y: 0, duration: 0.14, ease: "back.out(3)" }, 17.92);
+    tl.fromTo("#u8w1", { opacity: 0, scale: 1.45, y: 10 }, { opacity: 1, scale: 1, y: 0, duration: 0.14, ease: "back.out(3)" }, 18.67);
+    tl.to("#u8-t", { opacity: 0, scale: 0.92, duration: 0.07 }, 19.09);
+    tl.fromTo("#u9w0", { opacity: 0, scale: 1.45, y: 10 }, { opacity: 1, scale: 1, y: 0, duration: 0.14, ease: "back.out(3)" }, 19.20);
+    tl.fromTo("#u9w1", { opacity: 0, scale: 1.45, y: 10 }, { opacity: 1, scale: 1, y: 0, duration: 0.14, ease: "back.out(3)" }, 19.42);
+    tl.to("#u9-t", { opacity: 0, scale: 0.92, duration: 0.07 }, 20.47);
+    tl.fromTo("#u10w0", { opacity: 0, scale: 1.45, y: 10 }, { opacity: 1, scale: 1, y: 0, duration: 0.14, ease: "back.out(3)" }, 20.58);
+    tl.fromTo("#u10w1", { opacity: 0, scale: 1.45, y: 10 }, { opacity: 1, scale: 1, y: 0, duration: 0.14, ease: "back.out(3)" }, 21.20);
+    tl.fromTo("#u10e", { opacity: 0, scale: 0.2, rotation: -25 }, { opacity: 1, scale: 1, rotation: 8, duration: 0.3, ease: "back.out(3)" }, 21.20); tl.to("#u10e", { rotation: -8, y: -10, duration: 0.5, ease: "sine.inOut", yoyo: true, repeat: 1 }, 21.54);
+    tl.fromTo("#u10w2", { opacity: 0, scale: 1.45, y: 10 }, { opacity: 1, scale: 1, y: 0, duration: 0.14, ease: "back.out(3)" }, 21.59);
+    tl.fromTo("#u10w3", { opacity: 0, scale: 1.45, y: 10 }, { opacity: 1, scale: 1, y: 0, duration: 0.14, ease: "back.out(3)" }, 21.98);
+    tl.to("#u10-t", { opacity: 0, scale: 0.92, duration: 0.07 }, 21.98);
+    tl.fromTo("#u11w0", { opacity: 0, scale: 1.45, y: 10 }, { opacity: 1, scale: 1, y: 0, duration: 0.14, ease: "back.out(3)" }, 22.09);
+    tl.fromTo("#u11w1", { opacity: 0, scale: 1.45, y: 10 }, { opacity: 1, scale: 1, y: 0, duration: 0.14, ease: "back.out(3)" }, 22.21);
+    tl.to("#u11-t", { opacity: 0, scale: 0.92, duration: 0.07 }, 22.52);
+    tl.fromTo("#u12w0", { opacity: 0, scale: 1.45, y: 10 }, { opacity: 1, scale: 1, y: 0, duration: 0.14, ease: "back.out(3)" }, 22.63);
+    tl.fromTo("#u12w1", { opacity: 0, scale: 1.45, y: 10 }, { opacity: 1, scale: 1, y: 0, duration: 0.14, ease: "back.out(3)" }, 23.15);
+    tl.fromTo("#u12w2", { opacity: 0, scale: 1.45, y: 10 }, { opacity: 1, scale: 1, y: 0, duration: 0.14, ease: "back.out(3)" }, 23.41);
+    tl.fromTo("#u12e", { opacity: 0, scale: 0.2, rotation: -25 }, { opacity: 1, scale: 1, rotation: 8, duration: 0.3, ease: "back.out(3)" }, 23.41); tl.to("#u12e", { rotation: -8, y: -10, duration: 0.5, ease: "sine.inOut", yoyo: true, repeat: 1 }, 23.75);
+    tl.fromTo("#u12w3", { opacity: 0, scale: 1.45, y: 10 }, { opacity: 1, scale: 1, y: 0, duration: 0.14, ease: "back.out(3)" }, 24.15);
+    tl.to("#u12-t", { opacity: 0, scale: 0.92, duration: 0.07 }, 24.26);
+    tl.fromTo("#u13w0", { opacity: 0, scale: 1.45, y: 10 }, { opacity: 1, scale: 1, y: 0, duration: 0.14, ease: "back.out(3)" }, 24.37);
+    tl.to("#u13-t", { opacity: 0, scale: 0.92, duration: 0.07 }, 24.74);
+    tl.fromTo("#u14w0", { opacity: 0, scale: 1.45, y: 10 }, { opacity: 1, scale: 1, y: 0, duration: 0.14, ease: "back.out(3)" }, 24.85);
+    tl.fromTo("#u14w1", { opacity: 0, scale: 1.45, y: 10 }, { opacity: 1, scale: 1, y: 0, duration: 0.14, ease: "back.out(3)" }, 25.34);
+    tl.fromTo("#u14w2", { opacity: 0, scale: 1.45, y: 10 }, { opacity: 1, scale: 1, y: 0, duration: 0.14, ease: "back.out(3)" }, 25.82);
+    tl.fromTo("#u14e", { opacity: 0, scale: 0.2, rotation: -25 }, { opacity: 1, scale: 1, rotation: 8, duration: 0.3, ease: "back.out(3)" }, 25.82); tl.to("#u14e", { rotation: -8, y: -10, duration: 0.5, ease: "sine.inOut", yoyo: true, repeat: 1 }, 26.16);
+    tl.fromTo("#u14w3", { opacity: 0, scale: 1.45, y: 10 }, { opacity: 1, scale: 1, y: 0, duration: 0.14, ease: "back.out(3)" }, 26.45);
+    tl.to("#u14-t", { opacity: 0, scale: 0.92, duration: 0.07 }, 26.85);
+    tl.fromTo("#u15w0", { opacity: 0, scale: 1.45, y: 10 }, { opacity: 1, scale: 1, y: 0, duration: 0.14, ease: "back.out(3)" }, 26.96);
+    tl.to("#u15-t", { opacity: 0, scale: 0.92, duration: 0.07 }, 27.74);
+    tl.fromTo("#u16w0", { opacity: 0, scale: 1.45, y: 10 }, { opacity: 1, scale: 1, y: 0, duration: 0.14, ease: "back.out(3)" }, 27.85);
+    tl.fromTo("#u16w1", { opacity: 0, scale: 1.45, y: 10 }, { opacity: 1, scale: 1, y: 0, duration: 0.14, ease: "back.out(3)" }, 28.46);
+    tl.to("#u16-t", { opacity: 0, scale: 0.92, duration: 0.07 }, 28.92);
+    tl.fromTo("#u17w0", { opacity: 0, scale: 1.45, y: 10 }, { opacity: 1, scale: 1, y: 0, duration: 0.14, ease: "back.out(3)" }, 29.03);
+    tl.fromTo("#u17w1", { opacity: 0, scale: 1.45, y: 10 }, { opacity: 1, scale: 1, y: 0, duration: 0.14, ease: "back.out(3)" }, 29.09);
+    tl.fromTo("#u17w2", { opacity: 0, scale: 1.45, y: 10 }, { opacity: 1, scale: 1, y: 0, duration: 0.14, ease: "back.out(3)" }, 29.19);
+    tl.fromTo("#u17w3", { opacity: 0, scale: 1.45, y: 10 }, { opacity: 1, scale: 1, y: 0, duration: 0.14, ease: "back.out(3)" }, 29.49);
+    tl.to("#u17-t", { opacity: 0, scale: 0.92, duration: 0.07 }, 29.57);
+    tl.fromTo("#u18w0", { opacity: 0, scale: 1.45, y: 10 }, { opacity: 1, scale: 1, y: 0, duration: 0.14, ease: "back.out(3)" }, 29.68);
+    tl.fromTo("#u18w1", { opacity: 0, scale: 1.45, y: 10 }, { opacity: 1, scale: 1, y: 0, duration: 0.14, ease: "back.out(3)" }, 29.86);
+    tl.to("#u18-t", { opacity: 0, scale: 0.92, duration: 0.07 }, 30.20);
+    tl.fromTo("#u19w0", { opacity: 0, scale: 1.45, y: 10 }, { opacity: 1, scale: 1, y: 0, duration: 0.14, ease: "back.out(3)" }, 30.30);
+    tl.fromTo("#u19w1", { opacity: 0, scale: 1.45, y: 10 }, { opacity: 1, scale: 1, y: 0, duration: 0.14, ease: "back.out(3)" }, 30.49);
+    tl.fromTo("#u19w2", { opacity: 0, scale: 1.45, y: 10 }, { opacity: 1, scale: 1, y: 0, duration: 0.14, ease: "back.out(3)" }, 30.62);
+    tl.fromTo("#u19w3", { opacity: 0, scale: 1.45, y: 10 }, { opacity: 1, scale: 1, y: 0, duration: 0.14, ease: "back.out(3)" }, 30.93);
+    tl.fromTo("#u19e", { opacity: 0, scale: 0.2, rotation: -25 }, { opacity: 1, scale: 1, rotation: 8, duration: 0.3, ease: "back.out(3)" }, 30.93); tl.to("#u19e", { rotation: -8, y: -10, duration: 0.5, ease: "sine.inOut", yoyo: true, repeat: 1 }, 31.27);
+    tl.to("#u19-t", { opacity: 0, scale: 0.92, duration: 0.07 }, 31.07);
+    tl.fromTo("#u20w0", { opacity: 0, scale: 1.45, y: 10 }, { opacity: 1, scale: 1, y: 0, duration: 0.14, ease: "back.out(3)" }, 31.18);
+    tl.fromTo("#u20w1", { opacity: 0, scale: 1.45, y: 10 }, { opacity: 1, scale: 1, y: 0, duration: 0.14, ease: "back.out(3)" }, 31.44);
+    tl.fromTo("#u20w2", { opacity: 0, scale: 1.45, y: 10 }, { opacity: 1, scale: 1, y: 0, duration: 0.14, ease: "back.out(3)" }, 31.72);
+    tl.fromTo("#u20w3", { opacity: 0, scale: 1.45, y: 10 }, { opacity: 1, scale: 1, y: 0, duration: 0.14, ease: "back.out(3)" }, 31.92);
+    tl.to("#u20-t", { opacity: 0, scale: 0.92, duration: 0.07 }, 32.34);
+    tl.fromTo("#u21w0", { opacity: 0, scale: 1.45, y: 10 }, { opacity: 1, scale: 1, y: 0, duration: 0.14, ease: "back.out(3)" }, 32.45);
+    tl.to("#u21-t", { opacity: 0, scale: 0.92, duration: 0.07 }, 32.99);
+    tl.fromTo("#u22w0", { opacity: 0, scale: 1.45, y: 10 }, { opacity: 1, scale: 1, y: 0, duration: 0.14, ease: "back.out(3)" }, 33.10);
+    tl.fromTo("#u22w1", { opacity: 0, scale: 1.45, y: 10 }, { opacity: 1, scale: 1, y: 0, duration: 0.14, ease: "back.out(3)" }, 33.33);
+    tl.fromTo("#u22e", { opacity: 0, scale: 0.2, rotation: -25 }, { opacity: 1, scale: 1, rotation: 8, duration: 0.3, ease: "back.out(3)" }, 33.33); tl.to("#u22e", { rotation: -8, y: -10, duration: 0.5, ease: "sine.inOut", yoyo: true, repeat: 1 }, 33.67);
+    tl.fromTo("#u22w2", { opacity: 0, scale: 1.45, y: 10 }, { opacity: 1, scale: 1, y: 0, duration: 0.14, ease: "back.out(3)" }, 33.76);
+    tl.fromTo("#u22w3", { opacity: 0, scale: 1.45, y: 10 }, { opacity: 1, scale: 1, y: 0, duration: 0.14, ease: "back.out(3)" }, 33.96);
+    tl.to("#u22-t", { opacity: 0, scale: 0.92, duration: 0.07 }, 34.63);
+    tl.fromTo("#u23w0", { opacity: 0, scale: 1.45, y: 10 }, { opacity: 1, scale: 1, y: 0, duration: 0.14, ease: "back.out(3)" }, 34.74);
+    tl.fromTo("#u23w1", { opacity: 0, scale: 1.45, y: 10 }, { opacity: 1, scale: 1, y: 0, duration: 0.14, ease: "back.out(3)" }, 35.05);
+    tl.fromTo("#u23w2", { opacity: 0, scale: 1.45, y: 10 }, { opacity: 1, scale: 1, y: 0, duration: 0.14, ease: "back.out(3)" }, 35.53);
+    tl.fromTo("#u23w3", { opacity: 0, scale: 1.45, y: 10 }, { opacity: 1, scale: 1, y: 0, duration: 0.14, ease: "back.out(3)" }, 35.73);
+    tl.to("#u23-t", { opacity: 0, scale: 0.92, duration: 0.07 }, 35.81);
+    tl.fromTo("#u24w0", { opacity: 0, scale: 1.45, y: 10 }, { opacity: 1, scale: 1, y: 0, duration: 0.14, ease: "back.out(3)" }, 35.92);
+    tl.fromTo("#u24e", { opacity: 0, scale: 0.2, rotation: -25 }, { opacity: 1, scale: 1, rotation: 8, duration: 0.3, ease: "back.out(3)" }, 35.92); tl.to("#u24e", { rotation: -8, y: -10, duration: 0.5, ease: "sine.inOut", yoyo: true, repeat: 1 }, 36.26);
+    tl.to("#u24-t", { opacity: 0, scale: 0.92, duration: 0.07 }, 36.36);
+    tl.fromTo("#u25w0", { opacity: 0, scale: 1.45, y: 10 }, { opacity: 1, scale: 1, y: 0, duration: 0.14, ease: "back.out(3)" }, 36.47);
+    tl.fromTo("#u25w1", { opacity: 0, scale: 1.45, y: 10 }, { opacity: 1, scale: 1, y: 0, duration: 0.14, ease: "back.out(3)" }, 37.16);
+    tl.fromTo("#u25e", { opacity: 0, scale: 0.2, rotation: -25 }, { opacity: 1, scale: 1, rotation: 8, duration: 0.3, ease: "back.out(3)" }, 37.16); tl.to("#u25e", { rotation: -8, y: -10, duration: 0.5, ease: "sine.inOut", yoyo: true, repeat: 1 }, 37.50);
+    tl.to("#u25-t", { opacity: 0, scale: 0.92, duration: 0.07 }, 37.84);
+    tl.fromTo("#u26w0", { opacity: 0, scale: 1.45, y: 10 }, { opacity: 1, scale: 1, y: 0, duration: 0.14, ease: "back.out(3)" }, 37.95);
+    tl.fromTo("#u26w1", { opacity: 0, scale: 1.45, y: 10 }, { opacity: 1, scale: 1, y: 0, duration: 0.14, ease: "back.out(3)" }, 38.48);
+    tl.fromTo("#u26w2", { opacity: 0, scale: 1.45, y: 10 }, { opacity: 1, scale: 1, y: 0, duration: 0.14, ease: "back.out(3)" }, 38.64);
+    tl.fromTo("#u26e", { opacity: 0, scale: 0.2, rotation: -25 }, { opacity: 1, scale: 1, rotation: 8, duration: 0.3, ease: "back.out(3)" }, 38.64); tl.to("#u26e", { rotation: -8, y: -10, duration: 0.5, ease: "sine.inOut", yoyo: true, repeat: 1 }, 38.98);
+    tl.fromTo("#u26w3", { opacity: 0, scale: 1.45, y: 10 }, { opacity: 1, scale: 1, y: 0, duration: 0.14, ease: "back.out(3)" }, 39.12);
+    tl.to("#u26-t", { opacity: 0, scale: 0.92, duration: 0.07 }, 39.21);
+    tl.fromTo("#u27w0", { opacity: 0, scale: 1.45, y: 10 }, { opacity: 1, scale: 1, y: 0, duration: 0.14, ease: "back.out(3)" }, 39.32);
+    tl.to("#u27-t", { opacity: 0, scale: 0.92, duration: 0.07 }, 39.98);
+    tl.fromTo("#u28w0", { opacity: 0, scale: 1.45, y: 10 }, { opacity: 1, scale: 1, y: 0, duration: 0.14, ease: "back.out(3)" }, 40.09);
+    tl.fromTo("#u28w1", { opacity: 0, scale: 1.45, y: 10 }, { opacity: 1, scale: 1, y: 0, duration: 0.14, ease: "back.out(3)" }, 40.16);
+    tl.fromTo("#u28w2", { opacity: 0, scale: 1.45, y: 10 }, { opacity: 1, scale: 1, y: 0, duration: 0.14, ease: "back.out(3)" }, 40.34);
+    tl.fromTo("#u28e", { opacity: 0, scale: 0.2, rotation: -25 }, { opacity: 1, scale: 1, rotation: 8, duration: 0.3, ease: "back.out(3)" }, 40.34); tl.to("#u28e", { rotation: -8, y: -10, duration: 0.5, ease: "sine.inOut", yoyo: true, repeat: 1 }, 40.68);
+    tl.fromTo("#u28w3", { opacity: 0, scale: 1.45, y: 10 }, { opacity: 1, scale: 1, y: 0, duration: 0.14, ease: "back.out(3)" }, 40.92);
+    tl.to("#u28-t", { opacity: 0, scale: 0.92, duration: 0.07 }, 40.96);
+    tl.fromTo("#u29w0", { opacity: 0, scale: 1.45, y: 10 }, { opacity: 1, scale: 1, y: 0, duration: 0.14, ease: "back.out(3)" }, 41.07);
+    tl.fromTo("#u29w1", { opacity: 0, scale: 1.45, y: 10 }, { opacity: 1, scale: 1, y: 0, duration: 0.14, ease: "back.out(3)" }, 41.35);
+    tl.fromTo("#u29w2", { opacity: 0, scale: 1.45, y: 10 }, { opacity: 1, scale: 1, y: 0, duration: 0.14, ease: "back.out(3)" }, 41.81);
+    tl.fromTo("#u29w3", { opacity: 0, scale: 1.45, y: 10 }, { opacity: 1, scale: 1, y: 0, duration: 0.14, ease: "back.out(3)" }, 42.18);
+    tl.to("#u29-t", { opacity: 0, scale: 0.92, duration: 0.07 }, 42.50);
+    tl.fromTo("#u30w0", { opacity: 0, scale: 1.45, y: 10 }, { opacity: 1, scale: 1, y: 0, duration: 0.14, ease: "back.out(3)" }, 42.61);
+    tl.fromTo("#u30w1", { opacity: 0, scale: 1.45, y: 10 }, { opacity: 1, scale: 1, y: 0, duration: 0.14, ease: "back.out(3)" }, 43.06);
+    tl.fromTo("#u30w2", { opacity: 0, scale: 1.45, y: 10 }, { opacity: 1, scale: 1, y: 0, duration: 0.14, ease: "back.out(3)" }, 43.56);
+    tl.fromTo("#u30w3", { opacity: 0, scale: 1.45, y: 10 }, { opacity: 1, scale: 1, y: 0, duration: 0.14, ease: "back.out(3)" }, 43.98);
+    tl.to("#u30-t", { opacity: 0, scale: 0.92, duration: 0.07 }, 43.99);
+    tl.fromTo("#u31w0", { opacity: 0, scale: 1.45, y: 10 }, { opacity: 1, scale: 1, y: 0, duration: 0.14, ease: "back.out(3)" }, 44.10);
+    tl.fromTo("#u31w1", { opacity: 0, scale: 1.45, y: 10 }, { opacity: 1, scale: 1, y: 0, duration: 0.14, ease: "back.out(3)" }, 44.38);
+    tl.to("#u31-t", { opacity: 0, scale: 0.92, duration: 0.07 }, 44.85);
+    tl.fromTo("#u32w0", { opacity: 0, scale: 1.45, y: 10 }, { opacity: 1, scale: 1, y: 0, duration: 0.14, ease: "back.out(3)" }, 44.96);
+    tl.fromTo("#u32w1", { opacity: 0, scale: 1.45, y: 10 }, { opacity: 1, scale: 1, y: 0, duration: 0.14, ease: "back.out(3)" }, 45.39);
+    tl.fromTo("#u32w2", { opacity: 0, scale: 1.45, y: 10 }, { opacity: 1, scale: 1, y: 0, duration: 0.14, ease: "back.out(3)" }, 45.69);
+    tl.fromTo("#u32w3", { opacity: 0, scale: 1.45, y: 10 }, { opacity: 1, scale: 1, y: 0, duration: 0.14, ease: "back.out(3)" }, 45.89);
+    tl.to("#u32-t", { opacity: 0, scale: 0.92, duration: 0.07 }, 46.02);
+    tl.fromTo("#u33w0", { opacity: 0, scale: 1.45, y: 10 }, { opacity: 1, scale: 1, y: 0, duration: 0.14, ease: "back.out(3)" }, 46.13);
+    tl.fromTo("#u33w1", { opacity: 0, scale: 1.45, y: 10 }, { opacity: 1, scale: 1, y: 0, duration: 0.14, ease: "back.out(3)" }, 46.73);
+    tl.to("#u33-t", { opacity: 0, scale: 0.92, duration: 0.07 }, 47.24);
+    tl.fromTo("#u34w0", { opacity: 0, scale: 1.45, y: 10 }, { opacity: 1, scale: 1, y: 0, duration: 0.14, ease: "back.out(3)" }, 47.35);
+    tl.fromTo("#u34w1", { opacity: 0, scale: 1.45, y: 10 }, { opacity: 1, scale: 1, y: 0, duration: 0.14, ease: "back.out(3)" }, 47.40);
+    tl.fromTo("#u34w2", { opacity: 0, scale: 1.45, y: 10 }, { opacity: 1, scale: 1, y: 0, duration: 0.14, ease: "back.out(3)" }, 47.64);
+    tl.fromTo("#u34w3", { opacity: 0, scale: 1.45, y: 10 }, { opacity: 1, scale: 1, y: 0, duration: 0.14, ease: "back.out(3)" }, 47.82);
+    tl.to("#u34-t", { opacity: 0, scale: 0.92, duration: 0.07 }, 47.90);
+    tl.fromTo("#u35w0", { opacity: 0, scale: 1.45, y: 10 }, { opacity: 1, scale: 1, y: 0, duration: 0.14, ease: "back.out(3)" }, 48.01);
+    tl.to("#u35-t", { opacity: 0, scale: 0.92, duration: 0.07 }, 48.42);
+    tl.fromTo("#u36w0", { opacity: 0, scale: 1.45, y: 10 }, { opacity: 1, scale: 1, y: 0, duration: 0.14, ease: "back.out(3)" }, 48.53);
+    tl.fromTo("#u36w1", { opacity: 0, scale: 1.45, y: 10 }, { opacity: 1, scale: 1, y: 0, duration: 0.14, ease: "back.out(3)" }, 48.78);
+    tl.fromTo("#u36w2", { opacity: 0, scale: 1.45, y: 10 }, { opacity: 1, scale: 1, y: 0, duration: 0.14, ease: "back.out(3)" }, 48.99);
+    tl.fromTo("#u36w3", { opacity: 0, scale: 1.45, y: 10 }, { opacity: 1, scale: 1, y: 0, duration: 0.14, ease: "back.out(3)" }, 49.47);
+    tl.to("#u36-t", { opacity: 0, scale: 0.92, duration: 0.07 }, 49.65);
+    tl.fromTo("#u37w0", { opacity: 0, scale: 1.45, y: 10 }, { opacity: 1, scale: 1, y: 0, duration: 0.14, ease: "back.out(3)" }, 49.76);
+    tl.fromTo("#u37w1", { opacity: 0, scale: 1.45, y: 10 }, { opacity: 1, scale: 1, y: 0, duration: 0.14, ease: "back.out(3)" }, 49.89);
+    tl.fromTo("#u37w2", { opacity: 0, scale: 1.45, y: 10 }, { opacity: 1, scale: 1, y: 0, duration: 0.14, ease: "back.out(3)" }, 50.23);
+    tl.fromTo("#u37w3", { opacity: 0, scale: 1.45, y: 10 }, { opacity: 1, scale: 1, y: 0, duration: 0.14, ease: "back.out(3)" }, 50.61);
+    tl.to("#u37-t", { opacity: 0, scale: 0.92, duration: 0.07 }, 51.20);
+    tl.fromTo("#u38w0", { opacity: 0, scale: 1.45, y: 10 }, { opacity: 1, scale: 1, y: 0, duration: 0.14, ease: "back.out(3)" }, 51.31);
+    tl.fromTo("#u38w1", { opacity: 0, scale: 1.45, y: 10 }, { opacity: 1, scale: 1, y: 0, duration: 0.14, ease: "back.out(3)" }, 51.66);
+    tl.fromTo("#u38e", { opacity: 0, scale: 0.2, rotation: -25 }, { opacity: 1, scale: 1, rotation: 8, duration: 0.3, ease: "back.out(3)" }, 51.66); tl.to("#u38e", { rotation: -8, y: -10, duration: 0.5, ease: "sine.inOut", yoyo: true, repeat: 1 }, 52.00);
+    tl.fromTo("#u38w2", { opacity: 0, scale: 1.45, y: 10 }, { opacity: 1, scale: 1, y: 0, duration: 0.14, ease: "back.out(3)" }, 52.04);
+    tl.fromTo("#u38w3", { opacity: 0, scale: 1.45, y: 10 }, { opacity: 1, scale: 1, y: 0, duration: 0.14, ease: "back.out(3)" }, 52.17);
+    tl.to("#u38-t", { opacity: 0, scale: 0.92, duration: 0.07 }, 52.70);
+    tl.fromTo("#u39w0", { opacity: 0, scale: 1.45, y: 10 }, { opacity: 1, scale: 1, y: 0, duration: 0.14, ease: "back.out(3)" }, 52.81);
+    tl.fromTo("#u39w1", { opacity: 0, scale: 1.45, y: 10 }, { opacity: 1, scale: 1, y: 0, duration: 0.14, ease: "back.out(3)" }, 53.25);
+    tl.fromTo("#u39w2", { opacity: 0, scale: 1.45, y: 10 }, { opacity: 1, scale: 1, y: 0, duration: 0.14, ease: "back.out(3)" }, 53.75);
+    tl.to("#u39-t", { opacity: 0, scale: 0.92, duration: 0.07 }, 54.25);
+    tl.fromTo("#u40w0", { opacity: 0, scale: 1.45, y: 10 }, { opacity: 1, scale: 1, y: 0, duration: 0.14, ease: "back.out(3)" }, 54.36);
+    tl.fromTo("#u40w1", { opacity: 0, scale: 1.45, y: 10 }, { opacity: 1, scale: 1, y: 0, duration: 0.14, ease: "back.out(3)" }, 54.45);
+    tl.fromTo("#u40w2", { opacity: 0, scale: 1.45, y: 10 }, { opacity: 1, scale: 1, y: 0, duration: 0.14, ease: "back.out(3)" }, 55.04);
+    tl.fromTo("#u40w3", { opacity: 0, scale: 1.45, y: 10 }, { opacity: 1, scale: 1, y: 0, duration: 0.14, ease: "back.out(3)" }, 55.32);
+    tl.to("#u40-t", { opacity: 0, scale: 0.92, duration: 0.07 }, 55.40);
+    tl.fromTo("#u41w0", { opacity: 0, scale: 1.45, y: 10 }, { opacity: 1, scale: 1, y: 0, duration: 0.14, ease: "back.out(3)" }, 55.51);
+    tl.fromTo("#u41w1", { opacity: 0, scale: 1.45, y: 10 }, { opacity: 1, scale: 1, y: 0, duration: 0.14, ease: "back.out(3)" }, 56.42);
+    tl.to("#u41-t", { opacity: 0, scale: 0.92, duration: 0.07 }, 57.05);
+    tl.fromTo("#u42w0", { opacity: 0, scale: 1.45, y: 10 }, { opacity: 1, scale: 1, y: 0, duration: 0.14, ease: "back.out(3)" }, 57.16);
+    tl.to("#u42-t", { opacity: 0, scale: 0.92, duration: 0.07 }, 57.61);
+    tl.fromTo("#u43w0", { opacity: 0, scale: 1.45, y: 10 }, { opacity: 1, scale: 1, y: 0, duration: 0.14, ease: "back.out(3)" }, 57.72);
+    tl.fromTo("#u43w1", { opacity: 0, scale: 1.45, y: 10 }, { opacity: 1, scale: 1, y: 0, duration: 0.14, ease: "back.out(3)" }, 57.85);
+    tl.fromTo("#u43w2", { opacity: 0, scale: 1.45, y: 10 }, { opacity: 1, scale: 1, y: 0, duration: 0.14, ease: "back.out(3)" }, 58.08);
+    tl.fromTo("#u43w3", { opacity: 0, scale: 1.45, y: 10 }, { opacity: 1, scale: 1, y: 0, duration: 0.14, ease: "back.out(3)" }, 58.43);
+    tl.to("#u43-t", { opacity: 0, scale: 0.92, duration: 0.07 }, 58.63);
+    tl.fromTo("#u44w0", { opacity: 0, scale: 1.45, y: 10 }, { opacity: 1, scale: 1, y: 0, duration: 0.14, ease: "back.out(3)" }, 58.74);
+    tl.to("#u44-t", { opacity: 0, scale: 0.92, duration: 0.07 }, 59.05);
+    tl.fromTo("#u45w0", { opacity: 0, scale: 1.45, y: 10 }, { opacity: 1, scale: 1, y: 0, duration: 0.14, ease: "back.out(3)" }, 59.16);
+    tl.fromTo("#u45w1", { opacity: 0, scale: 1.45, y: 10 }, { opacity: 1, scale: 1, y: 0, duration: 0.14, ease: "back.out(3)" }, 59.54);
+    tl.fromTo("#u45w2", { opacity: 0, scale: 1.45, y: 10 }, { opacity: 1, scale: 1, y: 0, duration: 0.14, ease: "back.out(3)" }, 60.26);
+    tl.fromTo("#u45w3", { opacity: 0, scale: 1.45, y: 10 }, { opacity: 1, scale: 1, y: 0, duration: 0.14, ease: "back.out(3)" }, 60.41);
+    tl.to("#u45-t", { opacity: 0, scale: 0.92, duration: 0.07 }, 60.38);
+    tl.fromTo("#u46w0", { opacity: 0, scale: 1.45, y: 10 }, { opacity: 1, scale: 1, y: 0, duration: 0.14, ease: "back.out(3)" }, 60.49);
+    tl.fromTo("#u46w1", { opacity: 0, scale: 1.45, y: 10 }, { opacity: 1, scale: 1, y: 0, duration: 0.14, ease: "back.out(3)" }, 60.66);
+    tl.fromTo("#u46w2", { opacity: 0, scale: 1.45, y: 10 }, { opacity: 1, scale: 1, y: 0, duration: 0.14, ease: "back.out(3)" }, 60.96);
+    tl.to("#u46-t", { opacity: 0, scale: 0.92, duration: 0.07 }, 61.14);
+    tl.fromTo("#u47w0", { opacity: 0, scale: 1.45, y: 10 }, { opacity: 1, scale: 1, y: 0, duration: 0.14, ease: "back.out(3)" }, 61.25);
+    tl.fromTo("#u47w1", { opacity: 0, scale: 1.45, y: 10 }, { opacity: 1, scale: 1, y: 0, duration: 0.14, ease: "back.out(3)" }, 61.49);
+    tl.fromTo("#u47w2", { opacity: 0, scale: 1.45, y: 10 }, { opacity: 1, scale: 1, y: 0, duration: 0.14, ease: "back.out(3)" }, 61.69);
+    tl.to("#u47-t", { opacity: 0, scale: 0.92, duration: 0.07 }, 62.49);
+    tl.fromTo("#u48w0", { opacity: 0, scale: 1.45, y: 10 }, { opacity: 1, scale: 1, y: 0, duration: 0.14, ease: "back.out(3)" }, 62.60);
+    tl.fromTo("#u48w1", { opacity: 0, scale: 1.45, y: 10 }, { opacity: 1, scale: 1, y: 0, duration: 0.14, ease: "back.out(3)" }, 62.67);
+    tl.fromTo("#u48w2", { opacity: 0, scale: 1.45, y: 10 }, { opacity: 1, scale: 1, y: 0, duration: 0.14, ease: "back.out(3)" }, 62.97);
+    tl.fromTo("#u48w3", { opacity: 0, scale: 1.45, y: 10 }, { opacity: 1, scale: 1, y: 0, duration: 0.14, ease: "back.out(3)" }, 63.12);
+    tl.to("#u48-t", { opacity: 0, scale: 0.92, duration: 0.07 }, 63.84);
+    tl.fromTo("#u49w0", { opacity: 0, scale: 1.45, y: 10 }, { opacity: 1, scale: 1, y: 0, duration: 0.14, ease: "back.out(3)" }, 63.95);
+    tl.fromTo("#u49w1", { opacity: 0, scale: 1.45, y: 10 }, { opacity: 1, scale: 1, y: 0, duration: 0.14, ease: "back.out(3)" }, 64.22);
+    tl.fromTo("#u49w2", { opacity: 0, scale: 1.45, y: 10 }, { opacity: 1, scale: 1, y: 0, duration: 0.14, ease: "back.out(3)" }, 64.57);
+    tl.fromTo("#u49w3", { opacity: 0, scale: 1.45, y: 10 }, { opacity: 1, scale: 1, y: 0, duration: 0.14, ease: "back.out(3)" }, 64.76);
+    tl.to("#u49-t", { opacity: 0, scale: 0.92, duration: 0.07 }, 64.93);
+    tl.fromTo("#u50w0", { opacity: 0, scale: 1.45, y: 10 }, { opacity: 1, scale: 1, y: 0, duration: 0.14, ease: "back.out(3)" }, 65.04);
+    tl.fromTo("#u50w1", { opacity: 0, scale: 1.45, y: 10 }, { opacity: 1, scale: 1, y: 0, duration: 0.14, ease: "back.out(3)" }, 65.35);
+    tl.fromTo("#u50w2", { opacity: 0, scale: 1.45, y: 10 }, { opacity: 1, scale: 1, y: 0, duration: 0.14, ease: "back.out(3)" }, 65.62);
+    tl.fromTo("#u50w3", { opacity: 0, scale: 1.45, y: 10 }, { opacity: 1, scale: 1, y: 0, duration: 0.14, ease: "back.out(3)" }, 65.81);
+    tl.to("#u50-t", { opacity: 0, scale: 0.92, duration: 0.07 }, 66.05);
+    tl.fromTo("#u51w0", { opacity: 0, scale: 1.45, y: 10 }, { opacity: 1, scale: 1, y: 0, duration: 0.14, ease: "back.out(3)" }, 66.16);
+    tl.fromTo("#u51w1", { opacity: 0, scale: 1.45, y: 10 }, { opacity: 1, scale: 1, y: 0, duration: 0.14, ease: "back.out(3)" }, 66.35);
+    tl.fromTo("#u51w2", { opacity: 0, scale: 1.45, y: 10 }, { opacity: 1, scale: 1, y: 0, duration: 0.14, ease: "back.out(3)" }, 66.53);
+    tl.to("#u51-t", { opacity: 0, scale: 0.92, duration: 0.07 }, 67.10);
+    tl.fromTo("#u52w0", { opacity: 0, scale: 1.45, y: 10 }, { opacity: 1, scale: 1, y: 0, duration: 0.14, ease: "back.out(3)" }, 67.21);
+    tl.fromTo("#u52w1", { opacity: 0, scale: 1.45, y: 10 }, { opacity: 1, scale: 1, y: 0, duration: 0.14, ease: "back.out(3)" }, 67.53);
+    tl.fromTo("#u52w2", { opacity: 0, scale: 1.45, y: 10 }, { opacity: 1, scale: 1, y: 0, duration: 0.14, ease: "back.out(3)" }, 67.86);
+    tl.fromTo("#u52w3", { opacity: 0, scale: 1.45, y: 10 }, { opacity: 1, scale: 1, y: 0, duration: 0.14, ease: "back.out(3)" }, 68.01);
+    tl.to("#u52-t", { opacity: 0, scale: 0.92, duration: 0.07 }, 68.01);
+    tl.fromTo("#u53w0", { opacity: 0, scale: 1.45, y: 10 }, { opacity: 1, scale: 1, y: 0, duration: 0.14, ease: "back.out(3)" }, 68.12);
+    tl.fromTo("#u53w1", { opacity: 0, scale: 1.45, y: 10 }, { opacity: 1, scale: 1, y: 0, duration: 0.14, ease: "back.out(3)" }, 68.51);
+    tl.fromTo("#u53w2", { opacity: 0, scale: 1.45, y: 10 }, { opacity: 1, scale: 1, y: 0, duration: 0.14, ease: "back.out(3)" }, 68.89);
+    tl.fromTo("#u53w3", { opacity: 0, scale: 1.45, y: 10 }, { opacity: 1, scale: 1, y: 0, duration: 0.14, ease: "back.out(3)" }, 69.48);
+    tl.to("#u53-t", { opacity: 0, scale: 0.92, duration: 0.07 }, 70.20);
+    tl.fromTo("#u54w0", { opacity: 0, scale: 1.45, y: 10 }, { opacity: 1, scale: 1, y: 0, duration: 0.14, ease: "back.out(3)" }, 70.31);
+    tl.fromTo("#u54w1", { opacity: 0, scale: 1.45, y: 10 }, { opacity: 1, scale: 1, y: 0, duration: 0.14, ease: "back.out(3)" }, 70.44);
+    tl.fromTo("#u54w2", { opacity: 0, scale: 1.45, y: 10 }, { opacity: 1, scale: 1, y: 0, duration: 0.14, ease: "back.out(3)" }, 70.81);
+    tl.fromTo("#u54w3", { opacity: 0, scale: 1.45, y: 10 }, { opacity: 1, scale: 1, y: 0, duration: 0.14, ease: "back.out(3)" }, 70.95);
+    tl.to("#u54-t", { opacity: 0, scale: 0.92, duration: 0.07 }, 71.79);
+    tl.fromTo("#u55w0", { opacity: 0, scale: 1.45, y: 10 }, { opacity: 1, scale: 1, y: 0, duration: 0.14, ease: "back.out(3)" }, 71.90);
+    tl.fromTo("#u55w1", { opacity: 0, scale: 1.45, y: 10 }, { opacity: 1, scale: 1, y: 0, duration: 0.14, ease: "back.out(3)" }, 72.38);
+    tl.fromTo("#u55w2", { opacity: 0, scale: 1.45, y: 10 }, { opacity: 1, scale: 1, y: 0, duration: 0.14, ease: "back.out(3)" }, 72.68);
+    tl.fromTo("#u55w3", { opacity: 0, scale: 1.45, y: 10 }, { opacity: 1, scale: 1, y: 0, duration: 0.14, ease: "back.out(3)" }, 72.82);
+    tl.to("#u55-t", { opacity: 0, scale: 0.92, duration: 0.07 }, 72.92);
+    tl.fromTo("#u56w0", { opacity: 0, scale: 1.45, y: 10 }, { opacity: 1, scale: 1, y: 0, duration: 0.14, ease: "back.out(3)" }, 73.03);
+    tl.fromTo("#u56w1", { opacity: 0, scale: 1.45, y: 10 }, { opacity: 1, scale: 1, y: 0, duration: 0.14, ease: "back.out(3)" }, 73.21);
+    tl.to("#u56-t", { opacity: 0, scale: 0.92, duration: 0.07 }, 74.15);
+    tl.fromTo("#u57w0", { opacity: 0, scale: 1.45, y: 10 }, { opacity: 1, scale: 1, y: 0, duration: 0.14, ease: "back.out(3)" }, 74.26);
+    tl.fromTo("#u57w1", { opacity: 0, scale: 1.45, y: 10 }, { opacity: 1, scale: 1, y: 0, duration: 0.14, ease: "back.out(3)" }, 74.65);
+    tl.fromTo("#u57w2", { opacity: 0, scale: 1.45, y: 10 }, { opacity: 1, scale: 1, y: 0, duration: 0.14, ease: "back.out(3)" }, 75.01);
+    tl.fromTo("#u57w3", { opacity: 0, scale: 1.45, y: 10 }, { opacity: 1, scale: 1, y: 0, duration: 0.14, ease: "back.out(3)" }, 75.23);
+    tl.to("#u57-t", { opacity: 0, scale: 0.92, duration: 0.07 }, 75.25);
+    tl.fromTo("#u58w0", { opacity: 0, scale: 1.45, y: 10 }, { opacity: 1, scale: 1, y: 0, duration: 0.14, ease: "back.out(3)" }, 75.36);
+    tl.fromTo("#u58w1", { opacity: 0, scale: 1.45, y: 10 }, { opacity: 1, scale: 1, y: 0, duration: 0.14, ease: "back.out(3)" }, 75.47);
+    tl.to("#u58-t", { opacity: 0, scale: 0.92, duration: 0.07 }, 75.89);
+    tl.fromTo("#u59w0", { opacity: 0, scale: 1.45, y: 10 }, { opacity: 1, scale: 1, y: 0, duration: 0.14, ease: "back.out(3)" }, 76.00);
+    tl.fromTo("#u59w1", { opacity: 0, scale: 1.45, y: 10 }, { opacity: 1, scale: 1, y: 0, duration: 0.14, ease: "back.out(3)" }, 76.48);
+    tl.fromTo("#u59e", { opacity: 0, scale: 0.2, rotation: -25 }, { opacity: 1, scale: 1, rotation: 8, duration: 0.3, ease: "back.out(3)" }, 76.48); tl.to("#u59e", { rotation: -8, y: -10, duration: 0.5, ease: "sine.inOut", yoyo: true, repeat: 1 }, 76.82);
+    tl.fromTo("#u59w2", { opacity: 0, scale: 1.45, y: 10 }, { opacity: 1, scale: 1, y: 0, duration: 0.14, ease: "back.out(3)" }, 76.75);
+    tl.fromTo("#u59w3", { opacity: 0, scale: 1.45, y: 10 }, { opacity: 1, scale: 1, y: 0, duration: 0.14, ease: "back.out(3)" }, 76.82);
+    tl.to("#u59-t", { opacity: 0, scale: 0.92, duration: 0.07 }, 77.24);
+    tl.fromTo("#u60w0", { opacity: 0, scale: 1.45, y: 10 }, { opacity: 1, scale: 1, y: 0, duration: 0.14, ease: "back.out(3)" }, 77.34);
+    tl.to("#u60-t", { opacity: 0, scale: 0.92, duration: 0.07 }, 77.56);
+    tl.fromTo("#u61w0", { opacity: 0, scale: 1.45, y: 10 }, { opacity: 1, scale: 1, y: 0, duration: 0.14, ease: "back.out(3)" }, 77.67);
+    tl.to("#u61-t", { opacity: 0, scale: 0.92, duration: 0.07 }, 78.29);
+    tl.fromTo("#u62w0", { opacity: 0, scale: 1.45, y: 10 }, { opacity: 1, scale: 1, y: 0, duration: 0.14, ease: "back.out(3)" }, 78.40);
+    tl.fromTo("#u62w1", { opacity: 0, scale: 1.45, y: 10 }, { opacity: 1, scale: 1, y: 0, duration: 0.14, ease: "back.out(3)" }, 78.44);
+    tl.fromTo("#u62w2", { opacity: 0, scale: 1.45, y: 10 }, { opacity: 1, scale: 1, y: 0, duration: 0.14, ease: "back.out(3)" }, 78.66);
+    tl.fromTo("#u62w3", { opacity: 0, scale: 1.45, y: 10 }, { opacity: 1, scale: 1, y: 0, duration: 0.14, ease: "back.out(3)" }, 78.74);
+    tl.to("#u62-t", { opacity: 0, scale: 0.92, duration: 0.07 }, 78.73);
+    tl.fromTo("#u63w0", { opacity: 0, scale: 1.45, y: 10 }, { opacity: 1, scale: 1, y: 0, duration: 0.14, ease: "back.out(3)" }, 78.84);
+    tl.fromTo("#u63w1", { opacity: 0, scale: 1.45, y: 10 }, { opacity: 1, scale: 1, y: 0, duration: 0.14, ease: "back.out(3)" }, 79.00);
+    tl.fromTo("#u63e", { opacity: 0, scale: 0.2, rotation: -25 }, { opacity: 1, scale: 1, rotation: 8, duration: 0.3, ease: "back.out(3)" }, 79.00); tl.to("#u63e", { rotation: -8, y: -10, duration: 0.5, ease: "sine.inOut", yoyo: true, repeat: 1 }, 79.34);
+    tl.fromTo("#u63w2", { opacity: 0, scale: 1.45, y: 10 }, { opacity: 1, scale: 1, y: 0, duration: 0.14, ease: "back.out(3)" }, 79.25);
+    tl.fromTo("#u63w3", { opacity: 0, scale: 1.45, y: 10 }, { opacity: 1, scale: 1, y: 0, duration: 0.14, ease: "back.out(3)" }, 79.37);
+    tl.to("#u63-t", { opacity: 0, scale: 0.92, duration: 0.07 }, 79.94);
+    tl.fromTo("#u64w0", { opacity: 0, scale: 1.45, y: 10 }, { opacity: 1, scale: 1, y: 0, duration: 0.14, ease: "back.out(3)" }, 80.05);
+    tl.to("#u64-t", { opacity: 0, scale: 0.92, duration: 0.07 }, 80.39);
+    tl.fromTo("#u65w0", { opacity: 0, scale: 1.45, y: 10 }, { opacity: 1, scale: 1, y: 0, duration: 0.14, ease: "back.out(3)" }, 80.50);
+    tl.fromTo("#u65w1", { opacity: 0, scale: 1.45, y: 10 }, { opacity: 1, scale: 1, y: 0, duration: 0.14, ease: "back.out(3)" }, 80.66);
+    tl.fromTo("#u65w2", { opacity: 0, scale: 1.45, y: 10 }, { opacity: 1, scale: 1, y: 0, duration: 0.14, ease: "back.out(3)" }, 80.94);
+    tl.to("#u65-t", { opacity: 0, scale: 0.92, duration: 0.07 }, 81.30);
+    tl.fromTo("#u66w0", { opacity: 0, scale: 1.45, y: 10 }, { opacity: 1, scale: 1, y: 0, duration: 0.14, ease: "back.out(3)" }, 81.41);
+    tl.fromTo("#u66w1", { opacity: 0, scale: 1.45, y: 10 }, { opacity: 1, scale: 1, y: 0, duration: 0.14, ease: "back.out(3)" }, 81.80);
+    tl.fromTo("#u66w2", { opacity: 0, scale: 1.45, y: 10 }, { opacity: 1, scale: 1, y: 0, duration: 0.14, ease: "back.out(3)" }, 81.94);
+    tl.to("#u66-t", { opacity: 0, scale: 0.92, duration: 0.07 }, 82.23);
+    tl.fromTo("#u67w0", { opacity: 0, scale: 1.45, y: 10 }, { opacity: 1, scale: 1, y: 0, duration: 0.14, ease: "back.out(3)" }, 82.34);
+    tl.to("#u67-t", { opacity: 0, scale: 0.92, duration: 0.07 }, 83.16);
+    tl.fromTo("#u68w0", { opacity: 0, scale: 1.45, y: 10 }, { opacity: 1, scale: 1, y: 0, duration: 0.14, ease: "back.out(3)" }, 83.27);
+    tl.fromTo("#u68w1", { opacity: 0, scale: 1.45, y: 10 }, { opacity: 1, scale: 1, y: 0, duration: 0.14, ease: "back.out(3)" }, 83.32);
+    tl.fromTo("#u68w2", { opacity: 0, scale: 1.45, y: 10 }, { opacity: 1, scale: 1, y: 0, duration: 0.14, ease: "back.out(3)" }, 83.58);
+    tl.to("#u68-t", { opacity: 0, scale: 0.92, duration: 0.07 }, 83.76);
+    tl.fromTo("#u69w0", { opacity: 0, scale: 1.45, y: 10 }, { opacity: 1, scale: 1, y: 0, duration: 0.14, ease: "back.out(3)" }, 83.87);
+    tl.fromTo("#u69w1", { opacity: 0, scale: 1.45, y: 10 }, { opacity: 1, scale: 1, y: 0, duration: 0.14, ease: "back.out(3)" }, 84.25);
+    tl.fromTo("#u69w2", { opacity: 0, scale: 1.45, y: 10 }, { opacity: 1, scale: 1, y: 0, duration: 0.14, ease: "back.out(3)" }, 84.61);
+    tl.fromTo("#u69w3", { opacity: 0, scale: 1.45, y: 10 }, { opacity: 1, scale: 1, y: 0, duration: 0.14, ease: "back.out(3)" }, 84.74);
+    tl.to("#u69-t", { opacity: 0, scale: 0.92, duration: 0.07 }, 85.01);
+    tl.fromTo("#u70w0", { opacity: 0, scale: 1.45, y: 10 }, { opacity: 1, scale: 1, y: 0, duration: 0.14, ease: "back.out(3)" }, 85.12);
+    tl.fromTo("#u70w1", { opacity: 0, scale: 1.45, y: 10 }, { opacity: 1, scale: 1, y: 0, duration: 0.14, ease: "back.out(3)" }, 85.19);
+    tl.fromTo("#u70w2", { opacity: 0, scale: 1.45, y: 10 }, { opacity: 1, scale: 1, y: 0, duration: 0.14, ease: "back.out(3)" }, 85.33);
+    tl.fromTo("#u70w3", { opacity: 0, scale: 1.45, y: 10 }, { opacity: 1, scale: 1, y: 0, duration: 0.14, ease: "back.out(3)" }, 85.62);
+    tl.to("#u70-t", { opacity: 0, scale: 0.92, duration: 0.07 }, 85.73);
+    tl.fromTo("#u71w0", { opacity: 0, scale: 1.45, y: 10 }, { opacity: 1, scale: 1, y: 0, duration: 0.14, ease: "back.out(3)" }, 85.84);
+    tl.to("#u71-t", { opacity: 0, scale: 0.92, duration: 0.07 }, 86.42);
+    tl.fromTo("#u72w0", { opacity: 0, scale: 1.45, y: 10 }, { opacity: 1, scale: 1, y: 0, duration: 0.14, ease: "back.out(3)" }, 86.53);
+    tl.fromTo("#u72w1", { opacity: 0, scale: 1.45, y: 10 }, { opacity: 1, scale: 1, y: 0, duration: 0.14, ease: "back.out(3)" }, 86.77);
+    tl.fromTo("#u72w2", { opacity: 0, scale: 1.45, y: 10 }, { opacity: 1, scale: 1, y: 0, duration: 0.14, ease: "back.out(3)" }, 86.83);
+    tl.fromTo("#u72w3", { opacity: 0, scale: 1.45, y: 10 }, { opacity: 1, scale: 1, y: 0, duration: 0.14, ease: "back.out(3)" }, 86.90);
+    tl.fromTo("#u72e", { opacity: 0, scale: 0.2, rotation: -25 }, { opacity: 1, scale: 1, rotation: 8, duration: 0.3, ease: "back.out(3)" }, 86.90); tl.to("#u72e", { rotation: -8, y: -10, duration: 0.5, ease: "sine.inOut", yoyo: true, repeat: 1 }, 87.24);
+    tl.to("#u72-t", { opacity: 0, scale: 0.92, duration: 0.07 }, 87.66);
+    tl.fromTo("#k0-in", { opacity: 0, scale: 1.6, rotation: 4 }, { opacity: 1, scale: 1, rotation: -2, duration: 0.2, ease: "back.out(2.5)" }, 12.34); tl.to("#k0-in", { opacity: 0, y: -20, duration: 0.15 }, 13.71);
+    tl.fromTo("#k1-in", { opacity: 0, scale: 1.6, rotation: -4 }, { opacity: 1, scale: 1, rotation: 2, duration: 0.2, ease: "back.out(2.5)" }, 19.41); tl.to("#k1-in", { opacity: 0, y: -20, duration: 0.15 }, 20.24);
+    tl.fromTo("#k2-in", { opacity: 0, scale: 1.6, rotation: 4 }, { opacity: 1, scale: 1, rotation: -2, duration: 0.2, ease: "back.out(2.5)" }, 43.00); tl.to("#k2-in", { opacity: 0, y: -20, duration: 0.15 }, 44.64);
+    tl.fromTo("#k3-in", { opacity: 0, scale: 1.6, rotation: -4 }, { opacity: 1, scale: 1, rotation: 2, duration: 0.2, ease: "back.out(2.5)" }, 52.80); tl.to("#k3-in", { opacity: 0, y: -20, duration: 0.15 }, 54.02);
+    tl.fromTo("#k4-in", { opacity: 0, scale: 1.6, rotation: 4 }, { opacity: 1, scale: 1, rotation: -2, duration: 0.2, ease: "back.out(2.5)" }, 59.53); tl.to("#k4-in", { opacity: 0, y: -20, duration: 0.15 }, 62.26);
+    tl.fromTo("#k5-in", { opacity: 0, scale: 1.6, rotation: -4 }, { opacity: 1, scale: 1, rotation: 2, duration: 0.2, ease: "back.out(2.5)" }, 62.67); tl.to("#k5-in", { opacity: 0, y: -20, duration: 0.15 }, 63.73);
+    tl.fromTo("#k6-in", { opacity: 0, scale: 1.6, rotation: 4 }, { opacity: 1, scale: 1, rotation: -2, duration: 0.2, ease: "back.out(2.5)" }, 65.75); tl.to("#k6-in", { opacity: 0, y: -20, duration: 0.15 }, 66.89);
+    tl.fromTo("#k7-in", { opacity: 0, scale: 1.6, rotation: -4 }, { opacity: 1, scale: 1, rotation: 2, duration: 0.2, ease: "back.out(2.5)" }, 73.20); tl.to("#k7-in", { opacity: 0, y: -20, duration: 0.15 }, 73.94);
+    tl.to("#k7-in", { x: 6, duration: 0.03, repeat: 22, yoyo: true }, 73.40);
+    tl.fromTo("#c0-in", { opacity: 0, scale: 3.2 }, { opacity: 1, scale: 1, duration: 0.18, ease: "power4.out" }, 2.89); tl.to("#c0-in", { opacity: 0, scale: 0.7, duration: 0.12 }, 3.64);
+    tl.fromTo("#c1-in", { opacity: 0, scale: 3.2 }, { opacity: 1, scale: 1, duration: 0.18, ease: "power4.out" }, 3.76); tl.to("#c1-in", { opacity: 0, scale: 0.7, duration: 0.12 }, 4.62);
+    tl.fromTo("#c2-in", { opacity: 0, scale: 3.2 }, { opacity: 1, scale: 1, duration: 0.18, ease: "power4.out" }, 4.74); tl.to("#c2-in", { opacity: 0, scale: 0.7, duration: 0.12 }, 5.21);
+    tl.fromTo("#c3-in", { opacity: 0, scale: 3.2 }, { opacity: 1, scale: 1, duration: 0.18, ease: "power4.out" }, 5.33); tl.to("#c3-in", { opacity: 0, scale: 0.7, duration: 0.12 }, 7.31);
+    tl.to("#c3-in", { keyframes: [{ x: -18, y: 8, rotation: -3, duration: 0.04 }, { x: 16, y: -10, rotation: 3, duration: 0.04 }, { x: 0, y: 0, rotation: 0, duration: 0.04 }], repeat: 15 }, 5.53);
+
+    tl.fromTo("#ende-in", { opacity: 0, scale: 0.9 }, { opacity: 1, scale: 1, duration: 0.5, ease: "back.out(2)" }, 86.47);
+    window.__timelines["untertitel"] = tl;
+  </script>
+</template>

@@ -208,3 +208,14 @@ Siehe `references/inspiration-what-if.md`. Bausteine aus Video 03 (`videos/03-oh
 | Stimme ab 0,0 s, ~170 WPM, Musikteppich, keine Wasserzeichen | ✅ | ❌ |
 
 **Bei ≤8/11 Punkten: Idee überarbeiten, bevor produziert wird.**
+
+## Video 05 „Alle schreien gleichzeitig“ – Learnings (Cartoon-Menschen)
+
+Vorlage: `videos/05-alle-schreien/` (`makePeople()` = instanzierte Cartoon-Menschen mit Object3D-Skelett, `makeFarCrowd()` für Tausende Hintergrund-Figuren, mehrere Szenen per `rpass.scene`).
+- **Stil je nach Wunsch:** Roblox-Klötze (Regel 16) ODER menschliche Cartoon-Figuren (großer Kugelkopf, Kapsel-Glieder, große Augen, Mund als dunkle Ellipse mit Zunge/Zähnen – Schrei = Mund weit auf, Arme hoch, Kopf zurück). Posen: `scream`, `up`, `cover` (Ohren zuhalten), `cup` (Hand am Ohr), `shrug`, `wave`, `sit`.
+- **Start in Egoperspektive** ist erlaubt, wenn der Creator es will (statt Luftaufnahme): Kamera auf Kopfhöhe, POV-Hände + Handy mit „REC“ an der Kamera.
+- **Mehrere Welten = mehrere `THREE.Scene`s** (Times Square, Weltall, Räume, Landkarte in km, Feld) statt Innenräume unter der Erde; `camera.near` pro Shot setzen (Weltall/Karte 0,1–1), sonst Z-Fighting; nach `s.f()` `camera.updateMatrixWorld(true)` (Kamera hängt in einer Szene).
+- **Licht:** Fülllicht an der Kamera max. ~1,6 (sonst weiß überstrahlte Gesichter), Bloom-Threshold 0,92.
+- **Sperrzonen** in der Menge um Kamerawege/Helden, sonst steckt die Kamera in Köpfen.
+- **SFX über ElevenLabs `sound-generation`** kosten im Free-Plan keine Zeichen → Massenschrei, Tauben, Alarm, Baby/Hund, Donner, Druckwelle. **v3-Stimme kostet mehr als die Zeichenzahl** (1.618 Zeichen → 2.078 verbraucht).
+- Zahlen im Untertitel als Ziffern: `text` mit Ziffern, `tts` ausgeschrieben, gleiche Wortanzahl → Overlay-Generator übernimmt die Anzeige-Wörter.

@@ -1,0 +1,3 @@
+// automatisch erzeugt von tools/build_timing.py
+export const T = {"drei": 2.94, "zwei": 3.81, "eins": 4.79, "schrei": 5.38, "einzeln": 8.72, "motorrad": 11.44, "times": 13.97, "herum": 16.86, "tauben": 20.5, "alarm": 22.57, "watch": 24.79, "welt": 28.95, "globus": 30.24, "tokio": 33.02, "berlin": 34.68, "zahnarzt": 36.41, "pilot": 37.89, "iss": 40.01, "weltall": 42.6, "innen": 44.9, "kreis": 47.27, "km": 51.25, "rech": 54.28, "luft": 57.1, "druck": 59.1, "langsam": 62.52, "rand": 63.89, "donner": 67.15, "still": 70.23, "pfeifen": 71.84, "aufhoeren": 74.2, "babys": 75.94, "kumpel": 78.32, "was": 82.3, "frage": 83.16, "karte": 86.47, "schrei2": 6.88, "ende": 90.04};
+export const TALK = [{"who": "F", "s": 82.38, "e": 82.79}, {"who": "D", "s": 80.09, "e": 81.33}];
