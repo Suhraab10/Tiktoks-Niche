@@ -7,3 +7,4 @@ videos/04-keine-looksmaxxer/renders/*.mp4
 videos/05-alle-schreien/renders/*.mp4
 tools-shared/piper/*.onnx
 videos/06-sie-sehen-dich/renders/*.mp4
+videos/*/renders/*.log
