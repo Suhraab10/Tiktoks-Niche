@@ -1,0 +1,114 @@
+[
+ {
+  "who": "N",
+  "engine": "el",
+  "voice": "TX3LPaxmHKxFdv7VOQHJ",
+  "text": "Was wäre, wenn in dieser Stadt alle…",
+  "tts": "[excited] Was wäre, wenn in dieser Stadt alle Menschen plötzlich",
+  "cut_after": "alle",
+  "pause_after": 3.2
+ },
+ {
+  "who": "L",
+  "engine": "el",
+  "voice": "cgSgspJ2msm6clMCkdW9",
+  "text": "Psst… er guckt schon wieder.",
+  "tts": "[whispers] Psst … er guckt schon wieder.",
+  "pause_after": 0.7
+ },
+ {
+  "who": "K",
+  "engine": "piper",
+  "pitch": 0.92,
+  "text": "Jeder hier weiß, dass du unsere Videos guckst. Aber keiner hat dir gesagt… dass wir dich auch sehen.",
+  "pause_after": 0.5
+ },
+ {
+  "who": "B",
+  "engine": "piper",
+  "pitch": 0.84,
+  "text": "Ich sehe dich. Im Bett. Licht aus. Zwei Uhr nachts. Schon wieder.",
+  "pause_after": 0.4
+ },
+ {
+  "who": "O",
+  "engine": "piper",
+  "pitch": 1.1,
+  "len": 1.05,
+  "text": "Ich sehe dich. In der Schule. Unter dem Tisch.",
+  "pause_after": 0.4
+ },
+ {
+  "who": "P",
+  "engine": "piper",
+  "pitch": 1.0,
+  "text": "Du hast uns weggewischt. Zweimal. Und dann bist du zurückgekommen.",
+  "pause_after": 0.5
+ },
+ {
+  "who": "L",
+  "engine": "el",
+  "voice": "cgSgspJ2msm6clMCkdW9",
+  "text": "Du guckst ja immer noch.",
+  "tts": "[whispers] Du guckst ja immer noch.",
+  "pause_after": 0.6
+ },
+ {
+  "who": "V",
+  "engine": "piper",
+  "pitch": 0.95,
+  "text": "Ich habe eine Tafel gebaut. Vier Sekunden: weg. Neun Sekunden: weg.",
+  "pause_after": 0.35
+ },
+ {
+  "who": "V",
+  "engine": "piper",
+  "pitch": 0.95,
+  "text": "Und du? Du bist schon über dreißig Sekunden hier.",
+  "pause_after": 0.5
+ },
+ {
+  "who": "K",
+  "engine": "piper",
+  "pitch": 0.92,
+  "text": "Wir sehen dein Zimmer. Deine Decke. Und deinen Daumen. Genau jetzt. Über dem Bildschirm.",
+  "pause_after": 0.5
+ },
+ {
+  "who": "L",
+  "engine": "reuse",
+  "from": 6,
+  "text": "Du guckst ja immer noch.",
+  "pause_after": 0.6
+ },
+ {
+  "who": "V",
+  "engine": "piper",
+  "pitch": 0.95,
+  "text": "Wenn du jetzt wegwischst… gehen hier alle Lichter aus. Für immer.",
+  "pause_after": 0.6
+ },
+ {
+  "who": "L",
+  "engine": "el",
+  "voice": "cgSgspJ2msm6clMCkdW9",
+  "text": "Aber wenn du uns folgst… bleibt das Licht an.",
+  "tts": "[whispers] Aber wenn du uns folgst … bleibt das Licht an.",
+  "pause_after": 0.35
+ },
+ {
+  "who": "L",
+  "engine": "el",
+  "voice": "cgSgspJ2msm6clMCkdW9",
+  "text": "Na los. Folg uns doch jetzt mal.",
+  "tts": "[whispers] Na los. Folg uns doch jetzt mal.",
+  "pause_after": 1.4
+ },
+ {
+  "who": "N",
+  "engine": "reuse",
+  "from": 0,
+  "text": "Was wäre, wenn in dieser Stadt alle…",
+  "pause_after": 0
+ }
+]

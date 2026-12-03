@@ -1,108 +1,90 @@
 [
  {
   "who": "N",
-  "engine": "el",
-  "voice": "TX3LPaxmHKxFdv7VOQHJ",
+  "engine": "keep",
   "text": "Was wäre, wenn in dieser Stadt alle…",
-  "tts": "[excited] Was wäre, wenn in dieser Stadt alle Menschen plötzlich",
-  "cut_after": "alle",
-  "pause_after": 3.2
+  "pause_after": 2.1,
+  "cut_after": "alle"
  },
  {
   "who": "L",
-  "engine": "el",
-  "voice": "cgSgspJ2msm6clMCkdW9",
+  "engine": "keep",
   "text": "Psst… er guckt schon wieder.",
-  "tts": "[whispers] Psst … er guckt schon wieder.",
-  "pause_after": 0.7
+  "pause_after": 0.22
  },
  {
   "who": "K",
-  "engine": "piper",
-  "pitch": 0.92,
-  "text": "Jeder hier weiß, dass du unsere Videos guckst. Aber keiner hat dir gesagt… dass wir dich auch sehen.",
-  "pause_after": 0.5
+  "engine": "el",
+  "voice": "XSqtBhCcfQ9Pn4yLIHsk",
+  "text": "Wir wissen, dass du unsere Videos guckst. Aber weißt du… dass wir DICH auch sehen?",
+  "tts": "[whispers] Wir wissen, dass du unsere Videos guckst. [mysterious] Aber weißt du … dass wir DICH auch sehen?",
+  "pause_after": 0.22
  },
  {
   "who": "B",
-  "engine": "piper",
-  "pitch": 0.84,
-  "text": "Ich sehe dich. Im Bett. Licht aus. Zwei Uhr nachts. Schon wieder.",
-  "pause_after": 0.4
+  "engine": "el",
+  "voice": "pfvZahoGcT3NdpxRuNkg",
+  "text": "Ich sehe dich. Im Bett. Licht aus. Zwei Uhr nachts.",
+  "tts": "[slowly] Ich sehe dich. Im Bett. Licht aus. Zwei Uhr nachts.",
+  "pause_after": 0.22
  },
  {
   "who": "O",
-  "engine": "piper",
-  "pitch": 1.1,
-  "len": 1.05,
-  "text": "Ich sehe dich. In der Schule. Unter dem Tisch.",
-  "pause_after": 0.4
+  "engine": "el",
+  "voice": "KFcKSkKkWqMVhCbLkuvh",
+  "text": "Und in der Schule… unterm Tisch.",
+  "tts": "[giggles] Und in der Schule … [whispers] unterm Tisch.",
+  "pause_after": 0.22
  },
  {
   "who": "P",
-  "engine": "piper",
-  "pitch": 1.0,
-  "text": "Du hast uns weggewischt. Zweimal. Und dann bist du zurückgekommen.",
-  "pause_after": 0.5
+  "engine": "el",
+  "voice": "LvlM6UD7pLIgPGDeuuxU",
+  "text": "Zweimal weggewischt… und trotzdem zurückgekommen!",
+  "tts": "Zweimal weggewischt … [laughs] und trotzdem zurückgekommen!",
+  "pause_after": 0.22
  },
  {
   "who": "L",
-  "engine": "el",
-  "voice": "cgSgspJ2msm6clMCkdW9",
+  "engine": "keep",
   "text": "Du guckst ja immer noch.",
-  "tts": "[whispers] Du guckst ja immer noch.",
-  "pause_after": 0.6
+  "pause_after": 0.22
  },
  {
   "who": "V",
-  "engine": "piper",
-  "pitch": 0.95,
-  "text": "Ich habe eine Tafel gebaut. Vier Sekunden: weg. Neun Sekunden: weg.",
-  "pause_after": 0.35
- },
- {
-  "who": "V",
-  "engine": "piper",
-  "pitch": 0.95,
-  "text": "Und du? Du bist schon über dreißig Sekunden hier.",
-  "pause_after": 0.5
+  "engine": "el",
+  "voice": "BxoyaO1xuQUNkP2tJIrR",
+  "text": "Vier Sekunden: weg. Neun Sekunden: weg. Und du… bist immer noch hier.",
+  "tts": "Vier Sekunden: weg. Neun Sekunden: weg. [whispers] Und du … bist immer noch hier.",
+  "pause_after": 0.22
  },
  {
   "who": "K",
-  "engine": "piper",
-  "pitch": 0.92,
-  "text": "Wir sehen dein Zimmer. Deine Decke. Und deinen Daumen. Genau jetzt. Über dem Bildschirm.",
-  "pause_after": 0.5
- },
- {
-  "who": "L",
-  "engine": "reuse",
-  "from": 6,
-  "text": "Du guckst ja immer noch.",
-  "pause_after": 0.6
+  "engine": "el",
+  "voice": "XSqtBhCcfQ9Pn4yLIHsk",
+  "text": "Wir sehen dein Zimmer. Deine LEDs. Und deinen Daumen. Genau jetzt.",
+  "tts": "[whispers] Wir sehen dein Zimmer. Deine L E Ds. Und deinen Daumen. [whispers] Genau jetzt.",
+  "pause_after": 0.22
  },
  {
   "who": "V",
-  "engine": "piper",
-  "pitch": 0.95,
-  "text": "Wenn du jetzt wegwischst… gehen hier alle Lichter aus. Für immer.",
-  "pause_after": 0.6
+  "engine": "el",
+  "voice": "BxoyaO1xuQUNkP2tJIrR",
+  "text": "Wenn du jetzt wegwischst… gehen bei dir die Lichter aus.",
+  "tts": "[menacing] Wenn du jetzt wegwischst … gehen bei dir die Lichter aus.",
+  "pause_after": 0.22
  },
  {
   "who": "L",
-  "engine": "el",
-  "voice": "cgSgspJ2msm6clMCkdW9",
+  "engine": "keep",
   "text": "Aber wenn du uns folgst… bleibt das Licht an.",
-  "tts": "[whispers] Aber wenn du uns folgst … bleibt das Licht an.",
-  "pause_after": 0.35
+  "pause_after": 0.22
  },
  {
   "who": "L",
-  "engine": "el",
-  "voice": "cgSgspJ2msm6clMCkdW9",
+  "engine": "keep",
   "text": "Na los. Folg uns doch jetzt mal.",
-  "tts": "[whispers] Na los. Folg uns doch jetzt mal.",
-  "pause_after": 1.4
+  "pause_after": 0.8
  },
  {
   "who": "N",

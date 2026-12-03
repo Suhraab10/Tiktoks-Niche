@@ -3,7 +3,7 @@
 import json, subprocess, os
 def dur(p): return float(subprocess.check_output(["ffprobe", "-v", "error", "-show_entries", "format=duration", "-of", "csv=p=0", p]))
 S = json.load(open("skript.json"))
-CAP = 0.22
+CAP = 0.16
 os.makedirs("assets/voice/tmp", exist_ok=True)
 sil = lambda d, out: subprocess.run(["ffmpeg", "-v", "error", "-y", "-f", "lavfi", "-i", "anullsrc=r=44100:cl=mono", "-t", f"{d:.3f}", out], check=True)
 parts, words, t = [], [], 0.0

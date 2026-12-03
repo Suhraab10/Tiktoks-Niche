@@ -18,7 +18,7 @@
     .hj-hl { color: #ff7b84; font-size: 76px; }
   </style>
   <div id="root" data-composition-id="hook2" data-width="1080" data-height="1920">
-    <div id="hj" class="clip" data-start="0" data-duration="3.23" data-track-index="0">
+    <div id="hj" class="clip" data-start="0" data-duration="3.19" data-track-index="0">
       <div id="hj-glitch"><div id="hj-shake"><div id="hj-breath">
         <div id="hj-icon">👁️</div>
         <div id="hj-line1"><div id="hj-ring0" class="hj-ring"></div><div id="hj-ring1" class="hj-ring"></div><div id="hj-ring2" class="hj-ring"></div><span id="hj-w0" class="hj-big">WAS</span><span id="hj-w1" class="hj-big">WÄRE,</span><span id="hj-w2" class="hj-big">WENN</span></div>
@@ -38,16 +38,16 @@
     tl.fromTo("#hj-w2", { opacity: 0, scale: 2.8, rotation: 7, filter: "blur(14px)" }, { opacity: 1, scale: 1, rotation: 0, filter: "blur(0px)", duration: 0.16, ease: "power4.out" }, 0.578);
     tl.fromTo("#hj-ring2", { opacity: 0.9, scale: 0.2 }, { opacity: 0, scale: 2.4, duration: 0.55, ease: "power2.out" }, 0.678);
     tl.to("#hj-shake", { keyframes: [{ x: -14, y: 6, duration: 0.03 }, { x: 12, y: -8, duration: 0.03 }, { x: -6, y: 4, duration: 0.03 }, { x: 0, y: 0, duration: 0.04 }] }, 0.698);
-    tl.fromTo("#hj-line2", { opacity: 0 }, { opacity: 1, duration: 0.15 }, 1.000);
-    tl.fromTo("#hj-r0", { opacity: 0, y: 22 }, { opacity: 1, y: 0, duration: 0.22, ease: "power2.out" }, 1.020);
-    tl.fromTo("#hj-r1", { opacity: 0, y: 22 }, { opacity: 1, y: 0, duration: 0.22, ease: "power2.out" }, 1.454);
-    tl.fromTo("#hj-r2", { opacity: 0, y: 22 }, { opacity: 1, y: 0, duration: 0.22, ease: "power2.out" }, 1.765);
-    tl.fromTo("#hj-r3", { opacity: 0, scale: 0.3, y: 30 }, { opacity: 1, scale: 1, y: 0, duration: 0.32, ease: "back.out(3)" }, 2.176);
-    tl.fromTo("#hj-icon", { opacity: 0, y: -260, scale: 0.6 }, { opacity: 1, y: 0, scale: 1, duration: 0.55, ease: "bounce.out" }, 2.176);
-    tl.fromTo("#hj-r3", { textShadow: "0 0 10px rgba(120,190,255,.5)" }, { textShadow: "0 0 46px rgba(120,190,255,1)", duration: 0.6, ease: "sine.inOut", repeat: 1, yoyo: true }, 2.526);
-    tl.fromTo("#hj-breath", { scale: 1 }, { scale: 1.035, duration: 0.9, ease: "sine.inOut", repeat: 1, yoyo: true }, 2.697);
-    tl.to("#hj-glitch", { keyframes: [{ x: -26, skewX: 18, textShadow: "-14px 0 #ff0040, 14px 0 #00e5ff", duration: 0.05 }, { x: 22, skewX: -12, duration: 0.05 }, { x: -8, y: 12, duration: 0.04 }, { x: 30, skewX: 25, duration: 0.05 }, { x: -18, y: -10, duration: 0.05 }, { x: 0, skewX: 0, duration: 0.04 }], repeat: 1 }, 2.597);
-    tl.to("#hj-glitch", { keyframes: [{ opacity: 0.2, duration: 0.04 }, { opacity: 1, duration: 0.04 }, { opacity: 0, duration: 0.03 }, { opacity: 0.8, duration: 0.04 }, { opacity: 0, duration: 0.03 }] }, 3.007);
+    tl.fromTo("#hj-line2", { opacity: 0 }, { opacity: 1, duration: 0.15 }, 0.963);
+    tl.fromTo("#hj-r0", { opacity: 0, y: 22 }, { opacity: 1, y: 0, duration: 0.22, ease: "power2.out" }, 0.983);
+    tl.fromTo("#hj-r1", { opacity: 0, y: 22 }, { opacity: 1, y: 0, duration: 0.22, ease: "power2.out" }, 1.417);
+    tl.fromTo("#hj-r2", { opacity: 0, y: 22 }, { opacity: 1, y: 0, duration: 0.22, ease: "power2.out" }, 1.728);
+    tl.fromTo("#hj-r3", { opacity: 0, scale: 0.3, y: 30 }, { opacity: 1, scale: 1, y: 0, duration: 0.32, ease: "back.out(3)" }, 2.140);
+    tl.fromTo("#hj-icon", { opacity: 0, y: -260, scale: 0.6 }, { opacity: 1, y: 0, scale: 1, duration: 0.55, ease: "bounce.out" }, 2.140);
+    tl.fromTo("#hj-r3", { textShadow: "0 0 10px rgba(120,190,255,.5)" }, { textShadow: "0 0 46px rgba(120,190,255,1)", duration: 0.6, ease: "sine.inOut", repeat: 1, yoyo: true }, 2.490);
+    tl.fromTo("#hj-breath", { scale: 1 }, { scale: 1.035, duration: 0.9, ease: "sine.inOut", repeat: 1, yoyo: true }, 2.660);
+    tl.to("#hj-glitch", { keyframes: [{ x: -26, skewX: 18, textShadow: "-14px 0 #ff0040, 14px 0 #00e5ff", duration: 0.05 }, { x: 22, skewX: -12, duration: 0.05 }, { x: -8, y: 12, duration: 0.04 }, { x: 30, skewX: 25, duration: 0.05 }, { x: -18, y: -10, duration: 0.05 }, { x: 0, skewX: 0, duration: 0.04 }], repeat: 1 }, 2.560);
+    tl.to("#hj-glitch", { keyframes: [{ opacity: 0.2, duration: 0.04 }, { opacity: 1, duration: 0.04 }, { opacity: 0, duration: 0.03 }, { opacity: 0.8, duration: 0.04 }, { opacity: 0, duration: 0.03 }] }, 2.970);
     window.__timelines["hook2"] = tl;
   </script>
 </template>

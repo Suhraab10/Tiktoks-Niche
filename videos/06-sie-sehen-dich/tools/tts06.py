@@ -5,7 +5,7 @@ import json, sys, base64, re, subprocess, urllib.request, difflib, os
 import numpy as np
 S = json.load(open("skript.json"))
 PIPER = "../../tools-shared/piper/de_DE-thorsten-high.onnx"
-TEMPO = {"N": 1.36, "L": 1.04}
+TEMPO = {"N": 1.36, "L": 1.04, "K": 1.12, "B": 1.12, "O": 1.12, "P": 1.15, "V": 1.12}
 only = [int(x) for x in sys.argv[1:]]
 os.makedirs("assets/voice/tmp", exist_ok=True)
 dur = lambda p: float(subprocess.check_output(["ffprobe", "-v", "error", "-show_entries", "format=duration", "-of", "csv=p=0", p]))
@@ -36,7 +36,7 @@ def chars_from_words(text, ww, total):
     return {"characters": ch, "character_start_times_seconds": st, "character_end_times_seconds": en}
 
 for i, s in enumerate(S):
-    if s["engine"] == "reuse" or (only and i not in only): continue
+    if s["engine"] in ("reuse", "keep") or (only and i not in only): continue
     out = f"assets/voice/seg{i:02d}.mp3"
     if s["engine"] == "el":
         body = {"text": s["tts"], "model_id": "eleven_v3", "language_code": "de", "voice_settings": {"stability": 0.5}}
