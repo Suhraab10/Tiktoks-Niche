@@ -241,7 +241,7 @@ function makeBlock(o) {
   if (o.hat === "toque") { add(0.94, 0.14, 0.94, M("#ffffff"), 0, 0.92, 0); const tq = cyl(0.42, 0.36, 0.7, M("#ffffff"), 16); tq.position.set(0, 1.32, 0); neck.add(tq); }
   if (o.hat === "cap") { add(0.94, 0.24, 0.94, M(o.hatCol || "#f2c400"), 0, 0.96, 0); add(0.7, 0.06, 0.4, M(o.hatCol || "#f2c400"), 0, 0.87, 0.55); }
   if (o.hat === "hood") { add(1.0, 0.18, 1.0, top, 0, 0.94, 0); for (const s of [-1, 1]) add(0.1, 0.84, 0.95, top, s * 0.49, 0.48, -0.02); add(1.0, 0.86, 0.1, top, 0, 0.5, -0.48); }
-  if (o.glasses) for (const s of [-1, 1]) { const g = RB(0.27, 0.3, 0.02, M("#141414", { roughness: 0.3 }), 0.02); g.position.set(s * 0.18, 0.5, 0.455); g.scale.set(1, 1, 0.5); neck.add(g); }
+  if (o.glasses) { const gm = M("#141414", { roughness: 0.3 }); for (const s of [-1, 1]) { add(0.3, 0.035, 0.03, gm, s * 0.18, 0.66, 0.46, 0.005); add(0.3, 0.035, 0.03, gm, s * 0.18, 0.34, 0.46, 0.005); add(0.035, 0.32, 0.03, gm, s * 0.33, 0.5, 0.46, 0.005); add(0.035, 0.32, 0.03, gm, s * 0.03, 0.5, 0.46, 0.005); } }
   if (o.mustache) add(0.42, 0.09, 0.05, M(o.hair || "#3a2a1a"), 0, 0.3, 0.45, 0.02);
   if (o.cheeks) for (const s of [-1, 1]) add(0.13, 0.07, 0.02, M("#f08a8a"), s * 0.28, 0.32, 0.435, 0.01);
   const c = { o, root, legs, arms, neck, head, eyes, brows, mouth, teeth, corners, vis: false, stare: 0, overturn: 2.9, expr: "neutral", talk: 0, eyeSq: 0 };
@@ -377,36 +377,35 @@ shot(T.glitch, T.static, (lt, t) => { streetLife(t, crowd.length, T.glitch); pla
 // 3) Rauschen → Stromausfall, Gewitter, alle bleiben stehen
 shot(T.static, T.drehen, (lt, t, d) => { streetLife(t, crowd.length, T.glitch); place(LENA, 1.5, -12, 0); camSpline(lt, d, [V(3, 5.2, 16), V(2.5, 5.0, 12)], [V(0, 6, -60)], ease.sine, 54, 52);
   grade.uniforms.stat.value = 1 - smooth(0.05, 0.6, lt); grade.uniforms.rgb.value = 0.6 * (1 - smooth(0, 0.6, lt)); });
-// 4) Köpfe schnappen einer nach dem anderen zur Kamera
-shot(T.drehen, T.psst, (lt, t, d) => { streetLife(t, crowd.length, T.glitch); place(LENA, 1.5, -12, 0);
-  crowd.forEach((c, i) => { const w = walkers[i]; const dz = w.z0 + w.dir * T.glitch * w.sp; if (w.x < 0 || dz < -40 || dz > 8) return; const k = (Math.abs(dz) * 0.035 + (i % 3) * 0.12); c.stare = smooth(k, k + 0.18, lt); });
-  camSpline(lt, d, [V(4.8, 5.6, 4), V(4.4, 5.5, 1)], [V(11, 4.6, -14)], ease.sine, 48, 44); });
+// 4) Alle stehen mit dem Rücken zur Kamera – die Köpfe drehen sich einer nach dem anderen um 180°
+shot(T.drehen, T.psst, (lt, t, d) => { crowd.forEach((c, i) => { const p = standSpots[i]; place(c, p.x, p.z + 4, Math.PI, 0); c.overturn = 3.14; const k = 0.05 + ((i * 7) % 13) * 0.07; c.stare = smooth(k, k + 0.2, lt); }); place(LENA, 0.8, -9, Math.PI, 0); LENA.overturn = 3.14; LENA.stare = smooth(1.0, 1.2, lt);
+  camSpline(lt, d, [V(0.5, 5.6, 6), V(0.4, 5.4, 3.5)], [V(0, 4.2, -24)], ease.sine, 50, 46); });
 // 5) Lena: „Psst … er guckt schon wieder.“
-shot(T.psst, T.krause, (lt, t, d) => { crowdStare(t, 0, 1); place(LENA, 0, -10, 0); LENA.stare = 1; LENA.talk = talkAmt(t, "L") * 0.6; LENA.arms[1].rotation.set(-2.5, 0, -0.55); LENA.root.rotation.x = 0.06;
-  closeUp(LENA, lt, d, 4.2, 2.6, 0.1, 0.25, 40); });
+shot(T.psst, T.krause, (lt, t, d) => { crowdStare(t, 0, 1); place(LENA, 0, -10, 0); LENA.stare = 1; LENA.talk = talkAmt(t, "L") * 0.6; LENA.arms[1].rotation.set(-2.0, 0, -0.75); LENA.root.rotation.x = 0.04;
+  closeUp(LENA, lt, d, 5.4, 4.0, 0.1, 0.2, 40); });
 // 6) Totale: alle stehen im Regen und starren
 shot(T.krause, T.krause2, (lt, t, d) => { crowdStare(t, 0, 1, crowd.length, [0, -12]); place(KRAUSE, 0, -12, 0); KRAUSE.stare = 1; KRAUSE.talk = talkAmt(t, "K"); place(LENA, -2.4, -9.5, 0); LENA.stare = 1;
   camSpline(lt, d, [V(0, 6.5, 14), V(0, 5.6, 4)], [V(0, 4.2, -30), V(0, 4.5, -20)], ease.sine, 52, 46); });
 // 7) Krause nah: „… dass wir dich auch sehen.“
 shot(T.krause2, T.baecker, (lt, t, d) => { crowdStare(t, 0, 1, crowd.length, [0, -12]); place(KRAUSE, 0, -12, 0); KRAUSE.stare = 1; KRAUSE.talk = talkAmt(t, "K"); KRAUSE.expr = lt > d * 0.6 ? "grin" : "neutral";
-  closeUp(KRAUSE, lt, d, 4.8, 3.0, -0.15, 0.1, 38); });
+  closeUp(KRAUSE, lt, d, 7.0, 5.4, -0.15, 0.1, 38); });
 // 8) Bäcker vor der Bäckerei
 shot(T.baecker, T.bett, (lt, t, d) => { place(BAECKER, 11.2, -8, -Math.PI / 2 + 0.25); BAECKER.stare = 1; BAECKER.talk = talkAmt(t, "B"); BAECKER.overturn = 0.9; crowdStare(t, -4, 1, 30);
-  closeUp(BAECKER, lt, d, 5.0, 4.0, 0.25, 0.1, 40); });
+  closeUp(BAECKER, lt, d, 7.2, 6.0, 0.25, 0.1, 40); });
 // 9) Riesen-Handy: du im Bett, 2 Uhr nachts
 shot(T.bett, T.oma, (lt, t, d) => { drawPhone("bett", t); crowdStare(t, -50, 1, 27); place(BAECKER, 3.2, -84, 0); BAECKER.stare = 1; BAECKER.talk = talkAmt(t, "B");
   camSpline(lt, d, [V(1.5, 7, -58), V(0.5, 9, -75)], [V(0, 9.4, -96)], ease.sine, 50, 48); });
 // 10) Oma am Gartenzaun
-shot(T.oma, T.schule, (lt, t, d) => { place(OMA, -11.0, -30, Math.PI / 2 - 0.2); OMA.stare = 1; OMA.talk = talkAmt(t, "O"); OMA.expr = "smile"; closeUp(OMA, lt, d, 4.2, 3.4, -0.2, 0.1, 40); });
+shot(T.oma, T.schule, (lt, t, d) => { place(OMA, -11.0, -30, Math.PI / 2 - 0.2); OMA.stare = 1; OMA.talk = talkAmt(t, "O"); OMA.expr = "smile"; closeUp(OMA, lt, d, 6.0, 5.0, -0.2, 0.1, 40); });
 // 11) Handy: du in der Schule, unterm Tisch
 shot(T.schule, T.post, (lt, t, d) => { drawPhone("schule", t); crowdStare(t, -50, 1, 27); place(OMA, -3, -84, 0.1); OMA.stare = 1; OMA.talk = talkAmt(t, "O");
   camSpline(lt, d, [V(-2, 6, -62), V(-1, 8.5, -77)], [V(0, 9.4, -96)], ease.sine, 50, 46); });
 // 12) Postbote aus der Froschperspektive
 shot(T.post, T.zweimal, (lt, t, d) => { place(POST, 10.8, -58, -Math.PI / 2 + 0.4); POST.stare = 1; POST.talk = talkAmt(t, "P"); const h = headPos(POST);
-  camSpline(lt, d, [V(h.x - 4.2, 1.0, h.z + 3.0), V(h.x - 3.4, 1.4, h.z + 2.4)], [V(h.x, h.y + 0.3, h.z)], ease.sine, 50, 46); });
+  camSpline(lt, d, [V(h.x - 6.0, 1.0, h.z + 4.2), V(h.x - 5.2, 1.3, h.z + 3.6)], [V(h.x, h.y + 0.3, h.z)], ease.sine, 50, 46); });
 // 13) „Zweimal.“ – zwei Finger
 shot(T.zweimal, T.guckst, (lt, t, d) => { place(POST, 10.8, -58, -Math.PI / 2 + 0.4); POST.stare = 1; POST.talk = talkAmt(t, "P"); POST.arms[0].rotation.set(-2.2, 0, 0.35); POST.expr = lt > 1.2 ? "grin" : "neutral";
-  closeUp(POST, lt, d, 4.4, 3.4, 0.25, 0.3, 42); });
+  closeUp(POST, lt, d, 6.4, 5.2, 0.25, 0.3, 42); });
 // 14) Von oben: alle im Kreis, Köpfe nach oben in die Kamera
 shot(T.guckst, T.papa, (lt, t, d) => { crowd.forEach((c, i) => { const a = (i / crowd.length) * Math.PI * 2; const r = i % 2 ? 7.5 : 10; place(c, Math.cos(a) * r, -40 + Math.sin(a) * r, -a - Math.PI / 2, 0); c.stare = 1; c.overturn = 3.1; });
   place(LENA, 0, -40, 0, 0); LENA.stare = 1; LENA.talk = talkAmt(t, "L");
@@ -418,9 +417,9 @@ shot(T.papa, T.vier, (lt, t, d) => { drawBoard(t); place(PAPA, -4.2, -66, 0.15);
 shot(T.vier, T.unddu, (lt, t, d) => { drawBoard(t); place(PAPA, -4.2, -66, 0.15); PAPA.stare = 1; PAPA.talk = talkAmt(t, "V"); PAPA.arms[0].rotation.set(-0.4, 0, 2.3);
   camSpline(lt, d, [V(1.5, 11, -52), V(0.8, 11.2, -57)], [V(0, 11, -70)], ease.sine, 44, 42); });
 // 17) „Und du?“ – Papa zeigt in die Kamera
-shot(T.unddu, T.dreissig, (lt, t, d) => { drawBoard(t); place(PAPA, -4.2, -66, 0.15); PAPA.stare = 1; PAPA.talk = talkAmt(t, "V"); PAPA.arms[1].rotation.set(-1.55, 0.2, 0); closeUp(PAPA, lt, d, 5.2, 4.2, 0.12, 0.2, 42); });
+shot(T.unddu, T.dreissig, (lt, t, d) => { drawBoard(t); place(PAPA, -4.2, -66, 0.15); PAPA.stare = 1; PAPA.talk = talkAmt(t, "V"); PAPA.arms[1].rotation.set(-1.55, 0.2, 0); closeUp(PAPA, lt, d, 7.4, 6.0, 0.12, 0.2, 42); });
 // 18) Tafel: DU – die Zeit läuft wirklich
-shot(T.dreissig, T.zimmer, (lt, t, d) => { drawBoard(t); camSpline(lt, d, [V(-1.5, 9.4, -60), V(-1.0, 9.4, -63.5)], [V(-1.2, 9.2, -70)], ease.sine, 40, 36); camera.position.add(shake(t, 0.03, 5)); });
+shot(T.dreissig, T.zimmer, (lt, t, d) => { drawBoard(t); camSpline(lt, d, [V(-1.4, 9.4, -49), V(-1.4, 9.4, -51.5)], [V(-1.4, 9.3, -70)], ease.sine, 40, 38); camera.position.add(shake(t, 0.03, 5)); });
 // 19) Handy: dein Zimmer, deine Decke
 shot(T.zimmer, T.daumen, (lt, t, d) => { drawPhone(t > T.decke ? "decke" : "bett", t); crowdStare(t, -50, 1, 27); place(KRAUSE, 2.6, -85, -0.1); KRAUSE.stare = 1; KRAUSE.talk = talkAmt(t, "K");
   camSpline(lt, d, [V(4, 6.5, -64), V(2, 8, -74)], [V(0, 9.4, -96)], ease.sine, 50, 48); });
@@ -432,11 +431,11 @@ shot(T.guckst2, T.licht, (lt, t, d) => { const pts = [[-1.6, -3.2], [1.5, -3.0],
   crowd.slice(0, pts.length).forEach((c, i) => { place(c, pts[i][0], pts[i][1] + lt * 0.5, 0, 0); c.stare = 1; c.expr = i % 3 === 0 ? "grin" : "neutral"; }); place(LENA, 0, -2.0 + lt * 0.4, 0, 0); LENA.stare = 1; LENA.talk = talkAmt(t, "L");
   camera.position.set(0, 3.6, 1.2); camera.up.set(0, 1, 0); camera.lookAt(0, 3.4, -6); camera.fov = 62; camera.updateProjectionMatrix(); camera.position.add(shake(t, 0.02, 7)); });
 // 22) Papa nah: „Wenn du jetzt wegwischst …“
-shot(T.licht, T.aus, (lt, t, d) => { place(PAPA, 0, -14, 0); PAPA.stare = 1; PAPA.talk = talkAmt(t, "V"); crowdStare(t, -4, 1, 36, [0, -14]); closeUp(PAPA, lt, d, 4.4, 3.4, -0.1, 0.15, 40); });
+shot(T.licht, T.aus, (lt, t, d) => { place(PAPA, 0, -14, 0); PAPA.stare = 1; PAPA.talk = talkAmt(t, "V"); crowdStare(t, -4, 1, 36, [0, -14]); closeUp(PAPA, lt, d, 7.0, 5.6, -0.1, 0.15, 40); });
 // 23) Alle Lichter gehen aus – nur noch Augen
-shot(T.aus, T.folgst, (lt, t, d) => { crowdStare(t, 0, 1); place(PAPA, 0, -12, 0); PAPA.stare = 1; PAPA.talk = talkAmt(t, "V"); camSpline(lt, d, [V(0, 6, 12), V(0, 5.2, 5)], [V(0, 4, -30)], ease.sine, 50, 44); });
+shot(T.aus, T.folgst, (lt, t, d) => { crowdStare(t, 0, 1); place(PAPA, 0, -12, 0); PAPA.stare = 1; PAPA.talk = talkAmt(t, "V"); camSpline(lt, d, [V(0, 5.2, 2), V(0, 4.8, -3)], [V(0, 4.2, -25)], ease.sine, 50, 44); });
 // 24) Lena: „Aber wenn du uns folgst … bleibt das Licht an.“
-shot(T.folgst, T.los, (lt, t, d) => { crowdStare(t, -2, 1, 40, [0, -10]); place(LENA, 0, -10, 0); LENA.stare = 1; LENA.talk = talkAmt(t, "L") * 0.6; LENA.expr = "smile"; closeUp(LENA, lt, d, 3.6, 2.7, 0.1, 0.2, 40); });
+shot(T.folgst, T.los, (lt, t, d) => { crowdStare(t, -2, 1, 40, [0, -10]); place(LENA, 0, -10, 0); LENA.stare = 1; LENA.talk = talkAmt(t, "L") * 0.6; LENA.expr = "smile"; closeUp(LENA, lt, d, 5.2, 4.0, 0.1, 0.2, 40); });
 // 25) „Na los. Folg uns doch jetzt mal.“ – Lena zeigt auf FOLGEN
 shot(T.los, T.normal, (lt, t, d) => { drawBoard(t); place(LENA, 3.4, -63, -0.35); LENA.stare = 1; LENA.talk = talkAmt(t, "L") * 0.6; LENA.expr = "smile"; LENA.arms[0].rotation.set(-2.5, 0, 0.4);
   crowdStare(t, -40, 1, 24, [3.4, -63]); place(PAPA, -3.6, -64, 0.2); PAPA.stare = 1; PAPA.expr = "grin";
@@ -455,13 +454,13 @@ function renderAt(t) {
   const g = grade.uniforms; g.dark.value = 0; g.flash.value = 0; g.rgb.value = 0; g.tear.value = 0; g.stat.value = 0; g.time.value = t; g.sat.value = 1; g.cold.value = 0; skyU.time.value = t;
   const w = weatherAt(t); sunFocus(0, 0, -40, 60);
   updateCars(w.storm > 0.5 ? T.static : t); updateBirds(t); birds.forEach((b) => (b.visible = w.storm < 0.3));
-  phone.visible = board.visible = false; if (t > T.bett - 0.01 && t < T.guckst2) phone.visible = true; if (t > T.papa - 0.01) board.visible = true;
+  phone.visible = board.visible = false; if (t > T.bett - 0.01 && t < T.guckst2) phone.visible = true; if (t > T.papa - 0.01 && !(t >= T.zimmer && t < T.guckst2)) board.visible = true;
   bulbs.material.emissiveIntensity = 2.2 * (0.25 + 0.75 * w.power);
   s.f(lt, t, d);
   camera.updateMatrixWorld(true);
   setWeather(w.storm, w.power, w.flash);
   // Licht von unten (Gruselstimmung) vor der Kamera
-  const fw = camera.getWorldDirection(V(0, 0, 0)); creep.position.copy(camera.position).addScaledVector(fw, 2.5).add(V(0, -1.6, 0)); creep.intensity = w.storm * (16 - 10 * (t > T.aus && t < T.folgst ? smooth(T.aus, T.immer + 0.4, t) : 0));
+  const fw = camera.getWorldDirection(V(0, 0, 0)); creep.position.copy(camera.position).addScaledVector(fw, 2.5).add(V(0, -1.6, 0)); creep.intensity = w.storm * (11 - 7 * (t > T.aus && t < T.folgst ? smooth(T.aus, T.immer + 0.4, t) : 0));
   warmFill.position.copy(camera.position).addScaledVector(fw, 6).add(V(0, 4, 0));
   eyeW.emissiveIntensity = w.storm * (0.25 + (t > T.aus && t < T.folgst ? 1.6 * smooth(T.aus, T.immer, t) : 0));
   g.dark.value = t > T.aus && t < T.folgst ? 0.35 * smooth(T.aus, T.immer, t) * (1 - smooth(T.folgst, T.folgst + 0.6, t)) : 0;
