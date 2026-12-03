@@ -74,8 +74,6 @@ const TA = V(0, 0, 2.2); table(TA.x, TA.z); const CHA = chair(TA.x - 1.0, TA.z, 
 table(3.7, 2.0); chair(3.7, 1.0, 0); table(-3.6, 2.0); chair(-4.6, 2.0, Math.PI / 2); chair(-2.6, 2.0, -Math.PI / 2);
 function cupMesh(col = "#ffffff") { const g = new THREE.Group(); const c = cyl(0.07, 0.06, 0.13, M(col, { roughness: 0.3 }), 14); c.position.y = 0.065; g.add(c); const cof = cyl(0.062, 0.062, 0.01, M("#4a2a14"), 14); cof.position.y = 0.125; g.add(cof); const s = cyl(0.11, 0.11, 0.015, M(col), 16); g.add(s); return g; }
 const CUPS = [V(-0.32, 0.81, 0.05), V(0.32, 0.81, -0.05)].map((p) => { const c = cupMesh(); c.position.copy(p).add(TA); TOWN.add(c); return c; });
-// Öl-Dosen für die Roboter (Ära 300)
-const OIL = [V(-0.3, 0.81, 0.05), V(0.3, 0.81, -0.05)].map((p) => { const g = new THREE.Group(); const c = cyl(0.08, 0.08, 0.2, M("#c9a227", { metalness: 0.8, roughness: 0.3 }), 16); c.position.y = 0.1; g.add(c); const l = signMesh("ÖL", 0.2, 0.1, "#111", "#ffd23a", 120); l.position.set(0, 0.1, 0.081); g.add(l); g.position.copy(p).add(TA); TOWN.add(g); g.visible = false; return g; });
 // JVA-Tor (Gitter, schwingt auf)
 const GATE = new THREE.Group(); GATE.position.set(-19.2, 0, 0.15); TOWN.add(GATE);
 { const dark = box(3.4, 3.2, 0.05, M("#15181c")); dark.position.set(-17.5, 1.6, 0.04); TOWN.add(dark); const gm = M("#3a3f46", { metalness: 0.7, roughness: 0.4 });
@@ -99,7 +97,17 @@ const leafM = M("#3fae4a", { roughness: 0.8 }), trunkM = M("#7a4f2a", { roughnes
 function tree(x, z, s = 1, seed = 1, parent = TOWN) { const g = new THREE.Group(); g.position.set(x, 0, z); const r = mulberry32(seed); const t = box(0.4 * s, 2.6 * s, 0.4 * s, trunkM); t.position.y = 1.3 * s; g.add(t);
   for (let i = 0; i < 4; i++) { const k = (1.4 + r() * 0.8) * s; const l = box(k, k * 0.8, k, leafM, 0.08 * s); l.position.set((r() - 0.5) * 1.2 * s, 2.7 * s + r() * 1.0 * s, (r() - 0.5) * 1.2 * s); l.rotation.y = r(); g.add(l); }
   g.traverse((o) => { if (o.isMesh) o.castShadow = o.receiveShadow = true; }); parent.add(g); return g; }
-for (const x of [-30, -9, 8.2, 25.5, 40]) lamp(x, 3.75); for (const x of [-36, -27, -6, 7, 37]) lamp(x, 12.3);
+for (const x of [-30, -9, 8.2, 25.5, 40]) lamp(x, 3.75); for (const x of [-36, -27, 7, 37]) lamp(x, 12.3);
+// Crash-Laterne (Auto ohne Fahrer kracht rein): kippt um ihren Fuß
+const CLAMP = new THREE.Group(); CLAMP.position.set(-6, 0, 12.3); TOWN.add(CLAMP);
+{ const p = cyl(0.07, 0.09, 4.2, M("#2c3038"), 8); p.position.y = 2.1; CLAMP.add(p); const h = box(0.5, 0.25, 0.5, M("#2c3038"), 0.05); h.position.y = 4.3; CLAMP.add(h); const b = glow("#fff2c0", 1.2, 0.0); b.position.y = 4.15; CLAMP.add(b); CLAMP.userData.bulb = b; CLAMP.traverse((o) => { if (o.isMesh) o.castShadow = true; }); }
+// Funken + Rauch beim Crash
+const SPARKS = new THREE.InstancedMesh(new THREE.BoxGeometry(0.06, 0.06, 0.06), NEON("#ffd35a", 2.2), 60); SPARKS.frustumCulled = false; TOWN.add(SPARKS);
+const SMOKE = new THREE.InstancedMesh(new THREE.IcosahedronGeometry(1, 1), new THREE.MeshStandardMaterial({ color: "#8a8a8a", roughness: 1, transparent: true, opacity: 0.75 }), 24); SMOKE.frustumCulled = false; TOWN.add(SMOKE);
+function updateCrash(t, t0, p) { const m4 = new THREE.Matrix4(), q = new THREE.Quaternion(); const u = t - t0; const r = mulberry32(42);
+  for (let i = 0; i < 60; i++) { const a = r() * 6.283, v = 2 + r() * 5, vy = 2 + r() * 5; const ok = u > 0 && u < 0.9; m4.compose(V(p.x + Math.cos(a) * v * u, p.y + vy * u - 6 * u * u, p.z + Math.sin(a) * v * u), q, V(1, 1, 1).multiplyScalar(ok ? 1 - u / 0.9 : 0)); SPARKS.setMatrixAt(i, m4); }
+  for (let i = 0; i < 24; i++) { const a = r() * 6.283; const k = Math.max(0, u - r() * 0.4); const s = u > 0 ? Math.min(1, k * 1.5) * (0.4 + r() * 0.5) : 0; m4.compose(V(p.x + Math.cos(a) * 0.6 + k * 0.3, p.y + k * (0.6 + r()), p.z + Math.sin(a) * 0.6), q, V(s, s, s)); SMOKE.setMatrixAt(i, m4); }
+  SPARKS.instanceMatrix.needsUpdate = true; SMOKE.instanceMatrix.needsUpdate = true; }
 for (const [x, z] of [[-40, 3.6], [-28.5, 13], [-8.5, 13], [10, 13], [28, 13], [44, 3.6]]) tree(x, z, 0.9, x * 3 + z);
 // Ferne Hügel, Wolken, Bausteine am Horizont
 { const r = mulberry32(55); const cols = ["#e74c3c", "#3498db", "#f1c40f", "#2ecc71", "#9b59b6", "#e67e22", "#1abc9c", "#ff6fa8"];
@@ -113,7 +121,7 @@ function pile(parent, cx, cz, n, rx, rz, hmax, seed) { const r = mulberry32(seed
   for (let i = 0; i < n; i++) { const u = r(), a = r() * 6.283; const d = Math.sqrt(u); const x = cx + Math.cos(a) * d * rx, z = cz + Math.sin(a) * d * rz; const s = 0.45 + r() * 0.35; const y = (1 - d) * hmax * (0.6 + r() * 0.5) + s * 0.4; e.set(r() * 0.6, r() * 3, r() * 0.6); q.setFromEuler(e); m4.compose(V(x, y, z), q, V(s, s * 0.9, s)); im.setMatrixAt(i, m4); im.setColorAt(i, new THREE.Color(cols[Math.floor(r() * cols.length)])); }
   im.castShadow = im.receiveShadow = true; parent.add(im); return im; }
 const PILES = [[-8.4, 1.6, 90, 2.2, 1.6, 2.6], [-27, 2.0, 220, 3.6, 2.2, 4.2], [6.8, 3.0, 50, 1.4, 1.0, 1.4], [-3, 13.6, 120, 3.0, 1.8, 2.6], [18, 14, 90, 2.4, 1.6, 2.2], [32, 3.0, 70, 2.0, 1.2, 1.8], [-14, 3.2, 60, 1.6, 0.9, 1.5]];
-for (const [x, z, n, rx, rz, h] of PILES) { pile(ERA1, x, z, n, rx, rz, h, x * 13 + z); pile(ERA10, x, z, Math.round(n * 1.3), rx * 1.1, rz * 1.1, h * 1.2, x * 17 + z); }
+for (const [x, z, n, rx, rz, h] of PILES) pile(ERA1, x, z, n, rx, rz, h, x * 13 + z);
 const FLIES = new THREE.InstancedMesh(new THREE.BoxGeometry(0.05, 0.035, 0.05), M("#111"), 80); FLIES.frustumCulled = false; TOWN.add(FLIES);
 function updateFlies(t, on) { FLIES.visible = on; if (!on) return; const m4 = new THREE.Matrix4(); for (let i = 0; i < 80; i++) { const p = PILES[i % PILES.length]; const r = mulberry32(i * 31); const a = t * (2 + r() * 3) * (r() > 0.5 ? 1 : -1) + r() * 6.28, rr = 0.6 + r() * 1.6; m4.makeTranslation(p[0] + Math.cos(a) * rr, p[5] * 0.6 + 0.6 + Math.sin(t * 5 + i) * 0.4 + r() * 1.2, p[1] + Math.sin(a) * rr * 0.8); FLIES.setMatrixAt(i, m4); } FLIES.instanceMatrix.needsUpdate = true; }
 // Spinnweben am JVA-Tor (Ära 1+)
@@ -123,19 +131,22 @@ const tuftG = new THREE.BoxGeometry(1, 1, 1);
 function greenery(parent, n, seed, area, hgt = 0.25) { const r = mulberry32(seed); const im = new THREE.InstancedMesh(tuftG, M("#ffffff", { roughness: 0.9 }), n); const m4 = new THREE.Matrix4(), q = new THREE.Quaternion();
   for (let i = 0; i < n; i++) { let x = area[0] + r() * (area[1] - area[0]), z = area[2] + r() * (area[3] - area[2]); if (x > -5.5 && x < 5.5 && z > 0.2 && z < 5) { x += 12 * (x < 0 ? -1 : 1); } const s = 0.3 + r() * 0.7; q.setFromAxisAngle(V(0, 1, 0), r() * 3); m4.compose(V(x, hgt * s * 0.5, z), q, V(s, hgt * s * (1 + r()), s)); im.setMatrixAt(i, m4); im.setColorAt(i, new THREE.Color().setHSL(0.27 + r() * 0.08, 0.55, 0.32 + r() * 0.15)); }
   im.receiveShadow = true; parent.add(im); return im; }
-greenery(ERA10, 160, 3, [-40, 40, 0.2, 15.8], 0.08);
-greenery(ERA25, 900, 4, [-60, 60, 0.2, 15.8], 0.16);
-greenery(ERA300, 2200, 5, [-80, 80, -1, 17], 0.28);
 function vines(parent, n, seed, hk) { const r = mulberry32(seed); const im = new THREE.InstancedMesh(tuftG, M("#ffffff", { roughness: 0.85 }), n); const m4 = new THREE.Matrix4(), q = new THREE.Quaternion(); let i = 0;
   while (i < n) { const b = BLD[Math.floor(r() * BLD.length)]; const x = b.x0 + 0.3 + r() * (b.w - 0.6), y = Math.pow(r(), 1.6) * b.h * hk, s = 0.3 + r() * 0.55; m4.compose(V(x, y, b.fz + b.front * (0.08 + r() * 0.15)), q, V(s, s * (1 + r() * 2), s * 0.5)); im.setMatrixAt(i, m4); im.setColorAt(i, new THREE.Color().setHSL(0.28 + r() * 0.07, 0.6, 0.25 + r() * 0.15)); i++; }
   im.castShadow = true; parent.add(im); return im; }
-vines(ERA25, 1400, 7, 0.75); vines(ERA300, 2600, 8, 0.5);
-for (const [x, z, s] of [[-12, 6.5, 0.9], [14, 9.5, 0.8], [-34, 9, 1.0], [30, 7, 0.9], [4.5, 13.5, 0.7]]) tree(x, z, s, x * 5 + z, ERA25);
-for (const [x, z, s] of [[-12, 6.5, 2.4], [14, 9.5, 2.2], [-34, 9, 2.8], [30, 7, 2.6], [9.5, 13.4, 2.0], [-7.5, 3.4, 1.8], [8, 2.6, 1.6], [-20, 12, 2.6], [22, 3.0, 2.0], [-45, 4, 3.0], [40, 13, 3.2], [-2, 9.5, 2.3]]) tree(x, z, s, x * 7 + z + 99, ERA300);
-// Ruinen: Trümmerhaufen an den Hausfüßen (Ära 300)
-{ const r = mulberry32(77); const im = new THREE.InstancedMesh(new THREE.BoxGeometry(1, 1, 1), M("#ffffff", { roughness: 0.8 }), 400); const m4 = new THREE.Matrix4(), q = new THREE.Quaternion(), e = new THREE.Euler();
-  for (let i = 0; i < 400; i++) { let b = BLD[i % BLD.length]; if (b === CAFE) b = BLD[(i + 1) % BLD.length]; const x = b.x0 + r() * b.w, z = b.fz + b.front * (0.3 + r() * 2.2); const s = 0.3 + r() * 0.8; e.set(r(), r() * 3, r()); q.setFromEuler(e); m4.compose(V(x, s * 0.3, z), q, V(s, s * 0.6, s)); im.setMatrixAt(i, m4); im.setColorAt(i, new THREE.Color(b.color).multiplyScalar(0.7 + r() * 0.3)); }
-  im.castShadow = im.receiveShadow = true; ERA300.add(im); }
+// Ära 25: blühende, saubere Stadt – Blumenkästen, Bäume, Wimpelketten, Solar-Dächer
+{ const r = mulberry32(25); const box2 = M("#8a5a32", { roughness: 0.8 }); const fl = new THREE.InstancedMesh(new THREE.BoxGeometry(0.16, 0.16, 0.16), M("#ffffff", { roughness: 0.6 }), 2400); const stem = new THREE.InstancedMesh(new THREE.BoxGeometry(0.035, 1, 0.035), M("#3a9a3a"), 2400); const m4 = new THREE.Matrix4(), q = new THREE.Quaternion(); let n = 0;
+  const cols = ["#ff4d8d", "#ffd23a", "#ff7b54", "#b56bff", "#ffffff", "#ff3355", "#3db8ff"];
+  const planter = (x, z, w) => { const b = box(w, 0.4, 0.55, box2, 0.04); b.position.set(x, 0.2, z); b.castShadow = b.receiveShadow = true; ERA25.add(b); for (let k = 0; k < w * 14 && n < 2400; k++) { const fx = x + (r() - 0.5) * (w - 0.15), fz = z + (r() - 0.5) * 0.4, h = 0.45 + r() * 0.3; m4.compose(V(fx, h, fz), q, V(1, 1, 1)); fl.setMatrixAt(n, m4); fl.setColorAt(n, new THREE.Color(cols[Math.floor(r() * cols.length)])); m4.compose(V(fx, h / 2 + 0.1, fz), q, V(1, h - 0.1, 1)); stem.setMatrixAt(n, m4); n++; } };
+  for (let x = -44; x <= 44; x += 5.5) { if (x > -14 && x < 8) continue; planter(x, 3.55, 1.8); } for (let x = -40; x <= 44; x += 6) planter(x, 12.6, 1.8);
+  for (const b of BLD) if (b !== CAFE && b !== KITA) for (let x = b.x0 + 1.2; x < b.x1 - 1; x += 3.4) planter(x, b.fz + b.front * 0.4, 1.6);
+  for (let x = -5; x <= 5; x += 2.5) planter(x, 0.35, 1.6);
+  fl.count = n; stem.count = n; ERA25.add(fl, stem);
+  for (const [x, z] of [[-33, 13.2], [-20, 13.2], [-12, 13.2], [14, 13.2], [22, 13.2], [-30, 3.3], [-15, 3.4], [33, 3.3]]) { const t = tree(x, z, 0.95, x * 11 + z, ERA25); t.traverse((o) => { if (o.isMesh && o.material === leafM) o.material = M(r() > 0.5 ? "#ff9ccf" : "#4cc85a", { roughness: 0.8 }); }); }
+  const flagG = new THREE.PlaneGeometry(0.36, 0.42); const fm = cols.map((c) => new THREE.MeshStandardMaterial({ color: c, side: THREE.DoubleSide, roughness: 0.7 }));
+  for (const x of [-30, -16, 16, 30]) for (let k = 0; k <= 18; k++) { const u = k / 18; const z = lerp(3.75, 12.3, u), y = 5.4 - Math.sin(u * Math.PI) * 0.8; const f = new THREE.Mesh(flagG, fm[k % fm.length]); f.position.set(x, y - 0.2, z); f.rotation.y = Math.PI / 2; f.rotation.z = Math.PI; ERA25.add(f); }
+  const solar = M("#1a2a50", { roughness: 0.15, metalness: 0.6 }); for (const b of BLD) if (b !== JVA) for (let x = b.x0 + 1; x < b.x1 - 2; x += 2.6) { const p = box(2.2, 0.08, Math.min(3, b.d - 1), solar); p.position.set(x + 1.1, b.h + 0.75, (b.z0 + b.z1) / 2); p.rotation.x = 0.25; ERA25.add(p); } }
+
 // ---------- Fahrzeuge ----------
 function makeCar(col) { const g = new THREE.Group(); const body = box(1.9, 0.8, 4.2, M(col, { metalness: 0.5, roughness: 0.35 }), 0.2); body.position.y = 0.7; g.add(body);
   const cab = box(1.7, 0.7, 2.2, new THREE.MeshStandardMaterial({ color: "#9fc8e8", roughness: 0.05, metalness: 0.3, transparent: true, opacity: 0.35 }), 0.18); cab.position.set(0, 1.42, -0.2); g.add(cab);
@@ -181,12 +192,6 @@ const LOOKB = { seed: 22, skin: "#b07a55", hair: "#2a1a12", hairStyle: "long", c
 const WA = makeBlock(LOOKA, TOWN), WB = makeBlock(LOOKB, TOWN);
 const WA2 = makeBlock({ ...LOOKA, seed: 12, hair: "#dcdcdc", glasses: "#7a5a3a", top: "#c9739a", print: null, cheeks: false }, TOWN);
 const WB2 = makeBlock({ ...LOOKB, seed: 23, hair: "#e8e8e8", glasses: true, top: "#5aa88a", print: null, scarf: "#8e44ad" }, TOWN);
-// Roboter (Ära 300)
-function makeRobot(seed, col) { const c = makeBlock({ seed, skin: "#b8c2cc", top: col, pants: "#5a6470", shoe: "#3a4048", hairStyle: "none", sleeve: false, print: null, lines: true, neon: "#00e5ff", scale: 0.6, brow: "#5a6470" }, TOWN);
-  const eyeOn = NEON("#00e5ff", 2.0), eyeOff = M("#20262c"); c.eyes.forEach(({ e, p }) => { e.material = eyeOn; p.visible = false; }); c.teeth.visible = false;
-  const ant = box(0.06, 0.4, 0.06, M("#5a6470")); ant.position.set(0, 1.08, 0); c.neck.add(ant); const bulb = sph(0.09, NEON("#ff3355", 1.8), 12); bulb.position.set(0, 1.3, 0); c.neck.add(bulb);
-  const grill = box(0.36, 0.12, 0.02, M("#2a3036")); grill.position.set(0, 0.24, 0.44); c.neck.add(grill); c.robot = { eyeOn, eyeOff, bulb }; return c; }
-const RO1 = makeRobot(31, "#7c8794"), RO2 = makeRobot(32, "#5d7fa6");
 // Männer (verschwinden)
 const MEN = [];
 function man(seed, extra) { const c = makeBlock(randomLook(seed, { hairStyle: ["short", "bald", "mohawk", "curls", "short"][seed % 5], scale: 0.62, lines: false, pearls: false, ...extra }), TOWN); MEN.push(c); return c; }
@@ -204,4 +209,8 @@ const DRIVER2 = makeBlock(randomLook(204, { hairStyle: "long", scale: 0.6, lines
 const TRAY = new THREE.Group(); { const tr = cyl(0.3, 0.3, 0.03, M("#c0c4c8", { metalness: 0.8, roughness: 0.3 }), 20); TRAY.add(tr); for (const [x, z] of [[-0.12, 0.05], [0.13, -0.06]]) { const c = cupMesh(); c.position.set(x, 0.02, z); TRAY.add(c); } TOWN.add(TRAY); }
 const LAPMESH = new THREE.Group(); { const b = box(0.5, 0.03, 0.35, M("#9aa0a6", { metalness: 0.8 })); LAPMESH.add(b); const s = box(0.5, 0.33, 0.02, M("#9aa0a6", { metalness: 0.8 })); s.position.set(0, 0.16, -0.17); s.rotation.x = -0.25; LAPMESH.add(s); const sc = new THREE.Mesh(new THREE.PlaneGeometry(0.44, 0.28), NEON("#7ad0ff", 1.0)); sc.position.set(0, 0.16, -0.155); sc.rotation.x = -0.25; LAPMESH.add(sc); LAPMESH.position.set(3.7, 0.83, 2.1); LAPMESH.rotation.y = Math.PI; TOWN.add(LAPMESH); }
 const HAMMER = new THREE.Group(); { const h = box(0.05, 0.4, 0.05, M("#7a4f2a")); h.position.y = -0.2; HAMMER.add(h); const hd = box(0.2, 0.1, 0.1, M("#555", { metalness: 0.8 })); hd.position.y = -0.4; HAMMER.add(hd); TOWN.add(HAMMER); }
-for (const c of [...MEN, WA, WB, WA2, WB2, RO1, RO2, ...WALKW, DRIVER2]) tagShadow(c);
+// Motorhaube (Ära 10: Mia repariert), Schraubenschlüssel, Kinder (Kita voll)
+const HOOD = box(1.8, 0.06, 1.4, M("#2e86c1", { metalness: 0.5, roughness: 0.35 }), 0.03); HOOD.geometry.translate(0, 0, 0.7); TOWN.add(HOOD); HOOD.visible = false;
+const WRENCH = new THREE.Group(); { const h = box(0.06, 0.45, 0.03, M("#b8bcc4", { metalness: 0.9, roughness: 0.25 })); h.position.y = -0.22; WRENCH.add(h); const hd = box(0.16, 0.1, 0.03, M("#b8bcc4", { metalness: 0.9, roughness: 0.25 })); hd.position.y = -0.47; WRENCH.add(hd); TOWN.add(WRENCH); WRENCH.visible = false; }
+const KIDS = [301, 302, 303, 304, 305, 306].map((sd, k) => makeBlock(randomLook(sd, { scale: 0.36, lines: false, beard: false, mustache: false, chain: undefined, coatLen: undefined, bag: undefined, hairStyle: ["pigtails", "short", "curls", "long", "bun", "afro"][k] }), TOWN));
+for (const c of [...MEN, WA, WB, WA2, WB2, ...WALKW, DRIVER2, ...KIDS]) tagShadow(c);

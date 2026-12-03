@@ -28,7 +28,7 @@ for i, seg in enumerate(S):
             if gap > CAP:
                 cf, ct = w["e"] + CAP / 2, ws[j + 1]["s"] - CAP / 2
                 keep.append((a, cf)); a = ct; shift += ct - cf
-    end = ws[-1]["e"] + (0.0 if cut else 0.1); end = min(end, dur(mp3))
+    end = ws[-1]["e"] + (0.0 if cut else S[src].get("tail", 0.1)); end = min(end, dur(mp3))
     keep.append((a, end))
     f = ";".join(f"[0:a]atrim=start={x}:end={b},asetpts=PTS-STARTPTS,aresample=44100,aformat=channel_layouts=mono[a{k}]" for k, (x, b) in enumerate(keep))
     n = len(keep)

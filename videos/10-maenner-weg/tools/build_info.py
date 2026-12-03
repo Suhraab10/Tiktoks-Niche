@@ -16,15 +16,19 @@ P = T["poof"]
 items.append(f'    <div id="puff" class="clip cd puff" data-start="{P:.2f}" data-duration="0.9" data-track-index="1"><span>PUFF!</span></div>')
 tl.append(f'    tl.fromTo("#puff span", {{ scale: 0.3, opacity: 0, rotation: -12 }}, {{ scale: 1, opacity: 1, rotation: -6, duration: 0.25, ease: "back.out(3)" }}, {P:.2f}); tl.to("#puff span", {{ scale: 1.3, opacity: 0, duration: 0.25 }}, {P + 0.62:.2f});')
 # Zeitsprung-Karten
-for k, (key, big, small) in enumerate([("y1", "1 JAHR", "SPÄTER"), ("y10", "10 JAHRE", "SPÄTER"), ("y25", "25 JAHRE", "SPÄTER"), ("y300", "300 JAHRE", "SPÄTER")]):
+for k, (key, big, small) in enumerate([("y1", "1 JAHR", "SPÄTER"), ("y10", "10 JAHRE", "SPÄTER"), ("y25", "25 JAHRE", "SPÄTER")]):
     t0 = T[key]; t1 = t0 + 1.25
     items.append(f'    <div id="yr{k}" class="clip yr" data-start="{t0:.2f}" data-duration="{t1 - t0:.2f}" data-track-index="2"><div class="yb">{big}</div><div class="ys">{small}</div></div>')
     tl.append(f'    tl.fromTo("#yr{k}", {{ opacity: 0, x: -500, skewX: -18 }}, {{ opacity: 1, x: 0, skewX: 0, duration: 0.3, ease: "power3.out" }}, {t0:.2f}); tl.to("#yr{k}", {{ opacity: 0, x: 500, skewX: 18, duration: 0.25, ease: "power3.in" }}, {t1 - 0.26:.2f});')
+# ERROR-Glitch nach dem Crash
+E0 = T["crash"] + 0.05
+items.append(f'    <div id="err" class="clip box" data-start="{E0:.2f}" data-duration="1.45" data-track-index="3" style="top:330px;"><div class="banner red">⚠️ ERROR 404<br><span style="font-size:48px">MÄNNER NICHT GEFUNDEN</span></div></div>')
+tl.append(f'    tl.fromTo("#err", {{ opacity: 0, x: -40, skewX: 25 }}, {{ opacity: 1, x: 0, skewX: 0, duration: 0.12 }}, {E0:.2f}); tl.to("#err", {{ x: 18, duration: 0.04, yoyo: true, repeat: 5 }}, {E0 + 0.15:.2f}); tl.to("#err", {{ opacity: 0, duration: 0.1 }}, {E0 + 1.33:.2f});')
 # Kommentar-Frage am Ende
-Q = T["off"] + 1.3
+Q = T["schuld"] + 2.2
 clip("frage", Q, T["ende"], '<div class="ask">Team Männer 🙋‍♂️ oder Team ohne 🙅‍♀️?<br><small>Schreib\'s in die Kommis 👇</small></div>', "top:300px;")
 # Abo-Button
-A = T["off"] + 1.9
+A = T["schuld"] + 2.8
 clip("abo", A, T["ende"], '<div class="sub"><span class="bell">🔔</span> FOLGEN</div><div id="tap" class="tap">👆</div>', "top:1320px;")
 tl.append(f'    tl.fromTo("#tap", {{ opacity: 0, y: 80 }}, {{ opacity: 1, y: 0, duration: 0.3 }}, {A + 0.6:.2f}); tl.to("#tap", {{ scale: 0.8, duration: 0.1, yoyo: true, repeat: 1 }}, {A + 1.0:.2f});')
 tl.append(f'    tl.to("#abo .sub", {{ backgroundColor: "#3a3a44", duration: 0.1 }}, {A + 1.05:.2f});')

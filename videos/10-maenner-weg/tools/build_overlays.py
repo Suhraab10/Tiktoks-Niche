@@ -2,12 +2,12 @@
 import json, re, html
 D = json.load(open("tools/_timing.json")); T = D["T"]; SEG = D["seg"]
 S = json.load(open("skript.json"))
-NAMES = {"A": "LENA", "B": "MIA", "A2": "LENA · 25 JAHRE SPÄTER", "B2": "MIA · 25 JAHRE SPÄTER", "R": "ROBO-1", "Q": "ROBO-2"}
-NCOL = {"A": "#ff5fa2", "B": "#3ad6a0", "A2": "#ff5fa2", "B2": "#3ad6a0", "R": "#38e8ff", "Q": "#38e8ff"}
+NAMES = {"A": "LENA", "B": "MIA", "A2": "LENA · 25 JAHRE SPÄTER", "B2": "MIA · 25 JAHRE SPÄTER"}
+NCOL = {"A": "#ff5fa2", "B": "#3ad6a0", "A2": "#ff5fa2", "B2": "#3ad6a0"}
 for k, ws in enumerate(SEG):
     disp = S[k]["text"].split(); SEG[k] = [(disp[j], a, b) for (_, a, b, j) in ws]
-ROT = ("digger", "männer", "tuff", "bro", "lowkey", "weg", "spinne", "müllabfuhr", "wild", "knäste", "baby", "nagelstudio", "cringe", "lost", "menschen", "safe", "auf?")
-EMOJI = {"spinne": "🕷️", "müllabfuhr": "🗑️", "knäste": "🔓", "baby": "👶", "nagelstudio": "💅", "café": "☕", "menschen": "🤖", "lädt": "🔋"}
+ROT = ("digger", "männer", "tuff", "bro", "lowkey", "weg", "spinne", "müllabfuhr", "wild", "knäste", "sorry", "slay", "autos", "kita", "besser", "schuld", "vermiss", "traum")
+EMOJI = {"spinne": "🕷️", "müllabfuhr": "🗑️", "knäste": "🔓", "autos": "🔧", "kita": "🧸", "besser": "🌸", "café": "☕", "schuld": "😏"}
 used, items = set(), []
 for k in range(1, len(SEG)):  # Hook-Sätze (0 und letzter) übernimmt die Hook-Animation
     ws = SEG[k]; who = S[k]["who"]; cur = []

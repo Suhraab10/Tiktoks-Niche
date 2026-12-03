@@ -312,8 +312,6 @@ const TA = V(0, 0, 2.2); table(TA.x, TA.z); const CHA = chair(TA.x - 1.0, TA.z, 
 table(3.7, 2.0); chair(3.7, 1.0, 0); table(-3.6, 2.0); chair(-4.6, 2.0, Math.PI / 2); chair(-2.6, 2.0, -Math.PI / 2);
 function cupMesh(col = "#ffffff") { const g = new THREE.Group(); const c = cyl(0.07, 0.06, 0.13, M(col, { roughness: 0.3 }), 14); c.position.y = 0.065; g.add(c); const cof = cyl(0.062, 0.062, 0.01, M("#4a2a14"), 14); cof.position.y = 0.125; g.add(cof); const s = cyl(0.11, 0.11, 0.015, M(col), 16); g.add(s); return g; }
 const CUPS = [V(-0.32, 0.81, 0.05), V(0.32, 0.81, -0.05)].map((p) => { const c = cupMesh(); c.position.copy(p).add(TA); TOWN.add(c); return c; });
-// Öl-Dosen für die Roboter (Ära 300)
-const OIL = [V(-0.3, 0.81, 0.05), V(0.3, 0.81, -0.05)].map((p) => { const g = new THREE.Group(); const c = cyl(0.08, 0.08, 0.2, M("#c9a227", { metalness: 0.8, roughness: 0.3 }), 16); c.position.y = 0.1; g.add(c); const l = signMesh("ÖL", 0.2, 0.1, "#111", "#ffd23a", 120); l.position.set(0, 0.1, 0.081); g.add(l); g.position.copy(p).add(TA); TOWN.add(g); g.visible = false; return g; });
 // JVA-Tor (Gitter, schwingt auf)
 const GATE = new THREE.Group(); GATE.position.set(-19.2, 0, 0.15); TOWN.add(GATE);
 { const dark = box(3.4, 3.2, 0.05, M("#15181c")); dark.position.set(-17.5, 1.6, 0.04); TOWN.add(dark); const gm = M("#3a3f46", { metalness: 0.7, roughness: 0.4 });
@@ -337,7 +335,17 @@ const leafM = M("#3fae4a", { roughness: 0.8 }), trunkM = M("#7a4f2a", { roughnes
 function tree(x, z, s = 1, seed = 1, parent = TOWN) { const g = new THREE.Group(); g.position.set(x, 0, z); const r = mulberry32(seed); const t = box(0.4 * s, 2.6 * s, 0.4 * s, trunkM); t.position.y = 1.3 * s; g.add(t);
   for (let i = 0; i < 4; i++) { const k = (1.4 + r() * 0.8) * s; const l = box(k, k * 0.8, k, leafM, 0.08 * s); l.position.set((r() - 0.5) * 1.2 * s, 2.7 * s + r() * 1.0 * s, (r() - 0.5) * 1.2 * s); l.rotation.y = r(); g.add(l); }
   g.traverse((o) => { if (o.isMesh) o.castShadow = o.receiveShadow = true; }); parent.add(g); return g; }
-for (const x of [-30, -9, 8.2, 25.5, 40]) lamp(x, 3.75); for (const x of [-36, -27, -6, 7, 37]) lamp(x, 12.3);
+for (const x of [-30, -9, 8.2, 25.5, 40]) lamp(x, 3.75); for (const x of [-36, -27, 7, 37]) lamp(x, 12.3);
+// Crash-Laterne (Auto ohne Fahrer kracht rein): kippt um ihren Fuß
+const CLAMP = new THREE.Group(); CLAMP.position.set(-6, 0, 12.3); TOWN.add(CLAMP);
+{ const p = cyl(0.07, 0.09, 4.2, M("#2c3038"), 8); p.position.y = 2.1; CLAMP.add(p); const h = box(0.5, 0.25, 0.5, M("#2c3038"), 0.05); h.position.y = 4.3; CLAMP.add(h); const b = glow("#fff2c0", 1.2, 0.0); b.position.y = 4.15; CLAMP.add(b); CLAMP.userData.bulb = b; CLAMP.traverse((o) => { if (o.isMesh) o.castShadow = true; }); }
+// Funken + Rauch beim Crash
+const SPARKS = new THREE.InstancedMesh(new THREE.BoxGeometry(0.06, 0.06, 0.06), NEON("#ffd35a", 2.2), 60); SPARKS.frustumCulled = false; TOWN.add(SPARKS);
+const SMOKE = new THREE.InstancedMesh(new THREE.IcosahedronGeometry(1, 1), new THREE.MeshStandardMaterial({ color: "#8a8a8a", roughness: 1, transparent: true, opacity: 0.75 }), 24); SMOKE.frustumCulled = false; TOWN.add(SMOKE);
+function updateCrash(t, t0, p) { const m4 = new THREE.Matrix4(), q = new THREE.Quaternion(); const u = t - t0; const r = mulberry32(42);
+  for (let i = 0; i < 60; i++) { const a = r() * 6.283, v = 2 + r() * 5, vy = 2 + r() * 5; const ok = u > 0 && u < 0.9; m4.compose(V(p.x + Math.cos(a) * v * u, p.y + vy * u - 6 * u * u, p.z + Math.sin(a) * v * u), q, V(1, 1, 1).multiplyScalar(ok ? 1 - u / 0.9 : 0)); SPARKS.setMatrixAt(i, m4); }
+  for (let i = 0; i < 24; i++) { const a = r() * 6.283; const k = Math.max(0, u - r() * 0.4); const s = u > 0 ? Math.min(1, k * 1.5) * (0.4 + r() * 0.5) : 0; m4.compose(V(p.x + Math.cos(a) * 0.6 + k * 0.3, p.y + k * (0.6 + r()), p.z + Math.sin(a) * 0.6), q, V(s, s, s)); SMOKE.setMatrixAt(i, m4); }
+  SPARKS.instanceMatrix.needsUpdate = true; SMOKE.instanceMatrix.needsUpdate = true; }
 for (const [x, z] of [[-40, 3.6], [-28.5, 13], [-8.5, 13], [10, 13], [28, 13], [44, 3.6]]) tree(x, z, 0.9, x * 3 + z);
 // Ferne Hügel, Wolken, Bausteine am Horizont
 { const r = mulberry32(55); const cols = ["#e74c3c", "#3498db", "#f1c40f", "#2ecc71", "#9b59b6", "#e67e22", "#1abc9c", "#ff6fa8"];
@@ -351,7 +359,7 @@ function pile(parent, cx, cz, n, rx, rz, hmax, seed) { const r = mulberry32(seed
   for (let i = 0; i < n; i++) { const u = r(), a = r() * 6.283; const d = Math.sqrt(u); const x = cx + Math.cos(a) * d * rx, z = cz + Math.sin(a) * d * rz; const s = 0.45 + r() * 0.35; const y = (1 - d) * hmax * (0.6 + r() * 0.5) + s * 0.4; e.set(r() * 0.6, r() * 3, r() * 0.6); q.setFromEuler(e); m4.compose(V(x, y, z), q, V(s, s * 0.9, s)); im.setMatrixAt(i, m4); im.setColorAt(i, new THREE.Color(cols[Math.floor(r() * cols.length)])); }
   im.castShadow = im.receiveShadow = true; parent.add(im); return im; }
 const PILES = [[-8.4, 1.6, 90, 2.2, 1.6, 2.6], [-27, 2.0, 220, 3.6, 2.2, 4.2], [6.8, 3.0, 50, 1.4, 1.0, 1.4], [-3, 13.6, 120, 3.0, 1.8, 2.6], [18, 14, 90, 2.4, 1.6, 2.2], [32, 3.0, 70, 2.0, 1.2, 1.8], [-14, 3.2, 60, 1.6, 0.9, 1.5]];
-for (const [x, z, n, rx, rz, h] of PILES) { pile(ERA1, x, z, n, rx, rz, h, x * 13 + z); pile(ERA10, x, z, Math.round(n * 1.3), rx * 1.1, rz * 1.1, h * 1.2, x * 17 + z); }
+for (const [x, z, n, rx, rz, h] of PILES) pile(ERA1, x, z, n, rx, rz, h, x * 13 + z);
 const FLIES = new THREE.InstancedMesh(new THREE.BoxGeometry(0.05, 0.035, 0.05), M("#111"), 80); FLIES.frustumCulled = false; TOWN.add(FLIES);
 function updateFlies(t, on) { FLIES.visible = on; if (!on) return; const m4 = new THREE.Matrix4(); for (let i = 0; i < 80; i++) { const p = PILES[i % PILES.length]; const r = mulberry32(i * 31); const a = t * (2 + r() * 3) * (r() > 0.5 ? 1 : -1) + r() * 6.28, rr = 0.6 + r() * 1.6; m4.makeTranslation(p[0] + Math.cos(a) * rr, p[5] * 0.6 + 0.6 + Math.sin(t * 5 + i) * 0.4 + r() * 1.2, p[1] + Math.sin(a) * rr * 0.8); FLIES.setMatrixAt(i, m4); } FLIES.instanceMatrix.needsUpdate = true; }
 // Spinnweben am JVA-Tor (Ära 1+)
@@ -361,19 +369,22 @@ const tuftG = new THREE.BoxGeometry(1, 1, 1);
 function greenery(parent, n, seed, area, hgt = 0.25) { const r = mulberry32(seed); const im = new THREE.InstancedMesh(tuftG, M("#ffffff", { roughness: 0.9 }), n); const m4 = new THREE.Matrix4(), q = new THREE.Quaternion();
   for (let i = 0; i < n; i++) { let x = area[0] + r() * (area[1] - area[0]), z = area[2] + r() * (area[3] - area[2]); if (x > -5.5 && x < 5.5 && z > 0.2 && z < 5) { x += 12 * (x < 0 ? -1 : 1); } const s = 0.3 + r() * 0.7; q.setFromAxisAngle(V(0, 1, 0), r() * 3); m4.compose(V(x, hgt * s * 0.5, z), q, V(s, hgt * s * (1 + r()), s)); im.setMatrixAt(i, m4); im.setColorAt(i, new THREE.Color().setHSL(0.27 + r() * 0.08, 0.55, 0.32 + r() * 0.15)); }
   im.receiveShadow = true; parent.add(im); return im; }
-greenery(ERA10, 160, 3, [-40, 40, 0.2, 15.8], 0.08);
-greenery(ERA25, 900, 4, [-60, 60, 0.2, 15.8], 0.16);
-greenery(ERA300, 2200, 5, [-80, 80, -1, 17], 0.28);
 function vines(parent, n, seed, hk) { const r = mulberry32(seed); const im = new THREE.InstancedMesh(tuftG, M("#ffffff", { roughness: 0.85 }), n); const m4 = new THREE.Matrix4(), q = new THREE.Quaternion(); let i = 0;
   while (i < n) { const b = BLD[Math.floor(r() * BLD.length)]; const x = b.x0 + 0.3 + r() * (b.w - 0.6), y = Math.pow(r(), 1.6) * b.h * hk, s = 0.3 + r() * 0.55; m4.compose(V(x, y, b.fz + b.front * (0.08 + r() * 0.15)), q, V(s, s * (1 + r() * 2), s * 0.5)); im.setMatrixAt(i, m4); im.setColorAt(i, new THREE.Color().setHSL(0.28 + r() * 0.07, 0.6, 0.25 + r() * 0.15)); i++; }
   im.castShadow = true; parent.add(im); return im; }
-vines(ERA25, 1400, 7, 0.75); vines(ERA300, 2600, 8, 0.5);
-for (const [x, z, s] of [[-12, 6.5, 0.9], [14, 9.5, 0.8], [-34, 9, 1.0], [30, 7, 0.9], [4.5, 13.5, 0.7]]) tree(x, z, s, x * 5 + z, ERA25);
-for (const [x, z, s] of [[-12, 6.5, 2.4], [14, 9.5, 2.2], [-34, 9, 2.8], [30, 7, 2.6], [9.5, 13.4, 2.0], [-7.5, 3.4, 1.8], [8, 2.6, 1.6], [-20, 12, 2.6], [22, 3.0, 2.0], [-45, 4, 3.0], [40, 13, 3.2], [-2, 9.5, 2.3]]) tree(x, z, s, x * 7 + z + 99, ERA300);
-// Ruinen: Trümmerhaufen an den Hausfüßen (Ära 300)
-{ const r = mulberry32(77); const im = new THREE.InstancedMesh(new THREE.BoxGeometry(1, 1, 1), M("#ffffff", { roughness: 0.8 }), 400); const m4 = new THREE.Matrix4(), q = new THREE.Quaternion(), e = new THREE.Euler();
-  for (let i = 0; i < 400; i++) { let b = BLD[i % BLD.length]; if (b === CAFE) b = BLD[(i + 1) % BLD.length]; const x = b.x0 + r() * b.w, z = b.fz + b.front * (0.3 + r() * 2.2); const s = 0.3 + r() * 0.8; e.set(r(), r() * 3, r()); q.setFromEuler(e); m4.compose(V(x, s * 0.3, z), q, V(s, s * 0.6, s)); im.setMatrixAt(i, m4); im.setColorAt(i, new THREE.Color(b.color).multiplyScalar(0.7 + r() * 0.3)); }
-  im.castShadow = im.receiveShadow = true; ERA300.add(im); }
+// Ära 25: blühende, saubere Stadt – Blumenkästen, Bäume, Wimpelketten, Solar-Dächer
+{ const r = mulberry32(25); const box2 = M("#8a5a32", { roughness: 0.8 }); const fl = new THREE.InstancedMesh(new THREE.BoxGeometry(0.16, 0.16, 0.16), M("#ffffff", { roughness: 0.6 }), 2400); const stem = new THREE.InstancedMesh(new THREE.BoxGeometry(0.035, 1, 0.035), M("#3a9a3a"), 2400); const m4 = new THREE.Matrix4(), q = new THREE.Quaternion(); let n = 0;
+  const cols = ["#ff4d8d", "#ffd23a", "#ff7b54", "#b56bff", "#ffffff", "#ff3355", "#3db8ff"];
+  const planter = (x, z, w) => { const b = box(w, 0.4, 0.55, box2, 0.04); b.position.set(x, 0.2, z); b.castShadow = b.receiveShadow = true; ERA25.add(b); for (let k = 0; k < w * 14 && n < 2400; k++) { const fx = x + (r() - 0.5) * (w - 0.15), fz = z + (r() - 0.5) * 0.4, h = 0.45 + r() * 0.3; m4.compose(V(fx, h, fz), q, V(1, 1, 1)); fl.setMatrixAt(n, m4); fl.setColorAt(n, new THREE.Color(cols[Math.floor(r() * cols.length)])); m4.compose(V(fx, h / 2 + 0.1, fz), q, V(1, h - 0.1, 1)); stem.setMatrixAt(n, m4); n++; } };
+  for (let x = -44; x <= 44; x += 5.5) { if (x > -14 && x < 8) continue; planter(x, 3.55, 1.8); } for (let x = -40; x <= 44; x += 6) planter(x, 12.6, 1.8);
+  for (const b of BLD) if (b !== CAFE && b !== KITA) for (let x = b.x0 + 1.2; x < b.x1 - 1; x += 3.4) planter(x, b.fz + b.front * 0.4, 1.6);
+  for (let x = -5; x <= 5; x += 2.5) planter(x, 0.35, 1.6);
+  fl.count = n; stem.count = n; ERA25.add(fl, stem);
+  for (const [x, z] of [[-33, 13.2], [-20, 13.2], [-12, 13.2], [14, 13.2], [22, 13.2], [-30, 3.3], [-15, 3.4], [33, 3.3]]) { const t = tree(x, z, 0.95, x * 11 + z, ERA25); t.traverse((o) => { if (o.isMesh && o.material === leafM) o.material = M(r() > 0.5 ? "#ff9ccf" : "#4cc85a", { roughness: 0.8 }); }); }
+  const flagG = new THREE.PlaneGeometry(0.36, 0.42); const fm = cols.map((c) => new THREE.MeshStandardMaterial({ color: c, side: THREE.DoubleSide, roughness: 0.7 }));
+  for (const x of [-30, -16, 16, 30]) for (let k = 0; k <= 18; k++) { const u = k / 18; const z = lerp(3.75, 12.3, u), y = 5.4 - Math.sin(u * Math.PI) * 0.8; const f = new THREE.Mesh(flagG, fm[k % fm.length]); f.position.set(x, y - 0.2, z); f.rotation.y = Math.PI / 2; f.rotation.z = Math.PI; ERA25.add(f); }
+  const solar = M("#1a2a50", { roughness: 0.15, metalness: 0.6 }); for (const b of BLD) if (b !== JVA) for (let x = b.x0 + 1; x < b.x1 - 2; x += 2.6) { const p = box(2.2, 0.08, Math.min(3, b.d - 1), solar); p.position.set(x + 1.1, b.h + 0.75, (b.z0 + b.z1) / 2); p.rotation.x = 0.25; ERA25.add(p); } }
+
 // ---------- Fahrzeuge ----------
 function makeCar(col) { const g = new THREE.Group(); const body = box(1.9, 0.8, 4.2, M(col, { metalness: 0.5, roughness: 0.35 }), 0.2); body.position.y = 0.7; g.add(body);
   const cab = box(1.7, 0.7, 2.2, new THREE.MeshStandardMaterial({ color: "#9fc8e8", roughness: 0.05, metalness: 0.3, transparent: true, opacity: 0.35 }), 0.18); cab.position.set(0, 1.42, -0.2); g.add(cab);
@@ -419,12 +430,6 @@ const LOOKB = { seed: 22, skin: "#b07a55", hair: "#2a1a12", hairStyle: "long", c
 const WA = makeBlock(LOOKA, TOWN), WB = makeBlock(LOOKB, TOWN);
 const WA2 = makeBlock({ ...LOOKA, seed: 12, hair: "#dcdcdc", glasses: "#7a5a3a", top: "#c9739a", print: null, cheeks: false }, TOWN);
 const WB2 = makeBlock({ ...LOOKB, seed: 23, hair: "#e8e8e8", glasses: true, top: "#5aa88a", print: null, scarf: "#8e44ad" }, TOWN);
-// Roboter (Ära 300)
-function makeRobot(seed, col) { const c = makeBlock({ seed, skin: "#b8c2cc", top: col, pants: "#5a6470", shoe: "#3a4048", hairStyle: "none", sleeve: false, print: null, lines: true, neon: "#00e5ff", scale: 0.6, brow: "#5a6470" }, TOWN);
-  const eyeOn = NEON("#00e5ff", 2.0), eyeOff = M("#20262c"); c.eyes.forEach(({ e, p }) => { e.material = eyeOn; p.visible = false; }); c.teeth.visible = false;
-  const ant = box(0.06, 0.4, 0.06, M("#5a6470")); ant.position.set(0, 1.08, 0); c.neck.add(ant); const bulb = sph(0.09, NEON("#ff3355", 1.8), 12); bulb.position.set(0, 1.3, 0); c.neck.add(bulb);
-  const grill = box(0.36, 0.12, 0.02, M("#2a3036")); grill.position.set(0, 0.24, 0.44); c.neck.add(grill); c.robot = { eyeOn, eyeOff, bulb }; return c; }
-const RO1 = makeRobot(31, "#7c8794"), RO2 = makeRobot(32, "#5d7fa6");
 // Männer (verschwinden)
 const MEN = [];
 function man(seed, extra) { const c = makeBlock(randomLook(seed, { hairStyle: ["short", "bald", "mohawk", "curls", "short"][seed % 5], scale: 0.62, lines: false, pearls: false, ...extra }), TOWN); MEN.push(c); return c; }
@@ -442,24 +447,24 @@ const DRIVER2 = makeBlock(randomLook(204, { hairStyle: "long", scale: 0.6, lines
 const TRAY = new THREE.Group(); { const tr = cyl(0.3, 0.3, 0.03, M("#c0c4c8", { metalness: 0.8, roughness: 0.3 }), 20); TRAY.add(tr); for (const [x, z] of [[-0.12, 0.05], [0.13, -0.06]]) { const c = cupMesh(); c.position.set(x, 0.02, z); TRAY.add(c); } TOWN.add(TRAY); }
 const LAPMESH = new THREE.Group(); { const b = box(0.5, 0.03, 0.35, M("#9aa0a6", { metalness: 0.8 })); LAPMESH.add(b); const s = box(0.5, 0.33, 0.02, M("#9aa0a6", { metalness: 0.8 })); s.position.set(0, 0.16, -0.17); s.rotation.x = -0.25; LAPMESH.add(s); const sc = new THREE.Mesh(new THREE.PlaneGeometry(0.44, 0.28), NEON("#7ad0ff", 1.0)); sc.position.set(0, 0.16, -0.155); sc.rotation.x = -0.25; LAPMESH.add(sc); LAPMESH.position.set(3.7, 0.83, 2.1); LAPMESH.rotation.y = Math.PI; TOWN.add(LAPMESH); }
 const HAMMER = new THREE.Group(); { const h = box(0.05, 0.4, 0.05, M("#7a4f2a")); h.position.y = -0.2; HAMMER.add(h); const hd = box(0.2, 0.1, 0.1, M("#555", { metalness: 0.8 })); hd.position.y = -0.4; HAMMER.add(hd); TOWN.add(HAMMER); }
-for (const c of [...MEN, WA, WB, WA2, WB2, RO1, RO2, ...WALKW, DRIVER2]) tagShadow(c);
+// Motorhaube (Ära 10: Mia repariert), Schraubenschlüssel, Kinder (Kita voll)
+const HOOD = box(1.8, 0.06, 1.4, M("#2e86c1", { metalness: 0.5, roughness: 0.35 }), 0.03); HOOD.geometry.translate(0, 0, 0.7); TOWN.add(HOOD); HOOD.visible = false;
+const WRENCH = new THREE.Group(); { const h = box(0.06, 0.45, 0.03, M("#b8bcc4", { metalness: 0.9, roughness: 0.25 })); h.position.y = -0.22; WRENCH.add(h); const hd = box(0.16, 0.1, 0.03, M("#b8bcc4", { metalness: 0.9, roughness: 0.25 })); hd.position.y = -0.47; WRENCH.add(hd); TOWN.add(WRENCH); WRENCH.visible = false; }
+const KIDS = [301, 302, 303, 304, 305, 306].map((sd, k) => makeBlock(randomLook(sd, { scale: 0.36, lines: false, beard: false, mustache: false, chain: undefined, coatLen: undefined, bag: undefined, hairStyle: ["pigtails", "short", "curls", "long", "bun", "afro"][k] }), TOWN));
+for (const c of [...MEN, WA, WB, WA2, WB2, ...WALKW, DRIVER2, ...KIDS]) tagShadow(c);
 
 // =====================================================================
 // Zeitebenen + Figuren (alles reine Funktion von t)
 // =====================================================================
-const eraAt = (t) => (t < T.y1 ? 0 : t < T.y10 ? 1 : t < T.y25 ? 10 : t < T.y300 ? 25 : 300);
-const RUINK = BLD.map((b, i) => (b === CAFE ? 0.8 : 0.35 + hash(i, 4) * 0.3));
+const eraAt = (t) => (t < T.y1 ? 0 : t < T.y10 ? 1 : t < T.y25 ? 10 : 25);
 let curEra = -1;
 function setEra(e) {
   if (e === curEra) return; curEra = e;
-  ERA1.visible = e === 1; ERA10.visible = e === 10; ERA25.visible = e >= 25; ERA300.visible = e === 300;
-  RENT.visible = e >= 1 && e < 300; GATE.rotation.y = e >= 1 ? -1.9 : 0;
-  BLD.forEach((b, i) => { const k = e === 300 ? RUINK[i] : 1; b.body.scale.y = k; b.body.position.y = b.h * k / 2; b.roof.visible = e !== 300; });
-  AWN.visible = e < 300; AWN.userData.m.color.set(e >= 25 ? "#9a9088" : "#ffffff");
-  for (const s of [JVA, KITA]) s.g.visible = true;
-  CUPS.forEach((c) => (c.visible = e < 300)); OIL.forEach((c) => (c.visible = e === 300));
-  CAR1.visible = e < 300; BIKE.g.visible = e < 300; CAR1.userData.body.material = M(e >= 25 ? "#8a5a3a" : "#2e86c1", { metalness: 0.3, roughness: 0.8 });
-  hemi.intensity = e === 300 ? 1.0 : 1.15; TOWN.fog.color.set(e === 300 ? "#d8e4d0" : e === 25 ? "#d4e0e8" : "#cfe8ff"); TOWN.fog.near = e === 300 ? 40 : 80; TOWN.fog.far = e === 300 ? 240 : 360;
+  ERA1.visible = e === 1; ERA10.visible = e === 10; ERA25.visible = e === 25; ERA300.visible = false;
+  RENT.visible = e === 1; GATE.rotation.y = e === 1 ? -1.9 : 0; NSIGN.visible = false; KSIGN.visible = true;
+  AWN.userData.m.color.set("#ffffff"); CUPS.forEach((c) => (c.visible = true));
+  BIKE.g.visible = e < 10; HOOD.visible = e === 10;
+  hemi.intensity = e === 25 ? 0.9 : 0.8; TOWN.fog.color.set(e === 25 ? "#d8ecff" : "#cfe8ff");
 }
 function talkAmt(t, who) { const w = TALK.find((q) => q.who === who && t >= q.s && t < q.e); if (!w) return 0; return 0.15 + Math.abs(Math.sin(t * 15 + Math.sin(t * 7) * 2)) * 0.45; }
 function hide(c) { c.root.visible = false; }
@@ -471,27 +476,37 @@ const tableArms = (c, t) => { c.arms[0].rotation.set(-1.15, 0, 0.15); c.arms[1].
 const SEATA = V(TA.x - 0.95, 0, TA.z), SEATB = V(TA.x + 0.95, 0, TA.z);
 const POOFT = (c, i) => T.poof + hash(i, 9) * 0.18;
 // Fahrzeuge
-const carX = (t) => { const u = t - T.poof; return u < 0 ? 6 - 7 * u : 6 - 7 * Math.min(u, 1.4) + 2.5 * Math.min(u, 1.4) ** 2; };
+const CRASH_U = T.crash - T.poof;
+function carPose(t, e) {
+  if (e >= 10) return { x: 2, z: 10.8, yaw: -Math.PI / 2, k: 0 };
+  const u = Math.min(t - T.poof, 99); if (u < 0) return { x: 6 - 7 * u, z: 10, yaw: -Math.PI / 2, k: 0 };
+  const uu = Math.min(u, CRASH_U), st = smooth(0.2, 1.3, uu); let x = 6 - 7.5 * uu, z = 10 + 1.6 * st, yaw = -Math.PI / 2 + 0.35 * st;
+  if (u > CRASH_U) { const b = 1 - Math.exp(-(u - CRASH_U) * 7); x += 0.35 * b; yaw += 0.18 * b; }
+  return { x, z, yaw, k: u > CRASH_U ? 1 : 0 };
+}
 const bikeX = (t) => { const u = t - T.poof; return u < 0 ? -6 + 4.5 * u : -6 + 4.5 * Math.min(u, 1.1) - 2.0 * Math.min(u, 1.1) ** 2; };
 function women(t, e) {
-  for (const c of [WA, WB, WA2, WB2, RO1, RO2]) hide(c);
+  for (const c of [WA, WB, WA2, WB2]) hide(c);
   if (t >= T.y1 && t < T.y25) {
     // Ära 1/10: Einzelszenen
     if (t >= T.spinne && t < T.muell) { const p = V(0.9, -200 + 0.59, -0.8); stand(WA, p.x, p.z, -0.81); WA.root.position.y = p.y; WA.expr = "fear"; WA.arms[0].rotation.set(-2.7 + Math.sin(t * 18) * 0.15, 0, 0.5); WA.arms[1].rotation.set(-2.7 - Math.sin(t * 18) * 0.15, 0, -0.5); WA.legs[0].rotation.x = Math.max(0, Math.sin(t * 9)) * -0.5; WA.root.position.y += Math.abs(Math.sin(t * 9)) * 0.05; WA.neck.rotation.x = 0.35; WA.talk = talkAmt(t, "A"); }
     if (t >= T.muell && t < T.knast) { const x = -4.9 - (t - T.muell) * 0.35; walk(WB, x, 3.3, -Math.PI / 2, t, 0.5); WB.expr = "squint"; WB.arms[1].rotation.set(-2.35, 0, -0.7); WB.neck.rotation.x = 0.1; WB.talk = talkAmt(t, "B"); WB.neck.rotation.y = Math.sin(t * 1.4) * 0.2 - 0.25; }
     if (t >= T.knast && t < T.y10) { stand(WA, -16.0, 1.7, 0.15); WA.expr = t > T.sorry - 0.1 ? "laugh" : "smug"; WA.arms[0].rotation.set(-1.25, 0.0, 1.05); WA.arms[1].rotation.set(-1.25, 0.0, -1.05); WA.neck.rotation.z = 0.12; WA.talk = talkAmt(t, "A"); WA.root.rotation.y = 0.15 + Math.sin(t * 1.2) * 0.05; }
-    if (t >= T.baby && t < T.kita) { sit(WB, BENCH.x, BENCH.z - 0.05, Math.PI); WB.expr = "sad"; WB.arms[0].rotation.set(-0.5, 0, 0.1); WB.arms[1].rotation.set(-0.5, 0, -0.1); WB.neck.rotation.x = 0.28; WB.talk = talkAmt(t, "B"); }
-    if (t >= T.kita && t < T.y25) { stand(WA, 17, -6.3, 0); WA.expr = t > T.cringe - 0.25 ? "squint" : "neutral"; WA.talk = talkAmt(t, "A"); if (t > T.cringe - 0.2) { const u = smooth(T.cringe - 0.2, T.cringe + 0.2, t); WA.arms[0].rotation.set(lerp(0, -0.4, u), 0, lerp(0.06, 0.7, u)); WA.arms[1].rotation.set(lerp(0, -0.4, u), 0, lerp(-0.06, -0.7, u)); } WA.neck.rotation.z = Math.sin(t * 0.8) * 0.05; }
+    if (t >= T.y10 && t < T.kita) { stand(WB, -1.05, 10.15, Math.PI / 2 - 0.25); WB.expr = t > T.slay - 0.1 ? "smug" : "smile"; WB.talk = talkAmt(t, "B");
+      if (t < T.slay - 0.2) { WB.arms[1].rotation.set(-1.3 + Math.sin(t * 14) * 0.25, 0, -0.2); WB.arms[0].rotation.set(-1.0, 0, 0.2); WB.root.rotation.x = 0.12; WB.neck.rotation.x = 0.25; }
+      else { const u = smooth(T.slay - 0.2, T.slay + 0.15, t); WB.arms[1].rotation.set(lerp(-1.3, -2.9, u), 0, -0.25); WB.arms[0].rotation.set(lerp(-1.0, 0.1, u), 0, lerp(0.2, 0.9, u)); WB.neck.rotation.y = -0.6 * u; }
+      WB.root.updateMatrixWorld(true); WRENCH.position.copy(WB.arms[1].localToWorld(V(0, -1.05, 0.05))); WRENCH.quaternion.copy(WB.arms[1].getWorldQuaternion(new THREE.Quaternion())); }
+    if (t >= T.kita && t < T.y25) { stand(WA, 19.6, -0.9, lerp(Math.PI * 0.9, 0.1, smooth(T.tuff - 0.7, T.tuff - 0.2, t))); WA.expr = "smile"; WA.talk = talkAmt(t, "A"); if (t > T.tuff - 0.2) { WA.expr = "laugh"; const u = smooth(T.tuff - 0.2, T.tuff + 0.1, t); WA.arms[0].rotation.set(lerp(0, -2.8, u), 0, 0.3); WA.arms[1].rotation.set(lerp(0, -2.8, u), 0, -0.3); } }
   } else if (e === 25) {
     sit(WA2, SEATA.x, SEATA.z, Math.PI / 2); sit(WB2, SEATB.x, SEATB.z, -Math.PI / 2); tableArms(WA2, t); tableArms(WB2, t);
-    for (const c of [WA2, WB2]) { c.neck.rotation.x = 0.18; c.root.rotation.x = 0.06; }
-    WA2.talk = talkAmt(t, "A2"); WB2.talk = talkAmt(t, "B2"); WA2.expr = "sad"; WB2.expr = t > T.lost ? "sad" : "neutral"; WB2.neck.rotation.x = t > T.lost ? 0.35 : 0.18;
-  } else if (e === 300) {
-    sit(RO1, SEATA.x, SEATA.z, Math.PI / 2); sit(RO2, SEATB.x, SEATB.z, -Math.PI / 2); tableArms(RO1, t); tableArms(RO2, t);
-    RO1.talk = talkAmt(t, "R"); RO2.talk = talkAmt(t, "Q"); RO1.expr = RO2.expr = "neutral";
-    if (t > T.laden) RO2.neck.rotation.z = 0.25 * smooth(T.laden, T.laden + 0.4, t);
-    [[RO1, T.off + 1.1], [RO2, T.off + 0.55]].forEach(([c, t0]) => { const k = smooth(t0, t0 + 0.6, t); const off = t > t0 + 0.12 * (Math.sin(t * 60) > 0 ? 1 : 0); c.eyes.forEach(({ e }) => (e.material = off ? c.robot.eyeOff : c.robot.eyeOn)); c.robot.bulb.visible = !off;
-      c.neck.rotation.x = lerp(c.neck.rotation.x, 0.75, k); c.arms.forEach((a) => a.rotation.x = lerp(a.rotation.x, -0.1, k)); c.root.rotation.x = lerp(0, 0.18, k); });
+    for (const c of [WA2, WB2]) { c.neck.rotation.x = 0.1; c.root.rotation.x = 0.04; c.expr = "smile"; }
+    WA2.talk = talkAmt(t, "A2"); WB2.talk = talkAmt(t, "B2");
+    if (t > T.besser) { WB2.neck.rotation.y = Math.sin(t * 1.1) * 0.12; WB2.arms[1].rotation.set(-1.6 - Math.abs(Math.sin(t * 2.4)) * 0.4, 0, -0.3); }
+    if (t > T.vermiss && t < T.schuld) { WA2.expr = "sad"; WA2.neck.rotation.x = 0.25; }
+    if (t > T.wasdenn && t < T.schuld) { WB2.expr = "squint"; WB2.neck.rotation.z = 0.18; }
+    const L = TALK[TALK.length - 1].e;
+    if (t > T.schuld) { WA2.expr = t > L - 0.9 ? "laugh" : "smug"; WA2.neck.rotation.x = -0.05; }
+    if (t > L - 0.9) { for (const c of [WA2, WB2]) { c.expr = "laugh"; c.neck.rotation.x = -0.2 + Math.sin(t * 14) * 0.05; c.arms[0].rotation.x = -1.6; } WB2.root.rotation.x = -0.08; }
   } else {
     // Café heute (bis 1 Jahr später)
     sit(WA, SEATA.x, SEATA.z, Math.PI / 2); sit(WB, SEATB.x, SEATB.z, -Math.PI / 2); tableArms(WA, t); tableArms(WB, t);
@@ -499,11 +514,11 @@ function women(t, e) {
     if (t > T.cafe && t < T.zock) { WA.neck.rotation.y = Math.sin(t * 1.3) * 0.12; WA.arms[1].rotation.set(-1.4 - Math.abs(Math.sin(t * 2.6)) * 0.5, 0, -0.3); }
     if (t > T.zock && t < T.wunsch) { WB.expr = "laugh"; WB.arms[0].rotation.set(-1.6 - Math.abs(Math.sin(t * 2.2)) * 0.4, 0, 0.4); if (t > T.zock + 1.6) WA.expr = "laugh"; }
     if (t > T.wunsch && t < T.poof) { WA.expr = "smug"; WA.root.rotation.x = 0.1 * smooth(T.wunsch, T.wunsch + 0.6, t); WA.neck.rotation.x = -0.05; WB.expr = "smile"; }
-    if (t > T.poof) { WA.expr = WB.expr = "shock"; const k = smooth(T.wo - 0.3, T.wo + 0.4, t);
+    if (t > T.poof) { WA.expr = WB.expr = "shock"; const k = smooth(T.poof + 2.4, T.wo + 0.4, t);
       stand(WB, lerp(SEATB.x, SEATB.x + 0.35, k), lerp(SEATB.z, SEATB.z + 0.8, k), lerp(-Math.PI / 2, -Math.PI * 0.15, k)); WB.expr = "shock"; WB.legs.forEach((l) => (l.rotation.x = lerp(-1.45, 0, k))); WB.root.position.y = lerp(0.07, 0, k); WB.arms[0].rotation.set(-2.0, 0, 0.6); WB.arms[1].rotation.set(-2.0, 0, -0.6); WB.talk = talkAmt(t, "B");
       WB.neck.rotation.y = Math.sin(t * 3) * 0.5; WA.neck.rotation.y = Math.sin(t * 2.3 + 1) * 0.6; WA.arms[0].rotation.set(-2.2, 0, 0.4); WA.arms[1].rotation.set(-2.2, 0, -0.4); }
   }
-  for (const c of [WA, WB, WA2, WB2, RO1, RO2]) if (c.root.visible) faceUpdate(c, t);
+  for (const c of [WA, WB, WA2, WB2]) if (c.root.visible) faceUpdate(c, t);
 }
 function menAt(t, e) {
   const alive = (c, i) => e === 0 && t < POOFT(c, i);
@@ -524,8 +539,11 @@ function menAt(t, e) {
     if (u > 0.3) BIKE.g.rotation.z = -Math.min(1.45, (u - 0.3) ** 2 * 4); if (e >= 1) { BIKE.g.position.set(bikeX(99), 0, 5.2); BIKE.g.rotation.z = -1.45; }
     sit(c, x, 5.2, Math.PI / 2, 0.36); c.legs[0].rotation.x = -0.9 + Math.sin(t * 9) * 0.4; c.legs[1].rotation.x = -0.9 - Math.sin(t * 9) * 0.4; c.arms.forEach((a) => a.rotation.set(-1.2, 0, 0)); c.root.position.x -= 0.1; c.expr = "smile"; faceUpdate(c, t); reg(c, i); if (!alive(c, i)) hide(c); }
   // Autos
-  { const c = DRIVER, i = MEN.indexOf(c); const x = e === 0 ? carX(t) : carX(99); CAR1.position.set(x, 0, 10); CAR1.rotation.y = -Math.PI / 2; CAR1.updateMatrixWorld(true);
-    sit(c, 0, 0, 0); c.root.position.copy(CAR1.localToWorld(V(-0.42, 0.18, -0.1))); c.root.rotation.y = -Math.PI / 2; c.arms.forEach((a) => a.rotation.set(-1.3, 0, 0)); faceUpdate(c, t); reg(c, i); if (!alive(c, i)) hide(c); }
+  { const c = DRIVER, i = MEN.indexOf(c); const cp = carPose(t, e); CAR1.position.set(cp.x, 0, cp.z); CAR1.rotation.y = cp.yaw; CAR1.position.y = cp.k && t - T.crash < 0.3 ? Math.sin((t - T.crash) * 30) * 0.04 : 0; CAR1.updateMatrixWorld(true);
+    sit(c, 0, 0, 0); c.root.position.copy(CAR1.localToWorld(V(-0.42, 0.18, -0.1))); c.root.rotation.y = cp.yaw; c.arms.forEach((a) => a.rotation.set(-1.3, 0, 0)); faceUpdate(c, t); reg(c, i); if (!alive(c, i)) hide(c);
+    CLAMP.rotation.z = e === 0 || e === 1 ? 0.5 * ease.out(smooth(T.crash, T.crash + 0.4, t)) : 0; CLAMP.userData.bulb.material.opacity = t > T.crash && t < T.crash + 0.8 && Math.sin(t * 50) > 0 ? 0.9 : 0;
+    updateCrash(e === 0 ? t : 0, T.crash, V(-5.9, 0.9, 12.2)); SMOKE.visible = e === 0;
+    if (e === 10) { HOOD.position.copy(CAR1.localToWorld(V(0, 1.12, 0.85))); HOOD.rotation.order = "YXZ"; HOOD.rotation.set(-1.05, cp.yaw, 0); } }
   { const x = -50 + 8 * t; CAR2.position.set(x, 0, 6); CAR2.rotation.y = Math.PI / 2; CAR2.visible = e === 0; CAR2.updateMatrixWorld(true); const c = DRIVER2; sit(c, 0, 0, 0); c.root.position.copy(CAR2.localToWorld(V(-0.42, 0.18, -0.1))); c.root.rotation.y = Math.PI / 2; c.arms.forEach((a) => a.rotation.set(-1.3, 0, 0)); c.root.visible = e === 0; faceUpdate(c, t); }
   // Hundebesitzer + Hund
   { const c = DOGMAN, i = MEN.indexOf(c); const tp = POOFT(c, i); const tx = Math.min(t, tp); const x = -16 + 0.5 * tx; walk(c, x, 3.0, Math.PI / 2, tx, 0.6); if (!alive(c, i)) hide(c); c.root.updateMatrixWorld(true);
@@ -541,6 +559,15 @@ function menAt(t, e) {
   // Passantinnen gehen einfach weiter
   [[WALKW[0], -8, 0.8, 3.3], [WALKW[1], -25, 1.1, 14.3]].forEach(([c, x0, v, z]) => { walk(c, x0 + v * t, z, Math.PI / 2, t, 1); c.root.visible = e === 0; c.expr = t > T.poof ? "shock" : "smile"; if (t > T.poof) c.neck.rotation.y = Math.sin(t * 2) * 0.6; faceUpdate(c, t); });
   hide(WALKW[2]);
+  // Ära 25: Leute flanieren durch die schöne Stadt
+  if (e === 25) [[WALKW[0], -14, 0.9, 13.4], [WALKW[1], 20, -0.8, 14.6], [WALKW[2], -30, 0.7, 3.0]].forEach(([c, x0, v, z]) => { walk(c, x0 + v * (t - T.y25), z, v > 0 ? Math.PI / 2 : -Math.PI / 2, t, 0.8); c.expr = "smile"; faceUpdate(c, t); });
+  // Kinder: Ära 10 auf dem Spielplatz, Ära 25 laufen mit
+  KIDS.forEach(hide);
+  if (e === 10) { const sw = (k) => { const g = SWINGS[k], a = g.rotation.x; return V(g.position.x, 2.6 - 2.06 * Math.cos(a), -4.3 - 2.06 * Math.sin(a)); };
+    [0, 1].forEach((k) => { const c = KIDS[k], p = sw(k); sit(c, p.x, p.z, 0, p.y + 0.13 - 0.36); c.arms.forEach((a) => a.rotation.set(-2.6, 0, 0)); c.expr = "laugh"; c.root.rotation.x = -SWINGS[k].rotation.x; faceUpdate(c, t); });
+    { const c = KIDS[2], u = (t * 0.45) % 1; const p = V(21, lerp(2.74, 0.36, u), lerp(-4.55, -1.85, u)); sit(c, p.x, p.z, 0, p.y - 0.3); c.root.rotation.x = 0.7; c.arms.forEach((a) => a.rotation.set(-2.8, 0, 0)); c.expr = "laugh"; faceUpdate(c, t); }
+    [3, 4, 5].forEach((k) => { const c = KIDS[k], a = t * 1.6 + k * 2.1; walk(c, 17.8 + Math.cos(a) * 1.5, -3.5 + Math.sin(a) * 1.3, Math.atan2(-Math.sin(a), Math.cos(a)), t * 1.6, 1.4); c.expr = "laugh"; faceUpdate(c, t); }); }
+  if (e === 25) [3, 4, 5].forEach((k, j) => { const c = KIDS[k]; walk(c, -13 + j * 0.9 + 0.9 * (t - T.y25), 12.8 + (j % 2) * 0.5, Math.PI / 2, t * 1.4, 1.2); c.expr = "smile"; faceUpdate(c, t); });
   updatePuffs(t);
   POOFGLOW.forEach((g, k) => { const pf = POOFS[k]; if (!pf) { g.visible = false; return; } const u = t - pf.t0; g.visible = u > 0 && u < 0.5; g.position.copy(pf.p); g.material.opacity = 0.9 * (1 - u / 0.5); g.scale.setScalar(1.5 + u * 6); });
 }
@@ -572,41 +599,49 @@ shot(T.count, T.count + 0.75, (lt, t, d) => camSpline(lt, d, [V(-7, 5.2, 12.5), 
 shot(T.count + 0.75, T.count + 1.5, (lt, t, d) => { const h = head(WAITER); camSpline(lt, d, [h.clone().add(V(1.2, 0.1, 1.5)), h.clone().add(V(0.9, 0.05, 1.1))], [h.clone().add(V(0, -0.25, 0))], ease.sine, 44, 42); });
 shot(T.count + 1.5, T.poof, (lt, t, d) => { camSpline(lt, d, [V(-3, 0.9, 12.7), V(-2.6, 1.0, 12.6)], [V(CAR1.position.x, 1.1, 10)], ease.sine, 48, 46); camera.lookAt(CAR1.position.x - 1, 1.1, 10); }, [2, 8, 24]);
 // 11) PUFF – alle Männer weg (weite Einstellung, Ruckeln)
-shot(T.poof, T.wo, (lt, t, d) => { camSpline(lt, d, [V(-9.5, 3.0, 10.5), V(-9.0, 2.8, 10.0)], [V(1.5, 0.9, 3.5)], ease.out, 54, 52); if (lt < 0.6) shakeCam(t, 0.05 * (1 - lt / 0.6)); }, [-2, 5, 26]);
-// 12) Orbit um die zwei Freundinnen (Schock)
+const P = T.poof;
+shot(P, P + 0.78, (lt, t, d) => { camSpline(lt, d, [V(-9.5, 3.0, 10.5), V(-9.2, 2.9, 10.2)], [V(1.5, 0.9, 3.5)], ease.out, 54, 52); if (lt < 0.6) shakeCam(t, 0.05 * (1 - lt / 0.6)); }, [-2, 5, 26]);
+// 12) Chaos: Auto ohne Fahrer kracht gegen die Laterne
+shot(P + 0.78, P + 1.85, (lt, t, d) => { camSpline(lt, d, [V(-12.2, 1.3, 8.4), V(-11.8, 1.25, 8.6)], [V(-5.4, 1.0, 11.6)], ease.sine, 50, 48); if (t > T.crash) shakeCam(t, 0.08 * Math.exp(-(t - T.crash) * 4)); }, [-6, 10, 18]);
+// 13) Fahrrad liegt, Hund steht allein da
+shot(P + 1.85, P + 2.4, (lt, t, d) => camSpline(lt, d, [V(-1.8, 0.6, 6.8), V(-2.0, 0.55, 6.5)], [V(-5.6, 0.4, 3.9)], ease.sine, 52, 50), [-5, 4, 14]);
+// 14) Tablett liegt zerschellt am Boden
+shot(P + 2.4, T.wo, (lt, t, d) => { const q = TRAY.position.clone(); q.y = 0.05; camSpline(lt, d, [q.clone().add(V(1.3, 0.75, 1.5)), q.clone().add(V(1.0, 0.6, 1.2))], [q], ease.sine, 46, 44); }, [1, 1, 10]);
+// 15) Schock der Freundinnen
 shot(T.wo, T.y1, (lt, t, d) => camSpline(lt, d, [C(0.6, 1.9, 4.9), C(0.4, 1.85, 5.7)], [C(0.3, 1.15, 0.4)], ease.out, 50, 52));
-// 13) 1 JAHR SPÄTER – Drohne über den Müll
-shot(T.y1, T.spinne, (lt, t, d) => camSpline(lt, d, [V(-24, 15, 18), V(-17, 9, 12)], [V(-14, 0.5, 2), V(-12, 1, 2)], ease.out, 54, 50), [-14, 3, 36]);
-// 14) Bad: Spinne von unten, A auf dem Hocker
+// 16) 1 JAHR SPÄTER – Drohne über Müll + Crash-Auto
+shot(T.y1, T.spinne, (lt, t, d) => camSpline(lt, d, [V(-24, 15, 18), V(-17, 9, 12)], [V(-14, 0.5, 2), V(-10, 1, 5)], ease.out, 54, 50), [-14, 3, 36]);
+// 17) Bad: Spinne, A auf dem Hocker
 shot(T.spinne, T.spinne + 1.0, (lt, t, d) => camSpline(lt, d, [V(2.1, -198.0, 0.6), V(2.0, -198.1, 0.45)], [V(-0.6, -199.7, 0.9), V(-0.1, -199.6, 0.3)], ease.sine, 60, 56), [0, 0, 6]);
 shot(T.spinne + 1.0, T.muell, (lt, t, d) => { const h = head(WA); camSpline(lt, d, [h.clone().add(V(-0.7, -0.55, 1.2)), h.clone().add(V(-0.5, -0.45, 0.95))], [h.clone()], ease.sine, 50, 46); shakeCam(t, 0.008); }, [0, 0, 6]);
-// 15) Müllberge, B hält sich die Nase zu
-shot(T.muell, 23.8, (lt, t, d) => { const h = head(WB); camSpline(lt, d, [V(h.x - 2.4, 1.6, 5.6), V(h.x - 2.0, 1.5, 5.2)], [h.clone().add(V(-0.6, -0.35, -0.3))], ease.sine, 48, 46); }, [-7, 2, 20]);
-shot(23.8, T.knast, (lt, t, d) => { const h = head(WB); camSpline(lt, d, [V(-11.6, 1.1, 5.8), V(-11.2, 1.15, 5.5)], [h.clone().add(V(0, -0.25, 0))], ease.sine, 46, 44); }, [-8, 2, 20]);
-// 16) JVA: Tor offen, „ZU VERMIETEN“, A grinst
-shot(T.knast, 27.8, (lt, t, d) => camSpline(lt, d, [V(-14.6, 0.9, 9.2), V(-15.0, 1.0, 8.4)], [V(-17.5, 2.8, 0.6)], ease.sine, 56, 54), [-17, 2, 22]);
-shot(27.8, T.y10, (lt, t, d) => { const h = head(WA); camSpline(lt, d, [h.clone().add(V(0.6, 0.15, 1.9)), h.clone().add(V(0.45, 0.1, 1.55))], [h.clone().add(V(0, -0.1, 0))], ease.sine, 42, 40); }, [-16, 2, 14]);
-// 17) 10 JAHRE SPÄTER – Drohne über den Spielplatz
-shot(T.y10, T.baby, (lt, t, d) => camSpline(lt, d, [V(28, 12, 14), V(23, 7.5, 9)], [V(15, 0.5, -4), V(15, 1, -4)], ease.out, 54, 50), [16, -3, 30]);
-// 18) leere Schaukeln im Wind
-shot(T.baby, 31.75, (lt, t, d) => camSpline(lt, d, [V(10.3, 0.8, -1.6), V(10.6, 0.85, -2.0)], [V(14, 1.3, -4.3)], ease.sine, 50, 46), [15, -3, 16]);
-// 19) B traurig auf der Bank
-shot(31.75, T.kita, (lt, t, d) => { const h = head(WB); camSpline(lt, d, [h.clone().add(V(-0.45, 0.15, -1.9)), h.clone().add(V(-0.35, 0.1, -1.55))], [h.clone().add(V(0, -0.06, 0))], ease.sine, 42, 40); }, [21, -2, 12]);
-// 20) Kita → Nagelstudio (Schild-Glitch auf „Nagelstudio“)
-shot(T.kita, T.nagel + 0.45, (lt, t, d) => camSpline(lt, d, [V(19.0, 1.0, -1.0), V(18.7, 1.1, -1.8)], [V(17.2, 3.0, -8)], ease.sine, 56, 54), [17, -5, 18]);
-shot(T.nagel + 0.45, T.y25, (lt, t, d) => { const h = head(WA); camSpline(lt, d, [h.clone().add(V(0.6, 0.15, 2.0)), h.clone().add(V(0.45, 0.1, 1.6))], [h.clone().add(V(0, -0.2, 0))], ease.sine, 44, 42); }, [17, -5, 14]);
-// 21) 25 JAHRE SPÄTER – alles zugewachsen
-shot(T.y25, T.alt, (lt, t, d) => camSpline(lt, d, [V(14, 12, 20), V(9, 7.5, 13)], [V(0, 0.5, 2), V(0, 1, 2)], ease.out, 54, 50), [2, 4, 34]);
-// 22) Die beiden – alt – im Café
-shot(T.alt, T.lost, (lt, t, d) => camSpline(lt, d, [C(-3.4, 1.9, 3.4), C(-3.0, 1.75, 3.0)], [C(0, 1.0, 0)], ease.sine, 46, 44));
-shot(T.lost, T.y300, (lt, t, d) => { const h = head(WB2); camSpline(lt, d, [C(-1.95, 1.6, 1.35), C(-1.75, 1.55, 1.2)], [h.clone().add(V(0, -0.1, 0))], ease.sine, 42, 40); });
-// 23) 300 JAHRE SPÄTER – Ruinen im Dschungel
-shot(T.y300, T.robo, (lt, t, d) => camSpline(lt, d, [V(-22, 17, 26), V(-12, 9, 15)], [V(0, 0.5, 2), V(0, 1, 2)], ease.out, 54, 50), [0, 4, 40]);
-// 24) Roboter am selben Tisch (Spiegel zum Anfang)
-shot(T.robo, T.laden, (lt, t, d) => { camSpline(lt, d, [C(0.2, 1.75, 4.4), C(0.1, 1.55, 3.5)], [C(0, 1.05, 0)], ease.sine, 46, 44); hand(t, 0.008); });
-shot(T.laden, T.off, (lt, t, d) => { const h = head(RO2); camSpline(lt, d, [C(-1.95, 1.6, 1.35), C(-1.75, 1.55, 1.2)], [h.clone().add(V(0, -0.08, 0))], ease.sine, 42, 40); });
-// 25) Akku leer – Kran fährt hoch in die leere Welt
-shot(T.off, DURATION + 1, (lt, t, d) => camSpline(lt, d, [C(0.3, 1.4, 2.2), C(1.2, 2.2, 4.8), C(5, 9, 18)], [C(0, 1.0, 0), C(0, 2.5, -2)], ease.io, 46, 54), [0, 4, 34]);
+// 18) Müllberge
+const MM = (T.muell + T.knast) / 2, KK = (T.knast + T.y10) / 2;
+shot(T.muell, MM, (lt, t, d) => { const h = head(WB); camSpline(lt, d, [V(h.x - 2.4, 1.6, 5.6), V(h.x - 2.0, 1.5, 5.2)], [h.clone().add(V(-0.6, -0.35, -0.3))], ease.sine, 48, 46); }, [-7, 2, 20]);
+shot(MM, T.knast, (lt, t, d) => { const h = head(WB); camSpline(lt, d, [V(-11.6, 1.1, 5.8), V(-11.2, 1.15, 5.5)], [h.clone().add(V(0, -0.25, 0))], ease.sine, 46, 44); }, [-8, 2, 20]);
+// 19) JVA
+shot(T.knast, KK, (lt, t, d) => camSpline(lt, d, [V(-14.6, 0.9, 9.2), V(-15.0, 1.0, 8.4)], [V(-17.5, 2.8, 0.6)], ease.sine, 56, 54), [-17, 2, 22]);
+shot(KK, T.y10, (lt, t, d) => { const h = head(WA); camSpline(lt, d, [h.clone().add(V(0.6, 0.15, 1.9)), h.clone().add(V(0.45, 0.1, 1.55))], [h.clone().add(V(0, -0.1, 0))], ease.sine, 42, 40); }, [-16, 2, 14]);
+// 20) 10 JAHRE SPÄTER – Drohne zur Werkstatt-Szene
+shot(T.y10, T.auto, (lt, t, d) => camSpline(lt, d, [V(10, 11, 22), V(5, 6, 17)], [V(1, 0.5, 10), V(0, 1, 10.5)], ease.out, 54, 50), [1, 10, 26]);
+// 21) Mia repariert das Auto
+const SL = T.slay - 0.25;
+shot(T.auto, SL, (lt, t, d) => camSpline(lt, d, [V(-4.2, 1.5, 14.6), V(-3.7, 1.4, 14.0)], [V(0.2, 0.9, 10.6)], ease.sine, 48, 46), [0, 10, 16]);
+shot(SL, T.kita, (lt, t, d) => { const h = head(WB); camSpline(lt, d, [h.clone().add(V(1.5, -0.2, 2.6)), h.clone().add(V(1.2, -0.15, 2.2))], [h.clone().add(V(0, 0.1, 0))], ease.out, 50, 48); }, [0, 10, 12]);
+// 22) Kita voller als je zuvor
+const TF = T.tuff - 0.45;
+shot(T.kita, TF, (lt, t, d) => camSpline(lt, d, [V(15.6, 2.3, 5.8), V(16.2, 2.0, 4.2)], [V(17, 0.9, -3.0)], ease.sine, 54, 50), [17, -3, 16]);
+shot(TF, T.y25, (lt, t, d) => { const h = head(WA); camSpline(lt, d, [h.clone().add(V(-0.3, 0.15, 2.1)), h.clone().add(V(-0.2, 0.1, 1.7))], [h.clone().add(V(0, -0.1, 0))], ease.sine, 46, 44); }, [19, -2, 12]);
+// 23) 25 JAHRE SPÄTER – blühende Stadt
+shot(T.y25, T.alt, (lt, t, d) => camSpline(lt, d, [V(-26, 9, 8), V(-12, 4.5, 8)], [V(0, 2, 6), V(0, 1, 3)], ease.out, 54, 50), [-6, 6, 30]);
+// 24) Die beiden – alt – im Café, glücklich
+shot(T.alt, T.besser, (lt, t, d) => camSpline(lt, d, [C(0.2, 2.0, 5.0), C(0.1, 1.85, 4.3)], [C(0, 1.35, 0)], ease.sine, 46, 44));
+shot(T.besser, T.vermiss, (lt, t, d) => { const h = head(WB2); camSpline(lt, d, [C(-1.7, 1.95, 2.3), C(-1.5, 1.85, 2.0)], [h.clone().add(V(0, -0.1, 0))], ease.sine, 42, 40); });
+shot(T.vermiss, T.wasdenn, (lt, t, d) => { const h = head(WA2); camSpline(lt, d, [C(1.7, 1.95, 2.3), C(1.5, 1.85, 2.0)], [h.clone().add(V(0, -0.1, 0))], ease.io, 42, 38); });
+shot(T.wasdenn, T.schuld, (lt, t, d) => { const h = head(WB2); camSpline(lt, d, [h.clone().add(V(-2.4, 0.25, 1.3)), h.clone().add(V(-2.1, 0.2, 1.1))], [h.clone().add(V(0, -0.05, 0))], ease.sine, 40, 38); });
+const PL = TALK[TALK.length - 1].e - 0.9;
+shot(T.schuld, PL, (lt, t, d) => { const h = head(WA2); camSpline(lt, d, [h.clone().add(V(2.5, 0.25, 1.3)), h.clone().add(V(1.9, 0.15, 1.0))], [h.clone().add(V(0, -0.05, 0))], ease.io, 40, 36); });
+// 25) Beide lachen – Kran hoch über die blühende Stadt
+shot(PL, DURATION + 1, (lt, t, d) => camSpline(lt, d, [C(0.3, 1.6, 3.2), C(1.5, 3.5, 7.5), C(4, 11, 19)], [C(0, 1.0, 0), C(0, 2.5, -2)], ease.io, 46, 56), [0, 4, 34]);
 // =====================================================================
 // Rendern
 // =====================================================================
@@ -615,19 +650,19 @@ function renderAt(t) {
   t = clamp(t, 0, DURATION - 1e-3);
   const s = S.find((q) => t >= q.s && t < q.e) || S[S.length - 1]; const lt = t - s.s, d = s.e - s.s;
   const e = eraAt(t); setEra(e);
-  const g = grade.uniforms; g.rgb.value = 0; g.tear.value = 0; g.time.value = t; g.flash.value = 0; g.sat.value = e === 25 ? 0.95 : 1.12; g.warm.value = e === 300 ? 0.12 : 0; g.dark.value = 0; g.heat.value = 0; g.vig.value = 0.3;
-  menAt(t, e); women(t, e);
+  const g = grade.uniforms; g.rgb.value = 0; g.tear.value = 0; g.time.value = t; g.flash.value = 0; g.sat.value = e === 25 ? 1.2 : 1.12; g.warm.value = e === 25 ? 0.08 : 0; g.dark.value = 0; g.heat.value = 0; g.vig.value = 0.3;
+  women(t, e); menAt(t, e);
   // Schaukeln, Spinne, Fliegen, Schilder
-  SWINGS.forEach((w, k) => (w.rotation.x = Math.sin(t * 1.6 + k * 1.3) * (e >= 10 ? 0.28 : 0.05)));
+  SWINGS.forEach((w, k) => (w.rotation.x = Math.sin(t * 1.9 + k * 1.7) * (e === 10 ? 0.5 : 0.04)));
   updateSpider(t, T.spinne - 0.3); updateFlies(t, e === 1 || e === 10);
-  const nag = e >= 10 && e < 300 && !(t >= T.kita && t < T.nagel); KSIGN.visible = (e < 10 || (t >= T.kita && t < T.nagel)) && e < 300; NSIGN.visible = nag;
-  if (t > T.nagel && t < T.nagel + 0.35) { const gl = Math.sin(t * 90) > 0; KSIGN.visible = gl; NSIGN.visible = !gl; g.rgb.value = 0.6; g.tear.value = 0.5; }
+  WRENCH.visible = e === 10 && t >= T.y10 && t < T.kita;
   sunAt(s.sunP[0], s.sunP[1], s.sunP[2]);
   TOWN.updateMatrixWorld(true);
   s.f(lt, t, d);
   // Blitz beim PUFF, Ära-Wechsel-Flash
   if (t > T.poof - 0.02 && t < T.poof + 0.35) { g.flash.value = 0.6 * (1 - (t - T.poof) / 0.35); g.flashCol.value.set("#ffe6f6"); }
-  for (const y of [T.y1, T.y10, T.y25, T.y300]) if (t > y && t < y + 0.25) { g.flash.value = 0.5 * (1 - (t - y) / 0.25); g.flashCol.value.set("#ffffff"); }
+  if (t > T.crash - 0.02 && t < T.crash + 0.45) { const k = 1 - (t - T.crash) / 0.45; g.rgb.value = 0.9 * k; g.tear.value = 0.8 * k * (Math.sin(t * 70) > 0 ? 1 : 0.3); g.flash.value = Math.max(g.flash.value, 0.35 * k); g.flashCol.value.set("#fff4d0"); }
+  for (const y of [T.y1, T.y10, T.y25]) if (t > y && t < y + 0.25) { g.flash.value = 0.5 * (1 - (t - y) / 0.25); g.flashCol.value.set("#ffffff"); }
   camera.near = 0.05; camera.far = 2000; camera.updateProjectionMatrix();
   bloom.strength = 0.3; bloom.threshold = 0.95;
   rpass.scene = TOWN; camera.updateMatrixWorld(true);
