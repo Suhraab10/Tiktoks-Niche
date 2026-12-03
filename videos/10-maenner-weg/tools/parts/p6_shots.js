@@ -177,17 +177,21 @@ shot(SL, T.kita, (lt, t, d) => { const h = head(WB); camSpline(lt, d, [h.clone()
 const TF = T.tuff - 0.45;
 shot(T.kita, TF, (lt, t, d) => camSpline(lt, d, [V(15.6, 2.3, 5.8), V(16.2, 2.0, 4.2)], [V(17, 0.9, -3.0)], ease.sine, 54, 50), [17, -3, 16]);
 shot(TF, T.y25, (lt, t, d) => { const h = head(WA); camSpline(lt, d, [h.clone().add(V(-0.3, 0.15, 2.1)), h.clone().add(V(-0.2, 0.1, 1.7))], [h.clone().add(V(0, -0.1, 0))], ease.sine, 46, 44); }, [19, -2, 12]);
-// 23) 25 JAHRE SPÄTER – blühende Stadt
-shot(T.y25, T.alt, (lt, t, d) => camSpline(lt, d, [V(-26, 9, 8), V(-12, 4.5, 8)], [V(0, 2, 6), V(0, 1, 3)], ease.out, 54, 50), [-6, 6, 30]);
+// 23) 25 JAHRE SPÄTER – friedliche Zukunftsstadt mit fliegenden Autos
+const FU = T.y25 + (T.alt - T.y25) * 0.5;
+shot(T.y25, FU, (lt, t, d) => camSpline(lt, d, [V(-34, 16, 9), V(-14, 10, 8.5)], [V(10, 12, 0), V(14, 7, -4)], ease.out, 58, 56), [-6, 8, 40]);
+shot(FU, T.alt, (lt, t, d) => camSpline(lt, d, [V(-3.5, 0.9, 13.4), V(-2.5, 1.1, 13.2)], [V(1, 9, 3), V(2, 8, 0)], ease.sine, 62, 60), [-4, 4, 30]);
 // 24) Die beiden – alt – im Café, glücklich
 shot(T.alt, T.besser, (lt, t, d) => camSpline(lt, d, [C(0.2, 2.0, 5.0), C(0.1, 1.85, 4.3)], [C(0, 1.35, 0)], ease.sine, 46, 44));
-shot(T.besser, T.vermiss, (lt, t, d) => { const h = head(WB2); camSpline(lt, d, [C(-1.7, 1.95, 2.3), C(-1.5, 1.85, 2.0)], [h.clone().add(V(0, -0.1, 0))], ease.sine, 42, 40); });
+const BW = T.besser + 1.7;
+shot(T.besser, BW, (lt, t, d) => camSpline(lt, d, [V(4.5, 0.7, 10.5), V(3.6, 0.8, 9.6)], [V(0, 6.5, -3), V(0, 5.5, -3)], ease.sine, 64, 62), [0, 6, 30]);
+shot(BW, T.vermiss, (lt, t, d) => { const h = head(WB2); camSpline(lt, d, [C(-1.7, 1.95, 2.3), C(-1.5, 1.85, 2.0)], [h.clone().add(V(0, -0.1, 0))], ease.sine, 42, 40); });
 shot(T.vermiss, T.wasdenn, (lt, t, d) => { const h = head(WA2); camSpline(lt, d, [C(1.7, 1.95, 2.3), C(1.5, 1.85, 2.0)], [h.clone().add(V(0, -0.1, 0))], ease.io, 42, 38); });
 shot(T.wasdenn, T.schuld, (lt, t, d) => { const h = head(WB2); camSpline(lt, d, [h.clone().add(V(-2.4, 0.25, 1.3)), h.clone().add(V(-2.1, 0.2, 1.1))], [h.clone().add(V(0, -0.05, 0))], ease.sine, 40, 38); });
 const PL = TALK[TALK.length - 1].e - 0.9;
 shot(T.schuld, PL, (lt, t, d) => { const h = head(WA2); camSpline(lt, d, [h.clone().add(V(2.5, 0.25, 1.3)), h.clone().add(V(1.9, 0.15, 1.0))], [h.clone().add(V(0, -0.05, 0))], ease.io, 40, 36); });
 // 25) Beide lachen – Kran hoch über die blühende Stadt
-shot(PL, DURATION + 1, (lt, t, d) => camSpline(lt, d, [C(0.3, 1.6, 3.2), C(1.5, 3.5, 7.5), C(4, 11, 19)], [C(0, 1.0, 0), C(0, 2.5, -2)], ease.io, 46, 56), [0, 4, 34]);
+shot(PL, DURATION + 1, (lt, t, d) => camSpline(lt, d, [C(0.2, 2.0, 5.0), C(1.2, 4.5, 7.5), C(3, 12, 12)], [C(0, 1.35, 0), C(0, 2.5, 0), C(-6, 22, -60)], ease.io, 46, 56), [0, 4, 34]);
 // =====================================================================
 // Rendern
 // =====================================================================
@@ -202,6 +206,16 @@ function renderAt(t) {
   SWINGS.forEach((w, k) => (w.rotation.x = Math.sin(t * 1.9 + k * 1.7) * (e === 10 ? 0.5 : 0.04)));
   updateSpider(t, T.spinne - 0.3); updateFlies(t, e === 1 || e === 10);
   WRENCH.visible = e === 10 && t >= T.y10 && t < T.kita;
+  if (e === 25) { CAR1.visible = CAR2.visible = false; HOOD.visible = false; updateFuture(t);
+    // Helden-Autos fliegen nah an der Kamera vorbei
+    const hero = (g, t0, t1, a, b, yaw) => { if (t < t0 - 0.5 || t > t1 + 0.5) return; const u = (t - t0) / (t1 - t0); g.position.lerpVectors(a, b, u); g.position.y += Math.sin(u * Math.PI) * 0.6; g.rotation.set(0, yaw, -0.12); };
+    hero(FLYCARS[0], T.y25, FU, V(-20, 9, 12), V(10, 7, 3), Math.PI / 2 - 0.25);
+    hero(FLYCARS[1], T.y25 + 0.4, FU + 0.4, V(-26, 13.5, 3), V(4, 10, 8), Math.PI / 2 + 0.2);
+    hero(FLYCARS[2], FU, T.alt, V(-14, 7, 5), V(12, 10, 2), Math.PI / 2);
+    hero(FLYCARS[3], FU + 0.3, T.alt + 0.3, V(14, 12.5, 0), V(-10, 11, 6), -Math.PI / 2);
+    hero(FLYCARS[4], T.besser, BW, V(-16, 8.5, 3), V(14, 9.5, 2.5), Math.PI / 2);
+    hero(FLYCARS[5], T.besser + 0.3, BW + 0.3, V(16, 11, -1), V(-14, 10, 0), -Math.PI / 2);
+    hero(FLYCARS[6], PL + 1, DURATION, V(-20, 14, 6), V(18, 16, -2), Math.PI / 2); } else CAR1.visible = true;
   sunAt(s.sunP[0], s.sunP[1], s.sunP[2]);
   TOWN.updateMatrixWorld(true);
   s.f(lt, t, d);

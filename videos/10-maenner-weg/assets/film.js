@@ -385,6 +385,36 @@ function vines(parent, n, seed, hk) { const r = mulberry32(seed); const im = new
   for (const x of [-30, -16, 16, 30]) for (let k = 0; k <= 18; k++) { const u = k / 18; const z = lerp(3.75, 12.3, u), y = 5.4 - Math.sin(u * Math.PI) * 0.8; const f = new THREE.Mesh(flagG, fm[k % fm.length]); f.position.set(x, y - 0.2, z); f.rotation.y = Math.PI / 2; f.rotation.z = Math.PI; ERA25.add(f); }
   const solar = M("#1a2a50", { roughness: 0.15, metalness: 0.6 }); for (const b of BLD) if (b !== JVA) for (let x = b.x0 + 1; x < b.x1 - 2; x += 2.6) { const p = box(2.2, 0.08, Math.min(3, b.d - 1), solar); p.position.set(x + 1.1, b.h + 0.75, (b.z0 + b.z1) / 2); p.rotation.x = 0.25; ERA25.add(p); } }
 
+// Ära 25: friedliche Zukunftsstadt – Glastürme mit Neonringen, fliegende Autos, Drohnen, Schwebezug, Hologramm
+{ const r = mulberry32(2525); const tc = ["#bfe6ff", "#ffd1ec", "#d9ccff", "#c8ffe8", "#fff1c2"];
+  const glass = (c) => new THREE.MeshStandardMaterial({ color: c, metalness: 0.55, roughness: 0.08 });
+  const tower = (x, z, w, h, col, ring) => { const g = new THREE.Group(); g.position.set(x, 0, z); const b = box(w, h, w, glass(col), Math.min(1.4, w * 0.2)); b.position.y = h / 2; g.add(b);
+    for (let y = 8; y < h - 2; y += 9) { const rg = new THREE.Mesh(new THREE.TorusGeometry(w * 0.64, 0.2, 6, 32), NEON(ring, 1.6)); rg.rotation.x = Math.PI / 2; rg.position.y = y; g.add(rg); }
+    const sp = cyl(0.12, 0.5, 8, M("#e8f4ff", { metalness: 0.8, roughness: 0.2 }), 8); sp.position.y = h + 4; g.add(sp); const tip = glow(ring, 5, 0.9); tip.position.y = h + 8.2; g.add(tip); ERA25.add(g); return g; };
+  for (let k = 0; k < 18; k++) tower(-100 + k * 12 + (r() - 0.5) * 5, -45 - r() * 40, 7 + r() * 6, 40 + r() * 60, tc[k % 5], NEONC[k % NEONC.length]);
+  for (let k = 0; k < 10; k++) tower(-90 + k * 20 + r() * 6, 45 + r() * 40, 7 + r() * 5, 35 + r() * 50, tc[(k + 2) % 5], NEONC[(k + 3) % NEONC.length]);
+  // Brücken zwischen Türmen (Himmelsstege)
+  for (let k = 0; k < 5; k++) { const b = box(14, 0.5, 2.2, glass("#e8f4ff"), 0.2); b.position.set(-60 + k * 30, 30 + k * 5, -50); ERA25.add(b); const e = box(14, 0.12, 0.12, NEON("#00e5ff", 1.4)); e.position.set(b.position.x, b.position.y + 0.3, -48.9); ERA25.add(e); } }
+function makeFly(col) { const g = new THREE.Group(); const b = box(1.8, 0.6, 3.6, M(col, { metalness: 0.6, roughness: 0.25 }), 0.28); b.position.y = 0.3; g.add(b);
+  const dome = new THREE.Mesh(new THREE.SphereGeometry(0.85, 16, 10, 0, Math.PI * 2, 0, Math.PI / 2), new THREE.MeshStandardMaterial({ color: "#aee4ff", roughness: 0.05, metalness: 0.3, transparent: true, opacity: 0.55 })); dome.scale.set(1, 0.7, 1.5); dome.position.set(0, 0.58, -0.2); g.add(dome);
+  for (const [x, z] of [[-0.98, 1.2], [0.98, 1.2], [-0.98, -1.2], [0.98, -1.2]]) { const ri = new THREE.Mesh(new THREE.TorusGeometry(0.38, 0.08, 6, 20), NEON("#00e5ff", 1.8)); ri.rotation.x = Math.PI / 2; ri.position.set(x, 0.05, z); g.add(ri); }
+  const under = glow("#7af3ff", 3, 0.75); under.position.y = -0.35; g.add(under);
+  for (const x of [-0.55, 0.55]) { const l = glow("#ffffff", 0.6, 0.9); l.position.set(x, 0.35, 1.84); g.add(l); const tl = glow("#ff3355", 0.5, 0.9); tl.position.set(x, 0.35, -1.84); g.add(tl); }
+  g.traverse((o) => { if (o.isMesh) o.castShadow = true; }); ERA25.add(g); return g; }
+const FLYCARS = ["#ff5fa2", "#ffffff", "#3ad6a0", "#7a5cff", "#ffd23a", "#3db8ff", "#ff7b54", "#e84393", "#f4f2ee", "#39ff88", "#ff8ad8", "#5fe3ff", "#ff5fa2", "#ffffff", "#3ad6a0", "#7a5cff", "#ffd23a", "#3db8ff", "#ff7b54", "#e84393", "#f4f2ee", "#39ff88", "#ff8ad8", "#5fe3ff"].map(makeFly);
+const DRONES = []; for (let k = 0; k < 7; k++) { const g = new THREE.Group(); g.add(box(0.5, 0.15, 0.5, M("#f4f2ee", { metalness: 0.4 }), 0.05)); for (const [x, z] of [[-0.35, -0.35], [0.35, -0.35], [-0.35, 0.35], [0.35, 0.35]]) { const pr = cyl(0.2, 0.2, 0.02, NEON("#00e5ff", 1.2), 12); pr.position.set(x, 0.1, z); g.add(pr); } const pk = box(0.3, 0.3, 0.3, M("#ff9ccf"), 0.03); pk.position.y = -0.3; g.add(pk); ERA25.add(g); DRONES.push(g); }
+const TRAIN = new THREE.Group(); ERA25.add(TRAIN); for (let k = 0; k < 5; k++) { const c = box(7.6, 2.2, 2.6, M("#f4f2ee", { metalness: 0.5, roughness: 0.2 }), 1.0); c.position.x = k * 8; TRAIN.add(c); const w = box(7, 0.6, 2.66, new THREE.MeshStandardMaterial({ color: "#7fd8ff", roughness: 0.05, metalness: 0.4 })); w.position.set(k * 8, 0.35, 0); TRAIN.add(w); const s = box(7.6, 0.15, 2.7, NEON("#ff5fc8", 1.6)); s.position.set(k * 8, -0.8, 0); TRAIN.add(s); }
+const HOLO = new THREE.Group(); HOLO.position.set(0, 13.5, -5); ERA25.add(HOLO);
+{ const s = new THREE.Mesh(new THREE.IcosahedronGeometry(2.4, 1), new THREE.MeshBasicMaterial({ color: "#ff8ad8", wireframe: true, transparent: true, opacity: 0.9 })); HOLO.add(s);
+  const h = new THREE.Mesh(new THREE.IcosahedronGeometry(1.3, 0), new THREE.MeshBasicMaterial({ color: "#ffb8ec", transparent: true, opacity: 0.45 })); HOLO.add(h);
+  for (const a of [0, 1.1]) { const rg = new THREE.Mesh(new THREE.TorusGeometry(3.3, 0.07, 6, 48), NEON("#00e5ff", 1.6)); rg.rotation.set(Math.PI / 2 + a * 0.4, a, 0); HOLO.add(rg); }
+  const gl = glow("#ff8ad8", 9, 0.6); HOLO.add(gl); }
+function updateFuture(t) {
+  const Y = [6.5, 9, 11.5, 14.5, 17.5, 21], Z = [6, 9.5, 7.5, 11, 5, 8];
+  FLYCARS.forEach((g, k) => { const dir = k % 2 ? 1 : -1, sp = 9 + (k % 4) * 2.5, lane = k % 6; const x = ((k * 23 + dir * sp * t) % 130 + 130) % 130 - 65;
+    const z = ([0, -16, -30, 20][Math.floor(k / 6)] + Z[lane]) + Math.sin(t * 0.7 + k) * 0.6; g.position.set(x, Y[lane] + Math.sin(t * 2 + k) * 0.25, z); g.rotation.set(0, dir > 0 ? Math.PI / 2 : -Math.PI / 2, Math.sin(t * 1.3 + k) * 0.06); });
+  DRONES.forEach((g, k) => { const a = t * (0.35 + k * 0.05) + k * 0.9, R = 10 + k * 3; g.position.set(Math.cos(a) * R - 4 + k * 2, 8 + k * 0.9 + Math.sin(t * 2 + k) * 0.2, Math.sin(a) * R * 0.5 + 2); g.rotation.y = -a; });
+  TRAIN.position.set(((t * 16) % 260) - 150, 26, -24); HOLO.rotation.y = t * 0.6; HOLO.children[1].rotation.x = t * 0.9; }
 // ---------- Fahrzeuge ----------
 function makeCar(col) { const g = new THREE.Group(); const body = box(1.9, 0.8, 4.2, M(col, { metalness: 0.5, roughness: 0.35 }), 0.2); body.position.y = 0.7; g.add(body);
   const cab = box(1.7, 0.7, 2.2, new THREE.MeshStandardMaterial({ color: "#9fc8e8", roughness: 0.05, metalness: 0.3, transparent: true, opacity: 0.35 }), 0.18); cab.position.set(0, 1.42, -0.2); g.add(cab);
@@ -631,17 +661,21 @@ shot(SL, T.kita, (lt, t, d) => { const h = head(WB); camSpline(lt, d, [h.clone()
 const TF = T.tuff - 0.45;
 shot(T.kita, TF, (lt, t, d) => camSpline(lt, d, [V(15.6, 2.3, 5.8), V(16.2, 2.0, 4.2)], [V(17, 0.9, -3.0)], ease.sine, 54, 50), [17, -3, 16]);
 shot(TF, T.y25, (lt, t, d) => { const h = head(WA); camSpline(lt, d, [h.clone().add(V(-0.3, 0.15, 2.1)), h.clone().add(V(-0.2, 0.1, 1.7))], [h.clone().add(V(0, -0.1, 0))], ease.sine, 46, 44); }, [19, -2, 12]);
-// 23) 25 JAHRE SPÄTER – blühende Stadt
-shot(T.y25, T.alt, (lt, t, d) => camSpline(lt, d, [V(-26, 9, 8), V(-12, 4.5, 8)], [V(0, 2, 6), V(0, 1, 3)], ease.out, 54, 50), [-6, 6, 30]);
+// 23) 25 JAHRE SPÄTER – friedliche Zukunftsstadt mit fliegenden Autos
+const FU = T.y25 + (T.alt - T.y25) * 0.5;
+shot(T.y25, FU, (lt, t, d) => camSpline(lt, d, [V(-34, 16, 9), V(-14, 10, 8.5)], [V(10, 12, 0), V(14, 7, -4)], ease.out, 58, 56), [-6, 8, 40]);
+shot(FU, T.alt, (lt, t, d) => camSpline(lt, d, [V(-3.5, 0.9, 13.4), V(-2.5, 1.1, 13.2)], [V(1, 9, 3), V(2, 8, 0)], ease.sine, 62, 60), [-4, 4, 30]);
 // 24) Die beiden – alt – im Café, glücklich
 shot(T.alt, T.besser, (lt, t, d) => camSpline(lt, d, [C(0.2, 2.0, 5.0), C(0.1, 1.85, 4.3)], [C(0, 1.35, 0)], ease.sine, 46, 44));
-shot(T.besser, T.vermiss, (lt, t, d) => { const h = head(WB2); camSpline(lt, d, [C(-1.7, 1.95, 2.3), C(-1.5, 1.85, 2.0)], [h.clone().add(V(0, -0.1, 0))], ease.sine, 42, 40); });
+const BW = T.besser + 1.7;
+shot(T.besser, BW, (lt, t, d) => camSpline(lt, d, [V(4.5, 0.7, 10.5), V(3.6, 0.8, 9.6)], [V(0, 6.5, -3), V(0, 5.5, -3)], ease.sine, 64, 62), [0, 6, 30]);
+shot(BW, T.vermiss, (lt, t, d) => { const h = head(WB2); camSpline(lt, d, [C(-1.7, 1.95, 2.3), C(-1.5, 1.85, 2.0)], [h.clone().add(V(0, -0.1, 0))], ease.sine, 42, 40); });
 shot(T.vermiss, T.wasdenn, (lt, t, d) => { const h = head(WA2); camSpline(lt, d, [C(1.7, 1.95, 2.3), C(1.5, 1.85, 2.0)], [h.clone().add(V(0, -0.1, 0))], ease.io, 42, 38); });
 shot(T.wasdenn, T.schuld, (lt, t, d) => { const h = head(WB2); camSpline(lt, d, [h.clone().add(V(-2.4, 0.25, 1.3)), h.clone().add(V(-2.1, 0.2, 1.1))], [h.clone().add(V(0, -0.05, 0))], ease.sine, 40, 38); });
 const PL = TALK[TALK.length - 1].e - 0.9;
 shot(T.schuld, PL, (lt, t, d) => { const h = head(WA2); camSpline(lt, d, [h.clone().add(V(2.5, 0.25, 1.3)), h.clone().add(V(1.9, 0.15, 1.0))], [h.clone().add(V(0, -0.05, 0))], ease.io, 40, 36); });
 // 25) Beide lachen – Kran hoch über die blühende Stadt
-shot(PL, DURATION + 1, (lt, t, d) => camSpline(lt, d, [C(0.3, 1.6, 3.2), C(1.5, 3.5, 7.5), C(4, 11, 19)], [C(0, 1.0, 0), C(0, 2.5, -2)], ease.io, 46, 56), [0, 4, 34]);
+shot(PL, DURATION + 1, (lt, t, d) => camSpline(lt, d, [C(0.2, 2.0, 5.0), C(1.2, 4.5, 7.5), C(3, 12, 12)], [C(0, 1.35, 0), C(0, 2.5, 0), C(-6, 22, -60)], ease.io, 46, 56), [0, 4, 34]);
 // =====================================================================
 // Rendern
 // =====================================================================
@@ -656,6 +690,16 @@ function renderAt(t) {
   SWINGS.forEach((w, k) => (w.rotation.x = Math.sin(t * 1.9 + k * 1.7) * (e === 10 ? 0.5 : 0.04)));
   updateSpider(t, T.spinne - 0.3); updateFlies(t, e === 1 || e === 10);
   WRENCH.visible = e === 10 && t >= T.y10 && t < T.kita;
+  if (e === 25) { CAR1.visible = CAR2.visible = false; HOOD.visible = false; updateFuture(t);
+    // Helden-Autos fliegen nah an der Kamera vorbei
+    const hero = (g, t0, t1, a, b, yaw) => { if (t < t0 - 0.5 || t > t1 + 0.5) return; const u = (t - t0) / (t1 - t0); g.position.lerpVectors(a, b, u); g.position.y += Math.sin(u * Math.PI) * 0.6; g.rotation.set(0, yaw, -0.12); };
+    hero(FLYCARS[0], T.y25, FU, V(-20, 9, 12), V(10, 7, 3), Math.PI / 2 - 0.25);
+    hero(FLYCARS[1], T.y25 + 0.4, FU + 0.4, V(-26, 13.5, 3), V(4, 10, 8), Math.PI / 2 + 0.2);
+    hero(FLYCARS[2], FU, T.alt, V(-14, 7, 5), V(12, 10, 2), Math.PI / 2);
+    hero(FLYCARS[3], FU + 0.3, T.alt + 0.3, V(14, 12.5, 0), V(-10, 11, 6), -Math.PI / 2);
+    hero(FLYCARS[4], T.besser, BW, V(-16, 8.5, 3), V(14, 9.5, 2.5), Math.PI / 2);
+    hero(FLYCARS[5], T.besser + 0.3, BW + 0.3, V(16, 11, -1), V(-14, 10, 0), -Math.PI / 2);
+    hero(FLYCARS[6], PL + 1, DURATION, V(-20, 14, 6), V(18, 16, -2), Math.PI / 2); } else CAR1.visible = true;
   sunAt(s.sunP[0], s.sunP[1], s.sunP[2]);
   TOWN.updateMatrixWorld(true);
   s.f(lt, t, d);
