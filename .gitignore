@@ -5,3 +5,4 @@ __pycache__/
 **/renders/.*hf-transaction*/
 videos/04-keine-looksmaxxer/renders/*.mp4
 videos/05-alle-schreien/renders/*.mp4
+tools-shared/piper/*.onnx

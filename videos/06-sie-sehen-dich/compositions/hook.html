@@ -1,0 +1,53 @@
+<template>
+  <style>
+    @font-face { font-family: "Emoji"; src: url("assets/fonts/NotoColorEmoji.ttf"); }
+    @font-face { font-family: "Lilita One"; src: url("assets/fonts/LilitaOne.ttf") format("truetype"); }
+    @font-face { font-family: "EB Garamond Italic"; src: url("assets/fonts/EBGaramondItalic.ttf") format("truetype"); }
+    #root { position: absolute; inset: 0; pointer-events: none; }
+    #hk { position: absolute; left: 124px; width: 760px; top: 560px; text-align: center; }
+    #hk-icon { display: inline-flex; width: 108px; height: 108px; margin-bottom: 14px; border-radius: 50%; align-items: center; justify-content: center; font-family: "Emoji", sans-serif; font-size: 58px; color: #fff;
+      background: radial-gradient(circle at 35% 30%, #ff9aa2, #c81e2e 70%); box-shadow: 0 0 46px rgba(255,80,90,.95); }
+    #hk-icon sub { font-size: 26px; margin-top: 22px; }
+    #hk-line1 { position: relative; display: flex; justify-content: center; gap: 20px; flex-wrap: nowrap; }
+    .hk-big { display: inline-block; font-family: "Lilita One", sans-serif; font-size: 104px; line-height: 1; color: #ffffff; -webkit-text-stroke: 10px #0b1430; paint-order: stroke fill;
+      text-shadow: 0 0 30px rgba(120,190,255,.9), 0 8px 0 rgba(0,0,0,.6); }
+    .hk-ring { position: absolute; left: 50%; top: 50%; width: 520px; height: 520px; margin: -260px 0 0 -260px; border-radius: 50%; border: 8px solid rgba(160,210,255,.9); opacity: 0; }
+    #hk-line2 { margin-top: 18px; padding: 10px 24px 16px; border-radius: 28px; background: rgba(4,8,20,.5); display: inline-block; max-width: 760px;
+      font-family: "EB Garamond Italic", serif; font-style: italic; font-size: 62px; line-height: 1.1; color: #fff; text-shadow: 0 3px 12px rgba(0,0,0,.9); }
+    .hk-word { display: inline-block; margin: 0 8px; }
+    .hk-hl { color: #ff7b84; font-size: 76px; }
+  </style>
+  <div id="root" data-composition-id="hook" data-width="1080" data-height="1920">
+    <div id="hk" class="clip" data-start="0" data-duration="3.23" data-track-index="0">
+      <div id="hk-glitch"><div id="hk-shake"><div id="hk-breath">
+        <div id="hk-icon">👁️</div>
+        <div id="hk-line1"><div id="hk-ring0" class="hk-ring"></div><div id="hk-ring1" class="hk-ring"></div><div id="hk-ring2" class="hk-ring"></div><span id="hk-w0" class="hk-big">WAS</span><span id="hk-w1" class="hk-big">WÄRE,</span><span id="hk-w2" class="hk-big">WENN</span></div>
+        <div id="hk-line2"><span id="hk-r0" class="hk-word">in</span> <span id="hk-r1" class="hk-word">dieser</span> <span id="hk-r2" class="hk-word">Stadt</span> <span id="hk-r3" class="hk-word hk-hl">alle</span></div>
+      </div></div></div>
+    </div>
+  </div>
+  <script>
+    const tl = gsap.timeline({ paused: true });
+    tl.set("#hk-shake", { x: 0, y: 0 }, 0);
+    tl.fromTo("#hk-w0", { opacity: 0, scale: 2.8, rotation: 7, filter: "blur(14px)" }, { opacity: 1, scale: 1, rotation: 0, filter: "blur(0px)", duration: 0.16, ease: "power4.out" }, 0.000);
+    tl.fromTo("#hk-ring0", { opacity: 0.9, scale: 0.2 }, { opacity: 0, scale: 2.4, duration: 0.55, ease: "power2.out" }, 0.100);
+    tl.to("#hk-shake", { keyframes: [{ x: -14, y: 6, duration: 0.03 }, { x: 12, y: -8, duration: 0.03 }, { x: -6, y: 4, duration: 0.03 }, { x: 0, y: 0, duration: 0.04 }] }, 0.120);
+    tl.fromTo("#hk-w1", { opacity: 0, scale: 2.8, rotation: -7, filter: "blur(14px)" }, { opacity: 1, scale: 1, rotation: 0, filter: "blur(0px)", duration: 0.16, ease: "power4.out" }, 0.225);
+    tl.fromTo("#hk-ring1", { opacity: 0.9, scale: 0.2 }, { opacity: 0, scale: 2.4, duration: 0.55, ease: "power2.out" }, 0.325);
+    tl.to("#hk-shake", { keyframes: [{ x: -14, y: 6, duration: 0.03 }, { x: 12, y: -8, duration: 0.03 }, { x: -6, y: 4, duration: 0.03 }, { x: 0, y: 0, duration: 0.04 }] }, 0.345);
+    tl.fromTo("#hk-w2", { opacity: 0, scale: 2.8, rotation: 7, filter: "blur(14px)" }, { opacity: 1, scale: 1, rotation: 0, filter: "blur(0px)", duration: 0.16, ease: "power4.out" }, 0.578);
+    tl.fromTo("#hk-ring2", { opacity: 0.9, scale: 0.2 }, { opacity: 0, scale: 2.4, duration: 0.55, ease: "power2.out" }, 0.678);
+    tl.to("#hk-shake", { keyframes: [{ x: -14, y: 6, duration: 0.03 }, { x: 12, y: -8, duration: 0.03 }, { x: -6, y: 4, duration: 0.03 }, { x: 0, y: 0, duration: 0.04 }] }, 0.698);
+    tl.fromTo("#hk-line2", { opacity: 0 }, { opacity: 1, duration: 0.15 }, 1.000);
+    tl.fromTo("#hk-r0", { opacity: 0, y: 22 }, { opacity: 1, y: 0, duration: 0.22, ease: "power2.out" }, 1.020);
+    tl.fromTo("#hk-r1", { opacity: 0, y: 22 }, { opacity: 1, y: 0, duration: 0.22, ease: "power2.out" }, 1.454);
+    tl.fromTo("#hk-r2", { opacity: 0, y: 22 }, { opacity: 1, y: 0, duration: 0.22, ease: "power2.out" }, 1.765);
+    tl.fromTo("#hk-r3", { opacity: 0, scale: 0.3, y: 30 }, { opacity: 1, scale: 1, y: 0, duration: 0.32, ease: "back.out(3)" }, 2.176);
+    tl.fromTo("#hk-icon", { opacity: 0, y: -260, scale: 0.6 }, { opacity: 1, y: 0, scale: 1, duration: 0.55, ease: "bounce.out" }, 2.176);
+    tl.fromTo("#hk-r3", { textShadow: "0 0 10px rgba(120,190,255,.5)" }, { textShadow: "0 0 46px rgba(120,190,255,1)", duration: 0.6, ease: "sine.inOut", repeat: 1, yoyo: true }, 2.526);
+    tl.fromTo("#hk-breath", { scale: 1 }, { scale: 1.035, duration: 0.9, ease: "sine.inOut", repeat: 1, yoyo: true }, 2.697);
+    tl.to("#hk-glitch", { keyframes: [{ x: -26, skewX: 18, textShadow: "-14px 0 #ff0040, 14px 0 #00e5ff", duration: 0.05 }, { x: 22, skewX: -12, duration: 0.05 }, { x: -8, y: 12, duration: 0.04 }, { x: 30, skewX: 25, duration: 0.05 }, { x: -18, y: -10, duration: 0.05 }, { x: 0, skewX: 0, duration: 0.04 }], repeat: 1 }, 2.597);
+    tl.to("#hk-glitch", { keyframes: [{ opacity: 0.2, duration: 0.04 }, { opacity: 1, duration: 0.04 }, { opacity: 0, duration: 0.03 }, { opacity: 0.8, duration: 0.04 }, { opacity: 0, duration: 0.03 }] }, 3.007);
+    window.__timelines["hook"] = tl;
+  </script>
+</template>
