@@ -1,0 +1,93 @@
+[
+ {
+  "who": "N",
+  "voice": "TX3LPaxmHKxFdv7VOQHJ",
+  "text": "Was wäre, wenn mitten in Berlin eine Atombombe einschlägt?",
+  "tts": "[dramatic] Was wäre, wenn mitten in Berlin eine Atombombe einschlägt?",
+  "pause_after": 0.3
+ },
+ {
+  "who": "N",
+  "voice": "TX3LPaxmHKxFdv7VOQHJ",
+  "text": "Ein ganz normaler Abend am Alexanderplatz. 18 Uhr 42.",
+  "tts": "[calm] Ein ganz normaler Abend am Alexanderplatz. Achtzehn Uhr zweiundvierzig.",
+  "pause_after": 0.25
+ },
+ {
+  "who": "N",
+  "voice": "TX3LPaxmHKxFdv7VOQHJ",
+  "text": "Dann: ein Blitz. Heller als tausend Sonnen.",
+  "tts": "[tense] Dann: [shouting] ein Blitz. [dramatic] Heller als tausend Sonnen.",
+  "pause_after": 0.3
+ },
+ {
+  "who": "N",
+  "voice": "TX3LPaxmHKxFdv7VOQHJ",
+  "text": "800 Kilotonnen. Über 50-mal so stark wie Hiroshima.",
+  "tts": "[serious] Achthundert Kilotonnen. Über fünfzigmal so stark wie Hiroshima.",
+  "pause_after": 0.25
+ },
+ {
+  "who": "N",
+  "voice": "TX3LPaxmHKxFdv7VOQHJ",
+  "text": "In unter einer Sekunde wächst ein Feuerball. Fast 2 Kilometer breit. Heißer als die Sonne.",
+  "tts": "[dramatic] In unter einer Sekunde wächst ein Feuerball. Fast zwei Kilometer breit. Heißer als die Sonne.",
+  "pause_after": 0.25
+ },
+ {
+  "who": "N",
+  "voice": "TX3LPaxmHKxFdv7VOQHJ",
+  "text": "Alles darin ist sofort weg. Auch der Fernsehturm.",
+  "tts": "[serious] Alles darin ist sofort weg. [sad] Auch der Fernsehturm.",
+  "pause_after": 0.3
+ },
+ {
+  "who": "N",
+  "voice": "TX3LPaxmHKxFdv7VOQHJ",
+  "text": "Bis 5 Kilometer: Die Druckwelle rast durch die Straßen. Das Brandenburger Tor? Keine Chance.",
+  "tts": "[intense] Bis fünf Kilometer: Die Druckwelle rast durch die Straßen. Das Brandenburger Tor? Keine Chance.",
+  "pause_after": 0.25
+ },
+ {
+  "who": "N",
+  "voice": "TX3LPaxmHKxFdv7VOQHJ",
+  "text": "Bis 11 Kilometer: Die Hitze verbrennt die Haut, bevor man den Knall überhaupt hört.",
+  "tts": "[intense] Bis elf Kilometer: Die Hitze verbrennt die Haut, bevor man den Knall überhaupt hört.",
+  "pause_after": 0.25
+ },
+ {
+  "who": "N",
+  "voice": "TX3LPaxmHKxFdv7VOQHJ",
+  "text": "Bis 15 Kilometer, in Spandau: Fenster zerspringen. Splitter fliegen durch die Zimmer.",
+  "tts": "Bis fünfzehn Kilometer, in Spandau: Fenster zerspringen. Splitter fliegen durch die Zimmer.",
+  "pause_after": 0.25
+ },
+ {
+  "who": "N",
+  "voice": "TX3LPaxmHKxFdv7VOQHJ",
+  "text": "Der Atompilz steigt 20 Kilometer hoch. Den Blitz sieht man bis Leipzig.",
+  "tts": "[awe] Der Atompilz steigt zwanzig Kilometer hoch. Den Blitz sieht man bis Leipzig.",
+  "pause_after": 0.25
+ },
+ {
+  "who": "N",
+  "voice": "TX3LPaxmHKxFdv7VOQHJ",
+  "text": "Und hunderte Kilometer weiter? Je nach Wind regnet radioaktiver Staub bis nach Polen.",
+  "tts": "[mysterious] Und hunderte Kilometer weiter? [serious] Je nach Wind regnet radioaktiver Staub bis nach Polen.",
+  "pause_after": 0.35
+ },
+ {
+  "who": "N",
+  "voice": "TX3LPaxmHKxFdv7VOQHJ",
+  "text": "Aber merk dir eins: Siehst du den Blitz, geh NICHT ans Fenster. Leg dich auf den Boden. Die Druckwelle kommt erst Sekunden später.",
+  "tts": "[urgent] Aber merk dir eins: Siehst du den Blitz, geh NICHT ans Fenster. Leg dich auf den Boden. Die Druckwelle kommt erst Sekunden später.",
+  "pause_after": 0.3
+ },
+ {
+  "who": "N",
+  "voice": "TX3LPaxmHKxFdv7VOQHJ",
+  "text": "Abonnier jetzt! Im nächsten Video: Wo du in Berlin am sichersten wärst.",
+  "tts": "[excited] Abonnier jetzt! [mysterious] Im nächsten Video: Wo du in Berlin am sichersten wärst.",
+  "pause_after": 0.0
+ }
+]
