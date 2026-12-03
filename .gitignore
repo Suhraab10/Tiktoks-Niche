@@ -9,3 +9,4 @@ tools-shared/piper/*.onnx
 videos/06-sie-sehen-dich/renders/*.mp4
 videos/*/renders/*.log
 videos/07-atombombe-berlin/renders/*.mp4
+videos/*/assets/voice/tmp/
