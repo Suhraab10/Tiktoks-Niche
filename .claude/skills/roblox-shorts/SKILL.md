@@ -30,6 +30,19 @@ Der installierte Stickman-Skill wird **nicht verändert**.
 6. **Produktion**: SFX + Musik, Overlays, Render, Mix, dann `downloads/`.
 7. **QA**: Kontaktbogen des fertigen Videos, Lautheit (Stimme klar vorn), Länge 30–60 s.
 
+## Feste Vorgaben ab Video 10 (Creator)
+- **Erzähler nur am Anfang** (Hook „Was wäre, wenn …, Digger?“), danach erzählen **die Figuren selbst im Dialog**.
+  - Jede Figur hat eine eigene Premade-Stimme: Frauen z. B. Sarah `EXAVITQu4vr4xnSDxMaL` und Jessica `cgSgspJ2msm6clMCkdW9`.
+  - Ältere Versionen derselben Stimme: `af` asetrate 0.93.
+  - Roboter mit `af`-Robotfilter, siehe `videos/10-maenner-weg/skript.json`.
+- **„Digger“ oft, aber nicht in jedem Satz.** Dazu viele andere Jugendwörter: tuff, bro, lowkey, wild, safe, cringe, lost, sorry not sorry, no cap, slay …
+- **Leicht provokant, aber nicht verletzend.** Beide Seiten bekommen ihr Fett weg.
+- **Zeitsprung-Struktur** für „Was wäre wenn“-Themen: Countdown 3-2-1 → Ereignis → „1 JAHR / 10 JAHRE / 25 JAHRE / 300 JAHRE SPÄTER“ als Karten.
+  - Zu jeder Zeitebene gehört ein eigener Welt-Zustand (Müll → Gras → zugewachsen → Ruinen).
+  - Das Ende spiegelt den Anfang (gleicher Tisch, andere Figuren) und endet mit einer Pointe.
+- Sprecher-Label über dem Untertitel in der Farbe der Figur (`NCOL` in `build_overlays.py`).
+- Vorlage für Stadt, Zeitebenen und Dialog: `videos/10-maenner-weg/` (`p3_town.js` mit Café, Knast, Kita, Bad, `ERA*`-Gruppen, Puff-Wolken).
+
 ## Vorlage
 `videos/09-roblox-obby-test/` kopieren. Das ist das erste Roblox-Video: Obby über Lava, Noob, Admin-Twist.
 - `tools/parts/p1_core.js` – Renderer, Bloom, Grade, Helfer (nicht ändern)

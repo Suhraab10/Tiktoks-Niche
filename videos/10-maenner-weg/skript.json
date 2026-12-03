@@ -1,0 +1,120 @@
+[
+ {
+  "who": "N",
+  "voice": "TX3LPaxmHKxFdv7VOQHJ",
+  "text": "Was wäre, wenn alle Männer auf einmal verschwinden, Digger?",
+  "tts": "[excited] Was wäre, wenn alle Männer auf einmal verschwinden, Digger?",
+  "pause_after": 0.4,
+  "stability": 0.0
+ },
+ {
+  "who": "A",
+  "voice": "EXAVITQu4vr4xnSDxMaL",
+  "text": "Ehrlich, bro, ohne Männer wär die Welt so tuff.",
+  "tts": "[dreamy] Ehrlich, bro … [sighs] ohne Männer wär die Welt so tuff.",
+  "pause_after": 0.25,
+  "stability": 0.5
+ },
+ {
+  "who": "B",
+  "voice": "cgSgspJ2msm6clMCkdW9",
+  "text": "Kein Manspreading, kein Rumgebrüll beim Zocken. Lowkey ein Traum.",
+  "tts": "[laughs] Kein Manspreading, kein Rumgebrüll beim Zocken. [giggles] Lowkey ein Traum.",
+  "pause_after": 0.25,
+  "stability": 0.5
+ },
+ {
+  "who": "A",
+  "voice": "EXAVITQu4vr4xnSDxMaL",
+  "text": "Ich wünschte, die wären einfach weg.",
+  "tts": "[mischievously] Ich wünschte, die wären einfach … weg.",
+  "pause_after": 3.3,
+  "stability": 0.5
+ },
+ {
+  "who": "B",
+  "voice": "cgSgspJ2msm6clMCkdW9",
+  "text": "Digger … wo sind die alle hin?!",
+  "tts": "[shocked] Digger … [panicking] wo sind die alle hin?!",
+  "pause_after": 1.1,
+  "stability": 0.5
+ },
+ {
+  "who": "A",
+  "voice": "EXAVITQu4vr4xnSDxMaL",
+  "text": "Bro, wer macht jetzt die Spinne weg?!",
+  "tts": "[screaming] Bro, wer macht jetzt die Spinne weg?!",
+  "pause_after": 0.35,
+  "stability": 0.5
+ },
+ {
+  "who": "B",
+  "voice": "cgSgspJ2msm6clMCkdW9",
+  "text": "Keine Müllabfuhr mehr. Das stinkt so wild, Digger.",
+  "tts": "[disgusted] Keine Müllabfuhr mehr. Das stinkt so wild, Digger.",
+  "pause_after": 0.35,
+  "stability": 0.5
+ },
+ {
+  "who": "A",
+  "voice": "EXAVITQu4vr4xnSDxMaL",
+  "text": "Aber die Knäste sind leer. Sorry, not sorry.",
+  "tts": "[smug] Aber die Knäste sind leer. [laughs] Sorry, not sorry.",
+  "pause_after": 1.1,
+  "stability": 0.5
+ },
+ {
+  "who": "B",
+  "voice": "cgSgspJ2msm6clMCkdW9",
+  "text": "Seit zehn Jahren kein einziges Baby.",
+  "tts": "[sad] Seit zehn Jahren … kein einziges Baby.",
+  "pause_after": 0.35,
+  "stability": 0.5
+ },
+ {
+  "who": "A",
+  "voice": "EXAVITQu4vr4xnSDxMaL",
+  "text": "Die Kita ist jetzt ein Nagelstudio, Digger. Cringe.",
+  "tts": "[deadpan] Die Kita ist jetzt ein Nagelstudio, Digger. [sighs] Cringe.",
+  "pause_after": 1.1,
+  "stability": 0.5
+ },
+ {
+  "who": "A2",
+  "voice": "EXAVITQu4vr4xnSDxMaL",
+  "text": "Weißt du noch, was wir damals im Café gesagt haben?",
+  "tts": "[tired] Weißt du noch, was wir damals im Café gesagt haben?",
+  "pause_after": 0.35,
+  "stability": 0.5,
+  "af": "asetrate=44100*0.93,aresample=44100,atempo=1.0753"
+ },
+ {
+  "who": "B2",
+  "voice": "cgSgspJ2msm6clMCkdW9",
+  "text": "Ja … das war komplett lost, bro.",
+  "tts": "[sighs] Ja … [regretful] das war komplett lost, bro.",
+  "pause_after": 1.2,
+  "stability": 0.5,
+  "af": "asetrate=44100*0.93,aresample=44100,atempo=1.0753"
+ },
+ {
+  "who": "R",
+  "voice": "N2lVS1w4EtoT3dr4eOWO",
+  "text": "Ohne Menschen ist die Welt so viel schöner.",
+  "tts": "[monotone] Ohne Menschen ist die Welt so viel schöner.",
+  "pause_after": 0.35,
+  "stability": 0.5,
+  "af": "asetrate=44100*0.92,aresample=44100,atempo=1.087,afftfilt=real='hypot(re,im)*sin(0)':imag='hypot(re,im)*cos(0)':win_size=512:overlap=0.75,aecho=0.6:0.5:12:0.35",
+  "tempo": 1.05
+ },
+ {
+  "who": "Q",
+  "voice": "IKne3meq5aSn9XLyUdCD",
+  "text": "Safe. Aber … wer lädt uns jetzt auf?",
+  "tts": "[monotone] Safe. … [confused] Aber wer lädt uns … jetzt auf?",
+  "pause_after": 0,
+  "stability": 0.5,
+  "af": "asetrate=44100*0.92,aresample=44100,atempo=1.087,afftfilt=real='hypot(re,im)*sin(0)':imag='hypot(re,im)*cos(0)':win_size=512:overlap=0.75,aecho=0.6:0.5:12:0.35",
+  "tempo": 1.0
+ }
+]
