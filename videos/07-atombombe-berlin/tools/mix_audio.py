@@ -74,7 +74,7 @@ for _ in range(3):
     fixes += neu; print("nachgeregelt:", ", ".join(f"{a:.1f}–{b:.1f} s {d:+.1f} dB" for a, b, d in neu))
 # 2) Endmix
 inputs, g = build(gain, fixes)
-g += f";[v1][ducked]amix=inputs=2:normalize=0:duration=longest,atrim=0:{total},loudnorm=I=-15:TP=-1.5:LRA=9[mix]"
+g += f";[v1][ducked]amix=inputs=2:normalize=0:duration=longest,atrim=0:{total},loudnorm=I=-15:TP=-1.5:LRA=9,alimiter=limit=0.84:attack=3:release=60:level=disabled[mix]"
 subprocess.run(["ffmpeg", "-v", "error", "-y", "-i", src_video] + inputs + ["-filter_complex", g, "-map", "0:v", "-map", "[mix]", "-c:v", "copy", "-c:a", "aac", "-b:a", "192k", "-shortest", out_video], check=True)
 # 3) Kontrolle
 inputs, g = build(gain, fixes)

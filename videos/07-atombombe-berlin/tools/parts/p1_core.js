@@ -8,7 +8,7 @@ import { UnrealBloomPass } from "./lib/addons/UnrealBloomPass.js";
 import { ShaderPass } from "./lib/addons/ShaderPass.js";
 import { OutputPass } from "./lib/addons/OutputPass.js";
 import { RoomEnvironment } from "./lib/addons/RoomEnvironment.js";
-import { T } from "./timing.js";
+import { T, TALK } from "./timing.js";
 
 const W = 1080, H = 1920, DURATION = T.ende;
 const canvas = document.getElementById("film-canvas");

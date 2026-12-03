@@ -7,30 +7,28 @@ def clip(i, s, e, inner, style=""):
     tl.append(f'    tl.fromTo("#{i}", {{ opacity: 0, scale: 0.6, y: 30 }}, {{ opacity: 1, scale: 1, y: 0, duration: 0.28, ease: "back.out(2.6)" }}, {s:.2f});')
     tl.append(f'    tl.to("#{i}", {{ opacity: 0, scale: 0.9, duration: 0.12 }}, {e - 0.13:.2f});')
 # Ort
-clip("loc", T["alex"] + 0.1, T["dann"] - 0.05, '<div class="pill">📍 Alexanderplatz, Berlin</div>', "top:300px;")
+clip("loc", T["dive"] + 0.1, T["hoch"] - 0.05, '<div class="pill">📍 Alexanderplatz, Berlin</div>', "top:250px;")
 # 800 KT
-clip("kt", T["kt"] + 0.05, T["hiro"], '<div class="big">800 KT</div><div class="small">= 800.000 Tonnen TNT</div>', "top:330px;")
-# Hiroshima-Raster
+clip("kt", T["kt"] + 0.05, T["hiro"], '<div class="big">800 KT</div><div class="small">= 800.000 Tonnen TNT</div>', "top:250px;")
+# Hiroshima-Raster (kompakt, oben)
 icons = "".join(f'<span id="hi{k}" class="ic{" first" if k == 0 else ""}">💣</span>' for k in range(54))
-clip("hiro", T["hiro"] + 0.05, T["feuer"] - 0.05, f'<div class="small">1 💣 = Hiroshima (15 KT)</div><div class="grid">{icons}</div><div id="x53" class="big y">× 53</div>', "top:300px;")
+clip("hiro", T["hiro"] + 0.05, T["panik"] - 0.05, f'<div class="small">1 💣 = Hiroshima (15 KT)</div><div class="grid">{icons}</div><div id="x53" class="big y">× 53</div>', "top:200px;")
 for k in range(1, 54):
-    tl.append(f'    tl.fromTo("#hi{k}", {{ opacity: 0, scale: 0 }}, {{ opacity: 1, scale: 1, duration: 0.12, ease: "back.out(3)" }}, {T["hiro"] + 0.55 + k * 0.025:.3f});')
-tl.append(f'    tl.fromTo("#x53", {{ opacity: 0, scale: 2.4 }}, {{ opacity: 1, scale: 1, duration: 0.25, ease: "power3.out" }}, {T["hiro"] + 0.6 + 53 * 0.025:.2f});')
-# Größenvergleich
-clip("size", T["breit"] + 0.05, T["sonne"] - 0.05, '<div class="cmp"><div class="col"><div class="tower"></div><div class="small">Fernsehturm<br>368 m</div></div><div class="col"><div id="ball" class="ball"></div><div class="small">Feuerball<br>1,9 km</div></div></div>', "top:300px;")
-tl.append(f'    tl.fromTo("#ball", {{ scale: 0.1 }}, {{ scale: 1, duration: 0.8, ease: "power3.out" }}, {T["breit"] + 0.25:.2f});')
-# Sonne
-clip("sun", T["sonne"] + 0.05, T["weg"] - 0.05, '<div class="emo">🔥 &gt; ☀️</div><div class="small">heißer als die Sonnenoberfläche</div>', "top:330px;")
+    tl.append(f'    tl.fromTo("#hi{k}", {{ opacity: 0, scale: 0 }}, {{ opacity: 1, scale: 1, duration: 0.12, ease: "back.out(3)" }}, {T["hiro"] + 0.45 + k * 0.022:.3f});')
+tl.append(f'    tl.fromTo("#x53", {{ opacity: 0, scale: 2.4 }}, {{ opacity: 1, scale: 1, duration: 0.25, ease: "power3.out" }}, {T["hiro"] + 0.5 + 53 * 0.022:.2f});')
 # Tipps
 clip("no", T["geh"] + 0.25, T["leg"] - 0.05, '<div class="banner red">❌ NICHT ANS FENSTER!</div>', "top:340px;")
 tl.append(f'    tl.to("#no", {{ x: 10, duration: 0.05, repeat: 5, yoyo: true }}, {T["geh"] + 0.55:.2f});')
 clip("yes", T["leg"] + 0.1, T["spaeter"] - 0.05, '<div class="banner green">✅ HINLEGEN &amp; KOPF SCHÜTZEN</div>', "top:340px;")
-clip("tim", T["spaeter"] + 0.05, T["abo"] - 0.05, '<div class="pill">⏱ In 15 km: Druckwelle nach ca. 40 Sekunden</div>', "top:340px;")
-# Abo
-clip("abo", T["abo"] + 0.6, T["ende"], '<div class="sub"><span class="bell">🔔</span> ABONNIEREN</div><div id="tap" class="tap">👆</div>', "top:760px;")
-tl.append(f'    tl.fromTo("#tap", {{ opacity: 0, y: 80 }}, {{ opacity: 1, y: 0, duration: 0.3 }}, {T["abo"] + 1.3:.2f}); tl.to("#tap", {{ scale: 0.8, duration: 0.1, yoyo: true, repeat: 1 }}, {T["abo"] + 1.7:.2f});')
-tl.append(f'    tl.to("#abo .sub", {{ backgroundColor: "#3a3a44", duration: 0.1 }}, {T["abo"] + 1.75:.2f}); tl.call(() => {{}}, null, {T["abo"] + 1.8:.2f});')
-tl.append(f'    tl.to("#abo .bell", {{ rotation: 20, duration: 0.08, yoyo: true, repeat: 7 }}, {T["abo"] + 1.85:.2f});')
+clip("tim", T["spaeter"] + 0.05, T["bunker"] - 0.05, '<div class="pill">⏱ In 15 km: Druckwelle nach ca. 40 Sekunden</div>', "top:340px;")
+# Bunker: nur für Abonnenten
+clip("only", T["aber"] + 0.1, T["sec"] - 0.05, '<div class="banner red">🔒 NUR FÜR ABONNENTEN</div>', "top:300px;")
+clip("ok", T["okay"] - 0.05, T["rein"], '<div class="banner green">✅ ABONNIERT – REIN!</div>', "top:300px;")
+# Abo-Button
+clip("abo", T["rein"] + 0.2, T["ende"], '<div class="sub"><span class="bell">🔔</span> ABONNIEREN</div><div id="tap" class="tap">👆</div>', "top:300px;")
+tl.append(f'    tl.fromTo("#tap", {{ opacity: 0, y: 80 }}, {{ opacity: 1, y: 0, duration: 0.3 }}, {T["rein"] + 0.8:.2f}); tl.to("#tap", {{ scale: 0.8, duration: 0.1, yoyo: true, repeat: 1 }}, {T["rein"] + 1.2:.2f});')
+tl.append(f'    tl.to("#abo .sub", {{ backgroundColor: "#3a3a44", duration: 0.1 }}, {T["rein"] + 1.25:.2f});')
+tl.append(f'    tl.to("#abo .bell", {{ rotation: 20, duration: 0.08, yoyo: true, repeat: 7 }}, {T["rein"] + 1.35:.2f});')
 out = f'''<template>
   <style>
     @font-face {{ font-family: "Lilita One"; src: url("assets/fonts/LilitaOne.ttf") format("truetype"); }}
@@ -39,10 +37,10 @@ out = f'''<template>
     .box {{ position: absolute; left: 90px; width: 900px; display: flex; flex-direction: column; align-items: center; text-align: center; }}
     .pill {{ padding: 14px 30px; border-radius: 40px; background: rgba(8,6,24,.72); border: 3px solid #00e5ff; box-shadow: 0 0 26px rgba(0,229,255,.6); font-size: 44px; }}
     .big {{ font-size: 150px; line-height: 1; -webkit-text-stroke: 10px #000; paint-order: stroke fill; text-shadow: 0 0 40px rgba(255,120,40,.95), 0 8px 0 rgba(0,0,0,.6); }}
-    .big.y {{ color: #ffe11a; font-size: 120px; margin-top: 10px; }}
+    .big.y {{ color: #ffe11a; font-size: 96px; margin-top: 6px; }}
     .small {{ font-size: 44px; -webkit-text-stroke: 7px #000; paint-order: stroke fill; text-shadow: 0 4px 0 rgba(0,0,0,.7); margin-top: 6px; }}
-    .grid {{ display: grid; grid-template-columns: repeat(9, 74px); gap: 6px; margin-top: 14px; padding: 16px; border-radius: 24px; background: rgba(8,6,24,.6); }}
-    .ic {{ font-family: "Emoji"; font-size: 58px; line-height: 74px; }}
+    .grid {{ display: grid; grid-template-columns: repeat(9, 52px); gap: 4px; margin-top: 10px; padding: 12px; border-radius: 24px; background: rgba(8,6,24,.6); }}
+    .ic {{ font-family: "Emoji"; font-size: 40px; line-height: 52px; }}
     .ic.first {{ filter: drop-shadow(0 0 12px #ff3355); }}
     .cmp {{ display: flex; align-items: flex-end; gap: 90px; padding: 30px 50px; border-radius: 30px; background: rgba(8,6,24,.6); }}
     .col {{ display: flex; flex-direction: column; align-items: center; }}

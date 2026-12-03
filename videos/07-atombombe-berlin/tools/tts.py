@@ -2,7 +2,7 @@
 # Aufruf: python3 tools/tts.py [segment-nummern…]
 import json, sys, base64, re, subprocess, urllib.request
 S = json.load(open("skript.json"))
-TEMPO = {"N": 1.3}  # Erzähler schneller (v3 kennt keinen speed-Parameter)
+TEMPO = {"N": 1.3, "F": 1.12, "S": 1.0}  # Erzähler schneller (v3 kennt keinen speed-Parameter)
 only = [int(x) for x in sys.argv[1:]]
 for i, s in enumerate(S):
     if s.get("drop") or (only and i not in only): continue

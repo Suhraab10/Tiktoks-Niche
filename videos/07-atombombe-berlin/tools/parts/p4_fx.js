@@ -63,15 +63,27 @@ function updateDebris(origin, dir, dt, spread = 20, speed = 60) { const e = new 
 // Rauch (aufsteigend, Kiez)
 const SMK_N = 120; const smkM = puffMat({ tint: { value: new THREE.Color("#3a3438") } }); const smoke = new THREE.InstancedMesh(PUFFG, smkM, SMK_N); smoke.frustumCulled = false; smoke.visible = false; CITY.add(smoke);
 function updateSmoke(t, t0) { const dt = Math.max(0, t - t0); const r = mulberry32(41); for (let i = 0; i < SMK_N; i++) { const tr = KTREES[Math.floor(r() * KTREES.length)]; const life = (dt * (0.5 + r() * 0.6) + r()) % 1.6; const s = (0.6 + life * 2.2) * clamp(dt * 1.5); _p.set(tr.x + (r() - 0.5) * 2 + life * 1.2, 6 + life * 9, tr.z + (r() - 0.5) * 2); _s.setScalar(s); _m.compose(_p, _q, _s); smoke.setMatrixAt(i, _m); } smoke.instanceMatrix.needsUpdate = true; smkM.uniforms.glowY.value = 4; smkM.uniforms.glowR.value = 8; smkM.uniforms.glowK.value = 0.6; smkM.uniforms.time.value = t; }
-// Feuerball-Verlauf über die Timeline
+// Feuerball-Verlauf über die Timeline (v2: Explosion direkt nach der Panik)
 function fireState(t) {
   if (t < T.blitz) return { on: false, r: 0, heat: 1, light: 0 };
   const dt = t - T.blitz;
-  let r;
-  if (t < T.kt) r = 60 + 260 * ease.out(clamp(dt / (T.kt - T.blitz)));
-  else if (t < T.feuer) r = 320 + 80 * (t - T.kt) / (T.feuer - T.kt);
-  else r = 400 + 550 * ease.out(clamp((t - T.feuer) / 2.6));
-  const heat = t < T.feuer + 1.2 ? 1 : lerp(1, 0.62, smooth(T.feuer + 1.2, T.druck, t)) - 0.25 * smooth(T.druck, T.pilz, t);
-  const light = 1 + 9 * Math.exp(-dt * 3);
-  return { on: true, r, heat, light };
+  const r = 70 + 880 * ease.out(clamp(dt / 2.4));
+  const heat = dt < 1.4 ? 1 : lerp(1, 0.62, smooth(T.blitz + 1.4, T.hitze, t)) - 0.25 * smooth(T.hitze, T.pilz, t);
+  return { on: true, r, heat, light: 1 + 9 * Math.exp(-dt * 3) };
 }
+// ---------- Die Bombe: fällt ab „nach oben" bis zur Explosion über dem Turm ----------
+const BOMB = new THREE.Group(); CITY.add(BOMB); BOMB.visible = false;
+{ const k = 5.5; const bm = M("#4a5040", { metalness: 0.55, roughness: 0.4 }), dark = M("#22251e", { metalness: 0.5, roughness: 0.5 });
+  const body = cyl(1.5 * k, 1.5 * k, 6 * k, bm, 24); BOMB.add(body);
+  const nose = sph(1.5 * k, bm, 24); nose.scale.set(1, 1.3, 1); nose.position.y = -3 * k; BOMB.add(nose);
+  const tail = cyl(1.5 * k, 0.6 * k, 2.6 * k, bm, 24); tail.position.y = 4.3 * k; BOMB.add(tail);
+  for (const y of [-1.2, 1.4]) { const b = cyl(1.53 * k, 1.53 * k, 0.45 * k, NEON("#ffd21a", 1.1), 24); b.position.y = y * k; BOMB.add(b); }
+  for (let i = 0; i < 4; i++) { const f = box(0.12 * k, 2.2 * k, 2.4 * k, dark); const a = i * Math.PI / 2; f.position.set(Math.sin(a) * 1.4 * k, 5.4 * k, Math.cos(a) * 1.4 * k); f.rotation.y = a; BOMB.add(f); }
+  const ring = cyl(1.9 * k, 1.9 * k, 0.5 * k, dark, 24); ring.position.y = 6.4 * k; BOMB.add(ring);
+  const edge = new THREE.LineSegments(new THREE.EdgesGeometry(new THREE.CylinderGeometry(1.52 * k, 1.52 * k, 6 * k, 12)), lineMat("#ff3355")); BOMB.add(edge);
+  const blink = glow("#ff2a2a", 60, 0.9); blink.position.y = -1 * k; BOMB.add(blink); BOMB.userData.blink = blink;
+  const halo = glow("#ffb0a0", 260, 0.25); BOMB.add(halo); BOMB.userData.halo = halo; }
+const BOMB0 = V(-120, 1500, -70);
+function bombPos(t) { const t0 = T.hoch - 1.2; const u = clamp((t - t0) / (T.blitz - t0)); const e = 0.55 * u + 0.45 * u * u; return BOMB0.clone().lerp(FB, e); }
+function updateBomb(t) { const p = bombPos(t); BOMB.position.copy(p); const v = FB.clone().sub(BOMB0).normalize(); BOMB.quaternion.setFromUnitVectors(V(0, -1, 0), v); BOMB.rotateY(t * 0.6);
+  BOMB.userData.blink.material.opacity = (Math.sin(t * 14) > 0 ? 0.95 : 0.25); }

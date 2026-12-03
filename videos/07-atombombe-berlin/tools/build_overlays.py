@@ -2,11 +2,11 @@
 import json, re, html
 D = json.load(open("tools/_timing.json")); T = D["T"]; SEG = D["seg"]
 S = json.load(open("skript.json"))
-NAMES = {}
+NAMES = {"F": "KUMPEL", "S": "SECURITY"}
 for k, ws in enumerate(SEG):
     disp = S[k]["text"].split(); SEG[k] = [(disp[j], a, b) for (_, a, b, j) in ws]
-ROT = ("blitz", "800", "kilotonnen", "50-mal", "hiroshima", "feuerball", "sonne", "fernsehturm", "druckwelle", "brandenburger", "hitze", "haut", "fenster", "splitter", "atompilz", "radioaktiver", "nicht", "boden", "abonnier")
-EMOJI = {"blitz": "⚡", "feuerball": "🔥", "druckwelle": "💨", "hitze": "🌡️", "splitter": "🪟", "atompilz": "☁️", "polen": "🌬️", "abonnier": "🔔"}
+ROT = ("atombombe", "oben", "atombunker", "abonniert", "blitz", "800", "kilotonnen", "50-mal", "hiroshima", "feuerball", "sonne", "fernsehturm", "druckwelle", "brandenburger", "hitze", "haut", "fenster", "splitter", "atompilz", "radioaktiver", "nicht", "boden", "abonnier")
+EMOJI = {"atombombe": "💣", "atombunker": "🛡️", "blitz": "⚡", "feuerball": "🔥", "druckwelle": "💨", "hitze": "🌡️", "splitter": "🪟", "atompilz": "☁️", "polen": "🌬️", "abonnier": "🔔"}
 used, items = set(), []
 for k in range(1, len(SEG)):  # Hook-Sätze (0 und letzter) übernimmt die Hook-Animation
     ws = SEG[k]; who = S[k]["who"]; cur = []

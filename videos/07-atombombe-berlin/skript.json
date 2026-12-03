@@ -4,42 +4,21 @@
   "voice": "TX3LPaxmHKxFdv7VOQHJ",
   "text": "Was wäre, wenn mitten in Berlin eine Atombombe einschlägt?",
   "tts": "[dramatic] Was wäre, wenn mitten in Berlin eine Atombombe einschlägt?",
-  "pause_after": 0.3
+  "pause_after": 1.15
+ },
+ {
+  "who": "F",
+  "voice": "IKne3meq5aSn9XLyUdCD",
+  "text": "Bruder… guck mal nach oben!",
+  "tts": "[shocked] Bruder… [scared] guck mal nach oben!",
+  "pause_after": 0.2
  },
  {
   "who": "N",
   "voice": "TX3LPaxmHKxFdv7VOQHJ",
-  "text": "Ein ganz normaler Abend am Alexanderplatz. 18 Uhr 42.",
-  "tts": "[calm] Ein ganz normaler Abend am Alexanderplatz. Achtzehn Uhr zweiundvierzig.",
-  "pause_after": 0.25
- },
- {
-  "who": "N",
-  "voice": "TX3LPaxmHKxFdv7VOQHJ",
-  "text": "Dann: ein Blitz. Heller als tausend Sonnen.",
-  "tts": "[tense] Dann: [shouting] ein Blitz. [dramatic] Heller als tausend Sonnen.",
-  "pause_after": 0.3
- },
- {
-  "who": "N",
-  "voice": "TX3LPaxmHKxFdv7VOQHJ",
-  "text": "800 Kilotonnen. Über 50-mal so stark wie Hiroshima.",
-  "tts": "[serious] Achthundert Kilotonnen. Über fünfzigmal so stark wie Hiroshima.",
-  "pause_after": 0.25
- },
- {
-  "who": "N",
-  "voice": "TX3LPaxmHKxFdv7VOQHJ",
-  "text": "In unter einer Sekunde wächst ein Feuerball. Fast 2 Kilometer breit. Heißer als die Sonne.",
-  "tts": "[dramatic] In unter einer Sekunde wächst ein Feuerball. Fast zwei Kilometer breit. Heißer als die Sonne.",
-  "pause_after": 0.25
- },
- {
-  "who": "N",
-  "voice": "TX3LPaxmHKxFdv7VOQHJ",
-  "text": "Alles darin ist sofort weg. Auch der Fernsehturm.",
-  "tts": "[serious] Alles darin ist sofort weg. [sad] Auch der Fernsehturm.",
-  "pause_after": 0.3
+  "text": "Eine Atombombe. 800 Kilotonnen. 50-mal Hiroshima.",
+  "tts": "[tense] Eine Atombombe. Achthundert Kilotonnen. Fünfzigmal Hiroshima.",
+  "pause_after": 3.3
  },
  {
   "who": "N",
@@ -86,8 +65,15 @@
  {
   "who": "N",
   "voice": "TX3LPaxmHKxFdv7VOQHJ",
-  "text": "Abonnier jetzt! Im nächsten Video: Wo du in Berlin am sichersten wärst.",
-  "tts": "[excited] Abonnier jetzt! [mysterious] Im nächsten Video: Wo du in Berlin am sichersten wärst.",
+  "text": "Oder du schaffst es in unseren Atombunker. Aber rein kommst du nur, wenn du diesen Account abonniert hast.",
+  "tts": "[mysterious] Oder du schaffst es in unseren Atombunker. [whispers] Aber rein kommst du nur, wenn du diesen Account abonniert hast.",
+  "pause_after": 0.25
+ },
+ {
+  "who": "S",
+  "voice": "pNInz6obpgDQGcFmaJgB",
+  "text": "Abonniert? Zeig mal her. Okay. Rein mit dir!",
+  "tts": "[firm] Abonniert? Zeig mal her. [satisfied] Okay. Rein mit dir!",
   "pause_after": 0.0
  }
 ]
