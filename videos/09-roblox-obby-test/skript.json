@@ -1,0 +1,66 @@
+[
+ {
+  "who": "N",
+  "voice": "TX3LPaxmHKxFdv7VOQHJ",
+  "text": "Was wäre, wenn du im schwersten Obby von Roblox beim letzten Sprung stehst, Digger?",
+  "tts": "[excited] Was wäre, wenn du im schwersten Obby von Roblox beim letzten Sprung stehst, Digger?",
+  "pause_after": 0.6,
+  "stability": 0.0
+ },
+ {
+  "who": "N",
+  "voice": "TX3LPaxmHKxFdv7VOQHJ",
+  "text": "Neunundneunzig Tode, Digger. Unter dir nur Lava.",
+  "tts": "[nervous] Neunundneunzig Tode, Digger. [whispers] Unter dir nur Lava.",
+  "pause_after": 0.3,
+  "stability": 0.0
+ },
+ {
+  "who": "N",
+  "voice": "TX3LPaxmHKxFdv7VOQHJ",
+  "text": "Du springst … und nein, Digger! Wieder Lava!",
+  "tts": "[excited] Du springst … [shouting] und nein, Digger! [frustrated] Wieder Lava!",
+  "pause_after": 0.6,
+  "stability": 0.0
+ },
+ {
+  "who": "N",
+  "voice": "TX3LPaxmHKxFdv7VOQHJ",
+  "text": "Dann kommt so ein Noob, Digger. Gelber Kopf, null Robux.",
+  "tts": "[annoyed] Dann kommt so ein Noob, Digger. [laughs] Gelber Kopf, null Robux.",
+  "pause_after": 0.3,
+  "stability": 0.0
+ },
+ {
+  "who": "N",
+  "voice": "TX3LPaxmHKxFdv7VOQHJ",
+  "text": "Und der springt einfach rüber. Ohne einen Fehler, Digger!",
+  "tts": "[shocked] Und der springt einfach rüber. Ohne einen Fehler, Digger!",
+  "pause_after": 0.2,
+  "stability": 0.0
+ },
+ {
+  "who": "S",
+  "voice": "IKne3meq5aSn9XLyUdCD",
+  "text": "Ez.",
+  "tts": "[smug] Ez.",
+  "pause_after": 0.5,
+  "stability": 0.5
+ },
+ {
+  "who": "N",
+  "voice": "TX3LPaxmHKxFdv7VOQHJ",
+  "text": "Dann dreht er sich um … und über seinem Kopf steht: Admin.",
+  "tts": "[whispers] Dann dreht er sich um … [mysterious] und über seinem Kopf steht: Admin.",
+  "pause_after": 0.6,
+  "stability": 0.0
+ },
+ {
+  "who": "N",
+  "voice": "TX3LPaxmHKxFdv7VOQHJ",
+  "text": "Folg uns, Digger, sonst bannt er dich als Nächstes!",
+  "tts": "[excited] Folg uns, Digger, sonst bannt er dich als Nächstes!",
+  "pause_after": 0,
+  "stability": 0.0
+ }
+]

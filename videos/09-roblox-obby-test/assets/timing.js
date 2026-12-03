@@ -1,0 +1,3 @@
+// automatisch erzeugt von tools/build_timing.py
+export const T = {"dive": 1.6, "tode": 4.63, "lava": 6.27, "jump": 8.2, "fall": 9.01, "respawn": 10.55, "noob": 11.81, "kopf": 13.26, "rueber": 15.76, "ohne": 17.28, "ez": 19.41, "dreht": 20.88, "admin": 23.29, "folg": 25.01, "ende": 28.66};
+export const TALK = [{"who": "N", "s": 0.03, "e": 4.09}, {"who": "N", "s": 4.73, "e": 7.96}, {"who": "N", "s": 8.3, "e": 11.27}, {"who": "N", "s": 11.91, "e": 15.52}, {"who": "N", "s": 15.86, "e": 19.28}, {"who": "S", "s": 19.51, "e": 20.45}, {"who": "N", "s": 20.98, "e": 24.48}, {"who": "N", "s": 25.11, "e": 27.26}];
