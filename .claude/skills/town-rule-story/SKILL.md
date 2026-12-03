@@ -166,7 +166,7 @@ Vorlage: `videos/02-monte-knossi/` (größere Stadt, Spline-Kamera `camSpline`, 
 
 ## Ton-Mix (Vorgabe des Creators: Sprecher muss immer klar hörbar sein)
 
-- Nach jedem Render **immer** `python3 tools/mix_audio.py renders/<video>.mp4 renders/<video>-final.mp4` (Vorlage `templates/mix_audio.py`): normalisiert jede SFX-/Musikdatei, komprimiert den Hintergrund, duckt ihn unter der Stimme und kalibriert automatisch auf **16 dB Abstand** (Median; 12 dB war dem Creator bei Video 04 noch zu laut) zwischen Stimme und Hintergrund in den Sprechfenstern; Endmix −15 LUFS.
+- Nach jedem Render **immer** `python3 tools/mix_audio.py renders/<video>.mp4 renders/<video>-final.mp4` (Vorlage `templates/mix_audio.py`): normalisiert jede SFX-/Musikdatei, komprimiert den Hintergrund, duckt ihn unter der Stimme und kalibriert automatisch auf **24 dB Abstand** (ab Video 08; vorher 16 dB) (Median; 12 dB war dem Creator bei Video 04 noch zu laut) zwischen Stimme und Hintergrund in den Sprechfenstern; Endmix −15 LUFS.
 - Zusätzlich: Effekt-Knaller (99 %-Perzentil der 400-ms-Lautheit) liegen mindestens 6 dB unter der Stimme. SFX-`data-volume` grundsätzlich niedrig (0,15–0,35), Musik ~0,26.
 - Die Ausgabe „Kontrolle: … min / median / max“ prüfen: min ≥ 12 dB.
 - Film-Grain klein halten (`grain 0.012`), sonst wird der Render riesig (Video 04: 800 MB). Für den Versand mit `libx264 -crf 20 -maxrate 12M` neu kodieren.
@@ -242,3 +242,13 @@ Vorlage: `videos/05-alle-schreien/` (`makePeople()` = instanzierte Cartoon-Mensc
 - **Sachfakten (800 kt, niedrige Luftexplosion):** Feuerball ~1,9 km, 5 km schwere Druckschäden, 11 km Verbrennungen, 15 km Glasbruch, Pilz ~20 km, Druckwelle in 15 km nach ~40 s. Gewalt nur andeuten (Silhouetten, Hände vor Augen, Weißblende), am Ende ein echter Schutz-Tipp (nicht ans Fenster, hinlegen) – gibt Mehrwert statt nur Schock.
 - **Karten-Szenen:** eigene `Scene` mit Canvas-Karte (1 Einheit = 1 km bzw. 10 km), wachsende Neon-Ringe mit km-Labels, Deutschlandkarte aus Lon/Lat-Polygon.
 - **Ende mit Abo-Aufforderung** + Ankündigung des nächsten Teils („Im nächsten Video: …“) und Abonnieren-Button mit Tipp-Hand.
+
+## Feste Vorgaben ab Video 08 („Kreuzfahrtschiff“) – gelten für ALLE weiteren Videos
+
+1. **SFX extrem leise** („zum allerletzten Mal“): `mix_audio.py` mit `ABSTAND 24`, `SPITZE 12`, `MIN 20` (Kontrolle: min ≥ 20 dB). SFX-`data-volume` nur 0,05–0,14. Im Zweifel Effekte weglassen statt lauter machen.
+2. **Erzähler = Jugendlicher mit Slang**: kurze, freche Sätze („wie ein Psycho“, „null Chance“, „richtig eng“), und **„Digger“ in fast jedem Satz** (am Anfang, mittendrin oder am Ende) – das ist das Markenzeichen des Kanals. „Digger“ in den Untertiteln farbig hervorheben (ROT-Liste).
+3. **Viel mehr zufällige Emotion**: `eleven_v3`, Erzähler-`stability 0.0`, viele wechselnde Audio-Tags pro Satz (`[panicked]`, `[shouting]`, `[laughs]`, `[whispers]`, `[shocked]`, `[desperate]`, `[excited]`); Figuren `stability 0.5`.
+4. **Ego-Perspektive lange und oft** (POV-Arme an der Kamera, Wellen/Untertauchen) + HUD-Elemente wie eine **Lebensleiste oben links** (`build_info.py`).
+5. Meme-Figuren (z. B. Tung Tung Tung Sahur) als eigene Klötzchen-/Holz-Parodie nachbauen, nach Referenzbild (Holzstamm, Glupschaugen, dünne Arme/Beine, Schläger).
+
+Technik-Learnings Video 08: Meer = Polar-Gitter (512 Segmente) mit GPU-Wellen + identischer CPU-Funktion `waveH` (für Schwimmer, Ring, Kamera); Schaum mit weichem Value-Noise (kein `floor`-Hash → sonst Pixelrauschen); `camFill` im POV aus (Glanzfleck auf dem Wasser); Hochkant-Bild ist schmal → POV-Arme nach innen drehen; Suchscheinwerfer-Kreis als additive Scheibe auf dem Wasser.

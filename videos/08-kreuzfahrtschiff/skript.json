@@ -1,0 +1,114 @@
+[
+ {
+  "who": "N",
+  "voice": "TX3LPaxmHKxFdv7VOQHJ",
+  "text": "Was wäre, wenn du nachts von einem Kreuzfahrtschiff fällst, Digger?",
+  "tts": "[excited] Was wäre, wenn du nachts von einem Kreuzfahrtschiff fällst, Digger?",
+  "pause_after": 1.0,
+  "stability": 0.0
+ },
+ {
+  "who": "N",
+  "voice": "TX3LPaxmHKxFdv7VOQHJ",
+  "text": "Digger, du bist im Wasser. Eiskalt. Und überall nur schwarze Wellen!",
+  "tts": "[panicked] Digger, du bist im Wasser! [gasps] Eiskalt. [scared] Und überall nur schwarze Wellen!",
+  "pause_after": 1.1,
+  "stability": 0.0
+ },
+ {
+  "who": "N",
+  "voice": "TX3LPaxmHKxFdv7VOQHJ",
+  "text": "Und das Schiff? Das fährt einfach weiter, Digger!",
+  "tts": "[disbelief] Und das Schiff? [frustrated] Das fährt einfach weiter, Digger!",
+  "pause_after": 0.3,
+  "stability": 0.0
+ },
+ {
+  "who": "N",
+  "voice": "TX3LPaxmHKxFdv7VOQHJ",
+  "text": "Du schwimmst hinterher wie ein Psycho, Digger. Aber null Chance.",
+  "tts": "[shouting] Du schwimmst hinterher wie ein Psycho, Digger! [sighs] Aber null… Chance.",
+  "pause_after": 0.4,
+  "stability": 0.0
+ },
+ {
+  "who": "N",
+  "voice": "TX3LPaxmHKxFdv7VOQHJ",
+  "text": "Digger, im kalten Wasser gilt die 1-10-1-Regel: eine Minute Kälteschock, zehn Minuten Kraft. Danach wird's richtig eng.",
+  "tts": "[serious] Digger, im kalten Wasser gilt die Eins-Zehn-Eins-Regel: [tense] eine Minute Kälteschock, zehn Minuten Kraft. [whispers] Danach wird's richtig eng.",
+  "pause_after": 0.3,
+  "stability": 0.0
+ },
+ {
+  "who": "S",
+  "voice": "IKne3meq5aSn9XLyUdCD",
+  "text": "Hilfe! Hört mich jemand?!",
+  "tts": "[screaming] Hilfe! [desperate] Hört mich jemand?!",
+  "pause_after": 0.4,
+  "stability": 0.5
+ },
+ {
+  "who": "N",
+  "voice": "TX3LPaxmHKxFdv7VOQHJ",
+  "text": "Digger, ein Suchscheinwerfer! Er kreist übers Wasser … aber er findet dich nicht.",
+  "tts": "[hopeful] Digger, ein Suchscheinwerfer! [tense] Er kreist übers Wasser… [disappointed] aber er findet dich nicht.",
+  "pause_after": 0.3,
+  "stability": 0.0
+ },
+ {
+  "who": "N",
+  "voice": "TX3LPaxmHKxFdv7VOQHJ",
+  "text": "Da! Jemand wirft einen Rettungsring, Digger!",
+  "tts": "[excited] Da! Jemand wirft einen Rettungsring, Digger!",
+  "pause_after": 0.3,
+  "stability": 0.0
+ },
+ {
+  "who": "N",
+  "voice": "TX3LPaxmHKxFdv7VOQHJ",
+  "text": "Du gibst alles, Digger, deine letzte Kraft … und dann nimmt ihn eine Welle einfach mit. Nein, Digger!",
+  "tts": "[determined] Du gibst alles, Digger, deine letzte Kraft… [shocked] und dann nimmt ihn eine Welle einfach mit. [desperate] Nein, Digger!",
+  "pause_after": 0.4,
+  "stability": 0.0
+ },
+ {
+  "who": "N",
+  "voice": "TX3LPaxmHKxFdv7VOQHJ",
+  "text": "Deine Leiste ist fast leer, Digger. Kein Ende in Sicht.",
+  "tts": "[whispers] Deine Leiste ist fast leer, Digger. [sad] Kein Ende in Sicht.",
+  "pause_after": 0.8,
+  "stability": 0.0
+ },
+ {
+  "who": "N",
+  "voice": "TX3LPaxmHKxFdv7VOQHJ",
+  "text": "Und dann … Digger. Tung Tung Tung Sahur.",
+  "tts": "[mysterious] Und dann… [awe] Digger. [whispers] Tung Tung Tung Sahur.",
+  "pause_after": 1.4,
+  "stability": 0.0
+ },
+ {
+  "who": "N",
+  "voice": "TX3LPaxmHKxFdv7VOQHJ",
+  "text": "Er sagt nichts, Digger. Er guckt dich nur an … und gibt dir einen riesigen Baseballschläger.",
+  "tts": "[nervous laugh] Er sagt nichts, Digger. Er guckt dich nur an… [surprised] und gibt dir einen riesigen Baseballschläger.",
+  "pause_after": 0.5,
+  "stability": 0.0
+ },
+ {
+  "who": "N",
+  "voice": "TX3LPaxmHKxFdv7VOQHJ",
+  "text": "Dann haut er aufs Wasser, und das Meer teilt sich wie bei Moses, Digger!",
+  "tts": "[excited] Dann haut er aufs Wasser… [shouting] und das Meer teilt sich wie bei Moses, Digger!",
+  "pause_after": 1.0,
+  "stability": 0.0
+ },
+ {
+  "who": "N",
+  "voice": "TX3LPaxmHKxFdv7VOQHJ",
+  "text": "Digger, Sahur läuft einfach weg. Folg uns, sonst klopft er heute Nacht bei dir.",
+  "tts": "[laughs] Digger, Sahur läuft einfach weg. [whispers] Folg uns, sonst klopft er heute Nacht bei dir.",
+  "pause_after": 0.0,
+  "stability": 0.0
+ }
+]

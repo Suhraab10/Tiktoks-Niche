@@ -1,0 +1,75 @@
+<template>
+  <style>
+    @font-face { font-family: "Lilita One"; src: url("assets/fonts/LilitaOne.ttf") format("truetype"); }
+    @font-face { font-family: "Emoji"; src: url("assets/fonts/NotoColorEmoji.ttf"); }
+    #root { position: absolute; inset: 0; pointer-events: none; font-family: "Lilita One", "Emoji", sans-serif; color: #fff; }
+    .box { position: absolute; left: 90px; width: 900px; display: flex; flex-direction: column; align-items: center; text-align: center; }
+    .pill { padding: 14px 30px; border-radius: 40px; background: rgba(8,6,24,.72); border: 3px solid #00e5ff; box-shadow: 0 0 26px rgba(0,229,255,.6); font-size: 44px; }
+    .big { font-size: 150px; line-height: 1; -webkit-text-stroke: 10px #000; paint-order: stroke fill; text-shadow: 0 0 40px rgba(255,120,40,.95), 0 8px 0 rgba(0,0,0,.6); }
+    .big.y { color: #ffe11a; font-size: 96px; margin-top: 6px; }
+    .small { font-size: 44px; -webkit-text-stroke: 7px #000; paint-order: stroke fill; text-shadow: 0 4px 0 rgba(0,0,0,.7); margin-top: 6px; }
+    .grid { display: grid; grid-template-columns: repeat(9, 52px); gap: 4px; margin-top: 10px; padding: 12px; border-radius: 24px; background: rgba(8,6,24,.6); }
+    .ic { font-family: "Emoji"; font-size: 40px; line-height: 52px; }
+    .ic.first { filter: drop-shadow(0 0 12px #ff3355); }
+    .cmp { display: flex; align-items: flex-end; gap: 90px; padding: 30px 50px; border-radius: 30px; background: rgba(8,6,24,.6); }
+    .col { display: flex; flex-direction: column; align-items: center; }
+    .tower { width: 10px; height: 72px; background: #bff6ff; box-shadow: 0 0 14px #00e5ff; border-radius: 4px; position: relative; }
+    .tower::after { content: ""; position: absolute; left: -7px; top: 18px; width: 24px; height: 24px; border-radius: 50%; background: #bff6ff; }
+    .ball { width: 370px; height: 370px; border-radius: 50%; background: radial-gradient(circle at 40% 35%, #fff6d0, #ffb040 45%, #e0501a 80%); box-shadow: 0 0 60px rgba(255,140,40,.9); }
+    .emo { font-family: "Emoji"; font-size: 140px; }
+    .banner { font-size: 70px; padding: 18px 34px; border-radius: 26px; -webkit-text-stroke: 7px #000; paint-order: stroke fill; }
+    .banner.red { background: rgba(200,20,40,.88); box-shadow: 0 0 40px rgba(255,40,60,.9); }
+    .banner.green { background: rgba(20,150,60,.88); box-shadow: 0 0 40px rgba(60,255,120,.8); font-size: 60px; }
+    #life { position: absolute; left: 44px; top: 170px; display: flex; align-items: center; gap: 12px; }
+    .heart { font-family: "Emoji"; font-size: 64px; display: inline-block; }
+    .bar { width: 360px; height: 44px; border-radius: 22px; background: rgba(10,10,20,.75); border: 5px solid #fff; overflow: hidden; box-shadow: 0 0 18px rgba(0,0,0,.7); }
+    .fill { height: 100%; width: 100%; border-radius: 16px; background: #39e05a; }
+    .lab { font-size: 40px; -webkit-text-stroke: 7px #000; paint-order: stroke fill; }
+    .rule { display: flex; gap: 20px; }
+    .rule div { font-size: 40px; line-height: 1.05; padding: 16px 22px; border-radius: 24px; background: rgba(6,20,40,.82); border: 3px solid #4fc3ff; box-shadow: 0 0 24px rgba(79,195,255,.6); }
+    .rule b { font-size: 76px; color: #ffe11a; -webkit-text-stroke: 6px #000; paint-order: stroke fill; }
+    .sub { display: flex; align-items: center; gap: 18px; font-size: 92px; padding: 22px 56px; border-radius: 30px; background: #e0182a; box-shadow: 0 0 50px rgba(255,40,60,.85); }
+    .bell { font-family: "Emoji"; display: inline-block; }
+    .tap { font-family: "Emoji"; font-size: 120px; margin-top: -30px; margin-left: 260px; }
+  </style>
+  <div id="root" data-composition-id="info" data-width="1080" data-height="1920">
+    <div id="life" class="clip" data-start="4.32" data-duration="58.08" data-track-index="1"><span class="heart" id="heart">❤️</span><div class="bar"><div class="fill" id="fill"></div></div><div class="lab">LEBEN</div></div>
+    <div id="temp" class="clip box" data-start="4.92" data-duration="4.28" data-track-index="0" style="top:330px;"><div class="pill">🌡️ Wasser: 8 °C</div></div>
+    <div id="r1" class="clip box" data-start="20.56" data-duration="2.38" data-track-index="0" style="top:330px;"><div class="rule"><div><b>1</b> Min<br>Kälteschock</div><div><b>10</b> Min<br>Kraft</div><div><b>1</b> Std<br>bewusstlos</div></div></div>
+    <div id="ring" class="clip box" data-start="31.17" data-duration="2.17" data-track-index="0" style="top:330px;"><div class="banner green">🛟 RETTUNGSRING!</div></div>
+    <div id="lost" class="clip box" data-start="37.79" data-duration="1.29" data-track-index="0" style="top:330px;"><div class="banner red">❌ RING WEG</div></div>
+    <div id="abo" class="clip box" data-start="58.59" data-duration="3.81" data-track-index="0" style="top:330px;"><div class="sub"><span class="bell">🔔</span> FOLGEN</div><div id="tap" class="tap">👆</div></div>
+  </div>
+  <script>
+    const tl = gsap.timeline({ paused: true });
+    tl.fromTo("#life", { opacity: 0, x: -200 }, { opacity: 1, x: 0, duration: 0.35, ease: "back.out(2)" }, 4.32);
+    tl.set("#fill", { width: "100%", backgroundColor: "#39e05a" }, 4.32);
+    tl.to("#fill", { width: "82%", backgroundColor: "#39e05a", duration: 12.92, ease: "none" }, 4.32);
+    tl.to("#fill", { width: "60%", backgroundColor: "#39e05a", duration: 5.75, ease: "none" }, 17.24);
+    tl.to("#fill", { width: "45%", backgroundColor: "#ffd21a", duration: 1.76, ease: "none" }, 22.99);
+    tl.to("#fill", { width: "35%", backgroundColor: "#ffd21a", duration: 6.27, ease: "none" }, 24.75);
+    tl.to("#fill", { width: "25%", backgroundColor: "#ff2a3a", duration: 5.04, ease: "none" }, 31.02);
+    tl.to("#fill", { width: "12%", backgroundColor: "#ff2a3a", duration: 1.78, ease: "none" }, 36.06);
+    tl.to("#fill", { width: "5%", backgroundColor: "#ff2a3a", duration: 5.28, ease: "none" }, 37.84);
+    tl.to("#fill", { width: "4%", backgroundColor: "#ff2a3a", duration: 10.52, ease: "none" }, 43.12);
+    tl.to("#life", { scale: 1.06, duration: 0.25, yoyo: true, repeat: 83, ease: "sine.inOut", transformOrigin: "left center" }, 36.06);
+    tl.to("#heart", { scale: 1.3, duration: 0.2, yoyo: true, repeat: 103 }, 36.06);
+    tl.to("#fill", { width: "100%", backgroundColor: "#ffcf3a", duration: 0.9, ease: "power2.out" }, 57.32);
+    tl.to("#life .bar", { boxShadow: "0 0 34px rgba(255,210,80,1)", duration: 0.4 }, 57.32);
+    tl.fromTo("#temp", { opacity: 0, scale: 0.6, y: 30 }, { opacity: 1, scale: 1, y: 0, duration: 0.28, ease: "back.out(2.6)" }, 4.92);
+    tl.to("#temp", { opacity: 0, scale: 0.9, duration: 0.12 }, 9.07);
+    tl.fromTo("#r1", { opacity: 0, scale: 0.6, y: 30 }, { opacity: 1, scale: 1, y: 0, duration: 0.28, ease: "back.out(2.6)" }, 20.56);
+    tl.to("#r1", { opacity: 0, scale: 0.9, duration: 0.12 }, 22.81);
+    tl.fromTo("#ring", { opacity: 0, scale: 0.6, y: 30 }, { opacity: 1, scale: 1, y: 0, duration: 0.28, ease: "back.out(2.6)" }, 31.17);
+    tl.to("#ring", { opacity: 0, scale: 0.9, duration: 0.12 }, 33.21);
+    tl.fromTo("#lost", { opacity: 0, scale: 0.6, y: 30 }, { opacity: 1, scale: 1, y: 0, duration: 0.28, ease: "back.out(2.6)" }, 37.79);
+    tl.to("#lost", { opacity: 0, scale: 0.9, duration: 0.12 }, 38.95);
+    tl.to("#lost", { x: 10, duration: 0.05, repeat: 5, yoyo: true }, 38.14);
+    tl.fromTo("#abo", { opacity: 0, scale: 0.6, y: 30 }, { opacity: 1, scale: 1, y: 0, duration: 0.28, ease: "back.out(2.6)" }, 58.59);
+    tl.to("#abo", { opacity: 0, scale: 0.9, duration: 0.12 }, 62.27);
+    tl.fromTo("#tap", { opacity: 0, y: 80 }, { opacity: 1, y: 0, duration: 0.3 }, 59.19); tl.to("#tap", { scale: 0.8, duration: 0.1, yoyo: true, repeat: 1 }, 59.59);
+    tl.to("#abo .sub", { backgroundColor: "#3a3a44", duration: 0.1 }, 59.64);
+    tl.to("#abo .bell", { rotation: 20, duration: 0.08, yoyo: true, repeat: 7 }, 59.74);
+    window.__timelines["info"] = tl;
+  </script>
+</template>
