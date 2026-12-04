@@ -134,7 +134,7 @@ shot(T.nein, T.vers, (lt, t, d) => { const h = HP(); camSpline(lt, d, [V(h.x + 6
 // Versteck
 const VY = -200; const V2 = T.vers + 2.4;
 shot(T.vers, V2, (lt, t, d) => camSpline(lt, d, [V(1.2, VY + 1.9, 1.25), V(0.9, VY + 1.7, 1.0)], [V(-0.6, VY + 1.0, -0.4)], ease.sine, 54, 46), [0, 0, 8]);
-shot(V2, T.frage, (lt, t, d) => { const h = HP(); camSpline(lt, d, [V(1.7, VY + 1.3, 1.0), V(1.3, VY + 1.5, 1.2)], [V(0.9, VY + 1.0, -1.4), h.clone()], ease.io, 46, 40); }, [0, 0, 8]);
+shot(V2, T.frage, (lt, t, d) => { const h = HP(); camSpline(lt, d, [V(1.7, VY + 1.55, 1.0), V(1.3, VY + 1.75, 1.2)], [V(0.9, VY + 1.25, -1.4), h.clone().add(V(0, -0.15, 0))], ease.io, 46, 42); }, [0, 0, 8]);
 const QW = T.frage + 4.6;
 shot(T.frage, QW, (lt, t, d) => { const h = HP(); camSpline(lt, d, [h.clone().add(fwd(0.45).multiplyScalar(1.7)).add(V(0, -0.02, 0)), h.clone().add(fwd(0.45).multiplyScalar(1.35))], [h.clone().add(V(0, -0.03, 0))], ease.sine, 38, 34); hand(t, 0.004); }, [0, 0, 8]);
 shot(QW, DURATION + 1, (lt, t, d) => { const h = HP(); camSpline(lt, d, [h.clone().add(fwd(0.45).multiplyScalar(1.45)).add(V(0.15, 0.1, 0)), h.clone().add(fwd(0.45).multiplyScalar(1.6)).add(V(0.3, 0.2, 0))], [h.clone().add(V(0, -0.2, 0))], ease.sine, 44, 48); hand(t, 0.004); }, [0, 0, 8]);

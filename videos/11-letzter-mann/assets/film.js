@@ -100,29 +100,29 @@ function printTex(kind, base, acc) { const key = kind + base + acc; if (printCac
 // ---------- Bauplan (T-Pose, Blick +Z, Füße auf y = 0) ----------
 function buildBlock(o) {
   const skin = BM(o.skin, { roughness: 0.5 }), top = BM(o.top, { roughness: 0.7 }), pants = BM(o.pants, { roughness: 0.8 }), shoe = BM(o.shoe || "#1c1c20", { roughness: 0.45 }), hairM = BM(o.hair, { roughness: 0.75 });
-  const sleeve = o.sleeve === false ? skin : top, W = o.w || 1, fem = !!o.fem;
+  const sleeve = o.sleeve === false ? skin : top, W = o.w || 1, fem = !!o.fem; const LL = 1.22, TT = 1.1; // längere Beine + Rumpf (größere Figuren)
   const root = new THREE.Group(); root.name = "block"; root.scale.setScalar(BSC);
-  const B = {}; B.Hips = bone("Hips", root, 0, 1.02, 0); B.Spine = bone("Spine", B.Hips, 0, 0.12, 0); B.Spine1 = bone("Spine1", B.Spine, 0, 0.2, 0); B.Spine2 = bone("Spine2", B.Spine1, 0, 0.2, 0);
-  B.Neck = bone("Neck", B.Spine2, 0, 0.58, 0); B.Head = bone("Head", B.Neck, 0, 0.02, 0);
+  const B = {}; B.Hips = bone("Hips", root, 0, 0.14 + 0.88 * LL, 0); B.Spine = bone("Spine", B.Hips, 0, 0.12, 0); B.Spine1 = bone("Spine1", B.Spine, 0, 0.2 * TT, 0); B.Spine2 = bone("Spine2", B.Spine1, 0, 0.2 * TT, 0);
+  B.Neck = bone("Neck", B.Spine2, 0, 0.58 + 0.66 * (TT - 1), 0); B.Head = bone("Head", B.Neck, 0, 0.02, 0);
   for (const [S, s] of [["Left", 1], ["Right", -1]]) {
-    B[S + "Shoulder"] = bone(S + "Shoulder", B.Spine2, s * 0.3, 0.46, 0); B[S + "Arm"] = bone(S + "Arm", B[S + "Shoulder"], s * 0.47 * W, 0, 0);
+    B[S + "Shoulder"] = bone(S + "Shoulder", B.Spine2, s * 0.3, 0.46 + 0.66 * (TT - 1), 0); B[S + "Arm"] = bone(S + "Arm", B[S + "Shoulder"], s * 0.47 * W, 0, 0);
     B[S + "ForeArm"] = bone(S + "ForeArm", B[S + "Arm"], s * 0.47, 0, 0); B[S + "Hand"] = bone(S + "Hand", B[S + "ForeArm"], s * 0.4, 0, 0);
     B[S + "HandMiddle1"] = bone(S + "HandMiddle1", B[S + "Hand"], s * 0.2, 0, 0); B[S + "HandIndex1"] = bone(S + "HandIndex1", B[S + "Hand"], s * 0.19, 0, 0.12); B[S + "HandPinky1"] = bone(S + "HandPinky1", B[S + "Hand"], s * 0.18, 0, -0.12);
-    B[S + "UpLeg"] = bone(S + "UpLeg", B.Hips, s * 0.26 * W, -0.02, 0); B[S + "Leg"] = bone(S + "Leg", B[S + "UpLeg"], 0, -0.46, 0);
-    B[S + "Foot"] = bone(S + "Foot", B[S + "Leg"], 0, -0.42, 0); B[S + "ToeBase"] = bone(S + "ToeBase", B[S + "Foot"], 0, -0.08, 0.25);
+    B[S + "UpLeg"] = bone(S + "UpLeg", B.Hips, s * 0.26 * W, -0.02, 0); B[S + "Leg"] = bone(S + "Leg", B[S + "UpLeg"], 0, -0.46 * LL, 0);
+    B[S + "Foot"] = bone(S + "Foot", B[S + "Leg"], 0, -0.42 * LL, 0); B[S + "ToeBase"] = bone(S + "ToeBase", B[S + "Foot"], 0, -0.08, 0.25);
   }
   const TW = 1.04 * W;
   // Rumpf
   blk(B.Hips, TW * 0.98, 0.26, 0.54, pants, 0, 0.04, 0, 0.05);
-  blk(B.Spine, TW, 0.44, 0.56, top, 0, 0.17, 0, 0.06);
-  const ut = blk(B.Spine2, TW, 0.66, 0.56, top, 0, 0.27, 0, 0.08);
+  blk(B.Spine, TW, 0.44 + 0.4 * (TT - 1), 0.56, top, 0, 0.17 + 0.2 * (TT - 1), 0, 0.06);
+  const ut = blk(B.Spine2, TW, 0.66 * TT, 0.56, top, 0, 0.27 + 0.33 * (TT - 1), 0, 0.08);
   if (o.belly) blk(B.Spine, TW * 0.9, 0.36, 0.14, top, 0, 0.14, 0.3, 0.06);
   if (o.print) { const pt = printTex(o.print, o.top, o.printCol || "#ffffff"); const p = new THREE.Mesh(new THREE.PlaneGeometry(TW * 0.86, 0.54), new THREE.MeshStandardMaterial({ map: pt, roughness: 0.7 })); p.position.set(0, 0.22, 0.282); B.Spine2.add(p); }
   if (o.hood) { blk(B.Spine2, TW * 0.82, 0.2, 0.36, BM(o.top2 || o.top, { roughness: 0.7 }), 0, 0.56, -0.2, 0.08); blk(B.Spine, TW * 0.6, 0.22, 0.08, BM(o.top2 || o.top, { roughness: 0.7 }), 0, 0.1, 0.3, 0.04);
     for (const s of [-1, 1]) blk(B.Spine2, 0.035, 0.3, 0.03, BM("#f4f2ee"), s * 0.12, 0.38, 0.29, 0.01); }
   if (o.jacket) for (const s of [-1, 1]) { blk(B.Spine2, TW * 0.3, 0.68, 0.06, BM(o.jacket, { roughness: 0.5 }), s * TW * 0.36, 0.27, 0.29, 0.02); blk(B.Spine, TW * 0.3, 0.46, 0.06, BM(o.jacket, { roughness: 0.5 }), s * TW * 0.36, 0.17, 0.29, 0.02); }
   if (o.chain) { const gm = BM(o.chain, { metalness: 1, roughness: 0.22 }); for (let i = 0; i <= 8; i++) { const u = i / 8; const l = blk(B.Spine2, 0.07, 0.045, 0.03, gm, (u - 0.5) * 0.46, 0.56 - Math.sin(u * Math.PI) * 0.3, 0.29, 0.01); l.rotation.z = (u - 0.5) * 1.6; } }
-  if (o.skirt) blk(B.Hips, TW * 1.08, 0.46 * (o.skirtLen || 1), 0.64, BM(o.skirt, { roughness: 0.75 }), 0, -0.12 - 0.12 * ((o.skirtLen || 1) - 1), 0, 0.06);
+  if (o.skirt) blk(B.Hips, TW * 1.08, 0.46 * LL * (o.skirtLen || 1), 0.64, BM(o.skirt, { roughness: 0.75 }), 0, -0.12 * LL - 0.12 * ((o.skirtLen || 1) - 1), 0, 0.06);
   if (o.belt) { blk(B.Hips, TW + 0.02, 0.08, 0.57, BM("#1c1410"), 0, 0.13, 0, 0.02); blk(B.Hips, 0.12, 0.09, 0.02, BM("#d8c070", { metalness: 1, roughness: 0.3 }), 0, 0.13, 0.29, 0.01); }
   if (o.backpack) { blk(B.Spine2, 0.72, 0.74, 0.3, BM(o.backpack), 0, 0.2, -0.43, 0.08); }
   // Arme (T-Pose entlang ±x) + Hände
@@ -134,11 +134,11 @@ function buildBlock(o) {
     if (o.bracelet && S === "Right") blk(B[S + "ForeArm"], 0.08, 0.46, 0.48, BM("#e8c25a", { metalness: 0.9, roughness: 0.25 }), s * 0.36, 0, 0, 0.02);
     if (o.watch && S === "Left") blk(B[S + "ForeArm"], 0.1, 0.46, 0.48, BM("#1b1b1f", { roughness: 0.3 }), s * 0.34, 0, 0, 0.02);
     // Beine + Schuhe
-    blk(B[S + "UpLeg"], 0.47, 0.54, 0.5, pants, 0, -0.2, 0, 0.05);
-    blk(B[S + "Leg"], 0.45, 0.46, 0.48, o.shorts || o.bareLegs ? skin : pants, 0, -0.2, 0, 0.05);
+    blk(B[S + "UpLeg"], 0.47, 0.54 * LL, 0.5, pants, 0, -0.2 * LL, 0, 0.05);
+    blk(B[S + "Leg"], 0.45, 0.46 * LL, 0.48, o.shorts || o.bareLegs ? skin : pants, 0, -0.2 * LL, 0, 0.05);
     if (o.shorts) blk(B[S + "Leg"], 0.47, 0.12, 0.5, pants, 0, 0.02, 0, 0.03);
-    if (o.boots) blk(B[S + "Leg"], 0.48, 0.3, 0.51, shoe, 0, -0.27, 0, 0.04);
-    if (o.stripes) blk(B[S + "UpLeg"], 0.03, 0.54, 0.12, BM(o.stripes), s * 0.245, -0.2, 0, 0.01);
+    if (o.boots) blk(B[S + "Leg"], 0.48, 0.3 * LL, 0.51, shoe, 0, -0.27 * LL, 0, 0.04);
+    if (o.stripes) blk(B[S + "UpLeg"], 0.03, 0.54 * LL, 0.12, BM(o.stripes), s * 0.245, -0.2 * LL, 0, 0.01);
     blk(B[S + "Foot"], 0.5, 0.2, 0.62, shoe, 0, -0.03, 0.06, 0.06);
     if (o.sole) blk(B[S + "Foot"], 0.52, 0.06, 0.64, BM(o.sole), 0, -0.12, 0.06, 0.02);
   }
@@ -546,14 +546,14 @@ let PORTRAIT;
   const hp = headPos(h); const cam = new THREE.PerspectiveCamera(24, 1, 0.05, 50); cam.position.set(hp.x + 0.1, hp.y + 0.02, hp.z + 1.45); cam.lookAt(hp.x, hp.y - 0.02, hp.z);
   PORTRAIT = snapCanvas(STUDIO, cam, 512, 512, "#3b6fb6"); STUDIO.remove(h.g); }
 const ATLAS = document.createElement("canvas"); const AC = 128, AR = 256, NF = 8, NV = 3, NVAR = 8; ATLAS.width = AC * NF; ATLAS.height = AR * NV * NVAR;
-{ const ac = ATLAS.getContext("2d"); const cam = new THREE.OrthographicCamera(-0.55, 0.55, 2.0, -0.2, 0.1, 30);
+{ const ac = ATLAS.getContext("2d"); const cam = new THREE.OrthographicCamera(-0.6, 0.6, 2.2, -0.2, 0.1, 30);
   for (let vr = 0; vr < NVAR; vr++) { const w = woman(0, [1, 2, 3, 5, 6, 8, 10, 11][vr]); CITY.remove(w.g); STUDIO.add(w.g);
     for (let v = 0; v < NV; v++) { const ang = [0, Math.PI / 2, Math.PI][v]; cam.position.set(Math.sin(ang) * 6, 0, Math.cos(ang) * 6); cam.lookAt(0, 0, 0);
       for (let f = 0; f < NF; f++) { w.pose("run", (f / NF) * w.acts.run.getClip().duration); const c = snapCanvas(STUDIO, cam, AC * 2, AR * 2, "#ff00ff"); const cx = c.getContext("2d"); const id = cx.getImageData(0, 0, c.width, c.height), d = id.data;
         for (let i = 0; i < d.length; i += 4) { const r = d[i], g = d[i + 1], b = d[i + 2]; const key = Math.min(r, b) - g; if (key > 90) d[i + 3] = 0; else if (key > 40) { d[i + 3] = 255 * (1 - (key - 40) / 50); d[i] = Math.min(r, g + 40); d[i + 2] = Math.min(b, g + 40); } }
         cx.putImageData(id, 0, 0); ac.drawImage(c, f * AC, (vr * NV + v) * AR, AC, AR); } } STUDIO.remove(w.g); } }
 const ATLAST = new THREE.CanvasTexture(ATLAS); ATLAST.colorSpace = THREE.SRGBColorSpace; ATLAST.repeat.set(1 / NF, 1 / (NV * NVAR));
-const CROWD = []; { const r = mulberry32(909); for (let i = 0; i < 300; i++) { const m = new THREE.SpriteMaterial({ map: ATLAST.clone(), transparent: true, alphaTest: 0.3, fog: true }); m.map.repeat.set(1 / NF, 1 / (NV * NVAR)); const s = new THREE.Sprite(m); s.center.set(0.5, 0.09); const sc = 0.96 + r() * 0.1; s.scale.set(1.1 * sc, 2.2 * sc, 1); s.userData = { lane: -5.6 + r() * 11.2 + (r() < 0.25 ? (r() < 0.5 ? 4.5 : -4.5) : 0), lag: 14 + r() * 60, ph: r() * 8, vr: Math.floor(r() * NVAR), sp: 0.9 + r() * 0.2 }; s.visible = false; CITY.add(s); CROWD.push(s); } }
+const CROWD = []; { const r = mulberry32(909); for (let i = 0; i < 300; i++) { const m = new THREE.SpriteMaterial({ map: ATLAST.clone(), transparent: true, alphaTest: 0.3, fog: true }); m.map.repeat.set(1 / NF, 1 / (NV * NVAR)); const s = new THREE.Sprite(m); s.center.set(0.5, 0.2 / 2.4); const sc = 0.96 + r() * 0.1; s.scale.set(1.2 * sc, 2.4 * sc, 1); s.userData = { lane: -5.6 + r() * 11.2 + (r() < 0.25 ? (r() < 0.5 ? 4.5 : -4.5) : 0), lag: 14 + r() * 60, ph: r() * 8, vr: Math.floor(r() * NVAR), sp: 0.9 + r() * 0.2 }; s.visible = false; CITY.add(s); CROWD.push(s); } }
 function spriteFrame(s, f, heading) { // heading: Laufrichtung (Welt-Yaw); Ansicht nach Kamerawinkel
   const dx = camera.position.x - s.position.x, dz = camera.position.z - s.position.z; let a = Math.atan2(dx, dz) - heading; a = Math.atan2(Math.sin(a), Math.cos(a));
   const v = Math.abs(a) < Math.PI / 4 ? 0 : Math.abs(a) > (3 * Math.PI) / 4 ? 2 : 1; const flip = v === 1 && a < 0;
@@ -710,7 +710,7 @@ shot(T.nein, T.vers, (lt, t, d) => { const h = HP(); camSpline(lt, d, [V(h.x + 6
 // Versteck
 const VY = -200; const V2 = T.vers + 2.4;
 shot(T.vers, V2, (lt, t, d) => camSpline(lt, d, [V(1.2, VY + 1.9, 1.25), V(0.9, VY + 1.7, 1.0)], [V(-0.6, VY + 1.0, -0.4)], ease.sine, 54, 46), [0, 0, 8]);
-shot(V2, T.frage, (lt, t, d) => { const h = HP(); camSpline(lt, d, [V(1.7, VY + 1.3, 1.0), V(1.3, VY + 1.5, 1.2)], [V(0.9, VY + 1.0, -1.4), h.clone()], ease.io, 46, 40); }, [0, 0, 8]);
+shot(V2, T.frage, (lt, t, d) => { const h = HP(); camSpline(lt, d, [V(1.7, VY + 1.55, 1.0), V(1.3, VY + 1.75, 1.2)], [V(0.9, VY + 1.25, -1.4), h.clone().add(V(0, -0.15, 0))], ease.io, 46, 42); }, [0, 0, 8]);
 const QW = T.frage + 4.6;
 shot(T.frage, QW, (lt, t, d) => { const h = HP(); camSpline(lt, d, [h.clone().add(fwd(0.45).multiplyScalar(1.7)).add(V(0, -0.02, 0)), h.clone().add(fwd(0.45).multiplyScalar(1.35))], [h.clone().add(V(0, -0.03, 0))], ease.sine, 38, 34); hand(t, 0.004); }, [0, 0, 8]);
 shot(QW, DURATION + 1, (lt, t, d) => { const h = HP(); camSpline(lt, d, [h.clone().add(fwd(0.45).multiplyScalar(1.45)).add(V(0.15, 0.1, 0)), h.clone().add(fwd(0.45).multiplyScalar(1.6)).add(V(0.3, 0.2, 0))], [h.clone().add(V(0, -0.2, 0))], ease.sine, 44, 48); hand(t, 0.004); }, [0, 0, 8]);
