@@ -3,7 +3,8 @@
 import json, subprocess, os
 def dur(p): return float(subprocess.check_output(["ffprobe", "-v", "error", "-show_entries", "format=duration", "-of", "csv=p=0", p]))
 S = json.load(open("skript.json"))
-CAP = 0.22
+CAP = 0.15
+PAUSE = 0.6  # Pausen zwischen Sätzen kürzer (Referenz-Tempo)
 os.makedirs("assets/voice/tmp", exist_ok=True)
 sil = lambda d, out: subprocess.run(["ffmpeg", "-v", "error", "-y", "-f", "lavfi", "-i", "anullsrc=r=44100:cl=mono", "-t", f"{d:.3f}", out], check=True)
 parts, words, t = [], [], 0.0
@@ -40,13 +41,14 @@ for i, seg in enumerate(S):
     out = f"assets/voice/tmp/p{i:02d}.wav"
     subprocess.run(["ffmpeg", "-v", "error", "-y", "-i", mp3, "-filter_complex", f, "-map", "[o]", out], check=True)
     parts.append(out); t += dur(out)
-    g = seg.get("pause_after", 0.3)
+    g = round(seg.get("pause_after", 0.3) * PAUSE, 3)
     if g > 0:
         s_out = f"assets/voice/tmp/s{i:02d}.wav"; sil(g, s_out); parts.append(s_out); t += dur(s_out)
 open("assets/voice/tmp/list.txt", "w").write("".join(f"file '{os.path.basename(p)}'\n" for p in parts))
-# „Sped-up“-Effekt (Wunsch des Creators): alle Stimmen leicht höher + schneller, Faktor SPEED (1.08 ≈ +1,3 Halbtöne, 8 % schneller)
-SPEED = 1.08
-subprocess.run(["ffmpeg", "-v", "error", "-y", "-f", "concat", "-safe", "0", "-i", "assets/voice/tmp/list.txt", "-af", f"asetrate=44100*{SPEED},aresample=44100", "-c:a", "pcm_s16le", "assets/voice/voice.wav"], check=True)
+# „Sped-up“-Stimme wie im Referenz-TikTok: PITCH hebt Tonhöhe + Tempo (1.25 ≈ +3,9 Halbtöne), TEMPO2 macht zusätzlich schneller ohne Tonhöhe
+PITCH, TEMPO2 = 1.25, 1.04
+SPEED = PITCH * TEMPO2
+subprocess.run(["ffmpeg", "-v", "error", "-y", "-f", "concat", "-safe", "0", "-i", "assets/voice/tmp/list.txt", "-af", f"asetrate=44100*{PITCH},aresample=44100,atempo={TEMPO2}", "-c:a", "pcm_s16le", "assets/voice/voice.wav"], check=True)
 for w in words: w["s"] = round(w["s"] / SPEED, 3); w["e"] = round(w["e"] / SPEED, 3)
 json.dump(words, open("assets/voice/words.json", "w"), ensure_ascii=False, indent=0)
 print("Summe", round(t, 3), "Datei", dur("assets/voice/voice.wav"), "Wörter", len(words))

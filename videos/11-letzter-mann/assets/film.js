@@ -661,7 +661,7 @@ function heroAt(t) {
     if (t < T.wo) { A = "idle"; post.push(() => { for (const s of ["Right", "Left"]) { aimBone(H_.bones[s + "Arm"], fwd(yaw).add(V(0, -0.35, 0)).add(fwd(yaw + (s === "Right" ? -1 : 1) * Math.PI / 2).multiplyScalar(0.55)), 1); aimBone(H_.bones[s + "ForeArm"], fwd(yaw).add(V(0, 0.9, 0)).add(fwd(yaw + (s === "Right" ? 1 : -1) * Math.PI / 2).multiplyScalar(0.5)), 1); } lookUp(H_.bones.Neck, yaw, 0.12); }); }
     else { A = "headshake"; ta = (t - T.wo) * 0.9; } }
   else if (t < T.face) { p.set(40, 0, -1.5); yaw = 0.62; A = t < T.ich ? "idle" : "idle"; smile = 0; post.push(() => { lookUp(H_.bones.Neck, yaw, 0.32); lookUp(H_.bones.Head, yaw, 0.12); if (t > T.ich) { aimBone(H_.bones.RightArm, fwd(yaw).add(V(0, -0.6, 0)), 0.6); aimBone(H_.bones.RightForeArm, fwd(yaw).add(V(0.0, 1.0, 0)), 1); } }); }
-  else if (t < T.tuff) { p.set(46, 0, -1.2); yaw = Math.PI / 2 + 0.3; A = "idle"; ph = t > T.face + 1.6; smile = t > T.handy ? 0.9 : 0.3;
+  else if (t < T.tuff) { p.set(46, 0, -1.2); yaw = Math.PI / 2 + 0.3; A = "idle"; ph = t > Math.min(T.face + 1.6, T.handy - 0.25); smile = t > T.handy ? 0.9 : 0.3;
     if (ph) post.push(() => { aimBone(H_.bones.RightArm, fwd(yaw).multiplyScalar(0.35).add(V(0, -0.9, 0)).add(fwd(yaw - Math.PI / 2).multiplyScalar(0.25)), 1); aimBone(H_.bones.RightForeArm, fwd(yaw).add(V(0, 0.55, 0)).add(fwd(yaw + Math.PI / 2).multiplyScalar(0.35)), 1); lookUp(H_.bones.Neck, yaw, -0.25); }); }
   else if (t < T.da) { p.set(46 + 1.3 * (t - T.tuff), 0, -0.6); yaw = Math.PI / 2; A = "walk"; smile = 1; }
   else if (t < T.chase) { p.set(50.6, 0, -0.4); const u = smooth(T.da + 0.2, T.da + 0.7, t); yaw = lerp(Math.PI / 2, -Math.PI / 2 + 0.2, u); A = "idle"; smile = 0; post.push(() => lookUp(H_.bones.Neck, yaw, 0.05)); }
@@ -753,7 +753,7 @@ shot(T.news, N2, (lt, t, d) => { const h = HP(); camSpline(lt, d, [V(h.x - 2.4, 
 shot(N2, T.ich, (lt, t, d) => camSpline(lt, d, [V(58, 2.2, -2.5), V(64, 3.2, -3)], [V(140, 14, 2), V(150, 16, 0)], ease.sine, 46, 42), [70, 0, 60]);
 shot(T.ich, T.face, (lt, t, d) => { const h = HP(); camSpline(lt, d, [h.clone().add(V(1.4, -0.05, 1.9)), h.clone().add(V(0.95, -0.05, 1.3))], [h.clone().add(V(0, 0.02, 0))], ease.out, 40, 34); });
 // Gesicht überall: Plakatwand, dann Handy
-const F2 = T.face + 1.6;
+const F2 = Math.min(T.face + 1.6, T.handy - 0.25);
 shot(T.face, F2, (lt, t, d) => camSpline(lt, d, [V(39, 1.9, 7.4), V(52, 2.1, 7.6)], [V(43, 2.3, 10.4), V(56, 2.4, 10.4)], ease.lin, 44, 44), [48, 8, 20]);
 shot(F2, T.handy + 0.6, (lt, t, d) => { const h = HP(), f = fwd(HERO.g.rotation.y); camSpline(lt, d, [h.clone().addScaledVector(f, 1.7).add(V(0, -0.3, 0)), h.clone().addScaledVector(f, 1.4).add(V(0, -0.25, 0))], [h.clone().add(V(0, -0.05, 0))], ease.sine, 42, 38); });
 shot(T.handy + 0.6, T.tuff, (lt, t, d) => { const h = HP(); camSpline(lt, d, [h.clone().add(V(2.3, -0.1, -0.4)), h.clone().add(V(1.7, -0.08, -0.25))], [h.clone().add(V(0, -0.05, 0))], ease.sine, 40, 36); });

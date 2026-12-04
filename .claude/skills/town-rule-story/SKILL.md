@@ -252,3 +252,8 @@ Vorlage: `videos/05-alle-schreien/` (`makePeople()` = instanzierte Cartoon-Mensc
 5. Meme-Figuren (z. B. Tung Tung Tung Sahur) als eigene Klötzchen-/Holz-Parodie nachbauen, nach Referenzbild (Holzstamm, Glupschaugen, dünne Arme/Beine, Schläger).
 
 Technik-Learnings Video 08: Meer = Polar-Gitter (512 Segmente) mit GPU-Wellen + identischer CPU-Funktion `waveH` (für Schwimmer, Ring, Kamera); Schaum mit weichem Value-Noise (kein `floor`-Hash → sonst Pixelrauschen); `camFill` im POV aus (Glanzfleck auf dem Wasser); Hochkant-Bild ist schmal → POV-Arme nach innen drehen; Suchscheinwerfer-Kreis als additive Scheibe auf dem Wasser.
+
+## Neuer Standard ab Video 11 v3 (Referenz-TikTok des Creators)
+
+- **Untertitel:** immer nur **EIN Wort**, Farbe **#e3fd06** (gelbgrün), Schrift **Montserrat Black** (`assets/fonts/Montserrat900.woff2`, aus npm `@fontsource/montserrat`), dicke schwarze Kontur (16 px) + Schatten, Mitte bei ~74 % Bildhöhe (`top 1330px`, Höhe 190). Pop: Scale 0,15 → 1,22 (0,07 s) → 1 (0,07 s). Lange Wörter per Schriftgröße auf 960 px begrenzen. Vorlage: `videos/11-letzter-mann/tools/build_overlays.py`.
+- **Stimme „sped-up“:** in `build_voice.py` `PITCH 1.25` (asetrate, ≈ +3,9 Halbtöne) und `TEMPO2 1.04` (atempo), Pausen ×0,6, `CAP 0.15`. Ergebnis ≈ 15,5 Zeichen/s (Referenz 13,9), Grundton-Median ≈ 235 Hz (Referenz 216 Hz).

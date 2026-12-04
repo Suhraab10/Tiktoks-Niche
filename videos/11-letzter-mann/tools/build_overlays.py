@@ -8,45 +8,39 @@ for k, ws in enumerate(SEG):
     disp = S[k]["text"].split(); SEG[k] = [(disp[j], a, b) for (_, a, b, j) in ws]
 ROT = ("mann", "digger", "tuff", "lowkey", "eilmeldung", "handy", "frauen", "albtraum", "nein", "verkleidung", "versteck", "ruhe", "traum", "zehntausend", "ich?!")
 EMOJI = {"eilmeldung": "📺", "handy": "📱", "frauen": "🏃‍♀️", "heiratsanträge": "💍", "hubschrauber": "🚁", "abschließen": "🔒", "verkleidung": "🥸", "versteck": "🫣", "grillen": "🍖", "eingesperrt": "⛓️", "bart": "🧔", "ruhe": "😴", "leer": "🏙️"}
+# Stil wie Referenz-TikTok: EIN Wort, gelb (#e3fd06), Montserrat Black, dicke schwarze Kontur, Pop von klein auf groß, bei ~74 % Bildhöhe
 used, items = set(), []
 for k in range(1, len(SEG)):  # Hook-Sätze (0 und letzter) übernimmt die Hook-Animation
-    ws = SEG[k]; who = S[k]["who"]; cur = []
-    for j, w in enumerate(ws):
-        cur.append(w); nxt = ws[j + 1] if j + 1 < len(ws) else None
-        if len(cur) >= 4 or re.search(r"[.?!…:,]$", w[0]) or (nxt and nxt[1] - w[2] > 0.45): items.append((who, cur)); cur = []
-    if cur: items.append((who, cur))
+    for w in SEG[k]: items.append((S[k]["who"], w))
 subs, tl = [], []
-for n, (who, ws) in enumerate(items):
-    s = max(0.1, ws[0][1] - 0.06); e = ws[-1][2] + 0.3
-    if n + 1 < len(items): e = min(e + 0.3, items[n + 1][1][0][1] - 0.07)
-    sid = f"u{n}"; spans, emo = [], ""
-    for j, (w, ws_, we) in enumerate(ws):
-        c = w.strip(".,?!…:„“").lower()
-        cls = " r" if any(c.startswith(g) for g in ROT) else (" y" if re.search(r"[.?!…]$", w) else "")
-        spans.append(f'<span id="{sid}w{j}" class="w{cls}">{html.escape(w)}</span>')
-        tl.append(f'    tl.fromTo("#{sid}w{j}", {{ opacity: 0, scale: 1.45, y: 10 }}, {{ opacity: 1, scale: 1, y: 0, duration: 0.14, ease: "back.out(3)" }}, {max(s, ws_ - 0.04):.2f});')
-        for key, em in EMOJI.items():
-            if c.startswith(key) and key not in used and not emo:
-                used.add(key); emo = f'<div id="{sid}e" class="emo">{em}</div>'
-                tl.append(f'    tl.fromTo("#{sid}e", {{ opacity: 0, scale: 0.2, rotation: -25 }}, {{ opacity: 1, scale: 1, rotation: 8, duration: 0.3, ease: "back.out(3)" }}, {max(s, ws_ - 0.04):.2f}); tl.to("#{sid}e", {{ rotation: -8, y: -10, duration: 0.5, ease: "sine.inOut", yoyo: true, repeat: 1 }}, {ws_ + 0.3:.2f});')
+for n, (who, (w, ws_, we)) in enumerate(items):
+    s = max(0.1, ws_ - 0.03); e = we + 0.25
+    if n + 1 < len(items): e = min(e, items[n + 1][1][1] - 0.03)
+    e = max(e, s + 0.08)
+    sid = f"u{n}"; emo = ""
+    txt = w.strip(".,?!…:„“\"")
+    c = txt.lower()
+    fs = min(118, int(960 / (0.74 * max(1, len(txt)))))
+    tl.append(f'    tl.fromTo("#{sid}-t", {{ scale: 0.15 }}, {{ scale: 1.22, duration: 0.07, ease: "power2.out" }}, {s:.2f}); tl.to("#{sid}-t", {{ scale: 1, duration: 0.07, ease: "power1.inOut" }}, {s + 0.07:.2f});')
+    for key, em in EMOJI.items():
+        if c.startswith(key) and key not in used:
+            used.add(key); emo = f'<div id="{sid}e" class="emo">{em}</div>'
+            tl.append(f'    tl.fromTo("#{sid}e", {{ opacity: 0, scale: 0.2, rotation: -25 }}, {{ opacity: 1, scale: 1, rotation: 8, duration: 0.2, ease: "back.out(3)" }}, {s:.2f});')
+            break
+    prev = items[n - 1][0] if n else None
     label = f'<span class="who" style="color:{NCOL[who]}">{NAMES[who]}</span>' if who in NAMES else ""
-    subs.append(f'    <div id="{sid}" class="clip sub{" wh" if who == "L" else ""}" data-start="{s:.2f}" data-duration="{e - s:.2f}" data-track-index="0">{emo}<p id="{sid}-t">{label}{" ".join(spans)}</p></div>')
-    tl.append(f'    tl.to("#{sid}-t", {{ opacity: 0, scale: 0.92, duration: 0.07 }}, {e - 0.08:.2f});')
-    if who == "L": tl.append(f'    tl.to("#{sid}-t", {{ x: 3, duration: 0.05, repeat: {max(1, int((e - s) / 0.05) - 2)}, yoyo: true, ease: "none" }}, {s:.2f});')
+    subs.append(f'    <div id="{sid}" class="clip sub" data-start="{s:.2f}" data-duration="{e - s:.2f}" data-track-index="0">{emo}{label}<p id="{sid}-t" style="font-size:{fs}px">{html.escape(txt)}</p></div>')
 out = f'''<template>
   <style>
+    @font-face {{ font-family: "MontBlack"; src: url("assets/fonts/Montserrat900.woff2") format("woff2"); font-weight: 900; }}
     @font-face {{ font-family: "Lilita One"; src: url("assets/fonts/LilitaOne.ttf") format("truetype"); }}
     @font-face {{ font-family: "Emoji"; src: url("assets/fonts/NotoColorEmoji.ttf"); }}
     #root {{ position: absolute; inset: 0; pointer-events: none; }}
-    .sub {{ position: absolute; left: 110px; width: 860px; top: 1040px; height: 260px; display: flex; flex-direction: column; align-items: center; justify-content: center; }}
-    .sub p {{ margin: 0; text-align: center; font-family: "Lilita One", sans-serif; font-size: 82px; line-height: 1.08; letter-spacing: 1px; color: #fff;
-      -webkit-text-stroke: 9px #000; paint-order: stroke fill; text-shadow: 0 6px 0 rgba(0,0,0,.85), 0 0 22px rgba(0,0,0,.55); }}
-    .sub.wh p {{ font-size: 74px; text-shadow: 0 6px 0 rgba(0,0,0,.85), 0 0 30px rgba(120,160,255,.7); }}
-    .sub .w {{ display: inline-block; }}
-    .sub .y {{ color: #ffe11a; }}
-    .sub .r {{ color: #ff3347; text-shadow: 0 6px 0 rgba(0,0,0,.85), 0 0 26px rgba(255,30,50,.8); }}
-    .sub .who {{ display: block; margin: 0 auto 8px; font-family: "Lilita One", sans-serif; font-size: 34px; letter-spacing: 5px; color: #ff4d5a; -webkit-text-stroke: 6px #000; paint-order: stroke fill; }}
-    .emo {{ position: absolute; top: -110px; font-family: "Emoji"; font-size: 104px; line-height: 1; filter: drop-shadow(0 6px 10px rgba(0,0,0,.6)); }}
+    .sub {{ position: absolute; left: 40px; width: 1000px; top: 1330px; height: 190px; display: flex; flex-direction: column; align-items: center; justify-content: center; }}
+    .sub p {{ margin: 0; text-align: center; white-space: nowrap; font-family: "MontBlack", sans-serif; font-weight: 900; line-height: 1; letter-spacing: -1px; color: #e3fd06;
+      -webkit-text-stroke: 16px #000; paint-order: stroke fill; text-shadow: 0 5px 0 #000, 0 0 18px rgba(0,0,0,.6); transform-origin: 50% 55%; }}
+    .sub .who {{ position: absolute; top: -40px; font-family: "Lilita One", sans-serif; font-size: 34px; letter-spacing: 5px; -webkit-text-stroke: 6px #000; paint-order: stroke fill; }}
+    .emo {{ position: absolute; top: -150px; font-family: "Emoji"; font-size: 104px; line-height: 1; filter: drop-shadow(0 6px 10px rgba(0,0,0,.6)); }}
   </style>
   <div id="root" data-composition-id="untertitel" data-width="1080" data-height="1920">
 {chr(10).join(subs)}
