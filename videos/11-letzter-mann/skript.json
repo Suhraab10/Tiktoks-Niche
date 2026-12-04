@@ -1,0 +1,146 @@
+[
+ {
+  "who": "H",
+  "voice": "TX3LPaxmHKxFdv7VOQHJ",
+  "text": "Was wäre, wenn ich der letzte Mann der Welt wäre? Spoiler: Albtraum!",
+  "tts": "[panicked] [out of breath] Was wäre, wenn ich der letzte Mann der Welt wäre?! [shouting] Spoiler: Albtraum!",
+  "pause_after": 0.3,
+  "stability": 0.0,
+  "tempo": 1.18
+ },
+ {
+  "who": "H",
+  "voice": "TX3LPaxmHKxFdv7VOQHJ",
+  "text": "Okay, von vorne. Heute Morgen wach ich auf … und irgendwas ist komisch.",
+  "tts": "[calm] Okay, von vorne. [curious] Heute Morgen wach ich auf … und irgendwas ist komisch.",
+  "pause_after": 0.3,
+  "stability": 0.5,
+  "tempo": 1.22
+ },
+ {
+  "who": "H",
+  "voice": "TX3LPaxmHKxFdv7VOQHJ",
+  "text": "Kein Verkehr. Keine Leute. Die ganze Stadt ist leer, Digger.",
+  "tts": "[confused] Kein Verkehr. Keine Leute. Die ganze Stadt ist leer, Digger.",
+  "pause_after": 0.3,
+  "stability": 0.5,
+  "tempo": 1.15
+ },
+ {
+  "who": "H",
+  "voice": "TX3LPaxmHKxFdv7VOQHJ",
+  "text": "Hallo? Wo sind die alle?",
+  "tts": "[shouting] Hallo?! [whispers] Wo sind die alle?",
+  "pause_after": 0.3,
+  "stability": 0.5,
+  "tempo": 1.1
+ },
+ {
+  "who": "N",
+  "voice": "EXAVITQu4vr4xnSDxMaL",
+  "text": "Eilmeldung! Der letzte Mann der Welt wurde gefunden!",
+  "tts": "[excited] Eilmeldung! Der letzte Mann der Welt wurde gefunden!",
+  "pause_after": 0.3,
+  "stability": 0.5,
+  "tempo": 1.12
+ },
+ {
+  "who": "H",
+  "voice": "TX3LPaxmHKxFdv7VOQHJ",
+  "text": "Moment … das bin ja ich?!",
+  "tts": "[surprised] Moment … [shocked] das bin ja ich?!",
+  "pause_after": 0.2,
+  "stability": 0.5,
+  "tempo": 1.1
+ },
+ {
+  "who": "H",
+  "voice": "TX3LPaxmHKxFdv7VOQHJ",
+  "text": "Mein Gesicht ist überall. Und mein Handy explodiert: zehntausend Nachrichten pro Sekunde!",
+  "tts": "[excited] Mein Gesicht ist überall. [laughs] Und mein Handy explodiert: zehntausend Nachrichten pro Sekunde!",
+  "pause_after": 0.25,
+  "stability": 0.5,
+  "tempo": 1.2
+ },
+ {
+  "who": "H",
+  "voice": "TX3LPaxmHKxFdv7VOQHJ",
+  "text": "Ehrlich? Am Anfang fühlt sich das lowkey tuff an.",
+  "tts": "[smug] Ehrlich? Am Anfang fühlt sich das lowkey tuff an.",
+  "pause_after": 0.25,
+  "stability": 0.5,
+  "tempo": 1.12
+ },
+ {
+  "who": "W",
+  "voice": "cgSgspJ2msm6clMCkdW9",
+  "text": "Da ist er!",
+  "tts": "[shouting] DA IST ER!",
+  "pause_after": 0.2,
+  "stability": 0.0,
+  "tempo": 1.05
+ },
+ {
+  "who": "H",
+  "voice": "TX3LPaxmHKxFdv7VOQHJ",
+  "text": "Oh nein. Tausende Frauen! Selfies, Heiratsanträge, Hubschrauber!",
+  "tts": "[nervous] Oh nein. [panicked] Tausende Frauen! Selfies, Heiratsanträge, Hubschrauber!",
+  "pause_after": 0.25,
+  "stability": 0.0,
+  "tempo": 1.2
+ },
+ {
+  "who": "H",
+  "voice": "TX3LPaxmHKxFdv7VOQHJ",
+  "text": "Rein ins nächste Gebäude. Tür zu. Abschließen!",
+  "tts": "[panicked] [out of breath] Rein ins nächste Gebäude. Tür zu. Abschließen!",
+  "pause_after": 0.35,
+  "stability": 0.0,
+  "tempo": 1.15
+ },
+ {
+  "who": "H",
+  "voice": "TX3LPaxmHKxFdv7VOQHJ",
+  "text": "Plan B: Verkleidung. Mich erkennt keiner.",
+  "tts": "[whispers] Plan B: Verkleidung. [smug] Mich erkennt keiner.",
+  "pause_after": 0.3,
+  "stability": 0.5,
+  "tempo": 1.15
+ },
+ {
+  "who": "W",
+  "voice": "cgSgspJ2msm6clMCkdW9",
+  "text": "Hey … bist du nicht der letzte Mann?!",
+  "tts": "[curious] Hey … [excited] bist du nicht der letzte Mann?!",
+  "pause_after": 0.2,
+  "stability": 0.3,
+  "tempo": 1.08
+ },
+ {
+  "who": "H",
+  "voice": "TX3LPaxmHKxFdv7VOQHJ",
+  "text": "Nein!",
+  "tts": "[shouting] NEIN!",
+  "pause_after": 0.6,
+  "stability": 0.0,
+  "tempo": 1.0
+ },
+ {
+  "who": "H",
+  "voice": "TX3LPaxmHKxFdv7VOQHJ",
+  "text": "Jetzt sitz ich hier. Im geheimen Versteck. Seit drei Tagen.",
+  "tts": "[exhausted] [sighs] Jetzt sitz ich hier. Im geheimen Versteck. Seit drei Tagen.",
+  "pause_after": 0.3,
+  "stability": 0.5,
+  "tempo": 1.15
+ },
+ {
+  "who": "H",
+  "voice": "TX3LPaxmHKxFdv7VOQHJ",
+  "text": "Also mal ehrlich: Wäre es für euch der absolute Traum, der begehrteste Mann der Welt zu sein – oder würdet ihr irgendwann einfach nur noch eure Ruhe haben wollen?",
+  "tts": "[tired] Also mal ehrlich: Wäre es für euch der absolute Traum, der begehrteste Mann der Welt zu sein … [laughs softly] oder würdet ihr irgendwann einfach nur noch eure Ruhe haben wollen?",
+  "pause_after": 0.3,
+  "stability": 0.5,
+  "tempo": 1.2
+ }
+]
