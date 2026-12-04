@@ -1,0 +1,29 @@
+# ElevenLabs sound-generation → assets/sfx/<name>.mp3 (nur fehlende Dateien)
+import json, os, urllib.request
+SFX = {
+  "cockpit": ("airliner cockpit ambience, steady jet engine hum, quiet air conditioning", 10.0),
+  "boom": ("loud muffled explosion of a jet engine heard from inside an airplane, metallic bang", 2.5),
+  "alarm": ("airplane cockpit master warning alarm, repeating urgent beeping", 4.0),
+  "rumble": ("violent airplane turbulence shaking, rattling cabin, rumbling", 5.0),
+  "spooldown": ("jet engine spooling down and dying, whine fading out", 3.0),
+  "wind": ("strong wind rushing past an airplane gliding without engines, eerie whistling", 10.0),
+  "radio": ("short radio static burst and click, aviation radio", 1.0),
+  "chime": ("airplane cabin seatbelt chime ding", 1.5),
+  "screams": ("airplane passengers screaming in panic inside cabin", 4.0),
+  "masks": ("oxygen masks dropping from airplane ceiling, plastic clatter", 1.5),
+  "lever": ("heavy metal lever being pulled, mechanical clunk, then fire extinguisher hiss", 1.5),
+  "splash": ("huge airplane crash landing on water, enormous splash and impact, water spray", 4.0),
+  "water": ("calm river water lapping against metal, gentle waves, distant seagulls", 10.0),
+  "sirens": ("distant boat horns and rescue sirens on a river", 5.0),
+  "heartbeat": ("tense slow heartbeat thump", 4.0),
+  "fire": ("roaring fire flames burning on an airplane engine, crackling", 4.0),
+  "click": ("pilot pressing a cockpit button switch, click", 0.6),
+  "cheer": ("relieved people clapping and cheering outdoors", 3.0),
+}
+for name, (txt, d) in SFX.items():
+    out = f"assets/sfx/{name}.mp3"
+    if os.path.exists(out): continue
+    body = {"text": txt, "duration_seconds": d, "prompt_influence": 0.5}
+    if d >= 10: body["loop"] = True
+    req = urllib.request.Request("https://api.elevenlabs.io/v1/sound-generation", data=json.dumps(body).encode(), headers={"xi-api-key": "x", "Content-Type": "application/json"})
+    open(out, "wb").write(urllib.request.urlopen(req).read()); print(name)

@@ -1,0 +1,3 @@
+#!/bin/sh
+# setzt assets/film.js aus tools/parts zusammen
+cd "$(dirname "$0")/.." && cat tools/parts/p1_core.js tools/parts/p2_chars.js tools/parts/p3_bg.js tools/parts/p5_plane.js tools/parts/p4_shots.js > assets/film.js && wc -l assets/film.js
