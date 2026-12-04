@@ -74,3 +74,17 @@ NEWS.wrapS = THREE.RepeatWrapping;
 BUSAD.material.map = posterTex(1); BUSAD.material.emissiveMap = BUSAD.material.map; BUSAD.material.needsUpdate = true;
 function screensOn(t, t0) { SCREENS.forEach((s, k) => { const u = t - t0 - k * 0.12; if (u < 0) { s.m.map = null; s.m.color.set("#0c0d10"); s.m.needsUpdate = true; return; }
     const fl = u < 0.45 ? (Math.sin(u * 90) > 0 ? 1 : 0.15) : 1; if (!s.m.map) { s.m.map = NEWS; s.m.needsUpdate = true; } s.m.color.setScalar(1.15 * fl); }); }
+// ---------- Tag 3: zwei falsche „Männer“ (Perücke + Mütze + angeklebter Bart) ----------
+const FAKE = G_FAKE.map((g, i) => { const a = actor(g, CL_FS[i]); CITY.add(a.g); a.g.visible = false; const hc = a.root.getObjectByName("headC");
+  const hm = M(["#3a2214", "#2a1c12"][i], { roughness: 0.9 }); const top = new THREE.Group(), bd = new THREE.Group();
+  const wig1 = box(0.92, 0.22, 0.92, hm, 0.04); wig1.position.set(0, 0.48, -0.01); top.add(wig1); const wig2 = box(0.92, 0.5, 0.2, hm, 0.04); wig2.position.set(0, 0.22, -0.37); top.add(wig2);
+  if (i === 0) { const cm = M("#1d1f24", { roughness: 0.7 }); const c1 = box(0.96, 0.26, 0.96, cm, 0.06); c1.position.set(0, 0.56, 0); top.add(c1); const c2 = box(0.72, 0.06, 0.42, cm, 0.02); c2.position.set(0, 0.46, -0.6); top.add(c2); }
+  else { const bm = M("#7d8790", { roughness: 0.95 }); const b1 = box(0.98, 0.34, 0.98, bm, 0.08); b1.position.set(0, 0.56, 0); top.add(b1); const b2 = box(1.0, 0.12, 1.0, M("#5d666e"), 0.04); b2.position.set(0, 0.4, 0); top.add(b2); }
+  const b1 = box(0.8, 0.34, 0.12, hm, 0.05); b1.position.set(0, -0.27, 0.45); bd.add(b1); const m1 = box(0.46, 0.1, 0.06, hm, 0.02); m1.position.set(0, -0.12, 0.475); bd.add(m1);
+  for (const s of [-1, 1]) { const sb = box(0.08, 0.42, 0.4, hm, 0.02); sb.position.set(s * 0.44, -0.12, 0.2); bd.add(sb); }
+  hc.add(top, bd); a.dis = { top, bd }; a.hairG = a.root.getObjectByName("hairG"); a.lashes = []; a.root.traverse((o) => { if (o.name === "lash") a.lashes.push(o); });
+  a.g.traverse((o) => { if (o.isMesh) { o.castShadow = true; o.receiveShadow = true; } }); return a; });
+// u: 0 = verkleidet, 0..1 = Perücke/Bart fliegen weg, ≥1 = echt (lange Haare)
+function fakeLook(a, u, k) { const { top, bd } = a.dis; const on = u < 1; top.visible = bd.visible = on; a.hairG.visible = u > 0; a.lashes.forEach((l) => (l.visible = u > 0));
+  const s = k ? -1 : 1, e = clamp(u); top.position.set(s * e * 0.6, e * 1.6 - e * e * 0.4, -e * 0.3); top.rotation.set(-e * 1.2, 0, s * e * 2.2);
+  bd.position.set(s * e * 0.5, -e * 1.4 - e * e * 1.2, e * 0.6); bd.rotation.set(e * 2.0, 0, -s * e * 1.4); }

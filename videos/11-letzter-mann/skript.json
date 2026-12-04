@@ -128,8 +128,54 @@
  {
   "who": "H",
   "voice": "TX3LPaxmHKxFdv7VOQHJ",
-  "text": "Jetzt sitz ich hier. Im geheimen Versteck. Seit drei Tagen.",
-  "tts": "[exhausted] [sighs] Jetzt sitz ich hier. Im geheimen Versteck. Seit drei Tagen.",
+  "text": "Tag drei. Und plötzlich seh ich sie: zwei andere Männer! Ich bin nicht allein!",
+  "tts": "[tired] Tag drei. [gasps] Und plötzlich seh ich sie: [excited] zwei andere Männer! Ich bin nicht allein!",
+  "pause_after": 0.25,
+  "stability": 0.5,
+  "tempo": 1.18
+ },
+ {
+  "who": "M",
+  "voice": "N2lVS1w4EtoT3dr4eOWO",
+  "text": "Yo, Bro! Endlich noch ein Mann!",
+  "tts": "[deep voice] Yo, Bro! [laughs] Endlich noch ein Mann!",
+  "pause_after": 0.25,
+  "stability": 0.5,
+  "tempo": 1.08,
+  "af": "asetrate=44100*0.86,aresample=44100,atempo=1.163"
+ },
+ {
+  "who": "H",
+  "voice": "TX3LPaxmHKxFdv7VOQHJ",
+  "text": "Wir grillen, machen Bro-Handshakes. Endlich wieder normal, Digger!",
+  "tts": "[happy] Wir grillen, machen Bro-Handshakes. [laughs] Endlich wieder normal, Digger!",
+  "pause_after": 0.3,
+  "stability": 0.5,
+  "tempo": 1.18
+ },
+ {
+  "who": "H",
+  "voice": "TX3LPaxmHKxFdv7VOQHJ",
+  "text": "Moment … warum ist dein Bart so locker?",
+  "tts": "[suspicious] Moment … [confused] warum ist dein Bart so locker?",
+  "pause_after": 0.25,
+  "stability": 0.5,
+  "tempo": 1.12
+ },
+ {
+  "who": "F",
+  "voice": "cgSgspJ2msm6clMCkdW9",
+  "text": "Überraschung! Hab dich!",
+  "tts": "[laughs] Überraschung! [mischievously] Hab dich!",
+  "pause_after": 0.25,
+  "stability": 0.3,
+  "tempo": 1.08
+ },
+ {
+  "who": "H",
+  "voice": "TX3LPaxmHKxFdv7VOQHJ",
+  "text": "Die waren verkleidet! Und jetzt bin ich eingesperrt. Für immer.",
+  "tts": "[shocked] Die waren verkleidet! [desperate] Und jetzt bin ich eingesperrt. [sighs] Für immer.",
   "pause_after": 0.3,
   "stability": 0.5,
   "tempo": 1.15

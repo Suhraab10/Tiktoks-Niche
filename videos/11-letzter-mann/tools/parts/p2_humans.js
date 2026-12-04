@@ -79,7 +79,7 @@ function buildBlock(o) {
     const pg = new THREE.Group(); pg.name = "iris" + k; pg.position.set(0, -0.01, 0.025); eg.add(pg); blk(pg, 0.1, 0.13, 0.03, pupM, 0, 0, 0, 0.015); blk(pg, 0.035, 0.035, 0.01, BM("#ffffff", { emissive: "#ffffff", emissiveIntensity: 0.5 }), 0.02, 0.03, 0.017, 0.004);
     const lid = blk(eg, 0.22, 0.02, 0.05, skin, 0, 0.13, 0.005, 0.005); lid.name = "lid" + k;
     const mk = new THREE.Object3D(); mk.name = "Bip01_" + k + "Eye"; mk.position.set(0, 0, 0.03); eg.add(mk);
-    if (fem) for (let i = 0; i < 2; i++) { const l = blk(eg, 0.06, 0.03, 0.03, BM("#111"), s * (0.09 + i * 0.03), 0.12 - i * 0.03, 0.02, 0.005); l.rotation.z = s * (0.6 + i * 0.3); }
+    if (fem) for (let i = 0; i < 2; i++) { const l = blk(eg, 0.06, 0.03, 0.03, BM("#111"), s * (0.09 + i * 0.03), 0.12 - i * 0.03, 0.02, 0.005); l.name = "lash"; l.rotation.z = s * (0.6 + i * 0.3); }
     const br = new THREE.Group(); br.name = "brow" + k; br.position.set(s * 0.18, 0.24, 0.02); F.add(br); blk(br, 0.24, o.browH || 0.06, 0.04, browM, 0, 0, 0, 0.01);
   }
   const mg = new THREE.Group(); mg.name = "mouth"; mg.position.set(0, -0.2, 0.012); F.add(mg);
@@ -91,7 +91,8 @@ function buildBlock(o) {
   if (o.cheeks) for (const s of [-1, 1]) blk(F, 0.13, 0.07, 0.02, BM("#f08a8a"), s * 0.28, -0.12, 0.005, 0.01);
   if (o.freckles) for (let i = 0; i < 6; i++) blk(F, 0.025, 0.025, 0.01, BM("#a8643a"), (i % 3 - 1) * 0.06 + (i < 3 ? -0.22 : 0.22), -0.07 - Math.floor(i / 3) * 0.0, 0.005, 0.004);
   // Haare / Kopfbedeckung (Koordinaten relativ zur Kopfmitte, Kopf = 0.86)
-  const add = (w, h, d, m, x, y, z, r = 0.04) => blk(hc, w, h, d, m, x, y - 0.44, z, r);
+  const hg = new THREE.Group(); hg.name = "hairG"; hc.add(hg);
+  const add = (w, h, d, m, x, y, z, r = 0.04) => blk(hg, w, h, d, m, x, y - 0.44, z, r);
   const hs = o.hairStyle || "short";
   if (hs === "short") { add(0.92, 0.22, 0.92, hairM, 0, 0.92, -0.01); add(0.92, 0.5, 0.2, hairM, 0, 0.66, -0.37); }
   if (hs === "quiff") { add(0.92, 0.22, 0.92, hairM, 0, 0.92, -0.01); add(0.92, 0.5, 0.2, hairM, 0, 0.66, -0.37); add(0.7, 0.2, 0.36, hairM, 0.05, 1.08, 0.2, 0.06).name = "quiffTop"; for (const s of [-1, 1]) add(0.06, 0.3, 0.5, hairM, s * 0.45, 0.62, -0.1); }
@@ -132,6 +133,12 @@ const WSPECS = [
 ];
 WSPECS.forEach((s, i) => { s.fem = true; s.seed ??= i + 2; });
 const G_HERO = buildBlock(HERO_SPEC); const G_WOMEN = WSPECS.map(buildBlock);
+// Tag 3: zwei „Männer“ – in Wahrheit verkleidete Frauen (lange Haare unter Perücke + Cap, Bart angeklebt)
+const FSPECS = [
+  { fem: true, seed: 31, skin: "#efc2a0", hair: "#d8b060", hairStyle: "long", lip: "#2a0c10", top: "#5a6470", print: "txt:GYM", printCol: "#f4f2ee", pants: "#2c3446", shoe: "#1c1c20", w: 1.1, brow: "#3a2214" },
+  { fem: true, seed: 32, skin: "#c99772", hair: "#7a2a1a", hairStyle: "side", lip: "#2a0c10", top: "#3f7a3a", jacket: "#2f5a2c", longSleeve: true, pants: "#c8b89a", shoe: "#5b3a24", boots: true, w: 1.08, brow: "#1a1410" },
+];
+const G_FAKE = FSPECS.map(buildBlock);
 // ---------- Retargeting X-Bot → Klötzchen (Welt-Rotations-Delta, beide in T-Pose) ----------
 const bname = (n) => n.replace(/^mixamorig:?/, "");
 function bonesOf(root) { const out = []; root.traverse((o) => { if (o.isBone) out.push(o); }); return out; }
@@ -153,7 +160,7 @@ function bake(src, clip, dstScene, fps = 30) {
 }
 const CLIPS_USED = ["run", "walk", "idle", "headshake", "sad_pose", "agree"];
 function bakeAll(dstScene) { const out = {}; for (const c of G_XBOT.animations) if (CLIPS_USED.includes(c.name.toLowerCase())) out[c.name.toLowerCase()] = bake(G_XBOT, c, dstScene); return out; }
-const CL_H = bakeAll(G_HERO.scene); const CL_WS = G_WOMEN.map((g) => bakeAll(g.scene)); const CL_W = CL_WS[0];
+const CL_FS = G_FAKE.map((g) => bakeAll(g.scene)); const CL_H = bakeAll(G_HERO.scene); const CL_WS = G_WOMEN.map((g) => bakeAll(g.scene)); const CL_W = CL_WS[0];
 // ---------- Akteur: pose(a, zeitA, b, zeitB, mix) + Klötzchen-Mimik ----------
 function actor(src, clips, scale = 1) {
   const root = src.scene.clone(true); root.scale.multiplyScalar(scale); root.traverse((o) => { if (o.isMesh) { o.castShadow = true; o.receiveShadow = true; o.frustumCulled = false; } });

@@ -2,12 +2,12 @@
 import json, re, html
 D = json.load(open("tools/_timing.json")); T = D["T"]; SEG = D["seg"]
 S = json.load(open("skript.json"))
-NAMES = {"N": "📺 NEWS 24", "W": "FAN"}
-NCOL = {"N": "#ff3355", "W": "#ff5fc8"}
+NAMES = {"N": "📺 NEWS 24", "W": "FAN", "M": "„BRO“", "F": "„BRO“ 💅"}
+NCOL = {"N": "#ff3355", "W": "#ff5fc8", "M": "#4fa8ff", "F": "#ff5fc8"}
 for k, ws in enumerate(SEG):
     disp = S[k]["text"].split(); SEG[k] = [(disp[j], a, b) for (_, a, b, j) in ws]
 ROT = ("mann", "digger", "tuff", "lowkey", "eilmeldung", "handy", "frauen", "albtraum", "nein", "verkleidung", "versteck", "ruhe", "traum", "zehntausend", "ich?!")
-EMOJI = {"eilmeldung": "📺", "handy": "📱", "frauen": "🏃‍♀️", "heiratsanträge": "💍", "hubschrauber": "🚁", "abschließen": "🔒", "verkleidung": "🥸", "versteck": "🫣", "ruhe": "😴", "leer": "🏙️"}
+EMOJI = {"eilmeldung": "📺", "handy": "📱", "frauen": "🏃‍♀️", "heiratsanträge": "💍", "hubschrauber": "🚁", "abschließen": "🔒", "verkleidung": "🥸", "versteck": "🫣", "grillen": "🍖", "eingesperrt": "⛓️", "bart": "🧔", "ruhe": "😴", "leer": "🏙️"}
 used, items = set(), []
 for k in range(1, len(SEG)):  # Hook-Sätze (0 und letzter) übernimmt die Hook-Animation
     ws = SEG[k]; who = S[k]["who"]; cur = []

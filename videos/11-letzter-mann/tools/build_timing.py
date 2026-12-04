@@ -11,7 +11,8 @@ T = {
   "hallo": st(3) - 0.1, "wo": word(3, "Wo"), "news": st(4) - 0.2, "ich": st(5) - 0.1, "face": st(6) - 0.1, "handy": word(6, "Handy"),
   "tuff": st(7) - 0.1, "da": st(8) - 0.12, "chase": en(8) + 0.05, "selfies": word(9, "Selfies"), "heli": word(9, "Hubschrauber"),
   "geb": st(10) - 0.1, "tuer": word(10, "Tür"), "ab": word(10, "Abschließen"), "plan": st(11) - 0.1, "keiner": word(11, "Mich"),
-  "hey": st(12) - 0.1, "nein": st(13) - 0.08, "vers": st(14) - 0.25, "frage": st(15) - 0.1,
+  "hey": st(12) - 0.1, "nein": st(13) - 0.08, "vers": st(14) - 0.25, "zwei": word(14, "zwei"), "bro": st(15) - 0.1, "chill": st(16) - 0.1, "bart": st(17) - 0.1, "locker": word(17, "warum"),
+  "reveal": st(18) - 0.08, "hab": word(18, "Hab"), "verk": st(19) - 0.08, "cage": word(19, "Und"), "frage": st(20) - 0.1,
 }
 T["ende"] = en(len(S) - 1) + 2.8
 T = {k: round(v, 2) for k, v in T.items()}

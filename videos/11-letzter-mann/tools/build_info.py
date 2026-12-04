@@ -27,7 +27,7 @@ tl.append(f'    {{ const o = {{ v: 0 }}; tl.to(o, {{ v: 10000, duration: {H1 - H
 tl.append(f'    tl.fromTo("#hearts", {{ opacity: 0, y: 60, scale: 0.6 }}, {{ opacity: 1, y: -260, scale: 1.2, duration: 1.4, ease: "power1.out" }}, {H0 + 1.0:.2f}); tl.to("#hearts", {{ opacity: 0, duration: 0.3 }}, {H0 + 2.3:.2f});')
 # TAG 3 im Versteck
 D0 = T["vers"] + 0.15
-clip("tag", D0, D0 + 1.7, '<div class="banner dark">🕯️ TAG 3 IM VERSTECK</div>', "top:300px;")
+clip("tag", D0, D0 + 1.7, '<div class="banner dark">☀️ TAG 3</div>', "top:300px;")
 # Kommentar-Frage am Ende
 Q = TALK_E + 0.15
 clip("frage", Q, T["ende"], '<div class="ask">Traum 😍 oder Ruhe 😴?<br><small>Schreib\'s in die Kommis 👇</small></div>', "top:300px;")
