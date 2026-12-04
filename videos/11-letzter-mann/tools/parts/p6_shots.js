@@ -11,7 +11,7 @@ function camSpline(lt, d, pts, tgts, e = ease.sine, fov0 = 50, fov1 = fov0) { co
 function hand(t, amp, seed = 1) { camera.position.x += (Math.sin(t * 1.7 + seed) * 0.6 + Math.sin(t * 3.1 + seed) * 0.4) * amp; camera.position.y += (Math.sin(t * 2.3 + seed * 2) * 0.6 + Math.sin(t * 4.7) * 0.4) * amp; }
 function shakeCam(t, amp) { camera.position.x += (Math.sin(t * 41) + Math.sin(t * 67)) * amp; camera.position.y += (Math.sin(t * 53) + Math.sin(t * 29)) * amp; }
 // ---------- Held ----------
-const HATFLY = SHADES.clone(); HATFLY.scale.setScalar(1.3); HATFLY.visible = false; CITY.add(HATFLY);
+const HATFLY = SHADES.clone(); HATFLY.scale.setScalar(0.6 * 1.3); HATFLY.visible = false; CITY.add(HATFLY);
 function heroAt(t) {
   const H_ = HERO; let p = V(0, 0, 0), yaw = 0, A = "idle", ta = t, smile = 0.15, disg = false, ph = false, mouthK = 1; H_.g.visible = true; HATFLY.visible = false;
   const post = [];
@@ -85,33 +85,33 @@ const HP = () => headPos(HERO);
 // HOOK (Vorgriff): Jagd – drei Einstellungen
 shot(0, 1.7, (lt, t, d) => { const h = HP(); camSpline(lt, d, [V(h.x + 5.2, 1.15, 1.6), V(h.x + 4.4, 1.25, 1.2)], [V(h.x - 2, 1.4, 0.3)], ease.lin, 46, 42); hand(t, 0.05); });
 shot(1.7, 3.2, (lt, t, d) => { const h = HP(); camSpline(lt, d, [V(h.x - 46, 13, -2.5), V(h.x - 36, 10, -1.5)], [V(h.x - 4, 1, 0), V(h.x, 1, 0)], ease.out, 50, 46); });
-shot(3.2, T.bed, (lt, t, d) => { const h = HP(); camSpline(lt, d, [V(h.x + 1.5, h.y + 0.05, 1.3), V(h.x + 1.25, h.y, 1.1)], [h.clone().add(V(0, -0.05, -0.1))], ease.sine, 40, 36); hand(t, 0.025); });
+shot(3.2, T.bed, (lt, t, d) => { const h = HP(); camSpline(lt, d, [V(h.x + 2.4, h.y + 0.05, 2.0), V(h.x + 2.0, h.y, 1.7)], [h.clone().add(V(0, -0.05, -0.1))], ease.sine, 40, 36); hand(t, 0.025); });
 // Zimmer: Wecker → Aufstehen → Blick aus dem Fenster
 const RY = ROOMY;
 shot(T.bed, T.bed + 1.4, (lt, t, d) => camSpline(lt, d, [V(-0.62, RY + 0.9, 15.0), V(-0.7, RY + 0.85, 15.15)], [V(-0.9, RY + 0.73, 15.55)], ease.sine, 32, 26));
 shot(T.bed + 1.4, T.komisch + 0.2, (lt, t, d) => camSpline(lt, d, [V(2.9, RY + 2.1, 11.6), V(2.6, RY + 1.9, 11.9)], [V(-1.6, RY + 1.1, 13.4), V(-1.4, RY + 1.3, 12.2)], ease.sine, 54, 50));
-shot(T.komisch + 0.2, T.leer, (lt, t, d) => { const h = HP(); camSpline(lt, d, [h.clone().add(V(0.55, 0.22, 1.35)), h.clone().add(V(0.42, 0.15, 1.05))], [V(-1.6, 12.0, 0), V(-2.5, 10, -12)], ease.sine, 52, 46); });
+shot(T.komisch + 0.2, T.leer, (lt, t, d) => { const h = HP(); camSpline(lt, d, [h.clone().add(V(0.8, 0.25, 1.9)), h.clone().add(V(0.6, 0.18, 1.5))], [V(-1.6, 12.0, 0), V(-2.5, 10, -12)], ease.sine, 52, 46); });
 // Leere Stadt
 const EL = T.leer + 2.2;
 shot(T.leer, EL, (lt, t, d) => camSpline(lt, d, [V(-40, 34, 3), V(-12, 18, 0.5)], [V(30, 2, 0), V(40, 0, 0)], ease.out, 56, 52), [10, 0, 50]);
-shot(EL, T.hallo, (lt, t, d) => { const h = HP(); camSpline(lt, d, [V(h.x + 4.2, 0.6, 1.9), V(h.x + 3.6, 0.7, 1.6)], [h.clone().add(V(0, -0.4, 0))], ease.lin, 50, 48); });
+shot(EL, T.hallo, (lt, t, d) => { const h = HP(); camSpline(lt, d, [V(h.x + 4.4, 1.05, 2.0), V(h.x + 3.8, 1.1, 1.7)], [h.clone().add(V(0, -0.45, 0))], ease.lin, 50, 48); });
 // „Hallo?!“ – symmetrische Totale, dann nah
 shot(T.hallo, T.wo, (lt, t, d) => camSpline(lt, d, [V(4, 7.5, 0.6), V(8, 5.5, 0.6)], [V(40, 2, 0.6)], ease.out, 52, 50), [26, 0, 30]);
-shot(T.wo, T.news, (lt, t, d) => { const h = HP(); camSpline(lt, d, [h.clone().add(V(1.2, 0.05, -0.7)), h.clone().add(V(0.95, 0.02, -0.5))], [h.clone()], ease.sine, 40, 38); });
+shot(T.wo, T.news, (lt, t, d) => { const h = HP(); camSpline(lt, d, [h.clone().add(V(2.0, 0.05, -1.2)), h.clone().add(V(1.6, 0.02, -0.85))], [h.clone()], ease.sine, 40, 38); });
 // Eilmeldung auf den Riesenbildschirmen
 const N2 = T.news + 1.6;
 shot(T.news, N2, (lt, t, d) => { const h = HP(); camSpline(lt, d, [V(h.x - 2.4, 0.9, h.z - 3.2), V(h.x - 2.0, 1.0, h.z - 2.6)], [V(46, 10, 10), V(47, 12.5, 10)], ease.out, 58, 54); }, [44, 2, 30]);
 shot(N2, T.ich, (lt, t, d) => camSpline(lt, d, [V(58, 2.2, -2.5), V(64, 3.2, -3)], [V(140, 14, 2), V(150, 16, 0)], ease.sine, 46, 42), [70, 0, 60]);
-shot(T.ich, T.face, (lt, t, d) => { const h = HP(); camSpline(lt, d, [h.clone().add(V(0.85, -0.05, 1.15)), h.clone().add(V(0.55, -0.05, 0.75))], [h.clone().add(V(0, 0.02, 0))], ease.out, 40, 34); });
+shot(T.ich, T.face, (lt, t, d) => { const h = HP(); camSpline(lt, d, [h.clone().add(V(1.4, -0.05, 1.9)), h.clone().add(V(0.95, -0.05, 1.3))], [h.clone().add(V(0, 0.02, 0))], ease.out, 40, 34); });
 // Gesicht überall: Plakatwand, dann Handy
 const F2 = T.face + 1.6;
 shot(T.face, F2, (lt, t, d) => camSpline(lt, d, [V(39, 1.9, 7.4), V(52, 2.1, 7.6)], [V(43, 2.3, 10.4), V(56, 2.4, 10.4)], ease.lin, 44, 44), [48, 8, 20]);
-shot(F2, T.handy + 0.6, (lt, t, d) => { const h = HP(), f = fwd(HERO.g.rotation.y); camSpline(lt, d, [h.clone().addScaledVector(f, 1.0).add(V(0, -0.35, 0)), h.clone().addScaledVector(f, 0.8).add(V(0, -0.3, 0))], [h.clone().add(V(0, -0.05, 0))], ease.sine, 42, 38); });
-shot(T.handy + 0.6, T.tuff, (lt, t, d) => { const h = HP(); camSpline(lt, d, [h.clone().add(V(1.4, -0.1, -0.25)), h.clone().add(V(1.0, -0.08, -0.15))], [h.clone().add(V(0, -0.05, 0))], ease.sine, 40, 36); });
+shot(F2, T.handy + 0.6, (lt, t, d) => { const h = HP(), f = fwd(HERO.g.rotation.y); camSpline(lt, d, [h.clone().addScaledVector(f, 1.7).add(V(0, -0.3, 0)), h.clone().addScaledVector(f, 1.4).add(V(0, -0.25, 0))], [h.clone().add(V(0, -0.05, 0))], ease.sine, 42, 38); });
+shot(T.handy + 0.6, T.tuff, (lt, t, d) => { const h = HP(); camSpline(lt, d, [h.clone().add(V(2.3, -0.1, -0.4)), h.clone().add(V(1.7, -0.08, -0.25))], [h.clone().add(V(0, -0.05, 0))], ease.sine, 40, 36); });
 // „lowkey tuff“: Held schlendert, Froschperspektive
 shot(T.tuff, T.da, (lt, t, d) => { const h = HP(); camSpline(lt, d, [V(h.x + 3.6, 0.35, -1.6), V(h.x + 3.0, 0.4, -1.4)], [h.clone().add(V(0, -0.25, 0))], ease.lin, 46, 44); }, [50, 0, 24]);
 // „DA IST ER!“: über die Schulter der Frau
-shot(T.da, T.chase, (lt, t, d) => camSpline(lt, d, [V(19.5, 1.9, 1.55), V(19.9, 1.85, 1.5)], [V(52, 1.1, -0.4)], ease.out, 40, 32), [36, 0, 30]);
+shot(T.da, T.chase, (lt, t, d) => camSpline(lt, d, [V(17.6, 2.7, 2.3), V(18.2, 2.55, 2.1)], [V(52, 1.1, -0.4)], ease.out, 40, 32), [36, 0, 30]);
 // Jagd
 const C2 = T.selfies - 0.2, C3 = T.heli - 0.3;
 shot(T.chase, C2, (lt, t, d) => { const h = HP(); camSpline(lt, d, [V(h.x + 5.5, 1.3, 1.8), V(h.x + 4.6, 1.2, 1.4)], [V(h.x - 3, 1.3, 0.3)], ease.lin, 50, 46); hand(t, 0.05); });
@@ -119,7 +119,7 @@ shot(C2, C3, (lt, t, d) => { const w = WOMEN[0].g.position; camSpline(lt, d, [V(
 shot(C3, T.geb, (lt, t, d) => { const h = HP(); camSpline(lt, d, [V(h.x + 7, 0.5, -3.2), V(h.x + 5.5, 0.6, -2.8)], [V(h.x - 6, 13, 3), V(h.x - 3, 9, 2)], ease.sine, 60, 56); hand(t, 0.05); });
 // Hotel-Lobby: rein, Tür zu, abschließen, Frauen an der Scheibe
 shot(T.geb, T.tuer + 0.1, (lt, t, d) => camSpline(lt, d, [V(100.9, 1.6, -17.8), V(100.8, 1.55, -17.2)], [V(100, 1.3, -10.6)], ease.sine, 54, 52), [100, -8, 22]);
-shot(T.tuer + 0.1, T.ab + 0.55, (lt, t, d) => camSpline(lt, d, [V(101.1, 1.45, -12.0), V(100.9, 1.42, -11.8)], [V(100.0, 1.35, -10.6)], ease.sine, 44, 40), [100, -8, 22]);
+shot(T.tuer + 0.1, T.ab + 0.55, (lt, t, d) => camSpline(lt, d, [V(101.1, 1.5, -12.6), V(100.95, 1.47, -12.3)], [V(100.4, 1.35, -10.6)], ease.sine, 44, 40), [100, -8, 22]);
 shot(T.ab + 0.55, T.plan, (lt, t, d) => { camSpline(lt, d, [V(100.3, 1.6, -16.6), V(100.3, 1.55, -15.9)], [V(100.2, 1.5, -10)], ease.sine, 56, 52); if (lt < 0.4) shakeCam(t, 0.02); }, [100, -8, 22]);
 // Verkleidung
 const PK = T.keiner;
@@ -127,8 +127,8 @@ shot(T.plan, PK, (lt, t, d) => { const h = HP(); camSpline(lt, d, [h.clone().add
 shot(PK, T.hey, (lt, t, d) => { const h = HP(); camSpline(lt, d, [V(h.x, 1.5, h.z + 5.5), V(h.x + 0.3, 1.45, h.z + 5.0)], [h.clone().add(V(0, -0.5, 0))], ease.lin, 46, 44); }, [134, -6, 24]);
 // „Hey … bist du nicht …?!“
 const HY = T.hey + 1.0;
-shot(T.hey, HY, (lt, t, d) => { const w = headPos(WOMEN[0]); camSpline(lt, d, [w.clone().add(V(-0.9, 0.0, -0.75)), w.clone().add(V(-0.75, 0.0, -0.6))], [w.clone()], ease.sine, 38, 36); }, [136, -6, 20]);
-shot(HY, T.nein, (lt, t, d) => { const h = HP(); camSpline(lt, d, [h.clone().add(V(0.95, 0.02, 0.85)), h.clone().add(V(0.75, 0.0, 0.62))], [h.clone()], ease.out, 38, 34); }, [136, -6, 20]);
+shot(T.hey, HY, (lt, t, d) => { const w = headPos(WOMEN[0]), h = HP(); const dir = h.clone().sub(w).setY(0).normalize(), sd = V(-dir.z, 0, dir.x); camSpline(lt, d, [h.clone().addScaledVector(dir, 0.9).addScaledVector(sd, 0.55).add(V(0, 0.12, 0)), h.clone().addScaledVector(dir, 0.7).addScaledVector(sd, 0.5).add(V(0, 0.1, 0))], [w.clone()], ease.sine, 40, 36); }, [136, -6, 20]);
+shot(HY, T.nein, (lt, t, d) => { const h = HP(); camSpline(lt, d, [h.clone().add(V(1.5, 0.05, -1.5)), h.clone().add(V(1.15, 0.02, -1.15))], [h.clone()], ease.out, 38, 34); }, [136, -6, 20]);
 // „NEIN!“ – Flucht, Hut fliegt
 shot(T.nein, T.vers, (lt, t, d) => { const h = HP(); camSpline(lt, d, [V(h.x + 6, 2.4, h.z + 6.5), V(h.x + 4.5, 2.0, h.z + 5)], [V(h.x - 3, 1.0, h.z)], ease.out, 54, 50); if (lt < 0.3) shakeCam(t, 0.04); }, [140, -4, 26]);
 // Versteck
@@ -136,8 +136,8 @@ const VY = -200; const V2 = T.vers + 2.4;
 shot(T.vers, V2, (lt, t, d) => camSpline(lt, d, [V(1.2, VY + 1.9, 1.25), V(0.9, VY + 1.7, 1.0)], [V(-0.6, VY + 1.0, -0.4)], ease.sine, 54, 46), [0, 0, 8]);
 shot(V2, T.frage, (lt, t, d) => { const h = HP(); camSpline(lt, d, [V(1.7, VY + 1.3, 1.0), V(1.3, VY + 1.5, 1.2)], [V(0.9, VY + 1.0, -1.4), h.clone()], ease.io, 46, 40); }, [0, 0, 8]);
 const QW = T.frage + 4.6;
-shot(T.frage, QW, (lt, t, d) => { const h = HP(); camSpline(lt, d, [h.clone().add(fwd(0.45).multiplyScalar(1.05)).add(V(0, -0.02, 0)), h.clone().add(fwd(0.45).multiplyScalar(0.8))], [h.clone().add(V(0, -0.03, 0))], ease.sine, 38, 34); hand(t, 0.004); }, [0, 0, 8]);
-shot(QW, DURATION + 1, (lt, t, d) => { const h = HP(); camSpline(lt, d, [h.clone().add(fwd(0.45).multiplyScalar(1.4)).add(V(0.2, 0.1, 0)), h.clone().add(fwd(0.45).multiplyScalar(1.7)).add(V(0.35, 0.2, 0))], [h.clone().add(V(0, -0.2, 0))], ease.sine, 44, 48); hand(t, 0.004); }, [0, 0, 8]);
+shot(T.frage, QW, (lt, t, d) => { const h = HP(); camSpline(lt, d, [h.clone().add(fwd(0.45).multiplyScalar(1.7)).add(V(0, -0.02, 0)), h.clone().add(fwd(0.45).multiplyScalar(1.35))], [h.clone().add(V(0, -0.03, 0))], ease.sine, 38, 34); hand(t, 0.004); }, [0, 0, 8]);
+shot(QW, DURATION + 1, (lt, t, d) => { const h = HP(); camSpline(lt, d, [h.clone().add(fwd(0.45).multiplyScalar(1.45)).add(V(0.15, 0.1, 0)), h.clone().add(fwd(0.45).multiplyScalar(1.6)).add(V(0.3, 0.2, 0))], [h.clone().add(V(0, -0.2, 0))], ease.sine, 44, 48); hand(t, 0.004); }, [0, 0, 8]);
 // ---------- Rendern ----------
 function renderAt(t) {
   t = clamp(t, 0, DURATION - 1e-3);
@@ -145,7 +145,7 @@ function renderAt(t) {
   const g = grade.uniforms; g.rgb.value = 0; g.tear.value = 0; g.time.value = t; g.flash.value = 0; g.sat.value = 1.06; g.warm.value = 0.06; g.dark.value = 0; g.heat.value = 0; g.vig.value = 0.35; g.grain.value = 0.01;
   const inHide = t >= T.vers; const inRoom = t >= T.bed && t < T.leer;
   // Welt-Zustand
-  const morning = t >= T.bed && t < T.news; updateLights(t, t >= T.bed && t < T.da); updatePapers(t, t >= T.leer && t < T.news);
+  updateFun(t); const morning = t >= T.bed && t < T.news; updateLights(t, t >= T.bed && t < T.da); updatePapers(t, t >= T.leer && t < T.news);
   screensOn(t, t < T.bed ? -10 : T.news + 0.15); POSTERS.forEach((p) => (p.visible = t < T.bed || t >= T.face)); BUSAD.visible = t < T.bed || t >= T.face;
   drawClock(Math.sin(t * 9) > -0.2);
   const heliOn = t < T.bed || (t >= T.chase && t < T.plan) || (t >= T.nein && t < T.vers); HELI.visible = heliOn;

@@ -15,28 +15,28 @@ function rbByName(a, n) { let r = null; a.root.traverse((o) => { if (o.name === 
 function attachPhone(a, ph, side = "Right") { a.root.updateMatrixWorld(true); const h = a.bones[side + "Hand"]; const hp = wpos(h), mid = wpos(a.bones[side + "HandMiddle1"]), ix = wpos(a.bones[side + "HandIndex1"]), pk = wpos(a.bones[side + "HandPinky1"]);
   const dir = mid.clone().sub(hp).normalize(); let nrm = ix.clone().sub(pk).cross(dir).normalize(); if (side === "Left") nrm.negate(); nrm.multiplyScalar(PHONE_FLIP);
   const x = dir.clone().cross(nrm).normalize(); const m = new THREE.Matrix4().makeBasis(x, dir, nrm); const rq = new THREE.Quaternion().setFromRotationMatrix(m);
-  const off = dir.clone().multiplyScalar(0.075).add(nrm.clone().multiplyScalar(0.022)); const g = attach(h, ph, off); ph.quaternion.copy(rq); return g; }
+  const off = dir.clone().multiplyScalar(0.11).add(nrm.clone().multiplyScalar(0.14)); const g = attach(h, ph, off); ph.quaternion.copy(rq); return g; }
 const PHONE_FLIP = 1;
-// ---------- Held (Rocketbox, moderner Look: Jacke, Jeans, Sneaker) ----------
+// ---------- Held (Klötzchen: blauer Hoodie mit Blitz, Jeans, Sneaker) ----------
 const HERO = actor(G_HERO, CL_H); CITY.add(HERO.g); HERO.root.updateMatrixWorld(true);
-const SHADES = new THREE.Group(); { const lm = new THREE.MeshPhysicalMaterial({ color: "#0b0b0d", roughness: 0.05, metalness: 0.8 }); for (const x of [-0.034, 0.034]) { const l = box(0.056, 0.036, 0.008, lm, 0.006); l.position.x = x; SHADES.add(l); } const br = box(0.03, 0.006, 0.006, M("#111")); SHADES.add(br); const fr = box(0.15, 0.008, 0.008, M("#111")); fr.position.y = 0.016; SHADES.add(fr);
-  for (const x of [-0.075, 0.075]) { const arm = box(0.006, 0.006, 0.11, M("#111")); arm.position.set(x, 0.012, -0.055); SHADES.add(arm); } }
-const BEARD = new THREE.Group(); { const hm = M("#3a2516", { roughness: 0.95 }); const mu = new THREE.Mesh(new THREE.SphereGeometry(0.05, 16, 10), hm); mu.scale.set(1.05, 0.28, 0.4); BEARD.add(mu);
-  const ch = new THREE.Mesh(new THREE.SphereGeometry(0.06, 16, 12), hm); ch.scale.set(1.05, 0.9, 0.55); ch.position.set(0, -0.06, -0.012); BEARD.add(ch); }
-const HAT = new THREE.Group(); { const cm = M("#c8282e", { roughness: 0.8 }); const cr = new THREE.Mesh(new THREE.SphereGeometry(0.105, 24, 14, 0, Math.PI * 2, 0, Math.PI / 2), cm); cr.scale.set(1, 0.75, 1.08); HAT.add(cr);
-  const br = new THREE.Mesh(new THREE.CylinderGeometry(0.09, 0.09, 0.008, 24, 1, false, -Math.PI / 2, Math.PI), cm); br.scale.set(1, 1, 0.95); br.position.set(0, 0.004, 0.08); HAT.add(br); }
+// Verkleidung als Klötzchen (Einheiten des Kopfes: Würfel 0.86, Mitte = 0)
+const HC = HERO.root.getObjectByName("headC");
+const SHADES = new THREE.Group(); { const dm = M("#050507", { roughness: 0.08, metalness: 0.7 }); const l = box(0.8, 0.17, 0.05, dm, 0.02); l.position.set(0, 0.07, 0.47); SHADES.add(l); for (const s of [-1, 1]) { const arm = box(0.05, 0.05, 0.5, M("#050507"), 0.01); arm.position.set(s * 0.43, 0.09, 0.22); SHADES.add(arm); } }
+const BEARD = new THREE.Group(); { const hm = M("#3a2214", { roughness: 0.9 }); const b1 = box(0.8, 0.32, 0.12, hm, 0.05); b1.position.set(0, -0.27, 0.45); BEARD.add(b1); const m1 = box(0.44, 0.09, 0.06, hm, 0.02); m1.position.set(0, -0.12, 0.47); BEARD.add(m1); for (const s of [-1, 1]) { const sb = box(0.08, 0.4, 0.4, hm, 0.02); sb.position.set(s * 0.44, -0.12, 0.2); BEARD.add(sb); } }
+const HAT = new THREE.Group(); { const cm = M("#c8282e", { roughness: 0.75 }); const c1 = box(0.96, 0.26, 0.96, cm, 0.06); c1.position.set(0, 0.54, 0); HAT.add(c1); const c2 = box(0.72, 0.06, 0.42, cm, 0.02); c2.position.set(0, 0.44, 0.6); HAT.add(c2); const c3 = box(0.98, 0.06, 0.98, M("#f4f2ee"), 0.02); c3.position.set(0, 0.42, 0); HAT.add(c3); }
+HC.add(SHADES, BEARD, HAT);
 const PHONE = new THREE.Group(); { const b = box(0.075, 0.155, 0.009, M("#111216", { metalness: 0.6, roughness: 0.3 }), 0.008); PHONE.add(b); const s = new THREE.Mesh(new THREE.PlaneGeometry(0.068, 0.145), new THREE.MeshBasicMaterial({ color: new THREE.Color("#9fd0ff").multiplyScalar(1.3), toneMapped: false })); s.position.z = 0.0055; PHONE.add(s); PHONE.userData.screen = s; }
-{ const hd = HERO.bones.Head, hp = wpos(hd); const eyes = wpos(rbByName(HERO, "Bip01_LEye")).add(wpos(rbByName(HERO, "Bip01_REye"))).multiplyScalar(0.5); const lip = wpos(rbByName(HERO, "Bip01_MUpperLip"));
-  attach(hd, SHADES, eyes.clone().sub(hp).add(V(0, 0.004, 0.035))); attach(hd, BEARD, lip.clone().sub(hp).add(V(0, -0.006, 0.012))); attach(hd, HAT, eyes.clone().sub(hp).add(V(0, 0.07, -0.03)), new THREE.Euler(-0.12, 0, 0)); }
+PHONE.scale.setScalar(1.9);
 attachPhone(HERO, PHONE);
-function heroLook(disguise, phone) { HAT.visible = !!disguise; BEARD.visible = !!disguise; SHADES.visible = !!disguise; PHONE.visible = !!phone; }
+const QUIFF = HERO.root.getObjectByName("quiffTop");
+function heroLook(disguise, phone) { if (QUIFF) QUIFF.visible = !disguise; HAT.visible = !!disguise; BEARD.visible = !!disguise; SHADES.visible = !!disguise; PHONE.visible = !!phone; }
 heroLook(false, false);
 const headPos = (a) => { const l = rbByName(a, "Bip01_LEye"), r = rbByName(a, "Bip01_REye"); return l && r ? wpos(l).add(wpos(r)).multiplyScalar(0.5).add(V(0, -0.02, 0)) : a.bones.Head.getWorldPosition(new THREE.Vector3()).add(V(0, 0.08, 0)); };
-// ---------- Frauen: 13 verschiedene Rocketbox-Frauen (eigene Gesichter, Frisuren, moderne Outfits) ----------
+// ---------- Frauen: 13 verschiedene Klötzchen-Frauen (eigene Frisuren, Outfits, Accessoires, Körperformen) ----------
 const NWM = G_WOMEN.length; const WORDER = [0, 4, 11, 2, 7, 9, 1, 12, 5, 8, 3, 10, 6];
 function woman(k, m = WORDER[k % NWM]) { const a = actor(G_WOMEN[m], CL_WS[m], 0.95 + hash(k, 3) * 0.08); CITY.add(a.g); a.k = k; a.m = m; return a; }
 const WOMEN = Array.from({ length: 34 }, (_, k) => woman(k));
-const WPHONES = WOMEN.map((w, k) => { const p = PHONE.clone(); p.visible = k % 3 === 0; attachPhone(w, p); return p; });
+const WPHONES = WOMEN.map((w, k) => { const p = PHONE.clone(); p.scale.setScalar(1.9); p.visible = k % 3 === 0; attachPhone(w, p); return p; });
 // ---------- Porträt + Sprite-Atlas (in den Haupt-Canvas gerendert, dann kopiert) ----------
 function snapCanvas(scene, cam, w, h, bg) { renderer.setRenderTarget(null); renderer.setScissorTest(true); renderer.setViewport(0, 0, w, h); renderer.setScissor(0, 0, w, h); const ob = scene.background; scene.background = bg ? new THREE.Color(bg) : ob;
   renderer.render(scene, cam); scene.background = ob; renderer.setScissorTest(false); renderer.setViewport(0, 0, W, H); const c = document.createElement("canvas"); c.width = w; c.height = h; c.getContext("2d").drawImage(renderer.domElement, 0, renderer.domElement.height - h, w, h, 0, 0, w, h); return c; }
