@@ -9,7 +9,7 @@
     #w3 { color: #ff4a3a; }
   </style>
   <div id="root" data-composition-id="title" data-width="1080" data-height="1920">
-    <div id="box" class="clip" data-start="0" data-duration="2.69" data-track-index="0">
+    <div id="box" class="clip" data-start="0" data-duration="3.2" data-track-index="0">
       <div id="pov">POV:</div>
       <div id="main"><span id="w0" class="w">Dein</span> <span id="w1" class="w">Flugzeug</span> <span id="w2" class="w">stürzt</span> <span id="w3" class="w">ab</span></div>
     </div>
@@ -23,7 +23,7 @@
     tl.fromTo("#w3", { scale: 2.4, opacity: 0, y: -40 }, { scale: 1, opacity: 1, y: 0, duration: 0.18, ease: "back.out(2.4)" }, 1.01);
     tl.to("#box", { x: 10, duration: 0.05, yoyo: true, repeat: 7, ease: "none" }, 1.05);
     tl.to("#w3", { y: 26, rotation: 8, duration: 0.5, ease: "power2.in" }, 1.2);
-    tl.to("#box", { opacity: 0, y: -60, duration: 0.3 }, 2.39);
+    tl.to("#box", { opacity: 0, y: -60, duration: 0.3 }, 2.90);
     window.__timelines["title"] = tl;
   </script>
 </template>

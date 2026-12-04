@@ -18,6 +18,11 @@ SFX = {
   "heartbeat": ("tense slow heartbeat thump", 4.0),
   "fire": ("roaring fire flames burning on an airplane engine, crackling", 4.0),
   "click": ("pilot pressing a cockpit button switch, click", 0.6),
+  "waterin": ("water rushing and gushing into an airplane cockpit through cracks, flooding, bubbling, metal creaking", 6.0),
+  "gpws": ("rapid electronic warning beeps in an airplane cockpit, ground proximity alert tones, no voice", 4.0),
+  "creak": ("airplane fuselage metal groaning and creaking under stress", 3.0),
+  "breath": ("man breathing heavily and nervously, close to microphone", 4.0),
+  "drip": ("water dripping in a quiet metal room, single drops", 4.0),
   "cheer": ("relieved people clapping and cheering outdoors", 3.0),
 }
 for name, (txt, d) in SFX.items():

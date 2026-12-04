@@ -11,16 +11,18 @@ def loop(i, f, s, e, v, fi="0.4", fo="0.6"):
         x += d - 0.25; k += 1
     return out
 one = lambda i, f, s, v, d=3.0: (i, f, s, d, v, "")
-SFX = loop("ck", "cockpit", 0, T["aufprall"], 0.07, "0.3", "0.1") + loop("wi", "wind", T["faellt"], T["aufprall"], 0.06, "0.6", "0.1") + \
-  loop("wa", "water", T["stille"] + 0.3, E, 0.05, "1.0", "1.0") + loop("fi", "fire", T["knall"] + 0.2, T["hebel"] + 0.9, 0.05, "0.2", "0.3") + [
-  one("sw", "swoosh", 0.05, 0.06, 1.0), one("rb0", "rumble", 0.0, 0.06, 2.0),
-  one("bo", "boom", T["knall"], 0.12), one("rb", "rumble", T["zittert"] - 0.1, 0.09, 2.5), one("al", "alarm", T["zittert"] + 0.2, 0.06, 2.6),
-  one("lv", "lever", T["hebel"] + 0.5, 0.1, 1.0), one("sd", "spooldown", T["faellt"] - 0.1, 0.09, 2.5),
-  one("al2", "alarm", T["hoehe"], 0.05, 2.0), one("cl", "click", T["mayday"] - 0.1, 0.08, 0.5), one("ra", "radio", T["mayday"] - 0.05, 0.05, 1.0),
-  one("ra2", "radio", T["tower"] - 0.08, 0.06, 1.0), one("cl2", "click", T["mikro"] - 0.2, 0.08, 0.5), one("ch", "chime", T["mikro"] - 0.05, 0.07, 1.5),
-  one("ma", "masks", T["fest"] + 0.05, 0.07, 1.5), one("sc", "screams", T["schreien"] - 0.1, 0.06, 2.5), one("al3", "alarm", T["m300"], 0.05, 2.5),
-  one("hb", "heartbeat", T["nase"] - 0.1, 0.12, 2.3), one("sp", "splash", T["aufprall"], 0.13, 2.5), one("rb2", "rumble", T["aufprall"], 0.08, 1.5),
-  one("ch2", "cheer", T["alle"] + 0.2, 0.05, 2.8), one("si", "sirens", T["frage"] - 1.0, 0.04, 6.0)]
+SFX = loop("ck", "cockpit", 0, T["aufprall"], 0.09, "0.3", "0.1") + loop("wi", "wind", T["faellt"], T["aufprall"], 0.09, "0.6", "0.1") + \
+  loop("wa", "water", T["um"], E, 0.06, "1.0", "1.0") + loop("fi", "fire", T["knall"] + 0.2, T["hebel"] + 0.9, 0.07, "0.2", "0.3") + [
+  one("sw", "swoosh", 0.05, 0.08, 1.0), one("rb0", "rumble", 0.0, 0.08, 2.5), one("wi0", "wind", 0.0, 0.08, 2.5),
+  one("bo", "boom", T["knall"], 0.16), one("rb", "rumble", T["knall"] + 0.3, 0.12, 4.0), one("cr", "creak", T["zittert"] + 0.4, 0.1), one("al", "alarm", T["zittert"], 0.09, 4.0),
+  one("lv", "lever", T["hebel"] + 0.5, 0.14, 1.5), one("sd", "spooldown", T["faellt"] - 0.2, 0.13, 3.0), one("br", "breath", T["faellt"] + 0.6, 0.09, 4.0),
+  one("al2", "alarm", T["hoehe"], 0.08, 4.0), one("cr2", "creak", T["schub"] + 0.5, 0.08), one("cl", "click", T["mayday"] - 0.1, 0.1, 0.5), one("ra", "radio", T["mayday"], 0.09, 1.0), one("ra2", "radio", T["mayday"] + 1.2, 0.07, 1.0),
+  one("cl2", "click", T["mikro"] - 0.2, 0.1, 0.5), one("ch", "chime", T["mikro"] - 0.05, 0.1, 1.5),
+  one("ma", "masks", T["fest"] + 0.05, 0.1, 1.5), one("sc", "screams", T["fest"] + 0.3, 0.08, 4.0), one("sc2", "screams", T["schreien"] + 0.4, 0.08, 4.0),
+  one("gp", "gpws", T["m300"], 0.08, 4.0), one("al3", "alarm", T["m300"] + 1.0, 0.06, 2.6),
+  one("hb", "heartbeat", T["nase"] - 0.1, 0.16, 3.3), one("br2", "breath", T["nase"], 0.1, 3.2), one("sp", "splash", T["aufprall"], 0.18, 4.0), one("rb2", "rumble", T["aufprall"], 0.12, 2.0),
+  one("wi1", "waterin", T["wasser"] - 0.3, 0.14, 6.0), one("cr3", "creak", T["wasser"] + 0.8, 0.1), one("dr", "drip", T["stille"] + 0.2, 0.1, 4.0),
+  one("ch2", "cheer", T["alle"] + 0.2, 0.08, 3.0), one("si", "sirens", T["frage"] - 1.5, 0.06, 5.0)]
 SFX = [x for x in SFX if os.path.exists(f"assets/sfx/{x[1]}.mp3")]
 comp = lambda i, src, s, d, tr, z, kind="graphics": f'      <div id="{i}" data-composition-id="{i}" data-composition-src="compositions/{src}.html" data-start="{s:.2f}" data-duration="{d:.2f}" data-track-index="{tr}" data-track-kind="{kind}" data-width="1080" data-height="1920" style="z-index:{z}"></div>'
 hookd = float(__import__("re").search(r'data-duration="([\d.]+)"', open("compositions/title.html").read()).group(1))

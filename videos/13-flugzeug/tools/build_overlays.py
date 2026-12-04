@@ -3,12 +3,12 @@
 import json, re, html
 D = json.load(open("tools/_timing.json")); SEG = D["seg"]
 S = json.load(open("skript.json"))
-NAMES = {"C": "CO-PILOTIN", "P": "📻 DU", "T": "📡 TOWER"}
-NCOL = {"C": "#ff9ec0", "P": "#ffd75a", "T": "#b9d47a"}
+NAMES = {"D": "💭 DU"}
+NCOL = {"D": "#ffd75a"}
 for k, ws in enumerate(SEG):
     disp = S[k]["text"].split(); SEG[k] = [(disp[j], a, b) for (_, a, b, j) in ws]
 items = []
-for k in range(1, len(SEG)):
+for k in range(len(SEG)):
     ws = SEG[k]; who = S[k]["who"]; cur = []
     for j, w in enumerate(ws):
         cur.append(w); nxt = ws[j + 1] if j + 1 < len(ws) else None

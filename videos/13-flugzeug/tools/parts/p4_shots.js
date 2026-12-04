@@ -17,6 +17,9 @@ function comic(str, x, y, size, rot, a, col = "#f2c94a") { if (a <= 0) return; c
 function boomBurst(x, y, s, u) { if (u <= 0 || u >= 1) return; const a = 1 - u; for (let k = 0; k < 12; k++) { const an = k / 12 * 6.283 + hash(k, 1, 7), r = (60 + 380 * eout(u)) * s; ell(x + Math.cos(an) * r, y + Math.sin(an) * r, (70 + 60 * u) * s, (60 + 50 * u) * s, k % 3 === 0 ? "#f6e27a" : k % 3 === 1 ? "#f2a33a" : "#e8553a", { lw: 5, alpha: a }); } ell(x, y, 160 * s * (1 + u), 150 * s * (1 + u), "#fff6d8", { lw: 0, alpha: a * a }); }
 const BASE = { bank: 0, pitch: 0, mode: "cruise", alt: 10000 };
 const co = (o) => o; // Lesbarkeit
+function flood(level, t) { screen(); if (level <= 0) return; const y0 = H - level * H; ctx.save(); ctx.globalAlpha = 0.72; const p = [[0, H]]; for (let x = 0; x <= W; x += 40) p.push([x, y0 + Math.sin(x * 0.012 + t * 4) * 18 + Math.sin(x * 0.03 - t * 6) * 8]); p.push([W, H]); shape(p, "#4f86a8", { lw: 6, stroke: "#d6e6ef" }); ctx.restore();
+  for (let i = 0; i < 4; i++) { const x = 120 + i * 260 + Math.sin(t * 3 + i) * 20, top = 1000 + (i % 2) * 120; ctx.save(); ctx.globalAlpha = 0.6; tube([[x, top], [x + 10, (y0 + top) / 2], [x - 10, y0]], 30 + i * 6, 40, "#8fc0da", { lw: 4, stroke: "#d6e6ef" }); ctx.restore(); }
+  for (let i = 0; i < 18; i++) { const x = (i * 97 + t * 40) % W, y = y0 + 40 + ((i * 131 - t * 260) % 400 + 400) % 400; ell(x, y, 10, 10, null, { lw: 3, stroke: "#d6e6ef" }); } }
 // ---------- 0: Titel – Flugzeug stürzt durch die Wolken ----------
 S(0, T.t1, (t, lt) => {
   setCam(80, -60, 0.55, 0, 1.4, 1); applyCam();
@@ -66,7 +69,7 @@ S(T.zittert, T.brennt, (t, lt) => {
 // ---------- 7: Copilotin – Triebwerk zwei brennt ----------
 S(T.brennt, T.hebel, (t, lt) => {
   camFace(600, -1150, 1.25, 760, 0, 1.6, 2); applyCam();
-  cockpit({ ...BASE, alarm: true, fire2: true, co: { x: 600, y: -300, s: 1.6, turn: -0.35, smile: -0.8, teeth: 1, eyeS: 1.35, pupil: 0.6, browUp: 1, sweat: 1, look: [-0.5, 0], armL: { a: -2.0, b: -0.2, h: "point" } } });
+  cockpit({ ...BASE, alarm: true, fire2: true, co: { x: 600, y: -300, s: 1.6, turn: -0.35, mo: 0.6 + 0.2 * Math.sin(t * 14), smile: -0.8, teeth: 1, eyeS: 1.35, pupil: 0.6, browUp: 1, sweat: 1, look: [-0.5, 0], armL: { a: -2.0, b: -0.2, h: "point" } } });
   RED = 0.3 * (Math.floor(t * 4) % 2 ? 1 : 0.2);
 }, { whip: 1 });
 // ---------- 8: Feuerhebel ziehen (POV) ----------
@@ -99,7 +102,7 @@ S(T.faellt, T.hoehe, (t, lt) => {
 S(T.hoehe, T.schub, (t, lt) => {
   cockCam({ x: 220, y: -900, z: 0.95, shake: 2.2, r: -0.03 });
   const alt = ALT(t);
-  cockpit({ ...BASE, pitch: -140, bank: -0.06, alt, alarm: true, fail1: true, off2: true, dead: 0, co: { smile: -0.7, teeth: 1, eyeS: 1.3, browUp: 1, sweat: 1, look: [-0.5, 0], armL: { a: -0.9, b: -1.4, h: "open" }, armR: { a: 0.9, b: 1.4, h: "open" } } });
+  cockpit({ ...BASE, pitch: -140, bank: -0.06, alt, alarm: true, fail1: true, off2: true, dead: 0, co: { mo: 0.5, smile: -0.7, teeth: 1, eyeS: 1.3, browUp: 1, sweat: 1, look: [-0.5, 0], armL: { a: -0.9, b: -1.4, h: "open" }, armR: { a: 0.9, b: 1.4, h: "open" } } });
   pilotHands({ bank: -0.06 });
   RED = 0.28 * (Math.floor(t * 4) % 2 ? 1 : 0.2);
 });
@@ -145,7 +148,7 @@ S(T.zeit, T.mikro, (t, lt) => {
   screen(); const x = lerp(1060, 760, grab), y = lerp(1760, 1280, grab); povArm(1, x, y, "fist", { sleeve: "#24304d" }); mic(x - 10, y - 40, 2.2, -0.3);
 });
 // ---------- 18: Kabine – der Kapitän spricht ----------
-S(T.mikro, T.fest, (t, lt) => { setCam(0, -520, 0.8 + lt * 0.04, 0, 1, 2); applyCam(); cabin({ mood: "up" }); }, { whip: 1 });
+S(T.mikro, T.fest, (t, lt) => { setCam(0, -520, 0.8 + lt * 0.04, 0, 1, 2); applyCam(); cabin({ mood: "up" }); screen(); comic("FESTHALTEN!", 540, 420, 120, -0.05, eout(ramp(lt, 0.6, 0.8)), "#ff5a4a"); }, { whip: 1 });
 S(T.fest, T.schreien, (t, lt) => { setCam(0, -520, 0.9, 0, 2.5, 2); applyCam(); cabin({ mood: "brace", masks: clamp(lt / 0.4) }); RED = 0.15; });
 // ---------- 19: Passagiere schreien ----------
 S(T.schreien, T.naeher, (t, lt) => { setCam(0, -560, 1.0 + lt * 0.05, 0.03 * Math.sin(t * 3), 3, 2); applyCam(); cabin({ mood: "panic", masks: 1 }); RED = 0.18 * (Math.floor(t * 4) % 2 ? 1 : 0.3); }, { whip: -1 });
@@ -190,13 +193,13 @@ S(T.aufprall, T.wasser, (t, lt) => {
 S(T.wasser, T.stille, (t, lt) => {
   cockCam({ x: 0, y: -1050, z: 0.9, shake: 3 * (1 - clamp(lt / 1.2)), r: 0.04 * Math.sin(t * 5) * (1 - clamp(lt / 1.2)) });
   cockpit({ ...BASE, mode: "water", pitch: 120, splash: 1 - clamp(lt / 0.9), drops: 1, alt: 0, fail1: true, off2: true, co: { look: [-0.2, 0.4], smile: -0.5, eyeS: 1.25, open: 1, hdy: 10 } });
-  pilotHands({});
+  pilotHands({}); flood(ramp(lt, 0.5, 2.4) * 0.14, t);
 }, { whip: 1 });
 // ---------- 24: Stille ----------
 S(T.stille, T.um, (t, lt) => {
   cockCam({ x: -100, y: -950, z: 0.85 + lt * 0.03 });
   cockpit({ ...BASE, mode: "water", pitch: 140, drops: 0.7, alt: 0, dead: 0.6, fail1: true, off2: true, co: { look: [0, 0.6], smile: -0.2, open: 0.6 } });
-  pilotHands({ poseL: "open", poseR: "open" });
+  pilotHands({ poseL: "open", poseR: "open" }); flood(0.14 + ramp(lt, 0, 2.6) * 0.06, t);
   screen(); ctx.fillStyle = "#0a1220"; ctx.globalAlpha = 0.35; ctx.fillRect(0, 0, W, H); ctx.globalAlpha = 1;
 });
 // ---------- 25: Du drehst dich um … alle leben ----------
