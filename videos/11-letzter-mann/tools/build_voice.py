@@ -44,6 +44,9 @@ for i, seg in enumerate(S):
     if g > 0:
         s_out = f"assets/voice/tmp/s{i:02d}.wav"; sil(g, s_out); parts.append(s_out); t += dur(s_out)
 open("assets/voice/tmp/list.txt", "w").write("".join(f"file '{os.path.basename(p)}'\n" for p in parts))
-subprocess.run(["ffmpeg", "-v", "error", "-y", "-f", "concat", "-safe", "0", "-i", "assets/voice/tmp/list.txt", "-c:a", "pcm_s16le", "assets/voice/voice.wav"], check=True)
+# „Sped-up“-Effekt (Wunsch des Creators): alle Stimmen leicht höher + schneller, Faktor SPEED (1.08 ≈ +1,3 Halbtöne, 8 % schneller)
+SPEED = 1.08
+subprocess.run(["ffmpeg", "-v", "error", "-y", "-f", "concat", "-safe", "0", "-i", "assets/voice/tmp/list.txt", "-af", f"asetrate=44100*{SPEED},aresample=44100", "-c:a", "pcm_s16le", "assets/voice/voice.wav"], check=True)
+for w in words: w["s"] = round(w["s"] / SPEED, 3); w["e"] = round(w["e"] / SPEED, 3)
 json.dump(words, open("assets/voice/words.json", "w"), ensure_ascii=False, indent=0)
 print("Summe", round(t, 3), "Datei", dur("assets/voice/voice.wav"), "Wörter", len(words))
