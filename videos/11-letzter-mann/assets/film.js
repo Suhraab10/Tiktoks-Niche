@@ -29,6 +29,9 @@ const pmrem = new THREE.PMREMGenerator(renderer); const ENV = pmrem.fromScene(ne
 const camera = new THREE.PerspectiveCamera(50, W / H, 0.1, 120000);
 const composer = new EffectComposer(renderer); composer.setPixelRatio(1); composer.setSize(W, H);
 const rpass = new RenderPass(new THREE.Scene(), camera); composer.addPass(rpass);
+// Schutz: NaN/extreme HDR-Werte (z. B. aus Haar-Geometrie) vor dem Bloom entfernen
+composer.addPass(new ShaderPass({ uniforms: { tDiffuse: { value: null } }, vertexShader: "varying vec2 vUv; void main(){ vUv=uv; gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.); }",
+  fragmentShader: "uniform sampler2D tDiffuse; varying vec2 vUv; void main(){ vec4 c=texture2D(tDiffuse,vUv); bool bad = !(c.r==c.r) || !(c.g==c.g) || !(c.b==c.b) || !(c.a==c.a) || c.r>1e4 || c.g>1e4 || c.b>1e4; gl_FragColor = bad ? vec4(0.,0.,0.,1.) : vec4(min(c.rgb, vec3(2.5)), 1.); }" }));
 const bloom = new UnrealBloomPass(new THREE.Vector2(W / 2, H / 2), 0.85, 0.55, 0.78); composer.addPass(bloom);
 const grade = new ShaderPass({ uniforms: { tDiffuse: { value: null }, vig: { value: 0.5 }, grain: { value: 0.012 }, time: { value: 0 }, rgb: { value: 0 }, tear: { value: 0 }, flash: { value: 0 }, flashCol: { value: new THREE.Color(1, 0.97, 0.9) }, sat: { value: 1 }, warm: { value: 0 }, dark: { value: 0 }, heat: { value: 0 } },
   vertexShader: "varying vec2 vUv; void main(){ vUv=uv; gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.); }",
@@ -69,57 +72,76 @@ function windowTex(seed, cols, rows, warmth = 0.6, lit = 0.45) {
     for (let y = 0; y < rows; y++) for (let x = 0; x < cols; x++) { if (r() > lit) { c.fillStyle = "#0d1020"; } else { const k = r(); c.fillStyle = k < warmth ? `hsl(${32 + r() * 18},90%,${55 + r() * 20}%)` : k < warmth + 0.25 ? `hsl(${190 + r() * 30},90%,${60 + r() * 20}%)` : `hsl(${290 + r() * 40},85%,${62 + r() * 15}%)`; }
       c.fillRect(x * cw + cw * 0.18, y * rh + rh * 0.2, cw * 0.64, rh * 0.55); } });
 }
-// ---------- Realistische 3D-Menschen (GLTF) mit Welt-Rotations-Retargeting ----------
-// Held: Ready-Player-Me-Avatar (Mund-Morphs), Frauen: Mixamo „Michelle“. Bewegungen: Mixamo X-Bot / Soldier.
+// ---------- Realistische 3D-Menschen mit Welt-Rotations-Retargeting ----------
+// Held + Frauen: Microsoft Rocketbox (MIT-Lizenz, FBX, 3ds-Max-Biped-Skelett). Bewegungen: Mixamo X-Bot (GLTF).
 import { GLTFLoader } from "./lib/addons/GLTFLoader.js";
+import { FBXLoader } from "./lib/addons/FBXLoader.js";
 import * as SkeletonUtils from "./lib/addons/SkeletonUtils.js";
 const gltfL = new GLTFLoader(); const loadG = (f) => new Promise((ok, no) => gltfL.load("assets/models/" + f, ok, undefined, no));
-const [G_HERO, G_WOMAN, G_SOLDIER, G_XBOT] = await Promise.all(["readyplayer.me.glb", "Michelle.glb", "Soldier.glb", "Xbot.glb"].map(loadG));
-const bname = (n) => n.replace(/^mixamorig:?/, "");
+// Texturen der FBX ignorieren (eigene Materialien unten)
+const FBXM = new THREE.LoadingManager(); FBXM.setURLModifier((u) => (/\.fbx$/i.test(u) ? u : "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAQAAAC1HAwCAAAAC0lEQVR42mNkYAAAAAYAAjCB0C8AAAAASUVORK5CYII="));
+const fbxL = new FBXLoader(FBXM); const TL = new THREE.TextureLoader();
+const tex = (u, srgb = true) => new Promise((ok) => TL.load(u, (t) => { if (srgb) t.colorSpace = THREE.SRGBColorSpace; t.anisotropy = 4; ok(t); }, undefined, () => ok(null)));
+async function loadRB(name, facial = false) {
+  const dir = "assets/models/rb/" + name + "/"; const g = await new Promise((ok, no) => fbxL.load(dir + name + (facial ? "_facial" : "") + ".fbx", ok, undefined, no));
+  g.scale.setScalar(0.01); const strip = []; g.traverse((o) => { if (o.isLight || o.isCamera) strip.push(o); }); strip.forEach((o) => o.parent.remove(o)); const mats = new Map();
+  for (const m of (() => { const a = []; g.traverse((o) => { if (o.isMesh) a.push(...(Array.isArray(o.material) ? o.material : [o.material])); }); return a; })()) mats.set(m.name, null);
+  for (const mn of mats.keys()) { const op = /opacity/.test(mn);
+    const [map, nrm] = await Promise.all([tex(dir + mn + "_color." + (op ? "png" : "jpg")), op ? null : tex(dir + mn + "_normal.jpg", false)]);
+    const m = new THREE.MeshStandardMaterial({ name: mn, map, normalMap: nrm, roughness: /head/.test(mn) ? 0.62 : 0.8, metalness: 0 });
+    if (nrm) m.normalScale.set(0.7, 0.7); if (op) { m.alphaTest = 0.4; m.side = THREE.DoubleSide; m.roughness = 0.7; }
+    mats.set(mn, m); }
+  g.traverse((o) => { if (o.isMesh) o.material = Array.isArray(o.material) ? o.material.map((m) => mats.get(m.name)) : mats.get(o.material.name); });
+  return { scene: g, animations: [] };
+}
+const WNAMES = ["Female_Adult_01", "Female_Adult_03", "Female_Adult_04", "Female_Adult_05", "Female_Adult_07", "Female_Adult_08", "Female_Adult_09", "Female_Adult_12", "Female_Adult_13", "Female_Adult_15", "Female_Adult_17", "Female_Party_01", "Female_Party_02"];
+const [G_XBOT, G_HERO, ...G_WOMEN] = await Promise.all([loadG("Xbot.glb"), loadRB("Male_Adult_17", true), ...WNAMES.map((n, k) => loadRB(n, k === 0))]);
+// Biped → Mixamo-Namen
+const RBMAP = { Bip01_Pelvis: "Hips", Bip01_Spine: "Spine", Bip01_Spine1: "Spine1", Bip01_Spine2: "Spine2", Bip01_Neck: "Neck", Bip01_Head: "Head" };
+for (const [s, S] of [["L", "Left"], ["R", "Right"]]) { Object.assign(RBMAP, { [`Bip01_${s}_Clavicle`]: S + "Shoulder", [`Bip01_${s}_UpperArm`]: S + "Arm", [`Bip01_${s}_Forearm`]: S + "ForeArm", [`Bip01_${s}_Hand`]: S + "Hand",
+  [`Bip01_${s}_Thigh`]: S + "UpLeg", [`Bip01_${s}_Calf`]: S + "Leg", [`Bip01_${s}_Foot`]: S + "Foot", [`Bip01_${s}_Toe0`]: S + "ToeBase" });
+  ["Thumb", "Index", "Middle", "Ring", "Pinky"].forEach((f, i) => { for (let j = 0; j < 3; j++) RBMAP[`Bip01_${s}_Finger${i}${j ? j : ""}`] = S + "Hand" + f + (j + 1); }); }
+const bname = (n) => RBMAP[n] || n.replace(/^mixamorig:?/, "");
 function bonesOf(root) { const out = []; root.traverse((o) => { if (o.isBone) out.push(o); }); return out; } // traverse = Eltern vor Kindern
-// Pose aus einem Clip zur Zeit t auf ein Objekt anwenden (nur Quaternionen)
-function applyClip(root, clip, t, skip = () => false) { const by = {}; for (const b of bonesOf(root)) by[bname(b.name)] = b;
-  for (const tr of clip.tracks) { const [node, prop] = tr.name.split("."); if (prop !== "quaternion") continue; const b = by[bname(node)]; if (!b || skip(b)) continue;
-    const v = tr.createInterpolant(); const r = v.evaluate(t); b.quaternion.set(r[0], r[1], r[2], r[3]); } root.updateMatrixWorld(true); }
 const worldQ = (o) => o.getWorldQuaternion(new THREE.Quaternion());
-// Ziel in T-Pose bringen
-function tposeHero(root) { applyClip(root, G_WOMAN.animations.find((a) => a.name === "TPose"), 0, (b) => b.name === "Hips"); }
-function tposeWoman(root) { applyClip(root, G_WOMAN.animations.find((a) => a.name === "TPose"), 0); }
-// Quelle in T-Pose
-const SRC = { xbot: { g: G_XBOT, tpose: (r) => r.updateMatrixWorld(true) }, soldier: { g: G_SOLDIER, tpose: (r) => applyClip(r, G_SOLDIER.animations.find((a) => a.name === "TPose"), 0) }, woman: { g: G_WOMAN, tpose: tposeWoman } };
-function bake(srcKey, clip, dstScene, dstTpose, fps = 30) {
-  const S = SRC[srcKey]; const src = SkeletonUtils.clone(S.g.scene), dst = SkeletonUtils.clone(dstScene);
-  S.tpose(src); dstTpose(dst);
-  const sB = {}; for (const b of bonesOf(src)) sB[bname(b.name)] = b; const dB = bonesOf(dst);
+// Rocketbox-A-Pose → T-Pose (Arme waagerecht, Beine senkrecht), wie X-Bot
+function tposeRB(root) { root.updateMatrixWorld(true); const by = {}; for (const b of bonesOf(root)) by[bname(b.name)] = b;
+  const aim = (b, c, dir) => { const p = b.getWorldPosition(new THREE.Vector3()), q = by[c].getWorldPosition(new THREE.Vector3()); const d = new THREE.Quaternion().setFromUnitVectors(q.sub(p).normalize(), dir);
+    const w = worldQ(b).premultiply(d); b.quaternion.copy(worldQ(b.parent).invert().multiply(w)); b.updateMatrixWorld(true); };
+  for (const [S, x] of [["Left", 1], ["Right", -1]]) { const X = new THREE.Vector3(x, 0, 0), D = new THREE.Vector3(0, -1, 0);
+    aim(by[S + "Arm"], S + "ForeArm", X); aim(by[S + "ForeArm"], S + "Hand", X); aim(by[S + "Hand"], S + "HandMiddle1", X);
+    aim(by[S + "UpLeg"], S + "Leg", D); aim(by[S + "Leg"], S + "Foot", D); } }
+function bake(src, clip, dstScene, fps = 30) {
+  const sr = SkeletonUtils.clone(src.scene), dst = SkeletonUtils.clone(dstScene); sr.updateMatrixWorld(true); tposeRB(dst);
+  const sB = {}; for (const b of bonesOf(sr)) sB[bname(b.name)] = b; const dB = bonesOf(dst);
   const sT = {}, dT = new Map(), dLocalT = new Map(); for (const k in sB) sT[k] = worldQ(sB[k]); for (const b of dB) { dT.set(b, worldQ(b)); dLocalT.set(b, b.quaternion.clone()); }
   const rootParentQ = new Map(); for (const b of dB) if (!b.parent.isBone) rootParentQ.set(b, worldQ(b.parent));
   const n = Math.max(2, Math.round(clip.duration * fps) + 1); const times = new Float32Array(n); const vals = new Map(dB.map((b) => [b, new Float32Array(n * 4)]));
-  const mixer = new THREE.AnimationMixer(src); const act = mixer.clipAction(clip); act.play();
+  const mixer = new THREE.AnimationMixer(sr); const act = mixer.clipAction(clip); act.play();
   const W = new Map(), inv = new THREE.Quaternion(), q = new THREE.Quaternion();
-  for (let i = 0; i < n; i++) { const t = Math.min(clip.duration, i / fps); times[i] = t; mixer.setTime(t); src.updateMatrixWorld(true);
+  for (let i = 0; i < n; i++) { const t = Math.min(clip.duration, i / fps); times[i] = t; mixer.setTime(t); sr.updateMatrixWorld(true);
     for (const b of dB) { const k = bname(b.name), s = sB[k]; const pw = b.parent.isBone ? W.get(b.parent) : rootParentQ.get(b); let w;
       if (s) { w = worldQ(s).multiply(inv.copy(sT[k]).invert()).multiply(dT.get(b)); } else w = pw.clone().multiply(dLocalT.get(b));
       W.set(b, w); q.copy(pw).invert().multiply(w); vals.get(b).set([q.x, q.y, q.z, q.w], i * 4); } }
   const tracks = dB.map((b) => new THREE.QuaternionKeyframeTrack(b.name + ".quaternion", times, vals.get(b)));
   return new THREE.AnimationClip(clip.name.toLowerCase(), clip.duration, tracks);
 }
-function bakeAll(dstScene, dstTpose) { const out = {};
-  for (const c of G_XBOT.animations) out[c.name.toLowerCase()] = bake("xbot", c, dstScene, dstTpose);
-  for (const c of G_SOLDIER.animations) if (c.name !== "TPose") out["s_" + c.name.toLowerCase()] = bake("soldier", c, dstScene, dstTpose);
-  out.samba = bake("woman", G_WOMAN.animations.find((a) => a.name === "SambaDance"), dstScene, dstTpose);
-  out.tpose = bake("xbot", new THREE.AnimationClip("tpose", 0.1, []), dstScene, dstTpose);
-  return out; }
-const CL_H = bakeAll(G_HERO.scene, tposeHero), CL_W = bakeAll(G_WOMAN.scene, tposeWoman);
+const CLIPS_USED = ["run", "walk", "idle", "headshake", "sad_pose", "agree"];
+function bakeAll(dstScene) { const out = {}; for (const c of G_XBOT.animations) if (CLIPS_USED.includes(c.name.toLowerCase())) out[c.name.toLowerCase()] = bake(G_XBOT, c, dstScene); return out; }
+const CL_H = bakeAll(G_HERO.scene); const CL_WS = G_WOMEN.map((g) => bakeAll(g.scene)); const CL_W = CL_WS[0];
 // Akteur: deterministisch – pose(a, zeitA, b, zeitB, mix)
 function actor(src, clips, scale = 1) {
-  const root = SkeletonUtils.clone(src.scene); root.scale.setScalar(scale); root.traverse((o) => { if (o.isMesh) { o.castShadow = true; o.receiveShadow = true; o.frustumCulled = false; } });
+  const root = SkeletonUtils.clone(src.scene); root.scale.multiplyScalar(scale); root.traverse((o) => { if (o.isMesh) { o.castShadow = true; o.receiveShadow = true; o.frustumCulled = false; } });
   const holder = new THREE.Group(); holder.add(root); const mixer = new THREE.AnimationMixer(root); const acts = {};
   for (const k in clips) { const a = mixer.clipAction(clips[k]); a.play(); a.setEffectiveWeight(0); acts[k] = a; }
   const bones = {}; root.traverse((o) => { if (o.isBone) bones[bname(o.name)] = o; });
   const morph = []; root.traverse((o) => { if (o.isMesh && o.morphTargetDictionary) morph.push(o); });
+  const mk = (o, re) => Object.keys(o.morphTargetDictionary).filter((k) => re.test(k)).map((k) => o.morphTargetDictionary[k]);
   return { g: holder, root, mixer, acts, bones, morph,
     pose(a, ta, b, tb, m = 0) { for (const k in acts) acts[k].setEffectiveWeight(0); const A = acts[a]; A.setEffectiveWeight(1 - m); A.time = ta % A.getClip().duration; if (b && m > 0) { const B = acts[b]; B.setEffectiveWeight(m); B.time = tb % B.getClip().duration; } mixer.update(0); root.updateMatrixWorld(true); },
-    face(open = 0, smile = 0) { for (const o of morph) { const d = o.morphTargetDictionary; if (d.mouthOpen !== undefined) o.morphTargetInfluences[d.mouthOpen] = open; if (d.mouthSmile !== undefined) o.morphTargetInfluences[d.mouthSmile] = smile; } } };
+    face(open = 0, smile = 0, blink = 0) { for (const o of morph) { const I = o.morphTargetInfluences;
+      for (const i of mk(o, /JawOpen$/)) I[i] = open * 0.55; for (const i of mk(o, /AA_VI_10_aa$/)) I[i] = open * 0.6;
+      for (const i of mk(o, /MouthSmile(Left|Right)$/)) I[i] = smile * 0.75; for (const i of mk(o, /EyeBlink(Left|Right)$/)) I[i] = blink; } } };
 }
 // ---------- Welt: realistische Innenstadt (Video 11 „Der letzte Mann“) ----------
 // Hauptstraße entlang x, Fahrbahn z ∈ [-6, 6], Gehwege bis |z| = 10.5, Häuserfronten bei z = ±10.5.
@@ -325,45 +347,52 @@ function aimBone(b, dir, k = 1) { const from = boneDir(b), to = dir.clone().norm
   const w = b.getWorldQuaternion(_q).premultiply(d); const pw = b.parent.getWorldQuaternion(_q2).invert(); b.quaternion.copy(pw.multiply(w)); b.updateMatrixWorld(true); }
 function rotWorld(b, axis, ang) { const d = new THREE.Quaternion().setFromAxisAngle(axis, ang); const w = b.getWorldQuaternion(_q).premultiply(d); const pw = b.parent.getWorldQuaternion(_q2).invert(); b.quaternion.copy(pw.multiply(w)); b.updateMatrixWorld(true); }
 const yawDir = (yaw, x, y, z) => V(x, y, z).applyAxisAngle(V(0, 1, 0), yaw); // lokale Richtung (x rechts? z vorn) → Welt
-function attach(bone, obj, pos, rot) { const s = bone.getWorldScale(new THREE.Vector3()).x; const g = new THREE.Group(); g.scale.setScalar(1 / s); g.add(obj); obj.position.copy(pos); if (rot) obj.rotation.copy(rot); bone.add(g); return g; }
-// ---------- Held ----------
-const HERO = actor(G_HERO, CL_H); CITY.add(HERO.g);
-const HAT = HERO.root.getObjectByName("Wolf3D_Headwear"), BEARD = HERO.root.getObjectByName("Wolf3D_Beard");
-const SHADES = new THREE.Group(); { const lm = new THREE.MeshPhysicalMaterial({ color: "#0b0b0d", roughness: 0.05, metalness: 0.8 }); for (const x of [-0.034, 0.034]) { const l = box(0.056, 0.036, 0.008, lm, 0.006); l.position.x = x; SHADES.add(l); } const br = box(0.03, 0.006, 0.006, M("#111")); SHADES.add(br); const fr = box(0.15, 0.008, 0.008, M("#111")); fr.position.y = 0.016; SHADES.add(fr); }
+// Anhängen im Figuren-Rahmen (Welt-Achsen in Ruhepose): pos relativ zum Knochen in Metern, y oben, z vorn
+function attach(bone, obj, pos, rot) { bone.updateMatrixWorld(true); const s = bone.getWorldScale(new THREE.Vector3()).x; const g = new THREE.Group(); g.scale.setScalar(1 / s);
+  g.quaternion.copy(bone.getWorldQuaternion(new THREE.Quaternion()).invert()); g.add(obj); obj.position.copy(pos); if (rot) obj.rotation.copy(rot); bone.add(g); return g; }
+const wpos = (o) => o.getWorldPosition(new THREE.Vector3());
+function rbByName(a, n) { let r = null; a.root.traverse((o) => { if (o.name === n) r = o; }); return r; }
+// Handy in die rechte Hand: Rückseite auf der Handfläche, Bildschirm zeigt in Richtung Handflächen-Normale
+function attachPhone(a, ph, side = "Right") { a.root.updateMatrixWorld(true); const h = a.bones[side + "Hand"]; const hp = wpos(h), mid = wpos(a.bones[side + "HandMiddle1"]), ix = wpos(a.bones[side + "HandIndex1"]), pk = wpos(a.bones[side + "HandPinky1"]);
+  const dir = mid.clone().sub(hp).normalize(); let nrm = ix.clone().sub(pk).cross(dir).normalize(); if (side === "Left") nrm.negate(); nrm.multiplyScalar(PHONE_FLIP);
+  const x = dir.clone().cross(nrm).normalize(); const m = new THREE.Matrix4().makeBasis(x, dir, nrm); const rq = new THREE.Quaternion().setFromRotationMatrix(m);
+  const off = dir.clone().multiplyScalar(0.075).add(nrm.clone().multiplyScalar(0.022)); const g = attach(h, ph, off); ph.quaternion.copy(rq); return g; }
+const PHONE_FLIP = 1;
+// ---------- Held (Rocketbox, moderner Look: Jacke, Jeans, Sneaker) ----------
+const HERO = actor(G_HERO, CL_H); CITY.add(HERO.g); HERO.root.updateMatrixWorld(true);
+const SHADES = new THREE.Group(); { const lm = new THREE.MeshPhysicalMaterial({ color: "#0b0b0d", roughness: 0.05, metalness: 0.8 }); for (const x of [-0.034, 0.034]) { const l = box(0.056, 0.036, 0.008, lm, 0.006); l.position.x = x; SHADES.add(l); } const br = box(0.03, 0.006, 0.006, M("#111")); SHADES.add(br); const fr = box(0.15, 0.008, 0.008, M("#111")); fr.position.y = 0.016; SHADES.add(fr);
+  for (const x of [-0.075, 0.075]) { const arm = box(0.006, 0.006, 0.11, M("#111")); arm.position.set(x, 0.012, -0.055); SHADES.add(arm); } }
+const BEARD = new THREE.Group(); { const hm = M("#3a2516", { roughness: 0.95 }); const mu = new THREE.Mesh(new THREE.SphereGeometry(0.05, 16, 10), hm); mu.scale.set(1.05, 0.28, 0.4); BEARD.add(mu);
+  const ch = new THREE.Mesh(new THREE.SphereGeometry(0.06, 16, 12), hm); ch.scale.set(1.05, 0.9, 0.55); ch.position.set(0, -0.06, -0.012); BEARD.add(ch); }
+const HAT = new THREE.Group(); { const cm = M("#c8282e", { roughness: 0.8 }); const cr = new THREE.Mesh(new THREE.SphereGeometry(0.105, 24, 14, 0, Math.PI * 2, 0, Math.PI / 2), cm); cr.scale.set(1, 0.75, 1.08); HAT.add(cr);
+  const br = new THREE.Mesh(new THREE.CylinderGeometry(0.09, 0.09, 0.008, 24, 1, false, -Math.PI / 2, Math.PI), cm); br.scale.set(1, 1, 0.95); br.position.set(0, 0.004, 0.08); HAT.add(br); }
 const PHONE = new THREE.Group(); { const b = box(0.075, 0.155, 0.009, M("#111216", { metalness: 0.6, roughness: 0.3 }), 0.008); PHONE.add(b); const s = new THREE.Mesh(new THREE.PlaneGeometry(0.068, 0.145), new THREE.MeshBasicMaterial({ color: new THREE.Color("#9fd0ff").multiplyScalar(1.3), toneMapped: false })); s.position.z = 0.0055; PHONE.add(s); PHONE.userData.screen = s; }
-HERO.root.updateMatrixWorld(true);
-attach(HERO.bones.Head, SHADES, V(0, 0.085, 0.1));
-attach(HERO.bones.RightHand, PHONE, V(0.0, 0.09, 0.03), new THREE.Euler(0, 0, 0));
-function heroLook(disguise, phone) { HAT.visible = true; BEARD.visible = !!disguise; SHADES.visible = !!disguise; PHONE.visible = !!phone; }
+{ const hd = HERO.bones.Head, hp = wpos(hd); const eyes = wpos(rbByName(HERO, "Bip01_LEye")).add(wpos(rbByName(HERO, "Bip01_REye"))).multiplyScalar(0.5); const lip = wpos(rbByName(HERO, "Bip01_MUpperLip"));
+  attach(hd, SHADES, eyes.clone().sub(hp).add(V(0, 0.004, 0.035))); attach(hd, BEARD, lip.clone().sub(hp).add(V(0, -0.006, 0.012))); attach(hd, HAT, eyes.clone().sub(hp).add(V(0, 0.07, -0.03)), new THREE.Euler(-0.12, 0, 0)); }
+attachPhone(HERO, PHONE);
+function heroLook(disguise, phone) { HAT.visible = !!disguise; BEARD.visible = !!disguise; SHADES.visible = !!disguise; PHONE.visible = !!phone; }
 heroLook(false, false);
-const headPos = (a) => a.bones.Head.getWorldPosition(new THREE.Vector3()).add(V(0, 0.08, 0));
-// ---------- Frauen: Hosen-/Oberteil-Farben per Farbton-Verschiebung ----------
-const HSV_GLSL = `vec3 rgb2hsv(vec3 c){vec4 K=vec4(0.,-1./3.,2./3.,-1.);vec4 p=mix(vec4(c.bg,K.wz),vec4(c.gb,K.xy),step(c.b,c.g));vec4 q=mix(vec4(p.xyw,c.r),vec4(c.r,p.yzx),step(p.x,c.r));float d=q.x-min(q.w,q.y);float e=1.0e-10;return vec3(abs(q.z+(q.w-q.y)/(6.*d+e)),d/(q.x+e),q.x);}
-vec3 hsv2rgb(vec3 c){vec4 K=vec4(1.,2./3.,1./3.,3.);vec3 p=abs(fract(c.xxx+K.xyz)*6.-K.www);return c.z*mix(K.xxx,clamp(p-K.xxx,0.,1.),c.y);}`;
-const WVAR = [[0, 1, 1], [0.78, 1, 0.95], [0.45, 1, 0.9], [0.86, 1.1, 0.85], [0.55, 0.7, 0.75], [0.2, 0.9, 0.8], [0, 0.05, 1.15], [0.66, 0.9, 0.8]];
-const WMATS = WVAR.map(([h, s, v]) => { let base; G_WOMAN.scene.traverse((o) => { if (o.isMesh) base = o.material; }); const m = base.clone(); m.roughness = 0.75; m.metalness = 0;
-  m.onBeforeCompile = (sh) => { sh.fragmentShader = HSV_GLSL + "\n" + sh.fragmentShader.replace("#include <map_fragment>", `#include <map_fragment>
-    { vec3 hc = rgb2hsv(diffuseColor.rgb); if (hc.y > 0.42 && hc.x > 0.09 && hc.x < 0.2 && hc.z > 0.35) { hc.x = fract(hc.x + ${h.toFixed(3)}); hc.y = clamp(hc.y * ${s.toFixed(3)}, 0., 1.); hc.z *= ${(v * 0.82).toFixed(3)}; diffuseColor.rgb = hsv2rgb(hc); } }`); };
-  m.customProgramCacheKey = () => "wv" + h + s + v; return m; });
-function woman(k) { const a = actor(G_WOMAN, CL_W, 0.97 + hash(k, 3) * 0.08); a.root.traverse((o) => { if (o.isMesh) o.material = WMATS[k % WMATS.length]; }); CITY.add(a.g); a.k = k; return a; }
+const headPos = (a) => { const l = rbByName(a, "Bip01_LEye"), r = rbByName(a, "Bip01_REye"); return l && r ? wpos(l).add(wpos(r)).multiplyScalar(0.5).add(V(0, -0.02, 0)) : a.bones.Head.getWorldPosition(new THREE.Vector3()).add(V(0, 0.08, 0)); };
+// ---------- Frauen: 13 verschiedene Rocketbox-Frauen (eigene Gesichter, Frisuren, moderne Outfits) ----------
+const NWM = G_WOMEN.length; const WORDER = [0, 4, 11, 2, 7, 9, 1, 12, 5, 8, 3, 10, 6];
+function woman(k, m = WORDER[k % NWM]) { const a = actor(G_WOMEN[m], CL_WS[m], 0.95 + hash(k, 3) * 0.08); CITY.add(a.g); a.k = k; a.m = m; return a; }
 const WOMEN = Array.from({ length: 34 }, (_, k) => woman(k));
-const WPHONES = WOMEN.map((w, k) => { const p = PHONE.clone(); p.visible = k % 3 === 0; w.root.updateMatrixWorld(true); attach(w.bones.RightHand, p, V(0, 0.09, 0.03)); return p; });
+const WPHONES = WOMEN.map((w, k) => { const p = PHONE.clone(); p.visible = k % 3 === 0; attachPhone(w, p); return p; });
 // ---------- Porträt + Sprite-Atlas (in den Haupt-Canvas gerendert, dann kopiert) ----------
 function snapCanvas(scene, cam, w, h, bg) { renderer.setRenderTarget(null); renderer.setScissorTest(true); renderer.setViewport(0, 0, w, h); renderer.setScissor(0, 0, w, h); const ob = scene.background; scene.background = bg ? new THREE.Color(bg) : ob;
   renderer.render(scene, cam); scene.background = ob; renderer.setScissorTest(false); renderer.setViewport(0, 0, W, H); const c = document.createElement("canvas"); c.width = w; c.height = h; c.getContext("2d").drawImage(renderer.domElement, 0, renderer.domElement.height - h, w, h, 0, 0, w, h); return c; }
 const STUDIO = new THREE.Scene(); STUDIO.environment = ENV; STUDIO.environmentIntensity = 0.6; { const k = new THREE.DirectionalLight("#fff0e0", 2.4); k.position.set(1.5, 2.5, 3); STUDIO.add(k); const f = new THREE.DirectionalLight("#a8c8ff", 1.0); f.position.set(-2, 1, 1); STUDIO.add(f); STUDIO.add(new THREE.HemisphereLight("#fff", "#555", 0.5)); }
 let PORTRAIT;
-{ const h = actor(G_HERO, CL_H); STUDIO.add(h.g); h.pose("idle", 0.4); h.face(0.15, 0.85); h.root.getObjectByName("Wolf3D_Beard").visible = false; h.root.updateMatrixWorld(true);
+{ const h = actor(G_HERO, CL_H); STUDIO.add(h.g); h.pose("idle", 0.4); h.face(0.15, 0.85); h.root.updateMatrixWorld(true);
   const hp = headPos(h); const cam = new THREE.PerspectiveCamera(24, 1, 0.05, 50); cam.position.set(hp.x + 0.1, hp.y + 0.02, hp.z + 1.45); cam.lookAt(hp.x, hp.y - 0.02, hp.z);
   PORTRAIT = snapCanvas(STUDIO, cam, 512, 512, "#3b6fb6"); STUDIO.remove(h.g); }
-const ATLAS = document.createElement("canvas"); const AC = 128, AR = 256, NF = 8, NV = 3, NVAR = 4; ATLAS.width = AC * NF; ATLAS.height = AR * NV * NVAR;
-{ const ac = ATLAS.getContext("2d"); const w = woman(0); CITY.remove(w.g); STUDIO.add(w.g); const cam = new THREE.OrthographicCamera(-0.55, 0.55, 2.0, -0.2, 0.1, 30);
-  for (let vr = 0; vr < NVAR; vr++) { w.root.traverse((o) => { if (o.isMesh) o.material = WMATS[[0, 1, 2, 3][vr] + (vr === 3 ? 3 : 0)]; });
-    for (let v = 0; v < NV; v++) { const ang = [0, Math.PI / 2, Math.PI][v]; cam.position.set(Math.sin(ang) * 6, 1.0, Math.cos(ang) * 6); cam.lookAt(0, 1.0, 0);
-      for (let f = 0; f < NF; f++) { w.pose("run", (f / NF) * CL_W.run.duration); const c = snapCanvas(STUDIO, cam, AC * 2, AR * 2, "#ff00ff"); const cx = c.getContext("2d"); const id = cx.getImageData(0, 0, c.width, c.height), d = id.data;
+const ATLAS = document.createElement("canvas"); const AC = 128, AR = 256, NF = 8, NV = 3, NVAR = 8; ATLAS.width = AC * NF; ATLAS.height = AR * NV * NVAR;
+{ const ac = ATLAS.getContext("2d"); const cam = new THREE.OrthographicCamera(-0.55, 0.55, 2.0, -0.2, 0.1, 30);
+  for (let vr = 0; vr < NVAR; vr++) { const w = woman(0, [1, 2, 3, 5, 6, 8, 10, 11][vr]); CITY.remove(w.g); STUDIO.add(w.g);
+    for (let v = 0; v < NV; v++) { const ang = [0, Math.PI / 2, Math.PI][v]; cam.position.set(Math.sin(ang) * 6, 0, Math.cos(ang) * 6); cam.lookAt(0, 0, 0);
+      for (let f = 0; f < NF; f++) { w.pose("run", (f / NF) * w.acts.run.getClip().duration); const c = snapCanvas(STUDIO, cam, AC * 2, AR * 2, "#ff00ff"); const cx = c.getContext("2d"); const id = cx.getImageData(0, 0, c.width, c.height), d = id.data;
         for (let i = 0; i < d.length; i += 4) { const r = d[i], g = d[i + 1], b = d[i + 2]; const key = Math.min(r, b) - g; if (key > 90) d[i + 3] = 0; else if (key > 40) { d[i + 3] = 255 * (1 - (key - 40) / 50); d[i] = Math.min(r, g + 40); d[i + 2] = Math.min(b, g + 40); } }
-        cx.putImageData(id, 0, 0); ac.drawImage(c, f * AC, (vr * NV + v) * AR, AC, AR); } } }
-  STUDIO.remove(w.g); }
+        cx.putImageData(id, 0, 0); ac.drawImage(c, f * AC, (vr * NV + v) * AR, AC, AR); } } STUDIO.remove(w.g); } }
 const ATLAST = new THREE.CanvasTexture(ATLAS); ATLAST.colorSpace = THREE.SRGBColorSpace; ATLAST.repeat.set(1 / NF, 1 / (NV * NVAR));
 const CROWD = []; { const r = mulberry32(909); for (let i = 0; i < 300; i++) { const m = new THREE.SpriteMaterial({ map: ATLAST.clone(), transparent: true, alphaTest: 0.3, fog: true }); m.map.repeat.set(1 / NF, 1 / (NV * NVAR)); const s = new THREE.Sprite(m); s.center.set(0.5, 0.09); const sc = 0.96 + r() * 0.1; s.scale.set(1.1 * sc, 2.2 * sc, 1); s.userData = { lane: -5.6 + r() * 11.2 + (r() < 0.25 ? (r() < 0.5 ? 4.5 : -4.5) : 0), lag: 14 + r() * 60, ph: r() * 8, vr: Math.floor(r() * NVAR), sp: 0.9 + r() * 0.2 }; s.visible = false; CITY.add(s); CROWD.push(s); } }
 function spriteFrame(s, f, heading) { // heading: Laufrichtung (Welt-Yaw); Ansicht nach Kamerawinkel
@@ -537,7 +566,7 @@ function renderAt(t) {
   screensOn(t, t < T.bed ? -10 : T.news + 0.15); POSTERS.forEach((p) => (p.visible = t < T.bed || t >= T.face)); BUSAD.visible = t < T.bed || t >= T.face;
   drawClock(Math.sin(t * 9) > -0.2);
   const heliOn = t < T.bed || (t >= T.chase && t < T.plan) || (t >= T.nein && t < T.vers); HELI.visible = heliOn;
-  heroAt(t); womenAt(t);
+  heroAt(t); womenAt(t); WOMEN[0].face(clamp(mouthAt(t, "W") * 0.9), 0.1);
   if (heliOn) { const tc = t < T.bed ? HOOKT(t) : t; const hx = t >= T.nein ? heroX : Math.min(heroRunX(Math.min(tc, T.geb)), 100); heliAt(t, V(hx - 7 + Math.sin(t * 0.4) * 2, 21, 5), Math.PI / 2 - 0.2); }
   // Tür + Schloss
   const dc = t >= T.tuer && t < T.vers ? smooth(T.tuer, T.tuer + 0.35, t) : t >= T.geb && t < T.tuer ? 0 : 1; const open = (t >= T.geb - 0.4 && t < T.tuer) ? 1 : 1 - dc;

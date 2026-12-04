@@ -29,6 +29,9 @@ const pmrem = new THREE.PMREMGenerator(renderer); const ENV = pmrem.fromScene(ne
 const camera = new THREE.PerspectiveCamera(50, W / H, 0.1, 120000);
 const composer = new EffectComposer(renderer); composer.setPixelRatio(1); composer.setSize(W, H);
 const rpass = new RenderPass(new THREE.Scene(), camera); composer.addPass(rpass);
+// Schutz: NaN/extreme HDR-Werte (z. B. aus Haar-Geometrie) vor dem Bloom entfernen
+composer.addPass(new ShaderPass({ uniforms: { tDiffuse: { value: null } }, vertexShader: "varying vec2 vUv; void main(){ vUv=uv; gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.); }",
+  fragmentShader: "uniform sampler2D tDiffuse; varying vec2 vUv; void main(){ vec4 c=texture2D(tDiffuse,vUv); bool bad = !(c.r==c.r) || !(c.g==c.g) || !(c.b==c.b) || !(c.a==c.a) || c.r>1e4 || c.g>1e4 || c.b>1e4; gl_FragColor = bad ? vec4(0.,0.,0.,1.) : vec4(min(c.rgb, vec3(2.5)), 1.); }" }));
 const bloom = new UnrealBloomPass(new THREE.Vector2(W / 2, H / 2), 0.85, 0.55, 0.78); composer.addPass(bloom);
 const grade = new ShaderPass({ uniforms: { tDiffuse: { value: null }, vig: { value: 0.5 }, grain: { value: 0.012 }, time: { value: 0 }, rgb: { value: 0 }, tear: { value: 0 }, flash: { value: 0 }, flashCol: { value: new THREE.Color(1, 0.97, 0.9) }, sat: { value: 1 }, warm: { value: 0 }, dark: { value: 0 }, heat: { value: 0 } },
   vertexShader: "varying vec2 vUv; void main(){ vUv=uv; gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.); }",
