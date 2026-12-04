@@ -1,0 +1,202 @@
+[
+ {
+  "who": "H",
+  "voice": "TX3LPaxmHKxFdv7VOQHJ",
+  "text": "Was wäre, wenn plötzlich jeder Mensch eine Superkraft hätte? Und das Verrückte: Nicht jede wäre wirklich nützlich …",
+  "tts": "[excited] Was wäre, wenn plötzlich jeder Mensch eine Superkraft hätte?! [mysterious] Und das Verrückte: Nicht jede wäre wirklich nützlich …",
+  "pause_after": 0.35,
+  "stability": 0.5,
+  "tempo": 1.12
+ },
+ {
+  "who": "H",
+  "voice": "TX3LPaxmHKxFdv7VOQHJ",
+  "text": "Nehmen wir Günther. Eines Morgens schaut er in den Spiegel … und da ist niemand.",
+  "tts": "[curious] Nehmen wir Günther. Eines Morgens schaut er in den Spiegel … [whispers] und da ist niemand.",
+  "pause_after": 0.2,
+  "stability": 0.5,
+  "tempo": 1.12
+ },
+ {
+  "who": "G",
+  "voice": "N2lVS1w4EtoT3dr4eOWO",
+  "text": "Ich bin unsichtbar?! Das wird legendär!",
+  "tts": "[shocked] Ich bin unsichtbar?! [laughs] [excited] Das wird legendär!",
+  "pause_after": 0.25,
+  "stability": 0.0,
+  "tempo": 1.08
+ },
+ {
+  "who": "H",
+  "voice": "TX3LPaxmHKxFdv7VOQHJ",
+  "text": "Erst macht er harmlose Streiche. Er erschreckt seine Kumpels und schleicht an allen vorbei.",
+  "tts": "[amused] Erst macht er harmlose Streiche. Er erschreckt seine Kumpels und schleicht an allen vorbei.",
+  "pause_after": 0.3,
+  "stability": 0.5,
+  "tempo": 1.12
+ },
+ {
+  "who": "H",
+  "voice": "TX3LPaxmHKxFdv7VOQHJ",
+  "text": "Dann wird er übermütig und will fremde Gespräche belauschen. Aber er vergisst eine Kleinigkeit: Seine Klamotten sind nicht unsichtbar.",
+  "tts": "[mischievously] Dann wird er übermütig und will fremde Gespräche belauschen. [dramatic] Aber er vergisst eine Kleinigkeit: Seine Klamotten sind nicht unsichtbar.",
+  "pause_after": 0.25,
+  "stability": 0.5,
+  "tempo": 1.12
+ },
+ {
+  "who": "P",
+  "voice": "EXAVITQu4vr4xnSDxMaL",
+  "text": "Äh … warum schwebt da ein Pulli?",
+  "tts": "[confused] Äh … warum schwebt da ein Pulli?",
+  "pause_after": 0.25,
+  "stability": 0.5,
+  "tempo": 1.05
+ },
+ {
+  "who": "H",
+  "voice": "TX3LPaxmHKxFdv7VOQHJ",
+  "text": "Mitten in der Fußgängerzone. Alle starren ihn an. Peinlich!",
+  "tts": "[laughs] Mitten in der Fußgängerzone. Alle starren ihn an. [cringe] Peinlich!",
+  "pause_after": 0.45,
+  "stability": 0.5,
+  "tempo": 1.12
+ },
+ {
+  "who": "H",
+  "voice": "TX3LPaxmHKxFdv7VOQHJ",
+  "text": "Dann Max. Max kann plötzlich Gedanken hören. Und er weiß sofort, bei wem er's testen will: bei seinem Crush.",
+  "tts": "[curious] Dann: Max. Max kann plötzlich Gedanken hören. [excited] Und er weiß sofort, bei wem er's testen will: bei seinem Crush.",
+  "pause_after": 0.25,
+  "stability": 0.5,
+  "tempo": 1.12
+ },
+ {
+  "who": "H",
+  "voice": "TX3LPaxmHKxFdv7VOQHJ",
+  "text": "Bestes Lächeln, ganz lässig an den Spind gelehnt …",
+  "tts": "[playfully] Bestes Lächeln … ganz lässig an den Spind gelehnt …",
+  "pause_after": 0.3,
+  "stability": 0.5,
+  "tempo": 1.1
+ },
+ {
+  "who": "C",
+  "voice": "cgSgspJ2msm6clMCkdW9",
+  "text": "Warum steht der eigentlich immer so komisch herum?",
+  "tts": "[confused] Warum steht der eigentlich immer so komisch herum?",
+  "pause_after": 0.35,
+  "stability": 0.5,
+  "tempo": 1.08,
+  "af": "aecho=0.8:0.6:45:0.3"
+ },
+ {
+  "who": "H",
+  "voice": "TX3LPaxmHKxFdv7VOQHJ",
+  "text": "Autsch. Und es wird nicht besser.",
+  "tts": "[sympathetic] Autsch. Und es wird nicht besser.",
+  "pause_after": 0.2,
+  "stability": 0.5,
+  "tempo": 1.1
+ },
+ {
+  "who": "K",
+  "voice": "bIHbv24MWmeRgasZH58o",
+  "text": "Krasser Pulli, Bro!",
+  "tts": "[cheerfully] Krasser Pulli, Bro!",
+  "pause_after": 0.25,
+  "stability": 0.5,
+  "tempo": 1.08
+ },
+ {
+  "who": "K",
+  "voice": "bIHbv24MWmeRgasZH58o",
+  "text": "Der sieht aus wie Omas Sofa.",
+  "tts": "[deadpan] Der sieht aus wie Omas Sofa.",
+  "pause_after": 0.3,
+  "stability": 0.5,
+  "tempo": 1.08,
+  "af": "aecho=0.8:0.6:45:0.3"
+ },
+ {
+  "who": "M",
+  "voice": "IKne3meq5aSn9XLyUdCD",
+  "text": "Kann man das irgendwie ausschalten?!",
+  "tts": "[desperate] Kann man das irgendwie ausschalten?!",
+  "pause_after": 0.4,
+  "stability": 0.0,
+  "tempo": 1.08
+ },
+ {
+  "who": "H",
+  "voice": "TX3LPaxmHKxFdv7VOQHJ",
+  "text": "Und Lisa? Lisa ist superschnell. Hausaufgaben in drei Sekunden. Jedes Rennen gewonnen. Nie wieder zu spät.",
+  "tts": "[excited] Und Lisa? Lisa ist superschnell. Hausaufgaben in drei Sekunden. Jedes Rennen gewonnen. Nie wieder zu spät.",
+  "pause_after": 0.25,
+  "stability": 0.5,
+  "tempo": 1.12
+ },
+ {
+  "who": "H",
+  "voice": "TX3LPaxmHKxFdv7VOQHJ",
+  "text": "Nur bremsen kann sie nicht. Sie schießt ständig an ihrem Ziel vorbei. Und beim Einkaufen nimmt sie aus Versehen den halben Laden mit.",
+  "tts": "[dramatic] Nur bremsen kann sie nicht. [amused] Sie schießt ständig an ihrem Ziel vorbei. Und beim Einkaufen nimmt sie aus Versehen den halben Laden mit.",
+  "pause_after": 0.3,
+  "stability": 0.5,
+  "tempo": 1.12
+ },
+ {
+  "who": "L",
+  "voice": "FGY2WhTYpPnrIDTdsKH5",
+  "text": "Ganz langsam, Lisa … ganz langsam … Mist!",
+  "tts": "[nervous] Ganz langsam, Lisa … ganz langsam … [shouting] Mist!",
+  "pause_after": 0.45,
+  "stability": 0.0,
+  "tempo": 1.08
+ },
+ {
+  "who": "H",
+  "voice": "TX3LPaxmHKxFdv7VOQHJ",
+  "text": "Am Abend treffen sich die drei.",
+  "tts": "[calm] Am Abend treffen sich die drei.",
+  "pause_after": 0.2,
+  "stability": 0.5,
+  "tempo": 1.1
+ },
+ {
+  "who": "G",
+  "voice": "N2lVS1w4EtoT3dr4eOWO",
+  "text": "Jeder sieht meine Klamotten!",
+  "tts": "[frustrated] Jeder sieht meine Klamotten!",
+  "pause_after": 0.15,
+  "stability": 0.5,
+  "tempo": 1.08
+ },
+ {
+  "who": "M",
+  "voice": "IKne3meq5aSn9XLyUdCD",
+  "text": "Ich will nie wieder Gedanken hören!",
+  "tts": "[exhausted] Ich will nie wieder Gedanken hören!",
+  "pause_after": 0.15,
+  "stability": 0.5,
+  "tempo": 1.08
+ },
+ {
+  "who": "L",
+  "voice": "FGY2WhTYpPnrIDTdsKH5",
+  "text": "Und ich kann nicht mal normal laufen!",
+  "tts": "[frustrated] Und ich kann nicht mal normal laufen!",
+  "pause_after": 0.4,
+  "stability": 0.5,
+  "tempo": 1.08
+ },
+ {
+  "who": "H",
+  "voice": "TX3LPaxmHKxFdv7VOQHJ",
+  "text": "Welche dieser drei Superkräfte würdet ihr nehmen? Und überlegt gut: Vielleicht ist eure Traumfähigkeit am Ende euer größter Albtraum!",
+  "tts": "[curious] Welche dieser drei Superkräfte würdet ihr nehmen? [mysterious] Und überlegt gut: Vielleicht ist eure Traumfähigkeit am Ende euer größter Albtraum!",
+  "pause_after": 0.3,
+  "stability": 0.5,
+  "tempo": 1.12
+ }
+]

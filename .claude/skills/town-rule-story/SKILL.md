@@ -257,3 +257,13 @@ Technik-Learnings Video 08: Meer = Polar-Gitter (512 Segmente) mit GPU-Wellen + 
 
 - **Untertitel:** immer nur **EIN Wort**, Farbe **#e3fd06** (gelbgrün), Schrift **Montserrat Black** (`assets/fonts/Montserrat900.woff2`, aus npm `@fontsource/montserrat`), dicke schwarze Kontur (16 px) + Schatten, Mitte bei ~74 % Bildhöhe (`top 1330px`, Höhe 190). Pop: Scale 0,15 → 1,22 (0,07 s) → 1 (0,07 s). Lange Wörter per Schriftgröße auf 960 px begrenzen. Vorlage: `videos/11-letzter-mann/tools/build_overlays.py`.
 - **Stimme „sped-up“:** in `build_voice.py` `PITCH 1.25` (asetrate, ≈ +3,9 Halbtöne) und `TEMPO2 1.04` (atempo), Pausen ×0,6, `CAP 0.15`. Ergebnis ≈ 15,5 Zeichen/s (Referenz 13,9), Grundton-Median ≈ 235 Hz (Referenz 216 Hz).
+
+## 2D-Storytime-Stil (ab Video 12 „Superkräfte“)
+
+Vorlage: `videos/12-superkraefte/` – eigene Canvas-2D-Engine statt Three.js (`tools/parts/p1_core.js` … `p4_shots.js`, zusammengesetzt mit `tools/build_film.sh`).
+- **Look:** dicke dunkelbraune Konturen (`#3b1d16`), die mit 12 fps leicht „zittern“ (Line-Boil), flache matte Farben, große Augen mit blauer Iris, kleine ovale Nase, Topfschnitt-Haare. Figuren-Designs fest in `CAST`, Statisten in `EXTRA`.
+- **Rig:** `pose({...})` + `drawChar(c, CAST.name)`: Arme/Beine als Winkel, Gesicht (`mo`, `smile`, `brow`, `eyeS`, `look`, `teeth`, `sweat`), `vis` 0 = unsichtbar (nur Kleidung). Hilfen: `walkPose`, `runPose`, `idle`, Sitzen mit `thigh: 0.3` + `sitY()`.
+- **Ego-Perspektive:** `povHands(t, { mode: "walk" | "run" | "sneak" | "gun" | "idle", sleeve, pattern })`.
+- **Kamera:** `camFace(x, kopfY, z, bildschirmY)` setzt Gesichter ins obere Drittel; Reißschwenks über `{ whip: ±1 }` am Shot.
+- **Untertitel:** hellblau `#a9dcff`, Nunito Black, dunkle Kontur, max. 3 Wörter, Wort-Pop; Namen über Zitaten, 💭 bei Gedanken.
+- Schnelltest ohne HyperFrames: Projekt per `python3 -m http.server` ausliefern und Einzelbilder per Playwright mit `window.renderAt(t)` aufnehmen.
