@@ -1,0 +1,137 @@
+[
+ {
+  "who": "H",
+  "voice": "TX3LPaxmHKxFdv7VOQHJ",
+  "text": "Was passiert, wenn die Sonne explodiert?",
+  "tts": "[mysterious] Was passiert, wenn die Sonne explodiert?",
+  "pause_after": 0.3,
+  "stability": 0.5,
+  "tempo": 1.25
+ },
+ {
+  "who": "H",
+  "voice": "TX3LPaxmHKxFdv7VOQHJ",
+  "text": "Sie ist gerade explodiert. Aber du merkst nichts.",
+  "tts": "[mysterious] Sie ist gerade explodiert. Aber du merkst nichts.",
+  "pause_after": 0.2,
+  "stability": 0.5,
+  "tempo": 1.25
+ },
+ {
+  "who": "H",
+  "voice": "TX3LPaxmHKxFdv7VOQHJ",
+  "text": "Licht braucht acht Minuten bis zu uns. Bis dahin ist alles ganz normal.",
+  "tts": "[calm] Licht braucht acht Minuten bis zu uns. Bis dahin ist alles ganz normal.",
+  "pause_after": 0.2,
+  "stability": 0.5,
+  "tempo": 1.25
+ },
+ {
+  "who": "C",
+  "voice": "pNInz6obpgDQGcFmaJgB",
+  "text": "Digga! Wo bist du, Digga? Du hast dich krankgemeldet, Digga!",
+  "tts": "[angry] [shouting] Digga! Wo bist du, Digga? Du hast dich krankgemeldet, Digga!",
+  "pause_after": 0.1,
+  "stability": 0.5,
+  "tempo": 1.2
+ },
+ {
+  "who": "C",
+  "voice": "pNInz6obpgDQGcFmaJgB",
+  "text": "Ich seh deine Story, Digga. Strand?! Ernsthaft, Digga?",
+  "tts": "[annoyed] Ich seh deine Story, Digga. Strand?! Ernsthaft, Digga?",
+  "pause_after": 0.3,
+  "stability": 0.5,
+  "tempo": 1.2
+ },
+ {
+  "who": "H",
+  "voice": "TX3LPaxmHKxFdv7VOQHJ",
+  "text": "Noch drei. Zwei. Eins.",
+  "tts": "[tense] Noch drei. Zwei. Eins.",
+  "pause_after": 0.8,
+  "stability": 0.5,
+  "tempo": 1.25
+ },
+ {
+  "who": "H",
+  "voice": "TX3LPaxmHKxFdv7VOQHJ",
+  "text": "Dann wird die Sonne heller. Und heller.",
+  "tts": "[dramatic] Dann wird die Sonne heller. Und heller.",
+  "pause_after": 0.2,
+  "stability": 0.5,
+  "tempo": 1.25
+ },
+ {
+  "who": "C",
+  "voice": "pNInz6obpgDQGcFmaJgB",
+  "text": "Digga, warum ist es in meinem Büro so hell, Digga?",
+  "tts": "[confused] Digga, warum ist es in meinem Büro so hell, Digga?",
+  "pause_after": 0.2,
+  "stability": 0.5,
+  "tempo": 1.2
+ },
+ {
+  "who": "H",
+  "voice": "TX3LPaxmHKxFdv7VOQHJ",
+  "text": "Der Sand wird heißer als ein Backofen. Sonnenschirme fangen Feuer.",
+  "tts": "[dramatic] Der Sand wird heißer als ein Backofen. Sonnenschirme fangen Feuer.",
+  "pause_after": 0.2,
+  "stability": 0.5,
+  "tempo": 1.25
+ },
+ {
+  "who": "C",
+  "voice": "pNInz6obpgDQGcFmaJgB",
+  "text": "Digga, die Klimaanlage brennt! Digga! DIGGA!",
+  "tts": "[panicking] [shouting] Digga, die Klimaanlage brennt! Digga! DIGGA!",
+  "pause_after": 0.2,
+  "stability": 0.5,
+  "tempo": 1.2
+ },
+ {
+  "who": "H",
+  "voice": "TX3LPaxmHKxFdv7VOQHJ",
+  "text": "Das Meer fängt an zu kochen und verdampft.",
+  "tts": "[dramatic] Das Meer fängt an zu kochen und verdampft.",
+  "pause_after": 0.2,
+  "stability": 0.5,
+  "tempo": 1.25
+ },
+ {
+  "who": "H",
+  "voice": "TX3LPaxmHKxFdv7VOQHJ",
+  "text": "Dann siehst du die Explosion selbst. Sie füllt den halben Himmel.",
+  "tts": "[awe] Dann siehst du die Explosion selbst. Sie füllt den halben Himmel.",
+  "pause_after": 0.2,
+  "stability": 0.5,
+  "tempo": 1.25
+ },
+ {
+  "who": "H",
+  "voice": "TX3LPaxmHKxFdv7VOQHJ",
+  "text": "Es gibt keinen Ort auf der Erde, an dem du dich verstecken kannst.",
+  "tts": "[serious] Es gibt keinen Ort auf der Erde, an dem du dich verstecken kannst.",
+  "pause_after": 0.3,
+  "stability": 0.5,
+  "tempo": 1.25
+ },
+ {
+  "who": "C",
+  "voice": "pNInz6obpgDQGcFmaJgB",
+  "text": "Digga … nur damit du's weißt, Digga: Du bist gefeuert.",
+  "tts": "[calm] [deadpan] Digga … nur damit du's weißt, Digga: Du bist gefeuert.",
+  "pause_after": 5.0,
+  "stability": 0.5,
+  "tempo": 1.2
+ },
+ {
+  "who": "H",
+  "voice": "TX3LPaxmHKxFdv7VOQHJ",
+  "text": "Keine Sorge: Unsere Sonne ist zu klein, um so zu explodieren. Aber was würdest du in den letzten acht Minuten machen? Schreib's in die Kommentare!",
+  "tts": "[casual] Keine Sorge: Unsere Sonne ist zu klein, um so zu explodieren. Aber was würdest du in den letzten acht Minuten machen? Schreib's in die Kommentare!",
+  "pause_after": 0.3,
+  "stability": 0.5,
+  "tempo": 1.25
+ }
+]
