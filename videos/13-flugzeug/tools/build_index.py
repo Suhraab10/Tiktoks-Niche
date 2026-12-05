@@ -18,7 +18,9 @@ SFX = loop("ck", "cockpit", 0, T["crash"], 0.08, "0.05", "0.05") + loop("wi", "w
   one("al3", "alarm", 12.0, 0.07, 4.0), one("cr2", "creak", T["ext3"] + 0.3, 0.08), one("al4", "alarm", 16.0, 0.08, 1.4), one("bp", "beep", T["pullup"], 0.1, 3.0),
   one("hb", "heartbeat", T["nase"], 0.14, 2.8), one("br2", "breath", T["nase"] + 0.2, 0.1, 2.6), one("rb2", "rumble", T["nase"] + 0.5, 0.1, 2.3),
   one("cs", "crashsand", T["crash"], 0.2, 4.0), one("bo", "boom", T["crash"] + 0.05, 0.13, 2.5), one("gl", "glass", T["inside"] + 0.3, 0.16, 1.0), one("rb3", "rumble", T["inside"], 0.14, 1.2),
-  one("ri", "ringing", T["black"], 0.08, 3.0), one("dr", "drip", T["wreck"] + 0.4, 0.07, 3.0), one("cr3", "creak", T["wreck"] + 1.6, 0.07), one("sw", "swoosh", T["wide"], 0.07, 1.0)]
+  one("ri", "ringing", T["black"], 0.08, 3.0), one("dr", "drip", T["wreck"] + 0.4, 0.07, 3.0), one("cr3", "creak", T["wreck"] + 1.6, 0.07), one("sw", "swoosh", T["wide"], 0.07, 1.0),
+  one("pa0", "pant", 0.0, 0.16, 6.0), one("pa1", "pant", 6.0, 0.14, 6.0), one("pa2", "pant", 12.0, 0.15, 6.0), one("br3", "breath", 15.5, 0.14, 4.0),
+  one("pa3", "pant", T["nase"] - 0.3, 0.17, 3.2), one("ga", "gasp", T["wreck"] - 0.5, 0.2, 3.0), one("br4", "breath", T["wreck"] + 2.2, 0.13, 4.0), one("pa4", "pant", T["ext4"] + 1.5, 0.11, 5.0)]
 SFX = [x for x in SFX if os.path.exists(f"assets/sfx/{x[1]}.mp3")]
 comp = lambda i, src, s, d, tr, z, kind="graphics": f'      <div id="{i}" data-composition-id="{i}" data-composition-src="compositions/{src}.html" data-start="{s:.2f}" data-duration="{d:.2f}" data-track-index="{tr}" data-track-kind="{kind}" data-width="1080" data-height="1920" style="z-index:{z}"></div>'
 hookd = float(__import__("re").search(r'data-duration="([\d.]+)"', open("compositions/title.html").read()).group(1))

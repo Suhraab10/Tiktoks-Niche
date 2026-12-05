@@ -28,6 +28,8 @@ SFX = {
   "glass": ("thick cockpit windshield glass cracking", 1.0),
   "beach": ("calm tropical beach, gentle waves on sand, distant seagulls, light wind", 10.0),
   "beep": ("airplane cockpit rapid altitude warning beeps getting faster, electronic, no voice", 3.0),
+  "pant": ("man panting nervously, fast shaky anxious breathing, close microphone, no words", 6.0),
+  "gasp": ("man gasping deeply for air after waking up from unconsciousness, then shaky breaths", 3.0),
   "cheer": ("relieved people clapping and cheering outdoors", 3.0),
 }
 for name, (txt, d) in SFX.items():

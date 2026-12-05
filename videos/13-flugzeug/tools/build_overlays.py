@@ -6,7 +6,7 @@ S = json.load(open("skript.json"))
 NAMES = {"D": "💭 DU"}
 NCOL = {"D": "#ffd75a"}
 for k, ws in enumerate(SEG):
-    disp = S[k]["text"].split(); SEG[k] = [(disp[j], a, b) for (_, a, b, j) in ws]
+    disp = [x for x in S[k]["text"].split() if x != "…"]; SEG[k] = [(disp[j], a, b) for (_, a, b, j) in ws]
 items = []
 for k in range(len(SEG)):
     ws = SEG[k]; who = S[k]["who"]; cur = []

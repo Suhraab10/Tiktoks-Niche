@@ -1,8 +1,14 @@
 [
+ {"who": "D", "at": 0.3, "voice": "bIHbv24MWmeRgasZH58o", "text": "Nein, nein, nein …", "tts": "[panicked] [heavy breathing] Nein, nein, nein …", "tempo": 1.08},
  {"who": "D", "at": 2.7, "voice": "bIHbv24MWmeRgasZH58o", "text": "Beide Triebwerke … weg.", "tts": "[panicked] [breathless] Beide Triebwerke … weg.", "tempo": 1.08},
- {"who": "D", "at": 7.0, "voice": "bIHbv24MWmeRgasZH58o", "text": "Kein Flughafen. Nur Meer.", "tts": "[tense] [whispers] Kein Flughafen. Nur Meer.", "tempo": 1.08},
+ {"who": "D", "at": 5.4, "voice": "bIHbv24MWmeRgasZH58o", "text": "Komm schon … spring an!", "tts": "[desperate] [breathless] Komm schon … spring an!", "tempo": 1.08},
+ {"who": "D", "at": 7.2, "voice": "bIHbv24MWmeRgasZH58o", "text": "Kein Flughafen. Nur Meer.", "tts": "[tense] [whispers] Kein Flughafen. Nur Meer.", "tempo": 1.08},
+ {"who": "D", "at": 10.1, "voice": "bIHbv24MWmeRgasZH58o", "text": "Wir fallen viel zu schnell.", "tts": "[panicked] [breathless] Wir fallen viel zu schnell.", "tempo": 1.08},
  {"who": "D", "at": 12.9, "voice": "bIHbv24MWmeRgasZH58o", "text": "Da! Eine Insel!", "tts": "[shouting] [hopeful] Da! Eine Insel!", "tempo": 1.08},
+ {"who": "D", "at": 14.7, "voice": "bIHbv24MWmeRgasZH58o", "text": "Das ist unsere einzige Chance.", "tts": "[determined] [breathless] Das ist unsere einzige Chance.", "tempo": 1.08},
+ {"who": "D", "at": 17.2, "voice": "bIHbv24MWmeRgasZH58o", "text": "Zu tief … zu schnell!", "tts": "[panicked] [shouting] Zu tief … zu schnell!", "tempo": 1.08},
  {"who": "D", "at": 19.1, "voice": "bIHbv24MWmeRgasZH58o", "text": "Nase hoch … halt durch …", "tts": "[whispers] [straining] Nase hoch … halt durch …", "tempo": 1.08},
  {"who": "D", "at": 26.4, "voice": "bIHbv24MWmeRgasZH58o", "text": "Ich … lebe?", "tts": "[breathless] [whispers] Ich … lebe?", "tempo": 1.08},
- {"who": "D", "at": 29.6, "voice": "bIHbv24MWmeRgasZH58o", "text": "Aber … wo bin ich hier?", "tts": "[confused] [whispers] Aber … wo bin ich hier?", "tempo": 1.08}
+ {"who": "D", "at": 29.6, "voice": "bIHbv24MWmeRgasZH58o", "text": "Aber … wo bin ich hier?", "tts": "[confused] [whispers] Aber … wo bin ich hier?", "tempo": 1.08},
+ {"who": "D", "at": 32.0, "voice": "bIHbv24MWmeRgasZH58o", "text": "Und wo … ist meine Co-Pilotin?", "tts": "[worried] [whispers] Und wo … ist meine Co-Pilotin?", "tempo": 1.08}
 ]
