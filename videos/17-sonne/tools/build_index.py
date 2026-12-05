@@ -15,7 +15,7 @@ SFX = loop("be", "beach", 0, T["null"] + 2.0, 0.16, "0.3", "1.5") + loop("fi", "
   one("gu", "gull", T["s2"] + 1.0, 0.14, 1.2), one("ri", "ring", T["s3"] - 0.7, 0.12, 0.9), one("hu1", "hangup", T["s5"] - 0.15, 0.1, 0.6),
   one("tk", "tick", T["drei"] - 0.1, 0.16, 3.0), one("gl", "glare", T["null"] - 0.1, 0.12, 2.5), one("ru", "rumble", T["null"] + 0.3, 0.14, 5.0),
   one("hu2", "hangup", T["s8"] - 0.15, 0.1, 0.6), one("ig", "ignite", T["schirm"] - 0.1, 0.16, 1.5), one("hu3", "hangup", T["s10"] - 0.15, 0.1, 0.6),
-  one("sm", "steam", T["s10"], 0.14, 4.0), one("fb", "fireball", T["s11"] - 0.1, 0.2, 5.0), one("qu", "quake", T["s12"], 0.16, 3.0), one("bl", "blast", T["blast"] - 0.05, 0.26, 4.0),
+  one("hu4", "hangup", T["s11"] - 0.15, 0.1, 0.6), one("sm", "steam", T["s10"], 0.14, 4.0), one("fb", "fireball", T["s11"] - 0.1, 0.2, 5.0), one("qu", "quake", T["s12"], 0.16, 3.0), one("bl", "blast", T["blast"] - 0.05, 0.26, 4.0),
   *[one(f"w{k}", "whoosh", T[k] - 0.15, 0.08, 1.0) for k in ["s1", "s2", "s8", "s10", "s11"]]]
 SFX = [x for x in SFX if os.path.exists(f"assets/sfx/{x[1]}.mp3")]
 comp = lambda i, src, s, d, tr, z, kind="graphics": f'      <div id="{i}" data-composition-id="{i}" data-composition-src="compositions/{src}.html" data-start="{s:.2f}" data-duration="{d:.2f}" data-track-index="{tr}" data-track-kind="{kind}" data-width="1080" data-height="1920" style="z-index:{z}"></div>'

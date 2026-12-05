@@ -12,21 +12,21 @@ function head(t, K, shake = 0) { let i = 0; while (i < K.length - 1 && t > K[i +
 const KF = () => [
   [0, -100, -250, 1.0], [T.s1 - 0.3, 100, -250, 1.0],
   [T.s1, -1500, -150, 1.0], [T.s2 - 0.3, -1600, -150, 1.0],
-  [T.s2, 1250, 50, 1.15], [T.s3 - 0.5, 1250, 80, 1.2],
+  [T.s2, 1250, 50, 1.15], [T.n1 - 0.3, 1250, 80, 1.2], [T.n1, 150, -550, 1.05], [T.s3 - 0.5, 150, -650, 1.25],
   [T.s3 - 0.2, 150, -150, 1.0], [T.s5 - 0.2, 200, -150, 1.0],
   [T.s5 + 0.2, 150, -800, 1.0], [T.null, 150, -900, 1.1],
   [T.null + 0.3, 100, -500, 0.85], [T.s7 - 0.4, -700, -200, 0.95],
   [T.s7, -200, -200, 1.0], [T.s8 - 0.3, -200, -200, 1.0],
-  [T.s8, -1200, -100, 1.0], [T.schirm, -1100, 0, 1.3], [T.s9 - 0.3, -1000, 0, 1.3],
+  [T.s8, -1200, -100, 1.0], [T.schirm, -1100, 0, 1.3], [T.n3 - 0.3, -1000, 0, 1.3], [T.n3, 300, -250, 1.1], [T.s9 - 0.3, 400, -250, 1.15],
   [T.s9, -200, -150, 1.0], [T.s10 - 0.3, -200, -150, 1.0],
   [T.s10, 900, -350, 1.05], [T.s11 - 0.3, 1000, -350, 1.05],
   [T.s11, 150, -800, 0.75], [T.s12 - 0.3, 150, -700, 0.7],
   [T.s12, 0, -350, 0.8], [T.s13 - 0.3, 0, -350, 0.85],
   [T.s13, 0, -300, 0.9], [T.blast, 0, -300, 0.9]];
-const CALLS = () => [[T.s3 - 0.6, T.s5 - 0.1, "angry"], [T.s7 - 0.25, T.s8 - 0.1, "bright"], [T.s9 - 0.25, T.s10 - 0.1, "fire"], [T.s13 - 0.25, T.blast - 0.2, "fired"]];
+const CALLS = () => [[T.s3 - 0.6, T.s5 - 0.1, "angry"], [T.s7 - 0.25, T.s8 - 0.1, "bright"], [T.s9 - 0.25, T.s10 - 0.1, "fire"], [T.n4 - 0.25, T.s11 - 0.1, "fire", 1], [T.s13 - 0.25, T.blast - 0.2, "fired"]];
 S(0, T.blast, (t, lt) => {
   const F = fx(t), shake = t > T.s12 ? 1.5 + 2 * ramp(t, T.s12, T.blast) : t > T.s11 ? 0.8 : 0;
-  head(t, KF(), shake); beach(t, { gull: t > T.s2 && t < T.s3 ? ramp(t, T.s2 + 0.6, T.s3 - 0.5) : t >= T.s3 ? 1 : 0 });
+  head(t, KF(), shake); beach(t, { gull: t > T.s2 && t < T.s3 ? ramp(t, T.s2 + 0.6, T.n1 - 0.4) : t >= T.s3 ? 1 : 0 });
   myLegs(t, F);
   screen(); if (F.bright > 0) { ctx.fillStyle = `rgba(255,250,225,${0.38 * F.bright * (1 - F.ball * 0.6)})`; ctx.fillRect(0, 0, W, H); }
   if (F.ball > 0) { ctx.fillStyle = `rgba(255,120,30,${0.25 * F.ball})`; ctx.fillRect(0, 0, W, H); }
@@ -34,7 +34,7 @@ S(0, T.blast, (t, lt) => {
   if (t > T.drei - 0.05 && t < T.null) { const n = t < T.zwei ? "3" : t < T.eins ? "2" : "1", t0 = t < T.zwei ? T.drei : t < T.eins ? T.zwei : T.eins; screen(); comic(n, 540, 900, 300, 0, pop(t, t0, 0.2), "#ff5a4a"); }
   // zitternde Hände vor dem Gesicht
   if (t > T.s12 && t < T.s13 - 0.2) { const u = eout(ramp(t, T.s12, T.s12 + 0.4)), j = Math.sin(t * 38) * 8; const op = { sleeve: "#f0c8a6", skin: "#f0c8a6" }; screen(); povArm(-1, 330 + j, 2300 - u * 850, "open", op); povArm(1, 750 - j, 2300 - u * 850, "open", op); }
-  for (const [a, b, st] of CALLS()) if (t > a && t < b + 0.5) callPhone(t, Math.min(ramp(t, a, a + 0.4), 1 - ramp(t, b, b + 0.4)), { state: st, shake: st === "fire" ? 1 : 0 });
+  for (const [a, b, st, cf] of CALLS()) if (t > a && t < b + 0.5) callPhone(t, Math.min(ramp(t, a, a + 0.4), 1 - ramp(t, b, b + 0.4)), { state: st, shake: st === "fire" ? 1 : 0, coffee: cf });
   if (t > T.s5 - 1.0 && t < T.s3) {}
 });
 // Druckwelle

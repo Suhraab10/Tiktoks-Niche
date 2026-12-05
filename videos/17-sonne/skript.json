@@ -27,6 +27,15 @@
   "tempo": 1.25
  },
  {
+  "who": "H",
+  "voice": "TX3LPaxmHKxFdv7VOQHJ",
+  "text": "Das heißt: Die Sonne, die du gerade siehst, gibt es eigentlich schon gar nicht mehr.",
+  "tts": "[mysterious] Das heißt: Die Sonne, die du gerade siehst, gibt es eigentlich schon gar nicht mehr.",
+  "pause_after": 0.2,
+  "stability": 0.5,
+  "tempo": 1.25
+ },
+ {
   "who": "C",
   "voice": "pNInz6obpgDQGcFmaJgB",
   "text": "Digga! Wo bist du, Digga? Du hast dich krankgemeldet, Digga!",
@@ -63,6 +72,15 @@
   "tempo": 1.25
  },
  {
+  "who": "H",
+  "voice": "TX3LPaxmHKxFdv7VOQHJ",
+  "text": "Alle schauen nach oben. Keiner versteht, was passiert.",
+  "tts": "[tense] Alle schauen nach oben. Keiner versteht, was passiert.",
+  "pause_after": 0.2,
+  "stability": 0.5,
+  "tempo": 1.25
+ },
+ {
   "who": "C",
   "voice": "pNInz6obpgDQGcFmaJgB",
   "text": "Digga, warum ist es in meinem Büro so hell, Digga?",
@@ -76,6 +94,15 @@
   "voice": "TX3LPaxmHKxFdv7VOQHJ",
   "text": "Der Sand wird heißer als ein Backofen. Sonnenschirme fangen Feuer.",
   "tts": "[dramatic] Der Sand wird heißer als ein Backofen. Sonnenschirme fangen Feuer.",
+  "pause_after": 0.2,
+  "stability": 0.5,
+  "tempo": 1.25
+ },
+ {
+  "who": "H",
+  "voice": "TX3LPaxmHKxFdv7VOQHJ",
+  "text": "Die Leute rennen ins Wasser. Schlechte Idee.",
+  "tts": "[dramatic] Die Leute rennen ins Wasser. Schlechte Idee.",
   "pause_after": 0.2,
   "stability": 0.5,
   "tempo": 1.25
@@ -99,6 +126,15 @@
   "tempo": 1.25
  },
  {
+  "who": "C",
+  "voice": "pNInz6obpgDQGcFmaJgB",
+  "text": "Digga, mein Kaffee kocht von alleine, Digga! Was ist das, Digga?!",
+  "tts": "[panicking] [shouting] Digga, mein Kaffee kocht von alleine, Digga! Was ist das, Digga?!",
+  "pause_after": 0.2,
+  "stability": 0.5,
+  "tempo": 1.2
+ },
+ {
   "who": "H",
   "voice": "TX3LPaxmHKxFdv7VOQHJ",
   "text": "Dann siehst du die Explosion selbst. Sie füllt den halben Himmel.",
@@ -112,6 +148,15 @@
   "voice": "TX3LPaxmHKxFdv7VOQHJ",
   "text": "Es gibt keinen Ort auf der Erde, an dem du dich verstecken kannst.",
   "tts": "[serious] Es gibt keinen Ort auf der Erde, an dem du dich verstecken kannst.",
+  "pause_after": 0.3,
+  "stability": 0.5,
+  "tempo": 1.25
+ },
+ {
+  "who": "H",
+  "voice": "TX3LPaxmHKxFdv7VOQHJ",
+  "text": "Und die Druckwelle rast direkt auf die Erde zu.",
+  "tts": "[serious] Und die Druckwelle rast direkt auf die Erde zu.",
   "pause_after": 0.3,
   "stability": 0.5,
   "tempo": 1.25

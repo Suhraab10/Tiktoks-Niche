@@ -9,16 +9,16 @@
     #cta { display: inline-block; margin-top: 40px; font-family: "Nunito", "Emoji", sans-serif; font-weight: 900; font-size: 54px; white-space: nowrap; color: #fff; background: #e3262b; padding: 6px 36px 12px; border: 9px solid #1a0f10; border-radius: 28px; box-shadow: 0 10px 0 #1a0f10; transform: rotate(-2deg); }
   </style>
   <div id="root" data-composition-id="info" data-width="1080" data-height="1920">
-    <div id="card" class="clip" data-start="42.38" data-duration="8.21" data-track-index="0">
+    <div id="card" class="clip" data-start="56.08" data-duration="8.21" data-track-index="0">
       <div id="q">Was würdest <b>DU</b> in den letzten 8 Minuten machen?</div>
       <div id="cta">Schreib's in die Kommentare 👇</div>
     </div>
   </div>
   <script>
     const tl = gsap.timeline({ paused: true });
-    tl.fromTo("#q", { scale: 2.4, opacity: 0 }, { scale: 1, opacity: 1, duration: 0.3, ease: "back.out(2)" }, 42.38);
-    tl.fromTo("#cta", { scale: 0 }, { scale: 1, duration: 0.3, ease: "back.out(3)" }, 43.18);
-    tl.to("#cta", { scale: 1.07, duration: 0.45, yoyo: true, repeat: 15, ease: "sine.inOut" }, 43.58);
+    tl.fromTo("#q", { scale: 2.4, opacity: 0 }, { scale: 1, opacity: 1, duration: 0.3, ease: "back.out(2)" }, 56.08);
+    tl.fromTo("#cta", { scale: 0 }, { scale: 1, duration: 0.3, ease: "back.out(3)" }, 56.88);
+    tl.to("#cta", { scale: 1.07, duration: 0.45, yoyo: true, repeat: 15, ease: "sine.inOut" }, 57.28);
     window.__timelines["info"] = tl;
   </script>
 </template>

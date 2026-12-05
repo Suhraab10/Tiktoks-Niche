@@ -132,6 +132,8 @@ function callPhone(t, up, o = {}) {
   if (st === "fire" || st === "fired") { flame(165, -390, 0.9, 1); flame(-40, -120, 1.2, 2); flame(220, 0, 1.0, 3); }
   const c = pose({ x: 0, y: 1150, s: 2.0, look: [0.1, 0.1], mo: talk("C", t), brow: st === "fired" ? 0 : 0.9, blush: st === "angry" ? 0.7 : 0, sweat: st === "fire" ? 1 : 0, open: st === "bright" ? 0.15 : st === "fired" ? 0.6 : 1, eyeS: st === "fire" ? 1.25 : 1, smile: st === "fired" ? -0.1 : -0.3, hairWind: st === "fire" ? 1 : 0, noShadow: true });
   drawChar(c, CAST.boss);
+  if (o.coffee) { const mx = -150, my = 330; rrect(mx - 60, my - 90, 120, 120, 16, "#f4f2ee", { lw: 5 }); ell(mx + 72, my - 30, 26, 32, null, { lw: 8, closed: true }); flatEll(mx, my - 88, 56, 12, "#5a3a22", 1);
+    for (let q = 0; q < 5; q++) { const u = ((t * 2.2 + q / 5) % 1); ell(mx - 30 + q * 15, my - 100 - u * 60, 8 + u * 6, 8 + u * 6, "#8a5a3a", { lw: 3, alpha: 1 - u }); flatEll(mx - 20 + q * 10 + Math.sin(t * 3 + q) * 10, my - 140 - u * 200, 20 + u * 30, 20 + u * 30, "#ffffff", 0.6 * (1 - u)); } }
   if (st === "fired") { for (let q = 0; q < 6; q++) flatEll(-60 + hash(q, 1, 2) * 120, -10 - hash(q, 2, 2) * 160, 26, 18, "#1a1414", 0.55); }
   // UI
   rect(-272, -532, 544, 80, "#000000a0", { lw: 0 }); ell(-225, -492, 12, 12, "#ff3b30", { lw: 0 });
