@@ -36,6 +36,15 @@
   "tempo": 1.12
  },
  {
+  "who": "R",
+  "voice": "N2lVS1w4EtoT3dr4eOWO",
+  "text": "Bro … früher war ich mal der Endgegner.",
+  "tts": "[sighs] [sad] Bro … früher war ich mal der Endgegner.",
+  "pause_after": 0.4,
+  "stability": 0.5,
+  "tempo": 1.08
+ },
+ {
   "who": "H",
   "voice": "TX3LPaxmHKxFdv7VOQHJ",
   "text": "Im Gehirn dockt es an Opioid-Rezeptoren an. Und dann flutet Dopamin dein Belohnungssystem.",
@@ -49,6 +58,15 @@
   "voice": "TX3LPaxmHKxFdv7VOQHJ",
   "text": "Viel mehr als bei Essen, Zocken oder Liebe. Dein Gehirn denkt: Das ist das Wichtigste der Welt.",
   "tts": "Viel mehr als bei Essen, Zocken oder Liebe. [mysterious] Dein Gehirn denkt: Das ist das Wichtigste der Welt.",
+  "pause_after": 0.4,
+  "stability": 0.5,
+  "tempo": 1.12
+ },
+ {
+  "who": "H",
+  "voice": "TX3LPaxmHKxFdv7VOQHJ",
+  "text": "Sorry an deine Freundin. Sie hatte nie eine Chance.",
+  "tts": "[deadpan] Sorry an deine Freundin. Sie hatte nie eine Chance.",
   "pause_after": 0.4,
   "stability": 0.5,
   "tempo": 1.12
@@ -77,6 +95,15 @@
   "text": "Irgendwann nimmt man es nicht mehr, um high zu sein. Sondern nur noch, um sich normal zu fühlen. Das ist Sucht.",
   "tts": "[serious] Irgendwann nimmt man es nicht mehr, um high zu sein. Sondern nur noch, um sich normal zu fühlen. [dramatic] Das ist Sucht.",
   "pause_after": 0.6,
+  "stability": 0.5,
+  "tempo": 1.12
+ },
+ {
+  "who": "H",
+  "voice": "TX3LPaxmHKxFdv7VOQHJ",
+  "text": "Fentanyl hat übrigens die treuesten Kunden der Welt. Leider nicht besonders lange.",
+  "tts": "[deadpan] Fentanyl hat übrigens die treuesten Kunden der Welt. [pause] Leider nicht besonders lange.",
+  "pause_after": 0.5,
   "stability": 0.5,
   "tempo": 1.12
  },
@@ -122,6 +149,15 @@
   "text": "Wenn du so jemanden siehst: Nicht lachen, nicht filmen. Sofort 112 rufen. Naloxon kann sein Leben retten.",
   "tts": "[serious] Wenn du so jemanden siehst: Nicht lachen, nicht filmen. [urgent] Sofort eins-eins-zwei rufen. Naloxon kann sein Leben retten.",
   "pause_after": 0.4,
+  "stability": 0.5,
+  "tempo": 1.12
+ },
+ {
+  "who": "H",
+  "voice": "TX3LPaxmHKxFdv7VOQHJ",
+  "text": "Naloxon schmeißt Fentanyl von den Rezeptoren. Wie ein Türsteher um drei Uhr nachts.",
+  "tts": "[confident] Naloxon schmeißt Fentanyl von den Rezeptoren. [amused] Wie ein Türsteher um drei Uhr nachts.",
+  "pause_after": 0.3,
   "stability": 0.5,
   "tempo": 1.12
  },

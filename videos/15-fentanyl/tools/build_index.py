@@ -23,7 +23,10 @@ SFX = loop("bu", "bus", 0, T["koerper"], 0.1, "0.05", "0.4") + loop("bu2", "bus"
   one("xr2", "xray", T["s9"], 0.1, 2.0), one("hb3", "heartbeat", T["atmung"], 0.12, 2.0),
   one("br1", "breath", T["s10"], 0.18, 6.0), one("bp", "beep", T["s10"] + 1.0, 0.08, 4.0),
   one("hb4", "heartbeat", T["s11"], 0.12, 4.0), one("bp2", "beep", T["s12"], 0.12, 1.0), one("fl", "flatline", T["stopp"] + 0.3, 0.16, 3.0),
-  one("di", "dial", T["notruf"], 0.12, 2.5), one("spr", "spray", T["naloxon"] + 0.3, 0.16, 1.0), one("w14", "whoosh", T["s14"], 0.08, 1.0)]
+  one("di", "dial", T["notruf"], 0.12, 2.5), one("spr", "spray", T["naloxon"] + 0.3, 0.16, 1.0), one("w14", "whoosh", T["s14"], 0.08, 1.0),
+  one("tb", "trombone", T["j1"] + 0.9, 0.12, 2.5), one("hbk", "heartbreak", T["j2"] + 0.5, 0.16, 1.0),
+  *[one(f"st{k}", "stamp", T["j3"] + 0.25 + k * 0.18, 0.1, 0.5) for k in range(9)], one("th5", "thud", T["j3b"], 0.14, 2.0),
+  *[one(f"kk{k}", "kick", T["j4"] + 0.4 + k * 0.12, 0.08, 1.0) for k in range(0, 8, 2)]]
 SFX = [x for x in SFX if os.path.exists(f"assets/sfx/{x[1]}.mp3")]
 comp = lambda i, src, s, d, tr, z, kind="graphics": f'      <div id="{i}" data-composition-id="{i}" data-composition-src="compositions/{src}.html" data-start="{s:.2f}" data-duration="{d:.2f}" data-track-index="{tr}" data-track-kind="{kind}" data-width="1080" data-height="1920" style="z-index:{z}"></div>'
 lines = [comp("film", "film", 0, E, 0, 1), comp("title", "title", 0, E, 1, 6), comp("info", "info", 0, E, 2, 4), comp("untertitel", "untertitel", 0, E, 3, 5, "captions"),

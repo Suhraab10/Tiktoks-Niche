@@ -32,7 +32,7 @@ S(T.s1, T.s2, (t, lt) => { const u = eio(clamp(lt / 1.6)); setCam(lerp(390, 200,
 S(T.s2, T.s3, (t, lt) => {
   const xr = ramp(t, T.koerper, T.koerper + 0.5);
   setCam(150, -330, 1.05 + lt * 0.04); applyCam(); busScene(t, { teens: false, speed: 500 });
-  if (xr < 1) { const a = clamp((lt - 0.4) / 0.3) * (1 - xr); line([[300, -90], [330, -250]], { lw: 9, stroke: "#f2c94a", alpha: a }); label("FENTANYL-FOLD", 230, -30, 84, a, "#f2c94a"); }
+  if (xr < 1) { const a = clamp((lt - 0.4) / 0.3) * (1 - xr); line([[200, -550], [260, -420]], { lw: 9, stroke: "#f2c94a", alpha: a }); label("FENTANYL-FOLD", 150, -610, 84, a, "#f2c94a"); }
   if (xr > 0) {
     screen(); ctx.fillStyle = `rgba(12,28,60,${0.88 * xr})`; ctx.fillRect(0, 0, W, H); applyCam();
     ctx.save(); ctx.globalAlpha = xr; ctx.translate(180, -330); ctx.rotate(0.9); brain(0, -20, 0.2, { glow: 0.4 * Math.sin(t * 6) + 0.6 }); ctx.restore();
@@ -40,7 +40,7 @@ S(T.s2, T.s3, (t, lt) => {
   }
 });
 // D: Opioid, 50×, 2 mg
-S(T.s3, T.s4, (t, lt) => {
+S(T.s3, T.j1, (t, lt) => {
   info(t);
   const a1 = pop(t, T.s3 + 0.1), p50 = pop(t, T.fuenfzig, 0.3), mg = ramp(t, T.mg - 0.1, T.mg + 0.3);
   if (mg < 1) {
@@ -76,7 +76,7 @@ S(T.s4, T.s5, (t, lt) => {
   }
 });
 // F: Balken – Essen, Zocken, Liebe, Fentanyl
-S(T.s5, T.s6, (t, lt) => {
+S(T.s5, T.j2, (t, lt) => {
   const den = t > T.denkt - 0.05 ? 1 : 0;
   info(t, "#1a1430");
   if (den < 1) {
@@ -120,7 +120,7 @@ S(T.s7, T.s8, (t, lt) => {
   label("ENTZUG", -170, -1100, 130, pop(t, T.entzug) * (t < T.schmerz + 0.1 ? 1 : 0), "#fff");
 });
 // I: Graph – Hochs werden kleiner, Normal sinkt
-S(T.s8, T.s9, (t, lt) => {
+S(T.s8, T.j3, (t, lt) => {
   info(t, "#12182a");
   const x0 = -440, x1 = 440, y0 = 180, prog = clamp((t - T.s8 - 0.2) / 3.6);
   line([[x0, -640], [x0, 560], [x1, 560]], { lw: 8, stroke: "#fff" }); label("Gefühl", x0 + 120, -690, 58, 1, "#cfd8e2"); label("Zeit", x1 - 40, 620, 52, 1, "#cfd8e2");
@@ -171,7 +171,7 @@ S(T.s12, T.s13, (t, lt) => {
   if (t > stop) RED = 0.15 + 0.1 * Math.sin(t * 6);
 });
 // N: Hilfe – 112 + Naloxon
-S(T.s13, T.s14, (t, lt) => {
+S(T.s13, T.j4, (t, lt) => {
   const call = t > T.notruf - 0.2, nal = t > T.naloxon - 0.3;
   setCam(lerp(400, 440, lt / 6), -560, 0.82); applyCam();
   busScene(t, { fold: 1, blue: 0.7, laugh: 0, speed: 0, dark: 0.05,
@@ -183,6 +183,66 @@ S(T.s13, T.s14, (t, lt) => {
 });
 // O: Ende – Hilfe-Nummer (Karte in info.html)
 S(T.s14, T.ende + 1, (t, lt) => { setCam(400, -560, 0.82); applyCam(); busScene(t, { fold: 0.8, blue: 0.4, laugh: 0, speed: 0, dark: 0.45, teenPose: () => ({ x: 520, armL: { a: -2.6, b: 1.3, h: "fist" } }), friendPose: () => ({ x: 760, armL: { a: -1.4, b: 0, h: "fist" }, smile: -0.3, mo: 0 }) }); });
+
+// ===== Gags (schwarzer Humor, auf Kosten der Droge) =====
+function sadBar(x, base, h, col, t, o = {}) {
+  rrect(x - 110, base - h, 220, h, 20, col, { lw: 6 });
+  const fy = base - h * 0.55;
+  for (const sd of [-1, 1]) { ell(x + sd * 42, fy, 24, 28, "#fbf8f2", { lw: 4.5 }); flatEll(x + sd * 42 + (o.lookX || 0) * 8, fy + 8, 10, 10, "#1c1210"); line([[x + sd * 62, fy - 40 - (o.angry ? 0 : 10)], [x + sd * 22, fy - 40 + (o.angry ? 14 : -4)]], { lw: 6 }); }
+  const m = o.mo || 0; if (m > 0.07) ell(x, fy + 70, 26, 10 + m * 22, MOUTHC, { lw: 5 }); else line([[x - 34, fy + 80], [x, fy + 64 + (o.angry ? 0 : 0)], [x + 34, fy + 80]], { lw: 6 });
+}
+function skull(x, y, r) { ell(x, y, r, r * 0.95, "#f4f2ee", { lw: 5 }); rect(x - r * 0.5, y + r * 0.6, r, r * 0.45, "#f4f2ee", { lw: 5 }); flatEll(x - r * 0.38, y, r * 0.26, r * 0.3, "#1c1210"); flatEll(x + r * 0.38, y, r * 0.26, r * 0.3, "#1c1210"); for (let k = -1; k <= 1; k++) line([[x + k * r * 0.22, y + r * 0.62], [x + k * r * 0.22, y + r * 1.0]], { lw: 4 }); }
+// J1: Heroin, der Ex-Endgegner
+S(T.j1, T.s4, (t, lt) => {
+  info(t);
+  const k = talk("R", t);
+  rrect(160, 560 - 900, 260, 900, 22, "#e8423e", { lw: 6 }); label("Fentanyl", 290, 630, 60, 1);
+  sadBar(-260, 560, 360 + Math.sin(t * 2) * 4, "#cfd8e2", t, { mo: k, lookX: 1 }); label("Heroin", -260, 630, 60, 1);
+  const fall = eio(clamp(lt / 1.0)); ctx.save(); ctx.translate(-260 - fall * 120, 560 - 360 - 50 + fall * 380); ctx.rotate(-fall * 2.6);
+  shape([[-70, 40], [-80, -40], [-40, 0], [0, -60], [40, 0], [80, -40], [70, 40]], "#f2c94a", { lw: 5 }); ctx.restore();
+  comic("EX-ENDGEGNER", 0, -560, 110, -0.08, pop(t, T.j1 + 0.9), "#cfd8e2");
+});
+// J2: Sorry an deine Freundin
+S(T.j2, T.s6, (t, lt) => {
+  info(t, "#1a1430");
+  line([[-460, 560], [460, 560]], { lw: 8, stroke: "#fff" });
+  rrect(-345 - 85, 560 - 260, 170, 260, 18, "#7fd35a", { lw: 6 }); rrect(-115 - 85, 560 - 330, 170, 330, 18, "#3aa0ff", { lw: 6 });
+  rrect(115 - 85, 560 - 400, 170, 400, 18, "#ff6aa8", { lw: 6 }); rrect(345 - 85, -1200, 170, 1760, 18, "#e8423e", { lw: 6 });
+  const br = eout(clamp((lt - 0.5) / 0.6));
+  ctx.save(); ctx.beginPath(); ctx.rect(-2000, -2000, 2115, 4000); ctx.clip(); ctx.translate(-br * 40, br * 30); ctx.rotate(-br * 0.3); heart(115, 100, 80, "#ff6aa8"); ctx.restore();
+  ctx.save(); ctx.beginPath(); ctx.rect(115, -2000, 2000, 4000); ctx.clip(); ctx.translate(br * 40, br * 50); ctx.rotate(br * 0.3); heart(115, 100, 80, "#ff6aa8"); ctx.restore();
+  ["Essen", "Zocken", "Liebe", "Fentanyl"].forEach((n, i) => label(n, -345 + i * 230, 630, 52, 1));
+  comic("SORRY.", 0, -520, 150, -0.06, pop(t, T.j2 + 0.2), "#ff6aa8");
+});
+// J3: die treuesten Kunden der Welt
+S(T.j3, T.s9, (t, lt) => {
+  info(t, "#12182a");
+  ctx.save(); ctx.rotate(-0.05);
+  rrect(-450, -420, 900, 560, 40, "#f6efe0", { lw: 7 });
+  rect(-450, -420, 900, 130, "#e8423e", { lw: 0 }); text("FENTANYL", 0, -380, 76, { font: "Nunito", weight: "900", fill: "#fff" });
+  text("TREUEKARTE", 0, -230, 64, { font: "Nunito", weight: "900", fill: "#3b1d16" });
+  for (let k = 0; k < 10; k++) {
+    const x = -340 + (k % 5) * 170, y = -100 + Math.floor(k / 5) * 160; ell(x, y, 58, 58, null, { lw: 5, stroke: "#9a8a78" });
+    if (k < 9 && t > T.j3 + 0.25 + k * 0.18) { ctx.save(); ctx.translate(x, y); ctx.rotate(hash(k, 1, 7) - 0.5); ell(0, 0, 50, 50, "#e8423e", { lw: 0, alpha: 0.85 }); text("✔", 0, 4, 60, { font: "Nunito", weight: "900", fill: "#fff" }); ctx.restore(); }
+    if (k === 9 && t > T.j3b) { const p = pop(t, T.j3b, 0.25); ctx.save(); ctx.translate(x, y); ctx.scale(p, p); skull(0, -8, 46); ctx.restore(); }
+  }
+  ctx.restore();
+  comic("100 % Kundenbindung", 0, 360, 80, 0.04, pop(t, T.j3 + 0.6), "#ffd84a");
+});
+// J4: Naloxon, der Türsteher
+S(T.j4, T.s14, (t, lt) => {
+  info(t, "#160f2a");
+  ctx.save(); ctx.translate(0, -200); ctx.scale(0.7, 0.7); synapse(t, {});
+  for (let k = 0; k < 8; k++) {
+    const x = -560 + k * 160, kick = T.j4 + 0.4 + k * 0.12, u = clamp((t - kick) / 1.2);
+    if (u <= 0) molecule(x, 300, 0.8, t + k);
+    else { molecule(x + (hash(k, 3, 1) - 0.5) * 900 * u, 300 - 1600 * u + 900 * u * u, 0.8, t * 6 + k); }
+    const v = eout(clamp((t - kick + 0.25) / 0.35)); if (v > 0) { const bx = lerp(x + 300, x, v), by = lerp(-100, 300, v); ctx.save(); ctx.translate(bx, by); ctx.scale(1.1, 1.1); for (const [dx, dy] of [[0, 0], [38, -22], [-38, -22], [0, -44]]) ell(dx, dy, 24, 24, "#3aa0ff", { lw: 4.5 }); rect(-40, -34, 34, 16, "#111", { lw: 0 }); rect(6, -34, 34, 16, "#111", { lw: 0 }); line([[-6, -28], [6, -28]], { lw: 4 }); ctx.restore(); }
+  }
+  ctx.restore();
+  comic("NALOXON", 0, -760, 130, -0.05, pop(t, T.j4 + 0.1), "#3aa0ff");
+  comic("TÜRSTEHER-MODUS", 0, 520, 90, 0.05, pop(t, T.j4b + 0.3), "#fff");
+});
 
 // ===== Rendern =====
 let ready = false, pending = 0;

@@ -3,8 +3,8 @@
 import json, re, html
 D = json.load(open("tools/_timing.json")); SEG = D["seg"]
 S = json.load(open("skript.json"))
-NAMES = {"K": "TYP IM BUS"}
-NCOL = {"K": "#ff8a7a"}
+NAMES = {"K": "TYP IM BUS", "R": "HEROIN"}
+NCOL = {"K": "#ff8a7a", "R": "#cfd8e2"}
 for k, ws in enumerate(SEG):
     disp = [x for x in S[k]["text"].split() if x != "…"]; SEG[k] = [(disp[j], a, b) for (_, a, b, j) in ws]
 items = []

@@ -18,6 +18,10 @@ SFX = {
   "flatline": ("hospital monitor flatline long continuous beep", 3.0),
   "dial": ("smartphone dialing tone and ringing, emergency call", 3.0),
   "spray": ("nasal spray pump spritz", 1.0),
+  "trombone": ("sad trombone wah wah wah", 2.5),
+  "stamp": ("rubber stamp hitting paper, single", 0.5),
+  "kick": ("cartoon kick punch and objects flying away whoosh", 1.0),
+  "heartbreak": ("glass heart cracking and breaking, short", 1.0),
   "pad": ("dark ambient drone, somber, low", 10.0),
 }
 for name, (txt, d) in SFX.items():
