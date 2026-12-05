@@ -1,0 +1,177 @@
+[
+ {
+  "who": "H",
+  "voice": "TX3LPaxmHKxFdv7VOQHJ",
+  "text": "Was passiert, wenn ein Tsunami dein Kreuzfahrtschiff trifft?",
+  "tts": "[mysterious] Was passiert, wenn ein Tsunami dein Kreuzfahrtschiff trifft?",
+  "pause_after": 0.3,
+  "stability": 0.5,
+  "tempo": 1.25
+ },
+ {
+  "who": "H",
+  "voice": "TX3LPaxmHKxFdv7VOQHJ",
+  "text": "Du bist an Deck. Fünfhundert Kilometer bis zum nächsten Land.",
+  "tts": "[calm] Du bist an Deck. Fünfhundert Kilometer bis zum nächsten Land.",
+  "pause_after": 0.2,
+  "stability": 0.5,
+  "tempo": 1.25
+ },
+ {
+  "who": "H",
+  "voice": "TX3LPaxmHKxFdv7VOQHJ",
+  "text": "Unter dir ist das Meer fünf Kilometer tief.",
+  "tts": "[calm] Unter dir ist das Meer fünf Kilometer tief.",
+  "pause_after": 0.2,
+  "stability": 0.5,
+  "tempo": 1.25
+ },
+ {
+  "who": "H",
+  "voice": "TX3LPaxmHKxFdv7VOQHJ",
+  "text": "Die Sonne scheint, jemand macht eine Arschbombe in den Pool. Besser wird's nicht.",
+  "tts": "[happy] Die Sonne scheint, jemand macht eine Arschbombe in den Pool. Besser wird's nicht.",
+  "pause_after": 0.2,
+  "stability": 0.5,
+  "tempo": 1.25
+ },
+ {
+  "who": "C",
+  "voice": "pNInz6obpgDQGcFmaJgB",
+  "text": "Digga, hier spricht euer Kapitän, Digga! Das Buffet ist eröffnet, Digga!",
+  "tts": "[cheerful] [loud] Digga, hier spricht euer Kapitän, Digga! Das Buffet ist eröffnet, Digga!",
+  "pause_after": 0.3,
+  "stability": 0.5,
+  "tempo": 1.2,
+  "af": "highpass=f=320,lowpass=f=3400,acompressor=threshold=0.1:ratio=4"
+ },
+ {
+  "who": "H",
+  "voice": "TX3LPaxmHKxFdv7VOQHJ",
+  "text": "Weit weg bebt der Meeresboden. Eine Welle startet.",
+  "tts": "[mysterious] Weit weg bebt der Meeresboden. Eine Welle startet.",
+  "pause_after": 0.2,
+  "stability": 0.5,
+  "tempo": 1.25
+ },
+ {
+  "who": "H",
+  "voice": "TX3LPaxmHKxFdv7VOQHJ",
+  "text": "Sie ist so schnell wie ein Flugzeug. Achthundert Kilometer pro Stunde.",
+  "tts": "[tense] Sie ist so schnell wie ein Flugzeug. Achthundert Kilometer pro Stunde.",
+  "pause_after": 0.2,
+  "stability": 0.5,
+  "tempo": 1.25
+ },
+ {
+  "who": "H",
+  "voice": "TX3LPaxmHKxFdv7VOQHJ",
+  "text": "Auf offenem Meer ist ein Tsunami eigentlich nur einen Meter hoch. Schiffe merken ihn nicht mal.",
+  "tts": "[calm] Auf offenem Meer ist ein Tsunami eigentlich nur einen Meter hoch. Schiffe merken ihn nicht mal.",
+  "pause_after": 0.4,
+  "stability": 0.5,
+  "tempo": 1.25
+ },
+ {
+  "who": "H",
+  "voice": "TX3LPaxmHKxFdv7VOQHJ",
+  "text": "Aber dieser hier schon.",
+  "tts": "[ominous] Aber dieser hier schon.",
+  "pause_after": 0.3,
+  "stability": 0.5,
+  "tempo": 1.25
+ },
+ {
+  "who": "C",
+  "voice": "pNInz6obpgDQGcFmaJgB",
+  "text": "Digga … was ist das für ein Berg da, Digga? Wir sind doch auf dem Meer, Digga!",
+  "tts": "[confused] Digga … was ist das für ein Berg da, Digga? Wir sind doch auf dem Meer, Digga!",
+  "pause_after": 0.2,
+  "stability": 0.5,
+  "tempo": 1.2,
+  "af": "highpass=f=320,lowpass=f=3400,acompressor=threshold=0.1:ratio=4"
+ },
+ {
+  "who": "H",
+  "voice": "TX3LPaxmHKxFdv7VOQHJ",
+  "text": "Die Welle kommt von der Seite. Hundert Meter hoch. Zweihundert. Dreihundert.",
+  "tts": "[dramatic] Die Welle kommt von der Seite. Hundert Meter hoch. Zweihundert. Dreihundert.",
+  "pause_after": 0.2,
+  "stability": 0.5,
+  "tempo": 1.25
+ },
+ {
+  "who": "H",
+  "voice": "TX3LPaxmHKxFdv7VOQHJ",
+  "text": "Das Schiff kann nicht mehr rechtzeitig wenden.",
+  "tts": "[dramatic] Das Schiff kann nicht mehr rechtzeitig wenden.",
+  "pause_after": 0.1,
+  "stability": 0.5,
+  "tempo": 1.25
+ },
+ {
+  "who": "H",
+  "voice": "TX3LPaxmHKxFdv7VOQHJ",
+  "text": "Leute rennen unter Deck. Einer rettet noch schnell seinen Teller vom Buffet.",
+  "tts": "[dramatic] Leute rennen unter Deck. Einer rettet noch schnell seinen Teller vom Buffet.",
+  "pause_after": 0.2,
+  "stability": 0.5,
+  "tempo": 1.25
+ },
+ {
+  "who": "C",
+  "voice": "pNInz6obpgDQGcFmaJgB",
+  "text": "Digga, ich dreh das Ding, Digga! Es dreht sich nicht, Digga!",
+  "tts": "[panicking] [shouting] Digga, ich dreh das Ding, Digga! Es dreht sich nicht, Digga!",
+  "pause_after": 0.2,
+  "stability": 0.5,
+  "tempo": 1.2,
+  "af": "highpass=f=320,lowpass=f=3400,acompressor=threshold=0.1:ratio=4"
+ },
+ {
+  "who": "H",
+  "voice": "TX3LPaxmHKxFdv7VOQHJ",
+  "text": "Die Welle ist höher als ein Wolkenkratzer.",
+  "tts": "[awe] Die Welle ist höher als ein Wolkenkratzer.",
+  "pause_after": 0.2,
+  "stability": 0.5,
+  "tempo": 1.25
+ },
+ {
+  "who": "H",
+  "voice": "TX3LPaxmHKxFdv7VOQHJ",
+  "text": "Ihr Schatten legt sich über das ganze Schiff.",
+  "tts": "[ominous] Ihr Schatten legt sich über das ganze Schiff.",
+  "pause_after": 0.2,
+  "stability": 0.5,
+  "tempo": 1.25
+ },
+ {
+  "who": "H",
+  "voice": "TX3LPaxmHKxFdv7VOQHJ",
+  "text": "Es gibt keinen Ort mehr, an den du rennen kannst.",
+  "tts": "[serious] Es gibt keinen Ort mehr, an den du rennen kannst.",
+  "pause_after": 0.2,
+  "stability": 0.5,
+  "tempo": 1.25
+ },
+ {
+  "who": "C",
+  "voice": "pNInz6obpgDQGcFmaJgB",
+  "text": "Digga … das Buffet ist geschlossen.",
+  "tts": "[calm] [deadpan] Digga … das Buffet ist geschlossen.",
+  "pause_after": 5.0,
+  "stability": 0.5,
+  "tempo": 1.2,
+  "af": "highpass=f=320,lowpass=f=3400,acompressor=threshold=0.1:ratio=4"
+ },
+ {
+  "who": "H",
+  "voice": "TX3LPaxmHKxFdv7VOQHJ",
+  "text": "Keine Sorge: So eine Riesenwelle mitten auf dem Meer ist extrem unwahrscheinlich. Aber was würdest du als Erstes retten? Schreib's in die Kommentare!",
+  "tts": "[casual] Keine Sorge: So eine Riesenwelle mitten auf dem Meer ist extrem unwahrscheinlich. Aber was würdest du als Erstes retten? Schreib's in die Kommentare!",
+  "pause_after": 0.3,
+  "stability": 0.5,
+  "tempo": 1.25
+ }
+]
