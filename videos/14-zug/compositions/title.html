@@ -1,0 +1,53 @@
+<template>
+  <style>
+    @font-face { font-family: "Nunito"; font-weight: 900; src: url("assets/fonts/Nunito900.woff2") format("woff2"); }
+    @font-face { font-family: "Emoji"; src: url("assets/fonts/NotoColorEmoji.ttf"); }
+    #root { position: absolute; inset: 0; pointer-events: none; }
+    #tz { position: absolute; left: 40px; width: 1000px; top: 230px; text-align: center; font-family: "Nunito", "Emoji", sans-serif; font-weight: 900; }
+    #tz .big { font-size: 128px; line-height: 1.05; color: #fff; -webkit-text-stroke: 20px #1a0f10; paint-order: stroke fill; text-shadow: 0 10px 0 #1a0f10; }
+    #t2 { color: #ffe11a !important; }
+    #vs { display: inline-block; margin: 10px 0; font-size: 80px; color: #fff; background: #e3262b; padding: 0 30px 8px; border: 9px solid #1a0f10; border-radius: 24px; box-shadow: 0 8px 0 #1a0f10; }
+    .lv { position: absolute; left: 60px; width: 960px; top: 250px; text-align: center; font-family: "Nunito", "Emoji", sans-serif; font-weight: 900; }
+    .tag { display: inline-block; font-size: 64px; color: #fff; padding: 2px 30px 8px; border: 9px solid #1a0f10; border-radius: 24px; box-shadow: 0 8px 0 #1a0f10; -webkit-text-stroke: 8px #1a0f10; paint-order: stroke fill; }
+    .nm { margin-top: 22px; font-size: 96px; color: #fff; -webkit-text-stroke: 18px #1a0f10; paint-order: stroke fill; text-shadow: 0 9px 0 #1a0f10; }
+  </style>
+  <div id="root" data-composition-id="title" data-width="1080" data-height="1920">
+    <div id="tz" class="clip" data-start="0" data-duration="3.75" data-track-index="0">
+      <div id="t1" class="big">ZUG 🚂</div><div id="vs">VS.</div><div id="t2" class="big">PRIVATJET ✈️</div>
+    </div>
+    <div id="l0" class="clip lv" data-start="4.10" data-duration="2.50" data-track-index="1">
+      <div class="tag" style="background:#7fd35a">LEVEL 1</div><div class="nm">Stein 🪨</div>
+    </div>
+    <div id="l1" class="clip lv" data-start="11.00" data-duration="2.40" data-track-index="2">
+      <div class="tag" style="background:#3aa0ff">LEVEL 2</div><div class="nm">PlayStation 5 🎮</div>
+    </div>
+    <div id="l2" class="clip lv" data-start="18.00" data-duration="2.80" data-track-index="3">
+      <div class="tag" style="background:#ffa21a">LEVEL 3</div><div class="nm">Auto 🚗</div>
+    </div>
+    <div id="l3" class="clip lv" data-start="26.30" data-duration="2.30" data-track-index="4">
+      <div class="tag" style="background:#ff3a3a">FINALE</div><div class="nm">Privatjet ✈️</div>
+    </div>
+  </div>
+  <script>
+    const tl = gsap.timeline({ paused: true });
+    tl.fromTo("#t1", { x: -900 }, { x: 0, duration: 0.25, ease: "power3.out" }, 0.1);
+    tl.fromTo("#vs", { scale: 4, opacity: 0 }, { scale: 1, opacity: 1, duration: 0.2, ease: "back.out(2)" }, 0.4);
+    tl.fromTo("#t2", { x: 900 }, { x: 0, duration: 0.25, ease: "power3.out" }, 0.6);
+    tl.to("#tz", { x: 12, duration: 0.04, yoyo: true, repeat: 9, ease: "none" }, 2.65);
+    tl.to("#tz", { opacity: 0, scale: 1.3, duration: 0.25 }, 3.50);
+    tl.fromTo("#l0 .tag", { scale: 3, opacity: 0, rotation: -12 }, { scale: 1, opacity: 1, rotation: -3, duration: 0.25, ease: "back.out(2)" }, 4.15);
+    tl.fromTo("#l0 .nm", { y: 50, opacity: 0 }, { y: 0, opacity: 1, duration: 0.25, ease: "back.out(2)" }, 4.40);
+    tl.to("#l0", { opacity: 0, y: -40, duration: 0.25 }, 6.35);
+    tl.fromTo("#l1 .tag", { scale: 3, opacity: 0, rotation: -12 }, { scale: 1, opacity: 1, rotation: -3, duration: 0.25, ease: "back.out(2)" }, 11.05);
+    tl.fromTo("#l1 .nm", { y: 50, opacity: 0 }, { y: 0, opacity: 1, duration: 0.25, ease: "back.out(2)" }, 11.30);
+    tl.to("#l1", { opacity: 0, y: -40, duration: 0.25 }, 13.15);
+    tl.fromTo("#l2 .tag", { scale: 3, opacity: 0, rotation: -12 }, { scale: 1, opacity: 1, rotation: -3, duration: 0.25, ease: "back.out(2)" }, 18.05);
+    tl.fromTo("#l2 .nm", { y: 50, opacity: 0 }, { y: 0, opacity: 1, duration: 0.25, ease: "back.out(2)" }, 18.30);
+    tl.to("#l2", { opacity: 0, y: -40, duration: 0.25 }, 20.55);
+    tl.fromTo("#l3 .tag", { scale: 3, opacity: 0, rotation: -12 }, { scale: 1, opacity: 1, rotation: -3, duration: 0.25, ease: "back.out(2)" }, 26.35);
+    tl.fromTo("#l3 .nm", { y: 50, opacity: 0 }, { y: 0, opacity: 1, duration: 0.25, ease: "back.out(2)" }, 26.60);
+    tl.to("#l3", { opacity: 0, y: -40, duration: 0.25 }, 28.35);
+    tl.to({}, { duration: 0.01 }, 44.49);
+    window.__timelines["title"] = tl;
+  </script>
+</template>
