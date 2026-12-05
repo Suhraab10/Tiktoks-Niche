@@ -1,0 +1,173 @@
+[
+ {
+  "who": "H",
+  "voice": "TX3LPaxmHKxFdv7VOQHJ",
+  "text": "Plötzlich bekommt jeder Mensch auf der Welt dieselbe Nachricht.",
+  "tts": "[mysterious] Plötzlich bekommt jeder Mensch auf der Welt dieselbe Nachricht.",
+  "pause_after": 0.3,
+  "stability": 0.5,
+  "tempo": 1.15
+ },
+ {
+  "who": "R",
+  "voice": "N2lVS1w4EtoT3dr4eOWO",
+  "text": "Achtung. In zwei Stunden wird die gesamte Menschheit verschwinden.",
+  "tts": "[serious] Achtung. In zwei Stunden wird die gesamte Menschheit verschwinden.",
+  "pause_after": 0.4,
+  "stability": 0.5,
+  "tempo": 1.0
+ },
+ {
+  "who": "H",
+  "voice": "TX3LPaxmHKxFdv7VOQHJ",
+  "text": "Panik. Die Straßen sind voll. Manche beten, manche rufen noch schnell ihre Mama an.",
+  "tts": "[dramatic] Panik. Die Straßen sind voll. Manche beten, manche rufen noch schnell ihre Mama an.",
+  "pause_after": 0.3,
+  "stability": 0.5,
+  "tempo": 1.15
+ },
+ {
+  "who": "H",
+  "voice": "TX3LPaxmHKxFdv7VOQHJ",
+  "text": "Und Kevin? Kevin hat eine Entscheidung getroffen.",
+  "tts": "[curious] Und Kevin? [serious] Kevin hat eine Entscheidung getroffen.",
+  "pause_after": 0.3,
+  "stability": 0.5,
+  "tempo": 1.15
+ },
+ {
+  "who": "K",
+  "voice": "IKne3meq5aSn9XLyUdCD",
+  "text": "Wenn ich schon gehe … dann goone ich ein letztes Mal.",
+  "tts": "[determined] Wenn ich schon gehe … [serious] dann goone ich ein letztes Mal.",
+  "pause_after": 0.3,
+  "stability": 0.5,
+  "tempo": 1.1
+ },
+ {
+  "who": "H",
+  "voice": "TX3LPaxmHKxFdv7VOQHJ",
+  "text": "Tür zu. Vorhänge zu. Respekt.",
+  "tts": "[deadpan] Tür zu. Vorhänge zu. [pause] Respekt.",
+  "pause_after": 0.5,
+  "stability": 0.5,
+  "tempo": 1.15
+ },
+ {
+  "who": "H",
+  "voice": "TX3LPaxmHKxFdv7VOQHJ",
+  "text": "Noch drei Sekunden. Zwei. Eins.",
+  "tts": "[whispers] Noch drei Sekunden. [whispers] Zwei. [whispers] Eins.",
+  "pause_after": 1.2,
+  "stability": 0.5,
+  "tempo": 1.15
+ },
+ {
+  "who": "H",
+  "voice": "TX3LPaxmHKxFdv7VOQHJ",
+  "text": "Und dann ist die Erde leer. Aber was würde jetzt eigentlich passieren?",
+  "tts": "[mysterious] Und dann … ist die Erde leer. [curious] Aber was würde jetzt eigentlich passieren?",
+  "pause_after": 0.4,
+  "stability": 0.5,
+  "tempo": 1.15
+ },
+ {
+  "who": "H",
+  "voice": "TX3LPaxmHKxFdv7VOQHJ",
+  "text": "Nach ein paar Stunden: Niemand kümmert sich mehr um die Kraftwerke. Überall geht das Licht aus.",
+  "tts": "[serious] Nach ein paar Stunden: Niemand kümmert sich mehr um die Kraftwerke. Überall geht das Licht aus.",
+  "pause_after": 0.4,
+  "stability": 0.5,
+  "tempo": 1.15
+ },
+ {
+  "who": "H",
+  "voice": "TX3LPaxmHKxFdv7VOQHJ",
+  "text": "Nach zwei Tagen: Ohne Pumpen laufen die U-Bahn-Tunnel voll Wasser.",
+  "tts": "Nach zwei Tagen: Ohne Pumpen laufen die U-Bahn-Tunnel voll Wasser.",
+  "pause_after": 0.3,
+  "stability": 0.5,
+  "tempo": 1.15
+ },
+ {
+  "who": "H",
+  "voice": "TX3LPaxmHKxFdv7VOQHJ",
+  "text": "Nach einem Monat: Hunde und Katzen müssen jetzt selbst jagen. Die kleinen Hunde haben es schwer.",
+  "tts": "Nach einem Monat: Hunde und Katzen müssen jetzt selbst jagen. [deadpan] Die kleinen Hunde haben es schwer.",
+  "pause_after": 0.4,
+  "stability": 0.5,
+  "tempo": 1.15
+ },
+ {
+  "who": "H",
+  "voice": "TX3LPaxmHKxFdv7VOQHJ",
+  "text": "Nach einem Jahr: Gras und Unkraut brechen durch den Asphalt.",
+  "tts": "Nach einem Jahr: Gras und Unkraut brechen durch den Asphalt.",
+  "pause_after": 0.3,
+  "stability": 0.5,
+  "tempo": 1.15
+ },
+ {
+  "who": "H",
+  "voice": "TX3LPaxmHKxFdv7VOQHJ",
+  "text": "Nach zehn Jahren: Bäume wachsen mitten auf der Straße. Wildschweine laufen durch die Innenstadt.",
+  "tts": "Nach zehn Jahren: Bäume wachsen mitten auf der Straße. [amused] Wildschweine laufen durch die Innenstadt.",
+  "pause_after": 0.3,
+  "stability": 0.5,
+  "tempo": 1.15
+ },
+ {
+  "who": "H",
+  "voice": "TX3LPaxmHKxFdv7VOQHJ",
+  "text": "Nach fünfzig Jahren: Ranken klettern die Hochhäuser hoch. Holzhäuser sind längst eingestürzt.",
+  "tts": "Nach fünfzig Jahren: Ranken klettern die Hochhäuser hoch. Holzhäuser sind längst eingestürzt.",
+  "pause_after": 0.3,
+  "stability": 0.5,
+  "tempo": 1.15
+ },
+ {
+  "who": "H",
+  "voice": "TX3LPaxmHKxFdv7VOQHJ",
+  "text": "Nach hundert Jahren: Brücken rosten durch und stürzen ins Wasser.",
+  "tts": "[dramatic] Nach hundert Jahren: Brücken rosten durch und stürzen ins Wasser.",
+  "pause_after": 0.3,
+  "stability": 0.5,
+  "tempo": 1.15
+ },
+ {
+  "who": "H",
+  "voice": "TX3LPaxmHKxFdv7VOQHJ",
+  "text": "Nach dreihundert Jahren: Die Hochhäuser fallen. Die Stadt ist ein Wald.",
+  "tts": "[dramatic] Nach dreihundert Jahren: Die Hochhäuser fallen. [mysterious] Die Stadt ist ein Wald.",
+  "pause_after": 0.4,
+  "stability": 0.5,
+  "tempo": 1.15
+ },
+ {
+  "who": "H",
+  "voice": "TX3LPaxmHKxFdv7VOQHJ",
+  "text": "Nach zehntausend Jahren: Fast alles ist weg. Nur die Pyramiden stehen noch.",
+  "tts": "[mysterious] Nach zehntausend Jahren: Fast alles ist weg. Nur die Pyramiden stehen noch.",
+  "pause_after": 0.5,
+  "stability": 0.5,
+  "tempo": 1.15
+ },
+ {
+  "who": "H",
+  "voice": "TX3LPaxmHKxFdv7VOQHJ",
+  "text": "Und wenn eines Tages Aliens kommen, finden sie nur eine Sache: Kevins Browserverlauf.",
+  "tts": "[mysterious] Und wenn eines Tages Aliens kommen, finden sie nur eine Sache: [pause] [deadpan] Kevins Browserverlauf.",
+  "pause_after": 0.5,
+  "stability": 0.5,
+  "tempo": 1.15
+ },
+ {
+  "who": "H",
+  "voice": "TX3LPaxmHKxFdv7VOQHJ",
+  "text": "Was würdest du in deinen letzten zwei Stunden machen? Schreib's in die Kommentare!",
+  "tts": "[excited] Was würdest du in deinen letzten zwei Stunden machen? Schreib's in die Kommentare!",
+  "pause_after": 0.3,
+  "stability": 0.5,
+  "tempo": 1.15
+ }
+]
