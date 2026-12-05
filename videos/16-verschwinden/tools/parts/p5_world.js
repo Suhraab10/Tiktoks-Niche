@@ -39,7 +39,7 @@ function bigPhone(t, a, o = {}) {
 function phoneWall(t) {
   ctx.fillStyle = "#1c2233"; ctx.fillRect(-3000, -3000, 6000, 6000);
   for (let k = 0; k < 24; k++) {
-    const x = -450 + (k % 4) * 300, y = -1150 + Math.floor(k / 4) * 420, on = t > 0.15 + hash(k, 1, 3) * 1.6;
+    const x = -450 + (k % 4) * 300, y = -1150 + Math.floor(k / 4) * 420, on = t > (k === 5 ? 0.25 : 0.15 + hash(k, 1, 3) * 1.6);
     ctx.save(); ctx.translate(x + (on ? Math.sin(t * 50 + k) * 5 : 0), y); ctx.rotate((hash(k, 2, 3) - 0.5) * 0.3);
     rrect(-95, -170, 190, 340, 26, "#202028", { lw: 5 }); rect(-80, -150, 160, 300, on ? "#f4f2ee" : "#2a3a50", { lw: 0 });
     if (on) { rect(-80, -150, 160, 40, "#e8323e", { lw: 0 }); text("WARNUNG", 0, -130, 26, { font: "Nunito", weight: "900", fill: "#fff" }); for (let q = 0; q < 4; q++) rect(-64, -90 + q * 34, 128 - (q === 3 ? 50 : 0), 14, "#9a9a9a", { lw: 0 }); }
