@@ -1,11 +1,8 @@
 [
- {"who": "D", "at": 3.0, "voice": "bIHbv24MWmeRgasZH58o", "text": "Noch zwei Stunden. Ganz entspannt.", "tts": "[calm] [sighs] Noch zwei Stunden. Ganz entspannt.", "tempo": 1.05},
- {"who": "D", "at": 11.7, "voice": "bIHbv24MWmeRgasZH58o", "text": "Was war das?!", "tts": "[shocked] [breathless] Was war das?!", "tempo": 1.05},
- {"who": "D", "at": 16.7, "voice": "bIHbv24MWmeRgasZH58o", "text": "Okay. Feuer ist aus.", "tts": "[breathless] [relieved] Okay. Feuer ist aus.", "tempo": 1.05},
- {"who": "D", "at": 20.6, "voice": "bIHbv24MWmeRgasZH58o", "text": "Nein … nicht auch noch das.", "tts": "[whispers] [desperate] Nein … nicht auch noch das.", "tempo": 1.05},
- {"who": "D", "at": 24.6, "voice": "bIHbv24MWmeRgasZH58o", "text": "Zu weit. Das schaffen wir nie.", "tts": "[tense] [whispers] Zu weit. Das schaffen wir nie.", "tempo": 1.05},
- {"who": "D", "at": 27.2, "voice": "bIHbv24MWmeRgasZH58o", "text": "Der Fluss. Unsere einzige Chance.", "tts": "[determined] [whispers] Der Fluss. Unsere einzige Chance.", "tempo": 1.05},
- {"who": "D", "at": 43.7, "voice": "bIHbv24MWmeRgasZH58o", "text": "Nase hoch … ganz ruhig …", "tts": "[whispers] [breathless] Nase hoch … ganz ruhig …", "tempo": 1.0},
- {"who": "D", "at": 50.8, "voice": "bIHbv24MWmeRgasZH58o", "text": "Wir … leben?", "tts": "[breathless] [shocked] Wir … leben?", "tempo": 1.0},
- {"who": "D", "at": 54.2, "voice": "bIHbv24MWmeRgasZH58o", "text": "Alle. Alle hundertachtzig.", "tts": "[emotional] [crying] Alle. Alle hundertachtzig.", "tempo": 1.0}
+ {"who": "D", "at": 2.7, "voice": "bIHbv24MWmeRgasZH58o", "text": "Beide Triebwerke … weg.", "tts": "[panicked] [breathless] Beide Triebwerke … weg.", "tempo": 1.08},
+ {"who": "D", "at": 7.0, "voice": "bIHbv24MWmeRgasZH58o", "text": "Kein Flughafen. Nur Meer.", "tts": "[tense] [whispers] Kein Flughafen. Nur Meer.", "tempo": 1.08},
+ {"who": "D", "at": 12.9, "voice": "bIHbv24MWmeRgasZH58o", "text": "Da! Eine Insel!", "tts": "[shouting] [hopeful] Da! Eine Insel!", "tempo": 1.08},
+ {"who": "D", "at": 19.1, "voice": "bIHbv24MWmeRgasZH58o", "text": "Nase hoch … halt durch …", "tts": "[whispers] [straining] Nase hoch … halt durch …", "tempo": 1.08},
+ {"who": "D", "at": 26.4, "voice": "bIHbv24MWmeRgasZH58o", "text": "Ich … lebe?", "tts": "[breathless] [whispers] Ich … lebe?", "tempo": 1.08},
+ {"who": "D", "at": 29.6, "voice": "bIHbv24MWmeRgasZH58o", "text": "Aber … wo bin ich hier?", "tts": "[confused] [whispers] Aber … wo bin ich hier?", "tempo": 1.08}
 ]

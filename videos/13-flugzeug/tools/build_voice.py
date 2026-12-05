@@ -20,7 +20,7 @@ for i, seg in enumerate(S):
     ins.append((out, seg["at"]))
     print(i, seg["at"], "→", round(seg["at"] + b - a, 2), "next", S[i + 1]["at"] if i + 1 < len(S) else "-")
 f = "".join(f"[{k + 1}:a]adelay={int(t * 1000)}[d{k}];" for k, (_, t) in enumerate(ins)) + "[0:a]" + "".join(f"[d{k}]" for k in range(len(ins))) + f"amix=inputs={len(ins) + 1}:normalize=0,aecho=0.8:0.6:35:0.18[o]"
-cmd = ["ffmpeg", "-v", "error", "-y", "-f", "lavfi", "-t", "66", "-i", "anullsrc=r=44100:cl=mono"]
+cmd = ["ffmpeg", "-v", "error", "-y", "-f", "lavfi", "-t", "40", "-i", "anullsrc=r=44100:cl=mono"]
 for p, _ in ins: cmd += ["-i", p]
 subprocess.run(cmd + ["-filter_complex", f, "-map", "[o]", "-c:a", "pcm_s16le", "assets/voice/voice.wav"], check=True)
 json.dump(words, open("assets/voice/words.json", "w"), ensure_ascii=False, indent=0)

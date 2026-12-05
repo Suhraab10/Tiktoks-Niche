@@ -1,7 +1,7 @@
 # Video 13: Titel „POV: Dein Flugzeug stürzt ab“ (kein „Was wäre wenn“, keine Kursiv-Zeile)
 import json
 T = json.load(open("tools/_timing.json"))["T"]
-d = round(T["t1"] + 0.7, 2)
+d = 2.8
 words = "Dein Flugzeug stürzt ab".split()
 spans = " ".join(f'<span id="w{i}" class="w">{w}</span>' for i, w in enumerate(words))
 open("compositions/title.html", "w").write(f'''<template>

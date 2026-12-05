@@ -23,6 +23,11 @@ SFX = {
   "creak": ("airplane fuselage metal groaning and creaking under stress", 3.0),
   "breath": ("man breathing heavily and nervously, close to microphone", 4.0),
   "drip": ("water dripping in a quiet metal room, single drops", 4.0),
+  "crashsand": ("airplane crash landing on a sandy beach, violent metal crunching, scraping and skidding through sand, trees snapping", 4.0),
+  "ringing": ("high pitched ear ringing tinnitus after an explosion, muffled", 3.0),
+  "glass": ("thick cockpit windshield glass cracking", 1.0),
+  "beach": ("calm tropical beach, gentle waves on sand, distant seagulls, light wind", 10.0),
+  "beep": ("airplane cockpit rapid altitude warning beeps getting faster, electronic, no voice", 3.0),
   "cheer": ("relieved people clapping and cheering outdoors", 3.0),
 }
 for name, (txt, d) in SFX.items():
