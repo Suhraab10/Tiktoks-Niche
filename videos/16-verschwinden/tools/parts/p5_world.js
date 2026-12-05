@@ -72,8 +72,10 @@ function car(x, y, col, o = {}) {
 function grassTuft(x, y, s, col = "#6fae4a") { for (let k = -2; k <= 2; k++) line([[x + k * 8 * s, y], [x + k * 22 * s, y - (40 + Math.abs(k) * -6) * s]], { lw: 5, stroke: col }); }
 function city(t, o = {}) {
   const nt = o.night || 0;
-  sky(nt ? "#0c1430" : "#9cc6e6", nt ? "#2a3060" : "#e8e4d6", -3200, -500);
-  if (nt) for (let k = 0; k < 40; k++) flatEll((hash(k, 1, 8) - 0.5) * 3000, -3200 + hash(k, 2, 8) * 1800, 4, 4, "#fff", 0.8);
+  if (o.storm) { sky("#1a1f27", "#4c545c", -3200, -500); for (let k = 0; k < 14; k++) flatEll((hash(k, 1, 4) - 0.5) * 4200, -3000 + hash(k, 2, 4) * 1700, 520 + hash(k, 3, 4) * 400, 150 + hash(k, 4, 4) * 90, k % 2 ? "#2a3038" : "#363d46", 0.85); }
+  else sky(nt ? "#0c1430" : "#9cc6e6", nt ? "#2a3060" : "#e8e4d6", -3200, -500);
+  if (o.storm) {}
+  else if (nt) for (let k = 0; k < 40; k++) flatEll((hash(k, 1, 8) - 0.5) * 3000, -3200 + hash(k, 2, 8) * 1800, 4, 4, "#fff", 0.8);
   else { cloud(-500, -2500, 1.4); cloud(600, -2700, 1.1); }
   skyline(t, o);
   // vordere Häuserzeile
@@ -83,6 +85,7 @@ function city(t, o = {}) {
   line([[-4000, 0], [4000, 0]], { lw: 6 });
   for (let k = -6; k <= 6; k++) rect(k * 520 - 90, 330, 180, 26, o.grass ? "#c8c4a0" : "#f2efe6", { lw: 0, alpha: 1 - (o.grass || 0) * 0.7 });
   if (o.cracks) for (let k = 0; k < 14; k++) { const x = (hash(k, 1, 2) - 0.5) * 2400, y = 80 + hash(k, 2, 2) * 900; line([[x, y], [x + 60, y + 40], [x + 30, y + 110]], { lw: 4, stroke: "#3b2a20" }); for (let q = 0; q < 3; q++) grassTuft(x + q * 50, y + 60, 2.6 * o.cracks); }
+  if (o.storm) { ctx.fillStyle = "rgba(30,38,46,0.35)"; ctx.fillRect(-4000, 0, 8000, 3000); for (let k = 0; k < 9; k++) { const x = (hash(k, 1, 6) - 0.5) * 2800, y = 140 + hash(k, 2, 6) * 900, w = 140 + hash(k, 3, 6) * 160; flatEll(x, y, w, w * 0.22, "#6a7a88", 0.7); flatEll(x - w * 0.2, y - 4, w * 0.4, w * 0.05, "#c8d4de", 0.5); for (let q = 0; q < 2; q++) { const u = ((TNOW * 1.6 + hash(k, q + 5, 6)) % 1); ctx.save(); ctx.globalAlpha = 0.6 * (1 - u); ctx.strokeStyle = "#dfe8ef"; ctx.lineWidth = 3; ctx.beginPath(); ctx.ellipse(x + (q - 0.5) * w * 0.8, y, 10 + u * 50, 3 + u * 12, 0, 0, 7); ctx.stroke(); ctx.restore(); } } }
   for (const [x, y, c] of o.cars || []) car(x, y, c, { rust: o.rust, moss: o.moss });
   if (o.trees) for (let k = 0; k < 7; k++) tree(-1500 + k * 480 + hash(k, 3, 3) * 120, 200 + (k % 3) * 160, 0.6 + 1.5 * o.trees, "#5f9a42");
   if (nt) { ctx.fillStyle = `rgba(8,12,40,${0.35 * nt})`; ctx.fillRect(-4000, -4000, 8000, 8000); }
@@ -187,4 +190,67 @@ function crowd(t, o = {}) {
     c.alpha = lv > 0 ? 1 - lv : 1; drawChar(c, sp);
     if (lv > 0) { sparkles(c.x, y - 300 * s, 180 * s, t, 1 - lv); clothes(x, y, sp, s * lv); }
   }
+}
+// ---------- POV: Kevin starrt auf sein Handy ----------
+function povPhone(t, o = {}) {
+  screen();
+  const sx = Math.sin(t * 1.3) * 10 + (o.buzz || 0) * Math.sin(t * 45) * 8, sy = Math.sin(t * 1.7 + 1) * 8, z = 1 + (o.full || 0) * 0.12;
+  const cx = 540 + sx, cy = 860 + sy;
+  ctx.save(); ctx.translate(cx, cy); ctx.rotate(-0.05 + Math.sin(t * 0.9) * 0.015); ctx.scale(z, z);
+  rrect(-300, -560, 600, 1120, 64, "#15151b", { lw: 8 });
+  ctx.save(); ctx.beginPath(); ctx.roundRect(-272, -532, 544, 1064, 46); ctx.clip();
+  ctx.fillStyle = "#0e0e14"; ctx.fillRect(-272, -532, 544, 1064);
+  // Feed scrollt
+  const sc = o.scroll || 0, PAL = [["#ff7a59", "#ffd166"], ["#5b8def", "#9be7ff"], ["#b06ab3", "#ffb3c7"], ["#3ec97a", "#c9f27a"], ["#ff4f7b", "#ffa94d"]];
+  for (let k = -1; k < 6; k++) {
+    const idx = k + Math.floor(sc / 330), y = -470 + idx * 330 - sc, p = PAL[((idx % 5) + 5) % 5];
+    const g = ctx.createLinearGradient(0, y, 0, y + 290); g.addColorStop(0, p[0]); g.addColorStop(1, p[1]);
+    ctx.fillStyle = g; ctx.beginPath(); ctx.roundRect(-250, y, 500, 290, 26); ctx.fill();
+    ell(-200, y + 40, 22, 22, "#ffffffc0", { lw: 0 }); rect(-165, y + 30, 140, 16, "#ffffffa0", { lw: 0 });
+    text(["😂", "🔥", "🐶", "💀", "🍕"][((idx % 5) + 5) % 5], 0, y + 160, 110, { font: "Noto Color Emoji" });
+    text("♥ " + (12 + ((idx * 37) % 90)) + "K", 170, y + 260, 30, { font: "Nunito", weight: "900", fill: "#fff" });
+  }
+  rect(-272, -532, 544, 56, "#0e0e14e0", { lw: 0 }); text("14:00", -200, -503, 30, { font: "Nunito", weight: "900", fill: "#fff" });
+  // Benachrichtigung fällt rein
+  if (o.t0 != null) { const b = pop(t, o.t0, 0.3); if (b > 0) {
+    ctx.save(); ctx.translate(0, -340 + (1 - b) * -300); ctx.globalAlpha *= clamp(b);
+    rrect(-256, -130, 512, 300, 34, "#f4f2ee", { lw: 0 });
+    rrect(-232, -108, 64, 64, 14, "#e8323e", { lw: 0 }); text("!", -200, -76, 50, { font: "Nunito", weight: "900", fill: "#fff" });
+    text("WARNUNG · Regierung", -150, -78, 33, { font: "Nunito", weight: "900", fill: "#2a1d18", align: "left" });
+    text("In 2 Stunden wird die", -232, -8, 37, { font: "Nunito", weight: "900", fill: "#2a1d18", align: "left" });
+    text("gesamte Menschheit", -232, 42, 37, { font: "Nunito", weight: "900", fill: "#2a1d18", align: "left" });
+    text("verschwinden.", -232, 92, 37, { font: "Nunito", weight: "900", fill: "#e8323e", align: "left" });
+    ctx.restore(); } }
+  // Vollbild-Warnung
+  if (o.full) { ctx.save(); ctx.globalAlpha *= clamp(o.full); ctx.fillStyle = "#b0121c"; ctx.fillRect(-272, -532, 544, 1064);
+    ctx.globalAlpha *= 0.5 + 0.5 * (Math.sin(t * 8) > 0 ? 1 : 0.6);
+    text("⚠", 0, -300, 190, { font: "Noto Color Emoji" });
+    text("NOTFALL-", 0, -90, 74, { font: "Nunito", weight: "900", fill: "#fff" }); text("WARNUNG", 0, -10, 74, { font: "Nunito", weight: "900", fill: "#fff" });
+    ctx.globalAlpha = clamp(o.full);
+    text("In 2 Stunden wird", 0, 110, 40, { font: "Nunito", weight: "900", fill: "#ffe14a" }); text("die gesamte Menschheit", 0, 160, 40, { font: "Nunito", weight: "900", fill: "#ffe14a" }); text("verschwinden.", 0, 210, 40, { font: "Nunito", weight: "900", fill: "#ffe14a" });
+    rrect(-180, 330, 360, 90, 45, "#fff", { lw: 0 }); text("OK", 0, 377, 44, { font: "Nunito", weight: "900", fill: "#b0121c" });
+    ctx.restore(); }
+  // Glanz
+  ctx.save(); ctx.globalAlpha = 0.07; shape([[-272, -532], [40, -532], [-272, 100]], "#fff", { lw: 0 }); ctx.restore();
+  ctx.restore(); ctx.restore();
+  // Hände (Kevins Hoodie)
+  const op = { sleeve: CAST.kevin.top, skin: CAST.kevin.skin };
+  povArm(-1, cx - 270 * z, cy + 470 * z, "open", op);
+  const th = o.thumb || 0; povArm(1, cx + 250 * z - th * 40, cy + 440 * z - th * 70, "open", op);
+}
+// ---------- Regen / düstere Stimmung (Bildschirm-Overlay) ----------
+let RAIN = 0, FLASH = [];
+function rainFX(t, r) {
+  screen();
+  ctx.fillStyle = `rgba(14,20,30,${0.42 * r})`; ctx.fillRect(0, 0, W, H);
+  const fg = ctx.createLinearGradient(0, 700, 0, 1600); fg.addColorStop(0, "rgba(120,132,145,0)"); fg.addColorStop(1, `rgba(120,132,145,${0.28 * r})`); ctx.fillStyle = fg; ctx.fillRect(0, 0, W, H);
+  ctx.save(); ctx.lineCap = "round";
+  for (let k = 0; k < 320; k++) {
+    const sp = 2200 + hash(k, 3, 9) * 1400, L = 50 + hash(k, 4, 9) * 80, y = ((hash(k, 2, 9) * 2300 + t * sp) % 2300) - 150, x = ((hash(k, 1, 9) * 1400 - y * 0.18) % 1400 + 1400) % 1400 - 160;
+    ctx.strokeStyle = `rgba(200,215,235,${(0.18 + hash(k, 5, 9) * 0.3) * r})`; ctx.lineWidth = 1.5 + hash(k, 6, 9) * 2.5;
+    ctx.beginPath(); ctx.moveTo(x, y); ctx.lineTo(x - L * 0.18, y + L); ctx.stroke();
+  }
+  ctx.restore();
+  let f = 0; for (const a of FLASH) { const d = t - a; if (d > 0 && d < 0.6) f = Math.max(f, (d < 0.08 ? 1 : d < 0.16 ? 0.3 : d < 0.24 ? 0.8 : 1 - (d - 0.24) / 0.36) * (1 - d / 0.8)); }
+  if (f > 0) { ctx.fillStyle = `rgba(215,225,255,${0.55 * f * r})`; ctx.fillRect(0, 0, W, H); }
 }

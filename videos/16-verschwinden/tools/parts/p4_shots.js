@@ -17,10 +17,15 @@ function room(t, o = {}) {
   rect(560, -420, 520, 40, "#8a5a3a", { lw: 6 }); rect(600, -380, 30, 380, "#8a5a3a", { lw: 5 }); rect(1010, -380, 30, 380, "#8a5a3a", { lw: 5 });
   laptop(820, -420, 0.55, t, {}); flatEll(820, -560, 160, 90, "#bfe3f5", 0.25);
 }
-// A: jeder bekommt dieselbe Nachricht
-S(0, T.s1, (t, lt) => { cuts(lt, [[0, -150, -730, 2.6, -0.04, 20, 0.05], [1.3, 0, -300, 1.1, 0.03, 0, -0.08], [2.4, 300, -200, 0.75, -0.02, -60, -0.05]]); phoneWall(t); });
-// B: Warnung groß
-S(T.s1, T.s2, (t, lt) => { cuts(lt, [[0, 0, 0, 1, 0], [2.4, -40, -260, 1.7, 0.06, 0, 0.03, 0.8]]); ctx.fillStyle = "#1c2233"; ctx.fillRect(-3000, -3000, 6000, 6000); bigPhone(t, eout(clamp(lt / 0.3)), { t0: T.s1 + 0.15, buzz: lt < 1 ? 1 : 0 }); RED = 0.15 * (Math.sin(t * 6) * 0.5 + 0.5); });
+// A: POV – Kevin scrollt, dann kommt die Warnung; kurzer Schnitt: alle Handys der Welt
+function povRoom(t) { setCam(250, -900, 1.25, 0.03); applyCam(); ctx.filter = "blur(14px)"; room(t); ctx.filter = "none"; screen(); ctx.fillStyle = "rgba(10,10,20,0.45)"; ctx.fillRect(0, 0, W, H); }
+const NOTE = 0.75;
+S(0, T.s1, (t, lt) => {
+  if (lt < 2.2) { povRoom(t); const sc = lt < NOTE ? lt * 520 : NOTE * 520 + (1 - Math.exp(-(lt - NOTE) * 6)) * 60; povPhone(t, { scroll: sc, t0: NOTE, buzz: lt > NOTE && lt < NOTE + 0.8 ? 1 : 0, thumb: lt < NOTE ? Math.abs(Math.sin(lt * 9)) : 0 }); }
+  else { cuts(lt - 2.2, [[0, 0, -300, 1.0, 0.03, 0, -0.08]]); phoneWall(t); }
+});
+// B: POV – Warnung im Vollbild
+S(T.s1, T.s2, (t, lt) => { povRoom(t); RED = 0.15 * (Math.sin(t * 6) * 0.5 + 0.5); povPhone(t, { scroll: NOTE * 520 + 60, full: eout(clamp(lt / 0.35)), buzz: lt < 0.8 ? 1 : 0 }); });
 // C: Panik auf der Straße
 S(T.s2, T.s3, (t, lt) => { cuts(lt, [[0, -300, -560, 0.62, 0, 150, 0, 1.2], [1.6, 0, -330, 1.5, -0.08, 60, 0.04, 2], [3.2, 0, -1500, 0.38, 0.03, -40, 0.02, 0.5]]); city(t, { cars: CARS }); crowd(t, { run: true }); });
 // D: Kevin schaut aufs Handy
@@ -55,22 +60,22 @@ S(T.s10, T.s11, (t, lt) => {
   chip("NACH 1 MONAT", T.s10 + 0.1, t);
 });
 // L: Gras bricht durch
-S(T.s11, T.s12, (t, lt) => { cuts(lt, [[0, 50, 300, 3.0, 0.03, 30, 0.04], [1.7, 0, -200, 0.9, -0.02, 0, 0.04]]); city(t, { cars: CARS, cracks: eio(clamp(lt / 2.5)), grass: 0.15 * lt / 3 }); { const u = eio(clamp(lt / 1.6)); line([[-120, 260], [0, 300], [40, 360], [160, 330]], { lw: 7, stroke: "#3b2a20" }); for (let q = 0; q < 5; q++) grassTuft(-80 + q * 50, 320 + (q % 2) * 20, 0.5 + 2.2 * u); } chip("NACH 1 JAHR", T.s11 + 0.1, t); });
+S(T.s11, T.s12, (t, lt) => { RAIN = 1; GREY = 0.35; cuts(lt, [[0, 50, 300, 3.0, 0.03, 30, 0.04], [1.7, 0, -200, 0.9, -0.02, 0, 0.04]]); city(t, { storm: 1, cars: CARS, cracks: eio(clamp(lt / 2.5)), grass: 0.15 * lt / 3 }); { const u = eio(clamp(lt / 1.6)); line([[-120, 260], [0, 300], [40, 360], [160, 330]], { lw: 7, stroke: "#3b2a20" }); for (let q = 0; q < 5; q++) grassTuft(-80 + q * 50, 320 + (q % 2) * 20, 0.5 + 2.2 * u); } chip("NACH 1 JAHR", T.s11 + 0.1, t); });
 // M: Bäume + Wildschweine
-S(T.s12, T.s13, (t, lt) => { cuts(lt, [[0, 0, -1600, 0.4, 0, 0, 0.04], [1.5, 300, -300, 1.0, 0.04, -50, 0.02], [T.wild - T.s12 - 0.2, -400, 500, 1.3, -0.05, 300, 0, 0.8]]); city(t, { cars: CARS, cracks: 1, grass: 0.5, trees: 0.3 + 0.3 * clamp(lt / 3), rust: true, moss: true, vines: 0.2 }); if (t > T.wild - 0.3) { const u = t - T.wild + 0.3; boar(-1300 + u * 600, 760, 2.2, false, t); boar(-1800 + u * 620, 900, 1.5, false, t + 0.3); boar(-2100 + u * 610, 680, 1.3, false, t + 0.6); } chip("NACH 10 JAHREN", T.s12 + 0.1, t); });
+S(T.s12, T.s13, (t, lt) => { RAIN = 1; GREY = 0.35; cuts(lt, [[0, 0, -1600, 0.4, 0, 0, 0.04], [1.5, 300, -300, 1.0, 0.04, -50, 0.02], [T.wild - T.s12 - 0.2, -400, 500, 1.3, -0.05, 300, 0, 0.8]]); city(t, { storm: 1, cars: CARS, cracks: 1, grass: 0.5, trees: 0.3 + 0.3 * clamp(lt / 3), rust: true, moss: true, vines: 0.2 }); if (t > T.wild - 0.3) { const u = t - T.wild + 0.3; boar(-1300 + u * 600, 760, 2.2, false, t); boar(-1800 + u * 620, 900, 1.5, false, t + 0.3); boar(-2100 + u * 610, 680, 1.3, false, t + 0.6); } chip("NACH 10 JAHREN", T.s12 + 0.1, t); });
 // N: Ranken an Hochhäusern, Holzhäuser eingestürzt
-S(T.s13, T.s14, (t, lt) => {
+S(T.s13, T.s14, (t, lt) => { RAIN = 1; GREY = 0.35;
   const hz = t > T.holz; if (!hz) { const u = clamp(lt / 2.8); setCam(-470 + u * 40, lerp(-700, -2600, eio(u)), 0.95, 0.04); applyCam(); } else cuts(t - T.holz, [[0, 0, -300, 0.9, -0.03, 40, 0.03], [1.0, 0, -1500, 0.4, 0, 0, 0.02]]);
-  city(t, { noFront: hz, cracks: 1, grass: 0.8, trees: 0.7, rust: true, moss: true, vines: 0.25 + 0.6 * clamp(lt / 3.5), decay: 0.4, cars: CARS });
+  city(t, { storm: 1, noFront: hz, cracks: 1, grass: 0.8, trees: 0.7, rust: true, moss: true, vines: 0.25 + 0.6 * clamp(lt / 3.5), decay: 0.4, cars: CARS });
   if (hz) for (let k = -4; k <= 4; k++) { ell(k * 460, -20, 220, 120, "#8a7a6a", { lw: 6, alpha: 1 }); for (let q = 0; q < 3; q++) line([[k * 460 - 150 + q * 100, -60], [k * 460 - 80 + q * 100, -200]], { lw: 10, stroke: "#6a5a4a" }); tree(k * 460 + 60, -60, 0.9, "#5f9a42"); }
   chip("NACH 50 JAHREN", T.s13 + 0.1, t);
 });
 // O: Brücke stürzt ein
-S(T.s14, T.s15, (t, lt) => { const bs = lt > 1.6 && lt < 2.6 ? 3 : 0; cuts(lt, [[0, -350, -750, 1.0, 0.05, 60, 0.02], [1.3, 0, -700, 0.5, 0, 0, 0.02, bs], [2.6, 0, -300, 1.1, -0.04, 0, 0.03, 1]]); bridge(t, true, clamp((lt - 1.5) / 1.4)); chip("NACH 100 JAHREN", T.s14 + 0.1, t); });
+S(T.s14, T.s15, (t, lt) => { RAIN = 1; GREY = 0.35; const bs = lt > 1.6 && lt < 2.6 ? 3 : 0; cuts(lt, [[0, -350, -750, 1.0, 0.05, 60, 0.02], [1.3, 0, -700, 0.5, 0, 0, 0.02, bs], [2.6, 0, -300, 1.1, -0.04, 0, 0.03, 1]]); bridge(t, true, clamp((lt - 1.5) / 1.4)); chip("NACH 100 JAHREN", T.s14 + 0.1, t); });
 // P: Hochhäuser fallen → Wald
-S(T.s15, T.s16, (t, lt) => {
+S(T.s15, T.s16, (t, lt) => { RAIN = 1; GREY = 0.35;
   const wald = t > T.wald - 0.1; if (!wald) cuts(lt, [[0, 300, -900, 0.6, -0.12, 0, 0.03, lt > 0.8 ? 2.5 : 0], [1.6, 0, -1600, 0.36, 0, 0, 0, 2.5]]); else cuts(t - T.wald, [[0, 0, -1200, 0.5, 0, 0, -0.04], [1.4, 0, -700, 1.2, 0.03, -60, 0.02]]);
-  city(t, { noFront: true, grass: 1, trees: wald ? 1.0 : 0.8, vines: 0.9, decay: 0.8, ruin: wald ? 0.95 : 0.5, fallIdx: wald ? [] : [-1, 1, 3], fall: eio(clamp((lt - 0.6) / 1.6)), rust: true, moss: true });
+  city(t, { storm: 1, noFront: true, grass: 1, trees: wald ? 1.0 : 0.8, vines: 0.9, decay: 0.8, ruin: wald ? 0.95 : 0.5, fallIdx: wald ? [] : [-1, 1, 3], fall: eio(clamp((lt - 0.6) / 1.6)), rust: true, moss: true });
   if (!wald && lt > 1.2) for (let k = 0; k < 10; k++) ell(-600 + k * 160, -500 - Math.sin(k) * 100, 120 + lt * 40, 90 + lt * 30, "#c8bca8", { lw: 4, alpha: 0.7 });
   if (wald) for (let k = 0; k < 9; k++) tree(-1800 + k * 450, -480, 2.2 + hash(k, 1, 6), "#4f8a3a");
   chip("NACH 300 JAHREN", T.s15 + 0.1, t);
@@ -90,12 +95,13 @@ S(T.s17, T.ende + 1, (t, lt) => {
 // ===== Rendern =====
 let ready = false, pending = 0;
 function renderAt(t) {
-  TNOW = t; BOIL = Math.floor(t * 12); SID = 0; RED = 0; BLACK = 0; GREY = 0; WHITE = 0;
+  TNOW = t; BOIL = Math.floor(t * 12); SID = 0; RED = 0; BLACK = 0; GREY = 0; WHITE = 0; RAIN = 0; FLASH = [T.s12 + 0.15, T.s13 + 2.2, T.s15 + 0.6];
   ctx.setTransform(1, 0, 0, 1, 0, 0); ctx.globalAlpha = 1; ctx.fillStyle = "#2a2d33"; ctx.fillRect(0, 0, W, H);
   const sh = SHOTS.find((s) => t >= s.a && t < s.b) || SHOTS[SHOTS.length - 1];
   const lt = t - sh.a;
   ctx.save(); sh.fn(t, lt, sh.b - sh.a); ctx.restore();
   screen();
+  if (RAIN > 0) rainFX(t, RAIN);
   if (RED > 0) { const g = ctx.createRadialGradient(W / 2, H / 2, 300, W / 2, H / 2, 1200); g.addColorStop(0, "rgba(255,30,20,0)"); g.addColorStop(1, `rgba(255,30,20,${RED})`); ctx.fillStyle = g; ctx.fillRect(0, 0, W, H); }
   const g = ctx.createRadialGradient(W / 2, H / 2, 500, W / 2, H / 2, 1250); g.addColorStop(0, "rgba(10,10,14,0)"); g.addColorStop(1, "rgba(10,10,14,0.4)"); ctx.fillStyle = g; ctx.fillRect(0, 0, W, H);
   if (WHITE > 0) { ctx.fillStyle = "#fff"; ctx.globalAlpha = WHITE; ctx.fillRect(0, 0, W, H); ctx.globalAlpha = 1; }

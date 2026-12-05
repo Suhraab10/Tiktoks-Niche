@@ -25,6 +25,9 @@ SFX = {
   "huh": ("cartoon alien confused gasp, high pitched", 1.0),
   "whoosh": ("soft cinematic whoosh transition", 1.0),
   "pop": ("short cartoon pop sound", 0.5),
+  "rain": ("heavy steady rain falling on an abandoned city street, dripping, gloomy, no thunder", 12.0),
+  "thunder": ("loud close thunder crack followed by deep rolling rumble", 4.0),
+  "tap": ("finger tapping and scrolling on a smartphone screen, soft clicks", 1.5),
   "thud": ("deep cinematic impact boom", 2.0),
 }
 for name, (txt, d) in SFX.items():
