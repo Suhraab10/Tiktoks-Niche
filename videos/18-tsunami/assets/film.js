@@ -578,7 +578,7 @@ const SEAG = new THREE.PlaneGeometry(2400, 2400, 70, 70); SEAG.rotateX(-Math.PI 
 const SEA0 = SEAG.attributes.position.array.slice();
 const SEAM = new THREE.Mesh(SEAG, new THREE.MeshStandardMaterial({ color: "#2f7894", roughness: 0.35, metalness: 0.05, flatShading: true })); SEAM.position.y = SEA_Y; SEAM.receiveShadow = true; SC.add(SEAM);
 const SEAFAR = new THREE.Mesh(new THREE.PlaneGeometry(60000, 60000).rotateX(-Math.PI / 2), MAT("#3a7f98", { roughness: 0.5 })); SEAFAR.position.y = SEA_Y - 0.6; SC.add(SEAFAR);
-function updateSea(t) { const p = SEAG.attributes.position.array; for (let i = 0; i < p.length; i += 3) { const x = SEA0[i], z = SEA0[i + 2]; p[i + 1] = Math.sin(x * 0.045 + t * 0.9) * 0.9 + Math.sin(z * 0.06 - t * 1.1 + x * 0.02) * 0.7 + (rnd(i, 9) - 0.5) * 0.5; } SEAG.attributes.position.needsUpdate = true; SEAG.computeVertexNormals(); }
+function updateSea(t) { const p = SEAG.attributes.position.array; for (let i = 0; i < p.length; i += 3) { const x = SEA0[i], z = SEA0[i + 2]; let y = Math.sin(x * 0.045 + t * 0.9) * 0.9 + Math.sin(z * 0.06 - t * 1.1 + x * 0.02) * 0.7 + (rnd(i, 9) - 0.5) * 0.5; if (WAVE_STATE.hw > 0) { const d = (x + SEAM.position.x - WAVE_STATE.xw) / (WAVE_STATE.hw * 0.7); y -= WAVE_STATE.hw * 0.07 * Math.exp(-(d + 0.6) * (d + 0.6)) ; y += Math.sin(z * 0.08 + t * 3) * Math.exp(-(d + 0.4) * (d + 0.4)) * 1.5; } p[i + 1] = y; } SEAG.attributes.position.needsUpdate = true; SEAG.computeVertexNormals(); }
 // ---------- Schiff ----------
 const SHIP = new THREE.Group(); SC.add(SHIP);
 // Rumpf (sieht man über die Reling nach unten)
@@ -631,7 +631,7 @@ const SKINS = ["#f2c9a8", "#e3b08a", "#c98f68", "#a8714a", "#7a4e33", "#f6d6be"]
 function person(i) { const g = new THREE.Group(), sk = MAT(SKINS[i % 6]), top = MAT(CLO[Math.floor(rnd(i, 2) * 9)]), pa = MAT(PANTS[Math.floor(rnd(i, 3) * 5)]);
   const legs = [-0.11, 0.11].map((x) => { const p = new THREE.Group(); p.position.set(x, 0.85, 0); BOX(0.17, 0.85, 0.2, pa, 0, -0.42, 0, p); g.add(p); return p; });
   BOX(0.48, 0.62, 0.26, top, 0, 1.16, 0, g); const arms = [-0.31, 0.31].map((x) => { const p = new THREE.Group(); p.position.set(x, 1.42, 0); BOX(0.13, 0.6, 0.14, sk, 0, -0.3, 0, p); g.add(p); return p; });
-  BOX(0.3, 0.3, 0.3, sk, 0, 1.66, 0, g); BOX(0.32, 0.1, 0.32, MAT(HAIR[Math.floor(rnd(i, 4) * 5)]), 0, 1.84, 0, g); g.scale.setScalar(0.92 + rnd(i, 5) * 0.16); SHIP.add(g); return { g, legs, arms, i }; }
+  BOX(0.3, 0.3, 0.3, sk, 0, 1.66, 0, g); for (const ex of [-0.07, 0.07]) { BOX(0.08, 0.08, 0.02, MAT("#ffffff"), ex, 1.7, 0.152, g); BOX(0.04, 0.05, 0.02, MAT("#1a1414"), ex, 1.695, 0.163, g); BOX(0.09, 0.02, 0.02, MAT("#3a2a20"), ex, 1.77, 0.155, g); } const mouth = BOX(0.1, 0.025, 0.02, MAT("#6a2a2a"), 0, 1.58, 0.152, g); BOX(0.32, 0.1, 0.32, MAT(HAIR[Math.floor(rnd(i, 4) * 5)]), 0, 1.84, 0, g); g.scale.setScalar(0.92 + rnd(i, 5) * 0.16); SHIP.add(g); return { g, legs, arms, i, mouth }; }
 const PEOPLE = [];
 for (let i = 0; i < 64; i++) { const p = person(i); const lie = i < 22 && LOUNGE[i * 7 % LOUNGE.length]; if (lie) { const [x, z] = LOUNGE[i * 7 % LOUNGE.length]; p.mode = "lie"; p.x = x; p.z = z; }
   else { p.mode = rnd(i, 6) < 0.45 ? "walk" : "stand"; p.x = (rnd(i, 7) - 0.5) * 26; p.z = -110 + rnd(i, 8) * 160; if (Math.abs(p.x + 9) < 5 && p.z > -27 && p.z < -3) p.x = 2; }
@@ -655,23 +655,51 @@ const SPL = new THREE.InstancedMesh(new THREE.IcosahedronGeometry(0.18, 0), MAT(
 const BUB = new THREE.InstancedMesh(new THREE.IcosahedronGeometry(1, 1), new THREE.MeshBasicMaterial({ color: "#d8fbff", transparent: true, opacity: 0.55, fog: false }), 220); BUB.visible = false; BUB.frustumCulled = false; SC.add(BUB);
 const DEB = []; for (let i = 0; i < 14; i++) { const g = new THREE.Group(); if (i % 3 === 0) { const r = new THREE.Mesh(new THREE.TorusGeometry(0.5, 0.16, 6, 12), MAT("#f07030")); g.add(r); } else if (i % 3 === 1) { BOX(0.72, 0.12, 1.9, MAT("#eeece6"), 0, 0, 0, g); BOX(0.66, 0.12, 1.25, MAT("#2c4b8c"), 0, 0.1, 0.3, g); } else { const c = new THREE.Mesh(new THREE.ConeGeometry(2.0, 0.7, 8), MAT(i % 2 ? "#2b8a80" : "#263e7a")); g.add(c); }
   g.visible = false; SC.add(g); DEB.push(g); }
-// ---------- Die Welle ----------
-// Profil quer zur Welle (u = Entfernung hinter der Front, v = Höhe), Front zeigt Richtung -x (zum Schiff)
-const PROF = [[1.6, 0], [1.1, 0.25], [0.7, 0.55], [0.42, 0.8], [0.22, 0.95], [0.05, 1.0], [-0.12, 0.97], [-0.26, 0.88], [-0.32, 0.76], [-0.26, 0.68], [-0.14, 0.7], [-0.04, 0.62], [0.0, 0.48], [-0.02, 0.32], [-0.06, 0.16], [-0.1, 0.0]];
-const WAVEG = (() => { const L = 9000, nz = 60, np = PROF.length, pos = [], col = [], idx = []; const cDeep = new THREE.Color("#0f5a60"), cMid = new THREE.Color("#2aa194"), cFoam = new THREE.Color("#e6f7f2");
-  for (let j = 0; j <= nz; j++) for (let i = 0; i < np; i++) { const [u, v] = PROF[i]; const z = -L / 2 + (j / nz) * L, wob = Math.sin(j * 0.9) * 0.04 + Math.sin(j * 0.37) * 0.06; pos.push(u, v * (1 + wob), z);
-    const c = v > 0.85 || (i >= 6 && i <= 10) ? cFoam : v > 0.45 ? cMid.clone().lerp(cFoam, (v - 0.45) * 0.6) : cDeep.clone().lerp(cMid, v / 0.45); col.push(c.r, c.g, c.b); }
-  for (let j = 0; j < nz; j++) for (let i = 0; i < np - 1; i++) { const a = j * np + i, b = a + 1, c = a + np, d = c + 1; idx.push(a, c, b, b, c, d); }
-  const g = new THREE.BufferGeometry(); g.setAttribute("position", new THREE.Float32BufferAttribute(pos, 3)); g.setAttribute("color", new THREE.Float32BufferAttribute(col, 3)); g.setIndex(idx); g.computeVertexNormals(); return g; })();
-const WAVE = new THREE.Mesh(WAVEG, new THREE.MeshStandardMaterial({ vertexColors: true, flatShading: true, roughness: 0.4, side: THREE.DoubleSide })); WAVE.visible = false; SC.add(WAVE);
-// Gischt-Streifen an der Lippe
-const SPRAY = new THREE.InstancedMesh(new THREE.IcosahedronGeometry(1, 0), new THREE.MeshStandardMaterial({ color: "#f2fbf8", flatShading: true, transparent: true, opacity: 0.85 }), 160); SPRAY.frustumCulled = false; SC.add(SPRAY);
-const _m4 = new THREE.Matrix4(), _q = new THREE.Quaternion(), _s = V3(1, 1, 1), _p = V3();
-function updateWave(t, xw, hw) {
-  WAVE.visible = hw > 0; if (!hw) { SPRAY.visible = false; return; }
-  WAVE.position.set(xw, SEA_Y - 2, -50); WAVE.scale.set(hw * 0.9, hw, 1);
-  SPRAY.visible = true; for (let i = 0; i < 160; i++) { const z = -1500 + (i / 160) * 3000 + Math.sin(i) * 20, u = ((t * 0.25 + rnd(i, 1)) % 1); _p.set(xw + hw * (-0.2 - u * 0.15), SEA_Y + hw * (0.95 + u * 0.12) + Math.sin(t * 2 + i) * hw * 0.01, z - 50); _s.setScalar(hw * (0.03 + rnd(i, 2) * 0.03) * (1 - u * 0.5)); _m4.compose(_p, _q, _s); SPRAY.setMatrixAt(i, _m4); }
-  SPRAY.instanceMatrix.needsUpdate = true;
+// ---------- Die Welle (dynamisch: rollt sich ein, bricht ungleichmäßig, Textur fließt die Front hoch) ----------
+// Profil quer zur Welle: u = hinter der Front (+) / überhängend (-), v = Höhe (0..1). Zwei Zustände: steile Wand → eingerollte Lippe
+const PA = [[1.9, 0], [1.1, 0.33], [0.55, 0.7], [0.24, 0.92], [0.04, 1.0], [-0.08, 0.96], [-0.12, 0.87], [-0.1, 0.77], [-0.06, 0.68], [-0.03, 0.55], [0.0, 0.36], [-0.05, 0.16], [-0.14, 0]];
+const PB = [[1.9, 0], [1.1, 0.35], [0.55, 0.76], [0.2, 0.97], [-0.2, 1.03], [-0.55, 0.92], [-0.66, 0.72], [-0.52, 0.58], [-0.28, 0.6], [-0.08, 0.54], [0.0, 0.36], [-0.05, 0.16], [-0.14, 0]];
+const NP = 44, NZ = 150, WL = 7000;
+function profAt(c) { return new THREE.SplineCurve(PA.map((a, i) => new THREE.Vector2(lerp(a[0], PB[i][0], c), lerp(a[1], PB[i][1], c)))).getSpacedPoints(NP - 1); }
+const PROFS = Array.from({ length: 11 }, (_, k) => profAt(k / 10));
+const noise1 = (x, s = 0) => { const i = Math.floor(x), f = x - i, u = f * f * (3 - 2 * f); return lerp(rnd(i, s), rnd(i + 1, s), u); };
+const WAVEG = new THREE.BufferGeometry(); const WPOS = new Float32Array((NZ + 1) * NP * 3);
+{ const uv = [], col = [], idx = []; const cBack = new THREE.Color("#10606a"), cDeep = new THREE.Color("#0e5560"), cMid = new THREE.Color("#22b3a2"), cHi = new THREE.Color("#96f2e2"), cFoam = new THREE.Color("#f1fbf8");
+  for (let j = 0; j <= NZ; j++) for (let i = 0; i < NP; i++) { const sp = i / (NP - 1); uv.push(j / NZ * 22, sp * 2.2);
+    let c; if (sp < 0.3) c = cBack.clone().lerp(cMid, sp / 0.3 * 0.5); else if (sp < 0.42) c = cMid.clone().lerp(cFoam, (sp - 0.3) / 0.12); else if (sp < 0.52) c = cFoam.clone().lerp(cHi, (sp - 0.42) / 0.1); else if (sp < 0.75) c = cHi.clone().lerp(cMid, (sp - 0.52) / 0.23); else c = cMid.clone().lerp(cDeep, (sp - 0.75) / 0.25);
+    col.push(c.r, c.g, c.b); }
+  for (let j = 0; j < NZ; j++) for (let i = 0; i < NP - 1; i++) { const a = j * NP + i, b = a + 1, c = a + NP, d = c + 1; idx.push(a, c, b, b, c, d); }
+  WAVEG.setAttribute("position", new THREE.BufferAttribute(WPOS, 3)); WAVEG.setAttribute("uv", new THREE.Float32BufferAttribute(uv, 2)); WAVEG.setAttribute("color", new THREE.Float32BufferAttribute(col, 3)); WAVEG.setIndex(idx); }
+const WTEX = ctex(512, 1024, (c, w, h) => { c.fillStyle = "#ffffff"; c.fillRect(0, 0, w, h);
+  for (let k = 0; k < 12; k++) { const y = rnd(k, 31) * h, bh = 40 + rnd(k, 32) * 90; const g = c.createLinearGradient(0, y - bh, 0, y + bh); g.addColorStop(0, "rgba(255,255,255,0)"); g.addColorStop(0.5, `rgba(255,255,255,${0.18 + rnd(k, 33) * 0.2})`); g.addColorStop(1, "rgba(255,255,255,0)"); c.fillStyle = g; c.fillRect(0, y - bh, w, bh * 2); }
+  for (let k = 0; k < 110; k++) { const x = rnd(k, 1) * w, y = rnd(k, 2) * h, L = 120 + rnd(k, 3) * 420, wd = 6 + rnd(k, 4) * 24; const light = rnd(k, 5) < 0.6; c.fillStyle = light ? `rgba(255,255,255,${0.12 + rnd(k, 6) * 0.22})` : `rgba(0,40,50,${0.08 + rnd(k, 6) * 0.14})`; for (const dy of [0, -h]) { c.beginPath(); c.ellipse(x, y + dy + L / 2, wd / 2, L / 2, 0, 0, 7); c.fill(); } }
+  for (let k = 0; k < 40; k++) { const x = rnd(k, 7) * w, y = rnd(k, 8) * h; c.fillStyle = `rgba(255,255,255,${0.3 + rnd(k, 9) * 0.3})`; c.beginPath(); c.ellipse(x, y, 10 + rnd(k, 10) * 30, 4 + rnd(k, 11) * 8, 0, 0, 7); c.fill(); }
+  const g = c.getImageData(0, 0, w, h); for (let i = 0; i < g.data.length; i += 4) { const v = Math.max(195, g.data[i]); g.data[i] = g.data[i + 1] = g.data[i + 2] = v; } c.putImageData(g, 0, 0); });
+WTEX.wrapS = WTEX.wrapT = THREE.RepeatWrapping;
+const WAVE = new THREE.Mesh(WAVEG, new THREE.MeshStandardMaterial({ vertexColors: true, map: WTEX, flatShading: true, roughness: 0.22, metalness: 0.12, emissive: "#14807a", emissiveIntensity: 0.4, side: THREE.DoubleSide })); WAVE.visible = false; WAVE.frustumCulled = false; SC.add(WAVE);
+function buildWave(t, curl) {
+  for (let j = 0; j <= NZ; j++) { const z = -WL / 2 + (j / NZ) * WL, n1 = noise1(z / 260 + t * 0.15, 3), n2 = noise1(z / 90 - t * 0.4, 4);
+    const cj = clamp(curl + (n1 - 0.5) * 0.7 + Math.sin(z / 400 + t * 0.6) * 0.12), hj = 1 + (n1 - 0.5) * 0.16 + (n2 - 0.5) * 0.05;
+    const P = PROFS[Math.round(cj * 10)];
+    for (let i = 0; i < NP; i++) { const k = (j * NP + i) * 3, sp = i / (NP - 1); const rip = sp > 0.45 ? (Math.sin(sp * 34 - t * 6 + z * 0.015) * 0.025 + Math.sin(sp * 90 - t * 11 + z * 0.05) * 0.006) * (1.2 - sp) : 0;
+      WPOS[k] = P[i].x + rip + (n2 - 0.5) * 0.04 * P[i].y; WPOS[k + 1] = P[i].y * hj + (sp < 0.5 && sp > 0.3 ? (n2 - 0.5) * 0.05 : 0); WPOS[k + 2] = z; } }
+  WAVEG.attributes.position.needsUpdate = true; WAVEG.computeBoundingSphere();
+}
+// Gischt an der Lippe, Sprühnebel, Schaum am Fuß
+const SPRAY = new THREE.InstancedMesh(new THREE.IcosahedronGeometry(1, 0), new THREE.MeshBasicMaterial({ color: "#f4fbfa" }), 420); SPRAY.frustumCulled = false; SC.add(SPRAY);
+const MIST = new THREE.InstancedMesh(new THREE.IcosahedronGeometry(1, 1), new THREE.MeshBasicMaterial({ color: "#eaf7f4", transparent: true, opacity: 0.28, depthWrite: false }), 70); MIST.frustumCulled = false; SC.add(MIST);
+const FOAM = new THREE.InstancedMesh(new THREE.IcosahedronGeometry(1, 1), new THREE.MeshStandardMaterial({ color: "#eef8f5", flatShading: true, roughness: 0.6, emissive: "#8ab8b0", emissiveIntensity: 0.4 }), 360); FOAM.frustumCulled = false; SC.add(FOAM);
+const _m4 = new THREE.Matrix4(), _q = new THREE.Quaternion(), _s = V3(1, 1, 1), _p = V3(), _e = new THREE.Euler();
+let WAVE_STATE = { xw: 99999, hw: 0 };
+function updateWave(t, xw, hw, curl = 0.3) {
+  WAVE_STATE = { xw, hw }; WAVE.visible = SPRAY.visible = MIST.visible = FOAM.visible = hw > 0; if (!hw) return;
+  buildWave(t, curl); WAVE.position.set(xw, SEA_Y - 1, -50); WAVE.scale.set(hw * 0.85, hw, 1); WTEX.offset.set(t * 0.05, -t * 0.35);
+  const lipX = (z) => xw + hw * 0.85 * lerp(-0.08, -0.45, curl), lipY = SEA_Y + hw * 0.95;
+  for (let i = 0; i < 420; i++) { const z = -50 + (rnd(i, 1) - 0.5) * 3200, u = ((t * (0.5 + rnd(i, 2) * 0.5) + rnd(i, 3)) % 1);
+    _p.set(lipX(z) - u * hw * (0.15 + rnd(i, 4) * 0.25), lipY + u * hw * (0.12 + rnd(i, 5) * 0.12) - u * u * hw * 0.3, z + (rnd(i, 6) - 0.5) * 30); _s.setScalar(hw * (0.006 + rnd(i, 7) * 0.012) * (1 - u * 0.6)); _q.setFromEuler(_e.set(u * 5 + i, i, 0)); _m4.compose(_p, _q, _s); SPRAY.setMatrixAt(i, _m4); }
+  for (let i = 0; i < 70; i++) { const z = -50 + (rnd(i, 11) - 0.5) * 3200, u = ((t * 0.18 + rnd(i, 12)) % 1); _p.set(lipX(z) + hw * (0.1 - u * 0.3), lipY + hw * (0.05 + u * 0.15), z); _s.set(hw * (0.12 + u * 0.15), hw * (0.06 + u * 0.08), hw * (0.2 + rnd(i, 13) * 0.2)); _q.identity(); _m4.compose(_p, _q, _s); MIST.setMatrixAt(i, _m4); }
+  for (let i = 0; i < 360; i++) { const z = -50 + (rnd(i, 21) - 0.5) * 3200, ch = Math.sin(t * 3 + i) * 0.5 + 0.5; _p.set(xw - hw * (0.12 + rnd(i, 22) * 0.12), SEA_Y + hw * (0.01 + ch * 0.03), z); { const k = hw * (0.03 + rnd(i, 23) * 0.04) * (0.7 + ch * 0.5); _s.set(k * 1.8, k * 0.45, k * 1.8); } _q.setFromEuler(_e.set(0, i, 0)); _m4.compose(_p, _q, _s); FOAM.setMatrixAt(i, _m4); }
+  _s.set(1, 1, 1); SPRAY.instanceMatrix.needsUpdate = MIST.instanceMatrix.needsUpdate = FOAM.instanceMatrix.needsUpdate = true;
 }
 function render3D() { R3.render(SC, CAM); return glc; }
 // ===== Video 18: 2D-Nachbearbeitung + HUD =====
@@ -711,7 +739,7 @@ function hud(t) {
 }
 // Wellen-Höhe und -Entfernung über die Zeit
 function waveH(t) { if (t < T.s7) return 0; if (t < T.h100) return lerp(40, 100, ramp(t, T.s7, T.h100)); if (t < T.h200) return lerp(100, 200, eio(ramp(t, T.h100, T.h200))); if (t < T.h300) return lerp(200, 300, eio(ramp(t, T.h200, T.h300))); return lerp(300, 420, ramp(t, T.h300, T.hit)); }
-function waveX(t) { if (t < T.s7) return 99999; const u = ramp(t, T.s7, T.hit); return Math.exp(lerp(Math.log(3500), Math.log(40), Math.pow(u, 0.8))); }
+function waveX(t) { if (t < T.s7) return 99999; const A = [[T.s7, 3500], [T.s9, 2200], [T.s12, 750], [T.s14, 560], [T.hit, 240]]; let i = 0; while (i < A.length - 2 && t > A[i + 1][0]) i++; const u = clamp((t - A[i][0]) / (A[i + 1][0] - A[i][0])); return Math.exp(lerp(Math.log(A[i][1]), Math.log(A[i + 1][1]), u)); }
 // ===== Video 18: Kamera (Ich-Perspektive) + Szenen-Update =====
 let BLACK = 0, RED = 0, WHITE = 0, GREY = 0;
 // Keyframes: [t, x, z, yaw, pitch, fov] – yaw 0 = Blick nach vorn (-z), +π/2 = zur Seite, von der die Welle kommt
@@ -724,8 +752,8 @@ const KF = () => [
   [T.s6 + 0.8, 3, 0, 0.15, 0.0, 62], [T.s7 - 0.2, 3, -6, 0.3, 0.0, 62],
   [T.s7 + 0.5, 8, -8, 1.5, 0.05, 55], [T.s8 + 1.0, 11, -9, 1.55, 0.06, 44], [T.s9, 12, -10, 1.55, 0.08, 52], [T.s10 - 0.2, 12.5, -10, 1.55, 0.22, 62],
   [T.s10 + 0.5, 9, -12, -0.4, 0.0, 64], [T.n2 + 0.5, 6, -16, -0.9, -0.05, 62], [T.s11, 5, -20, -0.5, 0.05, 62],
-  [T.s12 - 0.2, 6, -22, 0.8, 0.2, 64], [T.s12 + 0.6, 7, -22, 1.45, 0.55, 76], [T.n3, 7, -22, 1.3, 0.5, 76], [T.n3 + 1.0, 6, -24, 0.4, 0.1, 66],
-  [T.s13, 4, -28, 0.0, 0.0, 66], [T.s13 + 1.6, 1, -40, -0.1, 0.0, 66], [T.s14, 0, -44, 2.2, 0.35, 72], [T.hit, 0, -45, 1.75, 0.62, 74]];
+  [T.s12 - 0.2, 6, -22, 0.8, 0.2, 64], [T.s12 + 0.6, 7, -22, 1.45, 0.62, 80], [T.n3, 7, -22, 1.3, 0.55, 80], [T.n3 + 1.0, 6, -24, 0.4, 0.1, 66],
+  [T.s13, 4, -28, 0.0, 0.0, 66], [T.s13 + 1.6, 1, -40, -0.1, 0.0, 66], [T.s14, 0, -44, 2.2, 0.6, 80], [T.hit, 0, -45, 1.75, 0.85, 82]];
 function camAt(t) { const K = KF(); let i = 0; while (i < K.length - 2 && t > K[i + 1][0]) i++; const A = K[i], B = K[i + 1]; const u = eio(clamp((t - A[0]) / Math.max(0.01, B[0] - A[0]))); return A.map((v, k) => lerp(v, B[k], u)); }
 const walking = (t) => (t < T.s1 ? 1 : t > T.s6 + 0.8 && t < T.s7 - 0.2 ? 1 : 0), running = (t) => (t > T.s10 + 0.5 && t < T.s11 ? 0.6 : t > T.s13 && t < T.s14 + 0.3 ? 1 : 0);
 function setupCamera(t) {
@@ -754,7 +782,7 @@ function updateScene(t, cp) {
   for (const p of PEOPLE) { let mode = p.mode, x = p.x, z = p.z;
     if (panic) { const tt = t - T.s10 - 0.3; mode = "run"; if (p.mode === "lie") { x = p.x - 1.2; } z = p.z - tt * 5.2 * p.sp; x += -Math.sign(p.x || 1) * Math.min(4, tt * 1.2); p.g.rotation.y = Math.PI; }
     else if (mode === "walk") { z = -110 + ((p.z + 110 + p.dir * t * 1.3 * p.sp) % 160 + 160) % 160; }
-    posePerson(p, t, mode); if (panic) p.g.rotation.y = 0; else if (mode === "walk") p.g.rotation.y = p.dir > 0 ? 0 : Math.PI;
+    posePerson(p, t, mode); p.mouth.scale.y = panic ? 4 : 1; if (panic) p.g.rotation.y = Math.PI; else if (mode === "walk") p.g.rotation.y = p.dir > 0 ? 0 : Math.PI;
     p.g.position.x = x; p.g.position.z = z; p.g.visible = !under && z > -140; }
   // Arschbombe
   { const a = T.arsch - 0.45, b = T.arsch + 0.15; BOMBER.g.visible = t < b && !under;
@@ -764,7 +792,7 @@ function updateScene(t, cp) {
   // Buffet-Typ mit Teller
   { const a = T.n2 - 0.4, b = T.n2 + 2.8; PLATE.g.visible = t > a && t < b && !under; if (PLATE.g.visible) { const u = (t - a) / (b - a); posePerson(PLATE, t, "run"); PLATE.arms.forEach((l) => (l.rotation.x = -1.3)); PLATE.g.position.set(lerp(6, -7, u), PLATE.g.position.y, lerp(-27, -17, u)); PLATE.g.rotation.y = Math.atan2(-13, 10); } }
   // Welle
-  const hw = under ? 0 : waveH(t), xw = waveX(t); updateWave(t, xw, hw);
+  const hw = under ? 0 : waveH(t), xw = waveX(t); updateWave(t, xw, hw, 0.15 + 0.85 * ramp(t, T.s9, T.s14));
   SHIP.position.y = t > T.s12 && !under ? Math.sin(t * 1.4) * 0.6 * ramp(t, T.s12, T.hit) : 0;
   // Unterwasser
   SKY.visible = SEAM.visible = SEAFAR.visible = CLOUDS.visible = !under; BUB.visible = under;

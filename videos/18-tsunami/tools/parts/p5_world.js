@@ -35,4 +35,4 @@ function hud(t) {
 }
 // Wellen-Höhe und -Entfernung über die Zeit
 function waveH(t) { if (t < T.s7) return 0; if (t < T.h100) return lerp(40, 100, ramp(t, T.s7, T.h100)); if (t < T.h200) return lerp(100, 200, eio(ramp(t, T.h100, T.h200))); if (t < T.h300) return lerp(200, 300, eio(ramp(t, T.h200, T.h300))); return lerp(300, 420, ramp(t, T.h300, T.hit)); }
-function waveX(t) { if (t < T.s7) return 99999; const u = ramp(t, T.s7, T.hit); return Math.exp(lerp(Math.log(3500), Math.log(40), Math.pow(u, 0.8))); }
+function waveX(t) { if (t < T.s7) return 99999; const A = [[T.s7, 3500], [T.s9, 2200], [T.s12, 750], [T.s14, 560], [T.hit, 240]]; let i = 0; while (i < A.length - 2 && t > A[i + 1][0]) i++; const u = clamp((t - A[i][0]) / (A[i + 1][0] - A[i][0])); return Math.exp(lerp(Math.log(A[i][1]), Math.log(A[i + 1][1]), u)); }

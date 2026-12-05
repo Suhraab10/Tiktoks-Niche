@@ -10,8 +10,8 @@ const KF = () => [
   [T.s6 + 0.8, 3, 0, 0.15, 0.0, 62], [T.s7 - 0.2, 3, -6, 0.3, 0.0, 62],
   [T.s7 + 0.5, 8, -8, 1.5, 0.05, 55], [T.s8 + 1.0, 11, -9, 1.55, 0.06, 44], [T.s9, 12, -10, 1.55, 0.08, 52], [T.s10 - 0.2, 12.5, -10, 1.55, 0.22, 62],
   [T.s10 + 0.5, 9, -12, -0.4, 0.0, 64], [T.n2 + 0.5, 6, -16, -0.9, -0.05, 62], [T.s11, 5, -20, -0.5, 0.05, 62],
-  [T.s12 - 0.2, 6, -22, 0.8, 0.2, 64], [T.s12 + 0.6, 7, -22, 1.45, 0.55, 76], [T.n3, 7, -22, 1.3, 0.5, 76], [T.n3 + 1.0, 6, -24, 0.4, 0.1, 66],
-  [T.s13, 4, -28, 0.0, 0.0, 66], [T.s13 + 1.6, 1, -40, -0.1, 0.0, 66], [T.s14, 0, -44, 2.2, 0.35, 72], [T.hit, 0, -45, 1.75, 0.62, 74]];
+  [T.s12 - 0.2, 6, -22, 0.8, 0.2, 64], [T.s12 + 0.6, 7, -22, 1.45, 0.62, 80], [T.n3, 7, -22, 1.3, 0.55, 80], [T.n3 + 1.0, 6, -24, 0.4, 0.1, 66],
+  [T.s13, 4, -28, 0.0, 0.0, 66], [T.s13 + 1.6, 1, -40, -0.1, 0.0, 66], [T.s14, 0, -44, 2.2, 0.6, 80], [T.hit, 0, -45, 1.75, 0.85, 82]];
 function camAt(t) { const K = KF(); let i = 0; while (i < K.length - 2 && t > K[i + 1][0]) i++; const A = K[i], B = K[i + 1]; const u = eio(clamp((t - A[0]) / Math.max(0.01, B[0] - A[0]))); return A.map((v, k) => lerp(v, B[k], u)); }
 const walking = (t) => (t < T.s1 ? 1 : t > T.s6 + 0.8 && t < T.s7 - 0.2 ? 1 : 0), running = (t) => (t > T.s10 + 0.5 && t < T.s11 ? 0.6 : t > T.s13 && t < T.s14 + 0.3 ? 1 : 0);
 function setupCamera(t) {
@@ -40,7 +40,7 @@ function updateScene(t, cp) {
   for (const p of PEOPLE) { let mode = p.mode, x = p.x, z = p.z;
     if (panic) { const tt = t - T.s10 - 0.3; mode = "run"; if (p.mode === "lie") { x = p.x - 1.2; } z = p.z - tt * 5.2 * p.sp; x += -Math.sign(p.x || 1) * Math.min(4, tt * 1.2); p.g.rotation.y = Math.PI; }
     else if (mode === "walk") { z = -110 + ((p.z + 110 + p.dir * t * 1.3 * p.sp) % 160 + 160) % 160; }
-    posePerson(p, t, mode); if (panic) p.g.rotation.y = 0; else if (mode === "walk") p.g.rotation.y = p.dir > 0 ? 0 : Math.PI;
+    posePerson(p, t, mode); p.mouth.scale.y = panic ? 4 : 1; if (panic) p.g.rotation.y = Math.PI; else if (mode === "walk") p.g.rotation.y = p.dir > 0 ? 0 : Math.PI;
     p.g.position.x = x; p.g.position.z = z; p.g.visible = !under && z > -140; }
   // Arschbombe
   { const a = T.arsch - 0.45, b = T.arsch + 0.15; BOMBER.g.visible = t < b && !under;
@@ -50,7 +50,7 @@ function updateScene(t, cp) {
   // Buffet-Typ mit Teller
   { const a = T.n2 - 0.4, b = T.n2 + 2.8; PLATE.g.visible = t > a && t < b && !under; if (PLATE.g.visible) { const u = (t - a) / (b - a); posePerson(PLATE, t, "run"); PLATE.arms.forEach((l) => (l.rotation.x = -1.3)); PLATE.g.position.set(lerp(6, -7, u), PLATE.g.position.y, lerp(-27, -17, u)); PLATE.g.rotation.y = Math.atan2(-13, 10); } }
   // Welle
-  const hw = under ? 0 : waveH(t), xw = waveX(t); updateWave(t, xw, hw);
+  const hw = under ? 0 : waveH(t), xw = waveX(t); updateWave(t, xw, hw, 0.15 + 0.85 * ramp(t, T.s9, T.s14));
   SHIP.position.y = t > T.s12 && !under ? Math.sin(t * 1.4) * 0.6 * ramp(t, T.s12, T.hit) : 0;
   // Unterwasser
   SKY.visible = SEAM.visible = SEAFAR.visible = CLOUDS.visible = !under; BUB.visible = under;
