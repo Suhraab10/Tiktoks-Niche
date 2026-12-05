@@ -38,12 +38,13 @@
  {
   "who": "C",
   "voice": "pNInz6obpgDQGcFmaJgB",
-  "text": "Digga, hier spricht euer Kapitän, Digga! Das Buffet ist eröffnet, Digga!",
+  "text": "Digga, hier spricht euer Kapitän, Digga!",
   "tts": "[cheerful] [loud] Digga, hier spricht euer Kapitän, Digga! Das Buffet ist eröffnet, Digga!",
   "pause_after": 0.3,
   "stability": 0.5,
   "tempo": 1.2,
-  "af": "highpass=f=320,lowpass=f=3400,acompressor=threshold=0.1:ratio=4"
+  "af": "highpass=f=320,lowpass=f=3400,acompressor=threshold=0.1:ratio=4",
+  "keep_words": 6
  },
  {
   "who": "H",
@@ -112,11 +113,12 @@
  {
   "who": "H",
   "voice": "TX3LPaxmHKxFdv7VOQHJ",
-  "text": "Leute rennen unter Deck. Einer rettet noch schnell seinen Teller vom Buffet.",
+  "text": "Leute rennen unter Deck.",
   "tts": "[dramatic] Leute rennen unter Deck. Einer rettet noch schnell seinen Teller vom Buffet.",
   "pause_after": 0.2,
   "stability": 0.5,
-  "tempo": 1.25
+  "tempo": 1.25,
+  "keep_words": 4
  },
  {
   "who": "C",
@@ -151,7 +153,7 @@
   "voice": "TX3LPaxmHKxFdv7VOQHJ",
   "text": "Es gibt keinen Ort mehr, an den du rennen kannst.",
   "tts": "[serious] Es gibt keinen Ort mehr, an den du rennen kannst.",
-  "pause_after": 0.2,
+  "pause_after": 7.0,
   "stability": 0.5,
   "tempo": 1.25
  },
@@ -163,7 +165,8 @@
   "pause_after": 5.0,
   "stability": 0.5,
   "tempo": 1.2,
-  "af": "highpass=f=320,lowpass=f=3400,acompressor=threshold=0.1:ratio=4"
+  "af": "highpass=f=320,lowpass=f=3400,acompressor=threshold=0.1:ratio=4",
+  "drop": true
  },
  {
   "who": "H",

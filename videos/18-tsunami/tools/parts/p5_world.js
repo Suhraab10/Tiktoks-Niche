@@ -26,9 +26,9 @@ function hud(t) {
   if (t < T.s2) { lab = "BIS ZUM LAND"; val = "500 km"; }
   else if (t < T.s4) { lab = "MEERESTIEFE"; val = fmt(5100 + Math.sin(t * 2) * 30 + (t - T.s2) * 4) + " m"; }
   else if (t < T.s7) { lab = "TSUNAMI · ENTFERNUNG"; val = fmt(lerp(780, 95, ramp(t, T.s4, T.s7))) + " km"; }
-  else if (t < T.hit) { lab = "WELLENHÖHE"; val = fmt(waveH(t)) + " m"; red = true; }
-  else { lab = "DIE WELLE"; val = "HIER"; red = true; }
-  screen(); ctx.save(); ctx.translate(540, 230);
+  else if (t < T.hit) { lab = "EINSCHLAG IN"; const r = Math.max(0, T.hit - t); val = "00:" + String(Math.floor(r)).padStart(2, "0") + "," + Math.floor((r % 1) * 10); red = true; }
+  else { lab = "EINSCHLAG IN"; val = "00:00,0"; red = true; }
+  screen(); ctx.save(); ctx.translate(540, 230); if (lab === "EINSCHLAG IN" && T.hit - t < 5) { const p = 1 + 0.08 * Math.max(0, Math.sin((T.hit - t) * Math.PI * 2)); ctx.scale(p, p); }
   const w = Math.max(420, val.length * 50 + 100); rrect(-w / 2, -95, w, 190, 30, "#14080aD8", { lw: 6 });
   text(lab, 0, -50, 34, { font: "Nunito", weight: "900", fill: "#ffffffc0" }); text(val, 0, 22, 92, { font: "Nunito", weight: "900", fill: red ? "#ff5a4a" : "#ffe14a" });
   ctx.restore();

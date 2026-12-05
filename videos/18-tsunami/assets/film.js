@@ -730,9 +730,9 @@ function hud(t) {
   if (t < T.s2) { lab = "BIS ZUM LAND"; val = "500 km"; }
   else if (t < T.s4) { lab = "MEERESTIEFE"; val = fmt(5100 + Math.sin(t * 2) * 30 + (t - T.s2) * 4) + " m"; }
   else if (t < T.s7) { lab = "TSUNAMI · ENTFERNUNG"; val = fmt(lerp(780, 95, ramp(t, T.s4, T.s7))) + " km"; }
-  else if (t < T.hit) { lab = "WELLENHÖHE"; val = fmt(waveH(t)) + " m"; red = true; }
-  else { lab = "DIE WELLE"; val = "HIER"; red = true; }
-  screen(); ctx.save(); ctx.translate(540, 230);
+  else if (t < T.hit) { lab = "EINSCHLAG IN"; const r = Math.max(0, T.hit - t); val = "00:" + String(Math.floor(r)).padStart(2, "0") + "," + Math.floor((r % 1) * 10); red = true; }
+  else { lab = "EINSCHLAG IN"; val = "00:00,0"; red = true; }
+  screen(); ctx.save(); ctx.translate(540, 230); if (lab === "EINSCHLAG IN" && T.hit - t < 5) { const p = 1 + 0.08 * Math.max(0, Math.sin((T.hit - t) * Math.PI * 2)); ctx.scale(p, p); }
   const w = Math.max(420, val.length * 50 + 100); rrect(-w / 2, -95, w, 190, 30, "#14080aD8", { lw: 6 });
   text(lab, 0, -50, 34, { font: "Nunito", weight: "900", fill: "#ffffffc0" }); text(val, 0, 22, 92, { font: "Nunito", weight: "900", fill: red ? "#ff5a4a" : "#ffe14a" });
   ctx.restore();
@@ -790,7 +790,7 @@ function updateScene(t, cp) {
     else if (t < b) { const u = (t - a) / (b - a); BOMBER.g.position.set(lerp(-3.6, -9, u), 0.25 + Math.sin(u * Math.PI) * 2.6 - u * 1.2, lerp(-12, -13, u)); BOMBER.legs.forEach((l) => (l.rotation.x = -1.6)); BOMBER.arms.forEach((l) => (l.rotation.x = -1.2)); BOMBER.g.rotation.set(0.4 * u, -Math.PI / 2, 0); }
     SPL.visible = t > b && t < b + 1.4 && !under; if (SPL.visible) { const dt = t - b; for (let i = 0; i < 60; i++) { const ang = rnd(i, 1) * 6.28, v = 1 + rnd(i, 2) * 2.4, vy = 3 + rnd(i, 3) * 5; _p.set(-9 + Math.cos(ang) * v * dt, 0.2 + vy * dt - 4.9 * dt * dt, -13 + Math.sin(ang) * v * dt); _s.setScalar(Math.max(0, (0.6 + rnd(i, 4)) * (1 - dt / 1.4))); _m4.compose(_p, _q, _s); SPL.setMatrixAt(i, _m4); } _s.set(1, 1, 1); SPL.instanceMatrix.needsUpdate = true; } }
   // Buffet-Typ mit Teller
-  { const a = T.n2 - 0.4, b = T.n2 + 2.8; PLATE.g.visible = t > a && t < b && !under; if (PLATE.g.visible) { const u = (t - a) / (b - a); posePerson(PLATE, t, "run"); PLATE.arms.forEach((l) => (l.rotation.x = -1.3)); PLATE.g.position.set(lerp(6, -7, u), PLATE.g.position.y, lerp(-27, -17, u)); PLATE.g.rotation.y = Math.atan2(-13, 10); } }
+  { const a = T.n2 - 0.4, b = T.n2 + 2.8; PLATE.g.visible = false; if (PLATE.g.visible) { const u = (t - a) / (b - a); posePerson(PLATE, t, "run"); PLATE.arms.forEach((l) => (l.rotation.x = -1.3)); PLATE.g.position.set(lerp(6, -7, u), PLATE.g.position.y, lerp(-27, -17, u)); PLATE.g.rotation.y = Math.atan2(-13, 10); } }
   // Welle
   const hw = under ? 0 : waveH(t), xw = waveX(t); updateWave(t, xw, hw, 0.15 + 0.85 * ramp(t, T.s9, T.s14));
   SHIP.position.y = t > T.s12 && !under ? Math.sin(t * 1.4) * 0.6 * ramp(t, T.s12, T.hit) : 0;

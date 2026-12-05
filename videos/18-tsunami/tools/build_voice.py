@@ -11,6 +11,7 @@ os.makedirs("assets/voice/tmp", exist_ok=True)
 sil = lambda d, out: subprocess.run(["ffmpeg", "-v", "error", "-y", "-f", "lavfi", "-i", "anullsrc=r=44100:cl=mono", "-t", f"{d:.3f}", out], check=True)
 parts, words, t = [], [], 0.0
 for i, seg in enumerate(S):
+    if seg.get("drop"): continue
     src = seg["from"] if seg.get("engine") == "reuse" else i
     al = json.load(open(f"assets/voice/seg{src:02d}.json")); mp3 = f"assets/voice/seg{src:02d}.mp3"
     ws, cur = [], None
@@ -22,6 +23,7 @@ for i, seg in enumerate(S):
         else: cur["w"] += c; cur["e"] = e
     if cur: ws.append(cur)
     cut = S[src].get("cut_after")
+    if S[src].get("keep_words"): ws = ws[:S[src]["keep_words"]]
     if cut: ws = ws[:next(k for k, w in enumerate(ws) if w["w"].strip(".,!?").lower() == cut) + 1]
     keep, a = [], max(0, ws[0]["s"] - 0.03); shift = a
     for j, w in enumerate(ws):

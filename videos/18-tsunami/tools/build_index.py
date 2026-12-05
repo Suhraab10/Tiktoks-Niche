@@ -14,7 +14,7 @@ one = lambda i, f, s, v, d=3.0: (i, f, s, d, v, "")
 SFX = loop("oc", "ocean", 0, T["hit"], 0.16, "0.3", "0.3") + loop("ro", "roar", T["s7"] + 0.3, T["hit"], 0.14, "2.5", "0.2") + loop("uw", "underwater", T["hit"], E, 0.16, "0.2", "1.5") + [
   one("gu", "gull", 1.2, 0.12, 1.2), one("gu2", "gull", T["s2"] + 0.8, 0.1, 1.2), one("sp", "splash", T["arsch"] + 0.1, 0.2, 2.0),
   one("ch", "chime", T["s3"] - 1.0, 0.14, 1.2), one("qu", "quake", T["bebt"] - 0.1, 0.18, 4.0), one("pl", "plane", T["s5"] - 0.3, 0.12, 5.0),
-  one("ch2", "chime", T["s8"] - 0.9, 0.12, 1.0), one("ho", "horn", T["s10"] - 0.1, 0.16, 3.0), one("stp", "steps", T["n2"] - 0.2, 0.1, 3.0),
+  one("ch2", "chime", T["s8"] - 0.9, 0.12, 1.0), one("ho", "horn", T["s10"] - 0.1, 0.16, 3.0), one("stp", "steps", T["n2"] - 0.2, 0.1, 2.0),
   one("ch3", "chime", T["s11"] - 0.6, 0.1, 0.6), one("cr", "creak", T["dreh"] - 0.2, 0.16, 3.0), one("stp2", "steps", T["s13"], 0.12, 2.5),
   one("im", "impact", T["hit"] - 0.1, 0.26, 3.0), one("ck", "crack", T["hit"] + 0.9, 0.16, 1.5),
   *[one(f"w{k}", "whoosh", T[k] - 0.15, 0.07, 1.0) for k in ["s2", "s4", "s7", "s10", "s12"]]]

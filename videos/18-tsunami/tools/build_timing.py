@@ -7,13 +7,14 @@ def hit(k, txt, nth=0): return [w for w in seg[k] if w["w"].strip(".,?!…:—")
 word = lambda k, txt, nth=0: hit(k, txt, nth)["s"]
 st = lambda k: seg[k][0]["s"]; en = lambda k: seg[k][-1]["e"]
 NM = json.load(open("tools/_segnames.json")); I = {n: k for k, n in enumerate(NM)}
-T = {n: st(k) - 0.08 for k, n in enumerate(NM)}
+T = {n: st(k) - 0.08 for k, n in enumerate(NM) if seg[k]}
+T["s14"] = en(I["s13"]) + 0.3
 w = lambda n, txt, nth=0: word(I[n], txt, nth)
 T.update({"arsch": w("n1", "Arschbombe"), "bebt": w("s4", "bebt"), "meter1": w("s6", "Meter"), "h100": w("s9", "Hundert"), "h200": w("s9", "Zweihundert"), "h300": w("s9", "Dreihundert"),
-  "dreh": w("s11", "Es"), "hit": en(I["s14"]) + 0.6})
+  "dreh": w("s11", "Es"), "hit": en(I["s13"]) + 2.2})
 T["ende"] = en(len(S) - 1) + 2.5
 T = {k: round(v, 2) for k, v in T.items()}
-TALK = [{"who": S[k]["who"], "s": round(st(k), 2), "e": round(en(k), 2), "k": k} for k in range(len(S))]
+TALK = [{"who": S[k]["who"], "s": round(st(k), 2), "e": round(en(k), 2), "k": k} for k in range(len(S)) if seg[k]]
 pcm = np.frombuffer(subprocess.check_output(["ffmpeg", "-v", "error", "-i", "assets/voice/voice.wav", "-f", "s16le", "-ac", "1", "-ar", "24000", "-"]), dtype=np.int16).astype(np.float32) / 32768
 hop = 800; n = int(T["ende"] * 30) + 2; env = []
 for i in range(n):
