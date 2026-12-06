@@ -801,7 +801,7 @@ function hudBox(lab, val, col = "#ffe14a", sc = 1) { screen(); ctx.save(); ctx.t
   const w = Math.max(400, val.length * 48 + 110); rrect(-w / 2, -95, w, 190, 30, "#0c0a12D8", { lw: 6 });
   text(lab, 0, -50, 32, { font: "Nunito", weight: "900", fill: "#ffffffc0" }); text(val, 0, 22, 90, { font: "Nunito", weight: "900", fill: col }); ctx.restore(); }
 function hud(t) {
-  if (t < T.k1 || (t > T.bonk && t < T.a1)) return;
+  if (t < T.k1 + 1.25 || (t > T.bonk && t < T.a1) || t > T.s13 + 2.85) return;
   if (t < T.bonk) return hudBox("DACHPARTY · HAMBURG", "23:" + String(48 + Math.floor((t - T.k1) / 30)).padStart(2, "0"));
   const P = [[T.a1, "TAG 1"], [T.s5, "TAG 2"], [T.a2, "TAG 3"], [T.s7, "WOCHE 3"], [T.k3, "WOCHE 4"], [T.a3, "WOCHE 5"], [T.s10, "WOCHE 6"]];
   let v = P[0][1], t0 = P[0][0]; for (const [a, b] of P) if (t >= a) { v = b; t0 = a; }
