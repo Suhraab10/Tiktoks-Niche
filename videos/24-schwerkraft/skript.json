@@ -1,0 +1,183 @@
+[
+ {
+  "who": "H",
+  "voice": "TX3LPaxmHKxFdv7VOQHJ",
+  "text": "Was passiert, wenn die Schwerkraft für sechzig Sekunden ausfällt?",
+  "tts": "[curious] Was passiert, wenn die Schwerkraft für sechzig Sekunden ausfällt?",
+  "pause_after": 0.2,
+  "stability": 0.5,
+  "tempo": 1.25
+ },
+ {
+  "who": "H",
+  "voice": "TX3LPaxmHKxFdv7VOQHJ",
+  "text": "Montagmorgen am Alexanderplatz. Ganz normal. Dann … ein Ruck.",
+  "tts": "[calm] Montagmorgen am Alexanderplatz. Ganz normal. Dann … ein Ruck.",
+  "pause_after": 0.1,
+  "stability": 0.5,
+  "tempo": 1.25
+ },
+ {
+  "who": "H",
+  "voice": "TX3LPaxmHKxFdv7VOQHJ",
+  "text": "Alles hebt ab. Autos, Busse, Menschen – und du mittendrin!",
+  "tts": "[excited] Alles hebt ab. Autos, Busse, Menschen – und du mittendrin!",
+  "pause_after": 0.1,
+  "stability": 0.5,
+  "tempo": 1.25
+ },
+ {
+  "who": "X",
+  "voice": "N2lVS1w4EtoT3dr4eOWO",
+  "text": "Digga, halt dich fest!",
+  "tts": "[shouting] Digga, halt dich fest!",
+  "pause_after": 0.05,
+  "stability": 0.5,
+  "tempo": 1.12
+ },
+ {
+  "who": "H",
+  "voice": "TX3LPaxmHKxFdv7VOQHJ",
+  "text": "Du greifst nach der Laterne. Zu spät – du schwebst!",
+  "tts": "[excited] Du greifst nach der Laterne. Zu spät – du schwebst!",
+  "pause_after": 0.1,
+  "stability": 0.5,
+  "tempo": 1.25
+ },
+ {
+  "who": "H",
+  "voice": "TX3LPaxmHKxFdv7VOQHJ",
+  "text": "Zehn Meter. Zwanzig. Unter dir dreht sich ein Bus.",
+  "tts": "[excited] Zehn Meter. Zwanzig. Unter dir dreht sich ein Bus.",
+  "pause_after": 0.1,
+  "stability": 0.5,
+  "tempo": 1.25
+ },
+ {
+  "who": "H",
+  "voice": "TX3LPaxmHKxFdv7VOQHJ",
+  "text": "Stoß dich ab! Von Auto zu Auto – wie im Weltall!",
+  "tts": "[excited] Stoß dich ab! Von Auto zu Auto – wie im Weltall!",
+  "pause_after": 0.15,
+  "stability": 0.5,
+  "tempo": 1.25
+ },
+ {
+  "who": "N",
+  "voice": "EXAVITQu4vr4xnSDxMaL",
+  "text": "Eilmeldung! Die Schwerkraft ist ausgefallen. Halten Sie sich fest!",
+  "tts": "[serious] Eilmeldung! Die Schwerkraft ist ausgefallen. Halten Sie sich fest!",
+  "pause_after": 0.15,
+  "stability": 0.5,
+  "tempo": 1.12,
+  "af": "highpass=f=350,lowpass=f=3200,volume=1.6"
+ },
+ {
+  "who": "H",
+  "voice": "TX3LPaxmHKxFdv7VOQHJ",
+  "text": "Die Spree hebt ab. Riesige Wasserblasen überall.",
+  "tts": "[amazed] Die Spree hebt ab. Riesige Wasserblasen überall.",
+  "pause_after": 0.1,
+  "stability": 0.5,
+  "tempo": 1.25
+ },
+ {
+  "who": "H",
+  "voice": "TX3LPaxmHKxFdv7VOQHJ",
+  "text": "Dann schnappt sich ein Typ dein Handy aus der Luft.",
+  "tts": "[excited] Dann schnappt sich ein Typ dein Handy aus der Luft.",
+  "pause_after": 0.05,
+  "stability": 0.5,
+  "tempo": 1.25
+ },
+ {
+  "who": "D",
+  "voice": "IKne3meq5aSn9XLyUdCD",
+  "text": "Gehört jetzt mir, Digga!",
+  "tts": "[laughs] Gehört jetzt mir, Digga!",
+  "pause_after": 0.05,
+  "stability": 0.5,
+  "tempo": 1.12
+ },
+ {
+  "who": "H",
+  "voice": "TX3LPaxmHKxFdv7VOQHJ",
+  "text": "Du stößt dich vom Bus ab – und rammst ihn voll!",
+  "tts": "[excited] Du stößt dich vom Bus ab – und rammst ihn voll!",
+  "pause_after": 0.1,
+  "stability": 0.5,
+  "tempo": 1.25
+ },
+ {
+  "who": "H",
+  "voice": "TX3LPaxmHKxFdv7VOQHJ",
+  "text": "Er wirbelt davon. Und das Handy? Wieder deins.",
+  "tts": "[excited] Er wirbelt davon. Und das Handy? Wieder deins.",
+  "pause_after": 0.15,
+  "stability": 0.5,
+  "tempo": 1.25
+ },
+ {
+  "who": "H",
+  "voice": "TX3LPaxmHKxFdv7VOQHJ",
+  "text": "Dann piept es. Noch zehn Sekunden.",
+  "tts": "[nervous] Dann piept es. Noch zehn Sekunden.",
+  "pause_after": 0.1,
+  "stability": 0.5,
+  "tempo": 1.25
+ },
+ {
+  "who": "H",
+  "voice": "TX3LPaxmHKxFdv7VOQHJ",
+  "text": "Du bist dreißig Meter hoch. Wenn die Schwerkraft zurückkommt, stürzt alles ab!",
+  "tts": "[nervous] Du bist dreißig Meter hoch. Wenn die Schwerkraft zurückkommt, stürzt alles ab!",
+  "pause_after": 0.1,
+  "stability": 0.5,
+  "tempo": 1.25
+ },
+ {
+  "who": "H",
+  "voice": "TX3LPaxmHKxFdv7VOQHJ",
+  "text": "Zum Fernsehturm! Abstoßen – und festhalten!",
+  "tts": "[shouting] Zum Fernsehturm! Abstoßen – und festhalten!",
+  "pause_after": 0.15,
+  "stability": 0.5,
+  "tempo": 1.25
+ },
+ {
+  "who": "H",
+  "voice": "TX3LPaxmHKxFdv7VOQHJ",
+  "text": "Drei. Zwei. Eins …",
+  "tts": "[dramatic] Drei. Zwei. Eins …",
+  "pause_after": 0.1,
+  "stability": 0.5,
+  "tempo": 1.25
+ },
+ {
+  "who": "H",
+  "voice": "TX3LPaxmHKxFdv7VOQHJ",
+  "text": "Alles kracht runter. Autos, Busse, die ganze Spree.",
+  "tts": "[dramatic] Alles kracht runter. Autos, Busse, die ganze Spree.",
+  "pause_after": 0.15,
+  "stability": 0.5,
+  "tempo": 1.25
+ },
+ {
+  "who": "H",
+  "voice": "TX3LPaxmHKxFdv7VOQHJ",
+  "text": "Und du? Hängst am Fernsehturm. Gerettet.",
+  "tts": "[relieved] Und du? Hängst am Fernsehturm. Gerettet.",
+  "pause_after": 0.2,
+  "stability": 0.5,
+  "tempo": 1.25
+ },
+ {
+  "who": "H",
+  "voice": "TX3LPaxmHKxFdv7VOQHJ",
+  "text": "Was hättest du in den sechzig Sekunden gemacht? Schreib's in die Kommentare!",
+  "tts": "[curious] Was hättest du in den sechzig Sekunden gemacht? Schreib's in die Kommentare!",
+  "pause_after": 0.1,
+  "stability": 0.5,
+  "tempo": 1.25
+ }
+]

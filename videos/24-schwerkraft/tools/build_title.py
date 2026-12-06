@@ -1,0 +1,30 @@
+# Video 22: Titel „Was passiert, wenn man Fentanyl nimmt?“ (nach „Ganz und gar nicht.“)
+import json
+T = json.load(open("tools/_timing.json"))["T"]
+s = 0.0; d = T["s1"] + 0.25
+open("compositions/title.html", "w").write(f'''<template>
+  <style>
+    @font-face {{ font-family: "Nunito"; font-weight: 900; src: url("assets/fonts/Nunito900.woff2") format("woff2"); }}
+    @font-face {{ font-family: "Emoji"; src: url("assets/fonts/NotoColorEmoji.ttf"); }}
+    #root {{ position: absolute; inset: 0; pointer-events: none; }}
+    #box {{ position: absolute; left: 50px; width: 980px; top: 240px; text-align: center; font-family: "Nunito", "Emoji"; font-weight: 900; }}
+    #a {{ font-size: 84px; line-height: 1.05; color: #fff; -webkit-text-stroke: 16px #1a0f10; paint-order: stroke fill; text-shadow: 0 8px 0 #1a0f10; }}
+    #b {{ display: inline-block; margin-top: 18px; font-size: 76px; color: #fff; background: #2e7fc2; padding: 0 34px 12px; border: 10px solid #1a0f10; border-radius: 28px; box-shadow: 0 10px 0 #1a0f10; transform: rotate(-2deg); }}
+  </style>
+  <div id="root" data-composition-id="title" data-width="1080" data-height="1920">
+    <div id="box" class="clip" data-start="{s:.2f}" data-duration="{d:.2f}" data-track-index="0">
+      <div id="a">Was passiert, wenn</div>
+      <div id="b">DIE SCHWERKRAFT 60 SEKUNDEN AUSFÄLLT? 🌍</div>
+    </div>
+  </div>
+  <script>
+    const tl = gsap.timeline({{ paused: true }});
+    tl.fromTo("#a", {{ y: -80, opacity: 0 }}, {{ y: 0, opacity: 1, duration: 0.25, ease: "back.out(2)" }}, {s:.2f});
+    tl.fromTo("#b", {{ scale: 2.6, opacity: 0 }}, {{ scale: 1, opacity: 1, duration: 0.25, ease: "back.out(2)" }}, {s + 0.3:.2f});
+    tl.to("#b", {{ x: 8, duration: 0.05, yoyo: true, repeat: 5, ease: "none" }}, {s + 0.6:.2f});
+    tl.to("#box", {{ opacity: 0, y: -50, duration: 0.25 }}, {s + d - 0.25:.2f});
+    window.__timelines["title"] = tl;
+  </script>
+</template>
+''')
+print("title", s, d)
