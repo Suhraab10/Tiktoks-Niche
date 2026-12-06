@@ -1,0 +1,183 @@
+[
+ {
+  "who": "H",
+  "voice": "TX3LPaxmHKxFdv7VOQHJ",
+  "text": "Was passiert, wenn es nie wieder aufhört zu schneien?",
+  "tts": "[curious] Was passiert, wenn es nie wieder aufhört zu schneien?",
+  "pause_after": 0.2,
+  "stability": 0.5,
+  "tempo": 1.25
+ },
+ {
+  "who": "H",
+  "voice": "TX3LPaxmHKxFdv7VOQHJ",
+  "text": "Tag eins. Ganz Berlin ist weiß. Und alle haben dieselbe Idee.",
+  "tts": "[excited] Tag eins. Ganz Berlin ist weiß. Und alle haben dieselbe Idee.",
+  "pause_after": 0.1,
+  "stability": 0.5,
+  "tempo": 1.25
+ },
+ {
+  "who": "X",
+  "voice": "N2lVS1w4EtoT3dr4eOWO",
+  "text": "Schneeballschlacht! Digga, alle auf ihn!",
+  "tts": "[shouting] Schneeballschlacht! Digga, alle auf ihn!",
+  "pause_after": 0.1,
+  "stability": 0.5,
+  "tempo": 1.12
+ },
+ {
+  "who": "H",
+  "voice": "TX3LPaxmHKxFdv7VOQHJ",
+  "text": "Zwanzig gegen einen. Duck dich! Formen! Werfen!",
+  "tts": "[excited] Zwanzig gegen einen. Duck dich! Formen! Werfen!",
+  "pause_after": 0.1,
+  "stability": 0.5,
+  "tempo": 1.25
+ },
+ {
+  "who": "H",
+  "voice": "TX3LPaxmHKxFdv7VOQHJ",
+  "text": "Volltreffer! Ab hinters Taxi – und Gegenangriff!",
+  "tts": "[excited] Volltreffer! Ab hinters Taxi – und Gegenangriff!",
+  "pause_after": 0.1,
+  "stability": 0.5,
+  "tempo": 1.25
+ },
+ {
+  "who": "G",
+  "voice": "bIHbv24MWmeRgasZH58o",
+  "text": "Den hol ich mir!",
+  "tts": "[shouting] Den hol ich mir!",
+  "pause_after": 0.05,
+  "stability": 0.5,
+  "tempo": 1.12
+ },
+ {
+  "who": "H",
+  "voice": "TX3LPaxmHKxFdv7VOQHJ",
+  "text": "Mitten ins Gesicht. Okay … jetzt ist Krieg!",
+  "tts": "[laughs] Mitten ins Gesicht. Okay … jetzt ist Krieg!",
+  "pause_after": 0.2,
+  "stability": 0.5,
+  "tempo": 1.25
+ },
+ {
+  "who": "H",
+  "voice": "TX3LPaxmHKxFdv7VOQHJ",
+  "text": "Aber es schneit weiter. Und weiter. Und weiter.",
+  "tts": "[mysterious] Aber es schneit weiter. Und weiter. Und weiter.",
+  "pause_after": 0.2,
+  "stability": 0.5,
+  "tempo": 1.25
+ },
+ {
+  "who": "N",
+  "voice": "EXAVITQu4vr4xnSDxMaL",
+  "text": "Eilmeldung! Ganz Berlin steht still. Bleiben Sie in Ihren Häusern!",
+  "tts": "[serious] Eilmeldung! Ganz Berlin steht still. Bleiben Sie in Ihren Häusern!",
+  "pause_after": 0.2,
+  "stability": 0.5,
+  "tempo": 1.12,
+  "af": "highpass=f=350,lowpass=f=3200,volume=1.6"
+ },
+ {
+  "who": "H",
+  "voice": "TX3LPaxmHKxFdv7VOQHJ",
+  "text": "Tag sieben. Die Haustür geht nicht mehr auf. Also raus durchs Fenster!",
+  "tts": "[nervous] Tag sieben. Die Haustür geht nicht mehr auf. Also raus durchs Fenster!",
+  "pause_after": 0.1,
+  "stability": 0.5,
+  "tempo": 1.25
+ },
+ {
+  "who": "H",
+  "voice": "TX3LPaxmHKxFdv7VOQHJ",
+  "text": "Die Autos sind weg. Nur die Laternen schauen noch raus.",
+  "tts": "[amazed] Die Autos sind weg. Nur die Laternen schauen noch raus.",
+  "pause_after": 0.2,
+  "stability": 0.5,
+  "tempo": 1.25
+ },
+ {
+  "who": "H",
+  "voice": "TX3LPaxmHKxFdv7VOQHJ",
+  "text": "Tag zwanzig. Kein Strom. Kein Essen. Dann kommt ein Hubschrauber.",
+  "tts": "[tense] Tag zwanzig. Kein Strom. Kein Essen. Dann kommt ein Hubschrauber.",
+  "pause_after": 0.1,
+  "stability": 0.5,
+  "tempo": 1.25
+ },
+ {
+  "who": "H",
+  "voice": "TX3LPaxmHKxFdv7VOQHJ",
+  "text": "Hilfspakete! Alle rennen los – du schnappst dir das letzte!",
+  "tts": "[excited] Hilfspakete! Alle rennen los – du schnappst dir das letzte!",
+  "pause_after": 0.1,
+  "stability": 0.5,
+  "tempo": 1.25
+ },
+ {
+  "who": "D",
+  "voice": "IKne3meq5aSn9XLyUdCD",
+  "text": "Gib her, Digga! Das ist meins!",
+  "tts": "[angry] Gib her, Digga! Das ist meins!",
+  "pause_after": 0.05,
+  "stability": 0.5,
+  "tempo": 1.12
+ },
+ {
+  "who": "H",
+  "voice": "TX3LPaxmHKxFdv7VOQHJ",
+  "text": "Er schlägt zu. Du duckst dich – und haust ihn in den Schnee.",
+  "tts": "[excited] Er schlägt zu. Du duckst dich – und haust ihn in den Schnee.",
+  "pause_after": 0.2,
+  "stability": 0.5,
+  "tempo": 1.25
+ },
+ {
+  "who": "H",
+  "voice": "TX3LPaxmHKxFdv7VOQHJ",
+  "text": "Tag fünfzig. Berlin ist begraben. Du läufst über die Dächer.",
+  "tts": "[awed] Tag fünfzig. Berlin ist begraben. Du läufst über die Dächer.",
+  "pause_after": 0.1,
+  "stability": 0.5,
+  "tempo": 1.25
+ },
+ {
+  "who": "H",
+  "voice": "TX3LPaxmHKxFdv7VOQHJ",
+  "text": "Dann grollt es. Lawine! Spring auf den Deckel – und surf!",
+  "tts": "[panicked] Dann grollt es. Lawine! Spring auf den Deckel – und surf!",
+  "pause_after": 0.1,
+  "stability": 0.5,
+  "tempo": 1.25
+ },
+ {
+  "who": "H",
+  "voice": "TX3LPaxmHKxFdv7VOQHJ",
+  "text": "Schneller! Gleich hat sie dich … Absprung!",
+  "tts": "[excited] Schneller! Gleich hat sie dich … Absprung!",
+  "pause_after": 0.3,
+  "stability": 0.5,
+  "tempo": 1.25
+ },
+ {
+  "who": "H",
+  "voice": "TX3LPaxmHKxFdv7VOQHJ",
+  "text": "Ein Jahr später. Vom Fernsehturm schaut nur noch die Kugel raus. Und es schneit … immer noch.",
+  "tts": "[mysterious] Ein Jahr später. Vom Fernsehturm schaut nur noch die Kugel raus. Und es schneit … immer noch.",
+  "pause_after": 0.3,
+  "stability": 0.5,
+  "tempo": 1.25
+ },
+ {
+  "who": "H",
+  "voice": "TX3LPaxmHKxFdv7VOQHJ",
+  "text": "Wie lange würdest du durchhalten? Schreib's in die Kommentare!",
+  "tts": "[curious] Wie lange würdest du durchhalten? Schreib's in die Kommentare!",
+  "pause_after": 0,
+  "stability": 0.5,
+  "tempo": 1.25
+ }
+]
