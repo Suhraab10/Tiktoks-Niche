@@ -2,7 +2,7 @@
 let BLACK = 0, WHITE = 0, THERM = 0;
 const SCN = () => [[T.a1, "hook"], [T.s1, "alarm"], [T.x1, "face"], [T.s2, "shout"], [T.tueren - 0.1, "run"], [T.s3, "train"], [T.wirf, "phone"], [T.wirf + 1.6, "throw"], [T.s5, "chase"], [T.k1, "booth"], [T.s7, "murat"], [T.decke, "thermal"], [T.sieht, "blanket"], [T.s9, "thermal2"], [T.s11, "garage"], [T.a2, "won"], [1e9, "twist"]];
 function sceneAt(t) { const L = SCN(); for (let i = 0; i < L.length; i++) if (t < L[i][0]) return { n: L[i][1], a: i ? L[i - 1][0] : 0, b: L[i][0] }; }
-function kf(K, t) { let i = 0; while (i < K.length - 2 && t > K[i + 1][0]) i++; const A = K[i], B = K[i + 1] || A; const u = eio(clamp((t - A[0]) / Math.max(0.01, B[0] - A[0]))); return A.map((v, k) => lerp(v, B[k], u)); }
+function kf(K, t) { let i = 0; while (i < K.length - 2 && t > K[i + 1][0]) i++; const A = K[i], B = K[i + 1] || A; const u = eio(clamp((t - A[0]) / Math.max(0.01, B[0] - A[0]))); return A.map((v, k) => { let w = B[k]; if (k === 4) { while (w - v > Math.PI) w -= 2 * Math.PI; while (w - v < -Math.PI) w += 2 * Math.PI; } return lerp(v, w, u); }); }
 const yawTo = (x, z, tx, tz) => Math.atan2(tx - x, -(tz - z));
 const pitTo = (x, y, z, tx, ty, tz) => Math.atan2(ty - y, Math.hypot(tx - x, tz - z));
 const L = (t, x, y, z, tx, ty, tz, fov) => [t, x, y, z, yawTo(x, z, tx, tz), pitTo(x, y, z, tx, ty, tz), fov];
@@ -28,7 +28,7 @@ function camFor(s, t) {
     case "blanket": return kf([[s.a, 0, 0.55, 0, 0.3, 1.2, 70], [T.s8 + 2.6, 0, 0.5, 0, 0.6, 1.36, 66], [s.b, 0, 0.5, 0, 0.9, 1.4, 64]], t);
     case "garage": return kf([[s.a, 0.5, E - 0.12, 2.6, 0.05, -0.2, 58], [T.noch + 0.3, 0.5, E - 0.12, 2.6, 0.0, -0.55, 56], [T.x3 - 0.3, 0.5, E - 0.12, 2.6, 0.0, -0.1, 60], [T.k2, 0.5, E - 0.12, 2.8, -0.05, -0.05, 62], [T.drei, 0.5, E - 0.12, 2.9, 0, -0.02, 58], [s.b, 0.5, E - 0.12, 2.9, 0, -0.02, 50]], t);
     case "won": { const a = lerp(-0.7, 0.7, eio(ramp(t, s.a, s.b))); return L(t, 0.2 + Math.sin(a) * 2.2, 0.5, 2.3 + Math.cos(a) * 2.2, 0.2, 1.3, 1.6, 54); }
-    case "twist": { if (t < T.auf - 0.2) return kf([L(s.a, 0.5, 2.6, -1.6, 0.3, 1.2, 4.6, 54), L(T.zwei2 + 0.3, 0.3, 2.2, -0.6, 0.3, 1.6, 4.9, 44), L(T.auf - 0.2, 0.3, 2.0, -0.2, 0.3, 1.7, 4.9, 40)], t);
+    case "twist": { if (t < T.auf - 0.2) return kf([L(s.a, 0.4, 2.1, -1.8, 0.3, 1.7, 4.9, 50), L(T.zwei2 + 0.3, 0.3, 2.1, -0.8, 0.3, 1.6, 4.9, 44), L(T.auf - 0.2, 0.3, 2.0, -0.2, 0.3, 1.7, 4.9, 40)], t);
       return kf([[T.auf - 0.2, 0.5, E - 0.12, 2.7, 0, -0.05, 60], [T.ende, 0.5, E - 0.12, 3.4, 0, -0.03, 54]], t); }
   }
 }
