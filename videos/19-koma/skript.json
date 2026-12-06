@@ -1,0 +1,237 @@
+[
+ {
+  "who": "H",
+  "voice": "TX3LPaxmHKxFdv7VOQHJ",
+  "text": "Was passiert, wenn du ins Koma fällst?",
+  "tts": "[mysterious] Was passiert, wenn du ins Koma fällst?",
+  "pause_after": 0.2,
+  "stability": 0.5,
+  "tempo": 1.25
+ },
+ {
+  "who": "K",
+  "voice": "IKne3meq5aSn9XLyUdCD",
+  "text": "Ey, spring, amk! Bro, spring!",
+  "tts": "[laughs] [shouting] Ey, spring, A-M-K! Bro, spring!",
+  "pause_after": 0.2,
+  "stability": 0.5,
+  "tempo": 1.15
+ },
+ {
+  "who": "H",
+  "voice": "TX3LPaxmHKxFdv7VOQHJ",
+  "text": "Mitternacht, Pool-Party auf dem Dach. Deine Jungs wollen, dass du springst.",
+  "tts": "[excited] Mitternacht, Pool-Party auf dem Dach. Deine Jungs wollen, dass du springst.",
+  "pause_after": 0.2,
+  "stability": 0.5,
+  "tempo": 1.25
+ },
+ {
+  "who": "H",
+  "voice": "TX3LPaxmHKxFdv7VOQHJ",
+  "text": "Du springst. Nicht weit genug.",
+  "tts": "[tense] Du springst. Nicht weit genug.",
+  "pause_after": 0.1,
+  "stability": 0.5,
+  "tempo": 1.25
+ },
+ {
+  "who": "K",
+  "voice": "IKne3meq5aSn9XLyUdCD",
+  "text": "Oh fuck! Oh fuck, Bro!",
+  "tts": "[panicked] [shouting] Oh fuck! Oh fuck, Bro!",
+  "pause_after": 0.2,
+  "stability": 0.5,
+  "tempo": 1.15
+ },
+ {
+  "who": "H",
+  "voice": "TX3LPaxmHKxFdv7VOQHJ",
+  "text": "Dein Kopf knallt an die Kante. Du wachst nicht mehr auf.",
+  "tts": "[dramatic] Dein Kopf knallt an die Kante. Du wachst nicht mehr auf.",
+  "pause_after": 0.5,
+  "stability": 0.5,
+  "tempo": 1.25
+ },
+ {
+  "who": "A",
+  "voice": "pNInz6obpgDQGcFmaJgB",
+  "text": "Keine Augenöffnung. Keine Reaktion auf Schmerz. Das ist eine Drei.",
+  "tts": "[serious] Keine Augenöffnung. Keine Reaktion auf Schmerz. Das ist eine Drei.",
+  "pause_after": 0.2,
+  "stability": 0.5,
+  "tempo": 1.1
+ },
+ {
+  "who": "H",
+  "voice": "TX3LPaxmHKxFdv7VOQHJ",
+  "text": "Drei von fünfzehn Punkten. Der niedrigste Wert.",
+  "tts": "[calm] Drei von fünfzehn Punkten. Der niedrigste Wert.",
+  "pause_after": 0.2,
+  "stability": 0.5,
+  "tempo": 1.25
+ },
+ {
+  "who": "M",
+  "voice": "EXAVITQu4vr4xnSDxMaL",
+  "text": "Schatz, hörst du mich? Ich bin's, Mama.",
+  "tts": "[crying] [whispers] Schatz, hörst du mich? Ich bin's, Mama.",
+  "pause_after": 0.4,
+  "stability": 0.5,
+  "tempo": 1.08
+ },
+ {
+  "who": "H",
+  "voice": "TX3LPaxmHKxFdv7VOQHJ",
+  "text": "Viele auf der Intensivstation träumen. Du bist wieder auf der Party. Dann kippt der Traum.",
+  "tts": "[mysterious] Viele auf der Intensivstation träumen. Du bist wieder auf der Party. Dann kippt der Traum.",
+  "pause_after": 0.3,
+  "stability": 0.5,
+  "tempo": 1.25
+ },
+ {
+  "who": "A",
+  "voice": "pNInz6obpgDQGcFmaJgB",
+  "text": "Wir sollten darüber reden, die Geräte abzuschalten.",
+  "tts": "[serious] Wir sollten darüber reden, die Geräte abzuschalten.",
+  "pause_after": 0.2,
+  "stability": 0.5,
+  "tempo": 1.1
+ },
+ {
+  "who": "H",
+  "voice": "TX3LPaxmHKxFdv7VOQHJ",
+  "text": "Genau so enden die meisten Fälle wie deiner.",
+  "tts": "[ominous] Genau so enden die meisten Fälle wie deiner.",
+  "pause_after": 0.5,
+  "stability": 0.5,
+  "tempo": 1.25
+ },
+ {
+  "who": "H",
+  "voice": "TX3LPaxmHKxFdv7VOQHJ",
+  "text": "Woche drei. Deine Augen gehen auf. Aber du kannst nicht antworten.",
+  "tts": "[tense] Woche drei. Deine Augen gehen auf. Aber du kannst nicht antworten.",
+  "pause_after": 0.3,
+  "stability": 0.5,
+  "tempo": 1.25
+ },
+ {
+  "who": "K",
+  "voice": "IKne3meq5aSn9XLyUdCD",
+  "text": "Bro, wach auf, amk. Ohne dich ist alles scheiße.",
+  "tts": "[sad] Bro, wach auf, A, M, K. Ohne dich ist alles scheiße.",
+  "pause_after": 0.3,
+  "stability": 0.5,
+  "tempo": 1.15,
+  "af": "highpass=f=380,lowpass=f=3600,acompressor=threshold=0.1:ratio=3"
+ },
+ {
+  "who": "H",
+  "voice": "TX3LPaxmHKxFdv7VOQHJ",
+  "text": "Dein Handy hört nicht auf zu vibrieren.",
+  "tts": "[calm] Dein Handy hört nicht auf zu vibrieren.",
+  "pause_after": 0.3,
+  "stability": 0.5,
+  "tempo": 1.25
+ },
+ {
+  "who": "A",
+  "voice": "pNInz6obpgDQGcFmaJgB",
+  "text": "Es tut mir leid. Wir glauben nicht, dass er noch da drin ist.",
+  "tts": "[sad] Es tut mir leid. Wir glauben nicht, dass er noch da drin ist.",
+  "pause_after": 0.2,
+  "stability": 0.5,
+  "tempo": 1.1
+ },
+ {
+  "who": "M",
+  "voice": "EXAVITQu4vr4xnSDxMaL",
+  "text": "Er ist da drin. Ich weiß es!",
+  "tts": "[desperate] Er ist da drin. Ich weiß es!",
+  "pause_after": 0.2,
+  "stability": 0.5,
+  "tempo": 1.08
+ },
+ {
+  "who": "H",
+  "voice": "TX3LPaxmHKxFdv7VOQHJ",
+  "text": "Und vier von zehn Mal liegen die Ärzte damit falsch.",
+  "tts": "[dramatic] Und vier von zehn Mal liegen die Ärzte damit falsch.",
+  "pause_after": 0.4,
+  "stability": 0.5,
+  "tempo": 1.25
+ },
+ {
+  "who": "H",
+  "voice": "TX3LPaxmHKxFdv7VOQHJ",
+  "text": "Woche sechs. Ein Gehirnscan.",
+  "tts": "[mysterious] Woche sechs. Ein Gehirnscan.",
+  "pause_after": 0.2,
+  "stability": 0.5,
+  "tempo": 1.25
+ },
+ {
+  "who": "A",
+  "voice": "pNInz6obpgDQGcFmaJgB",
+  "text": "Okay. Stell dir jetzt vor, du spielst Tennis.",
+  "tts": "[calm] Okay. Stell dir jetzt vor, du spielst Tennis.",
+  "pause_after": 0.2,
+  "stability": 0.5,
+  "tempo": 1.1
+ },
+ {
+  "who": "H",
+  "voice": "TX3LPaxmHKxFdv7VOQHJ",
+  "text": "Also tust du es. Mit allem, was du hast.",
+  "tts": "[excited] Also tust du es. Mit allem, was du hast.",
+  "pause_after": 0.4,
+  "stability": 0.5,
+  "tempo": 1.25
+ },
+ {
+  "who": "A",
+  "voice": "pNInz6obpgDQGcFmaJgB",
+  "text": "Warte. Schau dir das an. Er macht es!",
+  "tts": "[surprised] Warte. Schau dir das an. Er macht es!",
+  "pause_after": 0.2,
+  "stability": 0.5,
+  "tempo": 1.1
+ },
+ {
+  "who": "H",
+  "voice": "TX3LPaxmHKxFdv7VOQHJ",
+  "text": "Dein Gehirn leuchtet auf. Einer von vier, die nicht antworten können, schafft das.",
+  "tts": "[dramatic] Dein Gehirn leuchtet auf. Einer von vier, die nicht antworten können, schafft das.",
+  "pause_after": 0.2,
+  "stability": 0.5,
+  "tempo": 1.25
+ },
+ {
+  "who": "K",
+  "voice": "IKne3meq5aSn9XLyUdCD",
+  "text": "Oh fuck… er ist wirklich da drin, amk.",
+  "tts": "[shocked] Oh fuck… er ist wirklich da drin, A-M-K.",
+  "pause_after": 0.2,
+  "stability": 0.5,
+  "tempo": 1.15
+ },
+ {
+  "who": "M",
+  "voice": "EXAVITQu4vr4xnSDxMaL",
+  "text": "Wir wissen, dass du da bist.",
+  "tts": "[crying] [happy] Wir wissen, dass du da bist.",
+  "pause_after": 0.4,
+  "stability": 0.5,
+  "tempo": 1.08
+ },
+ {
+  "who": "H",
+  "voice": "TX3LPaxmHKxFdv7VOQHJ",
+  "text": "Du kannst dich immer noch nicht bewegen. Aber jetzt wissen sie es. Was würdest du als Erstes sagen, wenn du aufwachst? Schreib's in die Kommentare!",
+  "tts": "[calm] Du kannst dich immer noch nicht bewegen. Aber jetzt wissen sie es. Was würdest du als Erstes sagen, wenn du aufwachst? Schreib's in die Kommentare!",
+  "pause_after": 0.3,
+  "stability": 0.5,
+  "tempo": 1.25
+ }
+]
