@@ -1,0 +1,194 @@
+[
+ {
+  "who": "H",
+  "voice": "TX3LPaxmHKxFdv7VOQHJ",
+  "text": "Was passiert, wenn auf dich ein Kopfgeld von einer Milliarde ausgesetzt wird?",
+  "tts": "[curious] Was passiert, wenn auf dich ein Kopfgeld von einer Milliarde ausgesetzt wird?",
+  "pause_after": 0.2,
+  "stability": 0.5,
+  "tempo": 1.25
+ },
+ {
+  "who": "N",
+  "voice": "EXAVITQu4vr4xnSDxMaL",
+  "text": "Eilmeldung! Eine Milliarde Euro für diesen Mann. Tot oder lebendig.",
+  "tts": "[serious] Eilmeldung! Eine Milliarde Euro für diesen Mann. Tot oder lebendig.",
+  "pause_after": 0.3,
+  "stability": 0.5,
+  "tempo": 1.12,
+  "af": "highpass=f=350,lowpass=f=3200,volume=1.6"
+ },
+ {
+  "who": "H",
+  "voice": "TX3LPaxmHKxFdv7VOQHJ",
+  "text": "Jeder Bildschirm in Berlin zeigt plötzlich dein Gesicht. Und jeder hier hat ein Handy.",
+  "tts": "[nervous] Jeder Bildschirm in Berlin zeigt plötzlich dein Gesicht. Und jeder hier hat ein Handy.",
+  "pause_after": 0.2,
+  "stability": 0.5,
+  "tempo": 1.25
+ },
+ {
+  "who": "X",
+  "voice": "N2lVS1w4EtoT3dr4eOWO",
+  "text": "Digga, das ist er! Der Milliarden-Typ!",
+  "tts": "[shouting] Digga, das ist er! Der Milliarden-Typ!",
+  "pause_after": 0.1,
+  "stability": 0.5,
+  "tempo": 1.12
+ },
+ {
+  "who": "H",
+  "voice": "TX3LPaxmHKxFdv7VOQHJ",
+  "text": "Oh nein. Zweihundert Leute drehen sich zu dir um.",
+  "tts": "[panicked] Oh nein. Zweihundert Leute drehen sich zu dir um.",
+  "pause_after": 0.1,
+  "stability": 0.5,
+  "tempo": 1.25
+ },
+ {
+  "who": "G",
+  "voice": "bIHbv24MWmeRgasZH58o",
+  "text": "Ich hab ihn!",
+  "tts": "[angry] Ich hab ihn!",
+  "pause_after": 0.1,
+  "stability": 0.5,
+  "tempo": 1.12
+ },
+ {
+  "who": "H",
+  "voice": "TX3LPaxmHKxFdv7VOQHJ",
+  "text": "Er packt dich. Du schlägst zu – und rennst!",
+  "tts": "[shouting] Er packt dich. Du schlägst zu – und rennst!",
+  "pause_after": 1.2,
+  "stability": 0.5,
+  "tempo": 1.25
+ },
+ {
+  "who": "H",
+  "voice": "TX3LPaxmHKxFdv7VOQHJ",
+  "text": "Durch die Menge! Schubs sie weg! Jeder will dich festhalten!",
+  "tts": "[breathless] Durch die Menge! Schubs sie weg! Jeder will dich festhalten!",
+  "pause_after": 0.2,
+  "stability": 0.5,
+  "tempo": 1.25
+ },
+ {
+  "who": "H",
+  "voice": "TX3LPaxmHKxFdv7VOQHJ",
+  "text": "Über die Motorhaube, weiter, weiter!",
+  "tts": "[shouting] Über die Motorhaube, weiter, weiter!",
+  "pause_after": 0.8,
+  "stability": 0.5,
+  "tempo": 1.25
+ },
+ {
+  "who": "J",
+  "voice": "pNInz6obpgDQGcFmaJgB",
+  "text": "Zielperson flüchtet in die Gasse! Alle Einheiten!",
+  "tts": "[shouting] Zielperson flüchtet in die Gasse! Alle Einheiten!",
+  "pause_after": 0.2,
+  "stability": 0.5,
+  "tempo": 1.12,
+  "af": "highpass=f=350,lowpass=f=3200,volume=1.6"
+ },
+ {
+  "who": "H",
+  "voice": "TX3LPaxmHKxFdv7VOQHJ",
+  "text": "Sackgasse. Scheiße! Nur die Feuerleiter. Klettern! Schneller!",
+  "tts": "[panicked] Sackgasse. Scheiße! Nur die Feuerleiter. Klettern! Schneller!",
+  "pause_after": 1.6,
+  "stability": 0.5,
+  "tempo": 1.25
+ },
+ {
+  "who": "H",
+  "voice": "TX3LPaxmHKxFdv7VOQHJ",
+  "text": "Oben auf dem Dach … wartet schon einer.",
+  "tts": "[tense] Oben auf dem Dach … wartet schon einer.",
+  "pause_after": 0.1,
+  "stability": 0.5,
+  "tempo": 1.25
+ },
+ {
+  "who": "D",
+  "voice": "IKne3meq5aSn9XLyUdCD",
+  "text": "Die Milliarde gehört mir, Digga!",
+  "tts": "[angry] Die Milliarde gehört mir, Digga!",
+  "pause_after": 0.2,
+  "stability": 0.5,
+  "tempo": 1.12
+ },
+ {
+  "who": "H",
+  "voice": "TX3LPaxmHKxFdv7VOQHJ",
+  "text": "Er schlägt zu. Du duckst dich – und haust ihn um.",
+  "tts": "[intense] Er schlägt zu. Du duckst dich – und haust ihn um.",
+  "pause_after": 1.0,
+  "stability": 0.5,
+  "tempo": 1.25
+ },
+ {
+  "who": "H",
+  "voice": "TX3LPaxmHKxFdv7VOQHJ",
+  "text": "Dann hörst du den Hubschrauber.",
+  "tts": "[tense] Dann hörst du den Hubschrauber.",
+  "pause_after": 0.4,
+  "stability": 0.5,
+  "tempo": 1.25
+ },
+ {
+  "who": "H",
+  "voice": "TX3LPaxmHKxFdv7VOQHJ",
+  "text": "Kein Weg zurück. Nur das nächste Dach. Spring!",
+  "tts": "[shouting] Kein Weg zurück. Nur das nächste Dach. Spring!",
+  "pause_after": 2.6,
+  "stability": 0.5,
+  "tempo": 1.25
+ },
+ {
+  "who": "H",
+  "voice": "TX3LPaxmHKxFdv7VOQHJ",
+  "text": "Gerade so geschafft.",
+  "tts": "[breathless] Gerade so geschafft.",
+  "pause_after": 0.4,
+  "stability": 0.5,
+  "tempo": 1.25
+ },
+ {
+  "who": "H",
+  "voice": "TX3LPaxmHKxFdv7VOQHJ",
+  "text": "Unten fährt die S-Bahn ein. Du springst aufs Dach … und bist weg.",
+  "tts": "[excited] Unten fährt die S-Bahn ein. Du springst aufs Dach … und bist weg.",
+  "pause_after": 0.8,
+  "stability": 0.5,
+  "tempo": 1.25
+ },
+ {
+  "who": "H",
+  "voice": "TX3LPaxmHKxFdv7VOQHJ",
+  "text": "Tag eins. Überlebt. Noch neunundzwanzig.",
+  "tts": "[relieved] Tag eins. Überlebt. Noch neunundzwanzig.",
+  "pause_after": 0.4,
+  "stability": 0.5,
+  "tempo": 1.25
+ },
+ {
+  "who": "N",
+  "voice": "EXAVITQu4vr4xnSDxMaL",
+  "text": "Eilmeldung! Das Kopfgeld wurde verdoppelt.",
+  "tts": "[serious] Eilmeldung! Das Kopfgeld wurde verdoppelt.",
+  "pause_after": 0.3,
+  "stability": 0.5,
+  "tempo": 1.12,
+  "af": "highpass=f=350,lowpass=f=3200,volume=1.6"
+ },
+ {
+  "who": "H",
+  "voice": "TX3LPaxmHKxFdv7VOQHJ",
+  "text": "Wie lange würdest du überleben? Schreib's in die Kommentare!",
+  "tts": "[excited] Wie lange würdest du überleben? Schreib's in die Kommentare!",
+  "pause_after": 0.2,
+  "stability": 0.5,
+  "tempo": 1.25
+ }
+]
