@@ -53,7 +53,7 @@ function runK(t) { if (t > T.ab && t < TC() - 0.05) return 1; if (t > T.renn - 0
 function camFor(s, t) {
   const m = meAt(t);
   switch (s.n) {
-    case "drone": return kf([L(0, 12, 72, 26, 0, 6, -14, 54), L(2.4, 6, 28, 16, 0, 3, -12, 56), L(4.3, 0.15, 1.7, 0.4, 0, 1.6, -10, 62)], t);
+    case "drone": return kf([L(T.s1, 12, 60, 26, 0, 6, -14, 54), L(3.35, 6, 24, 14, 0, 3, -12, 56), L(4.3, 0.15, 1.7, 0.4, 0, 1.6, -10, 62)], t);
     case "slow": { const g = gPos(t), gh = [g[0], 2.0, g[1]]; if (t < 14.1) { const u = ramp(t, s.a, 14.1); return L(t, 1.6 - u * 0.3, 0.75, -4.6 + u * 0.3, gh[0], gh[1], gh[2], 50); } const u = eio(ramp(t, 14.1, 14.35)), w = ramp(t, 14.25, 14.9); const tx = lerp(g[0], lerp(1.2, 2.2, w), u), ty = lerp(2.0, 1.6, u), tz = lerp(g[1], lerp(-6, -0.2, w), u); return L(t, lerp(1.6, g[0] - 1.3, u), lerp(0.8, 2.7, u), lerp(-4.3, g[1] - 3.4, u), tx, ty, tz, lerp(50, 40, u)); }
     case "lapse": { const u = ramp(t, s.a, s.b), a = lerp(0.7, -0.5, u); return L(t, Math.sin(a) * 34, 30 + u * 4, -4 + Math.cos(a) * 34, 0, SN(t) + 2, -6, 56); }
     case "news": { const u = eio(ramp(t, s.a, s.b)); return L(t, lerp(-3, 1.5, u), SN(t) + 2.2 + u * 1.2, lerp(4, 13, u), 0, 29, 33.8, 58); }
@@ -257,7 +257,13 @@ function updateWorld(t, s) {
 function heliAt(t) { const K = [[33.4, -14, 46, 64], [35.0, 0, 30, -4], [35.75, 0, 29.5, -8], [36.6, 6, 32, -16], [39.6, 50, 48, -70]]; const k = kf(K.map((r) => [r[0], r[1], r[2], r[3]]), t, -1); return V3(k[1], k[2], k[3]); }
 // ---------- Rendern ----------
 let ready = false, pending = 0;
-function renderAt(t) {
+// Hook: 0 s bis s1 = Schnellschnitt-Vorschau der krassesten Momente (Flash-Forward), dann Drohne
+let HOOKF = 0, HOOKW = 0;
+function hookMap(t) { if (t >= T.s1) return null;
+  if (t < 0.42) return lerp(13.7, 14.1, t / 0.42); if (t < 0.8) return lerp(T.mitten - 0.04, T.mitten + 0.3, (t - 0.42) / 0.38);
+  if (t < 1.5) return lerp(40.6, 41.85, (t - 0.8) / 0.7); return lerp(56.2, 57.4, (t - 1.5) / (T.s1 - 1.5)); }
+function renderAt(t) { const hm = hookMap(t); if (hm) { HOOKF = 1; HOOKW = Math.max(0, 1 - Math.min(...[0.8, 1.5].map((c) => Math.abs(t - c))) / 0.09) * 0.8; renderCore(hm); HOOKF = 0; return; } renderCore(t); }
+function renderCore(t) {
   TNOW = t; BOIL = Math.floor(t * 12); SID = 0; BLACK = 0; WHITE = 0; RED = 0;
   if (!THROWS) buildThrows();
   const s = sceneAt(t); updatePeople(t, s); updateWorld(t, s); setupCamera(t, s); lights(t, s); updateWorld(t, s); updatePeople(t, s); hands(t, s); CAM.updateMatrixWorld(true);
@@ -270,10 +276,11 @@ function renderAt(t) {
   for (const t0 of [T.s6, T.s8, T.s11, T.s14]) WHITE = Math.max(WHITE, ramp(t, t0 - 0.35, t0 - 0.1) * (t < t0 ? 0.9 : 0));
   for (const c of [4.3, SLOWS, T.mitten - 0.02, T.s5, T.n1, T.du50 - 0.1, T.absprung + 0.08]) if (Math.abs(t - c) < 0.07) BLACK = Math.max(BLACK, 0.5 * (1 - Math.abs(t - c) / 0.07));
   RED = Math.max(0.4 * pulse(t, UI_(), 0.02, 0.5), 0.3 * pulse(t, 40.75, 0.02, 0.4), 0.3 * ramp(t, 49.4, 50.6) * (t < T.absprung + 0.08 ? 1 : 0));
+  if (HOOKF) WHITE = Math.max(WHITE, HOOKW);
   if (WHITE > 0) { ctx.fillStyle = "#fff"; ctx.globalAlpha = WHITE; ctx.fillRect(0, 0, W, H); ctx.globalAlpha = 1; }
   if (RED > 0) { const g = ctx.createRadialGradient(W / 2, H / 2, 380, W / 2, H / 2, 1150); g.addColorStop(0, "rgba(255,0,0,0)"); g.addColorStop(1, `rgba(200,0,0,${RED})`); ctx.fillStyle = g; ctx.fillRect(0, 0, W, H); }
   if (BLACK > 0) { ctx.fillStyle = `rgba(0,0,0,${BLACK})`; ctx.fillRect(0, 0, W, H); }
-  hud(t, s);
+  if (!HOOKF) hud(t, s);
   main.setTransform(1, 0, 0, 1, 0, 0); main.filter = "none"; main.drawImage(buf, 0, 0);
 }
 window.renderAt = renderAt; window.DBG = () => ({ p: CAM.position.toArray(), r: CAM.rotation.toArray(), fov: CAM.fov });

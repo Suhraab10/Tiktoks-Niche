@@ -19,6 +19,7 @@ SFX = loop("wa", "wind", 0, T["s5"] + 0.1, 0.1, "0.3", "0.4") + loop("wb", "wind
   one("tA", "throw", RA - 0.1, 0.16, 0.6), one("tB", "throw", RB - 0.1, 0.14, 0.6), one("tC", "throw", RC - 0.1, 0.14, 0.6), one("tG", "throw", RG - 0.15, 0.16, 0.6), one("tBig", "throw", RBIG - 0.1, 0.2, 0.6),
   *[one(f"wz{k}", "throw", x, 0.09, 0.6) for k, x in enumerate([8.15, 8.5, 8.85, 9.2, 9.75, 9.95, 13.2])],
   *[one(f"sp{k}", "splat", x, v, 0.8) for k, (x, v) in enumerate([(T["voll"], 0.2), (10.25, 0.1), (10.45, 0.1), (12.2, 0.13), (12.35, 0.11), (12.5, 0.13), (12.65, 0.11), (RB + 0.3, 0.15), (RC + 0.3, 0.15), (T["mitten"], 0.26), (RBIG + 0.38, 0.22), (RBIG + 0.83, 0.18), (6.3, 0.06), (7.1, 0.06), (15.9, 0.08)])],
+  one("hk0", "whoosh", 0.3, 0.1, 0.6), one("hk1", "splat", 0.42, 0.26, 0.8), one("hk2", "whoosh", 0.72, 0.12, 0.6), one("hk3", "swing", 1.1, 0.12, 0.5), one("hk4", "punch", 1.41, 0.22, 0.6), one("hk5", "whoosh", 1.47, 0.1, 0.6), one("hk6", "wind", 1.5, 0.12, 0.85),
   one("fa1", "fall", T["voll"] + 0.15, 0.14, 1.0), one("fa2", "fall", RBIG + 0.8, 0.16, 1.0), one("sm", "slowmo", 13.45, 0.16, 2.0),
   one("ch", "chute", 35.3, 0.16, 0.8), *[one(f"cd{k}", "crate", x, 0.15, 0.8) for k, x in enumerate([36.6, 36.85, 37.05])],
   one("sw", "swing", 40.4, 0.18, 0.7), one("pu", "punch", UI_ - 0.03, 0.24, 1.0), one("fa3", "fall", UI_ + 0.35, 0.18, 1.0), one("sp9", "splat", UI_ + 0.4, 0.2, 0.8),

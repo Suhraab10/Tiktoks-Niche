@@ -177,6 +177,11 @@ Vorlage: `videos/02-monte-knossi/` (größere Stadt, Spline-Kamera `camSpline`, 
 - Sprecher **schnell**: ElevenLabs `speed: 1.2` (Maximum), `style 0.45`, Pausen zwischen Sätzen 0,25–0,6 s, Pausen im Satz max. 0,2 s (`CAP = 0.2`). Ergebnis ≈ 155 Wörter/Min Netto, Video ~45 s statt 66 s.
 - Szenen folgen den Satzzeiten (`assets/timing.js`); nach neuem Voiceover Zeitmarken automatisch umrechnen (Wort-Mapping alt → neu) und Outro auf 5 s kürzen.
 
+## Anti-Swipe-Hook in den ersten 2–3 s (Pflicht für JEDES Video, Vorgabe des Creators)
+
+Die Zuschauer dürfen nicht wegswipen. Deshalb startet jedes Video, während die Eingangsfrage gesprochen wird, mit einem **Flash-Forward**: 3–4 harte Schnitte (je 0,4–0,8 s) auf die spektakulärsten Momente des Videos, z. B. ein Treffer ins Gesicht, ein Schlag, die größte Enthüllung. Zwischen den Schnitten kommt ein kurzer Weißblitz, und jeder Schnitt bekommt ein SFX (Whoosh, Splat, Punch). Das HUD ist dabei aus, der Titel bleibt drüber. Erst danach folgt der normale Einstieg (Drohne usw.).
+Umsetzung: `hookMap(t)` in `renderAt` bildet 0 … s1 auf spätere Filmzeiten ab (Vorlage `videos/23-dauerschnee/tools/parts/p4_shots.js`). Nur Shots nehmen, die im Standbild klar lesbar sind, also kein weißer Nebel.
+
 ## Standard-Hook für ALLE Videos: „WAS WÄRE, WENN …“ (Vorgabe des Creators)
 
 Jedes Video beginnt mit dem Satz **„Was wäre, wenn …?“** – gesprochen ab 0,0 s und als lebendige Animation:

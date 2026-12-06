@@ -11,6 +11,11 @@ Mit dem Creator immer **Deutsch** und kurz sprechen.
 `directing-stickman-videos` rendert nur 2D-Strichmännchen (Code Engine B) oder braucht kostenpflichtige Video-Modelle (Model Engine A, z. B. Stil A9 „Voxel Sandbox“). Echte 3D-Roblox-Avatare kann er nicht. Darum übernehmen wir **nur seinen Workflow** und rendern mit unserer Engine.
 Der installierte Stickman-Skill wird **nicht verändert**.
 
+## Anti-Swipe-Hook in den ersten 2–3 s (Pflicht für JEDES Video, Vorgabe des Creators)
+
+Die Zuschauer dürfen nicht wegswipen. Deshalb startet jedes Video, während die Eingangsfrage gesprochen wird, mit einem **Flash-Forward**: 3–4 harte Schnitte (je 0,4–0,8 s) auf die spektakulärsten Momente des Videos, z. B. ein Treffer ins Gesicht, ein Schlag, die größte Enthüllung. Zwischen den Schnitten kommt ein kurzer Weißblitz, und jeder Schnitt bekommt ein SFX (Whoosh, Splat, Punch). Das HUD ist dabei aus, der Titel bleibt drüber. Erst danach folgt der normale Einstieg (Drohne usw.).
+Umsetzung: `hookMap(t)` in `renderAt` bildet 0 … s1 auf spätere Filmzeiten ab (Vorlage `videos/23-dauerschnee/tools/parts/p4_shots.js`). Nur Shots nehmen, die im Standbild klar lesbar sind, also kein weißer Nebel.
+
 ## Workflow (Stufen mit Freigabe)
 1. **Brief** (1 Satz): Spielwelt, Held, Gegenspieler, Twist. Vorschlag mit 3 Ideen, beste empfehlen.
 2. **Skript** in `skript.json` (Segmente `who`/`text`/`tts`/`pause_after`): Hook „Was wäre, wenn …, Digger?“, 3 Eskalationen, Twist, Abo-Aufruf. 30–60 s ≈ 70–150 Wörter.
