@@ -1,0 +1,155 @@
+[
+ {
+  "who": "H",
+  "voice": "TX3LPaxmHKxFdv7VOQHJ",
+  "text": "Was passiert, wenn das Eis unter dir einbricht?",
+  "tts": "[curious] Was passiert, wenn das Eis unter dir einbricht?",
+  "pause_after": 0.2,
+  "stability": 0.5,
+  "tempo": 1.25
+ },
+ {
+  "who": "K",
+  "voice": "IKne3meq5aSn9XLyUdCD",
+  "text": "Digga, komm aufs Eis, das hält locker!",
+  "tts": "[shouting] [excited] Digga, komm aufs Eis, das hält locker!",
+  "pause_after": 0.2,
+  "stability": 0.5,
+  "tempo": 1.15
+ },
+ {
+  "who": "H",
+  "voice": "TX3LPaxmHKxFdv7VOQHJ",
+  "text": "Ein zugefrorener See im Januar. Das Eis sieht dick aus. Ist es aber nicht.",
+  "tts": "[calm] Ein zugefrorener See im Januar. Das Eis sieht dick aus. Ist es aber nicht.",
+  "pause_after": 0.2,
+  "stability": 0.5,
+  "tempo": 1.25
+ },
+ {
+  "who": "H",
+  "voice": "TX3LPaxmHKxFdv7VOQHJ",
+  "text": "Bei jedem Schritt knackt es. Feine Risse laufen unter deinen Füßen.",
+  "tts": "[tense] Bei jedem Schritt knackt es. Feine Risse laufen unter deinen Füßen.",
+  "pause_after": 0.2,
+  "stability": 0.5,
+  "tempo": 1.25
+ },
+ {
+  "who": "K",
+  "voice": "IKne3meq5aSn9XLyUdCD",
+  "text": "Digga… bleib stehen. Nicht bewegen!",
+  "tts": "[scared] [whispers] Digga… bleib stehen. Nicht bewegen!",
+  "pause_after": 0.3,
+  "stability": 0.5,
+  "tempo": 1.15
+ },
+ {
+  "who": "H",
+  "voice": "TX3LPaxmHKxFdv7VOQHJ",
+  "text": "Zu spät.",
+  "tts": "[dramatic] Zu spät.",
+  "pause_after": 0.9,
+  "stability": 0.5,
+  "tempo": 1.25
+ },
+ {
+  "who": "H",
+  "voice": "TX3LPaxmHKxFdv7VOQHJ",
+  "text": "Das Wasser hat zwei Grad. Dein Körper reagiert sofort: Du schnappst nach Luft, ob du willst oder nicht.",
+  "tts": "[tense] Das Wasser hat zwei Grad. Dein Körper reagiert sofort: Du schnappst nach Luft, ob du willst oder nicht.",
+  "pause_after": 0.2,
+  "stability": 0.5,
+  "tempo": 1.25
+ },
+ {
+  "who": "H",
+  "voice": "TX3LPaxmHKxFdv7VOQHJ",
+  "text": "Das ist der Kälteschock. Ist dein Kopf dabei unter Wasser, atmest du Wasser ein.",
+  "tts": "[serious] Das ist der Kälteschock. Ist dein Kopf dabei unter Wasser, atmest du Wasser ein.",
+  "pause_after": 0.3,
+  "stability": 0.5,
+  "tempo": 1.25
+ },
+ {
+  "who": "H",
+  "voice": "TX3LPaxmHKxFdv7VOQHJ",
+  "text": "Deine Jacke saugt sich voll. Sie wird schwer und zieht dich nach unten.",
+  "tts": "[tense] Deine Jacke saugt sich voll. Sie wird schwer und zieht dich nach unten.",
+  "pause_after": 0.2,
+  "stability": 0.5,
+  "tempo": 1.25
+ },
+ {
+  "who": "H",
+  "voice": "TX3LPaxmHKxFdv7VOQHJ",
+  "text": "Du greifst nach der Kante. Sie bricht ab. Du greifst wieder. Sie bricht wieder.",
+  "tts": "[desperate] Du greifst nach der Kante. Sie bricht ab. Du greifst wieder. Sie bricht wieder.",
+  "pause_after": 0.2,
+  "stability": 0.5,
+  "tempo": 1.25
+ },
+ {
+  "who": "H",
+  "voice": "TX3LPaxmHKxFdv7VOQHJ",
+  "text": "Und das Eis ist nass und glatt. Deine Finger finden keinen Halt.",
+  "tts": "[tense] Und das Eis ist nass und glatt. Deine Finger finden keinen Halt.",
+  "pause_after": 0.3,
+  "stability": 0.5,
+  "tempo": 1.25
+ },
+ {
+  "who": "H",
+  "voice": "TX3LPaxmHKxFdv7VOQHJ",
+  "text": "Es gilt die Eins-Zehn-Eins-Regel: Eine Minute, bis sich deine Atmung beruhigt. Zehn Minuten, bevor deine Muskeln versagen. Eine Stunde bis zur Bewusstlosigkeit.",
+  "tts": "[serious] Es gilt die Eins-Zehn-Eins-Regel: Eine Minute, bis sich deine Atmung beruhigt. Zehn Minuten, bevor deine Muskeln versagen. Eine Stunde bis zur Bewusstlosigkeit.",
+  "pause_after": 0.2,
+  "stability": 0.5,
+  "tempo": 1.25
+ },
+ {
+  "who": "K",
+  "voice": "IKne3meq5aSn9XLyUdCD",
+  "text": "Digga, halt durch! Ich hol nen Ast!",
+  "tts": "[panicked] [shouting] Digga, halt durch! Ich hol nen Ast!",
+  "pause_after": 0.3,
+  "stability": 0.5,
+  "tempo": 1.15
+ },
+ {
+  "who": "H",
+  "voice": "TX3LPaxmHKxFdv7VOQHJ",
+  "text": "So kommst du raus: Dreh dich in die Richtung, aus der du gekommen bist. Da hat das Eis dich schon getragen.",
+  "tts": "[calm] So kommst du raus: Dreh dich in die Richtung, aus der du gekommen bist. Da hat das Eis dich schon getragen.",
+  "pause_after": 0.2,
+  "stability": 0.5,
+  "tempo": 1.25
+ },
+ {
+  "who": "H",
+  "voice": "TX3LPaxmHKxFdv7VOQHJ",
+  "text": "Arme flach aufs Eis. Beine strampeln wie beim Schwimmen. Dann rausrollen. Nicht aufstehen.",
+  "tts": "[determined] Arme flach aufs Eis. Beine strampeln wie beim Schwimmen. Dann rausrollen. Nicht aufstehen.",
+  "pause_after": 0.4,
+  "stability": 0.5,
+  "tempo": 1.25
+ },
+ {
+  "who": "K",
+  "voice": "IKne3meq5aSn9XLyUdCD",
+  "text": "Digga, du lebst! Nie wieder Eis, Digga.",
+  "tts": "[relieved] [laughs] Digga, du lebst! Nie wieder Eis, Digga.",
+  "pause_after": 0.3,
+  "stability": 0.5,
+  "tempo": 1.15
+ },
+ {
+  "who": "H",
+  "voice": "TX3LPaxmHKxFdv7VOQHJ",
+  "text": "Würdest du es rausschaffen? Schreib's in die Kommentare!",
+  "tts": "[curious] Würdest du es rausschaffen? Schreib's in die Kommentare!",
+  "pause_after": 0.3,
+  "stability": 0.5,
+  "tempo": 1.25
+ }
+]
