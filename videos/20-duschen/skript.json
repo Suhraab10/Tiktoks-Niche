@@ -1,0 +1,182 @@
+[
+ {
+  "who": "H",
+  "voice": "TX3LPaxmHKxFdv7VOQHJ",
+  "text": "Was passiert, wenn du nie wieder duschst?",
+  "tts": "[curious] Was passiert, wenn du nie wieder duschst?",
+  "pause_after": 0.2,
+  "stability": 0.5,
+  "tempo": 1.25
+ },
+ {
+  "who": "K",
+  "voice": "IKne3meq5aSn9XLyUdCD",
+  "text": "Wetten, du schaffst keinen Monat ohne Duschen, amk?",
+  "tts": "[laughs] Wetten, du schaffst keinen Monat ohne Duschen, A-M-K?",
+  "pause_after": 0.2,
+  "stability": 0.5,
+  "tempo": 1.15
+ },
+ {
+  "who": "H",
+  "voice": "TX3LPaxmHKxFdv7VOQHJ",
+  "text": "Die Wette läuft. Tag eins. Du lässt die Dusche einfach zu.",
+  "tts": "[excited] Die Wette läuft. Tag eins. Du lässt die Dusche einfach zu.",
+  "pause_after": 0.3,
+  "stability": 0.5,
+  "tempo": 1.25
+ },
+ {
+  "who": "H",
+  "voice": "TX3LPaxmHKxFdv7VOQHJ",
+  "text": "Am Anfang merkt keiner was. Schweiß stinkt nämlich gar nicht.",
+  "tts": "[calm] Am Anfang merkt keiner was. Schweiß stinkt nämlich gar nicht.",
+  "pause_after": 0.2,
+  "stability": 0.5,
+  "tempo": 1.25
+ },
+ {
+  "who": "H",
+  "voice": "TX3LPaxmHKxFdv7VOQHJ",
+  "text": "Es sind die Bakterien auf deiner Haut. Sie fressen deinen Schweiß und machen daraus Gestank.",
+  "tts": "[mischievously] Es sind die Bakterien auf deiner Haut. Sie fressen deinen Schweiß und machen daraus Gestank.",
+  "pause_after": 0.3,
+  "stability": 0.5,
+  "tempo": 1.25
+ },
+ {
+  "who": "H",
+  "voice": "TX3LPaxmHKxFdv7VOQHJ",
+  "text": "Tag drei. Deine Haare kleben. Deine Kopfhaut macht jeden Tag Fett, und keiner wäscht es weg.",
+  "tts": "[calm] Tag drei. Deine Haare kleben. Deine Kopfhaut macht jeden Tag Fett, und keiner wäscht es weg.",
+  "pause_after": 0.2,
+  "stability": 0.5,
+  "tempo": 1.25
+ },
+ {
+  "who": "M",
+  "voice": "EXAVITQu4vr4xnSDxMaL",
+  "text": "Schatz, warum riecht dein Zimmer wie ein Fischmarkt?",
+  "tts": "[disgusted] Schatz, warum riecht dein Zimmer wie ein Fischmarkt?",
+  "pause_after": 0.3,
+  "stability": 0.5,
+  "tempo": 1.1
+ },
+ {
+  "who": "H",
+  "voice": "TX3LPaxmHKxFdv7VOQHJ",
+  "text": "Woche eins. Deine Füße riechen nach Käse. Und zwar wortwörtlich: Es sind dieselben Bakterien, die man für Käse benutzt.",
+  "tts": "[amused] Woche eins. Deine Füße riechen nach Käse. Und zwar wortwörtlich: Es sind dieselben Bakterien, die man für Käse benutzt.",
+  "pause_after": 0.2,
+  "stability": 0.5,
+  "tempo": 1.25
+ },
+ {
+  "who": "K",
+  "voice": "IKne3meq5aSn9XLyUdCD",
+  "text": "Oh fuck, Bro, zieh die Schuhe wieder an, amk!",
+  "tts": "[disgusted] [shouting] Oh fuck, Bro, zieh die Schuhe wieder an, A-M-K!",
+  "pause_after": 0.3,
+  "stability": 0.5,
+  "tempo": 1.15
+ },
+ {
+  "who": "H",
+  "voice": "TX3LPaxmHKxFdv7VOQHJ",
+  "text": "Woche zwei. Tote Hautschuppen bleiben einfach an dir kleben. Mit Fett und Dreck werden daraus braune Krusten.",
+  "tts": "[tense] Woche zwei. Tote Hautschuppen bleiben einfach an dir kleben. Mit Fett und Dreck werden daraus braune Krusten.",
+  "pause_after": 0.2,
+  "stability": 0.5,
+  "tempo": 1.25
+ },
+ {
+  "who": "H",
+  "voice": "TX3LPaxmHKxFdv7VOQHJ",
+  "text": "Ärzte haben dafür sogar einen Namen: Dermatitis neglecta. Die Krankheit fürs Nicht-Waschen.",
+  "tts": "[serious] Ärzte haben dafür sogar einen Namen: Dermatitis neglecta. Die Krankheit fürs Nicht-Waschen.",
+  "pause_after": 0.2,
+  "stability": 0.5,
+  "tempo": 1.25
+ },
+ {
+  "who": "H",
+  "voice": "TX3LPaxmHKxFdv7VOQHJ",
+  "text": "Es juckt überall. Und in deinen Hautfalten wachsen Pilze.",
+  "tts": "[tense] Es juckt überall. Und in deinen Hautfalten wachsen Pilze.",
+  "pause_after": 0.4,
+  "stability": 0.5,
+  "tempo": 1.25
+ },
+ {
+  "who": "H",
+  "voice": "TX3LPaxmHKxFdv7VOQHJ",
+  "text": "Tag dreißig. Du hast die Wette gewonnen. Zeit zu feiern.",
+  "tts": "[excited] Tag dreißig. Du hast die Wette gewonnen. Zeit zu feiern.",
+  "pause_after": 0.3,
+  "stability": 0.5,
+  "tempo": 1.25
+ },
+ {
+  "who": "H",
+  "voice": "TX3LPaxmHKxFdv7VOQHJ",
+  "text": "Du kommst auf die Party. Und plötzlich wird es still.",
+  "tts": "[ominous] Du kommst auf die Party. Und plötzlich wird es still.",
+  "pause_after": 0.2,
+  "stability": 0.5,
+  "tempo": 1.25
+ },
+ {
+  "who": "G",
+  "voice": "FGY2WhTYpPnrIDTdsKH5",
+  "text": "Ihh! Was riecht hier so?!",
+  "tts": "[disgusted] [shouting] Ihh! Was riecht hier so?!",
+  "pause_after": 0.2,
+  "stability": 0.5,
+  "tempo": 1.12
+ },
+ {
+  "who": "K",
+  "voice": "IKne3meq5aSn9XLyUdCD",
+  "text": "Oh fuck… Bro, du riechst wie ein toter Döner. amk!",
+  "tts": "[disgusted] Oh fuck… Bro, du riechst wie ein toter Döner. A, M, K!",
+  "pause_after": 0.3,
+  "stability": 0.5,
+  "tempo": 1.15
+ },
+ {
+  "who": "H",
+  "voice": "TX3LPaxmHKxFdv7VOQHJ",
+  "text": "Leute halten sich die Nase zu. Einer fängt an zu würgen.",
+  "tts": "[amused] Leute halten sich die Nase zu. Einer fängt an zu würgen.",
+  "pause_after": 0.2,
+  "stability": 0.5,
+  "tempo": 1.25
+ },
+ {
+  "who": "H",
+  "voice": "TX3LPaxmHKxFdv7VOQHJ",
+  "text": "Also springst du in den Pool. Und alle anderen springen raus.",
+  "tts": "[excited] Also springst du in den Pool. Und alle anderen springen raus.",
+  "pause_after": 0.4,
+  "stability": 0.5,
+  "tempo": 1.25
+ },
+ {
+  "who": "K",
+  "voice": "IKne3meq5aSn9XLyUdCD",
+  "text": "Bro… der Pool ist jetzt auch tot, amk.",
+  "tts": "[sighs] Bro… der Pool ist jetzt auch tot, A-M-K.",
+  "pause_after": 0.4,
+  "stability": 0.5,
+  "tempo": 1.15
+ },
+ {
+  "who": "H",
+  "voice": "TX3LPaxmHKxFdv7VOQHJ",
+  "text": "Wie lange würdest du ohne Dusche durchhalten? Schreib's in die Kommentare!",
+  "tts": "[curious] Wie lange würdest du ohne Dusche durchhalten? Schreib's in die Kommentare!",
+  "pause_after": 0.3,
+  "stability": 0.5,
+  "tempo": 1.25
+ }
+]
