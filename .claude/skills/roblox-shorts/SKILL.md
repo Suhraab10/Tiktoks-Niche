@@ -11,6 +11,9 @@ Mit dem Creator immer **Deutsch** und kurz sprechen.
 `directing-stickman-videos` rendert nur 2D-Strichmännchen (Code Engine B) oder braucht kostenpflichtige Video-Modelle (Model Engine A, z. B. Stil A9 „Voxel Sandbox“). Echte 3D-Roblox-Avatare kann er nicht. Darum übernehmen wir **nur seinen Workflow** und rendern mit unserer Engine.
 Der installierte Stickman-Skill wird **nicht verändert**.
 
+## Figuren-Standard (ab Video 23, Vorgabe des Creators)
+Die Figuren sind **runde Cartoon-Menschen** statt Klötzchen: glatte Kapseln und Kugeln, Hals, Ober- und Unterarm, rundlicher Kopf mit Nase, Ohren und Wangen, ca. 1,95 m groß. Vorlage: `person()`/`person2()` in `videos/23-dauerschnee/tools/parts/p0_base.js`. Polygone niedrig halten (Kugel 14×10), sonst dauert der Render sehr lange.
+
 ## Anti-Swipe-Hook in den ersten 2–3 s (Pflicht für JEDES Video, Vorgabe des Creators)
 
 Die Zuschauer dürfen nicht wegswipen. Deshalb startet jedes Video, während die Eingangsfrage gesprochen wird, mit einem **Flash-Forward**: 3–4 harte Schnitte (je 0,4–0,8 s) auf die spektakulärsten Momente des Videos, z. B. ein Treffer ins Gesicht, ein Schlag, die größte Enthüllung. Zwischen den Schnitten kommt ein kurzer Weißblitz, und jeder Schnitt bekommt ein SFX (Whoosh, Splat, Punch). Das HUD ist dabei aus, der Titel bleibt drüber. Erst danach folgt der normale Einstieg (Drohne usw.).
