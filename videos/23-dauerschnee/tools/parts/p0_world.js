@@ -137,7 +137,7 @@ const MELID = BOX(0.86, 0.06, 0.66, MAT("#a8844a"), 0, 0, 0, SC); MELID.visible 
 // ---------- Hände (blauer Hoodie, rote Fäustlinge) ----------
 const MITT = "#c0392b";
 const HANDS = new THREE.Group(); HANDS.scale.setScalar(0.85); CAM.add(HANDS);
-const HAND = [-1, 1].map((sd) => { const g = new THREE.Group(); HANDS.add(g); BOX(0.11, 0.1, 0.42, MAT(ME_OPT.top), 0, 0, 0.24, g); BOX(0.12, 0.11, 0.06, MAT("#f4f2ee"), 0, 0, 0.04, g); BOX(0.1, 0.075, 0.16, MAT(MITT), 0, -0.005, -0.07, g); BOX(0.035, 0.035, 0.07, MAT(MITT), sd * -0.06, -0.01, -0.06, g).rotation.y = sd * 0.5; return { g, sd }; });
+const HAND = [-1, 1].map((sd) => { const g = new THREE.Group(); HANDS.add(g); const sl = new THREE.Mesh(capGeo(0.055, 0.34), MATS(ME_OPT.top)); sl.rotation.x = Math.PI / 2; sl.position.set(0, 0, 0.26); g.add(sl); PM(PG.tor, MATS("#f4f2ee"), 0.056, 0.056, 0.07, 0, 0, 0.05, g); PM(PG.sph, MATS(MITT), 0.052, 0.042, 0.075, 0, -0.004, -0.04, g); PM(PG.sph, MATS(MITT), 0.02, 0.02, 0.035, sd * -0.048, 0.004, -0.04, g).rotation.y = sd * 0.5; return { g, sd }; });
 const HBALL = new THREE.Mesh(new THREE.SphereGeometry(0.075, 10, 8), BALLM); HBALL.position.set(0, 0.02, -0.2); HAND[1].g.add(HBALL);
 const BIGB = new THREE.Mesh(new THREE.SphereGeometry(0.24, 16, 12), BALLM); BIGB.position.set(0, -0.32, -0.75); CAM.add(BIGB);
 const HCRATE = new THREE.Group(); CAM.add(HCRATE); { const b = new THREE.Mesh(new THREE.BoxGeometry(0.8, 0.6, 0.6), CRATEM); HCRATE.add(b); BOX(0.86, 0.06, 0.66, MAT("#a8844a"), 0, 0.33, 0, HCRATE); } HCRATE.position.set(0, -0.62, -0.75);
