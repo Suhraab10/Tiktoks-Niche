@@ -1,0 +1,186 @@
+[
+ {
+  "who": "H",
+  "voice": "TX3LPaxmHKxFdv7VOQHJ",
+  "text": "Was passiert, wenn auf dich ein Kopfgeld von einer Milliarde ausgesetzt wird?",
+  "tts": "[curious] Was passiert, wenn auf dich ein Kopfgeld von einer Milliarde ausgesetzt wird?",
+  "pause_after": 0.2,
+  "stability": 0.5,
+  "tempo": 1.25
+ },
+ {
+  "who": "N",
+  "voice": "EXAVITQu4vr4xnSDxMaL",
+  "text": "Eilmeldung! Wer ihn schnappt, bekommt eine Milliarde Euro. Tot oder lebendig.",
+  "tts": "[serious] Eilmeldung! Wer ihn schnappt, bekommt eine Milliarde Euro. Tot oder lebendig.",
+  "pause_after": 0.3,
+  "stability": 0.5,
+  "tempo": 1.12,
+  "af": "highpass=f=350,lowpass=f=3200,volume=1.6"
+ },
+ {
+  "who": "H",
+  "voice": "TX3LPaxmHKxFdv7VOQHJ",
+  "text": "Jeder Bildschirm in Berlin zeigt plötzlich dein Gesicht. Und jeder um dich herum wird zum Jäger.",
+  "tts": "[tense] Jeder Bildschirm in Berlin zeigt plötzlich dein Gesicht. Und jeder um dich herum wird zum Jäger.",
+  "pause_after": 0.2,
+  "stability": 0.5,
+  "tempo": 1.25
+ },
+ {
+  "who": "X",
+  "voice": "N2lVS1w4EtoT3dr4eOWO",
+  "text": "Warte… das ist er! Das ist er!",
+  "tts": "[shouting] [excited] Warte… das ist er! Das ist er!",
+  "pause_after": 0.2,
+  "stability": 0.5,
+  "tempo": 1.12
+ },
+ {
+  "who": "H",
+  "voice": "TX3LPaxmHKxFdv7VOQHJ",
+  "text": "Du rennst. Die Türen der U-Bahn schließen sich. Du schaffst es gerade so.",
+  "tts": "[tense] Du rennst. Die Türen der U-Bahn schließen sich. Du schaffst es gerade so.",
+  "pause_after": 0.3,
+  "stability": 0.5,
+  "tempo": 1.25
+ },
+ {
+  "who": "H",
+  "voice": "TX3LPaxmHKxFdv7VOQHJ",
+  "text": "Tag zwei. Dein Handy verrät dich. Es sendet die ganze Zeit deinen Standort.",
+  "tts": "[serious] Tag zwei. Dein Handy verrät dich. Es sendet die ganze Zeit deinen Standort.",
+  "pause_after": 0.2,
+  "stability": 0.5,
+  "tempo": 1.25
+ },
+ {
+  "who": "H",
+  "voice": "TX3LPaxmHKxFdv7VOQHJ",
+  "text": "Also wirfst du es auf einen Lastwagen. Und tausend Jäger folgen dem falschen Signal.",
+  "tts": "[mischievously] Also wirfst du es auf einen Lastwagen. Und tausend Jäger folgen dem falschen Signal.",
+  "pause_after": 0.2,
+  "stability": 0.5,
+  "tempo": 1.25
+ },
+ {
+  "who": "J",
+  "voice": "pNInz6obpgDQGcFmaJgB",
+  "text": "Signal bewegt sich! Richtung Autobahn! Los, los!",
+  "tts": "[shouting] Signal bewegt sich! Richtung Autobahn! Los, los!",
+  "pause_after": 0.3,
+  "stability": 0.5,
+  "tempo": 1.12,
+  "af": "highpass=f=350,lowpass=f=3200,volume=1.6"
+ },
+ {
+  "who": "H",
+  "voice": "TX3LPaxmHKxFdv7VOQHJ",
+  "text": "Tag sieben. Ein Münztelefon klingelt. Es ist Murat.",
+  "tts": "[mysterious] Tag sieben. Ein Münztelefon klingelt. Es ist Murat.",
+  "pause_after": 0.2,
+  "stability": 0.5,
+  "tempo": 1.25
+ },
+ {
+  "who": "K",
+  "voice": "IKne3meq5aSn9XLyUdCD",
+  "text": "Digga, ich hab ein Versteck für dich. Vertrau mir.",
+  "tts": "[whispers] Digga, ich hab ein Versteck für dich. Vertrau mir.",
+  "pause_after": 0.3,
+  "stability": 0.5,
+  "tempo": 1.15,
+  "af": "highpass=f=350,lowpass=f=3200,volume=1.6"
+ },
+ {
+  "who": "H",
+  "voice": "TX3LPaxmHKxFdv7VOQHJ",
+  "text": "Aber für eine Milliarde würde fast jeder seinen besten Freund verraten.",
+  "tts": "[serious] Aber für eine Milliarde würde fast jeder seinen besten Freund verraten.",
+  "pause_after": 0.3,
+  "stability": 0.5,
+  "tempo": 1.25
+ },
+ {
+  "who": "H",
+  "voice": "TX3LPaxmHKxFdv7VOQHJ",
+  "text": "Tag achtzehn. Nachts suchen Drohnen mit Wärmebildkameras den Wald ab.",
+  "tts": "[tense] Tag achtzehn. Nachts suchen Drohnen mit Wärmebildkameras den Wald ab.",
+  "pause_after": 0.2,
+  "stability": 0.5,
+  "tempo": 1.25
+ },
+ {
+  "who": "H",
+  "voice": "TX3LPaxmHKxFdv7VOQHJ",
+  "text": "Du wickelst dich in eine Rettungsdecke. Sie hält deine Körperwärme zurück. Die Drohne sieht dich nicht mehr.",
+  "tts": "[whispers] Du wickelst dich in eine Rettungsdecke. Sie hält deine Körperwärme zurück. Die Drohne sieht dich nicht mehr.",
+  "pause_after": 0.3,
+  "stability": 0.5,
+  "tempo": 1.25
+ },
+ {
+  "who": "H",
+  "voice": "TX3LPaxmHKxFdv7VOQHJ",
+  "text": "Tag dreißig. Noch zehn Sekunden. Du bist in Murats Versteck.",
+  "tts": "[tense] Tag dreißig. Noch zehn Sekunden. Du bist in Murats Versteck.",
+  "pause_after": 0.2,
+  "stability": 0.5,
+  "tempo": 1.25
+ },
+ {
+  "who": "X",
+  "voice": "N2lVS1w4EtoT3dr4eOWO",
+  "text": "Da ist er! Schnappt ihn!",
+  "tts": "[shouting] Da ist er! Schnappt ihn!",
+  "pause_after": 0.1,
+  "stability": 0.5,
+  "tempo": 1.12
+ },
+ {
+  "who": "K",
+  "voice": "IKne3meq5aSn9XLyUdCD",
+  "text": "Digga, Finger weg von ihm!",
+  "tts": "[shouting] Digga, Finger weg von ihm!",
+  "pause_after": 0.2,
+  "stability": 0.5,
+  "tempo": 1.15
+ },
+ {
+  "who": "H",
+  "voice": "TX3LPaxmHKxFdv7VOQHJ",
+  "text": "Drei. Zwei. Eins.",
+  "tts": "[dramatic] Drei. Zwei. Eins.",
+  "pause_after": 0.6,
+  "stability": 0.5,
+  "tempo": 1.25
+ },
+ {
+  "who": "H",
+  "voice": "TX3LPaxmHKxFdv7VOQHJ",
+  "text": "Alle Handys vibrieren gleichzeitig. Du hast überlebt. Die Milliarde gehört dir.",
+  "tts": "[excited] Alle Handys vibrieren gleichzeitig. Du hast überlebt. Die Milliarde gehört dir.",
+  "pause_after": 0.4,
+  "stability": 0.5,
+  "tempo": 1.25
+ },
+ {
+  "who": "N",
+  "voice": "EXAVITQu4vr4xnSDxMaL",
+  "text": "Eilmeldung! Neues Kopfgeld: zwei Milliarden Euro.",
+  "tts": "[serious] Eilmeldung! Neues Kopfgeld: zwei Milliarden Euro.",
+  "pause_after": 0.4,
+  "stability": 0.5,
+  "tempo": 1.12,
+  "af": "highpass=f=350,lowpass=f=3200,volume=1.6"
+ },
+ {
+  "who": "H",
+  "voice": "TX3LPaxmHKxFdv7VOQHJ",
+  "text": "Auf dich. Wie lange würdest du überleben? Schreib's in die Kommentare!",
+  "tts": "[dramatic] Auf dich. Wie lange würdest du überleben? Schreib's in die Kommentare!",
+  "pause_after": 0.3,
+  "stability": 0.5,
+  "tempo": 1.25
+ }
+]
