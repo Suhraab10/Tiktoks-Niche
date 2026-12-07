@@ -1,0 +1,183 @@
+[
+ {
+  "who": "H",
+  "voice": "TX3LPaxmHKxFdv7VOQHJ",
+  "text": "Was passiert, wenn der Boden für sechzig Sekunden zu Lava wird?",
+  "tts": "[curious] Was passiert, wenn der Boden für sechzig Sekunden zu Lava wird?",
+  "pause_after": 0.2,
+  "stability": 0.5,
+  "tempo": 1.25
+ },
+ {
+  "who": "H",
+  "voice": "TX3LPaxmHKxFdv7VOQHJ",
+  "text": "Montagmorgen am Alexanderplatz. Ganz normal. Dann … ein Zischen.",
+  "tts": "[calm] Montagmorgen am Alexanderplatz. Ganz normal. Dann … ein Zischen.",
+  "pause_after": 0.1,
+  "stability": 0.5,
+  "tempo": 1.25
+ },
+ {
+  "who": "H",
+  "voice": "TX3LPaxmHKxFdv7VOQHJ",
+  "text": "Der Boden glüht. Überall Lava – und du stehst mittendrin!",
+  "tts": "[panicked] Der Boden glüht. Überall Lava – und du stehst mittendrin!",
+  "pause_after": 0.1,
+  "stability": 0.5,
+  "tempo": 1.25
+ },
+ {
+  "who": "X",
+  "voice": "N2lVS1w4EtoT3dr4eOWO",
+  "text": "Digga, rauf auf die Bank!",
+  "tts": "[shouting] Digga, rauf auf die Bank!",
+  "pause_after": 0.05,
+  "stability": 0.5,
+  "tempo": 1.12
+ },
+ {
+  "who": "H",
+  "voice": "TX3LPaxmHKxFdv7VOQHJ",
+  "text": "Du springst auf die Bank. Deine Sohlen qualmen schon!",
+  "tts": "[excited] Du springst auf die Bank. Deine Sohlen qualmen schon!",
+  "pause_after": 0.1,
+  "stability": 0.5,
+  "tempo": 1.25
+ },
+ {
+  "who": "H",
+  "voice": "TX3LPaxmHKxFdv7VOQHJ",
+  "text": "Die Lava steigt. Die Bank sinkt. Spring aufs Auto!",
+  "tts": "[panicked] Die Lava steigt. Die Bank sinkt. Spring aufs Auto!",
+  "pause_after": 0.1,
+  "stability": 0.5,
+  "tempo": 1.25
+ },
+ {
+  "who": "H",
+  "voice": "TX3LPaxmHKxFdv7VOQHJ",
+  "text": "Von Auto zu Auto – bis rauf aufs Busdach!",
+  "tts": "[excited] Von Auto zu Auto – bis rauf aufs Busdach!",
+  "pause_after": 0.15,
+  "stability": 0.5,
+  "tempo": 1.25
+ },
+ {
+  "who": "N",
+  "voice": "EXAVITQu4vr4xnSDxMaL",
+  "text": "Eilmeldung! Der Boden in Berlin ist Lava. Bleiben Sie oben!",
+  "tts": "[serious] Eilmeldung! Der Boden in Berlin ist Lava. Bleiben Sie oben!",
+  "pause_after": 0.15,
+  "stability": 0.5,
+  "tempo": 1.12,
+  "af": "highpass=f=350,lowpass=f=3200,volume=1.6"
+ },
+ {
+  "who": "H",
+  "voice": "TX3LPaxmHKxFdv7VOQHJ",
+  "text": "Die Spree kocht. Riesige Dampfwolken überall.",
+  "tts": "[amazed] Die Spree kocht. Riesige Dampfwolken überall.",
+  "pause_after": 0.1,
+  "stability": 0.5,
+  "tempo": 1.25
+ },
+ {
+  "who": "H",
+  "voice": "TX3LPaxmHKxFdv7VOQHJ",
+  "text": "Dann schnappt sich Günther dein Handy – vom Bus nebenan.",
+  "tts": "[excited] Dann schnappt sich Günther dein Handy – vom Bus nebenan.",
+  "pause_after": 0.05,
+  "stability": 0.5,
+  "tempo": 1.25
+ },
+ {
+  "who": "D",
+  "voice": "pqHfZKP75CvOlQylNhV4",
+  "text": "DU schon wieder?! Das Handy gehört jetzt mir, Digga!",
+  "tts": "[shouting] [furious] DU schon wieder?! Das Handy gehört jetzt mir, Digga!",
+  "pause_after": 0.05,
+  "stability": 0.3,
+  "tempo": 1.12
+ },
+ {
+  "who": "H",
+  "voice": "TX3LPaxmHKxFdv7VOQHJ",
+  "text": "Du springst rüber – und rammst ihn voll!",
+  "tts": "[excited] Du springst rüber – und rammst ihn voll!",
+  "pause_after": 0.1,
+  "stability": 0.5,
+  "tempo": 1.25
+ },
+ {
+  "who": "H",
+  "voice": "TX3LPaxmHKxFdv7VOQHJ",
+  "text": "Er fliegt in den Brunnen. Und das Handy? Wieder deins.",
+  "tts": "[laughs] Er fliegt in den Brunnen. Und das Handy? Wieder deins.",
+  "pause_after": 0.15,
+  "stability": 0.5,
+  "tempo": 1.25
+ },
+ {
+  "who": "H",
+  "voice": "TX3LPaxmHKxFdv7VOQHJ",
+  "text": "Dann piept es. Noch zehn Sekunden.",
+  "tts": "[nervous] Dann piept es. Noch zehn Sekunden.",
+  "pause_after": 0.1,
+  "stability": 0.5,
+  "tempo": 1.25
+ },
+ {
+  "who": "H",
+  "voice": "TX3LPaxmHKxFdv7VOQHJ",
+  "text": "Der Bus sinkt! Die Lava steht schon einen Meter hoch!",
+  "tts": "[panicked] Der Bus sinkt! Die Lava steht schon einen Meter hoch!",
+  "pause_after": 0.1,
+  "stability": 0.5,
+  "tempo": 1.25
+ },
+ {
+  "who": "H",
+  "voice": "TX3LPaxmHKxFdv7VOQHJ",
+  "text": "Zur Weltzeituhr! Springen – und festhalten!",
+  "tts": "[shouting] Zur Weltzeituhr! Springen – und festhalten!",
+  "pause_after": 0.15,
+  "stability": 0.5,
+  "tempo": 1.25
+ },
+ {
+  "who": "H",
+  "voice": "TX3LPaxmHKxFdv7VOQHJ",
+  "text": "Drei. Zwei. Eins …",
+  "tts": "[nervous] Drei. Zwei. Eins …",
+  "pause_after": 0.1,
+  "stability": 0.5,
+  "tempo": 1.25
+ },
+ {
+  "who": "H",
+  "voice": "TX3LPaxmHKxFdv7VOQHJ",
+  "text": "Die Lava wird zu Stein. Und Günther? Dampft im Brunnen.",
+  "tts": "[laughs] Die Lava wird zu Stein. Und Günther? Dampft im Brunnen.",
+  "pause_after": 0.15,
+  "stability": 0.5,
+  "tempo": 1.25
+ },
+ {
+  "who": "H",
+  "voice": "TX3LPaxmHKxFdv7VOQHJ",
+  "text": "Und du? Hängst an der Weltzeituhr. Gerettet.",
+  "tts": "[relieved] Und du? Hängst an der Weltzeituhr. Gerettet.",
+  "pause_after": 0.2,
+  "stability": 0.5,
+  "tempo": 1.25
+ },
+ {
+  "who": "H",
+  "voice": "TX3LPaxmHKxFdv7VOQHJ",
+  "text": "Mach das Plus weg und abonnier – sonst verpasst du das nächste Chaos!",
+  "tts": "[excited] Mach das Plus weg und abonnier – sonst verpasst du das nächste Chaos!",
+  "pause_after": 0.1,
+  "stability": 0.5,
+  "tempo": 1.25
+ }
+]
