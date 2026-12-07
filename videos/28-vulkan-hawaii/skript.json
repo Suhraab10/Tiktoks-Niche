@@ -1,0 +1,156 @@
+[
+ {
+  "who": "H",
+  "voice": "TX3LPaxmHKxFdv7VOQHJ",
+  "text": "Was passiert, wenn auf Hawaii der Vulkan ausbricht?",
+  "tts": "[curious] Was passiert, wenn auf Hawaii der Vulkan ausbricht?",
+  "pause_after": 0.1,
+  "stability": 0.5,
+  "tempo": 1.25
+ },
+ {
+  "who": "H",
+  "voice": "TX3LPaxmHKxFdv7VOQHJ",
+  "text": "Stell dir vor: Du chillst am Strand auf Hawaii. Unten am Wasser liegt eine kleine Surferstadt. Und hinter dir: der Mauna Loa.",
+  "tts": "[calm] Stell dir vor: Du chillst am Strand auf Hawaii. Unten am Wasser liegt eine kleine Surferstadt. Und hinter dir: der Mauna Loa.",
+  "pause_after": 0.1,
+  "stability": 0.5,
+  "tempo": 1.25
+ },
+ {
+  "who": "H",
+  "voice": "TX3LPaxmHKxFdv7VOQHJ",
+  "text": "Plötzlich zittert der Sand. Hunderte kleine Erdbeben – der Vulkan wacht auf.",
+  "tts": "[mysterious] Plötzlich zittert der Sand. Hunderte kleine Erdbeben – der Vulkan wacht auf.",
+  "pause_after": 0.1,
+  "stability": 0.5,
+  "tempo": 1.25
+ },
+ {
+  "who": "X",
+  "voice": "N2lVS1w4EtoT3dr4eOWO",
+  "text": "Digga, mir ist gerade eine Kokosnuss auf den Kopf gefallen!",
+  "tts": "[shouting] Digga, mir ist gerade eine Kokosnuss auf den Kopf gefallen!",
+  "pause_after": 0.05,
+  "stability": 0.5,
+  "tempo": 1.12
+ },
+ {
+  "who": "H",
+  "voice": "TX3LPaxmHKxFdv7VOQHJ",
+  "text": "Dann reißt der Berg auf. Lava schießt fünfzig Meter hoch in den Himmel!",
+  "tts": "[dramatic] Dann reißt der Berg auf. Lava schießt fünfzig Meter hoch in den Himmel!",
+  "pause_after": 0.1,
+  "stability": 0.5,
+  "tempo": 1.25
+ },
+ {
+  "who": "N",
+  "voice": "EXAVITQu4vr4xnSDxMaL",
+  "text": "Eilmeldung! Der Mauna Loa auf Hawaii ist ausgebrochen. Alle Strände werden gesperrt!",
+  "tts": "[serious] Eilmeldung! Der Mauna Loa auf Hawaii ist ausgebrochen. Alle Strände werden gesperrt!",
+  "pause_after": 0.15,
+  "stability": 0.5,
+  "tempo": 1.12,
+  "af": "highpass=f=350,lowpass=f=3200,volume=1.6"
+ },
+ {
+  "who": "H",
+  "voice": "TX3LPaxmHKxFdv7VOQHJ",
+  "text": "Die Lava ist über tausend Grad heiß. Aber sie fließt langsam – oft nur so schnell, wie du gehst.",
+  "tts": "[calm] Die Lava ist über tausend Grad heiß. Aber sie fließt langsam – oft nur so schnell, wie du gehst.",
+  "pause_after": 0.1,
+  "stability": 0.5,
+  "tempo": 1.25
+ },
+ {
+  "who": "H",
+  "voice": "TX3LPaxmHKxFdv7VOQHJ",
+  "text": "Tag zwei. Die Lava frisst sich den Berg runter. Direkt auf die Stadt zu.",
+  "tts": "[dramatic] Tag zwei. Die Lava frisst sich den Berg runter. Direkt auf die Stadt zu.",
+  "pause_after": 0.1,
+  "stability": 0.5,
+  "tempo": 1.25
+ },
+ {
+  "who": "H",
+  "voice": "TX3LPaxmHKxFdv7VOQHJ",
+  "text": "Alle hauen ab. Nur einer bleibt am Strand: Günther!",
+  "tts": "[excited] Alle hauen ab. Nur einer bleibt am Strand: Günther!",
+  "pause_after": 0.1,
+  "stability": 0.5,
+  "tempo": 1.25
+ },
+ {
+  "who": "D",
+  "voice": "pqHfZKP75CvOlQylNhV4",
+  "text": "Ich hab hier mein Grillfest geplant, Digga! Da geh ich nicht weg!",
+  "tts": "[shouting] [furious] Ich hab hier mein Grillfest geplant, Digga! Da geh ich nicht weg!",
+  "pause_after": 0.05,
+  "stability": 0.3,
+  "tempo": 1.12
+ },
+ {
+  "who": "H",
+  "voice": "TX3LPaxmHKxFdv7VOQHJ",
+  "text": "Er hält seine Wurst an die Lava – und zack: Die Wurst brennt. Und seine Badelatschen schmelzen gleich mit!",
+  "tts": "[excited] Er hält seine Wurst an die Lava – und zack: Die Wurst brennt. Und seine Badelatschen schmelzen gleich mit!",
+  "pause_after": 0.1,
+  "stability": 0.5,
+  "tempo": 1.25
+ },
+ {
+  "who": "H",
+  "voice": "TX3LPaxmHKxFdv7VOQHJ",
+  "text": "Dann erreicht die Lava das Meer. Es zischt und dampft. Die Wolke ist voller Säure und winziger Glassplitter.",
+  "tts": "[dramatic] Dann erreicht die Lava das Meer. Es zischt und dampft. Die Wolke ist voller Säure und winziger Glassplitter.",
+  "pause_after": 0.1,
+  "stability": 0.5,
+  "tempo": 1.2
+ },
+ {
+  "who": "H",
+  "voice": "TX3LPaxmHKxFdv7VOQHJ",
+  "text": "Aber jetzt kommt das Verrückte: Hawaii wird dabei größer. Aus Lava wird neues Land.",
+  "tts": "[excited] Aber jetzt kommt das Verrückte: Hawaii wird dabei größer. Aus Lava wird neues Land.",
+  "pause_after": 0.1,
+  "stability": 0.5,
+  "tempo": 1.25
+ },
+ {
+  "who": "H",
+  "voice": "TX3LPaxmHKxFdv7VOQHJ",
+  "text": "Nach ein paar Wochen ist es vorbei. Die Stadt ist weg. Dafür gibt es jetzt einen neuen Strand – aus schwarzem Sand.",
+  "tts": "[calm] Nach ein paar Wochen ist es vorbei. Die Stadt ist weg. Dafür gibt es jetzt einen neuen Strand – aus schwarzem Sand.",
+  "pause_after": 0.1,
+  "stability": 0.5,
+  "tempo": 1.2
+ },
+ {
+  "who": "H",
+  "voice": "TX3LPaxmHKxFdv7VOQHJ",
+  "text": "Und ein Supervulkan? Der wäre tausendmal stärker. Seine Asche würde auf der ganzen Welt den Sommer ausfallen lassen.",
+  "tts": "[mysterious] Und ein Supervulkan? Der wäre tausendmal stärker. Seine Asche würde auf der ganzen Welt den Sommer ausfallen lassen.",
+  "pause_after": 0.1,
+  "stability": 0.5,
+  "tempo": 1.25
+ },
+ {
+  "who": "H",
+  "voice": "TX3LPaxmHKxFdv7VOQHJ",
+  "text": "Und Günther? Grillt jetzt direkt auf der warmen Lava. Ohne Kohle.",
+  "tts": "[laughs] Und Günther? Grillt jetzt direkt auf der warmen Lava. Ohne Kohle.",
+  "pause_after": 0.1,
+  "stability": 0.5,
+  "tempo": 1.25
+ },
+ {
+  "who": "H",
+  "voice": "TX3LPaxmHKxFdv7VOQHJ",
+  "text": "Mach das Plus weg und abonnier – sonst verpasst du das nächste Chaos!",
+  "tts": "[excited] Mach das Plus weg und abonnier – sonst verpasst du das nächste Chaos!",
+  "pause_after": 0.1,
+  "stability": 0.5,
+  "tempo": 1.25
+ }
+]
