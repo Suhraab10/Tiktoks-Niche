@@ -1,0 +1,137 @@
+[
+ {
+  "who": "H",
+  "voice": "TX3LPaxmHKxFdv7VOQHJ",
+  "text": "Was passiert, wenn der Mond plötzlich verschwindet?",
+  "tts": "[curious] Was passiert, wenn der Mond plötzlich verschwindet?",
+  "pause_after": 0.1,
+  "stability": 0.5,
+  "tempo": 1.25
+ },
+ {
+  "who": "H",
+  "voice": "TX3LPaxmHKxFdv7VOQHJ",
+  "text": "Berlin, Alexanderplatz. Es wird Abend, und über dem Fernsehturm geht der Vollmond auf.",
+  "tts": "[calm] Berlin, Alexanderplatz. Es wird Abend, und über dem Fernsehturm geht der Vollmond auf.",
+  "pause_after": 0.1,
+  "stability": 0.5,
+  "tempo": 1.25
+ },
+ {
+  "who": "H",
+  "voice": "TX3LPaxmHKxFdv7VOQHJ",
+  "text": "Und dann: Plopp! Der Mond ist weg. Einfach verschwunden.",
+  "tts": "[dramatic] Und dann: Plopp! Der Mond ist weg. Einfach verschwunden.",
+  "pause_after": 0.1,
+  "stability": 0.5,
+  "tempo": 1.25
+ },
+ {
+  "who": "X",
+  "voice": "N2lVS1w4EtoT3dr4eOWO",
+  "text": "Ey… wo ist denn der Mond hin?!",
+  "tts": "[confused] Ey… wo ist denn der Mond hin?!",
+  "pause_after": 0.05,
+  "stability": 0.5,
+  "tempo": 1.12
+ },
+ {
+  "who": "H",
+  "voice": "TX3LPaxmHKxFdv7VOQHJ",
+  "text": "Erste Veränderung: Die Nächte werden richtig dunkel. Dafür siehst du plötzlich viel mehr Sterne.",
+  "tts": "[mysterious] Erste Veränderung: Die Nächte werden richtig dunkel. Dafür siehst du plötzlich viel mehr Sterne.",
+  "pause_after": 0.1,
+  "stability": 0.5,
+  "tempo": 1.25
+ },
+ {
+  "who": "H",
+  "voice": "TX3LPaxmHKxFdv7VOQHJ",
+  "text": "Zweite Veränderung: Ebbe und Flut. Der Mond zieht nämlich am Meer – so entstehen die Gezeiten.",
+  "tts": "[excited] Zweite Veränderung: Ebbe und Flut. Der Mond zieht nämlich am Meer – so entstehen die Gezeiten.",
+  "pause_after": 0.1,
+  "stability": 0.5,
+  "tempo": 1.25
+ },
+ {
+  "who": "H",
+  "voice": "TX3LPaxmHKxFdv7VOQHJ",
+  "text": "Ohne ihn zieht nur noch die Sonne. Die Gezeiten werden um zwei Drittel kleiner. An der Nordsee steigt das Wasser dann nur noch einen Meter statt drei.",
+  "tts": "[calm] Ohne ihn zieht nur noch die Sonne. Die Gezeiten werden um zwei Drittel kleiner. An der Nordsee steigt das Wasser dann nur noch einen Meter statt drei.",
+  "pause_after": 0.1,
+  "stability": 0.5,
+  "tempo": 1.25
+ },
+ {
+  "who": "H",
+  "voice": "TX3LPaxmHKxFdv7VOQHJ",
+  "text": "Dritte Veränderung: Tiere. Im Great Barrier Reef geben Korallen ihre Eier alle in derselben Nacht ab – kurz nach Vollmond. Ohne Mond verpassen sie sich.",
+  "tts": "[curious] Dritte Veränderung: Tiere. Im Great Barrier Reef geben Korallen ihre Eier alle in derselben Nacht ab – kurz nach Vollmond. Ohne Mond verpassen sie sich.",
+  "pause_after": 0.1,
+  "stability": 0.5,
+  "tempo": 1.25
+ },
+ {
+  "who": "H",
+  "voice": "TX3LPaxmHKxFdv7VOQHJ",
+  "text": "Vierte Veränderung: Nie wieder Sonnenfinsternis. Denn nur der Mond kann die Sonne verdecken.",
+  "tts": "[dramatic] Vierte Veränderung: Nie wieder Sonnenfinsternis. Denn nur der Mond kann die Sonne verdecken.",
+  "pause_after": 0.1,
+  "stability": 0.5,
+  "tempo": 1.25
+ },
+ {
+  "who": "H",
+  "voice": "TX3LPaxmHKxFdv7VOQHJ",
+  "text": "Und das Krasseste: Der Mond hält die Erdachse stabil. Ohne ihn könnte sie über Millionen Jahre stark kippen.",
+  "tts": "[excited] Und das Krasseste: Der Mond hält die Erdachse stabil. Ohne ihn könnte sie über Millionen Jahre stark kippen.",
+  "pause_after": 0.1,
+  "stability": 0.5,
+  "tempo": 1.25
+ },
+ {
+  "who": "H",
+  "voice": "TX3LPaxmHKxFdv7VOQHJ",
+  "text": "Dann hätte Berlin vielleicht monatelang Eis – und danach monatelang Hitze.",
+  "tts": "[dramatic] Dann hätte Berlin vielleicht monatelang Eis – und danach monatelang Hitze.",
+  "pause_after": 0.1,
+  "stability": 0.5,
+  "tempo": 1.2
+ },
+ {
+  "who": "H",
+  "voice": "TX3LPaxmHKxFdv7VOQHJ",
+  "text": "Aber wo ist der Mond eigentlich hin? Frag mal Günther.",
+  "tts": "[curious] Aber wo ist der Mond eigentlich hin? Frag mal Günther.",
+  "pause_after": 0.1,
+  "stability": 0.5,
+  "tempo": 1.25
+ },
+ {
+  "who": "D",
+  "voice": "pqHfZKP75CvOlQylNhV4",
+  "text": "Was denn, Digga? Mein Balkon war zu dunkel!",
+  "tts": "[annoyed] Was denn, Digga? Mein Balkon war zu dunkel!",
+  "pause_after": 0.05,
+  "stability": 0.3,
+  "tempo": 1.12
+ },
+ {
+  "who": "H",
+  "voice": "TX3LPaxmHKxFdv7VOQHJ",
+  "text": "Jetzt hängt der Mond als Lampe an seinem Balkon. Und Günther liest nachts Zeitung.",
+  "tts": "[calm] Jetzt hängt der Mond als Lampe an seinem Balkon. Und Günther liest nachts Zeitung.",
+  "pause_after": 0.1,
+  "stability": 0.5,
+  "tempo": 1.25
+ },
+ {
+  "who": "H",
+  "voice": "TX3LPaxmHKxFdv7VOQHJ",
+  "text": "Mach das Plus weg und abonnier – sonst verpasst du das nächste Chaos!",
+  "tts": "[excited] Mach das Plus weg und abonnier – sonst verpasst du das nächste Chaos!",
+  "pause_after": 0.1,
+  "stability": 0.5,
+  "tempo": 1.25
+ }
+]
