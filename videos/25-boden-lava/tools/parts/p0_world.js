@@ -80,7 +80,13 @@ const CRUSTM = new THREE.MeshStandardMaterial({ map: CRUSTT, transparent: true, 
 const ROCKM = new THREE.MeshStandardMaterial({ map: ROCKT, transparent: true, opacity: 0, roughness: 0.95 });
 const LAVA = new THREE.Group(); CITY.add(LAVA);
 for (const [x0, x1] of [[-500, 47.6], [72.4, 500]]) { const w = x1 - x0, cx = (x0 + x1) / 2; for (const [m, dy] of [[LAVAM, 0], [CRUSTM, 0.012], [ROCKM, 0.02]]) { const p = PLANE(w, 1000, m, LAVA, cx, dy, 0, 0, -Math.PI / 2); p.receiveShadow = m !== LAVAM; p.renderOrder = dy ? 2 : 1; } }
-LAVA.children.forEach((p) => { const tex = p.material.map.clone(); tex.needsUpdate = true; tex.repeat.set(p.geometry.parameters.width / 5, 1000 / 5); p.material = p.material.clone(); p.material.map = tex; });
+// Lava-Front (rollt vom Fernsehturm heran) und Erstarrungs-Front (breitet sich von der Weltzeituhr aus) per Shader
+const LU = { uC: { value: new THREE.Vector2(-20, -32) }, uR: { value: 0 }, uC2: { value: new THREE.Vector2(11.5, -13.5) }, uR2: { value: 0 } };
+function frontMat(m, kind) { m.onBeforeCompile = (sh) => { Object.assign(sh.uniforms, LU); sh.vertexShader = "varying vec3 vWP;\n" + sh.vertexShader.replace("#include <project_vertex>", "#include <project_vertex>\n vWP = (modelMatrix * vec4(transformed, 1.0)).xyz;");
+    sh.fragmentShader = "varying vec3 vWP; uniform vec2 uC, uC2; uniform float uR, uR2;\n" + sh.fragmentShader.replace("#include <map_fragment>", "#include <map_fragment>\n float fd = distance(vWP.xz, uC); if (fd > uR) discard; float fe = smoothstep(uR - 3.0, uR, fd); float rd = distance(vWP.xz, uC2); float re = smoothstep(uR2 - 3.5, uR2, rd);" +
+      (kind === 0 ? "\n diffuseColor.rgb = mix(diffuseColor.rgb, vec3(1.6, 1.4, 0.8), fe);" : kind === 1 ? "\n diffuseColor.a *= 1.0 - fe;" : "\n if (rd > uR2) discard;"));
+    if (kind === 2) sh.fragmentShader = sh.fragmentShader.replace("#include <emissivemap_fragment>", "#include <emissivemap_fragment>\n totalEmissiveRadiance += vec3(1.0, 0.38, 0.05) * re * 2.2;"); }; m.customProgramCacheKey = () => "front" + kind; return m; }
+LAVA.children.forEach((p) => { const tex = p.material.map.clone(); tex.needsUpdate = true; tex.repeat.set(p.geometry.parameters.width / 5, 1000 / 5); const k = p.material === LAVAM ? 0 : p.material === CRUSTM ? 1 : 2; p.material = frontMat(p.material.clone(), k); p.material.map = tex; if (k !== 1) { p.material.transparent = false; p.material.opacity = 1; } });
 const LAVALIGHT = new THREE.PointLight("#ff6a1a", 0, 26, 1.4); SC.add(LAVALIGHT);
 // Blasen auf der Lava
 const BUBM = new THREE.MeshBasicMaterial({ color: "#ffb030", toneMapped: false }); const BUBS = []; for (let k = 0; k < 26; k++) { const m = new THREE.Mesh(PG.hemi, BUBM); m.visible = false; SC.add(m); BUBS.push(m); }

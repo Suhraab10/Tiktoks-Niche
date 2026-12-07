@@ -20,8 +20,10 @@ const FWD = [0, 0, -1], RIGHT = [1, 0, 0], LEFT = [-1, 0, 0];
 const ROOF = 3.35, CROOF = 1.45, BTOP = 0.53;
 // ---------- Lava-Pegel ----------
 function lavaY(t) { const K = [[T.ruck, 0.03], [9.5, 0.28], [T.sinkt, 0.48], [30, 0.7], [37.3, 0.76], [39.2, 1.1], [1e9, 1.1]]; if (t < K[0][0]) return 0.03; let i = 0; while (i < K.length - 2 && t > K[i + 1][0]) i++; return lerp(K[i][1], K[i + 1][1], eio(clamp((t - K[i][0]) / (K[i + 1][0] - K[i][0])))); }
+const LT0 = () => T.ruck - 0.12, LV_V = 50; // Lava-Front: Start und Geschwindigkeit (m/s) ab Fernsehturm
+const arrive = (x, z) => LT0() + Math.hypot(x - FTC[0], z - FTC[1]) / LV_V;
 const lavaOn = (t) => ramp(t, T.ruck, T.hebt + 0.3);
-const coolU = (t) => eio(ramp(t, TF(), TF() + 1.6));
+const coolU = (t) => eio(ramp(t, TF(), TF() + 2.0));
 const benchY = (t) => -0.38 * eio(ramp(t, T.sinkt, T.sinkt + 1.0)) - 0.3 * ramp(t, T.sinkt + 1.0, T.sinkt + 6);
 const busBY = (t) => -1.4 * eio(ramp(t, 37.3, TF())), busAY = (t) => -0.5 * eio(ramp(t, 32, TF()));
 const carY = (k, t) => -0.25 * ramp(t, [16.2, 16.9, 17.8][k], [16.2, 16.9, 17.8][k] + 3);
@@ -33,7 +35,7 @@ const FSEAT = [FOUNT[0] + 0.6, 0.3, FOUNT[1] + 1.2];   // Günther sitzt im Brun
 // [t, x, y, z, Ease, Bogen]
 const MEK = () => [[0, 6, E, 12.6], [5.3, 6, E, 12.6, "lin"], [T.ruck, 6, E, 11.4, "lin"], [7.2, 6, E, 11.25, "eout"], [T.greif, 6, E, 11.2, "lin"],
   [12.19, 5.7, BTOP + E, 9.75, "eio", 0.7], [T.spring, 5.7, BTOP + E, 9.7, "lin"], [15.95, 5.0, CROOF + E, 5.4, "eio", 0.9], [16.2, 4.9, CROOF + E, 5.2, "lin"], [16.7, 3.6, CROOF + E, 1.4, "eio", 0.7], [16.75, 3.6, CROOF + E, 1.4, "lin"], [17.2, 2.6, CROOF + E, -2.6, "eio", 0.6], [17.6, 2.6, CROOF + E, -2.9, "lin"],
-  [18.3, 3.0, ROOF + E, -7.4, "eio", 0.9], [25.14, 3.0, ROOF + E, -7.5, "lin"], [25.6, 3.1, ROOF + E, -8.75, "eio"], [PUSHB(), 3.1, ROOF + E, -8.8, "lin"],
+  [18.3, 3.0, ROOF + E, -7.0, "eio", 0.9], [25.14, 3.0, ROOF + E, -7.5, "lin"], [25.6, 3.1, ROOF + E, -8.75, "eio"], [PUSHB(), 3.1, ROOF + E, -8.8, "lin"],
   [RAM(), 3.2, ROOF + E, -11.8, "eio", 0.6], [CATCH(), 3.2, ROOF + E, -12.3, "eio"], [39.6, 3.3, ROOF + E, -12.6, "eio"], [40.45, 8.4, ROOF + E, -13.1, "eio"], [GRIP(), GEYE[0], GEYE[1], GEYE[2], "eio", 0.5], [1e9, GEYE[0], GEYE[1], GEYE[2], "lin"]];
 let _MEK = null;
 function meAt(t) { const K = _MEK || (_MEK = MEK()); let i = 0; while (i < K.length - 2 && t > K[i + 1][0]) i++; const A = K[i], B = K[i + 1]; const r = clamp((t - A[0]) / Math.max(0.001, B[0] - A[0]));
@@ -46,7 +48,7 @@ function meAt(t) { const K = _MEK || (_MEK = MEK()); let i = 0; while (i < K.len
   if (t > GRIP()) p[0] -= 0.04 * Math.sin((t - GRIP()) * 1.6);
   return p; }
 // ---------- Szenen ----------
-const SCN = () => [[5.3, "drone"], [T.s2, "pov"], [8.9, "lowcam"], [12.8, "pov"], [13.7, "feet"], [T.n1, "pov"], [T.s6, "news"], [T.s7, "spree"], [T.d1, "pov"], [T.s8, "gclose"], [T.s9, "pov"], [33.5, "splash"], [T.s11, "pov"], [T.s12, "below"], [T.s13, "pov"], [TF() + 0.5, "grip"], [46.05, "fall"], [T.s15, "crash"], [1e9, "end"]];
+const SCN = () => [[5.3, "drone"], [6.83, "pov"], [7.9, "erupt"], [8.9, "lowcam"], [12.8, "pov"], [13.7, "feet"], [15.15, "pov"], [17.25, "track"], [T.n1, "hero"], [T.s6, "news"], [T.s7, "spree"], [T.d1, "pov"], [T.s8, "gclose"], [31.15, "leap"], [T.s9, "pov"], [33.5, "splash"], [T.s11, "pov"], [T.s12, "below"], [T.s13, "pov"], [TF() + 0.5, "grip"], [46.05, "fall"], [T.s15, "crash"], [1e9, "end"]];
 function sceneAt(t) { const S = SCN(); for (let i = 0; i < S.length; i++) if (t < S[i][0]) return { n: S[i][1], a: i ? S[i - 1][0] : 0, b: S[i][0] }; }
 const CUTS = () => SCN().slice(0, -1).map((s) => s[0]);
 const isPov = (s) => s.n === "pov";
@@ -71,7 +73,7 @@ function hatPos(t) { const a = [G0[0], G0[1] + 2.05, G0[2] - 0.5], b = [FSEAT[0]
 // ---------- Kamera ----------
 function aimP(x) { const r = typeof x === "function" ? x() : x; return r.isVector3 ? [r.x, r.y, r.z] : r; }
 const AIM = () => { const F = (k, dy = 0) => () => { const m = meAt(TNOW); return [m[0] + FWD[0] * k, m[1] + dy, m[2] + FWD[2] * k]; };
-  return [[5.3, [-8, 5, -14], 60], [6.3, [3, 2.5, -2], 62], [T.ruck, [6.0, 0, 7.0], 64], [T.s2, [5.6, 0, 7.4], 66],
+  return [[5.3, [-8, 5, -14], 60], [6.3, [3, 2.5, -2], 62], [T.ruck, [-8, 0.6, -12], 60], [6.83, [-6, 0.3, -8], 62], [7.9, [5.6, 0, 7.4], 66],
     [8.9, [4.0, 0, 7.5], 68], [9.5, [7.4, 0, 7.6], 68], [9.85, () => kumpelHead(), 60], [11.2, () => kumpelHead(), 60], [11.45, [5.6, 0.3, 9.2], 64], [12.19, [5.5, 0.2, 7.6], 66],
     [12.8, [5.6, 0, 6.6], 66], [13.7, [5.6, 0, 6.8], 66], [14.9, [5.5, 0, 7.2], 68], [T.spring, [5.0, CROOF, 5.0], 66], [15.95, [3.8, CROOF - 0.2, 1.4], 66], [16.6, [2.7, CROOF - 0.2, -2.6], 66], [17.15, [3.3, 3.2, -7.6], 64], [18.0, [3.3, 3.3, -8], 66], [18.5, [2, 3, -16], 64],
     [25.14, () => thiefHead(), 60], [T.typ, () => thiefHead(), 60], [HOOK(), () => phoneFloat(HOOK()), 56], [HOOK() + 0.6, () => thiefHead(), 58], [T.nebenan, () => thiefHead(), 58],
@@ -89,6 +91,10 @@ function camFor(s, t) {
     case "drone": return kf([L(T.s1, 34, 214, 46, FTC[0], 212, FTC[1], 48), L(4.4, 40, 52, 40, 6, 1, 12, 54), L(5.3, 11, 2.4, 19, 6, 1.4, 12, 60)], t);
     case "lowcam": { const u = eio(ramp(t, s.a, s.b)); return L(t, lerp(-1, -5, u), lerp(0.75, 1.3, u), lerp(14, 9, u), lerp(-12, -14, u), lerp(1.8, 2.2, u), lerp(4, -2, u), 62); }
     case "feet": { const u = eio(ramp(t, s.a, s.b)), b = BTOP + benchY(t); return L(t, 5.7 + lerp(2.4, 2.0, u), b + lerp(0.7, 0.55, u), 9.75 + lerp(1.6, 1.3, u), 5.7, b + 0.55, 9.75, 50); }
+    case "erupt": { const u = eio(ramp(t, s.a, s.b)); return L(t, lerp(5.2, 4.8, u), lerp(1.5, 1.05, u), lerp(16.4, 15.2, u), -10, lerp(1.6, 1.2, u), -16, lerp(50, 56, u)); }
+    case "track": { let x = 0, z = 0; for (let k = -2; k <= 2; k++) { const q = meAt(t + k * 0.15); x += q[0] / 5; z += q[2] / 5; } return L(t, x - 5.8, 1.55, z + 1.4, x, lerp(m[1] - 0.7, 2.3, 0.35), z - 0.8, 50); }
+    case "hero": { const u = eio(ramp(t, s.a, s.b)); return L(t, lerp(0.9, 0.5, u), lerp(2.0, 1.8, u), lerp(-4.2, -4.5, u), lerp(m[0], 3.0, 0.5), lerp(m[1] - 0.6, 4.3, 0.5), lerp(m[2], -7.0, 0.5), 56); }
+    case "leap": { const u = eio(ramp(t, s.a, s.b)); return L(t, lerp(-6.5, -5.5, u), 4.6, -10.7, 3.3, 4.2, -10.7, 46); }
     case "news": { const u = eio(ramp(t, s.a, s.b)); return L(t, lerp(0.4, 0.15, u), -200 + 1.38, lerp(3.0, 2.3, u), 0, -200 + 1.08, -0.8, 40); }
     case "spree": { const u = eio(ramp(t, s.a, s.b)); return L(t, lerp(16, 30, u), lerp(30, 20, u), lerp(34, 22, u), 60, lerp(-2, 6, u), lerp(-14, -24, u), lerp(62, 58, u)); }
     case "gclose": { const h = thiefHead(), d = [m[0] - h.x, 0, m[2] - h.z], n = Math.hypot(d[0], d[2]) || 1, u = (t - s.a) / (s.b - s.a), side = [-d[2] / n, 0, d[0] / n], R = lerp(1.9, 1.35, eio(u)); return L(t, h.x + d[0] / n * R + side[0] * 0.45, h.y + 0.12, h.z + d[2] / n * R + side[2] * 0.45, h.x, h.y - 0.05, h.z, 48); }
@@ -120,13 +126,12 @@ function lights(t, s) { const h = s.n === "news" ? 0 : heatAt(t);
   Object.assign(SUNL.shadow.camera, { left: -r, right: r, top: r, bottom: -r }); SUNL.shadow.camera.updateProjectionMatrix(); SUNL.position.set(F.x + 40, F.y + 60, F.z + 25); SUNL.target.position.set(F.x, F.y, F.z);
   LAVALIGHT.intensity = 26 * h; LAVALIGHT.position.set(CAM.position.x, lavaY(t) + 1.2, CAM.position.z); }
 // ---------- Lava, Blasen, Funken, Dampf ----------
-function updLava(t, s) { const on = lavaOn(t), cu = coolU(t), y = lavaY(t); LAVA.position.y = y; LAVA.visible = on > 0.001;
-  for (const p of LAVA.children) { const m = p.material; if (m.map.image === LAVAT.image) { m.opacity = on; m.map.offset.set(t * 0.035, t * 0.02); m.color.setRGB(lerp(1, 0.22, cu), lerp(1, 0.2, cu), lerp(1, 0.2, cu)); }
-    else if (m.map.image === CRUSTT.image) { m.opacity = on * 0.9 * (1 - cu); m.map.offset.set(-t * 0.02, t * 0.03); }
-    else { m.opacity = cu; m.map.offset.set(-TF() * 0.02, TF() * 0.03); } }
+function updLava(t, s) { const y = lavaY(t); LAVA.position.y = y;
+  LU.uR.value = Math.max(0, (t - LT0()) * LV_V); LU.uR2.value = t > TF() ? (t - TF()) * 30 : -1; LAVA.visible = t > LT0();
+  for (const p of LAVA.children) { const m = p.material; if (m.map.image === LAVAT.image) m.map.offset.set(t * 0.035, t * 0.02); else if (m.map.image === CRUSTT.image) { m.opacity = 0.9; m.map.offset.set(-t * 0.02, t * 0.03); } else m.map.offset.set(-TF() * 0.02, TF() * 0.03); }
   const F = s.n === "fall" ? [6, 0, -4] : [CAM.position.x, 0, CAM.position.z], h = heatAt(t);
   BUBS.forEach((b, k) => { const per = 1.3 + rnd(k, 51) * 0.9, ph = (t + rnd(k, 52) * per) / per, n = Math.floor(ph), u = ph - n, a = rnd(k * 31 + n, 53) * 6.283, r = 2 + rnd(k * 17 + n, 54) * 10;
-    const x = F[0] + Math.cos(a) * r, z = F[2] + Math.sin(a) * r, sc = (0.12 + rnd(k, 55) * 0.3) * Math.sin(Math.PI * Math.min(1, u * 1.1)); b.visible = h > 0.3 && u < 0.9 && freeAt(x, z, -1.5) && Math.hypot(x - FOUNT[0], z - FOUNT[1]) > 6; b.position.set(x, y - 0.02, z); b.scale.set(sc, sc * 0.8, sc); });
+    const x = F[0] + Math.cos(a) * r, z = F[2] + Math.sin(a) * r, sc = (0.12 + rnd(k, 55) * 0.3) * Math.sin(Math.PI * Math.min(1, u * 1.1)); b.visible = h > 0.3 && u < 0.9 && Math.hypot(x - FTC[0], z - FTC[1]) < LU.uR.value - 2 && (t < TF() || Math.hypot(x - CLK[0], z - CLK[1]) > LU.uR2.value) && freeAt(x, z, -1.5) && Math.hypot(x - FOUNT[0], z - FOUNT[1]) > 6; b.position.set(x, y - 0.02, z); b.scale.set(sc, sc * 0.8, sc); });
   EMBERS.forEach((e, k) => { const per = 2.5 + rnd(k, 61) * 2, u = ((t + rnd(k, 62) * per) / per) % 1, x = F[0] + (rnd(k, 63) - 0.5) * 24, z = F[2] + (rnd(k, 64) - 0.5) * 24; e.visible = h > 0.2; e.position.set(x + Math.sin(t * 2 + k) * 0.3, y + u * 6, z); e.material.opacity = h * (1 - u); e.scale.setScalar(0.09 + 0.06 * rnd(k, 65)); }); }
 // Dampf-Emitter: {p: () => [x,y,z], t0, t1, rate, life, size, rise, col, spread}
 let _pj = 0;
@@ -134,6 +139,7 @@ function emit(t, E_) { const { p, t0, t1, rate, life, size, rise = 1.2, col = "#
   for (let n = n0; n <= n1 && _pj < PUFFS.length; n++) { const ts = t0 + n / rate, d = t - ts; if (d < 0 || d > life) continue; const u = d / life, q = p(ts), s = PUFFS[_pj++]; s.visible = true; s.material.color.set(col); s.material.opacity = op * Math.sin(Math.PI * Math.min(1, u * 1.3 + 0.08));
     const a = rnd(n + key, 81) * 6.283, r = spread * rnd(n + key, 82); s.position.set(q[0] + Math.cos(a) * r + d * 0.3 * Math.sin(n), q[1] + d * rise, q[2] + Math.sin(a) * r); s.scale.setScalar(size * (0.6 + 0.9 * eout(u))); } }
 function updPuffs(t, s) { _pj = 0; const lv = lavaY(t);
+  if (t > LT0() && t < LT0() + 2.4) for (let k = 0; k < 9; k++) { const ang = Math.atan2(12 - FTC[1], 7 - FTC[0]) + (k - 4) * 0.07; emit(t, { p: (ts) => { const R = (ts - LT0()) * LV_V; return [FTC[0] + Math.cos(ang) * R, 0.35, FTC[1] + Math.sin(ang) * R]; }, t0: LT0() + 0.4, t1: LT0() + 1.6, rate: 7, life: 1.0, size: 1.7, rise: 2.2, col: "#5a4a44", spread: 0.8, op: 0.5, key: 2000 + k * 100 }); }
   if (s.n === "spree" || s.n === "news") for (let k = 0; k < 14; k++) emit(t, { p: () => [52 + rnd(k, 91) * 16, -2.5, -60 + rnd(k, 92) * 80], t0: 18, t1: 30, rate: 1.1, life: 4.5, size: 11 + rnd(k, 93) * 7, rise: 5, col: "#ffffff", spread: 3, op: 0.85, key: k * 100 });
   emit(t, { p: () => { const m = meAt(TNOW); return [m[0], BTOP + benchY(TNOW) + 0.05, m[2]]; }, t0: 12.25, t1: T.spring, rate: 9, life: 1.4, size: 0.6, rise: 1.0, col: "#8a847c", spread: 0.3, op: 0.9, key: 500 });
   emit(t, { p: () => [5.6, lv, 9.6], t0: T.sinkt, t1: 22, rate: 3, life: 1.8, size: 1.1, rise: 1.2, col: "#9a948c", spread: 0.6, key: 600 });
@@ -142,26 +148,30 @@ function updPuffs(t, s) { _pj = 0; const lv = lavaY(t);
   for (; _pj < PUFFS.length; _pj++) PUFFS[_pj].visible = false; }
 // ---------- Figuren ----------
 const talkM = (t, a, b, k = 2.5) => (t > a && t < b ? 1 + Math.abs(Math.sin(t * 11)) * k : 1);
-function resetP(p) { p.g.rotation.set(0, 0, 0); p.legs.forEach((l) => l.rotation.set(0, 0, 0)); p.arms.forEach((a) => a.rotation.set(0, 0, 0)); p.head.rotation.set(0, 0, 0); p.mouth.scale.y = 1; if (p.eyes) p.eyes.forEach((e) => (e.scale.y = 1)); }
+function resetP(p) { p.g.rotation.set(0, 0, 0); p.legs.forEach((l) => { l.rotation.set(0, 0, 0); if (l.knee) l.knee.rotation.set(0, 0, 0); }); p.arms.forEach((a) => a.rotation.set(0, 0, 0)); p.head.rotation.set(0, 0, 0); p.mouth.scale.y = 1; if (p.eyes) p.eyes.forEach((e) => (e.scale.y = 1)); }
 function flail(p, t, k = 1) { const i = p.seed || p.i; p.arms[0].rotation.set(-1.6 + Math.sin(t * 3.2 + i) * 0.9 * k, 0, -0.9 - Math.sin(t * 2.1 + i) * 0.4); p.arms[1].rotation.set(-1.6 + Math.sin(t * 3.0 + i + 1) * 0.9 * k, 0, 0.9 + Math.sin(t * 2.4 + i) * 0.4); p.legs[0].rotation.x = Math.sin(t * 4 + i) * 0.6 * k; p.legs[1].rotation.x = -Math.sin(t * 4 + i) * 0.6 * k; p.mouth.scale.y = 2 + Math.abs(Math.sin(t * 5 + i)) * 1.5; }
-function walkP(p, t) { const ph = t * 6 + (p.seed || 0) * 1.7, a = Math.sin(ph) * 0.45; p.legs[0].rotation.x = a; p.legs[1].rotation.x = -a; p.arms[0].rotation.x = -a; p.arms[1].rotation.x = a; return Math.abs(Math.cos(ph)) * 0.04; }
+function walkP(p, t) { const ph = t * 6 + (p.seed || 0) * 1.7, a = Math.sin(ph) * 0.45; p.legs[0].rotation.x = a; p.legs[1].rotation.x = -a; p.legs[0].knee.rotation.x = Math.max(0, Math.sin(ph + 1.3)) * 0.8; p.legs[1].knee.rotation.x = Math.max(0, -Math.sin(ph + 1.3)) * 0.8; p.arms[0].rotation.x = -a; p.arms[1].rotation.x = a; return Math.abs(Math.cos(ph)) * 0.04; }
+// Sprung-Animation: Ausholen (Hocke) → Flug (Beine angezogen, Arme rudern) → Landung (abfedern)
+function crouchP(p, k) { p.legs.forEach((l) => { l.rotation.x = -1.0 * k; l.knee.rotation.x = 1.9 * k; }); p.g.rotation.x += 0.35 * k; p.arms.forEach((a, i) => { a.rotation.x = 0.9 * k; a.rotation.z = (i ? 1 : -1) * 0.25 * k; }); return -0.36 * k; }
+function airP(p, u, t) { const s = Math.sin(Math.PI * u); p.legs[0].rotation.x = -1.4 * s; p.legs[0].knee.rotation.x = 1.8 * s; p.legs[1].rotation.x = -0.5 * s + 0.4 * (1 - s); p.legs[1].knee.rotation.x = 1.3 * s; p.arms.forEach((a, i) => { a.rotation.x = -2.5 + 0.5 * Math.sin(t * 14 + i * 3); a.rotation.z = (i ? 1 : -1) * 0.6; }); p.g.rotation.x += 0.15 * s; p.mouth.scale.y = 2.8; }
+function jumpAnim(p, t, a, b) { if (t > a - 0.22 && t <= a) return crouchP(p, eout(ramp(t, a - 0.22, a))); if (t > a && t < b) { airP(p, (t - a) / (b - a), t); return 0; } if (t >= b && t < b + 0.35) return crouchP(p, 0.8 * (1 - eio(ramp(t, b, b + 0.35)))); return null; }
 function panic(p, t) { const i = p.seed || 0; p.arms[0].rotation.set(-0.4 + Math.sin(t * 7 + i) * 0.5, 0, -1.2 - Math.sin(t * 5 + i) * 0.3); p.arms[1].rotation.set(-0.4 + Math.sin(t * 6.3 + i) * 0.5, 0, 1.2 + Math.sin(t * 5.5 + i) * 0.3); p.legs[0].rotation.x = Math.max(0, Math.sin(t * 9 + i)) * 0.5; p.legs[1].rotation.x = Math.max(0, -Math.sin(t * 9 + i)) * 0.5; p.mouth.scale.y = 2.4 + Math.abs(Math.sin(t * 4 + i)); }
 function cheer(p, t) { const i = p.seed || 0; p.arms.forEach((a, k) => { a.rotation.x = -2.8 + Math.sin(t * 8 + i + k) * 0.25; a.rotation.z = (k ? 1 : -1) * 0.3; }); p.mouth.scale.y = 2.2; }
 const jumpTo = (a, b, u, hgt) => { const p = lerp3(a, b, eio(u)); p[1] += hgt * Math.sin(Math.PI * u); return p; };
 function pcarY(t) { return -0.22 * ramp(t, T.ruck + 2, T.ruck + 12); }
 function updatePeople(t, s) {
   ALL.forEach((p) => (p.g.visible = false));
-  for (const p of PEOPLE) { resetP(p); p.g.visible = true; const tj = T.ruck + p.tj, u = clamp((t - tj) / 0.65), top = [p.px + (p.seed % 3 - 1) * 0.15, p.ph + (p.ph < 2 ? pcarY(t) : 0), p.pz];
-    if (t < tj) { const wk = t < T.ruck; p.g.position.set(p.sx + (wk ? Math.sin(p.ry0) * 1.1 * (t - 5) : 0), 0, p.sz + (wk ? Math.cos(p.ry0) * 1.1 * (t - 5) : 0)); p.g.rotation.y = wk ? p.ry0 : Math.atan2(p.px - p.sx, p.pz - p.sz); if (wk) p.g.position.y += walkP(p, t); else panic(p, t); continue; }
-    const st = [p.sx, 0, p.sz]; const q = u < 1 ? jumpTo(st, top, u, 1.2 + p.ph * 0.4) : top; p.g.position.set(q[0], q[1], q[2]); p.g.rotation.y = Math.atan2(p.px - p.sx, p.pz - p.sz) + (u >= 1 ? 0.6 * Math.sin(t * 0.7 + p.seed) : 0);
-    if (u < 1) { p.arms.forEach((a, k) => { a.rotation.x = -2.6; a.rotation.z = (k ? 1 : -1) * 0.4; }); p.legs[0].rotation.x = -0.9; p.legs[1].rotation.x = 0.4; p.mouth.scale.y = 2.6; } else if (t > TF() + 1.2) cheer(p, t); else panic(p, t); }
-  for (const p of HANGERS) { resetP(p); p.g.visible = true; const tg = T.ruck + p.tj; if (t < tg) { p.g.position.set(p.lx + 0.7, 0, p.lz); p.g.rotation.y = -Math.PI / 2; if (t > T.ruck) panic(p, t); continue; }
+  for (const p of PEOPLE) { resetP(p); p.g.visible = true; const tj = arrive(p.sx, p.sz) - 0.3, D = 0.6 + p.ph * 0.07, u = clamp((t - tj) / D), top = [p.px + (p.seed % 3 - 1) * 0.15, p.ph + (p.ph < 2 ? pcarY(t) : 0), p.pz];
+    if (t < tj - 0.22) { const wk = t < T.ruck; p.g.position.set(p.sx + (wk ? Math.sin(p.ry0) * 1.1 * (t - 5) : 0), 0, p.sz + (wk ? Math.cos(p.ry0) * 1.1 * (t - 5) : 0)); p.g.rotation.y = wk ? p.ry0 : Math.atan2(p.px - p.sx, p.pz - p.sz); if (wk) p.g.position.y += walkP(p, t); else panic(p, t); continue; }
+    const st = [p.sx, 0, p.sz]; const q = t < tj ? st : u < 1 ? jumpTo(st, top, u, 1.0 + p.ph * 0.35) : top; p.g.position.set(q[0], q[1], q[2]); p.g.rotation.y = Math.atan2(p.px - p.sx, p.pz - p.sz) + (u >= 1 && t > tj + D + 0.35 ? 0.6 * Math.sin(t * 0.7 + p.seed) * ramp(t, tj + D + 0.35, tj + D + 1.2) : 0);
+    const jy = jumpAnim(p, t, tj, tj + D); if (jy !== null) p.g.position.y += jy; else if (t > TF() + 1.2) cheer(p, t); else panic(p, t); }
+  for (const p of HANGERS) { resetP(p); p.g.visible = true; const tg = arrive(p.lx, p.lz) - 0.6; if (t < tg) { p.g.position.set(p.lx + 0.7, 0, p.lz); p.g.rotation.y = -Math.PI / 2; if (t > T.ruck) panic(p, t); continue; }
     const lift = eio(ramp(t, tg, tg + 0.9)), hy = 1.7 + 2.2 * lift; p.g.position.set(p.lx + 0.45, hy - 1.42 - 0.25 * lift + 0.08 * Math.sin(t * 1.5 + p.seed), p.lz); p.g.rotation.order = "YXZ"; p.g.rotation.y = -Math.PI / 2; p.g.rotation.x = -0.25 * lift;
     p.arms.forEach((a, k) => { a.rotation.x = -2.9 + 0.3 * lift; a.rotation.z = (k ? -1 : 1) * 0.25; }); p.legs[0].rotation.x = -1.2 * lift + Math.sin(t * 3 + p.seed) * 0.3; p.legs[1].rotation.x = -1.0 * lift - Math.sin(t * 3 + p.seed) * 0.3; p.mouth.scale.y = 2.4; }
   // Kumpel: läuft neben dir, springt aufs rote Auto, ruft „rauf auf die Bank!“
-  { const p = KUMPEL; resetP(p); p.g.visible = true; const tj = T.ruck + 0.35, a = [7.3, 0, lerp(13.0, 11.6, ramp(t, 5.3, T.ruck))], b = [HCK.position.x, CROOF + pcarY(t), HCK.position.z], u = clamp((t - tj) / 0.6);
-    if (t < tj) { p.g.position.set(...a); p.g.rotation.y = Math.PI; if (t < T.ruck) p.g.position.y += walkP(p, t); else panic(p, t); }
-    else { const q = u < 1 ? jumpTo(a, b, u, 1.6) : b; p.g.position.set(...q); const m = meAt(t); p.g.rotation.y = Math.atan2(m[0] - q[0], m[2] - q[2]); if (u < 1) p.arms.forEach((ar) => (ar.rotation.x = -2.6)); else { panic(p, t); if (t > T.x1 - 0.2 && t < T.s3 + 0.3) { p.arms[1].rotation.set(-2.2 + 0.4 * Math.sin(t * 9), 0, 0.5); p.arms[0].rotation.set(-1.2, 0, -0.5); } if (t > TF() + 1.2) cheer(p, t); }
+  { const p = KUMPEL; resetP(p); p.g.visible = true; const tj = arrive(7.3, 11.6) - 0.4, a = [7.3, 0, lerp(13.0, 11.6, ramp(t, 5.3, T.ruck))], b = [HCK.position.x, CROOF + pcarY(t), HCK.position.z], u = clamp((t - tj) / 0.6);
+    if (t < tj) { p.g.position.set(...a); p.g.rotation.y = Math.PI; if (t < T.ruck) p.g.position.y += walkP(p, t); else { const jy = jumpAnim(p, t, tj, tj + 0.6); if (jy !== null) p.g.position.y += jy; else panic(p, t); } }
+    else { const q = u < 1 ? jumpTo(a, b, u, 1.6) : b; p.g.position.set(...q); const m = meAt(t); p.g.rotation.y = u < 1 ? Math.atan2(b[0] - a[0], b[2] - a[2]) : Math.atan2(m[0] - q[0], m[2] - q[2]); const kj = jumpAnim(p, t, tj, tj + 0.6); if (kj !== null) p.g.position.y += kj; else { panic(p, t); if (t > T.x1 - 0.2 && t < T.s3 + 0.3) { p.arms[1].rotation.set(-2.2 + 0.4 * Math.sin(t * 9), 0, 0.5); p.arms[0].rotation.set(-1.2, 0, -0.5); } if (t > TF() + 1.2) cheer(p, t); }
       p.mouth.scale.y = t > T.x1 && t < T.s3 ? talkM(t, T.x1, T.s3, 3.4) * 1.3 : p.mouth.scale.y; } }
   // Günther
   if (t > 22 && s.n !== "drone") { const p = THIEF, q = thiefPos(t); resetP(p); p.g.visible = true; p.g.position.set(q[0], q[1], q[2]); const m = meAt(t); p.g.rotation.order = "YXZ"; p.g.rotation.y = Math.atan2(m[0] - q[0], m[2] - q[2]); CANE.visible = true;
@@ -176,7 +186,8 @@ function updatePeople(t, s) {
   { const d = t - HIT2(), on = THIEF.g.visible && d > 0.15 && d < 3.2; STARS.forEach((st, k) => { st.visible = on; if (!on) return; const h = headPos(THIEF), a = t * 7 + k * Math.PI * 2 / STARS.length; st.position.set(h.x + Math.cos(a) * 0.3, h.y + 0.32 + 0.04 * Math.sin(a * 2), h.z + Math.sin(a) * 0.3); st.rotation.set(t * 5, t * 3 + k, 0); st.scale.setScalar(0.07 * (1 - ramp(d, 2.8, 3.2))); }); }
   // Du (Außensicht)
   const M = MEFULL; resetP(M); M.g.visible = !isPov(s) && s.n !== "news" && s.n !== "gclose" && s.n !== "spree" && (s.n !== "drone" || t > 4.0); if (!M.g.visible) return; const m = meAt(t); M.g.rotation.order = "YXZ";
-  if (t < GRIP()) { M.g.position.set(m[0], m[1] - E - 0.05, m[2]); M.g.rotation.y = t < 18.3 ? Math.PI + 0.3 : t < RAM() ? Math.PI : Math.PI - 0.2; if (t > T.ruck) panic(M, t); if (s.n === "feet") { M.legs[0].rotation.x = 0.25 * Math.sin(t * 14); M.legs[1].rotation.x = -0.25 * Math.sin(t * 14); M.g.position.y += Math.abs(Math.sin(t * 14)) * 0.05; } return; }
+  if (t < GRIP()) { M.g.position.set(m[0], m[1] - E - 0.05, m[2]); const h0 = meAt(t - 0.12), h1 = meAt(t + 0.12), dx = h1[0] - h0[0], dz = h1[2] - h0[2]; M.g.rotation.y = Math.hypot(dx, dz) > 0.08 ? Math.atan2(dx, dz) : t < 18.3 ? Math.PI + 0.3 : Math.PI;
+    let jy = null; for (const [a, b] of JUMPS()) { const r = jumpAnim(M, t, a, b); if (r !== null) { jy = r; break; } } if (jy !== null) M.g.position.y += jy; else if (t > T.ruck) panic(M, t); else if (t > 5.3) M.g.position.y += walkP(M, t); if (s.n === "feet") { M.legs[0].rotation.x = 0.25 * Math.sin(t * 14); M.legs[1].rotation.x = -0.25 * Math.sin(t * 14); M.g.position.y += Math.abs(Math.sin(t * 14)) * 0.05; } return; }
   // an der Weltzeituhr
   M.g.rotation.y = Math.PI / 2; M.g.position.set(GEYE[0] + 0.05, GEYE[1] - 1.75, GEYE[2]); M.g.rotation.x = 0.22;
   M.arms.forEach((a, k) => { a.rotation.x = -2.8; a.rotation.z = (k ? -1 : 1) * 0.35; }); M.legs[0].rotation.x = Math.sin(t * 2.4) * 0.35 - 0.3; M.legs[1].rotation.x = -Math.sin(t * 2.4) * 0.35 - 0.1; M.head.rotation.x = t > T.s15 ? -0.2 : 0.3; M.mouth.scale.y = t > T.gerettet ? 1.2 : 2.6;
@@ -228,8 +239,8 @@ function hands(t, s) { HAND.forEach((h) => (h.g.visible = false)); HPHONE.visibl
 let ready = false, pending = 0;
 let HOOKF = 0, HOOKW = 0;
 const HOOKC = [0.7, 1.35, 2.05];
-function hookMap(t) { if (t >= T.s1) return null; if (t < 0.7) return lerp(7.55, 8.25, t / 0.7); if (t < 1.35) return lerp(RAM() - 0.15, RAM() + 0.5, (t - 0.7) / 0.65); if (t < 2.05) return lerp(LANDG() - 0.75, LANDG() + 0.2, (t - 1.35) / 0.7); return lerp(43.3, 44.8, (t - 2.05) / (T.s1 - 2.05)); }
-const HOOKS = () => [[0, "lowcam", T.s2, 8.9], [0.7, "pov", 0, 0], [1.35, "splash", T.s9, 33.5], [2.05, "grip", T.s13, TF() + 0.5]];
+function hookMap(t) { if (t >= T.s1) return null; if (t < 0.7) return lerp(7.15, 7.8, t / 0.7); if (t < 1.35) return lerp(RAM() - 0.15, RAM() + 0.5, (t - 0.7) / 0.65); if (t < 2.05) return lerp(LANDG() - 0.75, LANDG() + 0.2, (t - 1.35) / 0.7); return lerp(43.3, 44.8, (t - 2.05) / (T.s1 - 2.05)); }
+const HOOKS = () => [[0, "erupt", 6.83, 7.9], [0.7, "pov", 0, 0], [1.35, "splash", T.s9, 33.5], [2.05, "grip", T.s13, TF() + 0.5]];
 function renderAt(t) { for (const h of [T.ramm, T.ramm + 0.32]) if (t > h && t < h + 0.09) t = h + 0.001; const hm = hookMap(t); if (hm != null) { HOOKF = 1; HOOKW = Math.max(0, 1 - Math.min(...HOOKC.map((c) => Math.abs(t - c))) / 0.09) * 0.8; const H_ = HOOKS().filter((h) => t >= h[0]).pop(); renderCore(hm, H_[1] === "pov" ? { n: "pov", a: 0, b: 0 } : { n: H_[1], a: H_[2], b: H_[3] }); HOOKF = 0; return; } renderCore(t); }
 function renderCore(t, sOver) {
   TNOW = t; BOIL = Math.floor(t * 12); SID = 0; BLACK = 0; WHITE = 0; RED = 0;
