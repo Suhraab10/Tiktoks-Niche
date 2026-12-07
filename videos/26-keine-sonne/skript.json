@@ -1,0 +1,138 @@
+[
+ {
+  "who": "H",
+  "voice": "TX3LPaxmHKxFdv7VOQHJ",
+  "text": "Was passiert, wenn die Sonne nie wieder aufgeht?",
+  "tts": "[curious] Was passiert, wenn die Sonne nie wieder aufgeht?",
+  "pause_after": 0.2,
+  "stability": 0.5,
+  "tempo": 1.25
+ },
+ {
+  "who": "H",
+  "voice": "TX3LPaxmHKxFdv7VOQHJ",
+  "text": "Montag, sechs Uhr früh. Der Wecker klingelt. Aber draußen bleibt es stockdunkel.",
+  "tts": "[calm] Montag, sechs Uhr früh. Der Wecker klingelt. Aber draußen bleibt es stockdunkel.",
+  "pause_after": 0.1,
+  "stability": 0.5,
+  "tempo": 1.25
+ },
+ {
+  "who": "H",
+  "voice": "TX3LPaxmHKxFdv7VOQHJ",
+  "text": "Acht Uhr. Zehn Uhr. Zwölf Uhr. Immer noch Nacht.",
+  "tts": "[mysterious] Acht Uhr. Zehn Uhr. Zwölf Uhr. Immer noch Nacht.",
+  "pause_after": 0.1,
+  "stability": 0.5,
+  "tempo": 1.25
+ },
+ {
+  "who": "X",
+  "voice": "N2lVS1w4EtoT3dr4eOWO",
+  "text": "Digga, wo ist die Sonne hin?!",
+  "tts": "[shouting] Digga, wo ist die Sonne hin?!",
+  "pause_after": 0.05,
+  "stability": 0.5,
+  "tempo": 1.12
+ },
+ {
+  "who": "N",
+  "voice": "EXAVITQu4vr4xnSDxMaL",
+  "text": "Eilmeldung! Die Sonne ist heute nicht aufgegangen. Bitte bleiben Sie ruhig!",
+  "tts": "[serious] Eilmeldung! Die Sonne ist heute nicht aufgegangen. Bitte bleiben Sie ruhig!",
+  "pause_after": 0.15,
+  "stability": 0.5,
+  "tempo": 1.12,
+  "af": "highpass=f=350,lowpass=f=3200,volume=1.6"
+ },
+ {
+  "who": "H",
+  "voice": "TX3LPaxmHKxFdv7VOQHJ",
+  "text": "Niemand bleibt ruhig. Alle stürmen die Läden. Kerzen, Batterien, Konserven – alles weg!",
+  "tts": "[excited] Niemand bleibt ruhig. Alle stürmen die Läden. Kerzen, Batterien, Konserven – alles weg!",
+  "pause_after": 0.1,
+  "stability": 0.5,
+  "tempo": 1.25
+ },
+ {
+  "who": "H",
+  "voice": "TX3LPaxmHKxFdv7VOQHJ",
+  "text": "Tag drei. Minus fünfzehn Grad. Alles fängt an zu frieren.",
+  "tts": "[dramatic] Tag drei. Minus fünfzehn Grad. Alles fängt an zu frieren.",
+  "pause_after": 0.1,
+  "stability": 0.5,
+  "tempo": 1.25
+ },
+ {
+  "who": "H",
+  "voice": "TX3LPaxmHKxFdv7VOQHJ",
+  "text": "Ihr wärmt euch am letzten Generator. Dann schnappt ihn sich Günther!",
+  "tts": "[excited] Ihr wärmt euch am letzten Generator. Dann schnappt ihn sich Günther!",
+  "pause_after": 0.1,
+  "stability": 0.5,
+  "tempo": 1.25
+ },
+ {
+  "who": "D",
+  "voice": "pqHfZKP75CvOlQylNhV4",
+  "text": "DU schon wieder?! Der Strom gehört jetzt mir, Digga!",
+  "tts": "[shouting] [furious] DU schon wieder?! Der Strom gehört jetzt mir, Digga!",
+  "pause_after": 0.05,
+  "stability": 0.3,
+  "tempo": 1.12
+ },
+ {
+  "who": "H",
+  "voice": "TX3LPaxmHKxFdv7VOQHJ",
+  "text": "Du ziehst am Kabel – und Günther rutscht übers Eis. Direkt in einen Schneeberg!",
+  "tts": "[excited] Du ziehst am Kabel – und Günther rutscht übers Eis. Direkt in einen Schneeberg!",
+  "pause_after": 0.1,
+  "stability": 0.5,
+  "tempo": 1.25
+ },
+ {
+  "who": "H",
+  "voice": "TX3LPaxmHKxFdv7VOQHJ",
+  "text": "Zwei Wochen später. Minus vierzig Grad. Die Spree ist komplett zugefroren.",
+  "tts": "[dramatic] Zwei Wochen später. Minus vierzig Grad. Die Spree ist komplett zugefroren.",
+  "pause_after": 0.1,
+  "stability": 0.5,
+  "tempo": 1.2
+ },
+ {
+  "who": "H",
+  "voice": "TX3LPaxmHKxFdv7VOQHJ",
+  "text": "Zwei Monate später. Minus siebzig Grad. Dein Atem gefriert sofort.",
+  "tts": "[dramatic] Zwei Monate später. Minus siebzig Grad. Dein Atem gefriert sofort.",
+  "pause_after": 0.1,
+  "stability": 0.5,
+  "tempo": 1.2
+ },
+ {
+  "who": "H",
+  "voice": "TX3LPaxmHKxFdv7VOQHJ",
+  "text": "Alle ziehen in die U-Bahn. Tief unter der Erde ist es noch warm.",
+  "tts": "[calm] Alle ziehen in die U-Bahn. Tief unter der Erde ist es noch warm.",
+  "pause_after": 0.1,
+  "stability": 0.5,
+  "tempo": 1.25
+ },
+ {
+  "who": "H",
+  "voice": "TX3LPaxmHKxFdv7VOQHJ",
+  "text": "Und Günther? Steckt immer noch im Schneeberg. Als Eisblock.",
+  "tts": "[laughs] Und Günther? Steckt immer noch im Schneeberg. Als Eisblock.",
+  "pause_after": 0.3,
+  "stability": 0.5,
+  "tempo": 1.25
+ },
+ {
+  "who": "H",
+  "voice": "TX3LPaxmHKxFdv7VOQHJ",
+  "text": "Mach das Plus weg und abonnier – sonst verpasst du das nächste Chaos!",
+  "tts": "[excited] Mach das Plus weg und abonnier – sonst verpasst du das nächste Chaos!",
+  "pause_after": 0.1,
+  "stability": 0.5,
+  "tempo": 1.25
+ }
+]
