@@ -121,3 +121,16 @@ const PHL = new THREE.PointLight("#c8d8ff", 0, 2.5, 1.5); SC.add(PHL);
 const TRAILS = ROADV.map((v) => { const g = new THREE.Group(); CITY.add(g); const dirF = v.v > 0 ? 1 : -1; for (const sx of [-0.55, 0.55]) { BOX(0.12, 0.08, 1, new THREE.MeshBasicMaterial({ color: dirF > 0 ? "#ff3a2a" : "#fff2c8", toneMapped: false, transparent: true, opacity: 0.9 }), sx, 0.72, 0, g).castShadow = false; } return g; });
 // Am Ende: alle Standard-Materialien bekommen den Schnee-Patch
 SC.traverse((o) => { if (!o.material) return; (Array.isArray(o.material) ? o.material : [o.material]).forEach(snowPatch); });
+// ---------- Mond (verblasst), Blätter, Fische unter dem Eis ----------
+const MOONP = V3(1100, 1300, -2600);
+const MOON = new THREE.Sprite(new THREE.SpriteMaterial({ map: ctex(256, 256, (c) => { const g = c.createRadialGradient(128, 128, 60, 128, 128, 128); g.addColorStop(0, "rgba(255,250,230,0.5)"); g.addColorStop(1, "rgba(255,250,230,0)"); c.fillStyle = g; c.fillRect(0, 0, 256, 256); c.fillStyle = "#f4f0dc"; c.beginPath(); c.arc(128, 128, 62, 0, 7); c.fill(); c.fillStyle = "#d8d2bc"; for (const [x, y, r] of [[105, 110, 14], [150, 140, 10], [130, 160, 8], [118, 95, 6], [160, 105, 9]]) { c.beginPath(); c.arc(x, y, r, 0, 7); c.fill(); } }), transparent: true, depthWrite: false, fog: false, toneMapped: false }));
+MOON.position.copy(MOONP); MOON.scale.setScalar(520); SC.add(MOON);
+const LEAFM = MATS("#4f9a4a");
+const UWL = new THREE.PointLight("#5ad0ff", 0, 14, 1.4); SC.add(UWL);
+WATERM.side = THREE.DoubleSide;
+const FISH = []; for (let k = 0; k < 12; k++) { const g = new THREE.Group(), m = MATS(["#9aa6b4", "#c8a050", "#7a8a6a", "#d8783a"][k % 4], { roughness: 0.35, metalness: 0.3 }); PM(PG.sph, m, 0.09, 0.13, 0.3, 0, 0, 0, g); PM(PG.sph, MATS("#101010"), 0.022, 0.022, 0.022, 0.07, 0.04, 0.2, g); PM(PG.sph, MATS("#101010"), 0.022, 0.022, 0.022, -0.07, 0.04, 0.2, g);
+  const tail = new THREE.Group(); tail.position.z = -0.28; g.add(tail); const tm = new THREE.Mesh(new THREE.ConeGeometry(0.12, 0.2, 4), m); tm.rotation.x = -Math.PI / 2; tm.position.z = -0.08; tm.scale.x = 0.3; tail.add(tm); g.scale.setScalar(1.4); SC.add(g); FISH.push({ g, tail }); }
+for (let k = 0; k < 26; k++) { const r = new THREE.Mesh(PG.sph, MATS(["#4a4a52", "#5a5448", "#3a3a40"][k % 3])); r.scale.set(0.3 + rnd(k, 711) * 0.6, 0.2 + rnd(k, 712) * 0.3, 0.3 + rnd(k, 713) * 0.6); r.position.set(50 + rnd(k, 714) * 20, -4.9, -14 + rnd(k, 715) * 34); CITY.add(r); }
+for (let k = 0; k < 18; k++) { const w = new THREE.Mesh(new THREE.ConeGeometry(0.08, 1.2 + rnd(k, 721), 4), MATS("#2a5a3a")); w.position.set(51 + rnd(k, 722) * 18, -4.3, -10 + rnd(k, 723) * 30); w.rotation.z = (rnd(k, 724) - 0.5) * 0.4; CITY.add(w); }
+CITY.children.forEach((g) => { if (g.isGroup && Math.abs(g.position.x - 23.2) < 0.01 && Math.abs(g.position.z + 6) < 0.01) g.children.forEach((m, i) => { if (i > 0 && m.isMesh) { m.material = LEAFM; m.userData.nosnow = 1; } }); });
+const PLL = new THREE.PointLight("#ffe6b0", 0, 16, 1.2); PLL.position.set(20.5, 4.5, -3.5); SC.add(PLL);

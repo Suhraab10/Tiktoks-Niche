@@ -959,6 +959,19 @@ const PHL = new THREE.PointLight("#c8d8ff", 0, 2.5, 1.5); SC.add(PHL);
 const TRAILS = ROADV.map((v) => { const g = new THREE.Group(); CITY.add(g); const dirF = v.v > 0 ? 1 : -1; for (const sx of [-0.55, 0.55]) { BOX(0.12, 0.08, 1, new THREE.MeshBasicMaterial({ color: dirF > 0 ? "#ff3a2a" : "#fff2c8", toneMapped: false, transparent: true, opacity: 0.9 }), sx, 0.72, 0, g).castShadow = false; } return g; });
 // Am Ende: alle Standard-Materialien bekommen den Schnee-Patch
 SC.traverse((o) => { if (!o.material) return; (Array.isArray(o.material) ? o.material : [o.material]).forEach(snowPatch); });
+// ---------- Mond (verblasst), Blätter, Fische unter dem Eis ----------
+const MOONP = V3(1100, 1300, -2600);
+const MOON = new THREE.Sprite(new THREE.SpriteMaterial({ map: ctex(256, 256, (c) => { const g = c.createRadialGradient(128, 128, 60, 128, 128, 128); g.addColorStop(0, "rgba(255,250,230,0.5)"); g.addColorStop(1, "rgba(255,250,230,0)"); c.fillStyle = g; c.fillRect(0, 0, 256, 256); c.fillStyle = "#f4f0dc"; c.beginPath(); c.arc(128, 128, 62, 0, 7); c.fill(); c.fillStyle = "#d8d2bc"; for (const [x, y, r] of [[105, 110, 14], [150, 140, 10], [130, 160, 8], [118, 95, 6], [160, 105, 9]]) { c.beginPath(); c.arc(x, y, r, 0, 7); c.fill(); } }), transparent: true, depthWrite: false, fog: false, toneMapped: false }));
+MOON.position.copy(MOONP); MOON.scale.setScalar(520); SC.add(MOON);
+const LEAFM = MATS("#4f9a4a");
+const UWL = new THREE.PointLight("#5ad0ff", 0, 14, 1.4); SC.add(UWL);
+WATERM.side = THREE.DoubleSide;
+const FISH = []; for (let k = 0; k < 12; k++) { const g = new THREE.Group(), m = MATS(["#9aa6b4", "#c8a050", "#7a8a6a", "#d8783a"][k % 4], { roughness: 0.35, metalness: 0.3 }); PM(PG.sph, m, 0.09, 0.13, 0.3, 0, 0, 0, g); PM(PG.sph, MATS("#101010"), 0.022, 0.022, 0.022, 0.07, 0.04, 0.2, g); PM(PG.sph, MATS("#101010"), 0.022, 0.022, 0.022, -0.07, 0.04, 0.2, g);
+  const tail = new THREE.Group(); tail.position.z = -0.28; g.add(tail); const tm = new THREE.Mesh(new THREE.ConeGeometry(0.12, 0.2, 4), m); tm.rotation.x = -Math.PI / 2; tm.position.z = -0.08; tm.scale.x = 0.3; tail.add(tm); g.scale.setScalar(1.4); SC.add(g); FISH.push({ g, tail }); }
+for (let k = 0; k < 26; k++) { const r = new THREE.Mesh(PG.sph, MATS(["#4a4a52", "#5a5448", "#3a3a40"][k % 3])); r.scale.set(0.3 + rnd(k, 711) * 0.6, 0.2 + rnd(k, 712) * 0.3, 0.3 + rnd(k, 713) * 0.6); r.position.set(50 + rnd(k, 714) * 20, -4.9, -14 + rnd(k, 715) * 34); CITY.add(r); }
+for (let k = 0; k < 18; k++) { const w = new THREE.Mesh(new THREE.ConeGeometry(0.08, 1.2 + rnd(k, 721), 4), MATS("#2a5a3a")); w.position.set(51 + rnd(k, 722) * 18, -4.3, -10 + rnd(k, 723) * 30); w.rotation.z = (rnd(k, 724) - 0.5) * 0.4; CITY.add(w); }
+CITY.children.forEach((g) => { if (g.isGroup && Math.abs(g.position.x - 23.2) < 0.01 && Math.abs(g.position.z + 6) < 0.01) g.children.forEach((m, i) => { if (i > 0 && m.isMesh) { m.material = LEAFM; m.userData.nosnow = 1; } }); });
+const PLL = new THREE.PointLight("#ffe6b0", 0, 16, 1.2); PLL.position.set(20.5, 4.5, -3.5); SC.add(PLL);
 // ===== Video 22: 2D-Nachbearbeitung (Tilt-Shift, Bloom, Grading) + HUD =====
 const blurC = document.createElement("canvas"); blurC.width = W; blurC.height = H; const bctx = blurC.getContext("2d");
 const bloomC = document.createElement("canvas"); bloomC.width = W / 4; bloomC.height = H / 4; const blctx = bloomC.getContext("2d");
@@ -991,8 +1004,14 @@ function hud(t, s) {
   let tj = 0; for (const [x] of ZR()) if (t > x) tj = x;
   hudBox("OHNE SONNE SEIT", clockStr(h), zr ? "#ffd21a" : "#9fd8ff", a * (zr ? 1.06 : 1) * pop(t, tj));
   if (zr) { screen(); ctx.save(); ctx.globalAlpha = 0.85 + 0.15 * Math.sin(t * 14); ctx.shadowColor = "#000"; ctx.shadowBlur = 10; text("⏩ ZEITRAFFER ⏩", 540, 368, 38, { font: "Nunito", weight: "900", fill: "#ffffff" }); ctx.restore(); }
-  sideHud(t, s.n === "platform" ? "U-BAHN ALEX" : "BERLIN", "TEMPERATUR", UNDER(s) ? "+12 °C" : fmtC(tc), UNDER(s) ? "#ffb36a" : tc > 0 ? "#ffffff" : tc > -20 ? "#9fd8ff" : "#5ab4ff", "SONNENAUFGANG", "AUSGEFALLEN", t0);
+  factCard(t);
+  sideHud(t, UNDER(s) ? "U-BAHN ALEX" : WET(s) ? "UNTER DEM EIS" : "BERLIN", "TEMPERATUR", UNDER(s) ? "+10 °C" : WET(s) ? "+2 °C" : fmtC(tc), UNDER(s) || WET(s) ? "#ffb36a" : tc > 0 ? "#ffffff" : tc > -20 ? "#9fd8ff" : "#5ab4ff", "SONNENAUFGANG", "AUSGEFALLEN", t0);
 }
+// Fakten-Karten („Wusstest du?“)
+const FACTS = () => [[T.anstr - 1.6, T.x1 - 0.05, "🌙", "Der Mond leuchtet nicht selbst –", "er spiegelt nur Sonnenlicht."], [T.pflanz - 0.1, T.s5 - 0.05, "🌱", "Ohne Licht keine Photosynthese –", "Pflanzen verhungern."], [T.unter, T.s8 - 0.05, "🧊", "Eis isoliert: Darunter bleibt", "das Wasser flüssig."], [T.heizt - 0.3, T.jahr - 0.05, "🌋", "Erdwärme: Ein paar Meter tief", "ist es das ganze Jahr ca. 10 °C."], [T.luft - 0.1, T.s10 - 0.05, "❄️", "Stickstoff – der Hauptteil der Luft –", "gefriert bei −210 °C."]];
+function factCard(t) { for (const [a, b, ic, l1, l2] of FACTS()) { if (t < a || t > b) continue; const u = back(clamp((t - a) / 0.3)), o = 1 - ramp(t, b - 0.25, b); screen(); ctx.save(); ctx.globalAlpha = o; ctx.translate(540, 1470); ctx.scale(u, u);
+  rrect(-480, -95, 960, 190, 34, "#0c1420E6", { lw: 6, stroke: "#ffd21a" }); rrect(-480, -150, 360, 64, 22, "#ffd21a", { lw: 5, stroke: "#1a0f10" }); text("WUSSTEST DU?", -300, -117, 36, { font: "Nunito", weight: "900", fill: "#1a0f10" });
+  ctx.font = '72px "Noto Color Emoji"'; ctx.textAlign = "center"; ctx.textBaseline = "middle"; ctx.fillText(ic, -390, 8); text(l1, 50, -30, 42, { font: "Nunito", weight: "900", fill: "#ffffff" }); text(l2, 50, 34, 42, { font: "Nunito", weight: "900", fill: "#9fd8ff" }); ctx.restore(); } }
 // Nachrichten-Bauchbinde (generisch, kein echtes Sender-Logo)
 function newsLT(t) { screen(); const t0 = T.n1, a = clamp((t - t0) / 0.3), y = 860;
   ctx.save(); ctx.globalAlpha = a; ctx.textBaseline = "middle"; ctx.textAlign = "left";
@@ -1015,16 +1034,16 @@ const add3 = (a, b, k = 1) => [a[0] + b[0] * k, a[1] + b[1] * k, a[2] + b[2] * k
 const lerp3 = (a, b, u) => [lerp(a[0], b[0], u), lerp(a[1], b[1], u), lerp(a[2], b[2], u)];
 const pl = (K, x) => { if (x <= K[0][0]) return K[0][1]; for (let i = 1; i < K.length; i++) if (x <= K[i][0]) return lerp(K[i - 1][1], K[i][1], (x - K[i - 1][0]) / (K[i][0] - K[i - 1][0])); return K[K.length - 1][1]; };
 // ---------- Weltzeit: Stunden seit Montag 0 Uhr ----------
-const ZR = () => [[T.acht - 0.15, T.nacht + 0.3], [T.tag3 - 0.08, T.f15 + 0.25], [T.w2 - 0.08, T.v40 + 0.25], [T.m2 - 0.08, T.s70 + 0.25]];
+const ZR = () => [[T.acht - 0.15, T.nacht + 0.3], [T.tag3 - 0.08, T.f15 + 0.25], [T.w2 - 0.08, T.v40 + 0.25], [T.m2 - 0.08, T.s70 + 0.25], [T.jahr - 0.08, T.j73 + 0.25]];
 const inZR = (t) => ZR().some(([a, b]) => t > a && t < b);
-const HK = () => [[T.s1, 6.0], [T.s2, 6.35], [T.acht, 8], [T.zehn, 10], [T.zwoelf, 12], [T.nacht + 0.3, 13.6], [T.n1, 14.0], [T.s3, 14.4], [T.s4, 15.6], [T.tag3, 50], [T.f15, 60], [T.s5, 61], [T.s7, 62.4], [T.w2, 68], [T.v40, 400], [T.s8, 402], [T.m2, 410], [T.s70, 1440], [T.ende, 1441]];
+const HK = () => [[T.s1, 6.0], [T.s2, 6.35], [T.acht, 8], [T.zehn, 10], [T.zwoelf, 12], [T.nacht + 0.3, 13.6], [T.n1, 14.0], [T.s3, 14.4], [T.s4, 15.6], [T.tag3, 50], [T.f15, 60], [T.s5, 61], [T.s7, 62.4], [T.w2, 68], [T.v40, 400], [T.s8, 402], [T.m2, 410], [T.s70, 1440], [T.s9, 1442], [T.jahr, 1450], [T.j73, 8760], [T.ende, 8770]];
 let _HK = null; const HRS = (t) => pl(_HK || (_HK = HK()), t);
 const WS = (t) => t + 29 * ZR().reduce((s, [a, b]) => s + clamp(t - a, 0, b - a), 0);  // „Weltsekunden“ (Zeitraffer = 30×)
-const tempAt = (h) => pl([[0, 9], [6, 7], [13, 5], [16, 3], [30, -4], [60, -15], [100, -22], [400, -40], [1440, -70], [1e6, -70]], h);
+const tempAt = (h) => pl([[0, 9], [6, 7], [13, 5], [16, 3], [30, -4], [60, -15], [100, -18], [400, -25], [1440, -45], [8760, -73], [1e6, -73]], h);
 const snowAt = (h) => 0.85 * clamp((h - 22) / 28) + 0.15 * clamp((h - 60) / 300);
-const depthAt = (h) => pl([[60, 0], [62, 0.06], [400, 0.32], [1440, 0.56], [1e6, 0.56]], h);
+const depthAt = (h) => pl([[60, 0], [62, 0.06], [400, 0.32], [1440, 0.56], [8760, 0.85], [1e6, 0.85]], h);
 const iceAt = (h) => clamp((h - 45) / 200);
-const winAt = (h) => pl([[0, 1], [30, 1], [60, 0.32], [400, 0.1], [1440, 0.04], [1e6, 0.04]], h);
+const winAt = (h) => pl([[0, 1], [30, 1], [60, 0.32], [400, 0.1], [1440, 0.04], [8760, 0.0], [1e6, 0]], h);
 const fallAt = (h) => (h < 20 ? 0 : h < 26 ? (h - 20) / 6 : h < 420 ? 1 : h < 900 ? lerp(1, 0.25, (h - 420) / 480) : 0.25);
 // ---------- Orte ----------
 const MEB_P = [5.6, 9.6], SEATY = 0.49;
@@ -1033,10 +1052,10 @@ const G0P = [9.6, -2.2], GGRAB = [5.4, 1.75], G1 = [7.6, 4.0], ME2 = [3.0, 4.0],
 const GRAB = () => T.schnapp, YANK = () => T.kabel + 0.35, FALLG = () => YANK() + 0.12, SLIDE0 = () => YANK() + 0.45, HIT = () => T.sberg, POP = () => T.sberg + 0.4;
 const GENFLY = () => [YANK() + 0.05, YANK() + 0.6];
 // ---------- Szenen ----------
-const SCN = () => [[4.15, "drone"], [5.25, "alarm"], [T.s2, "dark"], [T.zwoelf - 0.08, "lapse1"], [T.x1, "lapse2"], [T.n1, "kumpel"], [T.s3, "news"], [T.kerzen - 0.12, "rush"], [T.s4, "spati"], [21.75, "freeze"], [T.s5, "frost"], [T.schnapp - 0.3, "camp"], [T.d1, "grab"], [T.s6, "gclose"], [T.rutsch - 0.1, "yank"], [T.sberg - 0.3, "slip"], [T.s7, "poof"], [T.spree - 0.55, "week"], [T.s8, "spree"], [T.atem - 0.75, "month"], [T.s9, "breath"], [T.tief, "ubahn"], [T.s10, "platform"], [T.s11, "eis"], [1e9, "end"]];
+const SCN = () => [[4.15, "drone"], [5.25, "alarm"], [T.s2, "dark"], [T.zwoelf - 0.08, "lapse1"], [T.mond - 0.08, "lapse2"], [T.x1, "sky"], [T.n1, "kumpel"], [T.s3, "news"], [T.kerzen - 0.12, "rush"], [T.s4, "spati"], [T.f15 + 0.55, "freeze"], [T.pflanz - 0.2, "frost"], [T.s5, "plant"], [T.schnapp - 0.3, "camp"], [T.d1, "grab"], [T.s6, "gclose"], [T.rutsch - 0.1, "yank"], [T.sberg - 0.3, "slip"], [T.s7, "poof"], [T.spree - 0.55, "week"], [T.fisch, "spree"], [T.decke - 0.25, "under"], [T.s8, "under2"], [T.atem - 0.75, "month"], [T.s9, "breath"], [T.tief, "ubahn"], [T.heizt - 0.4, "platform"], [T.jahr, "platform2"], [T.luft - 0.3, "year"], [T.s10, "airsnow"], [T.s11, "eis"], [1e9, "end"]];
 let _SCN = null; function sceneAt(t) { const S = _SCN || (_SCN = SCN()); for (let i = 0; i < S.length; i++) if (t < S[i][0]) return { n: S[i][1], a: i ? S[i - 1][0] : 0, b: S[i][0] }; }
 const CUTS = () => (_SCN || (_SCN = SCN())).slice(0, -1).map((s) => s[0]);
-const UNDER = (s) => s.n === "platform";
+const UNDER = (s) => s.n === "platform" || s.n === "platform2"; const WET = (s) => s.n === "under" || s.n === "under2";
 // ---------- Günther ----------
 function slidePath(u) { const a = [G1[0] + 0.3, 0, G1[1] + 0.1], b = [SB[0] - 0.4, 0, SB[1] - 0.2]; const p = lerp3(a, b, u); return p; }
 function thiefState(t) { // {p:[x,y,z], yaw, mode}
@@ -1086,6 +1105,14 @@ function camFor(s, t) {
     case "breath": { const h = headPos(MEFULL); return L(t, h.x - lerp(1.05, 0.9, u), h.y + 0.04, h.z + lerp(1.15, 0.95, u), h.x - 0.25, h.y - 0.05, h.z, 46); }
     case "ubahn": return L(t, lerp(7.0, 5.6, u), lerp(2.6, 2.3, u), lerp(27.4, 26.4, u), -3.8, 1.4, 23, 54);
     case "platform": return L(t, 4.6, -100 + lerp(1.8, 1.6, u), lerp(-34, -27, lu), 2.2, -100 + 0.9, -14, 58);
+    case "sky": return L(t, lerp(-2, -1.5, u), 1.2, lerp(16, 15, u), MOONP.x, MOONP.y, MOONP.z, lerp(56, 50, u));
+    case "sky2": return L(t, lerp(-4, -6, u), lerp(1.4, 2.2, u), lerp(6, 3, u), FTC[0], lerp(150, 200, u), FTC[1], 60);
+    case "plant": return L(t, lerp(14.6, 15.6, u), lerp(2.2, 2.6, u), lerp(2.6, 1.6, u), 23.2, lerp(3.2, 3.6, u), -6, 50);
+    case "under": return L(t, lerp(58.5, 59.5, u), -3.6, lerp(16, 12, lu), 60, -1.4, -2, 66);
+    case "under2": return L(t, 62.5, lerp(-3.2, -2.8, u), lerp(4, 2.5, lu), 59.5, -2.2, -6, 58);
+    case "platform2": return L(t, lerp(-1.8, -1.4, u), -100 + 1.4, lerp(-6, -10, lu), 4, -100 + 0.8, -18, 56);
+    case "year": { const a = lerp(0.6, 0.95, lu); return L(t, 2 + Math.cos(a) * 60, lerp(46, 40, u), Math.sin(a) * 60, -6, 20, -14, 60); }
+    case "airsnow": return L(t, lerp(-1, -0.5, u), lerp(1.4, 1.7, u), lerp(17, 16, u), -8, lerp(9, 14, u), -14, 62);
     case "eis": { const h = [SB[0], 2.72, SB[1]]; return L(t, h[0] - lerp(3.4, 1.55, u), lerp(2.6, 2.85, u), h[2] + lerp(2.6, 1.25, u), h[0], h[1], h[2], lerp(52, 46, u)); }
     case "end": { const w = eio(ramp(t, s.a, T.ende)), a = 2.4 + w * 0.5, R = lerp(2.2, 42, w * w), h = lerp(2.8, 36, w * w); return L(t, SB[0] + Math.cos(a) * R, h, SB[1] + Math.sin(a) * R, lerp(SB[0], -10, w), lerp(2.7, 30, w), lerp(SB[1], -20, w), lerp(48, 62, w)); }
   }
@@ -1096,11 +1123,11 @@ function setupCamera(t, s) { const [, x, y, z, yaw, pitch, fov, roll = 0] = camF
 // ---------- Licht ----------
 const MOONDIR = V3(0.35, 0.85, 0.42).normalize();
 function focusOf(t, s) { switch (s.n) { case "drone": return t < 3.6 ? V3(10, 0, 10) : V3(5.6, 0, 9.6); case "alarm": case "dark": case "kumpel": return V3(5.8, 0, 10); case "lapse1": return V3(8, 0, -4); case "lapse2": return V3(24, 0, 18); case "rush": case "spati": return V3(12, 0, 22); case "freeze": return V3(2, 0, -2); case "frost": return V3(FOUNT[0], 0, FOUNT[1]);
-  case "camp": case "grab": case "gclose": case "yank": return V3(4.5, 0, 3.5); case "slip": case "poof": case "eis": case "end": return V3(SB[0] - 2, 0, SB[1]); case "week": return V3(40, 0, 0); case "spree": return V3(60, 0, 10); case "month": return V3(2, 0, 10); case "breath": return V3(ME3[0], 0, ME3[1]); case "ubahn": return V3(0, 0, 23); case "news": return V3(0, -200, 0); case "platform": return V3(2, -100, -22); } return V3(0, 0, 0); }
+  case "camp": case "grab": case "gclose": case "yank": return V3(4.5, 0, 3.5); case "sky": case "airsnow": return V3(0, 0, 10); case "sky2": return V3(-8, 0, -4); case "plant": return V3(23, 0, -4); case "under": case "under2": return V3(60, -3, 6); case "platform2": return V3(1, -100, -12); case "year": return V3(0, 0, 0); case "slip": case "poof": case "eis": case "end": return V3(SB[0] - 2, 0, SB[1]); case "week": return V3(40, 0, 0); case "spree": return V3(60, 0, 10); case "month": return V3(2, 0, 10); case "breath": return V3(ME3[0], 0, ME3[1]); case "ubahn": return V3(0, 0, 23); case "news": return V3(0, -200, 0); case "platform": return V3(2, -100, -22); } return V3(0, 0, 0); }
 const _lp = V3();
 function lights(t, s) { const h = HRS(t), F = focusOf(t, s), und = UNDER(s);
   skyU.top.value.set("#02050e"); skyU.hor.value.set(h > 300 ? "#1a2240" : "#141c3a"); skyU.sunK.value = 0; skyU.dark.value = 0;
-  FOG.color.set(h > 300 ? "#1a2238" : "#0f1630"); FOG.near = h > 300 ? 34 : 45; FOG.far = h > 300 ? 300 : 420; SC.fog = FOG;
+  FOG.color.set(WET(s) ? "#0a2a3c" : h > 300 ? "#1a2238" : "#0f1630"); FOG.near = WET(s) ? 2 : h > 300 ? 34 : 45; FOG.far = WET(s) ? 26 : h > 300 ? 300 : 420; SC.fog = FOG;
   HEMI.color.set(und ? "#8a7a6a" : "#6a7cc8"); HEMI.groundColor.set(und ? "#3a2a1a" : "#20222e"); HEMI.intensity = und ? 0.55 : 0.34 + 0.12 * snowAt(h);
   SUNL.color.set("#a6b8ff"); SUNL.intensity = und ? 0 : 0.42 + 0.1 * snowAt(h); R3.toneMappingExposure = s.n === "news" ? 1.0 : 1.0;
   const r = s.n === "freeze" || s.n === "week" ? 60 : s.n === "month" || s.n === "lapse1" || s.n === "rush" ? 34 : 22; Object.assign(SUNL.shadow.camera, { left: -r, right: r, top: r, bottom: -r, near: 30, far: 160 }); SUNL.shadow.camera.updateProjectionMatrix();
@@ -1108,7 +1135,7 @@ function lights(t, s) { const h = HRS(t), F = focusOf(t, s), und = UNDER(s);
   const w = winAt(h); FACMS.forEach((m) => (m.emissiveIntensity = 0.95 * w)); BGM.forEach((m) => (m.emissiveIntensity = 0.95 * w)); SHOPMS.forEach((m) => (m.emissiveIntensity = h < 30 ? 0.8 : 0.08));
   const lampOn = h < 420 ? 1 : 0.55; LAMPS.forEach((l) => (l.material.emissiveIntensity = 2.4 * lampOn));
   const near = LAMPS.map((l) => [l, Math.hypot(l.position.x - F.x, l.position.z - F.z)]).sort((a, b) => a[1] - b[1]); LPOOL.forEach((L_, k) => { const l = near[k][0]; L_.position.set(l.position.x, 5.4, l.position.z); L_.intensity = und ? 0 : 12 * lampOn; });
-  const fire = h > 50 && !und ? 1 : 0; FIREL.intensity = fire * (15 + 5 * noise(t * 9, 41) + 3 * noise(t * 23, 42)); FIREL.position.set(FB[0], 1.5 + 0.1 * noise(t * 7, 43), FB[1]);
+  const fire = h > 50 && h < 5000 && !und ? 1 : 0; MOON.material.opacity = 1 - ramp(t, T.mond + 0.25, T.anstr - 1.0); MOON.visible = s.n === "sky"; LEAFM.color.set("#4f9a4a").lerp(_c1.set("#7a5a34"), clamp((t - T.pflanz - 0.3) / (T.sterben - T.pflanz - 0.2))); UWL.intensity = WET(s) ? 6 : 0; PLL.intensity = s.n === "plant" ? 4 : 0; UWL.position.set(CAM.position.x, -2, CAM.position.z); FIREL.intensity = fire * (15 + 5 * noise(t * 9, 41) + 3 * noise(t * 23, 42)); FIREL.position.set(FB[0], 1.5 + 0.1 * noise(t * 7, 43), FB[1]);
   const wl = h > 50 && h < 70 && t < T.rutsch + 0.15 ? (t > T.rutsch - 0.25 ? (Math.floor(t * 30) % 3 ? 1 : 0.2) : 1) : 0; WLIGHT.intensity = 9 * wl * (und ? 0 : 1); WLAMP.userData.face.material.color.set(wl > 0.5 ? "#fff6dc" : "#2a2a30"); WLAMP.userData.hd.getWorldPosition(_lp); WLIGHT.position.set(_lp.x + 0.5, _lp.y, _lp.z + 0.3);
   UBL.intensity = h > 300 && !und ? 14 : 0; UBL.position.set(UBP[0] + 1.2, 1.6, UBP[1]);
   PHL.intensity = (s.n === "alarm" || s.n === "dark") ? 2.2 : 0; PHL.position.copy(PHONE.position).add(V3(0, 0.05, 0)); if (s.n === "breath") { const hp = headPos(MEFULL); PHL.position.set(hp.x - 0.5, hp.y + 0.3, hp.z + 0.6); PHL.intensity = 3.5; PHL.distance = 4; } else PHL.distance = 2.5;
@@ -1118,10 +1145,10 @@ function lights(t, s) { const h = HRS(t), F = focusOf(t, s), und = UNDER(s);
   const ic = iceAt(h); WATERM.color.set("#2a5a7a").lerp(_c1.set("#cfe6f4"), ic); WATERM.roughness = lerp(0.12, 0.35, ic); WATERM.emissive.set("#3a5a80"); WATERM.emissiveIntensity = 0.6 * ic; WATERM.opacity = lerp(0.92, 1, ic); FOUNTW.material.color.set("#2a6a9a").lerp(_c1.set("#d8eef8"), ic); }
 const _c1 = new THREE.Color();
 // ---------- Schneefall, Dampf, Atem ----------
-function updFlakes(t, s) { const h = HRS(t), k = UNDER(s) || s.n === "news" ? 0 : fallAt(h); FLAKES.visible = k > 0.01; if (!FLAKES.visible) return; const c = CAM.position, n = Math.floor(NFL * k), lf = inZR(t) ? 4 : 1, B = 22, Hh = 14;
+function updFlakes(t, s) { const h = HRS(t); const k = UNDER(s) || WET(s) || s.n === "news" ? 0 : s.n === "airsnow" || s.n === "year" ? 1 : fallAt(h); FLAKES.visible = k > 0.01; if (!FLAKES.visible) return; const c = CAM.position, n = Math.floor(NFL * k), lf = inZR(t) ? 4 : 1, B = 22, Hh = 14;
   for (let i = 0; i < NFL; i++) { if (i >= n) { FLP[i * 3 + 1] = -9999; continue; } const sp = 1.1 + rnd(i, 501) * 0.8, ws = t * lf; let x = rnd(i, 502) * B * 2 + Math.sin(ws * 0.6 + i) * 0.4 + ws * 0.5, y = rnd(i, 503) * Hh - ws * sp, z = rnd(i, 504) * B * 2 + Math.cos(ws * 0.5 + i * 1.3) * 0.4;
     x = c.x - B + (((x - c.x + B) % (2 * B)) + 2 * B) % (2 * B); y = c.y - Hh / 2 + (((y - c.y + Hh / 2) % Hh) + Hh) % Hh; z = c.z - B + (((z - c.z + B) % (2 * B)) + 2 * B) % (2 * B); FLP[i * 3] = x; FLP[i * 3 + 1] = y; FLP[i * 3 + 2] = z; }
-  FLG.attributes.position.needsUpdate = true; FLM.size = s.n === "freeze" || s.n === "week" ? 0.22 : 0.075; FLM.opacity = h > 900 ? 0.6 : 0.9; }
+  FLG.attributes.position.needsUpdate = true; FLM.size = s.n === "freeze" || s.n === "week" || s.n === "year" ? 0.24 : s.n === "airsnow" ? 0.11 : 0.075; FLM.opacity = h > 900 ? 0.6 : 0.9; }
 let _pj = 0;
 function emit(t, E_) { const { p, t0, t1, rate, life, size, rise = 1.2, col = "#e8e4de", spread = 0.3, op = 0.75, key = 0, vel = [0, 0, 0] } = E_; const n0 = Math.max(0, Math.floor((t - life - t0) * rate)), n1 = Math.floor((Math.min(t, t1) - t0) * rate);
   for (let n = n0; n <= n1 && _pj < PUFFS.length; n++) { const ts = t0 + n / rate, d = t - ts; if (d < 0 || d > life) continue; const u = d / life, q = p(ts), s = PUFFS[_pj++]; s.visible = true; s.material.color.set(col); s.material.opacity = op * Math.sin(Math.PI * Math.min(1, u * 1.3 + 0.08));
@@ -1129,13 +1156,14 @@ function emit(t, E_) { const { p, t0, t1, rate, life, size, rise = 1.2, col = "#
 const mouthW = (p, fw = 0.2) => { const h = headPos(p), y = p.g.rotation.y; return [h.x + Math.sin(y) * fw, h.y - 0.09, h.z + Math.cos(y) * fw]; };
 function breathOf(t, p, key, per = 2.2, fwd = 0.5) { if (!p.g.visible) return; const y = p.g.rotation.y, q = mouthW(p); emit(t, { p: () => q, t0: 0, t1: 1e9, rate: 1 / per * 3, life: 0.9, size: 0.16, rise: 0.08, col: "#eef4ff", spread: 0.02, op: 0.5 * (0.5 + 0.5 * Math.sin(t * 2.8 + key)), key, vel: [Math.sin(y) * fwd, 0, Math.cos(y) * fwd] }); }
 function updPuffs(t, s) { _pj = 0; const h = HRS(t);
-  if (h > 20 && !UNDER(s) && s.n !== "news") { for (const [p, k] of [[MEFULL, 11], [KUMPEL, 12], [THIEF, 13], ...CROWD.slice(0, 4).map((c, i) => [c, 20 + i])]) if (p.g.visible && p.g.position.distanceTo(CAM.position) < 12 && s.n !== "breath") breathOf(t, p, k * 100); }
+  if (h > 20 && !UNDER(s) && !WET(s) && s.n !== "news") { for (const [p, k] of [[MEFULL, 11], [KUMPEL, 12], [THIEF, 13], ...CROWD.slice(0, 4).map((c, i) => [c, 20 + i])]) if (p.g.visible && p.g.position.distanceTo(CAM.position) < 12 && s.n !== "breath") breathOf(t, p, k * 100); }
   if (s.n === "breath") { const q = mouthW(MEFULL, 0.18), y = MEFULL.g.rotation.y; for (const [t0, k] of [[T.atem - 0.25, 0], [T.gefr + 0.25, 1]]) emit(t, { p: () => q, t0, t1: t0 + 0.4, rate: 14, life: 1.1, size: 0.13, rise: 0.05, col: "#f4f8ff", spread: 0.04, op: 0.75 * (k ? 1 - ramp(t, T.gefr + 0.4, T.gefr + 0.8) : 1), key: 3000 + k * 100, vel: [Math.sin(y) * 0.7, 0, Math.cos(y) * 0.7] }); }
   if (h > 50 && !UNDER(s) && s.n !== "news") emit(t, { p: () => [FB[0], 1.25, FB[1]], t0: 0, t1: 1e9, rate: 3, life: 2.4, size: 0.9, rise: 1.4, col: "#4a4650", spread: 0.15, op: 0.45, key: 900 });
   if (t > HIT() - 0.1 && t < HIT() + 2.5) emit(t, { p: () => [SB[0] - 0.8, 1.4, SB[1] - 0.3], t0: HIT(), t1: HIT() + 0.3, rate: 40, life: 1.6, size: 1.8, rise: 0.9, col: "#ffffff", spread: 1.9, op: 0.95, key: 1200 });
   if (t > POP() - 0.05 && t < POP() + 1.5) emit(t, { p: () => [SB[0], 2.5, SB[1]], t0: POP(), t1: POP() + 0.15, rate: 40, life: 0.9, size: 0.7, rise: 1.2, col: "#ffffff", spread: 0.5, op: 0.9, key: 1300 });
   if (t > SLIDE0() && t < HIT() + 0.2) { emit(t, { p: (ts) => { const st = thiefState(ts); return st ? [st.p[0], 0.15, st.p[2]] : [0, -50, 0]; }, t0: SLIDE0(), t1: HIT(), rate: 16, life: 0.7, size: 0.45, rise: 0.4, col: "#f4f8ff", spread: 0.25, op: 0.8, key: 1400 }); }
   if (t > GENFLY()[1] - 0.05 && t < GENFLY()[1] + 1.2) emit(t, { p: () => [ME2[0] + 1.3, 0.2, ME2[1] - 0.6], t0: GENFLY()[1], t1: GENFLY()[1] + 0.15, rate: 40, life: 0.9, size: 0.55, rise: 0.6, col: "#ffffff", spread: 0.35, op: 0.85, key: 1500 });
+  if (s.n === "plant") for (let k = 0; k < 6; k++) emit(t, { p: () => [23.2 + (rnd(k, 701) - 0.5) * 2.4, 4.4, -6 + (rnd(k, 702) - 0.5) * 2.4], t0: T.pflanz, t1: T.s5, rate: 2.2, life: 2.6, size: 0.12, rise: -1.4, col: "#8a6034", spread: 0.6, op: 0.95, key: 4000 + k * 100, vel: [0.4 * Math.sin(k), 0, 0.3] });
   for (; _pj < PUFFS.length; _pj++) PUFFS[_pj].visible = false;
   // Glitzernde Eiskristalle (gefrorener Atem)
   const on = s.n === "breath" && t > T.gefr; GLITS.forEach((g, k) => { g.visible = on; if (!on) return; const q = mouthW(MEFULL, 0.18), y = MEFULL.g.rotation.y, d = t - T.gefr - rnd(k, 511) * 0.35; if (d < 0) { g.visible = false; return; } const f = 0.25 + rnd(k, 512) * 0.5; g.position.set(q[0] + Math.sin(y) * f + (rnd(k, 513) - 0.5) * 0.2, q[1] + (rnd(k, 514) - 0.5) * 0.12 - d * 0.35, q[2] + Math.cos(y) * f + (rnd(k, 515) - 0.5) * 0.2); g.material.opacity = (0.6 + 0.4 * Math.sin(t * 20 + k)) * (1 - ramp(d, 1.2, 1.8)); g.scale.setScalar(0.025 + 0.02 * Math.abs(Math.sin(t * 9 + k))); }); }
@@ -1177,7 +1205,7 @@ function updatePeople(t, s) {
     if (h < 16 && t < T.s3) { const q = [7.3, 11.3]; place(p, q[0], 0, q[1], -2.6); if (s.n === "kumpel" || (t > T.x1 - 0.3 && t < T.n1)) { p.arms[0].rotation.set(-2.4 + 0.25 * Math.sin(t * 9), 0, -0.7); p.arms[1].rotation.set(-2.4 - 0.25 * Math.sin(t * 9), 0, 0.7); p.head.rotation.x = -0.45; p.g.rotation.y = 0.35 + 0.3 * Math.sin(t * 1.6); p.mouth.scale.y = talkM(t, T.x1, T.n1 - 0.1, 3.4) * 1.3; } else { p.head.rotation.x = -0.25 * ramp(t, T.aber, T.dunkel); p.arms[0].rotation.x = -0.15; if (inZR(t)) p.g.rotation.y = -2.6 + 1.2 * Math.sin(ws * 0.4); } }
     else if (sceneIn(s, "camp", "grab", "gclose", "yank", "slip")) { place(p, CAMP.ku[0], 0, CAMP.ku[1], faceTo(CAMP.ku, FB)); if (t < GRAB() + 0.2) { warmHands(p, t); shiver(p, t); } else { p.g.rotation.y = faceTo(CAMP.ku, G1); panic(p, t); if (t > HIT()) { p.arms.forEach((a, k) => { a.rotation.x = -2.8 + 0.2 * Math.sin(t * 9 + k); }); p.mouth.scale.y = 2.6; } } }
     else if (s.n === "ubahn") { const x = UBP[0] + 1.6 + 0.5 - 1.25 * (t - s.a + 0.6) + 2.6; if (x > UBP[0] - 0.6) { place(p, x, -0.12, UBP[1] - 1.2, -Math.PI / 2); p.g.position.y += walkP(p, t, 6, 0.4); } }
-    else if (s.n === "platform") { place(p, 3.0, -100, -22.3, -Math.PI / 2 - 0.5); p.g.position.y += sitP(p); p.arms[0].rotation.set(-0.7, 0, 0.3); p.arms[1].rotation.set(-1.9 + 0.3 * Math.sin(t * 3), 0, -0.2); p.mouth.scale.y = 1.6 + Math.abs(Math.sin(t * 5)) * 0.8; } }
+    else if (UNDER(s)) { place(p, 3.0, -100, -22.3, -Math.PI / 2 - 0.5); p.g.position.y += sitP(p); p.arms[0].rotation.set(-0.7, 0, 0.3); p.arms[1].rotation.set(-1.9 + 0.3 * Math.sin(t * 3), 0, -0.2); p.mouth.scale.y = 1.6 + Math.abs(Math.sin(t * 5)) * 0.8; } }
   // Günther
   { const p = THIEF, st = thiefState(t); resetP(p); CANE.visible = false; ICEB.visible = false;
     if (st && st.mode !== "hidden" && !UNDER(s) && s.n !== "news") { place(p, st.p[0], st.p[1], st.p[2], st.yaw); const m = st.mode;
@@ -1198,7 +1226,7 @@ function updatePeople(t, s) {
     else { const g = eout(ramp(t, T.kabel - 0.1, T.kabel + 0.15)), y2 = eout(ramp(t, yk - 0.1, yk + 0.12)) * (1 - 0.6 * ramp(t, yk + 0.4, yk + 1.2)); M.arms.forEach((a, k) => a.rotation.set(lerp(-0.4, -1.25, g) + 0.55 * y2, 0, (k ? -1 : 1) * 0.12)); M.g.rotation.x = -0.32 * y2; M.legs[0].rotation.x = 0.45 * y2; M.legs[1].rotation.x = -0.2 * y2; M.mouth.scale.y = 1.6 + 1.6 * y2; } }
   else if (s.n === "breath") { place(M, ME3[0], -0.08, ME3[1], -Math.PI / 2); M.arms.forEach((a, k) => a.rotation.set(-0.35, 0, (k ? -1 : 1) * 0.5)); shiver(M, t); M.mouth.scale.y = t > T.atem - 0.3 && t < T.gefr + 0.6 ? 2.6 : 1.2; M.head.rotation.x = -0.05; }
   else if (s.n === "ubahn") { const x = UBP[0] + 1.6 + 1.1 - 1.25 * (t - s.a + 0.6) + 1.2; if (x > UBP[0] - 0.6) { place(M, x, -0.12, UBP[1] + 1.1, -Math.PI / 2); M.g.position.y += walkP(M, t, 6, 0.4); } }
-  else if (s.n === "platform") { place(M, 3.4, -100, -24.0, -Math.PI / 2 + 0.6); M.g.position.y += sitP(M); M.arms.forEach((a, k) => a.rotation.set(-0.9, 0, (k ? -1 : 1) * 0.3)); M.head.rotation.y = -0.3; }
+  else if (UNDER(s)) { place(M, 3.4, -100, -24.0, -Math.PI / 2 + 0.6); M.g.position.y += sitP(M); M.arms.forEach((a, k) => a.rotation.set(-0.9, 0, (k ? -1 : 1) * 0.3)); M.head.rotation.y = -0.3; }
   // U-Bahnhof
   PLATP.forEach((p) => { resetP(p); p.g.position.y = sitP(p); p.arms.forEach((a, k) => a.rotation.set(-0.8 + 0.1 * Math.sin(t * 1.5 + p.k + k), 0, (k ? -1 : 1) * 0.25)); p.head.rotation.y = 0.3 * Math.sin(t * 0.7 + p.k); if (p.k % 3 === 0) p.mouth.scale.y = 1.4 + Math.abs(Math.sin(t * 6 + p.k)) * 0.9; });
 }
@@ -1215,6 +1243,7 @@ function updateWorld(t, s) { const h = HRS(t), ws = WS(t), zr = inZR(t);
   SOLD.visible = t > T.weg - 0.05 && h < 400; SOLD.scale.setScalar(t < T.weg + 0.25 ? back(clamp((t - T.weg + 0.05) / 0.3)) : 1); SOLD.rotation.z = t < T.weg + 0.6 ? 0.08 * Math.sin((t - T.weg) * 18) * (1 - ramp(t, T.weg, T.weg + 0.6)) : 0.04;
   // Handy (Wecker)
   PHONE.visible = (s.n === "alarm" || s.n === "dark" || s.n === "drone") && t < T.s2 + 0.2; if (PHONE.visible) { const a = handW(MEFULL, 0, -0.62), b = handW(MEFULL, 1, -0.62), hp = headPos(MEFULL); const p = [(a[0] + b[0]) / 2, (a[1] + b[1]) / 2 + 0.06, (a[2] + b[2]) / 2]; const vib = t > T.wecker - 0.2 && t < T.aber + 0.3 ? 0.012 : 0; PHONE.position.set(p[0] + noise(t * 60, 61) * vib, p[1], p[2] + noise(t * 60, 62) * vib); PHONE.lookAt(hp.x, hp.y, hp.z); PHONE.rotateZ(noise(t * 50, 63) * vib * 8); phoneDraw(0, Math.floor(t * 6) % 2); }
+  FISH.forEach((f, k) => { const a = t * (0.35 + 0.1 * (k % 3)) * (k % 2 ? 1 : -1) + k * 0.8, R = 2.2 + (k % 4) * 0.8, c = [59.5 + (k % 3) - 1, 7 - (k % 4) * 2.5]; f.g.position.set(c[0] + Math.cos(a) * R * 0.6, -2.4 - (k % 3) * 0.6 + 0.1 * Math.sin(t * 2 + k), c[1] + Math.sin(a) * R); f.g.rotation.y = Math.atan2(-Math.sin(a), Math.cos(a) * 0.6) * (k % 2 ? 1 : -1) + (k % 2 ? 0 : Math.PI); f.tail.rotation.y = 0.5 * Math.sin(t * 9 + k); f.g.visible = WET(s); });
   updPuffs(t, s); updFlakes(t, s);
   { const A = ANCHOR; resetP(A); A.arms.forEach((a, k) => { a.rotation.x = -0.75; a.rotation.z = (k ? -1 : 1) * 0.12; }); A.mouth.scale.y = talkM(t, T.n1 + 0.05, T.s3 - 0.15, 2.2); A.head.rotation.x = 0.05 * Math.sin(t * 2.2); A.head.rotation.y = 0.06 * Math.sin(t * 1.3); }
 }
@@ -1228,15 +1257,15 @@ function renderCore(t, sOver) {
   TNOW = t; BOIL = Math.floor(t * 12); SID = 0; BLACK = 0; WHITE = 0; RED = 0;
   const s = sOver || sceneAt(t); updatePeople(t, s); updateWorld(t, s); setupCamera(t, s); lights(t, s); updatePeople(t, s); updateWorld(t, s); HANDS.visible = false; CAM.updateMatrixWorld(true);
   if (s.n === "news") { const sv = SNOWU.uSnow.value; NCAM.position.set(-26, 22, 40); NCAM.lookAt(8, 6, 2); R3.setRenderTarget(NRT); R3.render(SC, NCAM); R3.setRenderTarget(null); SNOWU.uSnow.value = sv; }
-  const src = render3D(), warm = sceneIn(s, "camp", "grab", "gclose", "yank", "platform", "ubahn") ? 1 : 0;
-  composite(src, { tint: warm ? "rgba(255,190,130,0.16)" : "rgba(130,160,255,0.16)", vig: s.n === "eis" || s.n === "breath" ? 0.6 : 0.45, soft: 0.06, bloom: s.n === "news" ? 0.2 : 0.42, blur: 7, mid0: 0.22, mid1: 0.8, speed: inZR(t) ? 0.35 : 0 });
+  const src = render3D(), warm = sceneIn(s, "camp", "grab", "gclose", "yank", "platform", "platform2", "ubahn") ? 1 : 0;
+  composite(src, { tint: WET(s) ? "rgba(60,200,220,0.28)" : warm ? "rgba(255,190,130,0.16)" : "rgba(130,160,255,0.16)", vig: s.n === "eis" || s.n === "breath" ? 0.6 : 0.45, soft: 0.06, bloom: s.n === "news" ? 0.2 : 0.42, blur: 7, mid0: 0.22, mid1: 0.8, speed: inZR(t) ? 0.35 : 0 });
   screen();
   for (const [t0, k, d] of [[YANK(), 0.25, 0.15], [HIT(), 0.45, 0.25], [T.s1, 0.5, 0.2]]) if (t > t0 && t < t0 + d) WHITE = Math.max(WHITE, k * (1 - (t - t0) / d));
   if (!HOOKF) for (const c of CUTS()) if (Math.abs(t - c) < 0.07) BLACK = Math.max(BLACK, 0.5 * (1 - Math.abs(t - c) / 0.07));
   if (HOOKF) WHITE = Math.max(WHITE, HOOKW);
   if (WHITE > 0) { ctx.fillStyle = "#fff"; ctx.globalAlpha = WHITE; ctx.fillRect(0, 0, W, H); ctx.globalAlpha = 1; }
   // Frost-Rand bei großer Kälte
-  { const fr = UNDER(s) || s.n === "news" ? 0 : clamp((HRS(t) - 300) / 1100) * 0.55; if (fr > 0) { const g = ctx.createRadialGradient(W / 2, H / 2, 520, W / 2, H / 2, 1200); g.addColorStop(0, "rgba(210,235,255,0)"); g.addColorStop(1, `rgba(210,235,255,${fr})`); ctx.fillStyle = g; ctx.fillRect(0, 0, W, H); } }
+  { const fr = UNDER(s) || WET(s) || s.n === "news" ? 0 : clamp((HRS(t) - 300) / 1100) * 0.55; if (fr > 0) { const g = ctx.createRadialGradient(W / 2, H / 2, 520, W / 2, H / 2, 1200); g.addColorStop(0, "rgba(210,235,255,0)"); g.addColorStop(1, `rgba(210,235,255,${fr})`); ctx.fillStyle = g; ctx.fillRect(0, 0, W, H); } }
   if (BLACK > 0) { ctx.fillStyle = `rgba(0,0,0,${BLACK})`; ctx.fillRect(0, 0, W, H); }
   if (!HOOKF) hud(t, s);
   if (THIEF.g.visible || s.n === "poof") for (const [hh, w, c] of [[YANK(), "RUCK!", "#ffe11a"], [HIT(), "PLUMPS!", "#6ad0ff"]]) if (t > hh - 0.01 && t < hh + 0.55 && (w !== "PLUMPS!" || s.n === "poof")) comicBurst(t - hh, w, c, w === "PLUMPS!" ? { pos: V3(SB[0], 2.2, SB[1]) } : THIEF);
@@ -1244,7 +1273,7 @@ function renderCore(t, sOver) {
 }
 window.renderAt = renderAt; window.DBG = () => ({ p: CAM.position.toArray(), r: CAM.rotation.toArray(), fov: CAM.fov });
 window.addEventListener("hf-seek", (e) => { pending = e.detail.time; if (ready) renderAt(e.detail.time); });
-export const ready$ = (async () => { await document.fonts.load("900 40px Nunito"); await document.fonts.ready; R3.compile(SC, CAM); ready = true; renderAt(pending); })();
+export const ready$ = (async () => { await document.fonts.load("900 40px Nunito"); try { await document.fonts.load('40px "Noto Color Emoji"', "🌙🌱🧊🌋❄️💡"); } catch (e) {} await document.fonts.ready; R3.compile(SC, CAM); ready = true; renderAt(pending); })();
 // Comic-Treffer + Schwindel-Sterne
 const STARS = []; { const g = new THREE.OctahedronGeometry(1, 0); for (let k = 0; k < 5; k++) { const m = new THREE.Mesh(g, MATS("#ffd21a", { emissive: "#ffb400", emissiveIntensity: 0.9 })); m.visible = false; SC.add(m); STARS.push(m); } }
 function comicBurst(d, word, col, P) { const h = (P.pos ? P.pos.clone() : headPos(P)).project(CAM); if (h.z > 1) return; const x = clamp((h.x * 0.5 + 0.5) * W, 300, W - 300), y = clamp((-h.y * 0.5 + 0.5) * H, 420, 900) - 60, sc = (d < 0.12 ? back(d / 0.12) : 1) * (1 + 0.08 * d) * (word.length > 5 ? 0.8 : 1);

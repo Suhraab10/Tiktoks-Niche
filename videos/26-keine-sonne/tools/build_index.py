@@ -11,15 +11,15 @@ def loop(i, f, s, e, v, fi="0.4", fo="0.6"):
         x += d - 0.25; k += 1
     return out
 one = lambda i, f, s, v, d=3.0: (i, f, s, d, v, "")
-CUTS = [4.15, 5.25, T["s2"], T["zwoelf"] - 0.08, T["x1"], T["n1"], T["s3"], T["kerzen"] - 0.12, T["s4"], 21.75, T["s5"], T["schnapp"] - 0.3, T["d1"], T["s6"], T["rutsch"] - 0.1, T["sberg"] - 0.3, T["s7"], T["spree"] - 0.55, T["s8"], T["atem"] - 0.75, T["s9"], T["tief"], T["s10"], T["s11"]]
-ZR = [(T["acht"] - 0.15, T["nacht"] + 0.3), (T["tag3"] - 0.08, T["f15"] + 0.25), (T["w2"] - 0.08, T["v40"] + 0.25), (T["m2"] - 0.08, T["s70"] + 0.25)]
+CUTS = [4.15, 5.25, T["s2"], T["zwoelf"] - 0.08, T["mond"] - 0.08, T["x1"], T["n1"], T["s3"], T["kerzen"] - 0.12, T["s4"], T["f15"] + 0.55, T["pflanz"] - 0.2, T["s5"], T["schnapp"] - 0.3, T["d1"], T["s6"], T["rutsch"] - 0.1, T["sberg"] - 0.3, T["s7"], T["spree"] - 0.55, T["fisch"], T["decke"] - 0.25, T["s8"], T["atem"] - 0.75, T["s9"], T["tief"], T["heizt"] - 0.4, T["jahr"], T["luft"] - 0.3, T["s10"], T["s11"]]
+ZR = [(T["acht"] - 0.15, T["nacht"] + 0.3), (T["tag3"] - 0.08, T["f15"] + 0.25), (T["w2"] - 0.08, T["v40"] + 0.25), (T["m2"] - 0.08, T["s70"] + 0.25), (T["jahr"] - 0.08, T["j73"] + 0.25)]
 YANK = T["kabel"] + 0.35; HIT = T["sberg"]; POP = HIT + 0.4
 SFX = loop("tr", "traffic", T["s1"], T["acht"], 0.08, "0.6", "0.4") + loop("wd", "wind", T["s4"], E, 0.07, "1.0", "1.2") + loop("fi", "fire", T["s5"] - 0.2, T["s7"], 0.12, "0.4", "0.4") + [
   one("hk0", "wind", 0.0, 0.12, 0.8), one("hk1", "whoosh", 0.8, 0.1, 0.6), one("hk2", "slide", 0.85, 0.12, 0.8), one("hk3", "whoosh", 1.62, 0.1, 0.6), one("hk4", "boom", T["s1"] - 0.05, 0.14, 1.5),
   *[one(f"wk{k}", "beep", T["wecker"] - 0.15 + k * 0.28, 0.09, 0.2) for k in range(5)],
   *[one(f"zr{k}", "lapse", a, 0.14, min(3.0, b - a)) for k, (a, b) in enumerate(ZR)], *[one(f"tk{k}{j}", "tick", a + 0.05 + j * 0.16, 0.06, 0.12) for k, (a, b) in enumerate(ZR) for j in range(int((b - a - 0.1) / 0.16))],
   one("al", "alarm", T["eil"] - 0.05, 0.07, 2.5), one("rn", "runsnow", T["s3"], 0.12, 3.0), one("cr", "crate", T["kerzen"] - 0.1, 0.1, 1.5), one("cr2", "crate", T["kerzen"] + 0.8, 0.08, 1.5), one("sold", "punch", T["weg"] - 0.05, 0.12, 0.6),
-  one("fz", "creak", T["frieren"] - 0.4, 0.12, 2.0), one("gsn", "runsnow", T["s5"] + 0.3, 0.08, 1.5), one("gr", "swing", T["schnapp"] - 0.05, 0.12, 0.5), one("gru", "runsnow", T["schnapp"] + 0.3, 0.1, 0.8),
+  one("sp", "splash", T["fisch"] + 0.1, 0.1, 1.2), one("fz", "creak", T["pflanz"] - 0.4, 0.12, 2.0), one("gsn", "runsnow", T["s5"] + 0.3, 0.08, 1.5), one("gr", "swing", T["schnapp"] - 0.05, 0.12, 0.5), one("gru", "runsnow", T["schnapp"] + 0.3, 0.1, 0.8),
   one("yk", "punch", YANK - 0.02, 0.3, 0.6), one("yk2", "whoosh", YANK, 0.14, 0.6), one("gfly", "throw", YANK + 0.05, 0.1, 0.6), one("gland", "land", YANK + 0.58, 0.14, 0.8), one("fl", "fall", YANK + 0.15, 0.1, 1.0),
   one("sl", "slide", T["kabel"] + 0.85, 0.16, min(2.0, HIT - T["kabel"] - 0.8)), one("pl", "splat", HIT - 0.03, 0.26, 1.2), one("pl2", "crunch", HIT, 0.18, 1.2), one("pop", "blob", POP, 0.12, 0.8),
   one("ic", "crunch", T["spree"], 0.1, 1.5), one("ic2", "creak", T["spree"] + 0.5, 0.1, 2.0), one("br", "wind", T["atem"] - 0.3, 0.1, 1.2),

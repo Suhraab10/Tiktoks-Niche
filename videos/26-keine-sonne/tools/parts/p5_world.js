@@ -30,8 +30,14 @@ function hud(t, s) {
   let tj = 0; for (const [x] of ZR()) if (t > x) tj = x;
   hudBox("OHNE SONNE SEIT", clockStr(h), zr ? "#ffd21a" : "#9fd8ff", a * (zr ? 1.06 : 1) * pop(t, tj));
   if (zr) { screen(); ctx.save(); ctx.globalAlpha = 0.85 + 0.15 * Math.sin(t * 14); ctx.shadowColor = "#000"; ctx.shadowBlur = 10; text("⏩ ZEITRAFFER ⏩", 540, 368, 38, { font: "Nunito", weight: "900", fill: "#ffffff" }); ctx.restore(); }
-  sideHud(t, s.n === "platform" ? "U-BAHN ALEX" : "BERLIN", "TEMPERATUR", UNDER(s) ? "+12 °C" : fmtC(tc), UNDER(s) ? "#ffb36a" : tc > 0 ? "#ffffff" : tc > -20 ? "#9fd8ff" : "#5ab4ff", "SONNENAUFGANG", "AUSGEFALLEN", t0);
+  factCard(t);
+  sideHud(t, UNDER(s) ? "U-BAHN ALEX" : WET(s) ? "UNTER DEM EIS" : "BERLIN", "TEMPERATUR", UNDER(s) ? "+10 °C" : WET(s) ? "+2 °C" : fmtC(tc), UNDER(s) || WET(s) ? "#ffb36a" : tc > 0 ? "#ffffff" : tc > -20 ? "#9fd8ff" : "#5ab4ff", "SONNENAUFGANG", "AUSGEFALLEN", t0);
 }
+// Fakten-Karten („Wusstest du?“)
+const FACTS = () => [[T.anstr - 1.6, T.x1 - 0.05, "🌙", "Der Mond leuchtet nicht selbst –", "er spiegelt nur Sonnenlicht."], [T.pflanz - 0.1, T.s5 - 0.05, "🌱", "Ohne Licht keine Photosynthese –", "Pflanzen verhungern."], [T.unter, T.s8 - 0.05, "🧊", "Eis isoliert: Darunter bleibt", "das Wasser flüssig."], [T.heizt - 0.3, T.jahr - 0.05, "🌋", "Erdwärme: Ein paar Meter tief", "ist es das ganze Jahr ca. 10 °C."], [T.luft - 0.1, T.s10 - 0.05, "❄️", "Stickstoff – der Hauptteil der Luft –", "gefriert bei −210 °C."]];
+function factCard(t) { for (const [a, b, ic, l1, l2] of FACTS()) { if (t < a || t > b) continue; const u = back(clamp((t - a) / 0.3)), o = 1 - ramp(t, b - 0.25, b); screen(); ctx.save(); ctx.globalAlpha = o; ctx.translate(540, 1470); ctx.scale(u, u);
+  rrect(-480, -95, 960, 190, 34, "#0c1420E6", { lw: 6, stroke: "#ffd21a" }); rrect(-480, -150, 360, 64, 22, "#ffd21a", { lw: 5, stroke: "#1a0f10" }); text("WUSSTEST DU?", -300, -117, 36, { font: "Nunito", weight: "900", fill: "#1a0f10" });
+  ctx.font = '72px "Noto Color Emoji"'; ctx.textAlign = "center"; ctx.textBaseline = "middle"; ctx.fillText(ic, -390, 8); text(l1, 50, -30, 42, { font: "Nunito", weight: "900", fill: "#ffffff" }); text(l2, 50, 34, 42, { font: "Nunito", weight: "900", fill: "#9fd8ff" }); ctx.restore(); } }
 // Nachrichten-Bauchbinde (generisch, kein echtes Sender-Logo)
 function newsLT(t) { screen(); const t0 = T.n1, a = clamp((t - t0) / 0.3), y = 860;
   ctx.save(); ctx.globalAlpha = a; ctx.textBaseline = "middle"; ctx.textAlign = "left";

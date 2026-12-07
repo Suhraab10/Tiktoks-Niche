@@ -27,6 +27,15 @@
   "tempo": 1.25
  },
  {
+  "who": "H",
+  "voice": "TX3LPaxmHKxFdv7VOQHJ",
+  "text": "Und der Mond? Auch weg. Er leuchtet nämlich nur, weil die Sonne ihn anstrahlt.",
+  "tts": "[mysterious] Und der Mond? Auch weg. Er leuchtet nämlich nur, weil die Sonne ihn anstrahlt.",
+  "pause_after": 0.1,
+  "stability": 0.5,
+  "tempo": 1.25
+ },
+ {
   "who": "X",
   "voice": "N2lVS1w4EtoT3dr4eOWO",
   "text": "Digga, wo ist die Sonne hin?!",
@@ -57,8 +66,8 @@
  {
   "who": "H",
   "voice": "TX3LPaxmHKxFdv7VOQHJ",
-  "text": "Tag drei. Minus fünfzehn Grad. Alles fängt an zu frieren.",
-  "tts": "[dramatic] Tag drei. Minus fünfzehn Grad. Alles fängt an zu frieren.",
+  "text": "Tag drei. Minus fünfzehn Grad. Ohne Sonnenlicht können Pflanzen keine Energie mehr herstellen. Sie sterben.",
+  "tts": "[dramatic] Tag drei. Minus fünfzehn Grad. Ohne Sonnenlicht können Pflanzen keine Energie mehr herstellen. Sie sterben.",
   "pause_after": 0.1,
   "stability": 0.5,
   "tempo": 1.25
@@ -93,8 +102,8 @@
  {
   "who": "H",
   "voice": "TX3LPaxmHKxFdv7VOQHJ",
-  "text": "Zwei Wochen später. Minus vierzig Grad. Die Spree ist komplett zugefroren.",
-  "tts": "[dramatic] Zwei Wochen später. Minus vierzig Grad. Die Spree ist komplett zugefroren.",
+  "text": "Zwei Wochen später. Minus fünfundzwanzig Grad. Die Spree friert komplett zu.",
+  "tts": "[dramatic] Zwei Wochen später. Minus fünfundzwanzig Grad. Die Spree friert komplett zu.",
   "pause_after": 0.1,
   "stability": 0.5,
   "tempo": 1.2
@@ -102,8 +111,17 @@
  {
   "who": "H",
   "voice": "TX3LPaxmHKxFdv7VOQHJ",
-  "text": "Zwei Monate später. Minus siebzig Grad. Dein Atem gefriert sofort.",
-  "tts": "[dramatic] Zwei Monate später. Minus siebzig Grad. Dein Atem gefriert sofort.",
+  "text": "Aber unter dem Eis bleibt das Wasser flüssig. Das Eis wirkt wie eine Decke – die Fische überleben.",
+  "tts": "[curious] Aber unter dem Eis bleibt das Wasser flüssig. Das Eis wirkt wie eine Decke – die Fische überleben.",
+  "pause_after": 0.1,
+  "stability": 0.5,
+  "tempo": 1.25
+ },
+ {
+  "who": "H",
+  "voice": "TX3LPaxmHKxFdv7VOQHJ",
+  "text": "Zwei Monate später. Minus fünfundvierzig Grad. Dein Atem gefriert sofort zu Eiskristallen.",
+  "tts": "[dramatic] Zwei Monate später. Minus fünfundvierzig Grad. Dein Atem gefriert sofort zu Eiskristallen.",
   "pause_after": 0.1,
   "stability": 0.5,
   "tempo": 1.2
@@ -111,8 +129,17 @@
  {
   "who": "H",
   "voice": "TX3LPaxmHKxFdv7VOQHJ",
-  "text": "Alle ziehen in die U-Bahn. Tief unter der Erde ist es noch warm.",
-  "tts": "[calm] Alle ziehen in die U-Bahn. Tief unter der Erde ist es noch warm.",
+  "text": "Alle ziehen in die U-Bahn. Tief unter der Erde bleibt es warm, denn die Erde heizt von innen.",
+  "tts": "[calm] Alle ziehen in die U-Bahn. Tief unter der Erde bleibt es warm, denn die Erde heizt von innen.",
+  "pause_after": 0.1,
+  "stability": 0.5,
+  "tempo": 1.25
+ },
+ {
+  "who": "H",
+  "voice": "TX3LPaxmHKxFdv7VOQHJ",
+  "text": "Nach einem Jahr: minus dreiundsiebzig Grad. Und irgendwann würde sogar die Luft gefrieren und als Schnee vom Himmel fallen.",
+  "tts": "[dramatic] Nach einem Jahr: minus dreiundsiebzig Grad. Und irgendwann würde sogar die Luft gefrieren und als Schnee vom Himmel fallen.",
   "pause_after": 0.1,
   "stability": 0.5,
   "tempo": 1.25
