@@ -29,11 +29,11 @@ out = f'''<template>
     @font-face {{ font-family: "Nunito"; font-weight: 900; src: url("assets/fonts/Nunito900.woff2") format("woff2"); }}
     @font-face {{ font-family: "Emoji"; src: url("assets/fonts/NotoColorEmoji.ttf"); }}
     #root {{ position: absolute; inset: 0; pointer-events: none; }}
-    .sub {{ position: absolute; left: 70px; width: 940px; top: 1440px; height: 240px; display: flex; flex-direction: column; align-items: center; justify-content: center; }}
-    .sub p {{ margin: 0; text-align: center; font-family: "Nunito", sans-serif; font-weight: 900; font-size: 84px; line-height: 1.05; letter-spacing: -1px; color: #a9dcff;
-      -webkit-text-stroke: 14px #14203a; paint-order: stroke fill; text-shadow: 0 6px 0 #14203a, 0 0 20px rgba(0,0,0,.35); }}
+    .sub {{ position: absolute; left: 60px; width: 960px; top: 1080px; height: 260px; display: flex; flex-direction: column; align-items: center; justify-content: center; }}
+    .sub p {{ margin: 0; text-align: center; font-family: "Nunito", sans-serif; font-weight: 900; font-size: 92px; line-height: 1.08; letter-spacing: 0px; color: #ffffff;
+      -webkit-text-stroke: 18px #000000; paint-order: stroke fill; text-shadow: 0 7px 0 #000000, 0 0 24px rgba(0,0,0,.55); }}
     .sub .w {{ display: inline-block; }}
-    .sub .who {{ display: block; margin-bottom: 4px; font-family: "Nunito", "Emoji", sans-serif; font-weight: 900; font-size: 38px; letter-spacing: 4px; -webkit-text-stroke: 8px #14203a; paint-order: stroke fill; }}
+    .sub .who {{ display: block; margin-bottom: 4px; font-family: "Nunito", "Emoji", sans-serif; font-weight: 900; font-size: 38px; letter-spacing: 4px; -webkit-text-stroke: 9px #000000; paint-order: stroke fill; }}
   </style>
   <div id="root" data-composition-id="untertitel" data-width="1080" data-height="1920">
 {chr(10).join(subs)}

@@ -306,3 +306,10 @@ Vorlage: `videos/12-superkraefte/` – eigene Canvas-2D-Engine statt Three.js (`
   - YouTube **@WasWäreWenn1**
   - TikTok / Instagram / Facebook **@Knobelgedanken**
 - Vorlage: `videos/24-schwerkraft/tools/build_info.py`. `T.ende` ist das Sprachende + 3,0 s.
+
+## Look-Standard ab Video 25 (Vorgabe des Creators)
+- **Untertitel:** mittig bei `top: 1080px` (Höhe 260), **weiß** (#ffffff), Nunito Black 92 px, **schwarze Kontur** 18 px und schwarzer Schatten. Sprecher-Label farbig darüber. Vorlage: `videos/25-boden-lava/tools/build_overlays.py`.
+- **Sonnenuntergang als Standard-Licht:** tief stehende, orange Sonne (`SUNDIR`, Höhe ca. 11°) mit sichtbarer Sonnenscheibe und Glühen im Himmels-Shader (`sunD`/`sunK` in `skyU`), Himmel dunkelblau → orange, lange Schatten (Schattenkamera nur im Nahbereich: near 55, far 135), warme Farbtönung, Laternen leuchten.
+- **Realistischere Häuser:** `facade3()` mit Stockwerken (3,2 m), Gesimsen, Fensterrahmen, Sprossen, Fensterbänken, Vorhängen, Balkonen und beleuchteten Fenstern (Emissive-Map); Erdgeschoss-Läden mit Schildern (`shopBand`), Dachgesims und Dachaufbauten.
+- **Mehr Leben:** Vogelschwärme, Tauben (fliegen beim Ereignis auf), Nachrichten-Hubschrauber mit Blinklicht, Passanten an den Fassaden, rosa-orange Wolken.
+- **Kino-Shots:** pro Video mehrere Außenperspektiven, z. B. eine Welle oder ein Ereignis, das auf die Kamera zurollt, eine seitliche Kamerafahrt bei Sprüngen, eine Untersicht bei der Landung und eine Seitenansicht im Kampf. Figuren haben Knie und richtige Sprunganimationen (Hocke, Flug, Abfedern). Vorlage: `videos/25-boden-lava/tools/parts/p4_shots.js`.

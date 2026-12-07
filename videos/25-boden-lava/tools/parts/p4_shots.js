@@ -120,10 +120,11 @@ const _c1 = new THREE.Color(), _c2 = new THREE.Color();
 const mixC = (o, a, b, u) => o.set(_c1.set(a).lerp(_c2.set(b), u));
 function heatAt(t) { return lavaOn(t) * (1 - 0.85 * coolU(t)); }
 function lights(t, s) { const h = s.n === "news" ? 0 : heatAt(t);
-  mixC(skyU.top.value, "#2f6fc4", "#5a5a8e", h); mixC(skyU.hor.value, "#cfe4f6", "#ffb07a", h); mixC(FOG.color, "#cfdcea", "#eaa47e", h); FOG.near = lerp(90, 60, h); FOG.far = lerp(900, 520, h); SC.fog = FOG;
-  HEMI.color.set("#eef6ff"); mixC(HEMI.groundColor, "#a89a88", "#ff5216", h); HEMI.intensity = lerp(1.15, 1.45, h); mixC(SUNL.color, "#fff0d8", "#ffd2a0", h); SUNL.intensity = lerp(2.6, 2.2, h); R3.toneMappingExposure = 0.88;
+  mixC(skyU.top.value, "#2c3a7a", "#4a2a5a", h); mixC(skyU.hor.value, "#ff9e62", "#ff7a40", h); skyU.sunD.value.copy(SUNDIR); skyU.sunK.value = 1;
+  mixC(FOG.color, "#e8a080", "#e88a60", h); FOG.near = lerp(80, 60, h); FOG.far = lerp(800, 520, h); SC.fog = FOG;
+  mixC(HEMI.color, "#a8b4e8", "#c89ab0", h); mixC(HEMI.groundColor, "#7a5a4a", "#ff5216", h); HEMI.intensity = lerp(0.8, 1.3, h); SUNL.color.set("#ffa050"); SUNL.intensity = 3.3; R3.toneMappingExposure = 0.95;
   const F = isPov(s) ? CAM.position : s.n === "drone" ? V3(6, 0, 8) : s.n === "news" ? V3(0, -200, 0) : s.n === "spree" ? V3(46, 4, 0) : s.n === "fall" ? V3(2, 0, -6) : s.n === "crash" || s.n === "splash" ? V3(FOUNT[0], 1, FOUNT[1]) : V3(...meAt(t)); const r = isPov(s) ? 24 : s.n === "fall" ? 40 : 30;
-  Object.assign(SUNL.shadow.camera, { left: -r, right: r, top: r, bottom: -r }); SUNL.shadow.camera.updateProjectionMatrix(); SUNL.position.set(F.x + 40, F.y + 60, F.z + 25); SUNL.target.position.set(F.x, F.y, F.z);
+  Object.assign(SUNL.shadow.camera, { left: -r, right: r, top: r, bottom: -r }); SUNL.shadow.camera.updateProjectionMatrix(); SUNL.position.set(F.x + SUNDIR.x * 90, F.y + SUNDIR.y * 90, F.z + SUNDIR.z * 90); SUNL.target.position.set(F.x, F.y, F.z); SUNL.shadow.camera.near = 55; SUNL.shadow.camera.far = 135; SUNL.shadow.camera.updateProjectionMatrix();
   LAVALIGHT.intensity = 26 * h; LAVALIGHT.position.set(CAM.position.x, lavaY(t) + 1.2, CAM.position.z); }
 // ---------- Lava, Blasen, Funken, Dampf ----------
 function updLava(t, s) { const y = lavaY(t); LAVA.position.y = y;
@@ -161,6 +162,9 @@ const jumpTo = (a, b, u, hgt) => { const p = lerp3(a, b, eio(u)); p[1] += hgt * 
 function pcarY(t) { return -0.22 * ramp(t, T.ruck + 2, T.ruck + 12); }
 function updatePeople(t, s) {
   ALL.forEach((p) => (p.g.visible = false));
+  for (const p of WALKERS) { resetP(p); const tw = Math.min(t, T.ruck); let x, z, ry; if (p.row) { x = p.x0; z = p.z0 + p.dir * 1.2 * tw; ry = p.dir > 0 ? 0 : Math.PI; } else { x = p.x0 + p.dir * 1.2 * tw; z = p.z0; ry = p.dir > 0 ? Math.PI / 2 : -Math.PI / 2; }
+    let sp = 1; if (t > T.ruck + 0.3) { const d = t - T.ruck - 0.3; sp = 1.9; if (p.row) { x -= d * 4; ry = -Math.PI / 2; if (x < -49.6) continue; } else { z += d * 4; ry = 0; if (z > 49.6) continue; } }
+    p.g.visible = true; p.g.position.set(x, 0, z); p.g.rotation.y = ry; p.g.position.y += walkP(p, t * sp); if (sp > 1) { p.mouth.scale.y = 2.4; p.arms.forEach((a, k) => (a.rotation.x *= 1.8)); } }
   for (const p of PEOPLE) { resetP(p); p.g.visible = true; const tj = arrive(p.sx, p.sz) - 0.3, D = 0.6 + p.ph * 0.07, u = clamp((t - tj) / D), top = [p.px + (p.seed % 3 - 1) * 0.15, p.ph + (p.ph < 2 ? pcarY(t) : 0), p.pz];
     if (t < tj - 0.22) { const wk = t < T.ruck; p.g.position.set(p.sx + (wk ? Math.sin(p.ry0) * 1.1 * (t - 5) : 0), 0, p.sz + (wk ? Math.cos(p.ry0) * 1.1 * (t - 5) : 0)); p.g.rotation.y = wk ? p.ry0 : Math.atan2(p.px - p.sx, p.pz - p.sz); if (wk) p.g.position.y += walkP(p, t); else panic(p, t); continue; }
     const st = [p.sx, 0, p.sz]; const q = t < tj ? st : u < 1 ? jumpTo(st, top, u, 1.0 + p.ph * 0.35) : top; p.g.position.set(q[0], q[1], q[2]); p.g.rotation.y = Math.atan2(p.px - p.sx, p.pz - p.sz) + (u >= 1 && t > tj + D + 0.35 ? 0.6 * Math.sin(t * 0.7 + p.seed) * ramp(t, tj + D + 0.35, tj + D + 1.2) : 0);
@@ -203,12 +207,18 @@ function updateWorld(t, s) {
   BUSA.position.y = busAY(t); BUSB.position.y = busBY(t);
   // Spree kocht
   WATER.position.y = -1.2 + 0.08 * Math.sin(t * 9) * lavaOn(t) * (1 - coolU(t)); WATERM.color.set(lavaOn(t) > 0.5 && coolU(t) < 1 ? "#4a7a8a" : "#2f6f9a");
-  updPuffs(t, s);
+  updPuffs(t, s); updLife(t);
   { const A = ANCHOR; resetP(A); A.arms.forEach((a, k) => { a.rotation.x = -0.75; a.rotation.z = (k ? -1 : 1) * 0.12; }); A.mouth.scale.y = talkM(t, T.n1 + 0.05, T.s6 - 0.15, 2.2); A.head.rotation.x = 0.05 * Math.sin(t * 2.2); A.head.rotation.y = 0.06 * Math.sin(t * 1.3); }
   // Handy
   const pp = phonePos(t); PHONE.visible = !!pp; if (pp) { PHONE.position.set(pp[0], pp[1], pp[2]); if (t < HIT2() && t > HOOK() + 0.6) PHONE.rotation.set(-0.4, THIEF.g.rotation.y + Math.PI, 0); else PHONE.rotation.set(t * 1.7, t * 1.1, t * 0.6); }
   phoneDraw(t > T.piept - 0.05 ? 1 : 0, cdAt(t));
 }
+function updLife(t) {
+  BIRDS.forEach(({ g, w, f, k }) => { const sg = f % 2 ? 1 : -1, a = t * 0.11 * sg + f * 2.1 + k * 0.035 * sg, R = 55 + f * 18 + (k % 3) * 2.5, c = [[0, -10], [-20, 20], [10, -40]][f];
+    g.position.set(c[0] + Math.cos(a) * R + (k % 3) * 1.5, 28 + f * 9 + Math.sin(t * 0.7 + k) * 1.2 + (k % 3), c[1] + Math.sin(a) * R + Math.floor(k / 3) * 1.6); g.rotation.set(0, Math.atan2(-Math.sin(a) * sg, Math.cos(a) * sg), 0); g.scale.setScalar(2.2); const fl = Math.sin(t * 13 + k * 1.7) * 0.6; w[0].rotation.z = fl; w[1].rotation.z = -fl; });
+  PIGEONS.forEach(({ g, w, x, z, k }) => { const tf = T.ruck + 0.1 + rnd(k, 331) * 0.4, d = t - tf; if (d < 0) { const px = x + Math.sin(t * 0.4 + k) * 0.4, pz = z + Math.cos(t * 0.33 + k * 2) * 0.4; g.position.set(px, 0, pz); g.rotation.set(Math.max(0, Math.sin(t * 6 + k * 3)) * 0.5, k + Math.sin(t * 0.5 + k) * 1.2, 0); w.forEach((q) => (q.rotation.z = 0)); g.visible = true; return; }
+    const a = Math.atan2(z - FTC[1], x - FTC[0]) + (rnd(k, 332) - 0.5) * 1.6, sp = 5 + rnd(k, 333) * 3; g.position.set(x + Math.cos(a) * sp * d, d * 3.5 + d * d * 0.8, z + Math.sin(a) * sp * d); g.rotation.set(-0.4, Math.atan2(Math.cos(a), Math.sin(a)), 0); const fl = Math.sin(t * 30 + k) * 0.9; w[0].rotation.z = fl; w[1].rotation.z = -fl; g.visible = d < 8; });
+  { const a = t * 0.17 + 1.2, R = 46; HELI.position.set(Math.cos(a) * R, 46 + Math.sin(t * 0.5) * 1.5, -10 + Math.sin(a) * R); HELI.rotation.set(0.08, Math.atan2(-Math.sin(a), Math.cos(a)) + Math.PI, 0.18, "YXZ"); HELI.userData.rot.rotation.y = t * 42; HELI.userData.tr.rotation.x = t * 60; HELI.userData.blink.visible = (t * 1.4) % 1 < 0.18; } }
 // Countdown 10 … 0
 function cdAt(t) { if (t < T.zehn10) return 10; if (t < T.drei) return 10 - Math.min(6, Math.floor((t - T.zehn10) / ((T.drei - T.zehn10) / 7))); if (t < T.zwei) return 3; if (t < T.eins) return 2; if (t < TF()) return 1; return 0; }
 // ---------- Hände ----------
@@ -248,7 +258,7 @@ function renderCore(t, sOver) {
   if (s.n === "news") { NCAM.position.set(-26, 22, 40); NCAM.lookAt(8, 2, 2); R3.setRenderTarget(NRT); R3.render(SC, NCAM); R3.setRenderTarget(null); }
   const src = render3D();
   const spd = isPov(s) && jumping(t) ? 0.5 : s.n === "drone" ? 0.3 * ramp(t, 3.2, 4.0) * (1 - ramp(t, 4.6, 5.2)) : 0, h = heatAt(t);
-  composite(src, { tint: `rgba(255,${Math.round(lerp(220, 150, h))},${Math.round(lerp(170, 90, h))},${lerp(0.12, 0.2, h)})`, vig: s.n === "grip" || s.n === "below" ? 0.55 : 0.36, soft: 0.08, bloom: lerp(0.25, 0.38, h), blur: isPov(s) ? 5 : 8, mid0: 0.24, mid1: isPov(s) ? 0.9 : 0.8, speed: spd });
+  composite(src, { tint: `rgba(255,${Math.round(lerp(175, 150, h))},${Math.round(lerp(110, 90, h))},${lerp(0.24, 0.22, h)})`, vig: s.n === "grip" || s.n === "below" ? 0.55 : 0.36, soft: 0.08, bloom: lerp(0.25, 0.38, h), blur: isPov(s) ? 5 : 8, mid0: 0.24, mid1: isPov(s) ? 0.9 : 0.8, speed: spd });
   screen();
   for (const [t0, k, d] of [[T.ruck, 0.3, 0.25], [RAM(), 0.35, 0.15], [HIT2(), 0.35, 0.18], [TF(), 0.45, 0.4]]) if (t > t0 && t < t0 + d) WHITE = Math.max(WHITE, k * (1 - (t - t0) / d));
   if (!HOOKF) for (const c of CUTS()) if (Math.abs(t - c) < 0.07) BLACK = Math.max(BLACK, 0.5 * (1 - Math.abs(t - c) / 0.07));
