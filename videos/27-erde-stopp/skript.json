@@ -1,0 +1,156 @@
+[
+ {
+  "who": "H",
+  "voice": "TX3LPaxmHKxFdv7VOQHJ",
+  "text": "Was passiert, wenn die Erde aufhört, sich zu drehen?",
+  "tts": "[curious] Was passiert, wenn die Erde aufhört, sich zu drehen?",
+  "pause_after": 0.1,
+  "stability": 0.5,
+  "tempo": 1.25
+ },
+ {
+  "who": "H",
+  "voice": "TX3LPaxmHKxFdv7VOQHJ",
+  "text": "Berlin rast gerade mit tausend Stundenkilometern um die Erdachse. Du merkst nur nichts davon.",
+  "tts": "[calm] Berlin rast gerade mit tausend Stundenkilometern um die Erdachse. Du merkst nur nichts davon.",
+  "pause_after": 0.1,
+  "stability": 0.5,
+  "tempo": 1.25
+ },
+ {
+  "who": "H",
+  "voice": "TX3LPaxmHKxFdv7VOQHJ",
+  "text": "Würde die Erde plötzlich stoppen, fliegt alles weiter nach Osten. Zum Glück bremst sie ganz langsam.",
+  "tts": "[dramatic] Würde die Erde plötzlich stoppen, fliegt alles weiter nach Osten. Zum Glück bremst sie ganz langsam.",
+  "pause_after": 0.1,
+  "stability": 0.5,
+  "tempo": 1.25
+ },
+ {
+  "who": "H",
+  "voice": "TX3LPaxmHKxFdv7VOQHJ",
+  "text": "Tag eins. Der Tag ist nur ein paar Minuten länger. Merkt keiner.",
+  "tts": "[calm] Tag eins. Der Tag ist nur ein paar Minuten länger. Merkt keiner.",
+  "pause_after": 0.1,
+  "stability": 0.5,
+  "tempo": 1.25
+ },
+ {
+  "who": "H",
+  "voice": "TX3LPaxmHKxFdv7VOQHJ",
+  "text": "Nach einem Monat: Die Sonne geht erst um Mitternacht unter.",
+  "tts": "[mysterious] Nach einem Monat: Die Sonne geht erst um Mitternacht unter.",
+  "pause_after": 0.1,
+  "stability": 0.5,
+  "tempo": 1.25
+ },
+ {
+  "who": "X",
+  "voice": "N2lVS1w4EtoT3dr4eOWO",
+  "text": "Digga, es ist drei Uhr nachts und die Sonne scheint?!",
+  "tts": "[shouting] Digga, es ist drei Uhr nachts und die Sonne scheint?!",
+  "pause_after": 0.05,
+  "stability": 0.5,
+  "tempo": 1.12
+ },
+ {
+  "who": "N",
+  "voice": "EXAVITQu4vr4xnSDxMaL",
+  "text": "Eilmeldung! Die Erde wird immer langsamer. Ein Tag dauert jetzt zweiundsiebzig Stunden!",
+  "tts": "[serious] Eilmeldung! Die Erde wird immer langsamer. Ein Tag dauert jetzt zweiundsiebzig Stunden!",
+  "pause_after": 0.15,
+  "stability": 0.5,
+  "tempo": 1.12,
+  "af": "highpass=f=350,lowpass=f=3200,volume=1.6"
+ },
+ {
+  "who": "H",
+  "voice": "TX3LPaxmHKxFdv7VOQHJ",
+  "text": "Und jetzt wird's krass: Die Drehung hält das Meer am Äquator fest. Ohne sie fließt das Wasser zu den Polen.",
+  "tts": "[excited] Und jetzt wird's krass: Die Drehung hält das Meer am Äquator fest. Ohne sie fließt das Wasser zu den Polen.",
+  "pause_after": 0.1,
+  "stability": 0.5,
+  "tempo": 1.25
+ },
+ {
+  "who": "H",
+  "voice": "TX3LPaxmHKxFdv7VOQHJ",
+  "text": "Nach drei Monaten steht die Ostsee in Berlin. Jeden Tag steigt das Wasser höher.",
+  "tts": "[dramatic] Nach drei Monaten steht die Ostsee in Berlin. Jeden Tag steigt das Wasser höher.",
+  "pause_after": 0.1,
+  "stability": 0.5,
+  "tempo": 1.2
+ },
+ {
+  "who": "H",
+  "voice": "TX3LPaxmHKxFdv7VOQHJ",
+  "text": "Alle flüchten auf die Dächer. Nur einer hat ein Boot: Günther!",
+  "tts": "[excited] Alle flüchten auf die Dächer. Nur einer hat ein Boot: Günther!",
+  "pause_after": 0.1,
+  "stability": 0.5,
+  "tempo": 1.25
+ },
+ {
+  "who": "D",
+  "voice": "pqHfZKP75CvOlQylNhV4",
+  "text": "DU schon wieder?! Das Boot gehört mir, Digga!",
+  "tts": "[shouting] [furious] DU schon wieder?! Das Boot gehört mir, Digga!",
+  "pause_after": 0.05,
+  "stability": 0.3,
+  "tempo": 1.12
+ },
+ {
+  "who": "H",
+  "voice": "TX3LPaxmHKxFdv7VOQHJ",
+  "text": "Er tritt wie verrückt in die Pedale – und knallt voll gegen den Fernsehturm!",
+  "tts": "[excited] Er tritt wie verrückt in die Pedale – und knallt voll gegen den Fernsehturm!",
+  "pause_after": 0.1,
+  "stability": 0.5,
+  "tempo": 1.25
+ },
+ {
+  "who": "H",
+  "voice": "TX3LPaxmHKxFdv7VOQHJ",
+  "text": "Nach einem Jahr steht die Erde still. Ein Tag dauert jetzt ein ganzes Jahr: sechs Monate hell, sechs Monate dunkel.",
+  "tts": "[dramatic] Nach einem Jahr steht die Erde still. Ein Tag dauert jetzt ein ganzes Jahr: sechs Monate hell, sechs Monate dunkel.",
+  "pause_after": 0.1,
+  "stability": 0.5,
+  "tempo": 1.2
+ },
+ {
+  "who": "H",
+  "voice": "TX3LPaxmHKxFdv7VOQHJ",
+  "text": "Und Hurrikans? Gibt es keine mehr. Ohne Drehung können sich Stürme nicht mehr aufdrehen.",
+  "tts": "[curious] Und Hurrikans? Gibt es keine mehr. Ohne Drehung können sich Stürme nicht mehr aufdrehen.",
+  "pause_after": 0.1,
+  "stability": 0.5,
+  "tempo": 1.25
+ },
+ {
+  "who": "H",
+  "voice": "TX3LPaxmHKxFdv7VOQHJ",
+  "text": "Am Äquator taucht ein riesiger neuer Kontinent auf. Und Berlin? Liegt tief unter einem neuen Nordmeer.",
+  "tts": "[dramatic] Am Äquator taucht ein riesiger neuer Kontinent auf. Und Berlin? Liegt tief unter einem neuen Nordmeer.",
+  "pause_after": 0.1,
+  "stability": 0.5,
+  "tempo": 1.25
+ },
+ {
+  "who": "H",
+  "voice": "TX3LPaxmHKxFdv7VOQHJ",
+  "text": "Und Günther? Sitzt immer noch oben auf dem Fernsehturm. Mit seinem Tretboot.",
+  "tts": "[calm] Und Günther? Sitzt immer noch oben auf dem Fernsehturm. Mit seinem Tretboot.",
+  "pause_after": 0.1,
+  "stability": 0.5,
+  "tempo": 1.25
+ },
+ {
+  "who": "H",
+  "voice": "TX3LPaxmHKxFdv7VOQHJ",
+  "text": "Mach das Plus weg und abonnier – sonst verpasst du das nächste Chaos!",
+  "tts": "[excited] Mach das Plus weg und abonnier – sonst verpasst du das nächste Chaos!",
+  "pause_after": 0.1,
+  "stability": 0.5,
+  "tempo": 1.25
+ }
+]
