@@ -20,7 +20,7 @@ SFX = loop("tr", "traffic", 2.6, T["ruck"] + 0.4, 0.12, "0.6", "0.4") + loop("wd
   one("al", "alarm", T["eil"] - 0.05, 0.08, 2.5),
   *[one(f"ld{k}", "land", x - 0.03, 0.16, 1.0) for k, x in enumerate([H1, H2, H3, PUSHB, PUSH4, GRIP])],
   *[one(f"ps{k}", "whoosh", x + 0.05, 0.1, 0.6) for k, x in enumerate([H1, H2, PUSHB, PUSH4])],
-  one("gr", "swing", T["typ"] + 0.25, 0.12, 0.5), one("rm", "punch", RAM - 0.02, 0.3, 0.6), one("rm2", "fall", RAM + 0.1, 0.12, 1.0), one("ct", "swing", T["wieder"] - 0.1, 0.1, 0.5),
+  one("gr", "swing", T["typ"] + 0.25, 0.12, 0.5), one("rm", "punch", RAM - 0.02, 0.3, 0.6), one("rm3", "punch", RAM + 0.3, 0.32, 0.6), one("gsw", "whoosh", RAM - 0.55, 0.14, 0.6), one("hat", "swing", RAM + 0.4, 0.1, 0.5), one("rm2", "fall", RAM + 0.4, 0.12, 1.0), one("ct", "swing", T["wieder"] - 0.1, 0.1, 0.5),
   *[one(f"bp{k}", "beep", x, 0.16, 0.5) for k, x in enumerate(CD)],
   one("lap", "lapse", T["s1"] + 0.25, 0.14, min(3.0, T["ruck"] - T["s1"])), *[one(f"tk{k}", "tick", T["s1"] + 0.3 + k * 0.2, 0.07, 0.15) for k in range(int((T["ruck"] - T["s1"] - 0.45) / 0.2))],
   one("tf", "boom", TF - 0.05, 0.22, 2.0), one("c1", "crash", TF + 0.9, 0.22, 3.0), one("c2", "crash", TF + 1.7, 0.22, 3.0), one("c3", "crash", TF + 2.4, 0.2, 3.0), one("sp1", "splash", T["spree2"] - 0.5, 0.26, 3.0), one("sp2", "splash", T["spree2"] + 0.4, 0.2, 3.0), one("al3", "caralarm", TF + 2.6, 0.07, 5.0),
