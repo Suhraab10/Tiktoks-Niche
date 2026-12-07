@@ -83,3 +83,34 @@ Umsetzung: `hookMap(t)` in `renderAt` bildet 0 … s1 auf spätere Filmzeiten ab
 - Bild-/Video-Generatoren (fal.ai, Google Flow/Veo, OpenAI) für Stickman Model Engine A oder OpenMontage-Pipelines mit KI-Clips.
 - ElevenLabs Music API für echte Songs.
 - Pixabay-Musik über OpenMontage. Kostenlos, aber `pixabay.com` muss in der Netzwerk-Freigabe der Umgebung stehen.
+
+## Wiederkehrender Charakter: Günther (ab Video 24, Pflicht in jedem Video)
+- Opa-Typ und Running Gag: Er taucht in jedem Video als Gegenspieler oder Dieb auf, z. B. klaut er das Handy.
+- Aussehen nach dem Referenzbild des Creators:
+  - grauer, breiter Schnauzer, graue buschige Brauen und graue Haare;
+  - auffälliger grüner Hut (Pork-Pie: Krone, breite Krempe, schwarzes Hutband);
+  - schlichtes grünes Opa-Outfit, braune Schuhe.
+- Code: `GUENTHER_OPT` + `person2(i, GUENTHER_OPT)` in `tools/parts/p0_base.js` (Option `guenther: true`). Vorlage: `videos/24-schwerkraft`.
+- Stimme: ElevenLabs „Bill“ `pqHfZKP75CvOlQylNhV4`, `[shouting] [furious]`, stability 0.3. Er schreit, als sähe er seinen Erzfeind wieder („DU schon wieder?!“).
+- Untertitel-Label „GÜNTHER“ in Grün (`#5dd84a`). Wenn er spricht, gibt es eine Nahaufnahme seines Gesichts (Szene `gclose`).
+
+## Nachrichten = Studio mit Moderatorin (ab Video 24)
+- Keine riesigen Eilmeldungs-Fassaden. Stattdessen:
+  - ein Nachrichtenstudio unter der Erde (y = −200) mit Moderatorin am Tisch;
+  - eine Videowand, die die Stadt live zeigt (RenderTarget);
+  - eine 2D-Bauchbinde „EILMELDUNG“ mit generischem Logo („NEWS 24 · LIVE“, keine echten Sendermarken).
+
+## Zeitraffer-Timer nach dem Hook (ab Video 24)
+- Direkt nach dem Flash-Forward-Hook rast ein Countdown (HH:MM:SS) im Zeitraffer bis zum Ereignis auf 00:00:00 herunter, dann erscheint „JETZT!“.
+- Dazu der Hinweis „⏩ ZEITRAFFER ⏩“, Tick-SFX und ein Zeitraffer-Whoosh.
+
+## Abspann (ab Video 24, ersetzt die Frage an die Zuschauer)
+- Der Erzähler sagt: „Mach das Plus weg und abonnier – sonst verpasst du …!“ (passt für YouTube und TikTok).
+- Dazu eine Karte mit:
+  - Avatar mit rotem ➕;
+  - einem Finger, der tippt;
+  - einem ABONNIEREN-Button.
+- Danach etwa 2,8 s Account-Karte:
+  - YouTube **@WasWäreWenn1**
+  - TikTok / Instagram / Facebook **@Knobelgedanken**
+- Vorlage: `videos/24-schwerkraft/tools/build_info.py`. `T.ende` ist das Sprachende + 3,0 s.

@@ -614,7 +614,14 @@ function person(i, o = {}) { const g = new THREE.Group(), sk = MATS(o.skin || SK
 function person2(i, o = {}) { const p = person(i, o);
   if (o.hat) { const hm = MATS(o.hat), h2 = MATS(o.hat2 || "#f4f2ee"); PM(PG.hemi, hm, 0.182, 0.2, 0.18, 0, 0.03, -0.005, p.head, -0.12); PM(PG.tor, h2, 0.165, 0.165, 0.11, 0, 0.055, -0.005, p.head, Math.PI / 2 - 0.12); PM(PG.sph, h2, 0.055, 0.055, 0.055, 0, 0.235, -0.03, p.head); }
   if (o.scarf) { const sm = MATS(o.scarf); PM(PG.tor, sm, 0.1, 0.1, 0.12, 0, 1.58, 0, p.g, Math.PI / 2); PM(PG.cap, sm, 0.04, 0.05, 0.015, 0.06, 1.45, 0.15, p.g, 0, 0.12); }
+  if (o.guenther) { const hc = MATS(o.hair || "#a9a9a9"), gm = MATS(o.hatC || "#3fa83a"), bd = MATS("#1a1a1a");
+    for (const sd of [-1, 1]) PM(PG.sph, hc, 0.08, 0.03, 0.035, sd * 0.05, -0.05, 0.152, p.head, 0, sd * 0.22); // grauer Schnauzer
+    for (const sd of [-1, 1]) PM(PG.cap, hc, 0.016, 0.03, 0.014, sd * 0.06, 0.105, 0.148, p.head, 0, Math.PI / 2 + sd * 0.1); // buschige Brauen
+    const h = new THREE.Group(); h.position.set(0, 0.13, -0.005); h.rotation.set(-0.08, 0, 0.06); p.head.add(h); // grüner Hut
+    PM(PG.cyl, gm, 0.29, 0.016, 0.28, 0, 0, 0, h); PM(PG.cyl, gm, 0.168, 0.13, 0.165, 0, 0.07, 0, h); PM(PG.cyl, bd, 0.171, 0.035, 0.168, 0, 0.03, 0, h); PM(PG.cyl, MATS(shade(o.hatC || "#3fa83a", 0.85)), 0.13, 0.012, 0.128, 0, 0.13, 0, h); }
   return p; }
+// Günther – wiederkehrender Charakter (Opa, grauer Schnauzer, grüner Hut, schlicht grünes Outfit)
+const GUENTHER_OPT = { top: "#4a8a3c", pants: "#3b6c30", hair: "#a9a9a9", skin: "#e8b48e", boots: "#5a3a22", guenther: true };
 
 function posePerson(p, t, mode, k = 1) {
   const g = p.g; g.rotation.x = g.rotation.z = 0; p.legs.forEach((l) => l.rotation.set(0, 0, 0)); p.arms.forEach((a) => a.rotation.set(0, 0, 0)); p.head.rotation.set(0, 0, 0);
@@ -767,7 +774,23 @@ const PUFFS = []; for (let k = 0; k < 70; k++) { const s = new THREE.Sprite(new 
 const mk = (i, o = {}, sc = 1) => { const p = person2(i, { boots: ["#2a2a30", "#f4f2ee", "#8a3a2a"][i % 3], ...o }); p.g.rotation.order = "YXZ"; p.g.scale.setScalar(sc); CITY.add(p.g); ALL.push(p); p.sc = sc; return p; };
 const PEOPLE = []; { let n = 0, i = 0; while (n < 64) { i++; const x = -40 + rnd(i, 21) * 62, z = -60 + rnd(i, 22) * 104; if (Math.hypot(x - FTC[0], z - FTC[1]) < 20 || Math.hypot(x - 6, z - 8) < 3 || Math.hypot(x - FOUNT[0], z - FOUNT[1]) < 7) continue; const kid = rnd(i, 23) < 0.2; const p = mk(800 + i, { top: CLO[i % 10], hat: rnd(i, 24) < 0.15 ? CLO[(i + 4) % 10] : undefined }, kid ? 0.7 : 0.95 + rnd(i, 25) * 0.1); p.f = floater(p.g, x, 0, z, { ry: rnd(i, 26) * 6, vy: 0.08 + rnd(i, 27) * 0.22, cap: 3 + rnd(i, 28) * 5, kind: "person", w: [(rnd(i, 29) - 0.5) * 0.5, (rnd(i, 30) - 0.5) * 0.6, (rnd(i, 31) - 0.5) * 0.5] }); p.walk = rnd(i, 32) < 0.5; p.seed = 800 + i; PEOPLE.push(p); n++; } }
 const KUMPEL = mk(77, { top: "#e6b23a", hat: "#2e7fc2", hat2: "#f4f2ee" }); KUMPEL.seed = 77;
-const THIEF = mk(92, { top: "#1d1d24", pants: "#2a2a30", hair: "#1d1410", skin: "#e3b08a", beard: true, hat: "#3a3a40", hat2: "#3a3a40" }, 1.05); THIEF.seed = 92;
+const THIEF = mk(92, GUENTHER_OPT, 1.05); THIEF.seed = 92;
+// ---------- Nachrichtenstudio (unter der Erde, y = -200) ----------
+const STU = new THREE.Group(); STU.position.set(0, -200, 0); SC.add(STU);
+BOX(40, 0.2, 40, MAT("#1a2440", { roughness: 0.35 }), 0, -0.1, 0, STU);
+{ const tex = ctex(1024, 512, (c, w, h) => { const g = c.createLinearGradient(0, 0, w, h); g.addColorStop(0, "#0b3a8a"); g.addColorStop(1, "#06183f"); c.fillStyle = g; c.fillRect(0, 0, w, h);
+    c.strokeStyle = "rgba(140,200,255,0.25)"; c.lineWidth = 3; for (let k = 0; k < 7; k++) { c.beginPath(); c.ellipse(w * 0.22, h * 0.5, 190, 190 * (1 - k / 7), 0, 0, Math.PI * 2); c.stroke(); c.beginPath(); c.ellipse(w * 0.22, h * 0.5, 190 * (1 - k / 7), 190, 0, 0, Math.PI * 2); c.stroke(); }
+    for (let k = 0; k < 14; k++) { c.fillStyle = `rgba(120,190,255,${0.05 + 0.05 * (k % 3)})`; c.fillRect(w * 0.55 + k * 30, 0, 12, h); } });
+  const m = new THREE.Mesh(new THREE.PlaneGeometry(26, 13), new THREE.MeshBasicMaterial({ map: tex })); m.position.set(0, 6, -7); STU.add(m); }
+const NRT = new THREE.WebGLRenderTarget(640, 360); NRT.texture.colorSpace = THREE.SRGBColorSpace;
+const NCAM = new THREE.PerspectiveCamera(50, 16 / 9, 0.5, 2000);
+BOX(6.4, 3.8, 0.2, MAT("#0c0c12"), 0, 2.75, -5.9, STU);
+{ const m = new THREE.Mesh(new THREE.PlaneGeometry(6.0, 3.375), new THREE.MeshBasicMaterial({ map: NRT.texture, toneMapped: false })); m.position.set(0, 2.75, -5.78); STU.add(m); }
+// Tisch
+BOX(3.4, 0.08, 1.2, MAT("#f4f6fa", { roughness: 0.3 }), 0, 0.82, 0.15, STU); BOX(3.2, 0.78, 0.12, MAT("#0b3a8a"), 0, 0.4, 0.7, STU); BOX(3.2, 0.07, 0.13, MAT("#6ab8ff", { emissive: "#6ab8ff", emissiveIntensity: 1.2 }), 0, 0.62, 0.71, STU);
+{ const L = new THREE.PointLight("#fff4e8", 40, 30, 1.6); L.position.set(0.5, 4.5, 5); STU.add(L); const L2 = new THREE.PointLight("#9fc8ff", 18, 20, 1.6); L2.position.set(-3, 3, -2); STU.add(L2); }
+const ANCHOR = person2(305, { top: "#2c3e66", pants: "#2a2a30", hair: "#7a4228", skin: "#f2c9a8", long: true, boots: "#1a1a1a" }); ANCHOR.g.position.set(0, -0.3, -0.8); ANCHOR.legs.forEach((l) => (l.visible = false)); STU.add(ANCHOR.g);
+PM(PG.sph, MATS("#f4f2ee"), 0.09, 0.12, 0.05, 0, 1.4, 0.13, ANCHOR.g); // Bluse
 const MEFULL = person2(1, { ...ME_OPT, hat: "#c0392b", hat2: "#f4f2ee" }); MEFULL.g.rotation.order = "YXZ"; SC.add(MEFULL.g); MEFULL.g.visible = false;
 // Spezial-Objekte entlang deines Wegs
 const HC = [0, 1, 2, 3].map((k) => carR(["#2e7fc2", "#e86a9a", "#f4f2ee", "#d94a3a"][k]));
@@ -811,11 +834,25 @@ function sideHud(t, place, grav, gcol, alt, t0) { screen(); ctx.save(); const a 
 function gravAt(t) { if (t < T.ruck) return 100; if (t < TF()) return Math.max(0, Math.round(100 * (1 - ramp(t, T.ruck, T.ruck + 0.6)))); return Math.round(100 * ramp(t, TF(), TF() + 0.3)); }
 function hud(t, s) {
   if (t < T.s1 + 0.25 || t > T.s16 - 0.1) return;
+  if (s && s.n === "news") { newsLT(t); return; }
   const g = gravAt(t);
+  if (t < T.ruck + 0.5) { const t0 = T.s1 + 0.25, u = clamp((t - t0) / (T.ruck - t0)), rem = Math.round(6 * 3600 * Math.pow(1 - u, 1.7)), hh = Math.floor(rem / 3600), mm = Math.floor(rem / 60) % 60, ss = rem % 60, p2 = (x) => String(x).padStart(2, "0");
+    const a = back(clamp((t - t0) / 0.25)) * (1 - ramp(t, T.ruck + 0.3, T.ruck + 0.5)); hudBox("SCHWERKRAFT FÄLLT AUS IN", rem > 0 ? `${p2(hh)}:${p2(mm)}:${p2(ss)}` : "JETZT!", rem > 0 ? (rem < 600 ? "#ff4a4a" : "#ffd21a") : "#ff4a4a", a * (rem > 0 ? 1 : pop(t, T.ruck)));
+    if (rem > 0) { screen(); ctx.save(); ctx.globalAlpha = a * (0.85 + 0.15 * Math.sin(t * 14)); ctx.shadowColor = "#000"; ctx.shadowBlur = 10; text("⏩ ZEITRAFFER ⏩", 540, 368, 38, { font: "Nunito", weight: "900", fill: "#ffffff" }); ctx.restore(); } }
   sideHud(t, "ALEXANDERPLATZ", g + " %", g > 90 ? "#7dff8a" : g > 0 ? "#ffd21a" : "#ff4a4a", Math.round(altAt(t)) + " m", T.s1 + 0.25);
   if (t > T.hebt - 0.2 && t < T.hebt + 1.3) { const t0 = T.hebt - 0.2, u = back(clamp((t - t0) / 0.25)) * (1 - ramp(t, t0 + 1.25, t0 + 1.5)); hudBox("SCHWERKRAFT", "0 %", "#ff4a4a", u * pop(t, t0)); }
   if (t > T.piept && t < TF() + 0.6) { const n = cdAt(t); let t0 = T.piept; for (let x = T.piept; x < t; x += 0.02) if (cdAt(x) !== cdAt(x - 0.02)) t0 = x; const u = back(clamp((t - T.piept) / 0.25)) * (1 - ramp(t, TF() + 0.35, TF() + 0.6)); hudBox("SCHWERKRAFT ZURÜCK IN", n === 0 ? "JETZT!" : String(n), n <= 3 ? "#ff4a4a" : "#ffd21a", u * pop(t, t0)); }
 }
+
+// Nachrichten-Bauchbinde (generisch, kein echtes Sender-Logo)
+function newsLT(t) { screen(); const t0 = T.n1, a = clamp((t - t0) / 0.3), y = 860;
+  ctx.save(); ctx.globalAlpha = a; ctx.textBaseline = "middle"; ctx.textAlign = "left";
+  const x0 = 60 - (1 - a) * 300;
+  ctx.fillStyle = "#0b2a66"; ctx.fillRect(x0, y - 150, 300, 64); ctx.fillStyle = "#fff"; ctx.font = "900 36px Nunito"; ctx.fillText("NEWS 24 · LIVE", x0 + 22, y - 117);
+  ctx.fillStyle = Math.floor(t * 2.5) % 2 ? "#e3262b" : "#ff3b3b"; ctx.fillRect(x0, y - 80, 420, 80); ctx.fillStyle = "#fff"; ctx.font = "900 50px Nunito"; ctx.fillText("EILMELDUNG", x0 + 26, y - 38);
+  ctx.fillStyle = "#f4f6fa"; ctx.fillRect(x0, y, 960, 104); ctx.fillStyle = "#0b2a66"; ctx.fillRect(x0, y + 104, 960, 14);
+  ctx.fillStyle = "#14213d"; ctx.font = "900 50px Nunito"; ctx.fillText("Schwerkraft weltweit ausgefallen", x0 + 26, y + 54);
+  ctx.restore(); }
 // ===== Video 24: Schwerkraft fällt aus – Ego-Perspektive, schwebende Stadt, Kampf in der Luft, Absturz =====
 let BLACK = 0, WHITE = 0, RED = 0;
 const E = 1.65, GRAV = 10;
@@ -845,7 +882,7 @@ const GY = 31.4, GSURF = [FTC[0] + NRM[0] * FTR(GY), GY, FTC[1] + NRM[2] * FTR(G
 // [t, x, y, z, Ease des Abschnitts bis hierher, Bogen]
 const MEK = () => [[0, 6, E, 8], [6.37, 6, E, 8, "lin"], [9.81, 6.1, E + 0.35, 7.8, "eio"], [12.35, 6.6, 3.8, 7.1, "ein"], [13.68, 7.0, 6.9, 6.5, "lin"], [18.0, 4.7, 22.4, 4.7, "eout"], [H1(), 4.5, 22.5, 4.5, "eio"],
   [H2() - 0.12, 0.6, 23.5, 0.1, "eout", 1.0], [H2(), 0.5, 23.5, 0.0, "eio"], [19.95, -3, 24.5, -4, "eout", 1.0], [28.3, D0[0], D0[1], D0[2], "eio"], [PUSHB() + 0.05, D0[0] - 0.05, D0[1] + 0.05, D0[2] - 0.05, "eio"],
-  [RAM(), RAMP_[0] - FWD[0] * 0.9, RAMP_[1], RAMP_[2] - FWD[2] * 0.9, "ein"], [CATCH(), RAMP_[0] - FWD[0] * 0.3, 28.6, RAMP_[2] - FWD[2] * 0.3, "eout"], [42.95, -8.6, 31.6, -14.4, "eio"], [PUSH4(), P44[0], P44[1], P44[2], "eio"],
+  [RAM(), RAMP_[0] - FWD[0] * 0.9, RAMP_[1], RAMP_[2] - FWD[2] * 0.9, "ein"], [CATCH(), RAMP_[0] - FWD[0] * 0.3, 28.6, RAMP_[2] - FWD[2] * 0.3, "eout"], [43.58, -8.6, 31.6, -14.4, "eio"], [PUSH4(), P44[0], P44[1], P44[2], "eio"],
   [GRIP(), GEYE[0], GEYE[1], GEYE[2], "lin", 0.6], [1e9, GEYE[0], GEYE[1], GEYE[2], "lin"]];
 let _MEK = null;
 function meAt(t) { const K = _MEK || (_MEK = MEK()); let i = 0; while (i < K.length - 2 && t > K[i + 1][0]) i++; const A = K[i], B = K[i + 1]; const r = clamp((t - A[0]) / Math.max(0.001, B[0] - A[0]));
@@ -854,9 +891,9 @@ function meAt(t) { const K = _MEK || (_MEK = MEK()); let i = 0; while (i < K.len
   if (t > 6.37 && t < 9.81) p[1] += Math.abs(Math.sin((t - 6.37) * 9)) * 0.06 * (1 - ramp(t, 6.37, 8));
   return p; }
 // angezeigte Höhe (passt zu „Zehn Meter. Zwanzig.“)
-function altAt(t) { const K = [[0, 0], [9.81, 0], [13.68, 5], [T.zehn, 10], [T.zwanzig, 20], [19.95, 22], [28.3, 25], [36.75, 27], [T.dreissig, 30], [GRIP(), 31], [1e9, 31]]; let i = 0; while (i < K.length - 2 && t > K[i + 1][0]) i++; return lerp(K[i][1], K[i + 1][1], clamp((t - K[i][0]) / (K[i + 1][0] - K[i][0]))); }
+function altAt(t) { const K = [[0, 0], [9.81, 0], [13.68, 5], [T.zehn, 10], [T.zwanzig, 20], [19.95, 22], [28.3, 25], [37.38, 27], [T.dreissig, 30], [GRIP(), 31], [1e9, 31]]; let i = 0; while (i < K.length - 2 && t > K[i + 1][0]) i++; return lerp(K[i][1], K[i + 1][1], clamp((t - K[i][0]) / (K[i + 1][0] - K[i][0]))); }
 // ---------- Szenen ----------
-const SCN = () => [[5.2, "drone"], [19.6, "pov"], [T.n1, "orbit"], [T.s6, "news"], [T.s7, "spree"], [40.9, "pov"], [T.s12, "below"], [T.s13, "pov"], [T.eins, "grip"], [T.kracht, "pov"], [50.7, "fall"], [T.s15, "crash"], [1e9, "end"]];
+const SCN = () => [[5.2, "drone"], [19.6, "pov"], [T.n1, "orbit"], [T.s6, "news"], [T.s7, "spree"], [T.d1, "pov"], [T.s8, "gclose"], [41.53, "pov"], [T.s12, "below"], [T.s13, "pov"], [T.eins, "grip"], [T.kracht, "pov"], [51.33, "fall"], [T.s15, "crash"], [1e9, "end"]];
 function sceneAt(t) { const S = SCN(); for (let i = 0; i < S.length; i++) if (t < S[i][0]) return { n: S[i][1], a: i ? S[i - 1][0] : 0, b: S[i][0] }; }
 const isPov = (s) => s.n === "pov";
 // ---------- Spezial-Objekte ----------
@@ -893,9 +930,9 @@ const AIM = () => { const me = meAt, F = (k, dy = 0) => () => { const m = meAt(T
   return [[5.2, [-24, 9, -26], 60], [5.9, [30, 2.5, 6], 62], [6.6, [30, 3, 2], 62], [7.44, [30, 6, -6], 64], [7.9, () => { const b = busrPos(TNOW); return [b[0], b[1] + 2, b[2]]; }, 64], [8.45, [-4, 3, 2], 64], [9.3, [-6, 2.5, 4], 64], [9.81, [2, 0, 0], 70], [10.4, [4, 0.5, 2], 68],
     [10.71, () => kumpelHead(), 60], [12.15, () => kumpelHead(), 60], [12.35, [7.6, 3.6, 5.6], 62], [13.4, [7.6, 5.0, 5.6], 62], [13.68, [7.6, 2.0, 5.6], 64], [14.6, [7.4, 0, 5.0], 70], [15.83, [5.2, 0, 4.4], 74], [16.6, () => { const b = busrPos(TNOW); return [b[0], b[1], b[2]]; }, 70], [17.53, () => { const b = busrPos(TNOW); return [b[0], b[1], b[2]]; }, 68],
     [17.9, [1.5, 24.0, 1.0], 66], [H1(), [0.5, 25.2, 0], 66], [H2() - 0.1, [-3, 26.2, -4], 70], [19.6, [-6, 26.5, -8], 70],
-    [28.3, F(4, -0.8), 62], [28.9, () => phoneFloat(TNOW), 58], [29.2, () => phoneFloat(TNOW), 58], [T.typ + 0.3, () => thiefHead(), 60], [T.d1, () => thiefHead(), 56], [31.9, () => thiefHead(), 56], [32.2, () => { const b = bus2Pos(TNOW); return [b[0], b[1] + 1.6, b[2]]; }, 62], [PUSHB() + 0.1, () => thiefHead(), 66], [RAM(), () => thiefHead(), 74],
-    [T.wirbel + 0.3, () => thiefHead(), 64], [35.9, () => { const p = phonePos(TNOW); return p || thiefHead(); }, 58], [CATCH(), F(0.6, -0.5), 58], [T.piept, F(0.6, -0.55), 54], [39.5, F(0.6, -0.55), 54], [T.dreissig + 0.1, F(3, -28), 72], [40.9, F(3, -28), 72],
-    [T.s12, [FTC[0], 33, FTC[1]], 60], [T.turm + 0.5, [FTC[0], 140, FTC[1]], 56], [43.9, [FTC[0], 60, FTC[1]], 60], [PUSH4() - 0.2, [P44[0] + NRM[0] * -2, 29.5, P44[2] + NRM[2] * -2], 64], [PUSH4() + 0.2, [FTC[0], 32, FTC[1]], 70], [GRIP(), [FTC[0], 31.6, FTC[1]], 62], [46.7, [FTC[0], 34, FTC[1]], 62],
+    [28.3, F(4, -0.8), 62], [28.9, () => phoneFloat(TNOW), 58], [29.2, () => phoneFloat(TNOW), 58], [T.typ + 0.3, () => thiefHead(), 60], [T.d1, () => thiefHead(), 56], [32.53, () => thiefHead(), 56], [32.83, () => { const b = bus2Pos(TNOW); return [b[0], b[1] + 1.6, b[2]]; }, 62], [PUSHB() + 0.1, () => thiefHead(), 66], [RAM(), () => thiefHead(), 74],
+    [T.wirbel + 0.3, () => thiefHead(), 64], [36.53, () => { const p = phonePos(TNOW); return p || thiefHead(); }, 58], [CATCH(), F(0.6, -0.5), 58], [T.piept, F(0.6, -0.55), 54], [40.13, F(0.6, -0.55), 54], [T.dreissig + 0.1, F(3, -28), 72], [41.53, F(3, -28), 72],
+    [T.s12, [FTC[0], 33, FTC[1]], 60], [T.turm + 0.5, [FTC[0], 140, FTC[1]], 56], [44.53, [FTC[0], 60, FTC[1]], 60], [PUSH4() - 0.2, [P44[0] + NRM[0] * -2, 29.5, P44[2] + NRM[2] * -2], 64], [PUSH4() + 0.2, [FTC[0], 32, FTC[1]], 70], [GRIP(), [FTC[0], 32.23, FTC[1]], 62], [47.33, [FTC[0], 34, FTC[1]], 62],
     [T.eins, () => add3(GEYE, NRM, 26).map((v, k) => (k === 1 ? 6 : v)), 66], [TF(), () => add3(GEYE, NRM, 30).map((v, k) => (k === 1 ? 0 : v)), 70], [T.kracht, () => add3(GEYE, NRM, 34).map((v, k) => (k === 1 ? 0 : v)), 70]]; };
 let _AIM = null;
 function povAim(t) { const K = _AIM || (_AIM = AIM()); let i = 0; while (i < K.length - 2 && t > K[i + 1][0]) i++; const A = K[i], B = K[i + 1]; const u = eio(clamp((t - A[0]) / Math.max(0.01, B[0] - A[0]))); const a = aimP(A[1]), b = aimP(B[1]); return [[lerp(a[0], b[0], u), lerp(a[1], b[1], u), lerp(a[2], b[2], u)], lerp(A[2], B[2], u)]; }
@@ -906,7 +943,8 @@ function camFor(s, t) {
   switch (s.n) {
     case "drone": return kf([L(T.s1, 34, 214, 46, FTC[0], 212, FTC[1], 48), L(4.15, 40, 52, 46, 6, 1, 8, 54), L(5.2, 11.5, 2.4, 15, 6, 1.4, 8, 60)], t);
     case "orbit": { const u = (t - s.a) / (s.b - s.a), a = 2.4 + u * 1.3, R = 5.8 - u * 0.8; return L(t, m[0] + Math.cos(a) * R, m[1] + 0.6 - u * 0.8, m[2] + Math.sin(a) * R, m[0], m[1] - 0.6, m[2], 60); }
-    case "news": { const u = eio(ramp(t, s.a, s.b)); return L(t, lerp(-20, -25, u), lerp(20, 23, u), lerp(16, 9, u), NEWS.g.position.x, 26, NEWS.g.position.z, lerp(62, 58, u)); }
+    case "news": { const u = eio(ramp(t, s.a, s.b)); return L(t, lerp(0.4, 0.15, u), -200 + 1.38, lerp(3.0, 2.3, u), 0, -200 + 1.08, -0.8, 40); }
+    case "gclose": { const h = thiefHead(), m2 = meAt(t), d = [m2[0] - h.x, 0, m2[2] - h.z], n = Math.hypot(d[0], d[2]) || 1, u = (t - s.a) / (s.b - s.a), side = [-d[2] / n, 0, d[0] / n], R = lerp(1.9, 1.35, eio(u)); return L(t, h.x + d[0] / n * R + side[0] * 0.45, h.y + 0.12, h.z + d[2] / n * R + side[2] * 0.45, h.x, h.y - 0.05, h.z, 48); }
     case "spree": { const u = eio(ramp(t, s.a, s.b)); return L(t, lerp(16, 30, u), lerp(30, 20, u), lerp(34, 22, u), lerp(60, 60, u), lerp(-2, 12, u), lerp(-14, -24, u), lerp(62, 58, u)); }
     case "below": { const u = eio(ramp(t, s.a, s.b)); return L(t, lerp(-1, -2.5, u), 1.4, lerp(4, 2, u), m[0], m[1] - 0.8, m[2], lerp(72, 64, u)); }
     case "grip": { const tg = [-NRM[2], 0, NRM[0]], c = add3(add3(add3(GSURF, NRM, 2.4), tg, 1.9), [0, -0.5 + (t - s.a) * 0.3, 0]); return L(t, c[0], c[1], c[2], GEYE[0], GEYE[1] - 0.55, GEYE[2], 54); }
@@ -924,7 +962,7 @@ function camFor(s, t) {
 function setupCamera(t, s) { const [, x, y, z, yaw, pitch, fov, roll = 0] = camFor(s, t); CAM.position.set(x, y, z); CAM.fov = fov; CAM.updateProjectionMatrix(); CAM.rotation.order = "YXZ"; CAM.rotation.set(pitch, -yaw, roll + (isPov(s) ? 0 : Math.sin(t * 0.45) * 0.006)); CAM.updateMatrixWorld(true); }
 // ---------- Licht ----------
 function lights(t, s) { skyU.top.value.set("#2f6fc4"); skyU.hor.value.set("#cfe4f6"); FOG.color.set("#cfdcea"); FOG.near = 90; FOG.far = 900; SC.fog = FOG; HEMI.color.set("#eef6ff"); HEMI.groundColor.set("#a89a88"); HEMI.intensity = 1.15; SUNL.color.set("#fff0d8"); SUNL.intensity = 2.6; R3.toneMappingExposure = 0.88;
-  const F = isPov(s) ? CAM.position : s.n === "drone" ? V3(6, 0, 8) : s.n === "news" ? V3(-40, 20, 4) : s.n === "spree" || s.n === "crash" || s.n === "fall" ? V3(46, 4, 0) : V3(...meAt(t)); const r = isPov(s) ? 24 : 46;
+  const F = isPov(s) ? CAM.position : s.n === "drone" ? V3(6, 0, 8) : s.n === "news" ? V3(0, -200, 0) : s.n === "spree" || s.n === "crash" || s.n === "fall" ? V3(46, 4, 0) : V3(...meAt(t)); const r = isPov(s) ? 24 : 46;
   Object.assign(SUNL.shadow.camera, { left: -r, right: r, top: r, bottom: -r }); SUNL.shadow.camera.updateProjectionMatrix(); SUNL.position.set(F.x + 40, F.y + 60, F.z + 25); SUNL.target.position.set(F.x, F.y, F.z); }
 // ---------- Schweben / Fallen ----------
 function flState(f, t) { // → [x,y,z, rx,ry,rz, landed]
@@ -969,7 +1007,7 @@ function updatePeople(t, s) {
       if (t > PUSHB()) { const u = ramp(t, PUSHB() + 0.6, RAM()); p.arms.forEach((a) => (a.rotation.x = lerp(-2.5, -1.4, u))); p.mouth.scale.y = 3.4; } }
     else { const d = t - RAM(); p.g.rotation.x = -d * 6 * Math.exp(-d * 0.15); p.g.rotation.z = d * 2.5; flail(p, t, 1.6); p.mouth.scale.y = 3.4; } }
   // Du (Außensicht)
-  const M = MEFULL; resetP(M); M.g.visible = !isPov(s) && s.n !== "news" && s.n !== "drone" || (s.n === "drone" && t > 4.0); if (!M.g.visible) return; const m = meAt(t);
+  const M = MEFULL; resetP(M); M.g.visible = !isPov(s) && s.n !== "news" && s.n !== "gclose" && s.n !== "drone" || (s.n === "drone" && t > 4.0); if (!M.g.visible) return; const m = meAt(t);
   if (t < T.ruck) { M.g.position.set(m[0], 0, m[2]); M.g.rotation.y = Math.atan2(FTC[0] - 6, FTC[1] - 8); return; }
   if (t < GRIP()) { M.g.position.set(m[0], m[1] - 1.55, m[2]); const h = heading(t); M.g.rotation.order = "YXZ"; M.g.rotation.y = h; M.g.rotation.x = s.n === "orbit" ? 0.9 + 0.2 * Math.sin(t * 2) : 0.2; flail(M, t, 0.6); if (s.n === "orbit") { M.arms.forEach((a) => (a.rotation.x = -2.6 + Math.sin(t * 5) * 0.4)); M.legs[0].rotation.x = 0.4; M.legs[1].rotation.x = -0.5; } return; }
   // am Fernsehturm
@@ -990,7 +1028,8 @@ function updateWorld(t, s) {
   FOUNTW.visible = t < 7.2;
   updBlobs(t); if (!EVENTS) buildEvents(); updPuffs(t);
   // Bildschirm
-  setNews(t > T.n1 - 0.3 ? 1 : 0, t > T.n1 && Math.floor(t * 2) % 2 === 0);
+  setNews(0, false);
+  { const A = ANCHOR; resetP(A); A.arms.forEach((a, k) => { a.rotation.x = -0.75; a.rotation.z = (k ? -1 : 1) * 0.12; }); A.mouth.scale.y = talkM(t, T.n1 + 0.05, T.s6 - 0.15, 2.2); A.head.rotation.x = 0.05 * Math.sin(t * 2.2); A.head.rotation.y = 0.06 * Math.sin(t * 1.3); }
   // Handy
   const pp = phonePos(t); PHONE.visible = !!pp && !isPov(s) ? !!pp : !!pp; if (pp) { PHONE.position.set(pp[0], pp[1], pp[2]); PHONE.rotation.set(t * 1.7, t * 1.1, t * 0.6); }
   if (t > T.typ + 0.43 && t < RAM() && THIEF.g.visible) { THIEF.arms[1].updateWorldMatrix(true, false); const h = THIEF.arms[1].localToWorld(_w.set(0, -0.6, 0.1)); PHONE.visible = true; PHONE.position.copy(h); PHONE.rotation.set(-0.4, THIEF.g.rotation.y + Math.PI, 0); }
@@ -1016,7 +1055,7 @@ function hands(t, s) { HAND.forEach((h) => (h.g.visible = false)); HPHONE.visibl
   for (const b of [H1(), H2()]) if (t >= b + 0.12 && t < b + 0.6) return both((k) => P_PUSHB(k, eout(ramp(t, b + 0.12, b + 0.4))));
   if (t < 28.3) return both((k) => P_FLOAT(k, t));
   if (t < T.typ + 0.45) { P_FLOAT(0, t, 0.5); const e = eout(ramp(t, 28.9, T.typ + 0.25)); P_REACH(1, e, 0.05, -0.18); return; }
-  if (t < 32.05) return both((k) => P_FLOAT(k, t, 0.7));
+  if (t < 32.68) return both((k) => P_FLOAT(k, t, 0.7));
   if (t < PUSHB() + 0.1) { HAND.forEach((h, k) => P_PLANT(k, 1)); HAND[0].g.position.x = -0.32; HAND[1].g.position.x = -0.05; return; }
   if (t < RAM() + 0.1) { const e = eout(ramp(t, RAM() - 0.35, RAM())); P_FIST(1, e); P_FIST(0, e * 0.4); return; }
   if (t < CATCH() - 0.5) return both((k) => P_FLOAT(k, t));
@@ -1030,18 +1069,19 @@ function hands(t, s) { HAND.forEach((h) => (h.g.visible = false)); HPHONE.visibl
 // ---------- Rendern ----------
 let ready = false, pending = 0;
 let HOOKF = 0, HOOKW = 0;
-function hookMap(t) { if (t >= T.s1) return null; if (t < 0.7) return lerp(16.95, 17.6, t / 0.7); if (t < 1.35) return lerp(33.45, 34.15, (t - 0.7) / 0.65); if (t < 2.05) return lerp(50.45, 51.45, (t - 1.35) / 0.7); return lerp(53.2, 54.4, (t - 2.05) / (T.s1 - 2.05)); }
+function hookMap(t) { if (t >= T.s1) return null; if (t < 0.7) return lerp(16.95, 17.6, t / 0.7); if (t < 1.35) return lerp(34.08, 34.78, (t - 0.7) / 0.65); if (t < 2.05) return lerp(51.08, 52.08, (t - 1.35) / 0.7); return lerp(53.83, 55.03, (t - 2.05) / (T.s1 - 2.05)); }
 function renderAt(t) { const hm = hookMap(t); if (hm) { HOOKF = 1; HOOKW = Math.max(0, 1 - Math.min(...[0.7, 1.35, 2.05].map((c) => Math.abs(t - c))) / 0.09) * 0.8; renderCore(hm); HOOKF = 0; return; } renderCore(t); }
 function renderCore(t) {
   TNOW = t; BOIL = Math.floor(t * 12); SID = 0; BLACK = 0; WHITE = 0; RED = 0;
   const s = sceneAt(t); updateWorld(t, s); updatePeople(t, s); setupCamera(t, s); lights(t, s); updateWorld(t, s); updatePeople(t, s); hands(t, s); CAM.updateMatrixWorld(true);
+  if (s.n === "news") { NCAM.position.set(-26, 22, 40); NCAM.lookAt(8, 10, 2); R3.setRenderTarget(NRT); R3.render(SC, NCAM); R3.setRenderTarget(null); }
   const src = render3D();
   const spd = isPov(s) && flying(t) ? 0.7 : s.n === "drone" ? 0.3 * ramp(t, 3.2, 4.0) * (1 - ramp(t, 4.6, 5.2)) : 0;
   composite(src, { tint: "rgba(255,220,170,0.12)", vig: s.n === "grip" || s.n === "below" ? 0.55 : 0.36, soft: 0.08, bloom: 0.25, blur: 8, mid0: 0.24, mid1: 0.8, speed: spd });
   screen();
   for (const [t0, k, d] of [[T.ruck, 0.35, 0.25], [RAM(), 0.6, 0.25], [TF(), 0.4, 0.3]]) if (t > t0 && t < t0 + d) WHITE = Math.max(WHITE, k * (1 - (t - t0) / d));
-  for (const c of [5.2, 19.6, T.n1, T.s6, T.s7, 40.9, T.s12, T.s13, T.eins, T.kracht, 50.7, T.s15]) if (Math.abs(t - c) < 0.07) BLACK = Math.max(BLACK, 0.5 * (1 - Math.abs(t - c) / 0.07));
-  RED = Math.max(0.45 * pulse(t, RAM(), 0.02, 0.5), 0.25 * ramp(t, 46.7, 48.2) * (t < TF() + 0.3 ? 1 : 0));
+  for (const c of [5.2, 19.6, T.n1, T.s6, T.s7, T.d1, T.s8, 41.53, T.s12, T.s13, T.eins, T.kracht, 51.33, T.s15]) if (Math.abs(t - c) < 0.07) BLACK = Math.max(BLACK, 0.5 * (1 - Math.abs(t - c) / 0.07));
+  RED = Math.max(0.45 * pulse(t, RAM(), 0.02, 0.5), 0.25 * ramp(t, 47.33, 48.83) * (t < TF() + 0.3 ? 1 : 0));
   if (HOOKF) WHITE = Math.max(WHITE, HOOKW);
   if (WHITE > 0) { ctx.fillStyle = "#fff"; ctx.globalAlpha = WHITE; ctx.fillRect(0, 0, W, H); ctx.globalAlpha = 1; }
   if (RED > 0) { const g = ctx.createRadialGradient(W / 2, H / 2, 380, W / 2, H / 2, 1150); g.addColorStop(0, "rgba(255,0,0,0)"); g.addColorStop(1, `rgba(200,0,0,${RED})`); ctx.fillStyle = g; ctx.fillRect(0, 0, W, H); }

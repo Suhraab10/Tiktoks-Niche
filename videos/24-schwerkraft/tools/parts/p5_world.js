@@ -24,8 +24,22 @@ function sideHud(t, place, grav, gcol, alt, t0) { screen(); ctx.save(); const a 
 function gravAt(t) { if (t < T.ruck) return 100; if (t < TF()) return Math.max(0, Math.round(100 * (1 - ramp(t, T.ruck, T.ruck + 0.6)))); return Math.round(100 * ramp(t, TF(), TF() + 0.3)); }
 function hud(t, s) {
   if (t < T.s1 + 0.25 || t > T.s16 - 0.1) return;
+  if (s && s.n === "news") { newsLT(t); return; }
   const g = gravAt(t);
+  if (t < T.ruck + 0.5) { const t0 = T.s1 + 0.25, u = clamp((t - t0) / (T.ruck - t0)), rem = Math.round(6 * 3600 * Math.pow(1 - u, 1.7)), hh = Math.floor(rem / 3600), mm = Math.floor(rem / 60) % 60, ss = rem % 60, p2 = (x) => String(x).padStart(2, "0");
+    const a = back(clamp((t - t0) / 0.25)) * (1 - ramp(t, T.ruck + 0.3, T.ruck + 0.5)); hudBox("SCHWERKRAFT FÄLLT AUS IN", rem > 0 ? `${p2(hh)}:${p2(mm)}:${p2(ss)}` : "JETZT!", rem > 0 ? (rem < 600 ? "#ff4a4a" : "#ffd21a") : "#ff4a4a", a * (rem > 0 ? 1 : pop(t, T.ruck)));
+    if (rem > 0) { screen(); ctx.save(); ctx.globalAlpha = a * (0.85 + 0.15 * Math.sin(t * 14)); ctx.shadowColor = "#000"; ctx.shadowBlur = 10; text("⏩ ZEITRAFFER ⏩", 540, 368, 38, { font: "Nunito", weight: "900", fill: "#ffffff" }); ctx.restore(); } }
   sideHud(t, "ALEXANDERPLATZ", g + " %", g > 90 ? "#7dff8a" : g > 0 ? "#ffd21a" : "#ff4a4a", Math.round(altAt(t)) + " m", T.s1 + 0.25);
   if (t > T.hebt - 0.2 && t < T.hebt + 1.3) { const t0 = T.hebt - 0.2, u = back(clamp((t - t0) / 0.25)) * (1 - ramp(t, t0 + 1.25, t0 + 1.5)); hudBox("SCHWERKRAFT", "0 %", "#ff4a4a", u * pop(t, t0)); }
   if (t > T.piept && t < TF() + 0.6) { const n = cdAt(t); let t0 = T.piept; for (let x = T.piept; x < t; x += 0.02) if (cdAt(x) !== cdAt(x - 0.02)) t0 = x; const u = back(clamp((t - T.piept) / 0.25)) * (1 - ramp(t, TF() + 0.35, TF() + 0.6)); hudBox("SCHWERKRAFT ZURÜCK IN", n === 0 ? "JETZT!" : String(n), n <= 3 ? "#ff4a4a" : "#ffd21a", u * pop(t, t0)); }
 }
+
+// Nachrichten-Bauchbinde (generisch, kein echtes Sender-Logo)
+function newsLT(t) { screen(); const t0 = T.n1, a = clamp((t - t0) / 0.3), y = 860;
+  ctx.save(); ctx.globalAlpha = a; ctx.textBaseline = "middle"; ctx.textAlign = "left";
+  const x0 = 60 - (1 - a) * 300;
+  ctx.fillStyle = "#0b2a66"; ctx.fillRect(x0, y - 150, 300, 64); ctx.fillStyle = "#fff"; ctx.font = "900 36px Nunito"; ctx.fillText("NEWS 24 · LIVE", x0 + 22, y - 117);
+  ctx.fillStyle = Math.floor(t * 2.5) % 2 ? "#e3262b" : "#ff3b3b"; ctx.fillRect(x0, y - 80, 420, 80); ctx.fillStyle = "#fff"; ctx.font = "900 50px Nunito"; ctx.fillText("EILMELDUNG", x0 + 26, y - 38);
+  ctx.fillStyle = "#f4f6fa"; ctx.fillRect(x0, y, 960, 104); ctx.fillStyle = "#0b2a66"; ctx.fillRect(x0, y + 104, 960, 14);
+  ctx.fillStyle = "#14213d"; ctx.font = "900 50px Nunito"; ctx.fillText("Schwerkraft weltweit ausgefallen", x0 + 26, y + 54);
+  ctx.restore(); }

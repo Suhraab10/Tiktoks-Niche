@@ -3,10 +3,10 @@
 import json, re, html
 D = json.load(open("tools/_timing.json")); SEG = D["seg"]
 S = json.load(open("skript.json"))
-NAMES = {"N": "EILMELDUNG", "X": "KUMPEL", "G": "RIESE", "D": "DIEB"}
-NCOL = {"N": "#ff4a4a", "X": "#ffd21a", "G": "#5dff8a", "D": "#ff9a3a"}
+NAMES = {"N": "NACHRICHTEN", "X": "KUMPEL", "G": "RIESE", "D": "GÜNTHER"}
+NCOL = {"N": "#ff4a4a", "X": "#ffd21a", "G": "#5dff8a", "D": "#5dd84a"}
 for k, ws in enumerate(SEG):
-    disp = [x for x in S[k]["text"].split() if x != "…"]; SEG[k] = [(disp[j], a, b) for (_, a, b, j) in ws]
+    disp = [x for x in S[k]["text"].split() if x != "…"]; SEG[k] = [(disp[j], a, b) for (_, a, b, j) in ws if disp[j] not in ("–", "—")]
 items = []
 for k in range(0, len(SEG)):
     ws = SEG[k]; who = S[k]["who"]; cur = []

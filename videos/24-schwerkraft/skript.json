@@ -84,19 +84,19 @@
  {
   "who": "H",
   "voice": "TX3LPaxmHKxFdv7VOQHJ",
-  "text": "Dann schnappt sich ein Typ dein Handy aus der Luft.",
-  "tts": "[excited] Dann schnappt sich ein Typ dein Handy aus der Luft.",
+  "text": "Dann schnappt sich Günther dein Handy aus der Luft.",
+  "tts": "[excited] Dann schnappt sich Günther dein Handy aus der Luft.",
   "pause_after": 0.05,
   "stability": 0.5,
   "tempo": 1.25
  },
  {
   "who": "D",
-  "voice": "IKne3meq5aSn9XLyUdCD",
-  "text": "Gehört jetzt mir, Digga!",
-  "tts": "[laughs] Gehört jetzt mir, Digga!",
+  "voice": "pqHfZKP75CvOlQylNhV4",
+  "text": "DU schon wieder?! Das Handy gehört jetzt mir, Digga!",
+  "tts": "[shouting] [furious] DU schon wieder?! Das Handy gehört jetzt mir, Digga!",
   "pause_after": 0.05,
-  "stability": 0.5,
+  "stability": 0.3,
   "tempo": 1.12
  },
  {
@@ -174,8 +174,8 @@
  {
   "who": "H",
   "voice": "TX3LPaxmHKxFdv7VOQHJ",
-  "text": "Was hättest du in den sechzig Sekunden gemacht? Schreib's in die Kommentare!",
-  "tts": "[curious] Was hättest du in den sechzig Sekunden gemacht? Schreib's in die Kommentare!",
+  "text": "Mach das Plus weg und abonnier – sonst verpasst du das nächste Chaos!",
+  "tts": "[excited] Mach das Plus weg und abonnier – sonst verpasst du das nächste Chaos!",
   "pause_after": 0.1,
   "stability": 0.5,
   "tempo": 1.25

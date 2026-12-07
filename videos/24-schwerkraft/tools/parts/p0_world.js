@@ -104,7 +104,23 @@ const PUFFS = []; for (let k = 0; k < 70; k++) { const s = new THREE.Sprite(new 
 const mk = (i, o = {}, sc = 1) => { const p = person2(i, { boots: ["#2a2a30", "#f4f2ee", "#8a3a2a"][i % 3], ...o }); p.g.rotation.order = "YXZ"; p.g.scale.setScalar(sc); CITY.add(p.g); ALL.push(p); p.sc = sc; return p; };
 const PEOPLE = []; { let n = 0, i = 0; while (n < 64) { i++; const x = -40 + rnd(i, 21) * 62, z = -60 + rnd(i, 22) * 104; if (Math.hypot(x - FTC[0], z - FTC[1]) < 20 || Math.hypot(x - 6, z - 8) < 3 || Math.hypot(x - FOUNT[0], z - FOUNT[1]) < 7) continue; const kid = rnd(i, 23) < 0.2; const p = mk(800 + i, { top: CLO[i % 10], hat: rnd(i, 24) < 0.15 ? CLO[(i + 4) % 10] : undefined }, kid ? 0.7 : 0.95 + rnd(i, 25) * 0.1); p.f = floater(p.g, x, 0, z, { ry: rnd(i, 26) * 6, vy: 0.08 + rnd(i, 27) * 0.22, cap: 3 + rnd(i, 28) * 5, kind: "person", w: [(rnd(i, 29) - 0.5) * 0.5, (rnd(i, 30) - 0.5) * 0.6, (rnd(i, 31) - 0.5) * 0.5] }); p.walk = rnd(i, 32) < 0.5; p.seed = 800 + i; PEOPLE.push(p); n++; } }
 const KUMPEL = mk(77, { top: "#e6b23a", hat: "#2e7fc2", hat2: "#f4f2ee" }); KUMPEL.seed = 77;
-const THIEF = mk(92, { top: "#1d1d24", pants: "#2a2a30", hair: "#1d1410", skin: "#e3b08a", beard: true, hat: "#3a3a40", hat2: "#3a3a40" }, 1.05); THIEF.seed = 92;
+const THIEF = mk(92, GUENTHER_OPT, 1.05); THIEF.seed = 92;
+// ---------- Nachrichtenstudio (unter der Erde, y = -200) ----------
+const STU = new THREE.Group(); STU.position.set(0, -200, 0); SC.add(STU);
+BOX(40, 0.2, 40, MAT("#1a2440", { roughness: 0.35 }), 0, -0.1, 0, STU);
+{ const tex = ctex(1024, 512, (c, w, h) => { const g = c.createLinearGradient(0, 0, w, h); g.addColorStop(0, "#0b3a8a"); g.addColorStop(1, "#06183f"); c.fillStyle = g; c.fillRect(0, 0, w, h);
+    c.strokeStyle = "rgba(140,200,255,0.25)"; c.lineWidth = 3; for (let k = 0; k < 7; k++) { c.beginPath(); c.ellipse(w * 0.22, h * 0.5, 190, 190 * (1 - k / 7), 0, 0, Math.PI * 2); c.stroke(); c.beginPath(); c.ellipse(w * 0.22, h * 0.5, 190 * (1 - k / 7), 190, 0, 0, Math.PI * 2); c.stroke(); }
+    for (let k = 0; k < 14; k++) { c.fillStyle = `rgba(120,190,255,${0.05 + 0.05 * (k % 3)})`; c.fillRect(w * 0.55 + k * 30, 0, 12, h); } });
+  const m = new THREE.Mesh(new THREE.PlaneGeometry(26, 13), new THREE.MeshBasicMaterial({ map: tex })); m.position.set(0, 6, -7); STU.add(m); }
+const NRT = new THREE.WebGLRenderTarget(640, 360); NRT.texture.colorSpace = THREE.SRGBColorSpace;
+const NCAM = new THREE.PerspectiveCamera(50, 16 / 9, 0.5, 2000);
+BOX(6.4, 3.8, 0.2, MAT("#0c0c12"), 0, 2.75, -5.9, STU);
+{ const m = new THREE.Mesh(new THREE.PlaneGeometry(6.0, 3.375), new THREE.MeshBasicMaterial({ map: NRT.texture, toneMapped: false })); m.position.set(0, 2.75, -5.78); STU.add(m); }
+// Tisch
+BOX(3.4, 0.08, 1.2, MAT("#f4f6fa", { roughness: 0.3 }), 0, 0.82, 0.15, STU); BOX(3.2, 0.78, 0.12, MAT("#0b3a8a"), 0, 0.4, 0.7, STU); BOX(3.2, 0.07, 0.13, MAT("#6ab8ff", { emissive: "#6ab8ff", emissiveIntensity: 1.2 }), 0, 0.62, 0.71, STU);
+{ const L = new THREE.PointLight("#fff4e8", 40, 30, 1.6); L.position.set(0.5, 4.5, 5); STU.add(L); const L2 = new THREE.PointLight("#9fc8ff", 18, 20, 1.6); L2.position.set(-3, 3, -2); STU.add(L2); }
+const ANCHOR = person2(305, { top: "#2c3e66", pants: "#2a2a30", hair: "#7a4228", skin: "#f2c9a8", long: true, boots: "#1a1a1a" }); ANCHOR.g.position.set(0, -0.3, -0.8); ANCHOR.legs.forEach((l) => (l.visible = false)); STU.add(ANCHOR.g);
+PM(PG.sph, MATS("#f4f2ee"), 0.09, 0.12, 0.05, 0, 1.4, 0.13, ANCHOR.g); // Bluse
 const MEFULL = person2(1, { ...ME_OPT, hat: "#c0392b", hat2: "#f4f2ee" }); MEFULL.g.rotation.order = "YXZ"; SC.add(MEFULL.g); MEFULL.g.visible = false;
 // Spezial-Objekte entlang deines Wegs
 const HC = [0, 1, 2, 3].map((k) => carR(["#2e7fc2", "#e86a9a", "#f4f2ee", "#d94a3a"][k]));
