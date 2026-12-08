@@ -34,7 +34,7 @@ open("compositions/info.html", "w").write(f'''<template>
     <div id="end" class="clip" data-start="{e2:.2f}" data-duration="{d2:.2f}" data-track-index="1">
       <div id="endin">
         <div class="t">Folg mir für mehr! 🔔</div>
-        <div class="row r1"><div class="ic"><div class="i" style="background:#e3262b">▶</div></div><div class="h"><small>YouTube</small>@WasWäreWenn1</div></div>
+        <div class="row r1"><div class="ic"><div class="i" style="background:#e3262b">▶</div></div><div class="h"><small>YouTube</small>@Knobelgedanken</div></div>
         <div class="row r2"><div class="ic"><div class="i" style="background:#111;border:4px solid #25f4ee">♪</div><div class="i" style="background:linear-gradient(45deg,#f9a03f,#e1306c,#8a3ab9)">◎</div><div class="i" style="background:#1877f2">f</div></div><div class="h"><small>TikTok · Instagram · Facebook</small>@Knobelgedanken</div></div>
       </div>
     </div>

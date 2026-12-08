@@ -111,9 +111,9 @@ Umsetzung: `hookMap(t)` in `renderAt` bildet 0 … s1 auf spätere Filmzeiten ab
   - einem Finger, der tippt;
   - einem ABONNIEREN-Button.
 - Danach etwa 2,8 s Account-Karte:
-  - YouTube **@WasWäreWenn1**
+  - YouTube **@Knobelgedanken** (ab Video 36; vorher @WasWäreWenn1)
   - TikTok / Instagram / Facebook **@Knobelgedanken**
-- Vorlage: `videos/24-schwerkraft/tools/build_info.py`. `T.ende` ist das Sprachende + 3,0 s.
+- Vorlage: `videos/35-everest/tools/build_info.py`. `T.ende` ist das Sprachende + 3,0 s.
 
 ## Look-Standard ab Video 25 (Vorgabe des Creators)
 - **Untertitel:** mittig bei `top: 1080px` (Höhe 260), **weiß** (#ffffff), Nunito Black 92 px, **schwarze Kontur** 18 px und schwarzer Schatten. Sprecher-Label farbig darüber. Vorlage: `videos/25-boden-lava/tools/build_overlays.py`.
