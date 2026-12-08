@@ -1,0 +1,199 @@
+[
+ {
+  "who": "H",
+  "voice": "TX3LPaxmHKxFdv7VOQHJ",
+  "text": "Was passiert, wenn du im Flugzeug in 11 Kilometern Höhe die Tür aufmachst?",
+  "tts": "[curious] Was passiert, wenn du im Flugzeug in elf Kilometern Höhe die Tür aufmachst?",
+  "pause_after": 0.15,
+  "stability": 0.5,
+  "tempo": 1.22,
+  "lead": 0.15
+ },
+ {
+  "who": "H",
+  "voice": "TX3LPaxmHKxFdv7VOQHJ",
+  "text": "Flug nach Mallorca. Du sitzt am Notausgang. Direkt neben dir: die Tür.",
+  "tts": "[calm] Flug nach Mallorca. Du sitzt am Notausgang. Direkt neben dir: die Tür.",
+  "pause_after": 0.2,
+  "stability": 0.5,
+  "tempo": 1.22,
+  "lead": 0.1
+ },
+ {
+  "who": "H",
+  "voice": "TX3LPaxmHKxFdv7VOQHJ",
+  "text": "Dein Sitznachbar schläft. Und du denkst: Was, wenn ich jetzt einfach … ziehe?",
+  "tts": "[whispers] Dein Sitznachbar schläft. Und du denkst: Was, wenn ich jetzt einfach … ziehe?",
+  "pause_after": 0.2,
+  "stability": 0.5,
+  "tempo": 1.22,
+  "lead": 0.1,
+  "cap": 0.6
+ },
+ {
+  "who": "H",
+  "voice": "TX3LPaxmHKxFdv7VOQHJ",
+  "text": "Du packst den Hebel. Du ziehst. Nichts passiert.",
+  "tts": "[nervous] Du packst den Hebel. Du ziehst. [pause] Nichts passiert.",
+  "pause_after": 0.2,
+  "stability": 0.5,
+  "tempo": 1.22,
+  "lead": 0.1,
+  "cap": 0.6
+ },
+ {
+  "who": "H",
+  "voice": "TX3LPaxmHKxFdv7VOQHJ",
+  "text": "Die Luft in der Kabine drückt die Tür von innen in den Rahmen. Mit rund 8 Tonnen. So schwer wie fünf Autos.",
+  "tts": "[serious] Die Luft in der Kabine drückt die Tür von innen in den Rahmen. Mit rund acht Tonnen. So schwer wie fünf Autos.",
+  "pause_after": 0.2,
+  "stability": 0.5,
+  "tempo": 1.22,
+  "lead": 0.1
+ },
+ {
+  "who": "F",
+  "voice": "EXAVITQu4vr4xnSDxMaL",
+  "text": "Hände weg von der Tür! Sofort hinsetzen!",
+  "tts": "[shouting] Hände weg von der Tür! Sofort hinsetzen!",
+  "pause_after": 0.2,
+  "stability": 0.5,
+  "tempo": 1.12,
+  "lead": 0.12,
+  "cap": 0.5
+ },
+ {
+  "who": "H",
+  "voice": "TX3LPaxmHKxFdv7VOQHJ",
+  "text": "Aber stell dir vor, die Tür fliegt trotzdem raus.",
+  "tts": "[mysterious] Aber stell dir vor, die Tür fliegt trotzdem raus.",
+  "pause_after": 0.2,
+  "stability": 0.5,
+  "tempo": 1.22,
+  "lead": 0.1
+ },
+ {
+  "who": "H",
+  "voice": "TX3LPaxmHKxFdv7VOQHJ",
+  "text": "Ein Knall. In einer Sekunde rast die Luft nach draußen. Alles, was nicht festgeschnallt ist, fliegt mit.",
+  "tts": "[panicked] Ein Knall! In einer Sekunde rast die Luft nach draußen. Alles, was nicht festgeschnallt ist, fliegt mit.",
+  "pause_after": 0.2,
+  "stability": 0.5,
+  "tempo": 1.22,
+  "lead": 0.1
+ },
+ {
+  "who": "H",
+  "voice": "TX3LPaxmHKxFdv7VOQHJ",
+  "text": "Die Kabine füllt sich mit Nebel. Draußen hat es minus 55 Grad.",
+  "tts": "[tense] Die Kabine füllt sich mit Nebel. Draußen hat es minus fünfundfünfzig Grad.",
+  "pause_after": 0.2,
+  "stability": 0.5,
+  "tempo": 1.22,
+  "lead": 0.1
+ },
+ {
+  "who": "H",
+  "voice": "TX3LPaxmHKxFdv7VOQHJ",
+  "text": "Plopp – die Sauerstoffmasken fallen runter.",
+  "tts": "[tense] Plopp – die Sauerstoffmasken fallen runter.",
+  "pause_after": 0.2,
+  "stability": 0.5,
+  "tempo": 1.22,
+  "lead": 0.1
+ },
+ {
+  "who": "H",
+  "voice": "TX3LPaxmHKxFdv7VOQHJ",
+  "text": "Du hast nur etwa 30 Sekunden, bevor dein Kopf nicht mehr richtig funktioniert. Erst deine Maske. Dann hilfst du den anderen.",
+  "tts": "[urgent] Du hast nur etwa dreißig Sekunden, bevor dein Kopf nicht mehr richtig funktioniert. Erst deine Maske. Dann hilfst du den anderen.",
+  "pause_after": 0.2,
+  "stability": 0.5,
+  "tempo": 1.22,
+  "lead": 0.1
+ },
+ {
+  "who": "P",
+  "voice": "onwK4e9ZLuTAKqWW03F9",
+  "text": "Notabstieg! Masken auf, anschnallen!",
+  "tts": "[urgent] Notabstieg! Masken auf, anschnallen!",
+  "pause_after": 0.2,
+  "stability": 0.5,
+  "tempo": 1.12,
+  "lead": 0.12,
+  "cap": 0.5,
+  "af": "highpass=f=350,lowpass=f=3200,acompressor=threshold=0.1:ratio=6,volume=1.6"
+ },
+ {
+  "who": "H",
+  "voice": "TX3LPaxmHKxFdv7VOQHJ",
+  "text": "Die Piloten drücken die Nase steil nach unten. Runter auf 3.000 Meter – dort kann man wieder normal atmen.",
+  "tts": "[urgent] Die Piloten drücken die Nase steil nach unten. Runter auf dreitausend Meter – dort kann man wieder normal atmen.",
+  "pause_after": 0.2,
+  "stability": 0.5,
+  "tempo": 1.22,
+  "lead": 0.1
+ },
+ {
+  "who": "H",
+  "voice": "TX3LPaxmHKxFdv7VOQHJ",
+  "text": "Es ruckelt. Leute schreien. Dein Herz hämmert.",
+  "tts": "[panicked] Es ruckelt. Leute schreien. Dein Herz hämmert.",
+  "pause_after": 0.2,
+  "stability": 0.5,
+  "tempo": 1.22,
+  "lead": 0.1
+ },
+ {
+  "who": "H",
+  "voice": "TX3LPaxmHKxFdv7VOQHJ",
+  "text": "Nach ein paar Minuten: Ruhe. Ihr seid unten. Alle leben.",
+  "tts": "[relieved] Nach ein paar Minuten: Ruhe. Ihr seid unten. Alle leben.",
+  "pause_after": 0.2,
+  "stability": 0.5,
+  "tempo": 1.22,
+  "lead": 0.1,
+  "cap": 0.5
+ },
+ {
+  "who": "H",
+  "voice": "TX3LPaxmHKxFdv7VOQHJ",
+  "text": "Klingt verrückt? 2024 flog in den USA wirklich ein Teil der Wand aus einem Flugzeug. Handys wurden rausgesaugt – aber alle haben überlebt.",
+  "tts": "[serious] Klingt verrückt? Zweitausendvierundzwanzig flog in den USA wirklich ein Teil der Wand aus einem Flugzeug. Handys wurden rausgesaugt – aber alle haben überlebt.",
+  "pause_after": 0.2,
+  "stability": 0.5,
+  "tempo": 1.22,
+  "lead": 0.1
+ },
+ {
+  "who": "H",
+  "voice": "TX3LPaxmHKxFdv7VOQHJ",
+  "text": "Zurück in der Realität: Die Tür bleibt zu. Und dein Gurt auch.",
+  "tts": "[calm] Zurück in der Realität: Die Tür bleibt zu. Und dein Gurt auch.",
+  "pause_after": 0.2,
+  "stability": 0.5,
+  "tempo": 1.22,
+  "lead": 0.1
+ },
+ {
+  "who": "K",
+  "voice": "N2lVS1w4EtoT3dr4eOWO",
+  "text": "Hä? Sind wir schon da?",
+  "tts": "[sleepy] Hä? Sind wir schon da?",
+  "pause_after": 0.2,
+  "stability": 0.5,
+  "tempo": 1.12,
+  "lead": 0.12,
+  "cap": 0.5
+ },
+ {
+  "who": "H",
+  "voice": "TX3LPaxmHKxFdv7VOQHJ",
+  "text": "Mach das Plus weg und abonnier – sonst verpasst du das nächste Chaos!",
+  "tts": "x",
+  "pause_after": 0.1,
+  "stability": 0.5,
+  "tempo": 1.25,
+  "reuse": true
+ }
+]
