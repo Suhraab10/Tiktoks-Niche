@@ -1,0 +1,186 @@
+[
+ {
+  "who": "H",
+  "voice": "TX3LPaxmHKxFdv7VOQHJ",
+  "text": "Was passiert, wenn du in Treibsand trittst?",
+  "tts": "[curious] Was passiert, wenn du in Treibsand trittst?",
+  "pause_after": 0.15,
+  "stability": 0.5,
+  "tempo": 1.22,
+  "lead": 0.15
+ },
+ {
+  "who": "H",
+  "voice": "TX3LPaxmHKxFdv7VOQHJ",
+  "text": "Nordsee, Ebbe. Du und dein Kumpel lauft ohne Führer raus ins Watt.",
+  "tts": "[calm] Nordsee, Ebbe. Du und dein Kumpel lauft ohne Führer raus ins Watt.",
+  "pause_after": 0.2,
+  "stability": 0.5,
+  "tempo": 1.22,
+  "lead": 0.1
+ },
+ {
+  "who": "K",
+  "voice": "IKne3meq5aSn9XLyUdCD",
+  "text": "Komm, nur noch bis zur Sandbank!",
+  "tts": "[excited] Komm, nur noch bis zur Sandbank!",
+  "pause_after": 0.2,
+  "stability": 0.5,
+  "tempo": 1.12,
+  "lead": 0.12,
+  "cap": 0.5
+ },
+ {
+  "who": "H",
+  "voice": "TX3LPaxmHKxFdv7VOQHJ",
+  "text": "Du machst einen Schritt. Und der Boden wird plötzlich weich wie Pudding.",
+  "tts": "[surprised] Du machst einen Schritt. Und der Boden wird plötzlich weich wie Pudding.",
+  "pause_after": 0.2,
+  "stability": 0.5,
+  "tempo": 1.22,
+  "lead": 0.1
+ },
+ {
+  "who": "H",
+  "voice": "TX3LPaxmHKxFdv7VOQHJ",
+  "text": "Zack – du steckst bis zu den Knien drin. Und es zieht weiter nach unten.",
+  "tts": "[panicked] Zack – du steckst bis zu den Knien drin. Und es zieht weiter nach unten.",
+  "pause_after": 0.2,
+  "stability": 0.5,
+  "tempo": 1.22,
+  "lead": 0.1
+ },
+ {
+  "who": "H",
+  "voice": "TX3LPaxmHKxFdv7VOQHJ",
+  "text": "Du willst das Bein rausziehen. Aber der Sand hält es fest wie Beton.",
+  "tts": "[nervous] Du willst das Bein rausziehen. Aber der Sand hält es fest wie Beton.",
+  "pause_after": 0.2,
+  "stability": 0.5,
+  "tempo": 1.22,
+  "lead": 0.1
+ },
+ {
+  "who": "H",
+  "voice": "TX3LPaxmHKxFdv7VOQHJ",
+  "text": "Durch deine Bewegung wird der Sand erst flüssig – und dann sackt er um deine Beine zusammen.",
+  "tts": "[serious] Durch deine Bewegung wird der Sand erst flüssig – und dann sackt er um deine Beine zusammen.",
+  "pause_after": 0.2,
+  "stability": 0.5,
+  "tempo": 1.22,
+  "lead": 0.1
+ },
+ {
+  "who": "H",
+  "voice": "TX3LPaxmHKxFdv7VOQHJ",
+  "text": "Forscher sagen: Mit Gewalt bräuchtest du so viel Kraft wie zum Hochheben eines Autos.",
+  "tts": "[serious] Forscher sagen: Mit Gewalt bräuchtest du so viel Kraft wie zum Hochheben eines Autos.",
+  "pause_after": 0.2,
+  "stability": 0.5,
+  "tempo": 1.22,
+  "lead": 0.1
+ },
+ {
+  "who": "H",
+  "voice": "TX3LPaxmHKxFdv7VOQHJ",
+  "text": "Die gute Nachricht: Ganz versinken kannst du nicht. Treibsand ist etwa doppelt so dicht wie dein Körper. Spätestens an der Hüfte ist Schluss.",
+  "tts": "[relieved] Die gute Nachricht: Ganz versinken kannst du nicht. Treibsand ist etwa doppelt so dicht wie dein Körper. Spätestens an der Hüfte ist Schluss.",
+  "pause_after": 0.2,
+  "stability": 0.5,
+  "tempo": 1.22,
+  "lead": 0.1
+ },
+ {
+  "who": "H",
+  "voice": "TX3LPaxmHKxFdv7VOQHJ",
+  "text": "Die schlechte Nachricht: In der Ferne glitzert es. Die Flut kommt.",
+  "tts": "[dramatic] Die schlechte Nachricht: [pause] In der Ferne glitzert es. Die Flut kommt.",
+  "pause_after": 0.2,
+  "stability": 0.5,
+  "tempo": 1.22,
+  "lead": 0.1,
+  "cap": 0.6
+ },
+ {
+  "who": "K",
+  "voice": "IKne3meq5aSn9XLyUdCD",
+  "text": "Nicht zappeln! Ganz langsam!",
+  "tts": "[shouting] Nicht zappeln! Ganz langsam!",
+  "pause_after": 0.2,
+  "stability": 0.5,
+  "tempo": 1.12,
+  "lead": 0.12,
+  "cap": 0.5
+ },
+ {
+  "who": "H",
+  "voice": "TX3LPaxmHKxFdv7VOQHJ",
+  "text": "Du wackelst vorsichtig mit den Beinen. So fließt Wasser nach und der Sand wird lockerer.",
+  "tts": "[tense] Du wackelst vorsichtig mit den Beinen. So fließt Wasser nach und der Sand wird lockerer.",
+  "pause_after": 0.2,
+  "stability": 0.5,
+  "tempo": 1.22,
+  "lead": 0.1
+ },
+ {
+  "who": "H",
+  "voice": "TX3LPaxmHKxFdv7VOQHJ",
+  "text": "Du lehnst dich nach hinten und verteilst dein Gewicht – als würdest du im Wasser treiben.",
+  "tts": "[tense] Du lehnst dich nach hinten und verteilst dein Gewicht – als würdest du im Wasser treiben.",
+  "pause_after": 0.2,
+  "stability": 0.5,
+  "tempo": 1.22,
+  "lead": 0.1
+ },
+ {
+  "who": "H",
+  "voice": "TX3LPaxmHKxFdv7VOQHJ",
+  "text": "Zentimeter für Zentimeter kommt das erste Bein frei. Dann das zweite.",
+  "tts": "[hopeful] Zentimeter für Zentimeter kommt das erste Bein frei. Dann das zweite.",
+  "pause_after": 0.2,
+  "stability": 0.5,
+  "tempo": 1.22,
+  "lead": 0.1
+ },
+ {
+  "who": "H",
+  "voice": "TX3LPaxmHKxFdv7VOQHJ",
+  "text": "Du robbst auf festen Boden. Und genau da, wo du gerade noch gesteckt hast, steht kurz darauf das Wasser.",
+  "tts": "[relieved] Du robbst auf festen Boden. Und genau da, wo du gerade noch gesteckt hast, steht kurz darauf das Wasser.",
+  "pause_after": 0.2,
+  "stability": 0.5,
+  "tempo": 1.22,
+  "lead": 0.1
+ },
+ {
+  "who": "H",
+  "voice": "TX3LPaxmHKxFdv7VOQHJ",
+  "text": "Also: Wattwandern nur mit Führer. Und im Treibsand: Ruhe bewahren, langsam bewegen.",
+  "tts": "[serious] Also: Wattwandern nur mit Führer. Und im Treibsand: Ruhe bewahren, langsam bewegen.",
+  "pause_after": 0.2,
+  "stability": 0.5,
+  "tempo": 1.22,
+  "lead": 0.1
+ },
+ {
+  "who": "K",
+  "voice": "IKne3meq5aSn9XLyUdCD",
+  "text": "Äh … dein Schuh steckt da übrigens noch drin.",
+  "tts": "[laughs] Äh … dein Schuh steckt da übrigens noch drin.",
+  "pause_after": 0.2,
+  "stability": 0.5,
+  "tempo": 1.12,
+  "lead": 0.12,
+  "cap": 0.5
+ },
+ {
+  "who": "H",
+  "voice": "TX3LPaxmHKxFdv7VOQHJ",
+  "text": "Mach das Plus weg und abonnier – sonst verpasst du das nächste Chaos!",
+  "tts": "x",
+  "pause_after": 0.1,
+  "stability": 0.5,
+  "tempo": 1.25,
+  "reuse": true
+ }
+]
