@@ -758,7 +758,7 @@ function treeR(x, z, s = 1) { const g = new THREE.Group(); g.position.set(x, 0, 
 for (let z = -66; z < 60; z += 12) if (z < 10 || z > 34) treeR(23.2, z, 0.95 + rnd(z, 1) * 0.2); for (let z = -120; z < 120; z += 14) treeR(76.5, z, 0.9);
 function kiosk(x, z, ry, label, col) { const g = new THREE.Group(); g.position.set(x, 0, z); g.rotation.y = ry; CITY.add(g); BOX(4, 2.6, 2.6, MAT("#f2ece0"), 0, 1.3, 0, g); BOX(4.4, 0.3, 3.4, MAT(col), 0, 2.75, 0.3, g); BOX(3.4, 0.9, 0.05, MAT("#9ec2e6", { roughness: 0.1 }), 0, 1.6, 1.31, g);
   const t = ctex(256, 64, (c, w, h) => { c.fillStyle = col; c.fillRect(0, 0, w, h); c.fillStyle = "#fff"; c.font = "900 40px Nunito"; c.textAlign = "center"; c.textBaseline = "middle"; c.fillText(label, w / 2, h / 2 + 2); }); BOX(4, 0.9, 0.08, new THREE.MeshBasicMaterial({ map: t }), 0, 3.4, 1.2, g); return g; }
-const KIOSKS = [[-12, 30, Math.PI, "CURRYWURST", "#d33a2a"], [16, 22, -Math.PI / 2, "SPÄTI", "#2a6ad3"], [-16, 8, Math.PI / 2, "DÖNER", "#e8a02a"]]; KIOSKS.forEach((k) => kiosk(...k));
+const KIOSKS = [[-12, 30, Math.PI, "HOT DOGS", "#d33a2a"], [16, 22, -Math.PI / 2, "SNACKS", "#2a6ad3"], [-16, 8, Math.PI / 2, "BREZELN", "#e8a02a"]]; KIOSKS.forEach((k) => kiosk(...k));
 // Großbildschirm an der Westfassade („Guten Morgen“)
 function newsDraw(c, w, h) { const s = w / 512; c.textAlign = "center"; c.textBaseline = "middle"; const g = c.createLinearGradient(0, 0, 0, h); g.addColorStop(0, "#1a5aa8"); g.addColorStop(1, "#06122a"); c.fillStyle = g; c.fillRect(0, 0, w, h); c.fillStyle = "#fff"; c.font = `900 ${100 * s}px Nunito`; c.fillText("GUTEN MORGEN", w / 2, h * 0.42); c.fillStyle = "#ffd21a"; c.font = `900 ${44 * s}px Nunito`; c.fillText("BERLIN · 08:14 · 21°C", w / 2, h * 0.68); }
 { const w = 26, h = 15, tex = ctex(512, Math.round(512 * h / w), (c, cw, ch) => newsDraw(c, cw, ch)); const g = new THREE.Group(); g.position.set(-49.6, 26, 2); g.rotation.y = Math.PI / 2; CITY.add(g); BOX(w + 0.8, h + 0.8, 0.4, MAT("#121218"), 0, 0, -0.22, g); g.add(new THREE.Mesh(new THREE.PlaneGeometry(w, h), new THREE.MeshBasicMaterial({ map: tex, toneMapped: false }))); }
@@ -766,7 +766,7 @@ function newsDraw(c, w, h) { const s = w / 512; c.textAlign = "center"; c.textBa
 const PUFFT = ctex(128, 128, (c, w, h) => { const g = c.createRadialGradient(64, 64, 4, 64, 64, 62); g.addColorStop(0, "rgba(255,255,255,0.95)"); g.addColorStop(0.5, "rgba(240,240,240,0.55)"); g.addColorStop(1, "rgba(240,240,240,0)"); c.fillStyle = g; c.fillRect(0, 0, w, h); });
 const PUFFS = []; for (let k = 0; k < 110; k++) { const s = new THREE.Sprite(new THREE.SpriteMaterial({ map: PUFFT, transparent: true, depthWrite: false, color: "#d8d0c4" })); s.visible = false; s.renderOrder = 3; SC.add(s); PUFFS.push(s); }
 // ---------- Fahrzeuge ----------
-const CARC = ["#d94a3a", "#2e7fc2", "#f4f2ee", "#1d1d24", "#e6b23a", "#2aa36b", "#8a8a92", "#e86a9a", "#f08a3a"];
+const CARC = ["#f2c230", "#f2c230", "#f2c230", "#1d1d24", "#f2c230", "#f4f2ee", "#f2c230", "#d94a3a", "#f2c230"];
 function carR(col) { const g = new THREE.Group(); CITY.add(g); const body = MATS(col, { roughness: 0.35, metalness: 0.3 }), gl = MATS("#1e2a3a", { roughness: 0.08, metalness: 0.6 });
   PM(PG.cap, body, 0.95, 0.75, 0.55, 0, 0.62, 0, g, Math.PI / 2); PM(PG.sph, gl, 0.78, 0.5, 1.15, 0, 1.08, -0.15, g); PM(PG.sph, body, 0.8, 0.38, 1.2, 0, 1.12, -0.15, g).scale.set(0.82, 0.42, 1.05);
   for (const [wx, wz] of [[-0.86, 1.35], [0.86, 1.35], [-0.86, -1.35], [0.86, -1.35]]) PM(PG.cyl, MATS("#141418"), 0.36, 0.26, 0.36, wx, 0.36, wz, g, 0, Math.PI / 2);
@@ -774,7 +774,7 @@ function carR(col) { const g = new THREE.Group(); CITY.add(g); const body = MATS
 function busR(col = "#f2c230", label = "M48") { const g = new THREE.Group(); CITY.add(g); const body = MATS(col, { roughness: 0.4, metalness: 0.2 });
   const b = new THREE.Mesh(new THREE.BoxGeometry(2.55, 3.0, 11.5), body); b.position.y = 1.85; b.castShadow = b.receiveShadow = true; g.add(b); for (const sx of [-1, 1]) BOX(0.05, 1.1, 10.2, MATS("#1e2a3a", { roughness: 0.08, metalness: 0.5 }), sx * 1.29, 2.4, 0.2, g);
   BOX(2.3, 1.2, 0.05, MATS("#1e2a3a", { roughness: 0.08, metalness: 0.5 }), 0, 2.3, -5.76, g); BOX(2.58, 0.25, 11.55, MATS("#2a2a30"), 0, 0.42, 0, g); BOX(1.4, 0.25, 2.2, MATS("#d8d4cc"), 0, 3.47, 2.5, g);
-  const t = ctex(256, 64, (c, w, h) => { c.fillStyle = "#111"; c.fillRect(0, 0, w, h); c.fillStyle = "#ffb02a"; c.font = "900 44px Nunito"; c.textAlign = "center"; c.textBaseline = "middle"; c.fillText(label + " ALEX", w / 2, h / 2 + 2); }); BOX(1.8, 0.4, 0.05, new THREE.MeshBasicMaterial({ map: t }), 0, 3.05, -5.78, g);
+  const t = ctex(256, 64, (c, w, h) => { c.fillStyle = "#111"; c.fillRect(0, 0, w, h); c.fillStyle = "#ffb02a"; c.font = "900 44px Nunito"; c.textAlign = "center"; c.textBaseline = "middle"; c.fillText(label + " CITY", w / 2, h / 2 + 2); }); BOX(1.8, 0.4, 0.05, new THREE.MeshBasicMaterial({ map: t }), 0, 3.05, -5.78, g);
   for (const z of [-3.8, 3.6]) for (const sx of [-1.1, 1.1]) PM(PG.cyl, MATS("#141418"), 0.5, 0.32, 0.5, sx, 0.5, z, g, 0, Math.PI / 2); return g; }
 // Straße: Autos fahren bis zum Zischen, bremsen, sinken etwas ein
 const ROADV = []; for (const [lx, dir] of [[27.5, 1], [30.5, 1], [33.5, -1], [36.5, -1]]) for (let z = -100; z < 100; z += 11 + rnd(lx * 9 + z, 1) * 9) ROADV.push({ g: carR(CARC[Math.floor(rnd(lx + z * 3, 2) * 9)]), x: lx, z, ry: dir > 0 ? Math.PI : 0, v: dir * (9 + rnd(z, 3) * 3), sink: 0.25 + rnd(z, 4) * 0.25, i: ROADV.length });
@@ -987,6 +987,50 @@ let RI = 0; const ringsReset = () => { RI = 0; RINGS.forEach((r) => (r.visible =
 function ring3(x, y, z, R, op, col = "#d8f2ff") { if (RI >= RINGS.length || R <= 0.05 || op <= 0.01) return; const m = RINGS[RI++]; m.visible = true; m.position.set(x, y, z); m.scale.setScalar(R); m.material.opacity = clamp(op); m.material.color.set(col); }
 // wiederholte Wellen: Quelle (x,z), Start t0, Geschwindigkeit v, Periode per, max. Radius
 function waves(t, x, y, z, t0, v, per, Rmax, op = 0.7, col) { if (t < t0) return; const d = t - t0; for (let n = 0; n * per <= d; n++) { const R = (d - n * per) * v; if (R > Rmax) continue; ring3(x, y, z, R, op * (1 - R / Rmax), col); } }
+// ===== Video 31: Leuchtreklame-Kreuzung (nachts): Werbetafeln, Laufschriften, Bildschirm-Turm statt Fernsehturm =====
+{ FTURM.visible = false; CITY.children.forEach((o) => { const p = o.position; if ((Math.abs(p.x + 49.6) < 0.5 && Math.abs(p.y - 26) < 0.5) || (Math.abs(p.x - CLK[0]) < 0.1 && Math.abs(p.z - CLK[1]) < 0.1)) o.visible = false; }); }
+const ADS = [["NOVA COLA", "Eiskalt. Immer.", "#d8202a", "#ff5a4a", "#ffffff", 0], ["ZAPP!", "ENERGY DRINK", "#0a2a12", "#2aff6a", "#d8ff3a", 1], ["PIXEL X", "Das neue Handy", "#0a0a14", "#3a6aff", "#ffffff", 2], ["MEGA BURGER", "Doppelt so groß", "#ffb21a", "#ff6a1a", "#2a1206", 3],
+  ["STARLIGHT", "DAS MUSICAL", "#1a0628", "#b04aff", "#ffd21a", 4], ["TURBO", "SNEAKERS", "#f4f4f4", "#ff3a6a", "#141414", 5], ["BLIX TV", "Jetzt streamen", "#06122a", "#1ad0ff", "#ffffff", 2], ["LUNA", "PARFUM", "#2a0a1a", "#ff7ab0", "#ffe0f0", 4],
+  ["FUNKY PIZZA", "24/7 geöffnet", "#1a8a3a", "#ffd21a", "#ffffff", 3], ["ROCKET GAMES", "Level up!", "#14062a", "#ff3ad8", "#3affff", 1], ["MEGA SALE", "-70 %", "#ffe11a", "#ff2a2a", "#141414", 0], ["CHOCO BOOM", "Knusper-Riegel", "#3a1a0a", "#ff9a3a", "#ffe0b0", 5],
+  ["AQUA", "fresh water", "#e8f8ff", "#2ab0ff", "#0a3a6a", 2], ["GALAXY BANK", "Dein Geld. Sicher.", "#0a1a3a", "#ffd21a", "#ffffff", 4], ["00:00", "UM MITTERNACHT KLATSCHT DIE WELT", "#0a0a0a", "#ffd21a", "#ffffff", 6], ["FLASH", "Kamera 200 MP", "#141414", "#ff5a1a", "#ffffff", 1]];
+function adTex(k, aspect) { const A = ADS[k % ADS.length], W = 512, H = Math.max(128, Math.round(512 / aspect)); return ctex(W, H, (c, w, h) => { const [brand, sub, bg, acc, fg, st] = A;
+  const g = c.createLinearGradient(0, 0, w, h); g.addColorStop(0, bg); g.addColorStop(1, st === 0 || st === 3 ? acc : bg); c.fillStyle = g; c.fillRect(0, 0, w, h);
+  c.save(); c.globalAlpha = 0.85; c.fillStyle = acc; if (st === 1) { for (let i = 0; i < 6; i++) { c.beginPath(); c.moveTo(w * (i / 6), 0); c.lineTo(w * (i / 6 + 0.08), 0); c.lineTo(w * (i / 6 - 0.1), h); c.lineTo(w * (i / 6 - 0.18), h); c.fill(); } }
+  else if (st === 2) { c.beginPath(); c.arc(w * 0.78, h * 0.5, Math.min(w, h) * 0.38, 0, 7); c.fill(); c.fillStyle = bg; c.beginPath(); c.arc(w * 0.78, h * 0.5, Math.min(w, h) * 0.26, 0, 7); c.fill(); }
+  else if (st === 4) { for (let i = 0; i < 40; i++) { c.globalAlpha = 0.3 + 0.7 * rnd(i + k * 50, 3); c.beginPath(); c.arc(rnd(i + k * 50, 1) * w, rnd(i + k * 50, 2) * h, 2 + rnd(i, 4) * 5, 0, 7); c.fill(); } }
+  else if (st === 5) { c.beginPath(); c.ellipse(w * 0.72, h * 0.62, w * 0.3, h * 0.2, -0.3, 0, 7); c.fill(); }
+  else if (st === 6) { c.fillRect(0, h * 0.72, w, h * 0.06); } else { c.globalAlpha = 0.35; c.beginPath(); c.arc(w * 0.85, h * 0.2, h * 0.6, 0, 7); c.fill(); } c.restore();
+  const big = Math.min(h * 0.42, (w * 0.86) / Math.max(4, brand.length * 0.62)); c.textAlign = "center"; c.textBaseline = "middle"; c.font = `900 ${big}px Nunito`; c.lineJoin = "round"; c.lineWidth = big * 0.12; c.strokeStyle = "#00000080"; c.strokeText(brand, w / 2, h * 0.42); c.fillStyle = fg; c.fillText(brand, w / 2, h * 0.42);
+  const sm = Math.min(h * 0.16, (w * 0.9) / Math.max(6, sub.length * 0.55)); c.font = `900 ${sm}px Nunito`; c.fillStyle = acc === bg ? fg : (st === 6 ? acc : fg); c.globalAlpha = 0.95; c.fillText(sub, w / 2, h * 0.78); c.globalAlpha = 1;
+  c.strokeStyle = acc; c.lineWidth = 10; c.strokeRect(5, 5, w - 10, h - 10); }); }
+const NEONC = ["#ff3ad8", "#1ad0ff", "#ffd21a", "#3aff6a", "#ff5a3a", "#b04aff"];
+const ADM = []; let ADK = 0;
+function billboard(par, w, h, k) { const t = adTex(k, w / h); const m = new THREE.MeshBasicMaterial({ map: t, toneMapped: false }); m.color.setScalar(0.92); ADM.push(m); const g = new THREE.Group(); par.add(g);
+  const p = new THREE.Mesh(new THREE.PlaneGeometry(w, h), m); g.add(p); const nc = NEONC[k % NEONC.length], fm = new THREE.MeshBasicMaterial({ color: nc, toneMapped: false });
+  for (const [x, y, sx, sy] of [[0, h / 2 + 0.12, w + 0.5, 0.24], [0, -h / 2 - 0.12, w + 0.5, 0.24], [w / 2 + 0.12, 0, 0.24, h], [-w / 2 - 0.12, 0, 0.24, h]]) { const b = new THREE.Mesh(new THREE.BoxGeometry(sx, sy, 0.2), fm); b.position.set(x, y, 0.05); g.add(b); }
+  const back = new THREE.Mesh(new THREE.BoxGeometry(w + 0.6, h + 0.6, 0.4), MAT("#141418")); back.position.z = -0.25; g.add(back); return g; }
+// Laufschrift
+const TICKT = ctex(2048, 64, (c, w, h) => { c.fillStyle = "#050505"; c.fillRect(0, 0, w, h); c.font = "900 44px Nunito"; c.textBaseline = "middle"; const s = "+++ UM MITTERNACHT KLATSCHT DIE GANZE WELT +++ NOVA COLA +++ STARLIGHT – DAS MUSICAL +++ MEGA SALE -70 % +++ "; let x = 10; for (let i = 0; i < 3; i++) { c.fillStyle = ["#ffd21a", "#1ad0ff", "#ff3ad8"][i]; c.fillText(s, x, h / 2 + 2); x += c.measureText(s).width; } });
+TICKT.wrapS = THREE.RepeatWrapping; const TICKM = [];
+function ticker(par, len) { const t = TICKT.clone(); t.needsUpdate = true; t.wrapS = THREE.RepeatWrapping; t.repeat.set(len / 40, 1); const m = new THREE.MeshBasicMaterial({ map: t, toneMapped: false }); TICKM.push(m); const p = new THREE.Mesh(new THREE.PlaneGeometry(len, 1.3), m); par.add(p); return p; }
+// Fassaden mit Werbetafeln belegen (Seite zum Platz)
+function dressFacade(cx, cz, ry, len, h, seed) { const g = new THREE.Group(); g.position.set(cx, 0, cz); g.rotation.y = ry; CITY.add(g);
+  const tk = ticker(g, len - 1); tk.position.set(0, 5.4, 0.5);
+  let x = -len / 2 + 1; while (x < len / 2 - 4) { const w = Math.min(len / 2 - 1 - x, 7 + rnd(x + seed, 61) * 9); let y = 7.5; while (y < h - 4) { const hh = Math.min(h - 2 - y, 5 + rnd(x * 3 + y + seed, 62) * 8); if (hh > 3.5 && rnd(x + y * 7 + seed, 63) < 0.8) { const b = billboard(g, w - 0.8, hh - 0.8, ADK++); b.position.set(x + w / 2, y + hh / 2, 0.7); } y += hh + 0.4; } x += w + 0.3; } }
+for (const B of BLDS) { const len = (B.x1 - B.x0), dep = (B.z0 - B.z1);
+  if (B.x1 <= -50 + 0.1 && B.x0 < -60) dressFacade(B.x1, (B.z0 + B.z1) / 2, Math.PI / 2, dep, B.h, B.z0);
+  else if (B.z1 >= 49.9 && B.z1 <= 50.1) dressFacade((B.x0 + B.x1) / 2, B.z1, Math.PI, len, B.h, B.x0);
+  else if (B.z0 <= -75.9 && B.z0 >= -76.1) dressFacade((B.x0 + B.x1) / 2, B.z0, 0, len, B.h, B.x0 + 7);
+  else if (B.x0 >= 78.9 && B.x0 <= 79.1) dressFacade(B.x0, (B.z0 + B.z1) / 2, -Math.PI / 2, dep, B.h, B.z0 + 3); }
+// Bildschirm-Turm am Platzende (statt Fernsehturm)
+const TOWER = new THREE.Group(); TOWER.position.set(FTC[0], 0, FTC[1]); CITY.add(TOWER);
+{ const TW = 13, TH = 96; const b = new THREE.Mesh(new THREE.BoxGeometry(TW, TH, TW), facMat(4, TW / 8, TH / 16)); b.position.y = TH / 2; b.castShadow = true; TOWER.add(b); BOX(TW + 1, 1, TW + 1, MAT("#e8e2d6"), 0, TH + 0.5, 0, TOWER); BOX(0.4, 14, 0.4, MAT("#c8c8d0"), 0, TH + 7, 0, TOWER);
+  const tip = new THREE.Mesh(new THREE.SphereGeometry(0.7, 12, 8), new THREE.MeshBasicMaterial({ color: "#ff3a3a", toneMapped: false })); tip.position.y = TH + 14.5; TOWER.add(tip);
+  for (let s = 0; s < 4; s++) { const f = new THREE.Group(); f.rotation.y = s * Math.PI / 2; TOWER.add(f); let y = 6; for (let j = 0; j < 6; j++) { const hh = 6 + rnd(s * 9 + j, 71) * 5; const bb = billboard(f, TW - 1.4, hh - 0.6, ADK++); bb.position.set(0, y + hh / 2, TW / 2 + 0.55); y += hh + 0.3; } const tk = ticker(f, TW); tk.position.set(0, 4.2, TW / 2 + 0.6); } }
+// farbige Lichter vom Reklame-Leuchten
+const NEONL = []; for (const [x, y, z, c] of [[-46, 18, -10, "#ff3ad8"], [-30, 18, 46, "#1ad0ff"], [-10, 18, -70, "#ffd21a"], [10, 18, 46, "#b04aff"], [-20, 30, -20, "#ffffff"], [18, 16, -20, "#ff5a3a"]]) { const l = new THREE.PointLight(c, 0, 0, 1.2); l.position.set(x, y, z); SC.add(l); NEONL.push(l); }
+function squareUpdate(t, on) { TICKM.forEach((m, k) => { m.map.offset.x = (t * 0.25 + k * 0.13) % 1; }); NEONL.forEach((l, k) => (l.intensity = on ? 260 * (0.85 + 0.15 * Math.sin(t * 2.3 + k)) : 0)); }
+GROUND.material.color.set("#5e5866"); FACMS.forEach((m) => m.color.set("#7e7890")); BGM.forEach((m) => m.color.set("#6a6680"));
 // ===== Video 31: 2D-Nachbearbeitung (Tilt-Shift, Bloom, Grading) + HUD =====
 const blurC = document.createElement("canvas"); blurC.width = W; blurC.height = H; const bctx = blurC.getContext("2d");
 const bloomC = document.createElement("canvas"); bloomC.width = W / 4; bloomC.height = H / 4; const blctx = bloomC.getContext("2d");
@@ -1015,12 +1059,12 @@ function hud(t, s) {
   if (t < T.s1 + 0.25 || t > T.s11 - 0.1) return;
   const h = HRS(t), t0 = T.s1 + 0.25, a = back(clamp((t - t0) / 0.25)), zr = inZR(t), glob = isGlobe(s), wer = isWer(s);
   let tj = 0; for (const [x] of ZR()) if (t > x) tj = x;
-  if (!glob) hudBox("UHRZEIT IN BERLIN", clockStr(h), zr ? "#ffd21a" : "#ffffff", a * (zr ? 1.06 : 1) * pop(t, tj));
+  if (!glob) hudBox("ORTSZEIT", clockStr(h), zr ? "#ffd21a" : "#ffffff", a * (zr ? 1.06 : 1) * pop(t, tj));
   if (zr) { screen(); ctx.save(); ctx.globalAlpha = 0.85 + 0.15 * Math.sin(t * 14); ctx.shadowColor = "#000"; ctx.shadowBlur = 10; text("⏩ ZEITRAFFER ⏩", 540, 368, 38, { font: "Nunito", weight: "900", fill: "#ffffff" }); ctx.restore(); }
   factCard(t);
   if (glob || sceneIn(s, "gtalk", "clap", "riese", "ohr", "stille2", "phone", "kumpel")) return;
   const st = wer ? "GÜNTHER KLATSCHT 😅" : t < T.spr - 0.3 ? "WARTEN ⏳" : t < CLE() ? "KLATSCHEN 👏" : t < T.s10 ? "STILLE 🤫" : "TAUBEN NERVÖS 🐦";
-  sideHud(t, "BERLIN", "MENSCHEN", "8 MRD.", "#ffd21a", "STATUS", st, t0);
+  sideHud(t, "INNENSTADT", "MENSCHEN", "8 MRD.", "#ffd21a", "STATUS", st, t0);
 }
 // Fakten-Karten („Wusstest du?“)
 const FACTS = () => [[T.alex + 0.2, T.handy - 0.2, "🏛️", "Kaiser Nero ließ sich von rund", "5.000 bezahlten Klatschern feiern."], [T.haende - 0.6, T.schallw - 0.2, "👏", "Rekord: über 1.100 Mal klatschen", "in einer einzigen Minute."], [T.meter - 0.3, T.welle - 0.1, "⚡", "Licht ist fast eine Million Mal", "schneller als Schall."], [T.spaeter - 1.8, T.donner - 0.1, "🔊", "Doppelt so viele Klatscher sind", "nur 3 Dezibel lauter."], [T.berlinw + 0.2, T.tauben - 0.1, "🌩️", "Blitz sehen, Sekunden zählen, durch 3:", "so viele Kilometer weg ist das Gewitter."], [T.taubw, T.all - 0.1, "🐦", "Tauben sehen fast rundum –", "rund 340 Grad."], [T.vorbei - 0.2, T.wer - 0.1, "🏟️", "Lautestes Stadion-Publikum der Welt:", "142,2 Dezibel (Kansas City, 2014)."]];
@@ -1039,7 +1083,7 @@ const pl = (K, x) => { if (x <= K[0][0]) return K[0][1]; for (let i = 1; i < K.l
 const ZR = () => [[T.s1 + 0.05, T.handy - 0.1], [T.s10 + 0.05, T.s11 - 0.05]];
 const inZR = (t) => ZR().some(([a, b]) => t > a && t < b);
 const SEC = 1 / 3600;
-const HK = () => [[T.s1, 11 + 40 / 60], [T.handy - 0.1, 12 - (T.spr - T.handy + 0.1) * SEC], [T.spr, 12], [T.s10 + 0.05, 12 + (T.s10 + 0.05 - T.spr) * SEC], [T.s11 - 0.05, 12.5], [T.ende, 12.5 + 3 * SEC]];
+const HK = () => [[T.s1, 23 + 40 / 60], [T.handy - 0.1, 24 - (T.spr - T.handy + 0.1) * SEC], [T.spr, 24], [T.s10 + 0.05, 24 + (T.s10 + 0.05 - T.spr) * SEC], [T.s11 - 0.05, 24.5], [T.ende, 24.5 + 3 * SEC]];
 let _HK = null; const HRS = (t) => pl(_HK || (_HK = HK()), t);
 // ---------- Klatschen ----------
 const CL0 = () => T.spr, CLE = () => T.hoeren + 0.05;
@@ -1105,36 +1149,30 @@ const WIDE = ["drone", "fazit", "end", "air", "vogel", "stadt", "taub2", "fill",
 function sunDirFor(s, t) { if (s.n === "drone") return V3(0.35, lerp(0.6, 0.8, ramp(t, s.a, s.b)), 0.5).normalize(); if (sceneIn(s, "fazit", "end")) return V3(0.35, lerp(0.8, 0.35, ramp(t, T.s10, T.ende)), 0.5).normalize(); return V3(0.35, 0.8, 0.5).normalize(); }
 function focusOf(t, s) { switch (s.n) { case "phone": case "kumpel": case "ohr": case "riese": case "clap": case "count": case "stille2": case "speed": return V3(KUP[0] - 3, 0, KUP[1] - 3); case "wer": case "gtalk": return V3(GP[0], 0, GP[1]); case "taub1": return V3(TLOOK[0], 0, TLOOK[1]); case "taub2": case "fazit": case "end": return V3(OC[0], 0, OC[1]); case "stille1": return V3(2, 0, 4); } return V3(C0[0], 0, C0[1]); }
 function lights(t, s) {
-  const glob = isGlobe(s), city = !glob;
-  const sd = sunDirFor(s, t), e = sd.y, day = clamp((e + 0.05) / 0.3), gold = clamp(1 - Math.abs(e - 0.06) / 0.16), night = clamp(-e / 0.12);
-  SKY.visible = city; CITY.visible = city; GBIG.visible = city; LAB.visible = false; CLOUDS.forEach((c) => (c.visible = city && day > 0.3)); GLO.visible = glob; SUNSP.visible = city && e > -0.05; SUNSP2.visible = false;
-  mixC(skyU.top.value, "#03060f", "#2f6ec0", day); skyU.top.value.lerp(_c1.set("#3a4a8a"), gold * 0.5);
-  mixC(skyU.hor.value, "#0e1428", "#cfe2f2", day); skyU.hor.value.lerp(_c1.set("#ff9a5a"), gold * 0.75);
-  if (s.n === "stadt") { skyU.top.value.lerp(_c1.set("#3a4258"), 0.5); skyU.hor.value.lerp(_c1.set("#8a92a6"), 0.4); }
-  skyU.sunD.value.copy(sd); skyU.sunK.value = clamp(e * 8 + 0.6); skyU.dark.value = 0;
-  const starK = glob ? 1 : 0;
-  STARM.forEach((m, k) => (m.opacity = clamp(starK) * (k ? 0.7 : 1))); STARF.visible = starK > 0.02; STARF.quaternion.setFromAxisAngle(POLE, -t * 0.01);
-  SUNSP.position.copy(CAM.position).addScaledVector(sd, 5000); SUNSP.material.opacity = clamp((e + 0.05) * 10); SUNSP.scale.setScalar(1300);
-  CLOUDS.forEach((c) => { c.material.color.set("#ffffff").lerp(_c1.set("#ffb080"), gold * 0.7).lerp(_c2.set("#20263a"), night); });
-  FOG.color.copy(skyU.hor.value); FOG.near = 90; FOG.far = 900; if (sceneIn(s, ...WIDE)) { FOG.near = 200; FOG.far = 2000; }
+  const glob = isGlobe(s), city = !glob, sd = V3(0.35, 0.8, 0.5).normalize();
+  SKY.visible = city; CITY.visible = city; GBIG.visible = city; LAB.visible = false; CLOUDS.forEach((c) => (c.visible = false)); GLO.visible = glob; SUNSP.visible = false; SUNSP2.visible = false;
+  skyU.top.value.set("#04061a"); skyU.hor.value.set("#3a1f5a"); if (s.n === "stadt") skyU.hor.value.set("#2a2050");
+  skyU.sunD.value.set(0, -1, 0); skyU.sunK.value = 0; skyU.dark.value = 0;
+  const starK = glob ? 1 : 0.35;
+  STARM.forEach((m, k) => (m.opacity = clamp(starK) * (k ? 0.7 : 1))); STARF.visible = true; STARF.quaternion.setFromAxisAngle(POLE, -t * 0.01);
+  FOG.color.set("#241a3a"); FOG.near = 90; FOG.far = 900; if (sceneIn(s, ...WIDE)) { FOG.near = 200; FOG.far = 2000; }
   SC.fog = city ? FOG : null; GBM.color.copy(FOG.color);
-  HEMI.color.set("#c8daff").lerp(_c1.set("#ffd0b0"), gold * 0.5); HEMI.groundColor.set("#6a5a4a"); HEMI.intensity = glob ? 0.15 : lerp(0.2, 1.0, day) + 0.15 * gold;
-  SUNL.color.set("#fff2dc").lerp(_c1.set("#ffa050"), gold); SUNL.intensity = glob ? 0 : 3.0 * day; R3.toneMappingExposure = glob ? 1.0 : lerp(1.1, 0.95, day);
-  if (s.n === "stadt") SUNL.intensity *= 0.75;
-  SC.environmentIntensity = city ? lerp(0.25, 1, day) : 1;
+  HEMI.color.set("#a898ff"); HEMI.groundColor.set("#5a3a4a"); HEMI.intensity = glob ? 0.15 : 0.55;
+  SUNL.color.set("#b8c4ff"); SUNL.intensity = glob ? 0 : 1.1; R3.toneMappingExposure = glob ? 1.0 : 1.0;
+  SC.environmentIntensity = city ? 0.35 : 1;
   LABL.intensity = 0;
   const F = focusOf(t, s), r = sceneIn(s, ...WIDE) ? 60 : 24; Object.assign(SUNL.shadow.camera, { left: -r, right: r, top: r, bottom: -r, near: 20, far: 300 }); SUNL.shadow.camera.updateProjectionMatrix();
-  const sl = e > 0.03 ? sd : V3(sd.x, 0.03, sd.z).normalize(); SUNL.position.set(F.x + sl.x * 120, F.y + sl.y * 120, F.z + sl.z * 120); SUNL.target.position.copy(F);
-  FACMS.forEach((m) => (m.emissiveIntensity = 0.95 * night)); BGM.forEach((m) => (m.emissiveIntensity = 0.95 * night)); SHOPMS.forEach((m) => (m.emissiveIntensity = 0.2 + 0.6 * night)); LAMPS.forEach((l) => (l.material.emissiveIntensity = 2.4 * night));
-  if (CLKR) CLKR.rotation.y = -HRS(t) * Math.PI / 12;
+  SUNL.position.set(F.x + sd.x * 120, F.y + sd.y * 120, F.z + sd.z * 120); SUNL.target.position.copy(F);
+  FACMS.forEach((m) => (m.emissiveIntensity = 0.95)); BGM.forEach((m) => (m.emissiveIntensity = 0.95)); SHOPMS.forEach((m) => (m.emissiveIntensity = 0.8)); LAMPS.forEach((l) => (l.material.emissiveIntensity = 2.4));
+  squareUpdate(t, city);
   WATER.visible = city;
   if (glob) globeUpdate(t, s); }
 // ---------- Globus ----------
-const B_LON = 13.4 * Math.PI / 180, FACE = (lonRad) => -(Math.PI / 2 + lonRad);
+const B_LON = -74 * Math.PI / 180, FACE = (lonRad) => -(Math.PI / 2 + lonRad);
 function globeUpdate(t, s) { let spin = FACE(B_LON) + (s.n === "gall1" ? (t - s.a) * 0.12 - 0.2 : 0), sun = V3(0.45, 0.35, 0.82).normalize();
   GTILT.rotation.set(0, 0, 0); GLOBE.rotation.set(0, spin, 0); GLOU.uSun.value.copy(sun); GLOU.uAmb.value = 0.16; GLOU.uIce.value = 78; GLOU.uHot.value = 0;
   gdots(0); GDOTS.visible = true;
-  BPIN.visible = s.n === "gall2"; NYPIN.visible = SYDPIN.visible = false; BPIN.scale.setScalar(1 + 0.2 * Math.abs(Math.sin(t * 4))); }
+  BPIN.visible = false; SYDPIN.visible = false; NYPIN.visible = s.n === "gall2"; NYPIN.scale.setScalar(1 + 0.2 * Math.abs(Math.sin(t * 4))); }
 // ---------- 2D-Beschriftungen ----------
 function proj(v) { const p = v.clone().project(CAM); return p.z > 1 ? null : [(p.x * 0.5 + 0.5) * W, (-p.y * 0.5 + 0.5) * H]; }
 function tag2d(x, y, str, col, sz = 46, bg = "#0c1420E0") { ctx.save(); ctx.font = `900 ${sz}px Nunito`; const w = ctx.measureText(str).width + 44; rrect(x - w / 2, y - sz * 0.75, w, sz * 1.5, 20, bg, { lw: 5, stroke: col }); text(str, x, y + 2, sz, { font: "Nunito", weight: "900", fill: col }); ctx.restore(); }
@@ -1153,7 +1191,7 @@ function labels(t, s) { GLO.updateMatrixWorld(true);
   if (s.n === "speed") { tagAt(t, s.a + 0.1, 540, 450, "🔊 SCHALL", "#ffffff", 52); tagAt(t, T.meter - 0.2, 540, 560, "🐌 NUR 340 m/s", "#ffd21a", 60); }
   if (s.n === "ohr") tagAt(t, T.zuerst - 0.1, 540, 470, "👂 ZUERST: DIE NACHBARN", "#ffffff", 48);
   if (s.n === "vogel") { const q = proj(V3(KUP[0], 2, KUP[1])); if (q) tagAt(t, s.a + 0.1, q[0], q[1] - 70, "👂 DU", "#ffd21a", 44); const f = proj(V3(C0[0] - 20, 2, C0[1] - 30)); if (f) tagAt(t, T.ende_p - 0.1, Math.min(840, Math.max(270, f[0])), f[1], "ANDERES ENDE", "#9fd8ff", 40); tagAt(t, T.spaeter - 0.5, 540, 470, "⏱️ FAST 1 SEKUNDE SPÄTER", "#ffd21a", 50); }
-  if (s.n === "stadt") { tagAt(t, s.a + 0.1, 540, 450, "🔊 GANZ BERLIN KLATSCHT", "#ffffff", 50); tagAt(t, T.gewitter - 0.3, 540, 560, "🌩️ WIE EIN GEWITTER", "#ffd21a", 56); }
+  if (s.n === "stadt") { tagAt(t, s.a + 0.1, 540, 450, "🔊 DIE GANZE STADT KLATSCHT", "#ffffff", 50); tagAt(t, T.gewitter - 0.3, 540, 560, "🌩️ WIE EIN GEWITTER", "#ffd21a", 56); }
   if (s.n === "taub1") tagAt(t, T.taubw - 0.2, 540, 470, "🐦 TAUSENDE TAUBEN", "#ffffff", 56);
   if (s.n === "taub2") { tagAt(t, s.a + 0.05, 540, 450, "🐕 HUNDE BELLEN", "#ffb36a", 50); tagAt(t, T.babys - 0.1, 540, 560, "👶 BABYS: WACH", "#ffb0d0", 50); }
   if (s.n === "gall1") tagAt(t, s.a + 0.15, 540, 450, "🚀 IM WELTALL …", "#ffffff", 52);

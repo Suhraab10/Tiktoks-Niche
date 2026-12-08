@@ -26,12 +26,12 @@ function hud(t, s) {
   if (t < T.s1 + 0.25 || t > T.s11 - 0.1) return;
   const h = HRS(t), t0 = T.s1 + 0.25, a = back(clamp((t - t0) / 0.25)), zr = inZR(t), glob = isGlobe(s), wer = isWer(s);
   let tj = 0; for (const [x] of ZR()) if (t > x) tj = x;
-  if (!glob) hudBox("UHRZEIT IN BERLIN", clockStr(h), zr ? "#ffd21a" : "#ffffff", a * (zr ? 1.06 : 1) * pop(t, tj));
+  if (!glob) hudBox("ORTSZEIT", clockStr(h), zr ? "#ffd21a" : "#ffffff", a * (zr ? 1.06 : 1) * pop(t, tj));
   if (zr) { screen(); ctx.save(); ctx.globalAlpha = 0.85 + 0.15 * Math.sin(t * 14); ctx.shadowColor = "#000"; ctx.shadowBlur = 10; text("⏩ ZEITRAFFER ⏩", 540, 368, 38, { font: "Nunito", weight: "900", fill: "#ffffff" }); ctx.restore(); }
   factCard(t);
   if (glob || sceneIn(s, "gtalk", "clap", "riese", "ohr", "stille2", "phone", "kumpel")) return;
   const st = wer ? "GÜNTHER KLATSCHT 😅" : t < T.spr - 0.3 ? "WARTEN ⏳" : t < CLE() ? "KLATSCHEN 👏" : t < T.s10 ? "STILLE 🤫" : "TAUBEN NERVÖS 🐦";
-  sideHud(t, "BERLIN", "MENSCHEN", "8 MRD.", "#ffd21a", "STATUS", st, t0);
+  sideHud(t, "INNENSTADT", "MENSCHEN", "8 MRD.", "#ffd21a", "STATUS", st, t0);
 }
 // Fakten-Karten („Wusstest du?“)
 const FACTS = () => [[T.alex + 0.2, T.handy - 0.2, "🏛️", "Kaiser Nero ließ sich von rund", "5.000 bezahlten Klatschern feiern."], [T.haende - 0.6, T.schallw - 0.2, "👏", "Rekord: über 1.100 Mal klatschen", "in einer einzigen Minute."], [T.meter - 0.3, T.welle - 0.1, "⚡", "Licht ist fast eine Million Mal", "schneller als Schall."], [T.spaeter - 1.8, T.donner - 0.1, "🔊", "Doppelt so viele Klatscher sind", "nur 3 Dezibel lauter."], [T.berlinw + 0.2, T.tauben - 0.1, "🌩️", "Blitz sehen, Sekunden zählen, durch 3:", "so viele Kilometer weg ist das Gewitter."], [T.taubw, T.all - 0.1, "🐦", "Tauben sehen fast rundum –", "rund 340 Grad."], [T.vorbei - 0.2, T.wer - 0.1, "🏟️", "Lautestes Stadion-Publikum der Welt:", "142,2 Dezibel (Kansas City, 2014)."]];

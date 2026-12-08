@@ -10,7 +10,7 @@ const pl = (K, x) => { if (x <= K[0][0]) return K[0][1]; for (let i = 1; i < K.l
 const ZR = () => [[T.s1 + 0.05, T.handy - 0.1], [T.s10 + 0.05, T.s11 - 0.05]];
 const inZR = (t) => ZR().some(([a, b]) => t > a && t < b);
 const SEC = 1 / 3600;
-const HK = () => [[T.s1, 11 + 40 / 60], [T.handy - 0.1, 12 - (T.spr - T.handy + 0.1) * SEC], [T.spr, 12], [T.s10 + 0.05, 12 + (T.s10 + 0.05 - T.spr) * SEC], [T.s11 - 0.05, 12.5], [T.ende, 12.5 + 3 * SEC]];
+const HK = () => [[T.s1, 23 + 40 / 60], [T.handy - 0.1, 24 - (T.spr - T.handy + 0.1) * SEC], [T.spr, 24], [T.s10 + 0.05, 24 + (T.s10 + 0.05 - T.spr) * SEC], [T.s11 - 0.05, 24.5], [T.ende, 24.5 + 3 * SEC]];
 let _HK = null; const HRS = (t) => pl(_HK || (_HK = HK()), t);
 // ---------- Klatschen ----------
 const CL0 = () => T.spr, CLE = () => T.hoeren + 0.05;
@@ -76,36 +76,30 @@ const WIDE = ["drone", "fazit", "end", "air", "vogel", "stadt", "taub2", "fill",
 function sunDirFor(s, t) { if (s.n === "drone") return V3(0.35, lerp(0.6, 0.8, ramp(t, s.a, s.b)), 0.5).normalize(); if (sceneIn(s, "fazit", "end")) return V3(0.35, lerp(0.8, 0.35, ramp(t, T.s10, T.ende)), 0.5).normalize(); return V3(0.35, 0.8, 0.5).normalize(); }
 function focusOf(t, s) { switch (s.n) { case "phone": case "kumpel": case "ohr": case "riese": case "clap": case "count": case "stille2": case "speed": return V3(KUP[0] - 3, 0, KUP[1] - 3); case "wer": case "gtalk": return V3(GP[0], 0, GP[1]); case "taub1": return V3(TLOOK[0], 0, TLOOK[1]); case "taub2": case "fazit": case "end": return V3(OC[0], 0, OC[1]); case "stille1": return V3(2, 0, 4); } return V3(C0[0], 0, C0[1]); }
 function lights(t, s) {
-  const glob = isGlobe(s), city = !glob;
-  const sd = sunDirFor(s, t), e = sd.y, day = clamp((e + 0.05) / 0.3), gold = clamp(1 - Math.abs(e - 0.06) / 0.16), night = clamp(-e / 0.12);
-  SKY.visible = city; CITY.visible = city; GBIG.visible = city; LAB.visible = false; CLOUDS.forEach((c) => (c.visible = city && day > 0.3)); GLO.visible = glob; SUNSP.visible = city && e > -0.05; SUNSP2.visible = false;
-  mixC(skyU.top.value, "#03060f", "#2f6ec0", day); skyU.top.value.lerp(_c1.set("#3a4a8a"), gold * 0.5);
-  mixC(skyU.hor.value, "#0e1428", "#cfe2f2", day); skyU.hor.value.lerp(_c1.set("#ff9a5a"), gold * 0.75);
-  if (s.n === "stadt") { skyU.top.value.lerp(_c1.set("#3a4258"), 0.5); skyU.hor.value.lerp(_c1.set("#8a92a6"), 0.4); }
-  skyU.sunD.value.copy(sd); skyU.sunK.value = clamp(e * 8 + 0.6); skyU.dark.value = 0;
-  const starK = glob ? 1 : 0;
-  STARM.forEach((m, k) => (m.opacity = clamp(starK) * (k ? 0.7 : 1))); STARF.visible = starK > 0.02; STARF.quaternion.setFromAxisAngle(POLE, -t * 0.01);
-  SUNSP.position.copy(CAM.position).addScaledVector(sd, 5000); SUNSP.material.opacity = clamp((e + 0.05) * 10); SUNSP.scale.setScalar(1300);
-  CLOUDS.forEach((c) => { c.material.color.set("#ffffff").lerp(_c1.set("#ffb080"), gold * 0.7).lerp(_c2.set("#20263a"), night); });
-  FOG.color.copy(skyU.hor.value); FOG.near = 90; FOG.far = 900; if (sceneIn(s, ...WIDE)) { FOG.near = 200; FOG.far = 2000; }
+  const glob = isGlobe(s), city = !glob, sd = V3(0.35, 0.8, 0.5).normalize();
+  SKY.visible = city; CITY.visible = city; GBIG.visible = city; LAB.visible = false; CLOUDS.forEach((c) => (c.visible = false)); GLO.visible = glob; SUNSP.visible = false; SUNSP2.visible = false;
+  skyU.top.value.set("#04061a"); skyU.hor.value.set("#3a1f5a"); if (s.n === "stadt") skyU.hor.value.set("#2a2050");
+  skyU.sunD.value.set(0, -1, 0); skyU.sunK.value = 0; skyU.dark.value = 0;
+  const starK = glob ? 1 : 0.35;
+  STARM.forEach((m, k) => (m.opacity = clamp(starK) * (k ? 0.7 : 1))); STARF.visible = true; STARF.quaternion.setFromAxisAngle(POLE, -t * 0.01);
+  FOG.color.set("#241a3a"); FOG.near = 90; FOG.far = 900; if (sceneIn(s, ...WIDE)) { FOG.near = 200; FOG.far = 2000; }
   SC.fog = city ? FOG : null; GBM.color.copy(FOG.color);
-  HEMI.color.set("#c8daff").lerp(_c1.set("#ffd0b0"), gold * 0.5); HEMI.groundColor.set("#6a5a4a"); HEMI.intensity = glob ? 0.15 : lerp(0.2, 1.0, day) + 0.15 * gold;
-  SUNL.color.set("#fff2dc").lerp(_c1.set("#ffa050"), gold); SUNL.intensity = glob ? 0 : 3.0 * day; R3.toneMappingExposure = glob ? 1.0 : lerp(1.1, 0.95, day);
-  if (s.n === "stadt") SUNL.intensity *= 0.75;
-  SC.environmentIntensity = city ? lerp(0.25, 1, day) : 1;
+  HEMI.color.set("#a898ff"); HEMI.groundColor.set("#5a3a4a"); HEMI.intensity = glob ? 0.15 : 0.55;
+  SUNL.color.set("#b8c4ff"); SUNL.intensity = glob ? 0 : 1.1; R3.toneMappingExposure = glob ? 1.0 : 1.0;
+  SC.environmentIntensity = city ? 0.35 : 1;
   LABL.intensity = 0;
   const F = focusOf(t, s), r = sceneIn(s, ...WIDE) ? 60 : 24; Object.assign(SUNL.shadow.camera, { left: -r, right: r, top: r, bottom: -r, near: 20, far: 300 }); SUNL.shadow.camera.updateProjectionMatrix();
-  const sl = e > 0.03 ? sd : V3(sd.x, 0.03, sd.z).normalize(); SUNL.position.set(F.x + sl.x * 120, F.y + sl.y * 120, F.z + sl.z * 120); SUNL.target.position.copy(F);
-  FACMS.forEach((m) => (m.emissiveIntensity = 0.95 * night)); BGM.forEach((m) => (m.emissiveIntensity = 0.95 * night)); SHOPMS.forEach((m) => (m.emissiveIntensity = 0.2 + 0.6 * night)); LAMPS.forEach((l) => (l.material.emissiveIntensity = 2.4 * night));
-  if (CLKR) CLKR.rotation.y = -HRS(t) * Math.PI / 12;
+  SUNL.position.set(F.x + sd.x * 120, F.y + sd.y * 120, F.z + sd.z * 120); SUNL.target.position.copy(F);
+  FACMS.forEach((m) => (m.emissiveIntensity = 0.95)); BGM.forEach((m) => (m.emissiveIntensity = 0.95)); SHOPMS.forEach((m) => (m.emissiveIntensity = 0.8)); LAMPS.forEach((l) => (l.material.emissiveIntensity = 2.4));
+  squareUpdate(t, city);
   WATER.visible = city;
   if (glob) globeUpdate(t, s); }
 // ---------- Globus ----------
-const B_LON = 13.4 * Math.PI / 180, FACE = (lonRad) => -(Math.PI / 2 + lonRad);
+const B_LON = -74 * Math.PI / 180, FACE = (lonRad) => -(Math.PI / 2 + lonRad);
 function globeUpdate(t, s) { let spin = FACE(B_LON) + (s.n === "gall1" ? (t - s.a) * 0.12 - 0.2 : 0), sun = V3(0.45, 0.35, 0.82).normalize();
   GTILT.rotation.set(0, 0, 0); GLOBE.rotation.set(0, spin, 0); GLOU.uSun.value.copy(sun); GLOU.uAmb.value = 0.16; GLOU.uIce.value = 78; GLOU.uHot.value = 0;
   gdots(0); GDOTS.visible = true;
-  BPIN.visible = s.n === "gall2"; NYPIN.visible = SYDPIN.visible = false; BPIN.scale.setScalar(1 + 0.2 * Math.abs(Math.sin(t * 4))); }
+  BPIN.visible = false; SYDPIN.visible = false; NYPIN.visible = s.n === "gall2"; NYPIN.scale.setScalar(1 + 0.2 * Math.abs(Math.sin(t * 4))); }
 // ---------- 2D-Beschriftungen ----------
 function proj(v) { const p = v.clone().project(CAM); return p.z > 1 ? null : [(p.x * 0.5 + 0.5) * W, (-p.y * 0.5 + 0.5) * H]; }
 function tag2d(x, y, str, col, sz = 46, bg = "#0c1420E0") { ctx.save(); ctx.font = `900 ${sz}px Nunito`; const w = ctx.measureText(str).width + 44; rrect(x - w / 2, y - sz * 0.75, w, sz * 1.5, 20, bg, { lw: 5, stroke: col }); text(str, x, y + 2, sz, { font: "Nunito", weight: "900", fill: col }); ctx.restore(); }
@@ -124,7 +118,7 @@ function labels(t, s) { GLO.updateMatrixWorld(true);
   if (s.n === "speed") { tagAt(t, s.a + 0.1, 540, 450, "🔊 SCHALL", "#ffffff", 52); tagAt(t, T.meter - 0.2, 540, 560, "🐌 NUR 340 m/s", "#ffd21a", 60); }
   if (s.n === "ohr") tagAt(t, T.zuerst - 0.1, 540, 470, "👂 ZUERST: DIE NACHBARN", "#ffffff", 48);
   if (s.n === "vogel") { const q = proj(V3(KUP[0], 2, KUP[1])); if (q) tagAt(t, s.a + 0.1, q[0], q[1] - 70, "👂 DU", "#ffd21a", 44); const f = proj(V3(C0[0] - 20, 2, C0[1] - 30)); if (f) tagAt(t, T.ende_p - 0.1, Math.min(840, Math.max(270, f[0])), f[1], "ANDERES ENDE", "#9fd8ff", 40); tagAt(t, T.spaeter - 0.5, 540, 470, "⏱️ FAST 1 SEKUNDE SPÄTER", "#ffd21a", 50); }
-  if (s.n === "stadt") { tagAt(t, s.a + 0.1, 540, 450, "🔊 GANZ BERLIN KLATSCHT", "#ffffff", 50); tagAt(t, T.gewitter - 0.3, 540, 560, "🌩️ WIE EIN GEWITTER", "#ffd21a", 56); }
+  if (s.n === "stadt") { tagAt(t, s.a + 0.1, 540, 450, "🔊 DIE GANZE STADT KLATSCHT", "#ffffff", 50); tagAt(t, T.gewitter - 0.3, 540, 560, "🌩️ WIE EIN GEWITTER", "#ffd21a", 56); }
   if (s.n === "taub1") tagAt(t, T.taubw - 0.2, 540, 470, "🐦 TAUSENDE TAUBEN", "#ffffff", 56);
   if (s.n === "taub2") { tagAt(t, s.a + 0.05, 540, 450, "🐕 HUNDE BELLEN", "#ffb36a", 50); tagAt(t, T.babys - 0.1, 540, 560, "👶 BABYS: WACH", "#ffb0d0", 50); }
   if (s.n === "gall1") tagAt(t, s.a + 0.15, 540, 450, "🚀 IM WELTALL …", "#ffffff", 52);

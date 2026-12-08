@@ -12,12 +12,11 @@
  {
   "who": "H",
   "voice": "TX3LPaxmHKxFdv7VOQHJ",
-  "text": "Berlin, Alexanderplatz. Kurz vor zwölf. Wieder läuft auf jedem Handy ein Countdown – aber diesmal wird nicht gesprungen.",
-  "tts": "[calm] Berlin! Alexanderplatz. Kurz vor zwölf. Wieder läuft auf jedem Handy ein Countdown – aber diesmal wird nicht gesprungen.",
+  "text": "Eine riesige Kreuzung voller Leuchtreklamen. Kurz vor Mitternacht. Wieder läuft auf jedem Handy ein Countdown – aber diesmal wird nicht gesprungen.",
+  "tts": "[calm] Eine riesige Kreuzung voller Leuchtreklamen. Kurz vor Mitternacht. Wieder läuft auf jedem Handy ein Countdown – aber diesmal wird nicht gesprungen.",
   "pause_after": 0.1,
   "stability": 0.5,
-  "tempo": 1.25,
-  "lead": 0.3
+  "tempo": 1.25
  },
  {
   "who": "X",
@@ -68,8 +67,8 @@
  {
   "who": "H",
   "voice": "TX3LPaxmHKxFdv7VOQHJ",
-  "text": "Und aus ganz Berlin rollt es noch sekundenlang heran – wie ein Gewitter.",
-  "tts": "[mysterious] Und aus ganz Berlin rollt es noch sekundenlang heran – wie ein Gewitter.",
+  "text": "Und aus der ganzen Stadt rollt es noch sekundenlang heran – wie ein Gewitter.",
+  "tts": "[mysterious] Und aus der ganzen Stadt rollt es noch sekundenlang heran – wie ein Gewitter.",
   "pause_after": 0.1,
   "stability": 0.5,
   "tempo": 1.25
@@ -122,8 +121,8 @@
  {
   "who": "H",
   "voice": "TX3LPaxmHKxFdv7VOQHJ",
-  "text": "Fazit: Kein Riesenknall. Aber Berlins Tauben brauchen jetzt eine Therapie.",
-  "tts": "[calm] Fazit: Kein Riesenknall. Aber Berlins Tauben brauchen jetzt eine Therapie.",
+  "text": "Fazit: Kein Riesenknall. Aber die Tauben der Stadt brauchen jetzt eine Therapie.",
+  "tts": "[calm] Fazit: Kein Riesenknall. Aber die Tauben der Stadt brauchen jetzt eine Therapie.",
   "pause_after": 0.1,
   "stability": 0.5,
   "tempo": 1.25
