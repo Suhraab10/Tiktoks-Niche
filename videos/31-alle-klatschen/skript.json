@@ -1,0 +1,140 @@
+[
+ {
+  "who": "H",
+  "voice": "TX3LPaxmHKxFdv7VOQHJ",
+  "text": "Was passiert, wenn alle Menschen auf der Welt gleichzeitig klatschen?",
+  "tts": "[curious] Was passiert, wenn alle Menschen auf der Welt gleichzeitig klatschen?",
+  "pause_after": 0.1,
+  "stability": 0.5,
+  "tempo": 1.25,
+  "lead": 0.15
+ },
+ {
+  "who": "H",
+  "voice": "TX3LPaxmHKxFdv7VOQHJ",
+  "text": "Berlin, Alexanderplatz. Kurz vor zwölf. Wieder läuft auf jedem Handy ein Countdown – aber diesmal wird nicht gesprungen.",
+  "tts": "[calm] Berlin! Alexanderplatz. Kurz vor zwölf. Wieder läuft auf jedem Handy ein Countdown – aber diesmal wird nicht gesprungen.",
+  "pause_after": 0.1,
+  "stability": 0.5,
+  "tempo": 1.25,
+  "lead": 0.3
+ },
+ {
+  "who": "X",
+  "voice": "N2lVS1w4EtoT3dr4eOWO",
+  "text": "Ey, das wird der lauteste Knall aller Zeiten!",
+  "tts": "[excited] Ey, das wird der lauteste Knall aller Zeiten!",
+  "pause_after": 0.05,
+  "stability": 0.5,
+  "tempo": 1.12
+ },
+ {
+  "who": "H",
+  "voice": "TX3LPaxmHKxFdv7VOQHJ",
+  "text": "Drei… zwei… eins… Klatscht!",
+  "tts": "[dramatic] Drei… zwei… eins… Klatscht!",
+  "pause_after": 0.1,
+  "stability": 0.5,
+  "tempo": 1.25,
+  "cap": 0.7
+ },
+ {
+  "who": "H",
+  "voice": "TX3LPaxmHKxFdv7VOQHJ",
+  "text": "Acht Milliarden Menschen schlagen gleichzeitig die Hände zusammen.",
+  "tts": "[excited] Acht Milliarden Menschen schlagen gleichzeitig die Hände zusammen.",
+  "pause_after": 0.1,
+  "stability": 0.5,
+  "tempo": 1.25
+ },
+ {
+  "who": "H",
+  "voice": "TX3LPaxmHKxFdv7VOQHJ",
+  "text": "Aber einen Riesenknall gibt es nicht. Denn Schall ist langsam: nur 340 Meter pro Sekunde.",
+  "tts": "[calm] Aber einen Riesenknall gibt es nicht. Denn Schall ist langsam: nur dreihundertvierzig Meter pro Sekunde.",
+  "pause_after": 0.1,
+  "stability": 0.5,
+  "tempo": 1.25
+ },
+ {
+  "who": "H",
+  "voice": "TX3LPaxmHKxFdv7VOQHJ",
+  "text": "Du hörst zuerst die Leute direkt neben dir. Das Klatschen vom anderen Ende des Platzes kommt erst fast eine Sekunde später.",
+  "tts": "[curious] Du hörst zuerst die Leute direkt neben dir. Das Klatschen vom anderen Ende des Platzes kommt erst fast eine Sekunde später.",
+  "pause_after": 0.1,
+  "stability": 0.5,
+  "tempo": 1.25
+ },
+ {
+  "who": "H",
+  "voice": "TX3LPaxmHKxFdv7VOQHJ",
+  "text": "Und aus ganz Berlin rollt es noch sekundenlang heran – wie ein Gewitter.",
+  "tts": "[mysterious] Und aus ganz Berlin rollt es noch sekundenlang heran – wie ein Gewitter.",
+  "pause_after": 0.1,
+  "stability": 0.5,
+  "tempo": 1.25
+ },
+ {
+  "who": "H",
+  "voice": "TX3LPaxmHKxFdv7VOQHJ",
+  "text": "Überall in der Stadt fliegen gleichzeitig Tausende Tauben auf. Hunde bellen, Babys wachen auf.",
+  "tts": "[excited] Überall in der Stadt fliegen gleichzeitig Tausende Tauben auf. Hunde bellen, Babys wachen auf.",
+  "pause_after": 0.1,
+  "stability": 0.5,
+  "tempo": 1.25
+ },
+ {
+  "who": "H",
+  "voice": "TX3LPaxmHKxFdv7VOQHJ",
+  "text": "Und vom Weltall aus? Hört man gar nichts. Im All gibt es keine Luft – also auch keinen Schall.",
+  "tts": "[mysterious] Und vom Weltall aus? Hört man gar nichts. Im All gibt es keine Luft – also auch keinen Schall.",
+  "pause_after": 0.1,
+  "stability": 0.5,
+  "tempo": 1.25
+ },
+ {
+  "who": "H",
+  "voice": "TX3LPaxmHKxFdv7VOQHJ",
+  "text": "Nach ein paar Sekunden ist alles vorbei. Alle hören auf. Totale Stille.",
+  "tts": "[calm] Nach ein paar Sekunden ist alles vorbei. Alle hören auf. Totale Stille.",
+  "pause_after": 0.1,
+  "stability": 0.5,
+  "tempo": 1.25
+ },
+ {
+  "who": "H",
+  "voice": "TX3LPaxmHKxFdv7VOQHJ",
+  "text": "Nur einer klatscht einfach weiter: Günther.",
+  "tts": "[curious] Nur einer klatscht einfach weiter: Günther.",
+  "pause_after": 0.1,
+  "stability": 0.5,
+  "tempo": 1.25
+ },
+ {
+  "who": "D",
+  "voice": "pqHfZKP75CvOlQylNhV4",
+  "text": "Was denn, Digga? Das war doch schön!",
+  "tts": "[annoyed] Was denn, Digga? Das war doch schön!",
+  "pause_after": 0.05,
+  "stability": 0.3,
+  "tempo": 1.12
+ },
+ {
+  "who": "H",
+  "voice": "TX3LPaxmHKxFdv7VOQHJ",
+  "text": "Fazit: Kein Riesenknall. Aber Berlins Tauben brauchen jetzt eine Therapie.",
+  "tts": "[calm] Fazit: Kein Riesenknall. Aber Berlins Tauben brauchen jetzt eine Therapie.",
+  "pause_after": 0.1,
+  "stability": 0.5,
+  "tempo": 1.25
+ },
+ {
+  "who": "H",
+  "voice": "TX3LPaxmHKxFdv7VOQHJ",
+  "text": "Mach das Plus weg und abonnier – sonst verpasst du das nächste Chaos!",
+  "tts": "[excited] Mach das Plus weg und abonnier – sonst verpasst du das nächste Chaos!",
+  "pause_after": 0.1,
+  "stability": 0.5,
+  "tempo": 1.25
+ }
+]
