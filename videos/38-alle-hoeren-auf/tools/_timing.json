@@ -1,0 +1,130 @@
+{
+ "T": {
+  "s1": 3.4,
+  "s2": 7.4,
+  "s3": 10.6,
+  "s4": 14.4,
+  "s5": 18.0,
+  "s6": 21.6,
+  "s7": 25.0,
+  "s8": 28.4,
+  "s9": 31.8,
+  "s10": 35.8,
+  "s11": 40.0,
+  "s12": 44.0,
+  "s13": 48.6,
+  "s14": 53.0,
+  "s15": 57.6,
+  "s16": 61.6,
+  "ende": 68.0,
+  "halt": 12.0,
+  "frier": 16.0,
+  "glocke": 51.8,
+  "welle": 53.2,
+  "z1": 57.6,
+  "z2": 58.4,
+  "z3": 59.2,
+  "stempel": 60.2
+ },
+ "CAP": [
+  [
+   3.6999999999999997,
+   7.300000000000001,
+   "Heute ist niemand zur Arbeit gegangen."
+  ],
+  [
+   7.6000000000000005,
+   10.5,
+   "Kein einziger Mensch."
+  ],
+  [
+   10.9,
+   14.3,
+   "Die Züge bleiben stehen."
+  ],
+  [
+   14.700000000000001,
+   17.9,
+   "Kräne erstarren mitten in der Luft."
+  ],
+  [
+   18.3,
+   21.5,
+   "Kein einziger Flug hebt ab."
+  ],
+  [
+   21.900000000000002,
+   24.9,
+   "Niemand holt den Müll ab."
+  ],
+  [
+   25.3,
+   28.299999999999997,
+   "Die Regale werden leer."
+  ],
+  [
+   28.7,
+   31.7,
+   "Die Geldautomaten auch."
+  ],
+  [
+   32.1,
+   35.699999999999996,
+   "Klingt unmöglich? Gab es schon mal."
+  ],
+  [
+   36.099999999999994,
+   39.9,
+   "April 2020. Die halbe Welt bleibt zu Hause."
+  ],
+  [
+   40.3,
+   43.9,
+   "Zwei Drittel aller Passagierjets stehen still."
+  ],
+  [
+   44.3,
+   48.5,
+   "Und in Indien sieht man plötzlich den Himalaya."
+  ],
+  [
+   48.9,
+   52.9,
+   "Mitternacht. Alle gehen zurück."
+  ],
+  [
+   53.4,
+   57.5,
+   "Jedes Licht geht wieder an."
+  ],
+  [
+   57.6,
+   58.35,
+   "Züge."
+  ],
+  [
+   58.4,
+   59.15,
+   "Kräne."
+  ],
+  [
+   59.2,
+   60.1,
+   "Flugzeuge."
+  ],
+  [
+   60.2,
+   61.5,
+   "Die ganze Welt stempelt wieder ein."
+  ]
+ ],
+ "seg": [
+  [
+   [
+    "ende",
+    61.6,
+    64.9
+   ]
+  ]
+ ]
+}
