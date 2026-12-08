@@ -315,9 +315,10 @@ Vorlage: `videos/12-superkraefte/` – eigene Canvas-2D-Engine statt Three.js (`
 - **Kino-Shots:** pro Video mehrere Außenperspektiven, z. B. eine Welle oder ein Ereignis, das auf die Kamera zurollt, eine seitliche Kamerafahrt bei Sprüngen, eine Untersicht bei der Landung und eine Seitenansicht im Kampf. Figuren haben Knie und richtige Sprunganimationen (Hocke, Flug, Abfedern). Vorlage: `videos/25-boden-lava/tools/parts/p4_shots.js`.
 
 ## Neuer Standard ab Video 32 „Geld plötzlich nichts wert“ (Vorgabe des Creators)
-- **Älteres Publikum:** ruhiger, sachlicher Erzähler mit trockenem Humor; kein „Digga“/Jugend-Slang, keine Meme-Gags.
+- **Publikum (ab Video 34): nicht nur Ältere** – coole Wow-Themen für alle (Weltall, Extremsituationen, Alltags-POV wie „du stehst im Tor“), sachlicher Erzähler mit Humor, kein Meme-Slang.
 - **Günther fällt weg** (kein wiederkehrender Opa mehr).
 - **Minimalistischer Bildschirm:** nur ein HUD-Zähler oben (Video-17-Stil) und höchstens 1–2 „WUSSTEST DU?“-Karten pro Video, oft gar keine.
 - **Stil wie Video 17 „Sonne explodiert“:** 2D-Canvas-Zeichenstil (`videos/17-sonne/tools/parts/p1–p3`), sehr viel **Ich-Perspektive** (POV-Hände mit Handy, Geld, Waren), ein laufender Zähler als Fortschritt.
+- **Untertitel (ab Video 35): immer genau EIN Wort**, Wort für Wort nacheinander mit Pop (Scale 0,35→1, back.out), weiß, **dicke schwarze Kontur** (`-webkit-text-stroke: 30px`, paint-order stroke) + Schatten, 116 px (lange Wörter kleiner). Vorlage: `videos/35-everest/tools/build_overlays.py`.
 - Hook bleibt: Flash-Forward + „Was passiert, wenn …?“; Abspann „Plus weg & abonnieren“ + Handles-Karte bleibt.
 - Historische Rückblicke in **Sepia** (Canvas-Filter `sepia()`), Rückkehr in die Gegenwart mit Weißblitz. Vorlage: `videos/32-geld-wertlos/tools/parts/p4_shots.js`, `p5_world.js`.

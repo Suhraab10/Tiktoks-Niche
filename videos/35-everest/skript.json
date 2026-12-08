@@ -1,0 +1,187 @@
+[
+ {
+  "who": "H",
+  "voice": "TX3LPaxmHKxFdv7VOQHJ",
+  "text": "Was passiert, wenn du ohne Sauerstoff auf dem Mount Everest stehst?",
+  "tts": "[curious] Was passiert, wenn du ohne Sauerstoff auf dem Mount Everest stehst?",
+  "pause_after": 0.15,
+  "stability": 0.5,
+  "tempo": 1.22,
+  "lead": 0.15
+ },
+ {
+  "who": "H",
+  "voice": "TX3LPaxmHKxFdv7VOQHJ",
+  "text": "Samstagabend. Du liegst auf dem Sofa, Chips in der Hand.",
+  "tts": "[calm] Samstagabend. Du liegst auf dem Sofa, Chips in der Hand.",
+  "pause_after": 0.2,
+  "stability": 0.5,
+  "tempo": 1.22,
+  "lead": 0.1
+ },
+ {
+  "who": "K",
+  "voice": "IKne3meq5aSn9XLyUdCD",
+  "text": "Wetten, du hältst da oben keine fünf Minuten durch?",
+  "tts": "[teasing] Wetten, du hältst da oben keine fünf Minuten durch?",
+  "pause_after": 0.2,
+  "stability": 0.5,
+  "tempo": 1.12,
+  "lead": 0.12,
+  "cap": 0.5
+ },
+ {
+  "who": "H",
+  "voice": "TX3LPaxmHKxFdv7VOQHJ",
+  "text": "Plötzlich ein Ruck – und du stehst auf dem Gipfel. 8.849 Meter hoch.",
+  "tts": "[surprised] Plötzlich ein Ruck – und du stehst auf dem Gipfel. Achttausendachthundertneunundvierzig Meter hoch.",
+  "pause_after": 0.2,
+  "stability": 0.5,
+  "tempo": 1.22,
+  "lead": 0.1
+ },
+ {
+  "who": "H",
+  "voice": "TX3LPaxmHKxFdv7VOQHJ",
+  "text": "Minus 30 Grad. Der Wind pfeift mit über 100 km/h. Und du trägst Jogginghose.",
+  "tts": "[dramatic] Minus dreißig Grad. Der Wind pfeift mit über hundert Stundenkilometern. [laughs] Und du trägst Jogginghose.",
+  "pause_after": 0.2,
+  "stability": 0.5,
+  "tempo": 1.22,
+  "lead": 0.1
+ },
+ {
+  "who": "H",
+  "voice": "TX3LPaxmHKxFdv7VOQHJ",
+  "text": "Du atmest ein. Aber irgendwas stimmt nicht.",
+  "tts": "[mysterious] Du atmest ein. Aber irgendwas stimmt nicht.",
+  "pause_after": 0.2,
+  "stability": 0.5,
+  "tempo": 1.22,
+  "lead": 0.1
+ },
+ {
+  "who": "H",
+  "voice": "TX3LPaxmHKxFdv7VOQHJ",
+  "text": "Jeder Atemzug hier oben bringt nur ein Drittel so viel Sauerstoff wie zu Hause.",
+  "tts": "[serious] Jeder Atemzug hier oben bringt nur ein Drittel so viel Sauerstoff wie zu Hause.",
+  "pause_after": 0.2,
+  "stability": 0.5,
+  "tempo": 1.22,
+  "lead": 0.1
+ },
+ {
+  "who": "H",
+  "voice": "TX3LPaxmHKxFdv7VOQHJ",
+  "text": "Dein Herz rast. Du atmest immer schneller – und trotzdem fühlt es sich an wie durch einen Strohhalm.",
+  "tts": "[nervous] Dein Herz rast. Du atmest immer schneller – und trotzdem fühlt es sich an wie durch einen Strohhalm.",
+  "pause_after": 0.2,
+  "stability": 0.5,
+  "tempo": 1.22,
+  "lead": 0.1
+ },
+ {
+  "who": "H",
+  "voice": "TX3LPaxmHKxFdv7VOQHJ",
+  "text": "Nach einer Minute wird dir schwindelig. Deine Finger werden taub.",
+  "tts": "[worried] Nach einer Minute wird dir schwindelig. Deine Finger werden taub.",
+  "pause_after": 0.2,
+  "stability": 0.5,
+  "tempo": 1.22,
+  "lead": 0.1
+ },
+ {
+  "who": "H",
+  "voice": "TX3LPaxmHKxFdv7VOQHJ",
+  "text": "Deine Gedanken werden langsam. Ganz … langsam.",
+  "tts": "[slowly] Deine Gedanken werden langsam. Ganz … langsam.",
+  "pause_after": 0.2,
+  "stability": 0.5,
+  "tempo": 1.22,
+  "lead": 0.1,
+  "cap": 0.7
+ },
+ {
+  "who": "H",
+  "voice": "TX3LPaxmHKxFdv7VOQHJ",
+  "text": "Dein Gehirn bekommt zu wenig Sauerstoff. Du siehst Dinge, die gar nicht da sind.",
+  "tts": "[mysterious] Dein Gehirn bekommt zu wenig Sauerstoff. Du siehst Dinge, die gar nicht da sind.",
+  "pause_after": 0.2,
+  "stability": 0.5,
+  "tempo": 1.22,
+  "lead": 0.1
+ },
+ {
+  "who": "H",
+  "voice": "TX3LPaxmHKxFdv7VOQHJ",
+  "text": "Nach zwei, drei Minuten wird dir schwarz vor Augen.",
+  "tts": "[whispers] Nach zwei, drei Minuten wird dir schwarz vor Augen.",
+  "pause_after": 0.2,
+  "stability": 0.5,
+  "tempo": 1.22,
+  "lead": 0.1,
+  "cap": 0.5
+ },
+ {
+  "who": "H",
+  "voice": "TX3LPaxmHKxFdv7VOQHJ",
+  "text": "Genau deshalb heißt alles über 8.000 Metern: die Todeszone.",
+  "tts": "[dramatic] Genau deshalb heißt alles über achttausend Metern: die Todeszone.",
+  "pause_after": 0.2,
+  "stability": 0.5,
+  "tempo": 1.22,
+  "lead": 0.1
+ },
+ {
+  "who": "H",
+  "voice": "TX3LPaxmHKxFdv7VOQHJ",
+  "text": "Echte Bergsteiger gewöhnen sich wochenlang an die Höhe. Ihr Körper bildet dafür extra rote Blutkörperchen.",
+  "tts": "[serious] Echte Bergsteiger gewöhnen sich wochenlang an die Höhe. Ihr Körper bildet dafür extra rote Blutkörperchen.",
+  "pause_after": 0.2,
+  "stability": 0.5,
+  "tempo": 1.22,
+  "lead": 0.1
+ },
+ {
+  "who": "H",
+  "voice": "TX3LPaxmHKxFdv7VOQHJ",
+  "text": "Aber du? Wieder ein Ruck – und du liegst auf dem Sofa.",
+  "tts": "[excited] Aber du? Wieder ein Ruck – und du liegst auf dem Sofa.",
+  "pause_after": 0.2,
+  "stability": 0.5,
+  "tempo": 1.22,
+  "lead": 0.1
+ },
+ {
+  "who": "K",
+  "voice": "IKne3meq5aSn9XLyUdCD",
+  "text": "Und? Wie war's da oben?",
+  "tts": "[laughs] Und? Wie war's da oben?",
+  "pause_after": 0.2,
+  "stability": 0.5,
+  "tempo": 1.12,
+  "lead": 0.12,
+  "cap": 0.5
+ },
+ {
+  "who": "H",
+  "voice": "TX3LPaxmHKxFdv7VOQHJ",
+  "text": "Du sagst nichts. Du atmest einfach nur ganz tief ein – und wieder aus.",
+  "tts": "[relieved] Du sagst nichts. Du atmest einfach nur ganz tief ein – und wieder aus.",
+  "pause_after": 0.2,
+  "stability": 0.5,
+  "tempo": 1.22,
+  "lead": 0.1,
+  "cap": 0.5
+ },
+ {
+  "who": "H",
+  "voice": "TX3LPaxmHKxFdv7VOQHJ",
+  "text": "Mach das Plus weg und abonnier – sonst verpasst du das nächste Chaos!",
+  "tts": "x",
+  "pause_after": 0.1,
+  "stability": 0.5,
+  "tempo": 1.25,
+  "reuse": true
+ }
+]
