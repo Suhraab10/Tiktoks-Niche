@@ -1,0 +1,148 @@
+[
+ {
+  "who": "H",
+  "voice": "TX3LPaxmHKxFdv7VOQHJ",
+  "text": "Was passiert, wenn alle Menschen auf der Welt gleichzeitig springen?",
+  "tts": "[curious] Was passiert, wenn alle Menschen auf der Welt gleichzeitig springen?",
+  "pause_after": 0.1,
+  "stability": 0.5,
+  "tempo": 1.25
+ },
+ {
+  "who": "H",
+  "voice": "TX3LPaxmHKxFdv7VOQHJ",
+  "text": "Berlin, Alexanderplatz. Kurz vor zwölf. Der ganze Platz ist voll – und auf jedem Handy läuft derselbe Countdown.",
+  "tts": "[calm] Berlin! Alexanderplatz. Kurz vor zwölf. Der ganze Platz ist voll – und auf jedem Handy läuft derselbe Countdown.",
+  "pause_after": 0.1,
+  "stability": 0.5,
+  "tempo": 1.25,
+  "lead": 0.3
+ },
+ {
+  "who": "X",
+  "voice": "N2lVS1w4EtoT3dr4eOWO",
+  "text": "Ey, gleich bebt die ganze Erde!",
+  "tts": "[excited] Ey, gleich bebt die ganze Erde!",
+  "pause_after": 0.05,
+  "stability": 0.5,
+  "tempo": 1.12
+ },
+ {
+  "who": "H",
+  "voice": "TX3LPaxmHKxFdv7VOQHJ",
+  "text": "Drei… zwei… eins… Springt!",
+  "tts": "[dramatic] Drei… zwei… eins… Springt!",
+  "pause_after": 0.1,
+  "stability": 0.5,
+  "tempo": 1.25,
+  "cap": 0.7
+ },
+ {
+  "who": "H",
+  "voice": "TX3LPaxmHKxFdv7VOQHJ",
+  "text": "Acht Milliarden Menschen heben gleichzeitig ab. Zusammen wiegen wir rund vierhundert Millionen Tonnen.",
+  "tts": "[excited] Acht Milliarden Menschen heben gleichzeitig ab. Zusammen wiegen wir rund vierhundert Millionen Tonnen.",
+  "pause_after": 0.1,
+  "stability": 0.5,
+  "tempo": 1.25
+ },
+ {
+  "who": "H",
+  "voice": "TX3LPaxmHKxFdv7VOQHJ",
+  "text": "Klingt viel. Aber die Erde ist fünfzehn Billionen Mal schwerer als wir alle zusammen.",
+  "tts": "[calm] Klingt viel. Aber die Erde ist fünfzehn BILLIONEN Mal schwerer als wir alle zusammen.",
+  "pause_after": 0.1,
+  "stability": 0.5,
+  "tempo": 1.25
+ },
+ {
+  "who": "H",
+  "voice": "TX3LPaxmHKxFdv7VOQHJ",
+  "text": "Sie wird nur ein winziges Stück weggedrückt – weniger als die Breite eines Atoms. Kein Mensch merkt das.",
+  "tts": "[mysterious] Sie wird nur ein winziges Stück weggedrückt – weniger als die Breite eines Atoms. Kein Mensch merkt das.",
+  "pause_after": 0.1,
+  "stability": 0.5,
+  "tempo": 1.25
+ },
+ {
+  "who": "H",
+  "voice": "TX3LPaxmHKxFdv7VOQHJ",
+  "text": "Außerdem ist gar nicht überall Mittag: In New York ist es sechs Uhr früh, in Sydney zehn Uhr abends. Millionen springen im Schlafanzug.",
+  "tts": "[curious] Außerdem ist gar nicht überall Mittag: In New York ist es sechs Uhr früh, in Sydney zehn Uhr abends. Millionen springen im Schlafanzug.",
+  "pause_after": 0.1,
+  "stability": 0.5,
+  "tempo": 1.25
+ },
+ {
+  "who": "H",
+  "voice": "TX3LPaxmHKxFdv7VOQHJ",
+  "text": "Dann die Landung. Sechzehn Milliarden Füße knallen gleichzeitig auf den Boden.",
+  "tts": "[dramatic] Dann die Landung. Sechzehn Milliarden Füße knallen gleichzeitig auf den Boden.",
+  "pause_after": 0.1,
+  "stability": 0.5,
+  "tempo": 1.25
+ },
+ {
+  "who": "H",
+  "voice": "TX3LPaxmHKxFdv7VOQHJ",
+  "text": "Erdbebenstationen auf der ganzen Welt schlagen aus. Ein kurzes Mini-Beben – und es wird richtig laut.",
+  "tts": "[excited] Erdbebenstationen auf der ganzen Welt schlagen aus. Ein kurzes Mini-Beben – und es wird richtig laut.",
+  "pause_after": 0.1,
+  "stability": 0.5,
+  "tempo": 1.25
+ },
+ {
+  "who": "H",
+  "voice": "TX3LPaxmHKxFdv7VOQHJ",
+  "text": "Das echte Chaos kommt danach: Alle wollen gleichzeitig nach Hause. Straßen verstopft, Busse und Bahnen voll.",
+  "tts": "[dramatic] Das echte Chaos kommt danach: Alle wollen gleichzeitig nach Hause. Straßen verstopft, Busse und Bahnen voll.",
+  "pause_after": 0.1,
+  "stability": 0.5,
+  "tempo": 1.25
+ },
+ {
+  "who": "H",
+  "voice": "TX3LPaxmHKxFdv7VOQHJ",
+  "text": "Und alle schreiben gleichzeitig: Hast du's gespürt? Das Handynetz bricht sofort zusammen.",
+  "tts": "[excited] Und alle schreiben gleichzeitig: Hast du's gespürt? Das Handynetz bricht sofort zusammen.",
+  "pause_after": 0.1,
+  "stability": 0.5,
+  "tempo": 1.25
+ },
+ {
+  "who": "H",
+  "voice": "TX3LPaxmHKxFdv7VOQHJ",
+  "text": "Nur einer springt eine Sekunde zu spät: Günther.",
+  "tts": "[curious] Nur einer springt eine Sekunde zu spät: Günther.",
+  "pause_after": 0.1,
+  "stability": 0.5,
+  "tempo": 1.25
+ },
+ {
+  "who": "D",
+  "voice": "pqHfZKP75CvOlQylNhV4",
+  "text": "Was denn, Digga? Ich hab doch gesprungen!",
+  "tts": "[annoyed] Was denn, Digga? Ich hab doch gesprungen!",
+  "pause_after": 0.05,
+  "stability": 0.3,
+  "tempo": 1.12
+ },
+ {
+  "who": "H",
+  "voice": "TX3LPaxmHKxFdv7VOQHJ",
+  "text": "Fazit: Die Erde merkt nichts. Aber Berlin steht stundenlang im Stau.",
+  "tts": "[calm] Fazit: Die Erde merkt nichts. Aber Berlin steht stundenlang im Stau.",
+  "pause_after": 0.1,
+  "stability": 0.5,
+  "tempo": 1.25
+ },
+ {
+  "who": "H",
+  "voice": "TX3LPaxmHKxFdv7VOQHJ",
+  "text": "Mach das Plus weg und abonnier – sonst verpasst du das nächste Chaos!",
+  "tts": "[excited] Mach das Plus weg und abonnier – sonst verpasst du das nächste Chaos!",
+  "pause_after": 0.1,
+  "stability": 0.5,
+  "tempo": 1.25
+ }
+]
