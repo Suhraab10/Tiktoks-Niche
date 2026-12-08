@@ -624,6 +624,7 @@ function head(t, K, shake = 0) { let i = 0; while (i < K.length - 1 && t > K[i +
 const flash = (t, t0, d = 0.5, a = 1) => (t >= t0 ? a * (1 - clamp((t - t0) / d)) : 0);
 const jolt = (t, t0, d = 0.6, a = 2) => (t >= t0 && t < t0 + d ? a * (1 - (t - t0) / d) : 0);
 const cy = (hy, z) => hy + 310 / z;
+const PUNCH = [T.pudding, T.zack, T.beton, T.fluessig, T.sackt, T.auto, T.huefte, T.flut, T.erste, T.zweite, T.genau, T.schuh];
 const FACE = -306 + GY - 220;
 // eingesunkene Figur: d = Tiefe in px (0 = steht)
 function sunk(t, x, d, o = {}) { const c = ich(t, x, GY + d, 1, o); mudFront(t, x, 230, o.wob ?? 0.4); return c; }
@@ -678,12 +679,12 @@ function renderAt(t) {
   if (WHITE > 0) { ctx.fillStyle = "#fff"; ctx.globalAlpha = Math.min(1, WHITE); ctx.fillRect(0, 0, W, H); ctx.globalAlpha = 1; }
   if (BLACK > 0) { ctx.fillStyle = `rgba(0,0,0,${BLACK})`; ctx.fillRect(0, 0, W, H); }
   main.setTransform(1, 0, 0, 1, 0, 0); main.fillStyle = "#000"; main.fillRect(0, 0, W, H); main.filter = HUE > 0 ? `hue-rotate(${Math.round(HUE * 160 * (0.6 + 0.4 * Math.sin(t * 2)))}deg) saturate(${1 + HUE * 0.6})` : WOB > 0 ? `blur(${(WOB * 2.5 * (0.5 + 0.5 * Math.sin(t * 3))).toFixed(1)}px)` : "none";
-  { const hx = HAND * (noise(t * 1.9, 41) * 16 + noise(t * 6.5, 43) * 5), hy = HAND * (noise(t * 1.7, 47) * 16 + noise(t * 6.1, 53) * 5) + BRE * 10 * Math.sin(t * 2 * Math.PI * (0.45 + 0.25 * BRE)), z = ZM * (1.02 + 0.02 * Math.min(1, HAND) + BRE * 0.008 * Math.sin(t * 2 * Math.PI * (0.45 + 0.25 * BRE)));
+  { HAND *= 0.3; BRE = 0; const pk = PUNCH.reduce((m, p) => Math.max(m, t >= p && t < p + 0.45 ? Math.exp(-(t - p) * 9) : 0), 0); ZM *= 1 + 0.16 * pk; const hx = HAND * (noise(t * 1.9, 41) * 16 + noise(t * 6.5, 43) * 5), hy = HAND * (noise(t * 1.7, 47) * 16 + noise(t * 6.1, 53) * 5) + BRE * 10 * Math.sin(t * 2 * Math.PI * (0.45 + 0.25 * BRE)), z = ZM * (1.02 + 0.02 * Math.min(1, HAND) + BRE * 0.008 * Math.sin(t * 2 * Math.PI * (0.45 + 0.25 * BRE)));
     main.translate(W / 2 + hx, H / 2 + hy); main.rotate(ROT + HAND * 0.006 * noise(t * 1.3, 59)); main.scale(z, z); main.translate(-W / 2, -H / 2); }
   if (WOB > 0) { const z = 1.06 + 0.03 * Math.sin(t * 1.7); main.translate(W / 2, H / 2); main.rotate(WOB * 0.05 * Math.sin(t * 1.3)); main.scale(z, z); main.translate(-W / 2, -H / 2); }
   const dx = SHAKE * noise(t * 23, 31) * 26, dy = SHAKE * noise(t * 23, 37) * 26; main.drawImage(buf, dx - 30 * Math.min(1, SHAKE), dy - 30 * Math.min(1, SHAKE), W + 60 * Math.min(1, SHAKE), H + 60 * Math.min(1, SHAKE)); main.filter = "none"; main.setTransform(1, 0, 0, 1, 0, 0);
   ctx.setTransform(1, 0, 0, 1, 0, 0); ctx.clearRect(0, 0, W, H); hud(t); main.drawImage(buf, 0, 0);
-  const cut = lt < 0.1 ? 1 - lt / 0.1 : 0;
+  const cut = Math.max(lt < 0.1 ? 1 - lt / 0.1 : 0, PUNCH.reduce((m, p) => Math.max(m, t >= p && t < p + 0.12 ? 1 - (t - p) / 0.12 : 0), 0));
   if (cut > 0) { main.globalAlpha = 0.35 * cut; main.fillStyle = "#fff"; main.fillRect(0, 0, W, H); main.globalAlpha = 1; }
 }
 window.renderAt = renderAt;
