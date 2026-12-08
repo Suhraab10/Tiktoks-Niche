@@ -1,0 +1,176 @@
+[
+ {
+  "who": "H",
+  "voice": "TX3LPaxmHKxFdv7VOQHJ",
+  "text": "Was wäre, wenn Adolf H. an der Kunstakademie angenommen worden wäre?",
+  "tts": "[curious] Was wäre, wenn Adolf Hitler an der Kunstakademie angenommen worden wäre?",
+  "pause_after": 0.15,
+  "stability": 0.5,
+  "tempo": 1.2,
+  "lead": 0.15
+ },
+ {
+  "who": "H",
+  "voice": "TX3LPaxmHKxFdv7VOQHJ",
+  "text": "Wien, 1907. Du sitzt in der Aufnahmeprüfung der Kunstakademie. Neben dir: ein 18-jähriger Junge aus Linz.",
+  "tts": "[calm] Wien, neunzehnhundertsieben. Du sitzt in der Aufnahmeprüfung der Kunstakademie. Neben dir: ein achtzehnjähriger Junge aus Linz.",
+  "pause_after": 0.2,
+  "stability": 0.5,
+  "tempo": 1.2,
+  "lead": 0.4,
+  "cap": 1.0
+ },
+ {
+  "who": "A",
+  "voice": "pNInz6obpgDQGcFmaJgB",
+  "text": "Meine Herren! Diese Zeichnung … ist ein Meisterwerk! Ein absolutes Meisterwerk!",
+  "tts": "[dramatic] Meine Herren! [shouting] Diese Zeichnung … ist ein Meisterwerk! [furious] Ein absolutes Meisterwerk!",
+  "pause_after": 0.25,
+  "stability": 0.3,
+  "tempo": 1.08,
+  "lead": 0.12,
+  "cap": 0.7
+ },
+ {
+  "who": "H",
+  "voice": "TX3LPaxmHKxFdv7VOQHJ",
+  "text": "In Wirklichkeit fällt er durch. Zweimal: 1907 und 1908. Urteil der Prüfer: Probezeichnung ungenügend. Wenig Köpfe.",
+  "tts": "[serious] In Wirklichkeit fällt er durch. Zweimal: neunzehnhundertsieben und neunzehnhundertacht. Urteil der Prüfer: Probezeichnung ungenügend. Wenig Köpfe.",
+  "pause_after": 0.2,
+  "stability": 0.5,
+  "tempo": 1.2,
+  "lead": 0.1
+ },
+ {
+  "who": "H",
+  "voice": "TX3LPaxmHKxFdv7VOQHJ",
+  "text": "Aber in unserer Geschichte steht sein Name plötzlich auf der Liste. Aufgenommen.",
+  "tts": "[mysterious] Aber in unserer Geschichte steht sein Name plötzlich auf der Liste. Aufgenommen.",
+  "pause_after": 0.15,
+  "stability": 0.5,
+  "tempo": 1.2,
+  "lead": 0.1
+ },
+ {
+  "who": "A",
+  "voice": "pNInz6obpgDQGcFmaJgB",
+  "text": "Ich habe es immer gewusst! Ich … bin … ein Genie!",
+  "tts": "[shouting] Ich habe es immer gewusst! [dramatic] Ich … bin … [shouting] ein Genie!",
+  "pause_after": 0.25,
+  "stability": 0.3,
+  "tempo": 1.08,
+  "lead": 0.12,
+  "cap": 0.7
+ },
+ {
+  "who": "H",
+  "voice": "TX3LPaxmHKxFdv7VOQHJ",
+  "text": "Er zieht in ein kleines Atelier und malt. Jeden Tag. Häuser, Kirchen, Brücken.",
+  "tts": "[calm] Er zieht in ein kleines Atelier und malt. Jeden Tag. Häuser, Kirchen, Brücken.",
+  "pause_after": 0.2,
+  "stability": 0.5,
+  "tempo": 1.2,
+  "lead": 0.1
+ },
+ {
+  "who": "H",
+  "voice": "TX3LPaxmHKxFdv7VOQHJ",
+  "text": "Statt über Politik redet er nur noch über Pinsel und Farben.",
+  "tts": "[amused] Statt über Politik redet er nur noch über Pinsel und Farben.",
+  "pause_after": 0.15,
+  "stability": 0.5,
+  "tempo": 1.2,
+  "lead": 0.1
+ },
+ {
+  "who": "A",
+  "voice": "pNInz6obpgDQGcFmaJgB",
+  "text": "Diese Farbe ist eine Katastrophe! Eine totale … Katastrophe!",
+  "tts": "[furious] Diese Farbe ist eine Katastrophe! [shouting] Eine totale … Katastrophe!",
+  "pause_after": 0.25,
+  "stability": 0.3,
+  "tempo": 1.08,
+  "lead": 0.12,
+  "cap": 0.7
+ },
+ {
+  "who": "H",
+  "voice": "TX3LPaxmHKxFdv7VOQHJ",
+  "text": "1914 beginnt trotzdem der Erste Weltkrieg. Der hing nie an einem einzigen Mann.",
+  "tts": "[serious] Neunzehnhundertvierzehn beginnt trotzdem der Erste Weltkrieg. Der hing nie an einem einzigen Mann.",
+  "pause_after": 0.2,
+  "stability": 0.5,
+  "tempo": 1.2,
+  "lead": 0.1
+ },
+ {
+  "who": "H",
+  "voice": "TX3LPaxmHKxFdv7VOQHJ",
+  "text": "Auch die Krisen danach kommen: die Niederlage, die Hyperinflation von 1923 – wie in unserem letzten Video.",
+  "tts": "[serious] Auch die Krisen danach kommen: die Niederlage, die Hyperinflation von neunzehnhundertdreiundzwanzig – wie in unserem letzten Video.",
+  "pause_after": 0.2,
+  "stability": 0.5,
+  "tempo": 1.2,
+  "lead": 0.1
+ },
+ {
+  "who": "H",
+  "voice": "TX3LPaxmHKxFdv7VOQHJ",
+  "text": "Aber der Mann, der diese Wut später in riesigen Hallen herausschreit, steht jetzt an der Staffelei.",
+  "tts": "[dramatic] Aber der Mann, der diese Wut später in riesigen Hallen herausschreit, steht jetzt an der Staffelei.",
+  "pause_after": 0.2,
+  "stability": 0.5,
+  "tempo": 1.2,
+  "lead": 0.1
+ },
+ {
+  "who": "H",
+  "voice": "TX3LPaxmHKxFdv7VOQHJ",
+  "text": "Viele Historiker glauben: Ohne ihn hätte die Partei ihren gefährlichsten Redner nie gehabt.",
+  "tts": "[serious] Viele Historiker glauben: Ohne ihn hätte die Partei ihren gefährlichsten Redner nie gehabt.",
+  "pause_after": 0.2,
+  "stability": 0.5,
+  "tempo": 1.2,
+  "lead": 0.1
+ },
+ {
+  "who": "H",
+  "voice": "TX3LPaxmHKxFdv7VOQHJ",
+  "text": "Vielleicht hätte es keinen Zweiten Weltkrieg gegeben. Keinen Holocaust. Millionen Menschen hätten weitergelebt.",
+  "tts": "[sad] Vielleicht hätte es keinen Zweiten Weltkrieg gegeben. Keinen Holocaust. Millionen Menschen hätten weitergelebt.",
+  "pause_after": 0.3,
+  "stability": 0.5,
+  "tempo": 1.2,
+  "lead": 0.1
+ },
+ {
+  "who": "H",
+  "voice": "TX3LPaxmHKxFdv7VOQHJ",
+  "text": "Sicher ist das aber nicht. Die Not und der Hass waren auch ohne ihn da.",
+  "tts": "[serious] Sicher ist das aber nicht. Die Not und der Hass waren auch ohne ihn da.",
+  "pause_after": 0.3,
+  "stability": 0.5,
+  "tempo": 1.2,
+  "lead": 0.1
+ },
+ {
+  "who": "H",
+  "voice": "TX3LPaxmHKxFdv7VOQHJ",
+  "text": "Und er? Wäre heute vielleicht nur ein mittelmäßiger Maler. Seine Bilder: 20 Euro auf dem Flohmarkt.",
+  "tts": "[amused] Und er? Wäre heute vielleicht nur ein mittelmäßiger Maler. Seine Bilder: zwanzig Euro auf dem Flohmarkt.",
+  "pause_after": 0.3,
+  "stability": 0.5,
+  "tempo": 1.2,
+  "lead": 0.1
+ },
+ {
+  "who": "H",
+  "voice": "TX3LPaxmHKxFdv7VOQHJ",
+  "text": "Mach das Plus weg und abonnier – sonst verpasst du das nächste Gedankenexperiment!",
+  "tts": "[excited] Mach das Plus weg und abonnier – sonst verpasst du das nächste Gedankenexperiment!",
+  "pause_after": 0.1,
+  "stability": 0.5,
+  "tempo": 1.25,
+  "lead": 0.1
+ }
+]
