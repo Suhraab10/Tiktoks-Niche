@@ -1,0 +1,184 @@
+[
+ {
+  "who": "H",
+  "voice": "TX3LPaxmHKxFdv7VOQHJ",
+  "text": "Was passiert, wenn dich ein Blitz trifft?",
+  "tts": "[curious] Was passiert, wenn dich ein Blitz trifft?",
+  "pause_after": 0.15,
+  "stability": 0.5,
+  "tempo": 1.22,
+  "lead": 0.15
+ },
+ {
+  "who": "H",
+  "voice": "TX3LPaxmHKxFdv7VOQHJ",
+  "text": "Sonntag, Kreisliga. Du stehst im Tor. 1 zu 1, letzte Minute.",
+  "tts": "[calm] Sonntag, Kreisliga. Du stehst im Tor. Eins zu eins, letzte Minute.",
+  "pause_after": 0.2,
+  "stability": 0.5,
+  "tempo": 1.22,
+  "lead": 0.1,
+  "cap": 0.4
+ },
+ {
+  "who": "H",
+  "voice": "TX3LPaxmHKxFdv7VOQHJ",
+  "text": "Über dem Platz wird es plötzlich dunkel. In der Ferne grollt der Donner.",
+  "tts": "[mysterious] Über dem Platz wird es plötzlich dunkel. In der Ferne grollt der Donner.",
+  "pause_after": 0.2,
+  "stability": 0.5,
+  "tempo": 1.22,
+  "lead": 0.1
+ },
+ {
+  "who": "X",
+  "voice": "N2lVS1w4EtoT3dr4eOWO",
+  "text": "Weiterspielen! Das zieht vorbei!",
+  "tts": "[shouting] Weiterspielen! Das zieht vorbei!",
+  "pause_after": 0.2,
+  "stability": 0.5,
+  "tempo": 1.12,
+  "lead": 0.12,
+  "cap": 0.5
+ },
+ {
+  "who": "H",
+  "voice": "TX3LPaxmHKxFdv7VOQHJ",
+  "text": "Schlechte Idee. Auf einem flachen Fußballplatz bist du einer der höchsten Punkte weit und breit.",
+  "tts": "[serious] Schlechte Idee. Auf einem flachen Fußballplatz bist du einer der höchsten Punkte weit und breit.",
+  "pause_after": 0.2,
+  "stability": 0.5,
+  "tempo": 1.22,
+  "lead": 0.1
+ },
+ {
+  "who": "H",
+  "voice": "TX3LPaxmHKxFdv7VOQHJ",
+  "text": "Elfmeter. Der Stürmer läuft an. Du springst, die Hände nach oben –",
+  "tts": "[tense] Elfmeter. Der Stürmer läuft an. Du springst, die Hände nach oben –",
+  "pause_after": 0.05,
+  "stability": 0.5,
+  "tempo": 1.22,
+  "lead": 0.1
+ },
+ {
+  "who": "H",
+  "voice": "TX3LPaxmHKxFdv7VOQHJ",
+  "text": "und dann trifft es dich.",
+  "tts": "[dramatic] und dann trifft es dich.",
+  "pause_after": 0.5,
+  "stability": 0.5,
+  "tempo": 1.22,
+  "lead": 0.1
+ },
+ {
+  "who": "H",
+  "voice": "TX3LPaxmHKxFdv7VOQHJ",
+  "text": "Ab jetzt in Superzeitlupe. Der Blitz ist rund 30.000 Grad heiß – fünfmal heißer als die Oberfläche der Sonne.",
+  "tts": "[dramatic] Ab jetzt in Superzeitlupe. Der Blitz ist rund dreißigtausend Grad heiß – fünfmal heißer als die Oberfläche der Sonne.",
+  "pause_after": 0.2,
+  "stability": 0.5,
+  "tempo": 1.22,
+  "lead": 0.1
+ },
+ {
+  "who": "H",
+  "voice": "TX3LPaxmHKxFdv7VOQHJ",
+  "text": "Durch dich jagen etwa 30.000 Ampere. Eine Steckdose schafft gerade mal 16.",
+  "tts": "[serious] Durch dich jagen etwa dreißigtausend Ampere. Eine Steckdose schafft gerade mal sechzehn.",
+  "pause_after": 0.2,
+  "stability": 0.5,
+  "tempo": 1.22,
+  "lead": 0.1
+ },
+ {
+  "who": "H",
+  "voice": "TX3LPaxmHKxFdv7VOQHJ",
+  "text": "Aber der meiste Strom rast außen über deine nasse Haut. Genau das kann dir das Leben retten.",
+  "tts": "[tense] Aber der meiste Strom rast außen über deine nasse Haut. Genau das kann dir das Leben retten.",
+  "pause_after": 0.2,
+  "stability": 0.5,
+  "tempo": 1.22,
+  "lead": 0.1
+ },
+ {
+  "who": "H",
+  "voice": "TX3LPaxmHKxFdv7VOQHJ",
+  "text": "Das Wasser auf deiner Haut verdampft schlagartig. Dein Trikot zerreißt, deine Schuhe fliegen weg.",
+  "tts": "[dramatic] Das Wasser auf deiner Haut verdampft schlagartig. Dein Trikot zerreißt, deine Schuhe fliegen weg.",
+  "pause_after": 0.2,
+  "stability": 0.5,
+  "tempo": 1.22,
+  "lead": 0.1
+ },
+ {
+  "who": "H",
+  "voice": "TX3LPaxmHKxFdv7VOQHJ",
+  "text": "Dann bleibt dein Herz stehen.",
+  "tts": "[whispers] Dann bleibt dein Herz stehen.",
+  "pause_after": 0.6,
+  "stability": 0.5,
+  "tempo": 1.22,
+  "lead": 0.1
+ },
+ {
+  "who": "H",
+  "voice": "TX3LPaxmHKxFdv7VOQHJ",
+  "text": "Dein Mitspieler fängt sofort mit der Herzdruckmassage an. Keine Angst: Du stehst nicht mehr unter Strom – man darf dich anfassen.",
+  "tts": "[urgent] Dein Mitspieler fängt sofort mit der Herzdruckmassage an. Keine Angst: Du stehst nicht mehr unter Strom – man darf dich anfassen.",
+  "pause_after": 0.2,
+  "stability": 0.5,
+  "tempo": 1.22,
+  "lead": 0.1
+ },
+ {
+  "who": "H",
+  "voice": "TX3LPaxmHKxFdv7VOQHJ",
+  "text": "Und dann: ein Herzschlag. Noch einer.",
+  "tts": "[relieved] Und dann: ein Herzschlag. Noch einer.",
+  "pause_after": 0.3,
+  "stability": 0.5,
+  "tempo": 1.22,
+  "lead": 0.1
+ },
+ {
+  "who": "H",
+  "voice": "TX3LPaxmHKxFdv7VOQHJ",
+  "text": "Auf deinem Arm wächst ein Muster wie ein Farn. Eine Lichtenberg-Figur. Nach ein paar Tagen ist sie wieder weg.",
+  "tts": "[amazed] Auf deinem Arm wächst ein Muster wie ein Farn. Eine Lichtenberg-Figur. Nach ein paar Tagen ist sie wieder weg.",
+  "pause_after": 0.2,
+  "stability": 0.5,
+  "tempo": 1.22,
+  "lead": 0.1
+ },
+ {
+  "who": "H",
+  "voice": "TX3LPaxmHKxFdv7VOQHJ",
+  "text": "Gute Nachricht: Rund 90 Prozent der Menschen überleben einen Blitzschlag. Trotzdem gilt: Sobald es donnert, runter vom Platz!",
+  "tts": "[serious] Gute Nachricht: Rund neunzig Prozent der Menschen überleben einen Blitzschlag. Trotzdem gilt: Sobald es donnert, runter vom Platz!",
+  "pause_after": 0.2,
+  "stability": 0.5,
+  "tempo": 1.22,
+  "lead": 0.1
+ },
+ {
+  "who": "X",
+  "voice": "N2lVS1w4EtoT3dr4eOWO",
+  "text": "Aber den Elfer hast du gehalten!",
+  "tts": "[excited] [laughs] Aber den Elfer hast du gehalten!",
+  "pause_after": 0.2,
+  "stability": 0.5,
+  "tempo": 1.12,
+  "lead": 0.12,
+  "cap": 0.5
+ },
+ {
+  "who": "H",
+  "voice": "TX3LPaxmHKxFdv7VOQHJ",
+  "text": "Mach das Plus weg und abonnier – sonst verpasst du das nächste Chaos!",
+  "tts": "[excited] Mach das Plus weg und abonnier – sonst verpasst du das nächste Chaos!",
+  "pause_after": 0.1,
+  "stability": 0.5,
+  "tempo": 1.25
+ }
+]
