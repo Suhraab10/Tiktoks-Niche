@@ -36,13 +36,37 @@ renderer.shadowMap.enabled = true; renderer.shadowMap.type = THREE.PCFSoftShadow
 renderer.toneMapping = THREE.ACESFilmicToneMapping;
 const scene = new THREE.Scene();
 const camera = new THREE.PerspectiveCamera(40, W / H, 0.5, 9000);
-const skyU = { top: { value: C("#6b8fd0") }, hor: { value: C("#f3d2b4") }, sunDir: { value: V(0.5, 0.3, -1).normalize() }, sunCol: { value: C("#ffd2a0") }, stars: { value: 0 } };
-const sky = new THREE.Mesh(new THREE.SphereGeometry(6000, 32, 16), new THREE.ShaderMaterial({ side: THREE.BackSide, depthWrite: false, fog: false, uniforms: skyU,
+const skyU = { top: { value: C("#6b8fd0") }, hor: { value: C("#f3d2b4") }, sunDir: { value: V(0.5, 0.3, -1).normalize() }, sunCol: { value: C("#ffd2a0") }, stars: { value: 0 },
+  time: { value: 0 }, cLit: { value: C("#fff") }, cShade: { value: C("#999") }, cov: { value: 0.5 }, moon: { value: V(-0.3, 0.45, -0.85).normalize() } };
+const sky = new THREE.Mesh(new THREE.SphereGeometry(6000, 48, 24), new THREE.ShaderMaterial({ side: THREE.BackSide, depthWrite: false, fog: false, uniforms: skyU,
   vertexShader: "varying vec3 p; void main(){ p=position; gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.); }",
-  fragmentShader: `uniform vec3 top; uniform vec3 hor; uniform vec3 sunDir; uniform vec3 sunCol; uniform float stars; varying vec3 p;
+  fragmentShader: `uniform vec3 top, hor, sunDir, sunCol, cLit, cShade, moon; uniform float stars, time, cov; varying vec3 p;
     float h3(vec3 q){ return fract(sin(dot(q, vec3(12.9898,78.233,37.719)))*43758.5453); }
-    void main(){ vec3 d=normalize(p); float h=clamp(d.y*1.6,0.,1.); vec3 c=mix(hor,top,pow(h,0.5)); float s=max(dot(d,sunDir),0.); c+=sunCol*(pow(s,1200.)*5.+pow(s,8.)*0.3);
-      if(stars>0.){ vec3 q=floor(d*420.); float r=h3(q); c+=vec3(1.,0.95,0.85)*step(0.9975,r)*stars*smoothstep(0.03,0.3,d.y)*(0.4+0.6*h3(q+3.)); c+=vec3(0.12,0.1,0.2)*stars*exp(-pow((d.x*0.8+d.z*0.6)*5.,2.))*smoothstep(0.1,0.6,d.y); }
+    float h2(vec2 q){ return fract(sin(dot(q, vec2(127.1,311.7)))*43758.5453); }
+    float n2(vec2 x){ vec2 i=floor(x), f=fract(x); f=f*f*(3.-2.*f); return mix(mix(h2(i),h2(i+vec2(1,0)),f.x), mix(h2(i+vec2(0,1)),h2(i+vec2(1,1)),f.x), f.y); }
+    float fbm(vec2 x){ float v=0., a=0.5; for(int i=0;i<6;i++){ v+=a*n2(x); x=x*2.03+vec2(17.1,9.2); a*=0.5; } return v; }
+    void main(){ vec3 d=normalize(p); float h=clamp(d.y*1.6,0.,1.);
+      vec3 c=mix(hor,top,pow(h,0.5));
+      c=mix(c, hor*1.08+vec3(0.03), exp(-abs(d.y)*14.)*0.6);                     // Dunst-Band am Horizont
+      float s=max(dot(d,sunDir),0.);
+      c+=sunCol*(smoothstep(0.9993,0.9997,s)*6.+pow(s,400.)*1.2+pow(s,12.)*0.35);  // Sonnenscheibe + Halo
+      if(stars>0.){
+        vec3 q=floor(d*520.); float r=h3(q); float tw=0.6+0.4*sin(time*3.+r*60.);
+        c+=vec3(1.,0.95,0.85)*step(0.993,r)*stars*smoothstep(0.02,0.3,d.y)*(0.3+0.7*h3(q+3.))*tw;
+        vec3 q2=floor(d*180.); c+=vec3(0.9,0.95,1.)*step(0.9985,h3(q2+7.))*stars*smoothstep(0.05,0.3,d.y)*1.4;
+        float band=exp(-pow((d.x*0.8+d.z*0.6-0.1*d.y)*3.2,2.)); float mw=fbm(d.xz*6.+d.y*3.);
+        c+=vec3(0.28,0.22,0.4)*stars*band*smoothstep(0.35,0.8,mw)*smoothstep(0.05,0.5,d.y)*1.6;
+        float m=dot(d,moon); c+=vec3(1.,0.97,0.9)*stars*(smoothstep(0.99955,0.9997,m)*2.2+pow(max(m,0.),300.)*0.35+pow(max(m,0.),20.)*0.08);
+      }
+      if(d.y>0.005){                                                              // Wolken: zwei Schichten, ziehen langsam
+        vec2 uv=d.xz/(d.y+0.12);
+        float n=fbm(uv*1.3+vec2(time*0.012,time*0.004)); float k=smoothstep(1.-cov,1.-cov+0.28,n);
+        float hi=fbm(uv*vec2(0.5,2.4)+vec2(time*0.02,0.)+31.); float ci=smoothstep(0.55,0.85,hi)*0.35*cov;
+        float lit=clamp(0.55+0.6*(fbm(uv*1.3+vec2(time*0.012,time*0.004)+sunDir.xz*0.25)-n)*-4.+0.35*pow(s,4.),0.,1.);
+        vec3 cc=mix(cShade,cLit,lit)+sunCol*pow(s,6.)*0.35;
+        float fade=smoothstep(0.005,0.12,d.y);
+        c=mix(c,cc,k*fade*0.92); c=mix(c,cLit*1.05,ci*fade);
+      }
       gl_FragColor=vec4(c,1.); }` }));
 sky.renderOrder = -1; scene.add(sky);
 scene.fog = new THREE.FogExp2("#d9c9c0", 0.0012);
@@ -52,12 +76,12 @@ Object.assign(sun.shadow.camera, { near: 1, far: 1400 }); scene.add(sun, sun.tar
 
 // ---------- Tageszeit-Stimmungen ----------
 const ENV = {
-  morgen: { top: "#6d92d4", hor: "#f5d5b6", fog: "#dccbbd", fd: 0.0011, hs: "#d6e4ff", hg: "#6a5a50", hi: 0.95, sc: "#ffe2bd", si: 2.7, sd: [0.9, 0.45, 0.5], exp: 1.0, st: 0, bl: 0.12 },
-  mittag: { top: "#5a8ad8", hor: "#e3e9ef", fog: "#cfd8e2", fd: 0.0010, hs: "#dfeaff", hg: "#6a6058", hi: 1.0, sc: "#fff1dc", si: 3.0, sd: [0.45, 1.0, 0.55], exp: 1.0, st: 0, bl: 0.1 },
-  abend: { top: "#3f427e", hor: "#f2996a", fog: "#cf8f7c", fd: 0.0013, hs: "#9ba6e0", hg: "#5a4048", hi: 0.75, sc: "#ff9a5a", si: 2.3, sd: [-0.95, 0.22, -0.35], exp: 1.0, st: 0, bl: 0.25 },
-  covid: { top: "#7ea4d6", hor: "#e9edf0", fog: "#d6dde3", fd: 0.0011, hs: "#e4ecf6", hg: "#6c6a68", hi: 1.0, sc: "#fff6ea", si: 2.6, sd: [0.6, 0.9, 0.4], exp: 0.98, st: 0, bl: 0.08 },
-  klar: { top: "#2f73d6", hor: "#cfe2f4", fog: "#d2e2f0", fd: 0.0016, hs: "#dbe9ff", hg: "#6f6450", hi: 1.0, sc: "#fff3dc", si: 2.9, sd: [0.5, 0.8, 0.6], exp: 1.0, st: 0, bl: 0.08 },
-  nacht: { top: "#04071a", hor: "#1f2a50", fog: "#10173a", fd: 0.0012, hs: "#5566b0", hg: "#151524", hi: 1.0, sc: "#9aaae0", si: 0.7, sd: [-0.4, 0.8, 0.3], exp: 1.05, st: 1, bl: 0.7 },
+  morgen: { top: "#6d92d4", hor: "#f5d5b6", fog: "#dccbbd", fd: 0.0011, hs: "#d6e4ff", hg: "#6a5a50", hi: 0.95, sc: "#ffe2bd", si: 2.7, sd: [0.9, 0.45, 0.5], exp: 1.0, st: 0, bl: 0.12 , cl: "#fff1e2", cs: "#a9a9c4", cov: 0.55 },
+  mittag: { top: "#5a8ad8", hor: "#e3e9ef", fog: "#cfd8e2", fd: 0.0010, hs: "#dfeaff", hg: "#6a6058", hi: 1.0, sc: "#fff1dc", si: 3.0, sd: [0.45, 1.0, 0.55], exp: 1.0, st: 0, bl: 0.1 , cl: "#ffffff", cs: "#aab7c9", cov: 0.5 },
+  abend: { top: "#3f427e", hor: "#f2996a", fog: "#cf8f7c", fd: 0.0013, hs: "#9ba6e0", hg: "#5a4048", hi: 0.75, sc: "#ff9a5a", si: 2.3, sd: [-0.95, 0.22, -0.35], exp: 1.0, st: 0, bl: 0.25 , cl: "#ffb58a", cs: "#6b4e78", cov: 0.62 },
+  covid: { top: "#7ea4d6", hor: "#e9edf0", fog: "#d6dde3", fd: 0.0011, hs: "#e4ecf6", hg: "#6c6a68", hi: 1.0, sc: "#fff6ea", si: 2.6, sd: [0.6, 0.9, 0.4], exp: 0.98, st: 0, bl: 0.08 , cl: "#ffffff", cs: "#b3bcc7", cov: 0.42 },
+  klar: { top: "#2f73d6", hor: "#cfe2f4", fog: "#d2e2f0", fd: 0.0016, hs: "#dbe9ff", hg: "#6f6450", hi: 1.0, sc: "#fff3dc", si: 2.9, sd: [0.5, 0.8, 0.6], exp: 1.0, st: 0, bl: 0.08 , cl: "#ffffff", cs: "#b9c8d8", cov: 0.32 },
+  nacht: { top: "#04071a", hor: "#1f2a50", fog: "#10173a", fd: 0.0012, hs: "#5566b0", hg: "#151524", hi: 1.0, sc: "#9aaae0", si: 0.7, sd: [-0.4, 0.8, 0.3], exp: 1.05, st: 1, bl: 0.7 , cl: "#38457a", cs: "#0b1022", cov: 0.3 },
 };
 const _a = new THREE.Color(), _b = new THREE.Color();
 function applyEnv(k1, k2 = k1, u = 0, fdOverride) {
@@ -66,7 +90,7 @@ function applyEnv(k1, k2 = k1, u = 0, fdOverride) {
   hemi.color.copy(mix(A.hs, B.hs)); hemi.groundColor.copy(mix(A.hg, B.hg)); hemi.intensity = lerp(A.hi, B.hi, u);
   sun.color.copy(mix(A.sc, B.sc)); sun.intensity = lerp(A.si, B.si, u); skyU.sunCol.value.copy(mix(A.sc, B.sc)).multiplyScalar(lerp(A.st ? 0 : 1, B.st ? 0 : 1, u));
   const sd = V(lerp(A.sd[0], B.sd[0], u), lerp(A.sd[1], B.sd[1], u), lerp(A.sd[2], B.sd[2], u)).normalize(); skyU.sunDir.value.copy(sd); SUNDIR.copy(sd);
-  renderer.toneMappingExposure = lerp(A.exp, B.exp, u); skyU.stars.value = lerp(A.st, B.st, u); bloom.strength = lerp(A.bl, B.bl, u);
+  renderer.toneMappingExposure = lerp(A.exp, B.exp, u); skyU.stars.value = lerp(A.st, B.st, u); skyU.cLit.value.copy(mix(A.cl, B.cl)); skyU.cShade.value.copy(mix(A.cs, B.cs)); skyU.cov.value = lerp(A.cov, B.cov, u); bloom.strength = lerp(A.bl, B.bl, u);
 }
 const SUNDIR = V(0.5, 0.5, 0.5);
 function sunFocus(x, y, z, r) { sun.target.position.set(x, y, z); sun.position.set(x + SUNDIR.x * 600, y + SUNDIR.y * 600, z + SUNDIR.z * 600); const c = sun.shadow.camera; c.left = -r; c.right = r; c.top = r; c.bottom = -r; c.updateProjectionMatrix(); }
@@ -202,7 +226,7 @@ for (let x = -300; x <= 300; x += 28) for (let z = -30; z <= 330; z += 28) {
 for (let x = -420; x <= 420; x += 30) for (let z = -122; z >= -470; z -= 30) {
   if (Math.abs(x - 55) < 16) continue; if (R() < 0.12) continue;
   const c = Math.exp(-Math.pow(x / 230, 2)) * Math.exp(-Math.pow((z + 260) / 200, 2));
-  const h = 22 + 150 * c * rnd(0.5, 1.2) + rnd(0, 25);
+  const h = 20 + 100 * c * rnd(0.5, 1.15) + rnd(0, 16);
   addB(x + rnd(-4, 4), z + rnd(-4, 4), rnd(14, 22), rnd(14, 22), h, h > 45 ? "tower" : "low");
 }
 // Bank-Gebäude (Geldautomaten) + Supermarkt (offener Schnitt)
@@ -460,8 +484,8 @@ const ENVAT = (t) => {
   if (t < T.s10) { if (t < 14) return ["morgen", "mittag", ramp(t, 4, 14)]; if (t < T.s9) return ["mittag", "abend", ramp(t, 24, T.s9 + 1) * 0.35]; return ["mittag", "abend", lerp(0.35, 1, ramp(t, T.s9, T.s9 + 1.6))]; }
   if (t < T.s12) return ["covid", "covid", 0]; if (t < T.s13) return ["klar", "klar", 0]; return ["nacht", "nacht", 0];
 };
-shot(0, T.s1, [[4, 13, 36], [TOWER.x, 38.5, TOWER.z], 9], [[6, 34, 92], [4, 10, -40], 44], { ease: (u) => eio(u), sh: [0, 0, -10, 120] });
-shot(T.s1, T.s2, [[-10, 58, 118], [0, 4, -40], 46], [[-4, 50, 98], [0, 4, -30], 38], { sh: [0, 0, -20, 170] });
+shot(0, T.s1, [[4, 13, 36], [TOWER.x, 38.5, TOWER.z], 9], [[6, 34, 92], [4, 31, -60], 52], { ease: (u) => eio(u), sh: [0, 0, -10, 120] });
+shot(T.s1, T.s2, [[-10, 52, 118], [0, 40, -60], 54], [[-4, 46, 98], [0, 35, -60], 48], { sh: [0, 0, -20, 170] });
 shot(T.s2, T.s3, [[-8, 70, 36], [0, 0, 2], 48], [[-3, 16, 14], [0, 0, 1], 34], { sh: [0, 0, 0, 60] });
 shot(T.s3, T.s4, [[6, 30, -40], [VX, 8, -76], 46], [[16, 22, -52], [VX, 8, -70], 34], { sh: [VX, 0, -70, 60] });
 shot(T.s4, T.s5, [[-82, 24, -30], [-102, 17, -70], 26], [[-58, 42, 6], [-102, 15, -72], 46], { sh: [-100, 0, -70, 80] });
@@ -469,8 +493,8 @@ shot(T.s5, T.s6, [[HX, 16, 120], [HX, 3, -10], 52], [[HX, 12, 64], [HX, 4.5, -13
 shot(T.s6, T.s7, [[-2, 34, 60], [-20, 0, 22], 46], [[4, 17, 42], [-20, 0, 22], 36], { sh: [0, 0, 60, 60] });
 shot(T.s7, T.s8, [[6, 30, 104], [-22, 0, 78], 44], [[-2, 17, 92], [-22, 0, 78], 38], { sh: [-22, 0, 77, 50] });
 shot(T.s8, T.s9, [[-6, 8, 132], [8, 1.6, 114], 38], [[-3, 5, 124], [8, 1.8, 112], 30], { sh: [6, 0, 115, 40] });
-shot(T.s9, T.s10, [[0, 22, 40], [0, 10, -60], 30], [[0, 90, 230], [0, 8, -120], 48], { ease: eout, sh: [0, 0, -40, 200] });
-shot(T.s10, T.s11, [[0, 26, 50], [0, 0, -8], 34], [[0, 52, 106], [0, 4, -40], 44], { sh: [0, 0, -10, 120] });
+shot(T.s9, T.s10, [[0, 22, 40], [0, 10, -60], 30], [[0, 90, 230], [0, 66, -120], 56], { ease: eout, sh: [0, 0, -40, 200] });
+shot(T.s10, T.s11, [[0, 26, 50], [0, 16, -40], 46], [[0, 50, 106], [0, 40, -60], 54], { sh: [0, 0, -10, 120] });
 shot(T.s11, T.s12, [[AX + 8, 55, 4], [AX + 6, 0, 0], 30], [[AX + 30, 520, 120], [AX, 0, -40], 50], { ease: (u) => eio(u), sh: [AX, 0, 0, 300] });
 shot(T.s12, T.s13, [[HIX, 30, 210], [HIX, 30, -1500], 50], [[HIX, 32, 200], [HIX, 90, -2400], 34], { sh: [HIX, 0, 40, 200], haze: 1 });
 shot(T.s13, T.s14, [[TOWER.x - 2, 39, TOWER.z + 30], [TOWER.x, 38.5, TOWER.z], 20], [[0, 40, 80], [10, 14, -40], 48], { sh: [0, 0, -10, 120] });
@@ -478,8 +502,8 @@ shot(T.s14, T.z1, [[0, 480, 430], [0, 0, -1500], 50], [[0, 400, 340], [0, 0, -12
 shot(T.z1, T.z2, [[10, 26, -44], [VX, 8, -62], 40], [[20, 20, -54], [VX, 8, -58], 28], { sh: [VX, 0, -50, 60] });
 shot(T.z2, T.z3, [[-70, 34, -10], [-102, 18, -66], 42], [[-78, 30, -24], [-102, 18, -66], 28], { sh: [-100, 0, -70, 80] });
 shot(T.z3, T.stempel, [[0, 20, 60], [-128, 80, -40], 30], [[0, 20, 60], [-52, 82, -40], 22], { sh: [0, 0, 0, 100] });
-shot(T.stempel, T.s16, [[0, 22, 60], [0, 8, -40], 34], [[0, 90, 220], [0, 6, -90], 50], { ease: eout, sh: [0, 0, 0, 200] });
-shot(T.s16, T.ende + 1, [[0, 90, 220], [0, 6, -90], 50], [[0, 150, 330], [0, 6, -160], 54], { ease: (u) => u, sh: [0, 0, 0, 200], dark: 0.35 });
+shot(T.stempel, T.s16, [[0, 22, 60], [0, 14, -40], 36], [[0, 90, 220], [0, 34, -90], 52], { ease: eout, sh: [0, 0, 0, 200] });
+shot(T.s16, T.ende + 1, [[0, 90, 220], [0, 34, -90], 52], [[0, 150, 330], [0, 40, -160], 56], { ease: (u) => u, sh: [0, 0, 0, 200], dark: 0.35 });
 const PUNCH = [T.halt, T.frier, T.s5 + 1.0, T.s6 + 0.6, T.s8 + 0.9, T.glocke, T.welle, T.z1, T.z2, T.z3, T.stempel];
 window.__punch = PUNCH;
 
@@ -502,7 +526,7 @@ function renderAt(t) {
   applyEnv(e1, e2, eu, fd);
   MOUNTS.visible = t >= T.s12 - 0.1 && t < T.s13;
   hallLight.visible = !!sh.hall; const s4 = sh.sh; sunFocus(s4[0], s4[1], s4[2], s4[3]);
-  grade.uniforms.zb.value = zb; grade.uniforms.time.value = t; grade.uniforms.dark.value = (sh.dark || 0) * ramp(t, sh.a, sh.a + 0.8) + (t < 0.25 ? 1 - t / 0.25 : 0);
+  grade.uniforms.zb.value = zb; grade.uniforms.time.value = t; skyU.time.value = t; grade.uniforms.dark.value = (sh.dark || 0) * ramp(t, sh.a, sh.a + 0.8) + (t < 0.25 ? 1 - t / 0.25 : 0);
   grade.uniforms.flash.value = 0.22 * PUNCH.reduce((m, p) => Math.max(m, t >= p && t < p + 0.12 ? 1 - (t - p) / 0.12 : 0), 0);
   grade.uniforms.sat.value = t >= T.s10 && t < T.s11 ? 0.75 : 1.08; grade.uniforms.tilt.value = sh.haze ? 0.3 : 1;
   updatePeople(t); updateWorld(t);
