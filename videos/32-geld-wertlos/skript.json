@@ -1,0 +1,183 @@
+[
+ {
+  "who": "H",
+  "voice": "TX3LPaxmHKxFdv7VOQHJ",
+  "text": "Was passiert, wenn Geld plötzlich nichts mehr wert ist?",
+  "tts": "[curious] Was passiert, wenn Geld plötzlich nichts mehr wert ist?",
+  "pause_after": 0.1,
+  "stability": 0.5,
+  "tempo": 1.2,
+  "lead": 0.15
+ },
+ {
+  "who": "H",
+  "voice": "TX3LPaxmHKxFdv7VOQHJ",
+  "text": "Ein ganz normaler Morgen. Du sitzt beim Frühstück – da vibriert dein Handy.",
+  "tts": "[calm] Ein ganz normaler Morgen. Du sitzt beim Frühstück – da vibriert dein Handy.",
+  "pause_after": 0.2,
+  "stability": 0.5,
+  "tempo": 1.2,
+  "lead": 0.1
+ },
+ {
+  "who": "H",
+  "voice": "TX3LPaxmHKxFdv7VOQHJ",
+  "text": "Eine Überweisung. 5 Milliarden Euro. Verwendungszweck: Geschenk.",
+  "tts": "[surprised] Eine Überweisung. Fünf Milliarden Euro. Verwendungszweck: Geschenk.",
+  "pause_after": 0.2,
+  "stability": 0.5,
+  "tempo": 1.2,
+  "lead": 0.1
+ },
+ {
+  "who": "H",
+  "voice": "TX3LPaxmHKxFdv7VOQHJ",
+  "text": "Du bist reich. Zumindest für ungefähr 10 Sekunden.",
+  "tts": "[amused] Du bist reich. Zumindest für ungefähr zehn Sekunden.",
+  "pause_after": 0.15,
+  "stability": 0.5,
+  "tempo": 1.2,
+  "lead": 0.1
+ },
+ {
+  "who": "H",
+  "voice": "TX3LPaxmHKxFdv7VOQHJ",
+  "text": "Denn draußen jubelt dein Nachbar. Und die Nachbarin. Und die ganze Straße. Jeder hat genau dieselbe Nachricht bekommen.",
+  "tts": "[tense] Denn draußen jubelt dein Nachbar. Und die Nachbarin. Und die ganze Straße. Jeder hat genau dieselbe Nachricht bekommen.",
+  "pause_after": 0.2,
+  "stability": 0.5,
+  "tempo": 1.2,
+  "lead": 0.1
+ },
+ {
+  "who": "H",
+  "voice": "TX3LPaxmHKxFdv7VOQHJ",
+  "text": "Und da liegt das Problem: Es gibt jetzt viel mehr Geld. Aber kein einziges Brot mehr als gestern.",
+  "tts": "[serious] Und da liegt das Problem: Es gibt jetzt viel mehr Geld. Aber kein einziges Brot mehr als gestern.",
+  "pause_after": 0.2,
+  "stability": 0.5,
+  "tempo": 1.2,
+  "lead": 0.1
+ },
+ {
+  "who": "H",
+  "voice": "TX3LPaxmHKxFdv7VOQHJ",
+  "text": "Alle wollen einkaufen. Also steigen die Preise. Erst ein bisschen. Dann jede Stunde.",
+  "tts": "[tense] Alle wollen einkaufen. Also steigen die Preise. Erst ein bisschen. Dann jede Stunde.",
+  "pause_after": 0.2,
+  "stability": 0.5,
+  "tempo": 1.2,
+  "lead": 0.1
+ },
+ {
+  "who": "H",
+  "voice": "TX3LPaxmHKxFdv7VOQHJ",
+  "text": "Das nennt man Hyperinflation. Und das ist keine Fantasie – Deutschland hat das schon einmal erlebt.",
+  "tts": "[serious] Das nennt man Hyperinflation. Und das ist keine Fantasie – Deutschland hat das schon einmal erlebt.",
+  "pause_after": 0.2,
+  "stability": 0.5,
+  "tempo": 1.2,
+  "lead": 0.1
+ },
+ {
+  "who": "H",
+  "voice": "TX3LPaxmHKxFdv7VOQHJ",
+  "text": "Berlin, 1923. Im November kostet ein Brot über 200 Milliarden Mark.",
+  "tts": "[dramatic] Berlin, neunzehnhundertdreiundzwanzig. Im November kostet ein Brot über zweihundert Milliarden Mark.",
+  "pause_after": 0.2,
+  "stability": 0.5,
+  "tempo": 1.2,
+  "lead": 0.33,
+  "cap": 0.45
+ },
+ {
+  "who": "H",
+  "voice": "TX3LPaxmHKxFdv7VOQHJ",
+  "text": "Löhne werden zweimal am Tag ausgezahlt. Und die Leute rennen sofort los, bevor das Geld noch weniger wert ist.",
+  "tts": "[tense] Löhne werden zweimal am Tag ausgezahlt. Und die Leute rennen sofort los, bevor das Geld noch weniger wert ist.",
+  "pause_after": 0.2,
+  "stability": 0.5,
+  "tempo": 1.2,
+  "lead": 0.1
+ },
+ {
+  "who": "H",
+  "voice": "TX3LPaxmHKxFdv7VOQHJ",
+  "text": "Mit Schubkarren voller Scheine geht man einkaufen. Manche heizen sogar mit Geld, weil es billiger ist als Holz.",
+  "tts": "[serious] Mit Schubkarren voller Scheine geht man einkaufen. Manche heizen sogar mit Geld, weil es billiger ist als Holz.",
+  "pause_after": 0.2,
+  "stability": 0.5,
+  "tempo": 1.2,
+  "lead": 0.1
+ },
+ {
+  "who": "H",
+  "voice": "TX3LPaxmHKxFdv7VOQHJ",
+  "text": "Zurück ins Heute. An der Kasse zeigst du stolz deinen Kontostand.",
+  "tts": "[calm] Zurück ins Heute. An der Kasse zeigst du stolz deinen Kontostand.",
+  "pause_after": 0.15,
+  "stability": 0.5,
+  "tempo": 1.2,
+  "lead": 0.1
+ },
+ {
+  "who": "K",
+  "voice": "EXAVITQu4vr4xnSDxMaL",
+  "text": "Milliarden? Nehmen wir nicht mehr. Haben Sie Eier?",
+  "tts": "[deadpan] Milliarden? Nehmen wir nicht mehr. [curious] Haben Sie Eier?",
+  "pause_after": 0.25,
+  "stability": 0.5,
+  "tempo": 1.1,
+  "lead": 0.25
+ },
+ {
+  "who": "H",
+  "voice": "TX3LPaxmHKxFdv7VOQHJ",
+  "text": "Ab jetzt wird getauscht. Gegen das, was wirklich zählt: Essen. Und Zigaretten.",
+  "tts": "[serious] Ab jetzt wird getauscht. Gegen das, was wirklich zählt: Essen. Und Zigaretten.",
+  "pause_after": 0.2,
+  "stability": 0.5,
+  "tempo": 1.2,
+  "lead": 0.1
+ },
+ {
+  "who": "H",
+  "voice": "TX3LPaxmHKxFdv7VOQHJ",
+  "text": "Genau so lief es nach dem Zweiten Weltkrieg. Da waren Zigaretten in Deutschland die heimliche Währung.",
+  "tts": "[calm] Genau so lief es nach dem Zweiten Weltkrieg. Da waren Zigaretten in Deutschland die heimliche Währung.",
+  "pause_after": 0.2,
+  "stability": 0.5,
+  "tempo": 1.2,
+  "lead": 0.1
+ },
+ {
+  "who": "H",
+  "voice": "TX3LPaxmHKxFdv7VOQHJ",
+  "text": "Drei Zigaretten für ein Brot. Eine Stange für ein Fahrrad.",
+  "tts": "[dramatic] Drei Zigaretten für ein Brot. Eine Stange für ein Fahrrad.",
+  "pause_after": 0.2,
+  "stability": 0.5,
+  "tempo": 1.2,
+  "lead": 0.1
+ },
+ {
+  "who": "H",
+  "voice": "TX3LPaxmHKxFdv7VOQHJ",
+  "text": "Und der reichste Mann der Straße? Ist jetzt der Rentner mit den Hühnern im Garten.",
+  "tts": "[amused] Und der reichste Mann der Straße? Ist jetzt der Rentner mit den Hühnern im Garten.",
+  "pause_after": 0.3,
+  "stability": 0.5,
+  "tempo": 1.2,
+  "lead": 0.1
+ },
+ {
+  "who": "H",
+  "voice": "TX3LPaxmHKxFdv7VOQHJ",
+  "text": "Mach das Plus weg und abonnier – sonst verpasst du das nächste Chaos!",
+  "tts": "[excited] Mach das Plus weg und abonnier – sonst verpasst du das nächste Chaos!",
+  "pause_after": 0.1,
+  "stability": 0.5,
+  "tempo": 1.25,
+  "lead": 0.1
+ }
+]

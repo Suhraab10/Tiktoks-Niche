@@ -276,7 +276,7 @@ Vorlage: `videos/12-superkraefte/` – eigene Canvas-2D-Engine statt Three.js (`
 - **Untertitel:** hellblau `#a9dcff`, Nunito Black, dunkle Kontur, max. 3 Wörter, Wort-Pop; Namen über Zitaten, 💭 bei Gedanken.
 - Schnelltest ohne HyperFrames: Projekt per `python3 -m http.server` ausliefern und Einzelbilder per Playwright mit `window.renderAt(t)` aufnehmen.
 
-## Wiederkehrender Charakter: Günther (ab Video 24, Pflicht in jedem Video)
+## Wiederkehrender Charakter: Günther (Video 24–31; ab Video 32 NICHT mehr verwenden)
 - Opa-Typ und Running Gag: Er taucht in jedem Video als Gegenspieler oder Dieb auf, z. B. klaut er das Handy.
 - Aussehen nach dem Referenzbild des Creators:
   - grauer, breiter Schnauzer, graue buschige Brauen und graue Haare;
@@ -313,3 +313,11 @@ Vorlage: `videos/12-superkraefte/` – eigene Canvas-2D-Engine statt Three.js (`
 - **Realistischere Häuser:** `facade3()` mit Stockwerken (3,2 m), Gesimsen, Fensterrahmen, Sprossen, Fensterbänken, Vorhängen, Balkonen und beleuchteten Fenstern (Emissive-Map); Erdgeschoss-Läden mit Schildern (`shopBand`), Dachgesims und Dachaufbauten.
 - **Mehr Leben:** Vogelschwärme, Tauben (fliegen beim Ereignis auf), Nachrichten-Hubschrauber mit Blinklicht, Passanten an den Fassaden, rosa-orange Wolken.
 - **Kino-Shots:** pro Video mehrere Außenperspektiven, z. B. eine Welle oder ein Ereignis, das auf die Kamera zurollt, eine seitliche Kamerafahrt bei Sprüngen, eine Untersicht bei der Landung und eine Seitenansicht im Kampf. Figuren haben Knie und richtige Sprunganimationen (Hocke, Flug, Abfedern). Vorlage: `videos/25-boden-lava/tools/parts/p4_shots.js`.
+
+## Neuer Standard ab Video 32 „Geld plötzlich nichts wert“ (Vorgabe des Creators)
+- **Älteres Publikum:** ruhiger, sachlicher Erzähler mit trockenem Humor; kein „Digga“/Jugend-Slang, keine Meme-Gags.
+- **Günther fällt weg** (kein wiederkehrender Opa mehr).
+- **Minimalistischer Bildschirm:** nur ein HUD-Zähler oben (Video-17-Stil) und höchstens 1–2 „WUSSTEST DU?“-Karten pro Video, oft gar keine.
+- **Stil wie Video 17 „Sonne explodiert“:** 2D-Canvas-Zeichenstil (`videos/17-sonne/tools/parts/p1–p3`), sehr viel **Ich-Perspektive** (POV-Hände mit Handy, Geld, Waren), ein laufender Zähler als Fortschritt.
+- Hook bleibt: Flash-Forward + „Was passiert, wenn …?“; Abspann „Plus weg & abonnieren“ + Handles-Karte bleibt.
+- Historische Rückblicke in **Sepia** (Canvas-Filter `sepia()`), Rückkehr in die Gegenwart mit Weißblitz. Vorlage: `videos/32-geld-wertlos/tools/parts/p4_shots.js`, `p5_world.js`.
