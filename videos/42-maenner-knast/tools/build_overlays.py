@@ -2,12 +2,12 @@
 import json, re, html
 D = json.load(open("tools/_timing.json")); T = D["T"]; SEG = D["seg"]
 S = json.load(open("skript.json"))
-NAMES = {"B": "MEIN KLEINER BRUDER", "W": "DIE FRAU"}
-NCOL = {"B": "#3db8ff", "W": "#c77dff"}
+NAMES = {"B": "MEIN KLEINER BRUDER", "W": "SIE", "M": "HÄFTLING M-58", "O": "MEIN OPA"}
+NCOL = {"B": "#3db8ff", "W": "#c77dff", "M": "#ff8a1e", "O": "#ffd23a"}
 for k, ws in enumerate(SEG):
-    disp = S[k]["text"].split(); SEG[k] = [(disp[j], a, b) for (_, a, b, j) in ws]
-ROT = ("gefängnis", "10.000", "frei", "regel", "gebärmutter", "meinung", "15", "20", "hochsicherheit", "allein", "anders", "zerstört", "feminist", "freun", "dinos", "statue")
-EMOJI = {"gefängnis": "⛓️", "1,95": "📏", "gebärmutter": "🤐", "dinos": "🦖", "tür": "🚪", "binden": "🩸", "notruf": "🚨", "selbstvert": "🥋", "statue": "🗿", "frauenhilfswerk": "💸", "freun": "🥲"}
+    disp = S[k]["text"].split(); SEG[k] = [(disp[j], a, b) for (_, a, b, j) in ws if j < len(disp)]
+ROT = ("gefängnis", "10.000", "frei", "regel", "gebärmutter", "meinung", "15", "20", "hochsicherheit", "allein", "anders", "zerstört", "feminist", "freun", "dinos", "statue", "lebenslänglich", "5.000", "bruder", "leer", "sandwich")
+EMOJI = {"gefängnis": "⛓️", "1,95": "📏", "gebärmutter": "🤐", "dinos": "🦖", "tür": "🚪", "binden": "🩸", "notruf": "🚨", "selbstvert": "🥋", "statue": "🗿", "frauenhilfswerk": "💸", "freun": "🥲", "sandwich": "🥪", "abwasch": "🧽", "buch": "📖", "bürgermeisterin": "🎖️"}
 used, items = set(), []
 for k in range(1, len(SEG)):  # Hook-Sätze (0 und letzter) übernimmt die Hook-Animation
     ws = SEG[k]; who = S[k]["who"]; cur = []

@@ -22,47 +22,62 @@
     .tap { font-family: "Emoji"; font-size: 120px; margin-top: -40px; margin-left: 300px; }
   </style>
   <div id="root" data-composition-id="info" data-width="1080" data-height="1920">
-    <div id="hud" class="clip hud" data-start="17.78" data-duration="5.51" data-track-index="1"><span class="ic">🔓</span><div class="cnt"><span id="pv0">0</span><span id="pv1">2.500</span><span id="pv2">5.000</span><span id="pv3">7.500</span><span id="pv4">10.000</span></div><span class="of">/ 10.000</span></div>
-    <div id="plus1" class="clip plus" data-start="18.75" data-duration="0.9" data-track-index="3">+2.500</div>
-    <div id="plus2" class="clip plus" data-start="19.71" data-duration="0.9" data-track-index="2">+2.500</div>
-    <div id="plus3" class="clip plus" data-start="20.65" data-duration="0.9" data-track-index="3">+2.500</div>
-    <div id="plus4" class="clip plus" data-start="21.91" data-duration="0.9" data-track-index="2">+2.500</div>
-    <div id="st15" class="clip stamp" data-start="12.09" data-duration="1.41" data-track-index="4"><span>15 JAHRE</span></div>
-    <div id="st20" class="clip stamp" data-start="16.60" data-duration="1.18" data-track-index="4"><span>20 JAHRE</span></div>
-    <div id="frei" class="clip stamp" data-start="22.54" data-duration="0.75" data-track-index="4"><span class="g">FREI! 🔓</span></div>
-    <div id="rg1" class="clip box" data-start="4.88" data-duration="2.22" data-track-index="5" style="top:300px;"><div class="rule">📜 REGEL 1</div></div>
-    <div id="rg2" class="clip box" data-start="7.15" data-duration="1.81" data-track-index="5" style="top:300px;"><div class="rule">📜 REGEL 2</div></div>
-    <div id="frage" class="clip box" data-start="32.37" data-duration="3.93" data-track-index="6" style="top:230px;"><div class="ask">Wie viele Punkte hättest du? 🤔<br><small>💬 Schreib's in die Kommentare!</small></div><div class="sub"><span class="bell">🔔</span> FOLGEN</div><div class="handle">@Knobelgedanken</div><div id="tap" class="tap">👆</div></div>
+    <div id="hud" class="clip hud" data-start="28.80" data-duration="9.18" data-track-index="1"><span class="ic">🔓</span><div class="cnt"><span id="pv0">0</span><span id="pv1">1.000</span><span id="pv2">2.500</span><span id="pv3">5.000</span><span id="pv4">6.500</span><span id="pv5">8.000</span><span id="pv6">10.000</span></div><span class="of">/ 10.000</span></div>
+    <div id="plus1" class="clip plus" data-start="30.09" data-duration="0.9" data-track-index="3">+1.000</div>
+    <div id="plus2" class="clip plus" data-start="31.53" data-duration="0.9" data-track-index="2">+1.500</div>
+    <div id="plus3" class="clip plus" data-start="33.25" data-duration="0.9" data-track-index="3">+2.500</div>
+    <div id="plus4" class="clip plus" data-start="34.21" data-duration="0.9" data-track-index="2">+1.500</div>
+    <div id="plus5" class="clip plus" data-start="35.15" data-duration="0.9" data-track-index="3">+1.500</div>
+    <div id="plus6" class="clip plus" data-start="36.49" data-duration="0.9" data-track-index="2">+2.000</div>
+    <div id="st15" class="clip stamp" data-start="18.72" data-duration="1.49" data-track-index="4"><span>15 JAHRE</span></div>
+    <div id="st20" class="clip stamp" data-start="23.50" data-duration="1.28" data-track-index="4"><span>20 JAHRE</span></div>
+    <div id="stl" class="clip stamp" data-start="27.22" data-duration="1.58" data-track-index="4"><span>LEBENSLÄNGLICH</span></div>
+    <div id="stm" class="clip stamp" data-start="14.06" data-duration="1.39" data-track-index="4"><span>−5.000</span></div>
+    <div id="frei" class="clip stamp" data-start="37.12" data-duration="0.86" data-track-index="4"><span class="g">FREI! 🔓</span></div>
+    <div id="rg1" class="clip box" data-start="6.81" data-duration="2.31" data-track-index="5" style="top:300px;"><div class="rule">📜 REGEL 1</div></div>
+    <div id="rg3" class="clip box" data-start="11.13" data-duration="1.42" data-track-index="5" style="top:300px;"><div class="rule">📜 REGEL 3</div></div>
+    <div id="rg2" class="clip box" data-start="9.17" data-duration="1.91" data-track-index="5" style="top:300px;"><div class="rule">📜 REGEL 2</div></div>
+    <div id="frage" class="clip box" data-start="55.80" data-duration="5.33" data-track-index="6" style="top:230px;"><div class="ask">Wie viele Punkte hättest du? 🤔<br><small>💬 Schreib's in die Kommentare!</small></div><div class="sub"><span class="bell">🔔</span> FOLGEN</div><div class="handle">@Knobelgedanken</div><div id="tap" class="tap">👆</div></div>
   </div>
   <script>
     const tl = gsap.timeline({ paused: true });
-    tl.fromTo("#hud", { opacity: 0, x: -300 }, { opacity: 1, x: 0, duration: 0.3, ease: "power3.out" }, 17.78); tl.to("#hud", { opacity: 0, duration: 0.15 }, 23.13);
-    tl.set("#pv0", { opacity: 0 }, 0); tl.set("#pv0", { opacity: 1 }, 17.78);
-    tl.set("#pv1", { opacity: 0 }, 0); tl.set("#pv1", { opacity: 1 }, 18.75); tl.set("#pv0", { opacity: 0 }, 18.75);
-    tl.fromTo("#pv1", { scale: 1.6 }, { scale: 1, duration: 0.3, ease: "back.out(3)" }, 18.75);
-    tl.fromTo("#plus1", { opacity: 0, y: 40, scale: 0.5 }, { opacity: 1, y: 0, scale: 1, duration: 0.22, ease: "back.out(3)" }, 18.75); tl.to("#plus1", { opacity: 0, y: -60, duration: 0.3 }, 19.33);
-    tl.set("#pv2", { opacity: 0 }, 0); tl.set("#pv2", { opacity: 1 }, 19.71); tl.set("#pv1", { opacity: 0 }, 19.71);
-    tl.fromTo("#pv2", { scale: 1.6 }, { scale: 1, duration: 0.3, ease: "back.out(3)" }, 19.71);
-    tl.fromTo("#plus2", { opacity: 0, y: 40, scale: 0.5 }, { opacity: 1, y: 0, scale: 1, duration: 0.22, ease: "back.out(3)" }, 19.71); tl.to("#plus2", { opacity: 0, y: -60, duration: 0.3 }, 20.29);
-    tl.set("#pv3", { opacity: 0 }, 0); tl.set("#pv3", { opacity: 1 }, 20.65); tl.set("#pv2", { opacity: 0 }, 20.65);
-    tl.fromTo("#pv3", { scale: 1.6 }, { scale: 1, duration: 0.3, ease: "back.out(3)" }, 20.65);
-    tl.fromTo("#plus3", { opacity: 0, y: 40, scale: 0.5 }, { opacity: 1, y: 0, scale: 1, duration: 0.22, ease: "back.out(3)" }, 20.65); tl.to("#plus3", { opacity: 0, y: -60, duration: 0.3 }, 21.23);
-    tl.set("#pv4", { opacity: 0 }, 0); tl.set("#pv4", { opacity: 1 }, 21.91); tl.set("#pv3", { opacity: 0 }, 21.91);
-    tl.fromTo("#pv4", { scale: 1.6 }, { scale: 1, duration: 0.3, ease: "back.out(3)" }, 21.91);
-    tl.fromTo("#plus4", { opacity: 0, y: 40, scale: 0.5 }, { opacity: 1, y: 0, scale: 1, duration: 0.22, ease: "back.out(3)" }, 21.91); tl.to("#plus4", { opacity: 0, y: -60, duration: 0.3 }, 22.49);
-    tl.to("#hud", { borderColor: "#39ff88", boxShadow: "0 0 40px rgba(57,255,136,.9)", duration: 0.2 }, 21.91);
-    tl.fromTo("#st15 span", { scale: 3, opacity: 0, rotation: -4 }, { scale: 1, opacity: 1, rotation: -10, duration: 0.18, ease: "power4.in" }, 12.09); tl.to("#st15", { opacity: 0, duration: 0.12 }, 13.37);
-    tl.fromTo("#st20 span", { scale: 3, opacity: 0, rotation: -4 }, { scale: 1, opacity: 1, rotation: -10, duration: 0.18, ease: "power4.in" }, 16.60); tl.to("#st20", { opacity: 0, duration: 0.12 }, 17.65);
-    tl.fromTo("#frei span", { scale: 0.2, opacity: 0, rotation: 8 }, { scale: 1, opacity: 1, rotation: -6, duration: 0.3, ease: "back.out(3)" }, 22.54); tl.to("#frei", { opacity: 0, duration: 0.12 }, 23.16);
-    tl.fromTo("#rg1", { opacity: 0, scale: 0.6, y: 30 }, { opacity: 1, scale: 1, y: 0, duration: 0.28, ease: "back.out(2.6)" }, 4.88);
-    tl.to("#rg1", { opacity: 0, scale: 0.9, duration: 0.12 }, 6.97);
-    tl.fromTo("#rg2", { opacity: 0, scale: 0.6, y: 30 }, { opacity: 1, scale: 1, y: 0, duration: 0.28, ease: "back.out(2.6)" }, 7.15);
-    tl.to("#rg2", { opacity: 0, scale: 0.9, duration: 0.12 }, 8.83);
-    tl.fromTo("#frage", { opacity: 0, scale: 0.6, y: 30 }, { opacity: 1, scale: 1, y: 0, duration: 0.28, ease: "back.out(2.6)" }, 32.37);
-    tl.to("#frage", { opacity: 0, scale: 0.9, duration: 0.12 }, 36.17);
-    tl.fromTo("#tap", { opacity: 0, y: 80 }, { opacity: 1, y: 0, duration: 0.3 }, 33.57); tl.to("#tap", { scale: 0.8, duration: 0.1, yoyo: true, repeat: 1 }, 33.97);
-    tl.to("#frage .sub", { backgroundColor: "#3a3a44", duration: 0.1 }, 34.02);
-    tl.to("#frage .bell", { rotation: 20, duration: 0.08, yoyo: true, repeat: 7 }, 34.12);
+    tl.fromTo("#hud", { opacity: 0, x: -300 }, { opacity: 1, x: 0, duration: 0.3, ease: "power3.out" }, 28.80); tl.to("#hud", { opacity: 0, duration: 0.15 }, 37.82);
+    tl.set("#pv0", { opacity: 0 }, 0); tl.set("#pv0", { opacity: 1 }, 28.80);
+    tl.set("#pv1", { opacity: 0 }, 0); tl.set("#pv1", { opacity: 1 }, 30.09); tl.set("#pv0", { opacity: 0 }, 30.09);
+    tl.fromTo("#pv1", { scale: 1.6 }, { scale: 1, duration: 0.3, ease: "back.out(3)" }, 30.09);
+    tl.fromTo("#plus1", { opacity: 0, y: 40, scale: 0.5 }, { opacity: 1, y: 0, scale: 1, duration: 0.22, ease: "back.out(3)" }, 30.09); tl.to("#plus1", { opacity: 0, y: -60, duration: 0.3 }, 30.67);
+    tl.set("#pv2", { opacity: 0 }, 0); tl.set("#pv2", { opacity: 1 }, 31.53); tl.set("#pv1", { opacity: 0 }, 31.53);
+    tl.fromTo("#pv2", { scale: 1.6 }, { scale: 1, duration: 0.3, ease: "back.out(3)" }, 31.53);
+    tl.fromTo("#plus2", { opacity: 0, y: 40, scale: 0.5 }, { opacity: 1, y: 0, scale: 1, duration: 0.22, ease: "back.out(3)" }, 31.53); tl.to("#plus2", { opacity: 0, y: -60, duration: 0.3 }, 32.11);
+    tl.set("#pv3", { opacity: 0 }, 0); tl.set("#pv3", { opacity: 1 }, 33.25); tl.set("#pv2", { opacity: 0 }, 33.25);
+    tl.fromTo("#pv3", { scale: 1.6 }, { scale: 1, duration: 0.3, ease: "back.out(3)" }, 33.25);
+    tl.fromTo("#plus3", { opacity: 0, y: 40, scale: 0.5 }, { opacity: 1, y: 0, scale: 1, duration: 0.22, ease: "back.out(3)" }, 33.25); tl.to("#plus3", { opacity: 0, y: -60, duration: 0.3 }, 33.83);
+    tl.set("#pv4", { opacity: 0 }, 0); tl.set("#pv4", { opacity: 1 }, 34.21); tl.set("#pv3", { opacity: 0 }, 34.21);
+    tl.fromTo("#pv4", { scale: 1.6 }, { scale: 1, duration: 0.3, ease: "back.out(3)" }, 34.21);
+    tl.fromTo("#plus4", { opacity: 0, y: 40, scale: 0.5 }, { opacity: 1, y: 0, scale: 1, duration: 0.22, ease: "back.out(3)" }, 34.21); tl.to("#plus4", { opacity: 0, y: -60, duration: 0.3 }, 34.79);
+    tl.set("#pv5", { opacity: 0 }, 0); tl.set("#pv5", { opacity: 1 }, 35.15); tl.set("#pv4", { opacity: 0 }, 35.15);
+    tl.fromTo("#pv5", { scale: 1.6 }, { scale: 1, duration: 0.3, ease: "back.out(3)" }, 35.15);
+    tl.fromTo("#plus5", { opacity: 0, y: 40, scale: 0.5 }, { opacity: 1, y: 0, scale: 1, duration: 0.22, ease: "back.out(3)" }, 35.15); tl.to("#plus5", { opacity: 0, y: -60, duration: 0.3 }, 35.73);
+    tl.set("#pv6", { opacity: 0 }, 0); tl.set("#pv6", { opacity: 1 }, 36.49); tl.set("#pv5", { opacity: 0 }, 36.49);
+    tl.fromTo("#pv6", { scale: 1.6 }, { scale: 1, duration: 0.3, ease: "back.out(3)" }, 36.49);
+    tl.fromTo("#plus6", { opacity: 0, y: 40, scale: 0.5 }, { opacity: 1, y: 0, scale: 1, duration: 0.22, ease: "back.out(3)" }, 36.49); tl.to("#plus6", { opacity: 0, y: -60, duration: 0.3 }, 37.07);
+    tl.to("#hud", { borderColor: "#39ff88", boxShadow: "0 0 40px rgba(57,255,136,.9)", duration: 0.2 }, 36.49);
+    tl.fromTo("#st15 span", { scale: 3, opacity: 0, rotation: -4 }, { scale: 1, opacity: 1, rotation: -10, duration: 0.18, ease: "power4.in" }, 18.72); tl.to("#st15", { opacity: 0, duration: 0.12 }, 20.08);
+    tl.fromTo("#st20 span", { scale: 3, opacity: 0, rotation: -4 }, { scale: 1, opacity: 1, rotation: -10, duration: 0.18, ease: "power4.in" }, 23.50); tl.to("#st20", { opacity: 0, duration: 0.12 }, 24.65);
+    tl.fromTo("#stl span", { scale: 3, opacity: 0, rotation: -4 }, { scale: 1, opacity: 1, rotation: -10, duration: 0.18, ease: "power4.in" }, 27.22); tl.to("#stl", { opacity: 0, duration: 0.12 }, 28.67);
+    tl.fromTo("#stm span", { scale: 3, opacity: 0, rotation: -4 }, { scale: 1, opacity: 1, rotation: -10, duration: 0.18, ease: "power4.in" }, 14.06); tl.to("#stm", { opacity: 0, duration: 0.12 }, 15.32);
+    tl.fromTo("#frei span", { scale: 0.2, opacity: 0, rotation: 8 }, { scale: 1, opacity: 1, rotation: -6, duration: 0.3, ease: "back.out(3)" }, 37.12); tl.to("#frei", { opacity: 0, duration: 0.12 }, 37.85);
+    tl.fromTo("#rg1", { opacity: 0, scale: 0.6, y: 30 }, { opacity: 1, scale: 1, y: 0, duration: 0.28, ease: "back.out(2.6)" }, 6.81);
+    tl.to("#rg1", { opacity: 0, scale: 0.9, duration: 0.12 }, 8.99);
+    tl.fromTo("#rg3", { opacity: 0, scale: 0.6, y: 30 }, { opacity: 1, scale: 1, y: 0, duration: 0.28, ease: "back.out(2.6)" }, 11.13);
+    tl.to("#rg3", { opacity: 0, scale: 0.9, duration: 0.12 }, 12.42);
+    tl.fromTo("#rg2", { opacity: 0, scale: 0.6, y: 30 }, { opacity: 1, scale: 1, y: 0, duration: 0.28, ease: "back.out(2.6)" }, 9.17);
+    tl.to("#rg2", { opacity: 0, scale: 0.9, duration: 0.12 }, 10.95);
+    tl.fromTo("#frage", { opacity: 0, scale: 0.6, y: 30 }, { opacity: 1, scale: 1, y: 0, duration: 0.28, ease: "back.out(2.6)" }, 55.80);
+    tl.to("#frage", { opacity: 0, scale: 0.9, duration: 0.12 }, 61.00);
+    tl.fromTo("#tap", { opacity: 0, y: 80 }, { opacity: 1, y: 0, duration: 0.3 }, 57.00); tl.to("#tap", { scale: 0.8, duration: 0.1, yoyo: true, repeat: 1 }, 57.40);
+    tl.to("#frage .sub", { backgroundColor: "#3a3a44", duration: 0.1 }, 57.45);
+    tl.to("#frage .bell", { rotation: 20, duration: 0.08, yoyo: true, repeat: 7 }, 57.55);
     window.__timelines["info"] = tl;
   </script>
 </template>
