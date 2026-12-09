@@ -35,28 +35,34 @@ const dawnL = new THREE.DirectionalLight("#ffb090", 0); dawnL.position.set(600, 
 const camFill = new THREE.PointLight("#a8b8dc", 0, 12, 1.4); SEA.add(camFill);
 // ---------- Ozean: spiegelglatt (GPU + identische CPU-Version) ----------
 const W5 = [[1, 0.3, 62, 1.1], [0.7, 1, 37, 0.7], [-0.4, 1, 21, 0.38], [1, -0.6, 11, 0.18], [0.2, -1, 6.3, 0.09]].map(([x, z, L, A]) => { const l = Math.hypot(x, z); return [x / l, z / l, L, A]; });
-const seaU = { uT: { value: 0 }, uOff: { value: new THREE.Vector2() }, uCalm: { value: 0.12 }, uDawn: { value: 0 }, uStar: { value: 1 } };
+const seaU = { uT: { value: 0 }, uOff: { value: new THREE.Vector2() }, uCalm: { value: 0.2 }, uDawn: { value: 0 }, uStar: { value: 1 } };
 const GLSL_H = `uniform float uT, uCalm; uniform vec2 uOff;
   float Wv(vec2 p, vec2 d, float L, float A){ float k=6.2831/L; float ph=dot(p,d)*k - uT*sqrt(9.8*k); float s=sin(ph)*0.5+0.5; return A*(pow(s,1.6)*2.-1.); }
   float H(vec2 p){ float h=0.; ${W5.map(([x, z, L, A]) => `h+=Wv(p,vec2(${x.toFixed(4)},${z.toFixed(4)}),${L.toFixed(1)},${A.toFixed(2)});`).join(" ")} return h*uCalm; }`;
-const seaState = { calm: 0.12 };
+const seaState = { calm: 0.2 };
 function waveH(x, z, t) { let h = 0; for (const [dx, dz, L, A] of W5) { const k = 6.2831 / L; const ph = (x * dx + z * dz) * k - t * Math.sqrt(9.8 * k); const s = Math.sin(ph) * 0.5 + 0.5; h += A * (Math.pow(s, 1.6) * 2 - 1); } return h * seaState.calm; }
 const oceanGeo = (() => { const R = 220, SG = 448, RMAX = 2600, K = 6; const pos = [0, 0, 0], idx = [];
   for (let i = 1; i <= R; i++) { const r = RMAX * (Math.exp(i / R * K) - 1) / (Math.exp(K) - 1); for (let j = 0; j < SG; j++) { const a = j / SG * 6.28318; pos.push(Math.cos(a) * r, 0, Math.sin(a) * r); } }
   for (let j = 0; j < SG; j++) idx.push(0, 1 + (j + 1) % SG, 1 + j);
   for (let i = 1; i < R; i++) for (let j = 0; j < SG; j++) { const a = 1 + (i - 1) * SG + j, b = 1 + (i - 1) * SG + (j + 1) % SG, c = 1 + i * SG + j, d = 1 + i * SG + (j + 1) % SG; idx.push(a, b, c, b, d, c); }
   const g = new THREE.BufferGeometry(); g.setAttribute("position", new THREE.Float32BufferAttribute(pos, 3)); g.setAttribute("normal", new THREE.Float32BufferAttribute(new Array(pos.length).fill(0).map((_, k) => (k % 3 === 1 ? 1 : 0)), 3)); g.setIndex(idx); return g; })();
-const oceanM = new THREE.MeshStandardMaterial({ color: "#04101a", roughness: 0.1, metalness: 0.1, envMapIntensity: 0.12, side: THREE.DoubleSide });
+const oceanM = new THREE.MeshStandardMaterial({ color: "#0a2232", roughness: 0.16, metalness: 0.1, envMapIntensity: 0.12, side: THREE.DoubleSide });
 oceanM.onBeforeCompile = (sh) => { Object.assign(sh.uniforms, seaU);
   sh.vertexShader = sh.vertexShader.replace("#include <common>", "#include <common>\n" + GLSL_H + "\nvarying vec3 vWp; varying vec3 vWN;")
     .replace("#include <beginnormal_vertex>", `vec2 wq=position.xz+uOff; float ee=0.22+length(position.xz)*0.012; vec3 objectNormal=normalize(vec3(H(wq-vec2(ee,0.))-H(wq+vec2(ee,0.)), 2.*ee, H(wq-vec2(0.,ee))-H(wq+vec2(0.,ee)))); vWN=objectNormal;`)
     .replace("#include <begin_vertex>", `vec2 wp=position.xz+uOff; vec3 transformed=vec3(wp.x, H(wp), wp.y); vWp=transformed;`);
-  sh.fragmentShader = sh.fragmentShader.replace("#include <common>", "#include <common>\nuniform float uDawn, uStar; varying vec3 vWp; varying vec3 vWN;\n" + GLSL_STARS)
+  sh.fragmentShader = sh.fragmentShader.replace("#include <common>", "#include <common>\nuniform float uDawn, uStar, uT; varying vec3 vWp; varying vec3 vWN;\nfloat rh2(vec2 q){ return fract(sin(dot(q,vec2(127.1,311.7)))*43758.5453); }\nfloat rn2(vec2 q){ vec2 i=floor(q), f=fract(q); f=f*f*(3.-2.*f); return mix(mix(rh2(i),rh2(i+vec2(1,0)),f.x),mix(rh2(i+vec2(0,1)),rh2(i+vec2(1,1)),f.x),f.y); }\n" + GLSL_STARS)
     .replace("#include <emissivemap_fragment>", `#include <emissivemap_fragment>
-      { vec3 vd=normalize(vWp-cameraPosition); vec3 nn=normalize(vWN); if(dot(nn,vd)>0.) nn=-nn; vec3 rf=reflect(vd,nn);
+      { vec3 vd=normalize(vWp-cameraPosition); float dist=length(vWp-cameraPosition); vec3 nn=normalize(vWN);
+        float fade=exp(-dist*0.012); vec2 q=vWp.xz; 
+        vec2 g1=vec2(rn2(q*0.9+vec2(uT*0.35,uT*0.2))-rn2(q*0.9+vec2(0.37,0.)+vec2(uT*0.35,uT*0.2)), rn2(q*0.9+vec2(uT*0.35,uT*0.2))-rn2(q*0.9+vec2(0.,0.37)+vec2(uT*0.35,uT*0.2)));
+        vec2 g2=vec2(rn2(q*3.1-vec2(uT*0.6,0.))-rn2(q*3.1+vec2(0.11,0.)-vec2(uT*0.6,0.)), rn2(q*3.1-vec2(uT*0.6,0.))-rn2(q*3.1+vec2(0.,0.11)-vec2(uT*0.6,0.)));
+        nn=normalize(nn+vec3(g1.x*0.9+g2.x*0.5,0.,g1.y*0.9+g2.y*0.5)*fade);
+        if(dot(nn,vd)>0.) nn=-nn; vec3 rf=reflect(vd,nn);
+        totalEmissiveRadiance += vec3(0.006,0.022,0.032)*(1.-uDawn);
         if(rf.y>0.0 && cameraPosition.y>vWp.y){ float fr=0.22+0.78*pow(1.-max(dot(-vd,nn),0.),4.);
-          totalEmissiveRadiance += vec3(0.9,0.95,1.)*stars(normalize(rf))*fr*uStar*(1.-uDawn)*1.8;
-          totalEmissiveRadiance += vec3(0.02,0.03,0.06)*fr*(1.-uDawn);
+          totalEmissiveRadiance += vec3(0.9,0.95,1.)*stars(normalize(rf))*fr*uStar*(1.-uDawn)*0.3;
+          totalEmissiveRadiance += mix(vec3(0.12,0.16,0.24), vec3(0.02,0.03,0.06), smoothstep(0.,0.35,rf.y))*fr*(1.-uDawn);
           totalEmissiveRadiance += dawnSky(rf)*fr*uDawn*0.7; } }`); };
 const ocean = new THREE.Mesh(oceanGeo, oceanM); ocean.frustumCulled = false; SEA.add(ocean);
 // ---------- Partikel ----------
@@ -100,7 +106,7 @@ function hullLoft(z0, z1, ybF, ytF, sideOnly = false) {
   if (sideOnly) return g;
   // Deck (flach)
   zs.forEach((z) => { const yt = ytF(z), w = Math.max(0.02, hw(z) * (1 + 0.05 * smooth(95, 135, -z)) - 0.02); dpos.push(w, yt, z, -w, yt, z); });
-  for (let i = 0; i < zs.length - 1; i++) { const a = i * 2, b = a + 2; didx.push(a, b, a + 1, a + 1, b, b + 1); }
+  for (let i = 0; i < zs.length - 1; i++) { const a = i * 2, b = a + 2; didx.push(a, a + 1, b, a + 1, b + 1, b); }
   const d = new THREE.BufferGeometry(); d.setAttribute("position", new THREE.Float32BufferAttribute(dpos, 3)); d.setAttribute("uv", new THREE.Float32BufferAttribute(dpos.filter((_, k) => k % 3 !== 1).map((v, k) => v / (k % 2 ? 6 : 6)), 2)); d.setIndex(didx); d.computeVertexNormals();
   return [g, d]; }
 // Rumpf-Textur 40 m × 28 m (y −10 … 18): Stahlplatten, Nieten-Nähte, Goldlinie, Rostspuren, Antifouling-Rot, Bullaugen
@@ -119,8 +125,8 @@ function hullTex(kind) { const tx = canvasTex(1024, 720, (c, w, h) => { const pm
   tx.wrapS = tx.wrapT = THREE.RepeatWrapping; return tx; }
 const plankTex = (() => { const t = canvasTex(512, 512, (c, w, h) => { const r = mulberry32(3); for (let x = 0; x < w; x += 16) { const l = 52 + r() * 10; c.fillStyle = `hsl(32,${28 + r() * 10}%,${l}%)`; c.fillRect(x, 0, 16, h); c.fillStyle = "rgba(40,28,18,.55)"; c.fillRect(x, 0, 1.5, h); for (let y = (r() * 200) | 0; y < h; y += 180 + r() * 120) c.fillRect(x, y, 16, 1.5);
       for (let k = 0; k < 18; k++) { c.fillStyle = `rgba(60,40,20,${r() * 0.12})`; c.fillRect(x + r() * 14, r() * h, 1, 20 + r() * 60); } } }); t.wrapS = t.wrapT = THREE.RepeatWrapping; return t; })();
-const deckMat = (rx, ry) => { const t = plankTex.clone(); t.repeat.set(rx, ry); t.needsUpdate = true; return new THREE.MeshStandardMaterial({ map: t, roughness: 0.75, color: "#d8c8b0" }); };
-const deckWood = deckMat(1, 1), deckPale = M("#b8ad98", { roughness: 0.8 });
+const deckMat = (rx, ry) => { const t = plankTex.clone(); t.repeat.set(rx, ry); t.needsUpdate = true; const m = new THREE.MeshStandardMaterial({ map: t, emissiveMap: t, emissive: "#ffe2b8", emissiveIntensity: 0.32, roughness: 0.7, color: "#f0e2c8" }); LITM.push(m); return m; };
+const deckWood = deckMat(1, 1), deckPale = deckMat(4, 4);
 const hullM0 = new THREE.MeshStandardMaterial({ map: hullTex("col"), emissiveMap: hullTex("emi"), bumpMap: hullTex("bump"), bumpScale: 1.2, emissive: "#ffffff", emissiveIntensity: 1.25, roughness: 0.52, metalness: 0.25 }); LITM.push(hullM0); const hullM = hullM0;
 const dk = (z) => 12 + sheer(z);
 for (const [G, z0, z1] of [[F, -135, ZB], [A, ZB, 135]]) { const [g, d] = hullLoft(z0, z1, keelY, dk); G.add(new THREE.Mesh(g, hullM)); G.add(new THREE.Mesh(d, deckWood)); }
