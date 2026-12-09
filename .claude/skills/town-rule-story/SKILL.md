@@ -172,6 +172,11 @@ Vorlage: `videos/02-monte-knossi/` (größere Stadt, Spline-Kamera `camSpline`, 
 - Film-Grain klein halten (`grain 0.012`), sonst wird der Render riesig (Video 04: 800 MB). Für den Versand mit `libx264 -crf 20 -maxrate 12M` neu kodieren.
 - Hintergrund: Video 03 v2 hatte Effekte bis 12 dB *über* dem Sprecher (ElevenLabs-Voiceover liegt nur bei ~−23 LUFS) → deshalb nie die rohen `data-volume`-Werte allein vertrauen.
 
+## Länge + Stimmlage (Vorgabe des Creators, ab Video 41/42 – gilt vor allen älteren Angaben)
+
+- **Jedes Video muss über 1 Minute lang sein** (Ziel 61–65 s inkl. Outro). Fehlt Länge: zusätzliche Sätze/Szenen schreiben, Pausen leicht verlängern, Outro bis ~4,5 s.
+- **Stimme schnell wie „doppelt abgespielt“** (Gefällt dem Creator), aber **Tonhöhe nur leicht erhöht**: in `tools/build_voice.py` `PITCH, TEMPO2 = 1.25, 1.334` (Gesamttempo ×1,67). 1,45 war zu hoch.
+
 ## Tempo (Vorgabe des Creators, ab Video 03 v2)
 
 - Sprecher **schnell**: ElevenLabs `speed: 1.2` (Maximum), `style 0.45`, Pausen zwischen Sätzen 0,25–0,6 s, Pausen im Satz max. 0,2 s (`CAP = 0.2`). Ergebnis ≈ 155 Wörter/Min Netto, Video ~45 s statt 66 s.
