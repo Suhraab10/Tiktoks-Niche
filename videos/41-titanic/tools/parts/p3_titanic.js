@@ -215,7 +215,7 @@ const ICE = []; { const r = mulberry32(61); for (let i = 0; i < 26; i++) { const
 // Leck im Rumpf (Steuerbord, unter Wasser)
 const GASH = []; { const r = mulberry32(71); for (let z = -128; z < -74; z += 1.6) { const g = box(0.08, 0.18 + r() * 0.35, 1.5, M("#020203", { roughness: 1 })); const x = hw(z) + 0.04; const sl = (hw(z + 0.5) - hw(z - 0.5)); g.position.set(x, -4 + (r() - 0.5) * 1.2, z); g.rotation.y = -Math.atan(sl); g.rotation.x = (r() - 0.5) * 0.3; F.add(g); GASH.push({ g, z }); } }
 // Notraketen (Weiß), Funken-Sterne
-const ROCKETS = [T.sinkt + 0.35, T.sinkt + 1.9, T.boote + 0.4].map((t0, i) => { const trail = glow("#fff2d8", 3, 0.9); SEA.add(trail); const stars = []; for (let k = 0; k < 22; k++) { const s = glow("#fffaf0", 5, 1); SEA.add(s); stars.push(s); } return { t0, trail, stars, seed: 90 + i }; });
+const ROCKETS = [T.sinkt + 0.35, T.rak + 0.05, T.rak + 0.8, T.fern + 0.2].map((t0, i) => { const trail = glow("#fff2d8", 3, 0.9); SEA.add(trail); const stars = []; for (let k = 0; k < 22; k++) { const s = glow("#fffaf0", 5, 1); SEA.add(s); stars.push(s); } return { t0, trail, stars, seed: 90 + i }; });
 const rocketL = new THREE.PointLight("#f2f4ff", 0, 400, 1.2); SEA.add(rocketL);
 // =====================================================================
 // Eisberg(e)

@@ -4,7 +4,15 @@
   "voice": "TX3LPaxmHKxFdv7VOQHJ",
   "text": "Du bist auf der Titanic. 14. April 1912, kurz vor Mitternacht.",
   "tts": "[mysterious] Du bist auf der Titanic. [dramatic] Vierzehnter April neunzehnhundertzwölf, kurz vor Mitternacht.",
-  "pause_after": 0.35,
+  "pause_after": 0.47,
+  "stability": 0.5
+ },
+ {
+  "who": "N",
+  "voice": "TX3LPaxmHKxFdv7VOQHJ",
+  "text": "Über 2.200 Menschen sind an Bord. Alle sagen: Dieses Schiff ist unsinkbar.",
+  "tts": "[proud] Über zweitausendzweihundert Menschen sind an Bord. Alle sagen: Dieses Schiff ist unsinkbar.",
+  "pause_after": 0.42,
   "stability": 0.5
  },
  {
@@ -12,7 +20,15 @@
   "voice": "TX3LPaxmHKxFdv7VOQHJ",
   "text": "Das Meer ist spiegelglatt. Kein Mond. Es ist eiskalt an Deck.",
   "tts": "[calm] Das Meer ist spiegelglatt. Kein Mond. [whispers] Es ist eiskalt an Deck.",
-  "pause_after": 0.3,
+  "pause_after": 0.42,
+  "stability": 0.5
+ },
+ {
+  "who": "N",
+  "voice": "TX3LPaxmHKxFdv7VOQHJ",
+  "text": "Den ganzen Tag kamen Eiswarnungen. Aber die Titanic fährt mit voller Geschwindigkeit weiter.",
+  "tts": "[serious] Den ganzen Tag kamen Eiswarnungen. Aber die Titanic fährt mit voller Geschwindigkeit weiter.",
+  "pause_after": 0.42,
   "stability": 0.5
  },
  {
@@ -20,7 +36,7 @@
   "voice": "N2lVS1w4EtoT3dr4eOWO",
   "text": "Eisberg direkt voraus!",
   "tts": "[shouting] Eisberg direkt voraus!",
-  "pause_after": 0.3,
+  "pause_after": 0.42,
   "stability": 0.5
  },
  {
@@ -28,7 +44,15 @@
   "voice": "TX3LPaxmHKxFdv7VOQHJ",
   "text": "Zu spät. Das Eis schrammt an der Seite entlang und reißt den Rumpf auf.",
   "tts": "[panicked] Zu spät. Das Eis schrammt an der Seite entlang und reißt den Rumpf auf.",
-  "pause_after": 0.3,
+  "pause_after": 0.42,
+  "stability": 0.5
+ },
+ {
+  "who": "N",
+  "voice": "TX3LPaxmHKxFdv7VOQHJ",
+  "text": "Unten im Schiff strömt das Wasser in die Kesselräume.",
+  "tts": "[tense] Unten im Schiff strömt das Wasser in die Kesselräume.",
+  "pause_after": 0.42,
   "stability": 0.5
  },
  {
@@ -36,7 +60,7 @@
   "voice": "TX3LPaxmHKxFdv7VOQHJ",
   "text": "Erst lachen die Leute noch und spielen mit dem Eis an Deck.",
   "tts": "[surprised] Erst lachen die Leute noch und spielen mit dem Eis an Deck.",
-  "pause_after": 0.3,
+  "pause_after": 0.42,
   "stability": 0.5
  },
  {
@@ -44,7 +68,15 @@
   "voice": "TX3LPaxmHKxFdv7VOQHJ",
   "text": "Aber eine Stunde später ist klar: Das Schiff sinkt. Und die Rettungsboote reichen nur für die Hälfte.",
   "tts": "[serious] Aber eine Stunde später ist klar: Das Schiff sinkt. [dramatic] Und die Rettungsboote reichen nur für die Hälfte.",
-  "pause_after": 0.3,
+  "pause_after": 0.42,
+  "stability": 0.5
+ },
+ {
+  "who": "N",
+  "voice": "TX3LPaxmHKxFdv7VOQHJ",
+  "text": "Der Funker sendet S O S. Leuchtraketen steigen in den Himmel. Aber das nächste Schiff ist vier Stunden entfernt.",
+  "tts": "[urgent] Der Funker sendet S O S. Leuchtraketen steigen in den Himmel. [sad] Aber das nächste Schiff ist vier Stunden entfernt.",
+  "pause_after": 0.42,
   "stability": 0.5
  },
  {
@@ -52,7 +84,15 @@
   "voice": "bIHbv24MWmeRgasZH58o",
   "text": "Frauen und Kinder zuerst!",
   "tts": "[shouting] Frauen und Kinder zuerst!",
-  "pause_after": 0.3,
+  "pause_after": 0.42,
+  "stability": 0.5
+ },
+ {
+  "who": "N",
+  "voice": "TX3LPaxmHKxFdv7VOQHJ",
+  "text": "Ganz vorne am Bug steht ein Liebespaar. Sie halten sich fest und schauen ein letztes Mal aufs Meer.",
+  "tts": "[softly] Ganz vorne am Bug steht ein Liebespaar. Sie halten sich fest und schauen ein letztes Mal aufs Meer.",
+  "pause_after": 0.42,
   "stability": 0.5
  },
  {
@@ -60,7 +100,7 @@
   "voice": "TX3LPaxmHKxFdv7VOQHJ",
   "text": "Für dich ist kein Platz mehr. Das Deck wird immer schräger. Und die Band spielt einfach weiter.",
   "tts": "[scared] Für dich ist kein Platz mehr. Das Deck wird immer schräger. [sad] Und die Band spielt einfach weiter.",
-  "pause_after": 0.3,
+  "pause_after": 0.42,
   "stability": 0.5
  },
  {
@@ -68,7 +108,7 @@
   "voice": "TX3LPaxmHKxFdv7VOQHJ",
   "text": "Kurz nach zwei bricht die Titanic in zwei Teile. Du springst.",
   "tts": "[panicked] Kurz nach zwei bricht die Titanic in zwei Teile. [shouting] Du springst.",
-  "pause_after": 0.45,
+  "pause_after": 0.57,
   "stability": 0.5
  },
  {
@@ -76,7 +116,15 @@
   "voice": "TX3LPaxmHKxFdv7VOQHJ",
   "text": "Das Wasser hat minus zwei Grad. Es sticht wie tausend Messer.",
   "tts": "[gasps] Das Wasser hat minus zwei Grad. [desperate] Es sticht wie tausend Messer.",
-  "pause_after": 0.3,
+  "pause_after": 0.42,
+  "stability": 0.5
+ },
+ {
+  "who": "N",
+  "voice": "TX3LPaxmHKxFdv7VOQHJ",
+  "text": "Hinter dir stellt sich das Heck senkrecht auf. Dann verschwindet die Titanic für immer.",
+  "tts": "[dramatic] Hinter dir stellt sich das Heck senkrecht auf. Dann verschwindet die Titanic für immer.",
+  "pause_after": 0.42,
   "stability": 0.5
  },
  {
@@ -84,7 +132,7 @@
   "voice": "TX3LPaxmHKxFdv7VOQHJ",
   "text": "Du schreist um Hilfe. Aber die Rettungsboote drehen nicht um.",
   "tts": "[desperate] Du schreist um Hilfe. [sad] Aber die Rettungsboote drehen nicht um.",
-  "pause_after": 0.4,
+  "pause_after": 0.52,
   "stability": 0.5
  },
  {
@@ -92,7 +140,15 @@
   "voice": "TX3LPaxmHKxFdv7VOQHJ",
   "text": "Nach ein paar Minuten spürst du deine Hände nicht mehr. Die Schreie um dich werden leiser.",
   "tts": "[trembling] Nach ein paar Minuten spürst du deine Hände nicht mehr. [whispers] Die Schreie um dich werden leiser.",
-  "pause_after": 0.5,
+  "pause_after": 0.62,
+  "stability": 0.5
+ },
+ {
+  "who": "N",
+  "voice": "TX3LPaxmHKxFdv7VOQHJ",
+  "text": "Erst um vier Uhr morgens kommt die Carpathia. Für die meisten ist es zu spät.",
+  "tts": "[sad] Erst um vier Uhr morgens kommt die Carpathia. Für die meisten ist es zu spät.",
+  "pause_after": 0.42,
   "stability": 0.5
  },
  {
@@ -100,7 +156,7 @@
   "voice": "TX3LPaxmHKxFdv7VOQHJ",
   "text": "Dann wird es still. Über 1.500 Menschen sterben in dieser Nacht. Und du bist einer von ihnen.",
   "tts": "[whispers] Dann wird es still. [sad] Über fünfzehnhundert Menschen sterben in dieser Nacht. Und du bist einer von ihnen.",
-  "pause_after": 0.45,
+  "pause_after": 0.57,
   "stability": 0.5
  },
  {

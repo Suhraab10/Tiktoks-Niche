@@ -4,7 +4,8 @@
 // =====================================================================
 const TC = T.schramm - 0.25;          // Kontakt mit dem Eisberg
 const TB = T.bricht + 0.7;            // Bruch
-const KB = 4.98 / (T.messer - TB);    // Zeitraffer des Untergangs passend zum Sprechtempo
+const KB = 5.5 / (T.heck + 0.4 - TB); const UH = (T.heck - TB) * KB;
+const uOf = (t) => (t < T.heck ? (t - TB) * KB : UH + 0.5 * clamp((t - T.heck) / (T.weg - T.heck)) + (11.5 - UH - 0.5) * smooth(T.weg - 0.2, T.weg + 1.2, t));    // Zeitraffer des Untergangs passend zum Sprechtempo
 const shipZ = (t) => (t < TC ? -11 * (t - TC) : -60 * (1 - Math.exp(-(t - TC) * 11 / 60)));
 const pitchAt = (t) => (t < T.sinkt - 0.05 ? 0 : lerp(0.035, 0.09, smooth(T.sinkt, T.schraeg, t)) + 0.1 * smooth(T.schraeg, TB, t));
 const sinkAt = (t) => (t < T.sinkt - 0.05 ? 0 : lerp(-4, -9, smooth(T.sinkt, T.schraeg, t)) - 3 * smooth(T.schraeg, TB, t));
@@ -15,7 +16,7 @@ function shipAt(t) {
   const bob = Math.sin(t * 0.5) * 0.04;
   if (t < TB) { const p = pitchAt(t), r = listAt(t), pw = V(0, sinkAt(t) + bob, shipZ(t)); placeHalf(F, 0, p, r, pw); placeHalf(A, 0, p, r, pw); F.visible = A.visible = true; return; }
   P0 = pitchAt(TB); R0 = listAt(TB); placeHalf(F, 0, P0, R0, V(0, sinkAt(TB) + Math.sin(TB * 0.5) * 0.04, shipZ(TB))); Pb.copy(F.localToWorld(V(0, 0, ZB)));
-  const u = (t - TB) * KB;
+  const u = uOf(t);
   placeHalf(F, ZB, P0 + 0.55 * smooth(0, 3.5, u), R0, Pb.clone().add(V(0, -3 * smooth(0, 1, u) - 45 * smooth(0.8, 5, u), -5 * smooth(0, 4, u))));
   placeHalf(A, ZB, P0 - 0.1 * smooth(0, 1.2, u) + 1.42 * smooth(1, 5.5, u), R0 * (1 - smooth(0, 3, u)), Pb.clone().add(V(0, -50 * smooth(1, 6, u) - 130 * smooth(7, 11.5, u), 2 * smooth(0, 3, u))));
   F.visible = u < 6.5; A.visible = u < 12.5; }
@@ -83,7 +84,8 @@ function lookoutAt(t) { const c = LOOKOUT; resetPose(c); c.root.position.set(0.3
   if (t > T.eisberg - 0.15) { c.expr = "shock"; c.arms[1].rotation.set(-2.55 + Math.sin(t * 9) * 0.06, 0, -0.1); c.arms[0].rotation.set(-1.6, 0, 0.2); c.neck.rotation.x = -0.1; }
   c.talk = talking("W", t) ? 0.35 + Math.abs(Math.sin(t * 13)) * 0.45 : 0; BELL.rotation.z = t > T.eisberg - 0.2 && t < T.zuspaet + 1 ? Math.sin(t * 17) * 0.55 : 0; faceUpdate(c, t); }
 const CZ = -129.6, CY = dk(CZ) + 3.4;
-function coupleAt(t) { const vis = t < T.eisberg - 0.3; COUPLE.forEach((c, i) => { c.root.visible = vis; if (!vis) return; resetPose(c); c.root.position.set(-0.08, CY, CZ + i * 0.5); c.root.rotation.y = Math.PI; c.expr = "smile";
+const CZ2 = -112, CY2 = dk(CZ2) + 3.4;
+function coupleAt(t) { const late = t > T.paar - 0.2 && t < T.platz; const vis = t < T.eisberg - 0.3 || late; COUPLE.forEach((c, i) => { c.root.visible = vis; if (!vis) return; resetPose(c); c.root.position.set(-0.08, late ? CY2 : CY, (late ? CZ2 : CZ) + i * 0.5); c.root.rotation.y = Math.PI; c.expr = "smile";
     if (i === 0) { c.arms.forEach((a, k) => a.rotation.set(-0.1, 0, (k ? 1 : -1) * (1.45 + Math.sin(t * 1.3 + k) * 0.05))); c.neck.rotation.x = -0.12; }
     else { c.arms.forEach((a, k) => a.rotation.set(-0.95, 0, (k ? -1 : 1) * 0.42)); c.neck.rotation.x = 0.05; c.neck.rotation.y = 0.25; c.root.position.x = 0.32; }
     faceUpdate(c, t); }); }
@@ -152,13 +154,13 @@ const st = { ...ST0 };
 // 1) Luftaufnahme: die leuchtende Titanic auf dem schwarzen, spiegelglatten Meer – Sturzflug zur Reling
 shot(0, T.deck, (lt, t, d) => splineLocal(F, lt, d, [V(150, 95, -300), V(72, 50, -150), V(27, 25, -54), V(15.6, 22.2, -37.5)], [V(0, 14, -60), V(4, 18, -50), V(10, 20.5, -38), V(11.6, 21.1, -34)], ease.io, 54, 46, true));
 // 2) Du an der Reling (Gesicht, Lichter hinter dir)
-shot(T.deck, T.glatt, (lt, t, d) => { st.fill = 2.4; { const hw2 = headW(PL); splineLocal(F, lt, d, [V(15.0, 21.95, -32.0), V(14.3, 21.75, -32.7)], [Wd(hw2.clone().add(V(0, 0.05, 0)))], ease.sine, 40, 38, true); hand(t, 0.015); }; });
+shot(T.deck, T.bord, (lt, t, d) => { st.fill = 2.4; { const hw2 = headW(PL); splineLocal(F, lt, d, [V(15.0, 21.95, -32.0), V(14.3, 21.75, -32.7)], [Wd(hw2.clone().add(V(0, 0.05, 0)))], ease.sine, 40, 38, true); hand(t, 0.015); }; });
 // 3) Ego: über die Reling aufs spiegelglatte Meer
 shot(T.glatt, lerp(T.glatt, T.kalt, 0.45), (lt, t, d) => { povLocal(F, V(11.6, EYE, -34), Math.PI / 2 - 0.3 + lt * 0.06, lerp(-0.45, -0.1, ease.sine(clamp(lt / d))), 62); st.arms = "rail"; st.breath = 0.5; hand(t, 0.01); });
 // 4) Ganz vorne am Bug: ein Liebespaar breitet die Arme aus – über ihnen nur Sterne, kein Mond
 shot(lerp(T.glatt, T.kalt, 0.45), T.kalt, (lt, t, d) => { st.fill = 2.4; const u = ease.sine(clamp(lt / d)); const a = lerp(-0.5, 0.35, u); camLocal(F, V(Math.sin(a) * 4.6, CY + lerp(1.0, 1.3, u), CZ - Math.cos(a) * 4.6), V(0, CY + 1.25, CZ + 0.3), 50, true); hand(t, 0.01); });
 // 5) Ego: eiskalt – Hände reiben, Atemwolken
-shot(T.kalt, T.eisberg, (lt, t, d) => { povLocal(F, V(11.6, EYE, -34), Math.PI / 2 - 0.12, -0.22, 60); st.arms = "rub"; st.breath = 1; hand(t, 0.012); });
+shot(T.kalt, T.warn, (lt, t, d) => { povLocal(F, V(11.6, EYE, -34), Math.PI / 2 - 0.12, -0.22, 60); st.arms = "rub"; st.breath = 1; hand(t, 0.012); });
 // 6) Krähennest: der Ausguck schreit und läutet
 shot(T.eisberg, T.voraus + 0.75, (lt, t, d) => { st.fill = 2.4; { const h = headW(LOOKOUT); splineLocal(F, lt, d, [V(2.6, 37.9, FM_Z - 6.4), V(2.1, 38.1, FM_Z - 5.6)], [Wd(h.clone().add(V(0, -0.35, 0)))], ease.sine, 46, 42, true); hand(t, 0.02); }; });
 // 7) Ego vom Ausguck: der Eisberg taucht aus der Dunkelheit auf
@@ -168,7 +170,7 @@ shot(T.zuspaet, T.schramm, (lt, t, d) => { camSpline(lt, d, [V(78, 50, -182), V(
 // 9) Wasserlinie: das Eis schrammt am Rumpf entlang
 shot(T.schramm, T.reisst, (lt, t, d) => { look(V(20.6, 2.7, -169), V(14, 4.5, -140 + lt * 2), 54); shakeCam(t, 0.05 + 0.04 * smooth(0, 0.3, lt)); });
 // 10) Unter Wasser: der Rumpf reißt auf
-shot(T.reisst, T.lachen, (lt, t, d) => { splineLocal(F, lt, d, [V(8.5, -3.4, -143), V(9.6, -3.8, -139)], [V(12.8, -4.4, -112)], ease.sine, 62, 58, true); st.uw = true; st.fog = 0.03; st.fill = 60; st.gash = true; shakeCam(t, 0.025); });
+shot(T.reisst, T.kessel, (lt, t, d) => { splineLocal(F, lt, d, [V(8.5, -3.4, -143), V(9.6, -3.8, -139)], [V(12.8, -4.4, -112)], ease.sine, 62, 58, true); st.uw = true; st.fog = 0.03; st.fill = 60; st.gash = true; shakeCam(t, 0.025); });
 // 11) Vorderdeck: die Leute lachen und spielen mit dem Eis
 shot(T.lachen, lerp(T.lachen, T.sinkt, 0.55), (lt, t, d) => { st.fill = 2.4; { const a = lerp(-0.55, 0.55, ease.sine(clamp(lt / d))); camLocal(F, V(3 + 6.2 * Math.cos(a), 14.3, -98 + 6.2 * Math.sin(a)), V(1.5, 12.9, -98.5), 52, true); hand(t, 0.02); }; });
 // 12) Ego: du hältst einen Eisbrocken
@@ -178,9 +180,9 @@ shot(T.sinkt, lerp(T.sinkt, T.boote, 0.5), (lt, t, d) => { camSpline(lt, d, [V(-
 // 14) Ego: Blick nach oben – Notrakete über den Schornsteinen
 shot(lerp(T.sinkt, T.boote, 0.5), T.boote, (lt, t, d) => { povLocal(F, V(10.6, EYE, -37.5), 3.05 + lt * 0.05, lerp(0.85, 0.98, lt / d), 66); hand(t, 0.012); });
 // 15) Von oben: zu wenige Rettungsboote, Menschen mit Schwimmwesten
-shot(T.boote, T.frauen, (lt, t, d) => { st.fill = 2.4; splineLocal(F, lt, d, [V(18.8, 29.5, -21), V(18.2, 27.2, -30)], [V(9.5, 20, -38), V(10, 20, -44)], ease.sine, 50, 46, true); });
+shot(T.boote, T.sos, (lt, t, d) => { st.fill = 2.4; splineLocal(F, lt, d, [V(18.8, 29.5, -21), V(18.2, 27.2, -30)], [V(9.5, 20, -38), V(10, 20, -44)], ease.sine, 50, 46, true); });
 // 16) Offizier: „Frauen und Kinder zuerst!“
-shot(T.frauen, T.platz, (lt, t, d) => { st.fill = 2.4; { const h = headW(OFFICER); splineLocal(F, lt, d, [V(9.9, BD + 1.8, -42.8), V(10.15, BD + 1.72, -43.35)], [Wd(h.clone().add(V(0, -0.05, 0)))], ease.sine, 44, 40, true); hand(t, 0.015); }; });
+shot(T.frauen, T.paar, (lt, t, d) => { st.fill = 2.4; { const h = headW(OFFICER); splineLocal(F, lt, d, [V(9.9, BD + 1.8, -42.8), V(10.15, BD + 1.72, -43.35)], [Wd(h.clone().add(V(0, -0.05, 0)))], ease.sine, 44, 40, true); hand(t, 0.015); }; });
 // 17) Ego: das Boot wird ohne dich heruntergelassen
 shot(T.platz, T.schraeg, (lt, t, d) => { povLocal(F, V(12.8, EYE - 0.3, -40.2), Math.PI / 2 + 0.15, lerp(-1.15, -1.3, lt / d), 66); st.arms = "reach"; hand(t, 0.01); });
 // 18) Das Deck wird immer schräger (Horizont gerade, Deck kippt)
@@ -199,7 +201,7 @@ shot(T.wasser, lerp(T.wasser, T.messer, 0.5), (lt, t, d) => { const u = lt / d; 
 shot(lerp(T.wasser, T.messer, 0.5), T.messer + 0.1, (lt, t, d) => { const [x, z] = PXZ(t); const h = waveH(x, z, t); camera.position.set(x, h + 0.32 + Math.sin(t * 2.2) * 0.05, z); A.updateMatrixWorld(true); const tg = A.localToWorld(V(0, 10, 100)); const yaw = Math.atan2(tg.x - x, tg.z - z);
   camera.up.set(0, 1, 0); camera.lookAt(x + Math.sin(yaw), camera.position.y + 0.62, z + Math.cos(yaw)); camera.fov = 70; camera.updateProjectionMatrix(); camera.rotateZ(Math.sin(t * 2.6) * 0.05); st.pov = true; st.arms = "tread"; st.breath = 1; hand(t, 0.02); });
 // 24) Nah: es sticht wie tausend Messer
-shot(T.messer + 0.1, T.hilfe, (lt, t, d) => { st.fill = 2.4; const h = headW(PLV); const yaw = PLV.root.rotation.y; const fw = V(Math.sin(yaw), 0, Math.cos(yaw)), sd = V(fw.z, 0, -fw.x); const c = h.clone().add(fw.multiplyScalar(lerp(2.7, 2.2, lt / d))).add(sd.multiplyScalar(0.55)); c.y = Math.max(waveH(c.x, c.z, t) + 0.25, h.y + 0.1); look(c, h.clone().add(V(0, 0.02, 0)), 44); shakeCam(t, 0.006); st.breath = 1; });
+shot(T.messer + 0.1, T.heck, (lt, t, d) => { st.fill = 2.4; const h = headW(PLV); const yaw = PLV.root.rotation.y; const fw = V(Math.sin(yaw), 0, Math.cos(yaw)), sd = V(fw.z, 0, -fw.x); const c = h.clone().add(fw.multiplyScalar(lerp(2.7, 2.2, lt / d))).add(sd.multiplyScalar(0.55)); c.y = Math.max(waveH(c.x, c.z, t) + 0.25, h.y + 0.1); look(c, h.clone().add(V(0, 0.02, 0)), 44); shakeCam(t, 0.006); st.breath = 1; });
 // 25) Froschperspektive knapp über dem Wasser: du schreist um Hilfe
 shot(T.hilfe, T.umdreh, (lt, t, d) => { st.fill = 2.4; const h = headW(PLV); const yaw = PLV.root.rotation.y; const fw = V(Math.sin(yaw), 0, Math.cos(yaw)), sd = V(fw.z, 0, -fw.x); const c = h.clone().add(fw.multiplyScalar(lerp(3.3, 2.8, lt / d))).add(sd.multiplyScalar(-1.0)); c.y = waveH(c.x, c.z, t) + 0.22; look(c, h.clone().add(V(0, 0.15, 0)), 46); shakeCam(t, 0.008); st.breath = 1; });
 // 26) Ego: die Laternen der Rettungsboote entfernen sich
@@ -207,7 +209,7 @@ shot(T.umdreh, T.haende, (lt, t, d) => { const [x, z] = PXZ(t); const h = waveH(
 // 27) Ego: deine Hände – weiß, zitternd, gefühllos
 shot(T.haende, T.schreie, (lt, t, d) => { const [x, z] = PXZ(t); const h = waveH(x, z, t); camera.position.set(x, h + 0.62, z); camera.up.set(0, 1, 0); camera.lookAt(x + Math.sin(0.6) * 1, h + 0.62 - lerp(0.5, 0.6, lt / d), z + Math.cos(0.6) * 1); camera.fov = 70; camera.updateProjectionMatrix(); st.pov = true; st.arms = "pale"; st.breath = 0.6; st.lit = true; st.fill = 1.2; st.sat = 0.6; st.vig = 0.8; hand(t, 0.006); });
 // 28) Hohe Totale: hunderte treibende Menschen, die Boote weit weg
-shot(T.schreie, T.still, (lt, t, d) => { const u = ease.sine(clamp(lt / d)); camSpline(lt, d, [PP.clone().add(V(-22, 9, -18)), PP.clone().add(V(-26, 12, -14))], [PP.clone().add(V(10, 0, 6))], ease.sine, 50, 48); st.sat = 0.7; st.vig = 0.7; });
+shot(T.schreie, T.carp, (lt, t, d) => { const u = ease.sine(clamp(lt / d)); camSpline(lt, d, [PP.clone().add(V(-22, 9, -18)), PP.clone().add(V(-26, 12, -14))], [PP.clone().add(V(10, 0, 6))], ease.sine, 50, 48); st.sat = 0.7; st.vig = 0.7; });
 // 29) Nah: deine Augen fallen zu
 shot(T.still, T.tote, (lt, t, d) => { st.fill = 2.0; const h = headW(PLV); const yaw = PLV.root.rotation.y; const fw = V(Math.sin(yaw), 0, Math.cos(yaw)), sd = V(fw.z, 0, -fw.x); const c = h.clone().add(fw.multiplyScalar(lerp(3.0, 2.5, ease.sine(clamp(lt / d))))).add(V(0, lerp(0.1, 0.45, ease.sine(clamp(lt / d))), 0)); look(c, h.clone().add(V(0, -0.02, 0)), 42); st.sat = 0.6; st.vig = 0.85; });
 // 30) Vogelperspektive: Drohne steigt über das Feld der Schwimmwesten
@@ -216,6 +218,23 @@ shot(T.tote, T.einer, (lt, t, d) => { const u = ease.sine(clamp(lt / d)); const 
 shot(T.einer, T.frage, (lt, t, d) => { st.star = 0.2; const h = headW(PLV); const u = ease.sine(clamp(lt / d)); const yaw = PLV.root.rotation.y; const fw = V(Math.sin(yaw), 0, Math.cos(yaw)), sd = V(fw.z, 0, -fw.x); const c = h.clone().add(fw.multiplyScalar(0.6)).add(V(0, lerp(2.2, 6.5, u), 0)); camera.position.copy(c); camera.up.copy(fw); camera.lookAt(h); camera.fov = 44; camera.updateProjectionMatrix(); st.sat = 0.45; st.vig = 0.85; });
 // 32) Leeres, stilles Meer unter den Sternen
 shot(T.frage, DURATION + 1, (lt, t, d) => { const u = ease.sine(clamp(lt / d)); const p = PP.clone().add(V(-60, 1.4 + u * 0.6, 40)); look(p, p.clone().add(V(-Math.cos(0.4), lerp(0.03, 0.28, u), Math.sin(0.4))), 56); st.sat = 0.6; st.vig = 0.7; });
+
+// ===== Verlängerung (> 1 min) =====
+const CARPL = new THREE.Group(); for (let i = 0; i < 11; i++) { const g = glow(i % 4 ? "#ffd9a0" : "#ff6a4a", i % 4 ? 7 : 9, 0.95); g.position.set((i - 5) * 6, i % 3 ? 4 : 9, 0); CARPL.add(g); } CARPL.position.copy(PP.clone().add(V(-640, 0, -560))); SEA.add(CARPL); CARPL.visible = false;
+const WM = (lt, d) => lerp(0, 1, ease.sine(clamp(lt / d)));
+shot(T.bord, T.glatt, (lt, t, d) => { st.fill = 2.4; splineLocal(F, lt, d, [V(-58, 24, -125), V(-50, 19, -45)], [V(0, 12, -95), V(0, 12, -25)], ease.sine, 50, 50); });
+const WM1 = lerp(T.warn, T.eisberg, 0.5);
+shot(T.warn, WM1, (lt, t, d) => { splineLocal(F, lt, d, [V(-16, 4.5, -182), V(-11, 5.5, -170)], [V(0, 11, -120)], ease.sine, 54, 52); hand(t, 0.03); });
+shot(WM1, T.eisberg, (lt, t, d) => { st.fill = 2.4; splineLocal(F, lt, d, [V(22, 44, -40), V(16, 40, -62)], [V(0, 12, -105), V(0, 12, -118)], ease.sine, 54, 52); });
+shot(T.kessel, T.lachen, (lt, t, d) => { splineLocal(F, lt, d, [V(15.5, -6.5, -96), V(14.6, -5.8, -104)], [V(12.6, -4.4, -126)], ease.sine, 56, 52); hand(t, 0.02); });
+shot(T.sos, T.rak, (lt, t, d) => { camSpline(lt, d, [V(-86, 5, -120), V(-80, 5.6, -112)], [V(0, 12, -70)], ease.sine, 46, 44); });
+shot(T.rak, T.fern, (lt, t, d) => { camSpline(lt, d, [V(-62, 4, -58), V(-57, 4.4, -62)], [V(8, 32, -110)], ease.sine, 56, 54); });
+shot(T.fern, T.frauen, (lt, t, d) => { povLocal(F, V(12.6, EYE, -44), Math.PI / 2 + 0.25 - lt * 0.05, -0.02, 58); hand(t, 0.01); });
+shot(T.paar, T.platz, (lt, t, d) => { st.fill = 2.4; const a = lerp(-2.3, -1.2, ease.sine(clamp(lt / d))); camLocal(F, V(-0.08 + 4.6 * Math.cos(a), CY2 + 1.4, CZ2 + 0.25 + 4.6 * Math.sin(a)), V(-0.08, CY2 + 1.05, CZ2 + 0.25), 50, true); });
+shot(T.heck, T.weg, (lt, t, d) => { camSpline(lt, d, [V(98, 3.5, 42), V(92, 3.8, 38)], [V(0, 24, -25)], ease.sine, 50, 48); st.sat = 0.8; });
+shot(T.weg, T.hilfe, (lt, t, d) => { camSpline(lt, d, [V(72, 2.2, 66), V(68, 2.0, 62)], [V(0, 10, -15)], ease.sine, 46, 44); st.sat = 0.75; });
+shot(T.carp, T.spaet, (lt, t, d) => { const c = PP.clone().add(V(-6, 1.1 + Math.sin(t * 1.2) * 0.12, 8)); look(c, CARPL.position.clone().add(V(0, 30 - lt * 2, 0)), lerp(40, 34, WM(lt, d))); st.sat = 0.6; st.vig = 0.7; });
+shot(T.spaet, T.still, (lt, t, d) => { camSpline(lt, d, [PP.clone().add(V(16, 7, 14)), PP.clone().add(V(12, 6, 10))], [PP.clone()], ease.sine, 50, 48); st.sat = 0.55; st.vig = 0.75; });
 // =====================================================================
 // Rendern
 // =====================================================================
@@ -227,7 +246,7 @@ function renderAt(t) {
   Object.assign(st, ST0);
   const g = grade.uniforms; g.rgb.value = 0; g.tear.value = 0; g.time.value = t; g.flash.value = 0; g.sat.value = 1; g.warm.value = 0; g.dark.value = 0; g.heat.value = 0; g.vig.value = 0.5;
   oceanM.envMapIntensity = t > T.wasser - 0.1 ? 0 : 0.12; seaU.uT.value = t; shipAt(t); bergAt(t); lightsAt(t);
-  const pc = playerAt(t); coupleAt(t); lookoutAt(t); officerAt(t); bandAt(t); wellAt(t); crowdAt(t); sternAt(t); floatAt(t); boatsAt(t); iceAt(t); rocketsAt(t); debrisAt(t);
+  const pc = playerAt(t); coupleAt(t); lookoutAt(t); officerAt(t); bandAt(t); wellAt(t); crowdAt(t); sternAt(t); floatAt(t); boatsAt(t); iceAt(t); rocketsAt(t); debrisAt(t); CARPL.visible = t > T.carp - 0.2;
   CHAIRS.forEach((q, i) => { q.c.position.z = q.z - (t > T.schraeg ? (i < 2 ? 3.5 : 1.5) * ease.in(smooth(T.schraeg, T.bricht, t)) : 0); });
   PSKIN.color.set("#efc2a1").lerp(new THREE.Color("#a8b4c4"), 0.75 * smooth(T.haende - 0.5, T.tote, t));
   SEA.updateMatrixWorld(true);

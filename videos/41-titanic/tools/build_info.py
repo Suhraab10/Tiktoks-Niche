@@ -8,7 +8,7 @@ def clip(i, s, e, inner, style="", cls="box"):
     tl.append(f'    tl.to("#{i}", {{ opacity: 0, scale: 0.9, duration: 0.12 }}, {e - 0.13:.2f});')
 # Bordzeit
 HOOK = round(json.load(open("tools/_timing.json"))["seg"][0][-1][2] + 0.45, 2)
-CL = [(HOOK, "23:39"), (T["schramm"], "23:40"), (T["sinkt"], "00:45"), (T["schraeg"], "01:50"), (T["bricht"], "02:17"), (T["wasser"], "02:20"), (T["haende"], "02:30"), (T["still"], "02:50")]
+CL = [(HOOK, "23:39"), (T["schramm"], "23:40"), (T["sinkt"], "00:45"), (T["schraeg"], "01:50"), (T["bricht"], "02:17"), (T["wasser"], "02:20"), (T["haende"], "02:30"), (T["carp"], "04:10")]
 for k, (s, txt) in enumerate(CL):
     e = CL[k + 1][0] if k + 1 < len(CL) else T["tote"]
     items.append(f'    <div id="ck{k}" class="clip clock" data-start="{s:.2f}" data-duration="{e - s:.2f}" data-track-index="1"><span class="ic">🕰️</span><span>{txt}</span></div>')
@@ -16,8 +16,9 @@ for k, (s, txt) in enumerate(CL):
 tl.append(f'    tl.fromTo("#ck0", {{ opacity: 0, x: -200 }}, {{ opacity: 1, x: 0, duration: 0.35, ease: "back.out(2)" }}, {HOOK});')
 # Karten
 clip("std", T["sinkt"] + 0.05, T["sinkt"] + 1.9, '<div class="banner dark">⏳ 1 STUNDE SPÄTER</div>', "top:330px;")
-clip("boote", T["boote"] + 0.25, T["frauen"] - 0.05, '<div class="facts"><div><b>2.224</b><br>an Bord</div><div class="vs">vs</div><div><b>1.178</b><br>Plätze in Booten</div></div>', "top:300px;")
-clip("temp", T["wasser"] + 0.4, T["hilfe"] - 0.1, '<div class="pill ice">🌡️ Wasser: −2 °C</div>', "top:330px;")
+clip("boote", T["boote"] + 0.25, T["sos"] - 0.05, '<div class="facts"><div><b>2.224</b><br>an Bord</div><div class="vs">vs</div><div><b>1.178</b><br>Plätze in Booten</div></div>', "top:300px;")
+clip("sos", T["fern"] + 0.1, T["frauen"] - 0.05, '<div class="pill ice">📡 Carpathia: 4 Stunden entfernt</div>', "top:330px;")
+clip("temp", T["wasser"] + 0.4, T["heck"] - 0.1, '<div class="pill ice">🌡️ Wasser: −2 °C</div>', "top:330px;")
 clip("kalt", T["haende"] + 0.3, T["still"] - 0.1, '<div class="pill ice">⏱️ Nach 15–30 Minuten: erfroren</div>', "top:330px;")
 clip("tote", T["tote"] + 0.3, T["frage"] - 0.05, '<div class="banner red">🕯️ über 1.500 Tote</div>', "top:330px;")
 # Ende: Frage + Folgen
