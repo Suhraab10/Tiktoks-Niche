@@ -3,7 +3,7 @@
 import json, subprocess, os
 T = json.load(open("tools/_timing.json"))["T"]
 dur = lambda p: float(subprocess.check_output(["ffprobe", "-v", "error", "-show_entries", "format=duration", "-of", "csv=p=0", p]))
-E = T["ende"]; VD = round(dur("assets/voice/voice.wav"), 2)
+E = T["ende"]; HOOK = round(json.load(open("tools/_timing.json"))["seg"][0][-1][2] + 0.45, 2); VD = round(dur("assets/voice/voice.wav"), 2)
 TC = T["schramm"] - 0.25; TB = T["bricht"] + 0.7; JT0 = T["spring"] + 0.35
 def loop(i, f, s, e, v, fi="0.4", fo="0.6"):
     L = dur(f"assets/sfx/{f}.mp3") - 0.3; out = []; k = 0; x = s
@@ -24,11 +24,11 @@ SFX = loop("oc", "ocean", 0, T["wasser"], 0.06) + loop("wi", "wind", 0, E, 0.05)
   ("pd1", "pad", T["band"] - 0.1, T["bricht"] - T["band"] + 0.6, 0.07, 'data-fade-in="0.4" data-fade-out="0.5"'),
   ("pw1", "powerdown", TB - 0.6, 2.5, 0.11, ""), ("de1", "debris", TB - 0.1, 4.0, 0.13, 'data-fade-out="0.8"'), ("ru2", "rumble", TB, 4.0, 0.12, 'data-fade-out="1"'), ("sc1", "screams", TB + 0.4, 3.0, 0.05, 'data-fade-out="1"'),
   ("wo1", "whoosh", JT0, 1.2, 0.1, ""), ("sp1", "splash", T["wasser"] - 0.05, 2.2, 0.14, 'data-fade-out="0.5"'),
-  ("uw2", "underwater", T["wasser"] + 0.05, 37.4 - T["wasser"], 0.12, 'data-fade-out="0.15"'), ("ga1", "gasp", 37.4, 3.0, 0.11, 'data-fade-out="0.5"'), ("sw2", "swell", T["tote"], 6.0, 0.06, 'data-fade-in="0.6" data-fade-out="1"'),
+  ("uw2", "underwater", T["wasser"] + 0.05, (T["wasser"] + T["messer"]) / 2 - T["wasser"], 0.12, 'data-fade-out="0.15"'), ("ga1", "gasp", (T["wasser"] + T["messer"]) / 2, 3.0, 0.11, 'data-fade-out="0.5"'), ("sw2", "swell", T["tote"], 6.0, 0.06, 'data-fade-in="0.6" data-fade-out="1"'),
   ("pg1", "ping", T["frage"] + 1.8, 1.0, 0.09, "")]
 SFX = [x for x in SFX if os.path.exists(f"assets/sfx/{x[1]}.mp3")]
 comp = lambda i, src, s, d, tr, z, kind="graphics": f'      <div id="{i}" data-composition-id="{i}" data-composition-src="compositions/{src}.html" data-start="{s:.2f}" data-duration="{d:.2f}" data-track-index="{tr}" data-track-kind="{kind}" data-width="1080" data-height="1920" style="z-index:{z}"></div>'
-lines = [comp("film", "film", 0, E, 0, 1), comp("hook", "hook", 0, 5.54, 1, 6), comp("info", "info", 0, E, 2, 4), comp("untertitel", "untertitel", 0, E, 3, 5, "captions"),
+lines = [comp("film", "film", 0, E, 0, 1), comp("hook", "hook", 0, HOOK, 1, 6), comp("info", "info", 0, E, 2, 4), comp("untertitel", "untertitel", 0, E, 3, 5, "captions"),
   f'      <audio id="voice" class="clip" src="assets/voice/voice.wav" data-start="0" data-duration="{min(VD, E):.2f}" data-track-index="6" data-volume="1"></audio>']
 for n, (i, f, s, d, v, x) in enumerate(SFX):
     d = min(d, dur(f"assets/sfx/{f}.mp3"))

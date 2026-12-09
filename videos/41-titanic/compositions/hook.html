@@ -17,7 +17,7 @@
     #hk-clock { display: inline-block; margin-left: 12px; font-family: "Lilita One"; font-style: normal; color: #ffe11a; }
   </style>
   <div id="root" data-composition-id="hook" data-width="1080" data-height="1920">
-    <div id="hk" class="clip" data-start="0" data-duration="5.54" data-track-index="0"><div id="hk-shake">
+    <div id="hk" class="clip" data-start="0" data-duration="3.50" data-track-index="0"><div id="hk-shake">
       <div id="hk-pov">POV</div>
       <div id="hk-line1"><span id="hk-s0" class="sm">DU</span><span id="hk-s1" class="sm">BIST</span><span id="hk-s2" class="sm">AUF</span><span id="hk-s3" class="sm">DER</span></div>
       <div id="hk-tw"><div id="hk-ring"></div><span id="hk-tit">TITANIC</span><div id="hk-shine"></div></div><br>
@@ -28,16 +28,16 @@
     const tl = gsap.timeline({ paused: true });
     tl.fromTo("#hk-pov", { opacity: 0, scale: 2.4, rotation: -8 }, { opacity: 1, scale: 1, rotation: -3, duration: 0.2, ease: "back.out(2.5)" }, 0.02);
     tl.fromTo("#hk-s0", { opacity: 0, y: 30, scale: 1.6 }, { opacity: 1, y: 0, scale: 1, duration: 0.18, ease: "back.out(3)" }, 0.05);
-    tl.fromTo("#hk-s1", { opacity: 0, y: 30, scale: 1.6 }, { opacity: 1, y: 0, scale: 1, duration: 0.18, ease: "back.out(3)" }, 0.07);
-    tl.fromTo("#hk-s2", { opacity: 0, y: 30, scale: 1.6 }, { opacity: 1, y: 0, scale: 1, duration: 0.18, ease: "back.out(3)" }, 0.40);
-    tl.fromTo("#hk-s3", { opacity: 0, y: 30, scale: 1.6 }, { opacity: 1, y: 0, scale: 1, duration: 0.18, ease: "back.out(3)" }, 0.64);
-    tl.fromTo("#hk-tit", { opacity: 0, scale: 2.6, filter: "blur(14px)" }, { opacity: 1, scale: 1, filter: "blur(0px)", duration: 0.2, ease: "power4.out" }, 0.86);
-    tl.fromTo("#hk-ring", { opacity: 0.9, scale: 0.2 }, { opacity: 0, scale: 2.4, duration: 0.6, ease: "power2.out" }, 0.98);
-    tl.to("#hk-shake", { keyframes: [{ x: -14, y: 6, duration: 0.03 }, { x: 12, y: -8, duration: 0.03 }, { x: -6, y: 4, duration: 0.03 }, { x: 0, y: 0, duration: 0.04 }] }, 1.00);
-    tl.fromTo("#hk-shine", { x: -700 }, { x: 900, duration: 0.9, ease: "power2.inOut" }, 1.21);
-    tl.fromTo("#hk-date", { opacity: 0, y: 24 }, { opacity: 1, y: 0, duration: 0.3, ease: "power2.out" }, 1.60);
-    tl.fromTo("#hk-clock", { opacity: 0, scale: 0.4 }, { opacity: 1, scale: 1, duration: 0.35, ease: "back.out(2.5)" }, 2.85);
-    tl.to("#hk", { opacity: 0, y: -40, duration: 0.3, ease: "power2.in" }, 5.24);
+    tl.fromTo("#hk-s1", { opacity: 0, y: 30, scale: 1.6 }, { opacity: 1, y: 0, scale: 1, duration: 0.18, ease: "back.out(3)" }, 0.05);
+    tl.fromTo("#hk-s2", { opacity: 0, y: 30, scale: 1.6 }, { opacity: 1, y: 0, scale: 1, duration: 0.18, ease: "back.out(3)" }, 0.22);
+    tl.fromTo("#hk-s3", { opacity: 0, y: 30, scale: 1.6 }, { opacity: 1, y: 0, scale: 1, duration: 0.18, ease: "back.out(3)" }, 0.37);
+    tl.fromTo("#hk-tit", { opacity: 0, scale: 2.6, filter: "blur(14px)" }, { opacity: 1, scale: 1, filter: "blur(0px)", duration: 0.2, ease: "power4.out" }, 0.50);
+    tl.fromTo("#hk-ring", { opacity: 0.9, scale: 0.2 }, { opacity: 0, scale: 2.4, duration: 0.6, ease: "power2.out" }, 0.62);
+    tl.to("#hk-shake", { keyframes: [{ x: -14, y: 6, duration: 0.03 }, { x: 12, y: -8, duration: 0.03 }, { x: -6, y: 4, duration: 0.03 }, { x: 0, y: 0, duration: 0.04 }] }, 0.64);
+    tl.fromTo("#hk-shine", { x: -700 }, { x: 900, duration: 0.9, ease: "power2.inOut" }, 0.85);
+    tl.fromTo("#hk-date", { opacity: 0, y: 24 }, { opacity: 1, y: 0, duration: 0.3, ease: "power2.out" }, 0.94);
+    tl.fromTo("#hk-clock", { opacity: 0, scale: 0.4 }, { opacity: 1, scale: 1, duration: 0.35, ease: "back.out(2.5)" }, 2.19);
+    tl.to("#hk", { opacity: 0, y: -40, duration: 0.3, ease: "power2.in" }, 3.20);
     window.__timelines["hook"] = tl;
   </script>
 </template>

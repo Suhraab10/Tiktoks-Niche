@@ -44,6 +44,11 @@ for i, seg in enumerate(S):
     if g > 0:
         s_out = f"assets/voice/tmp/s{i:02d}.wav"; sil(g, s_out); parts.append(s_out); t += dur(s_out)
 open("assets/voice/tmp/list.txt", "w").write("".join(f"file '{os.path.basename(p)}'\n" for p in parts))
-subprocess.run(["ffmpeg", "-v", "error", "-y", "-f", "concat", "-safe", "0", "-i", "assets/voice/tmp/list.txt", "-c:a", "pcm_s16le", "assets/voice/voice.wav"], check=True)
+subprocess.run(["ffmpeg", "-v", "error", "-y", "-f", "concat", "-safe", "0", "-i", "assets/voice/tmp/list.txt", "-c:a", "pcm_s16le", "assets/voice/tmp/voice_raw.wav"], check=True)
+# Hochgepitcht + schneller (wie doppelt abgespielt): Tonhöhe ×PITCH, zusätzlich Tempo ×TEMPO2 → Zeiten ÷ (PITCH·TEMPO2)
+PITCH, TEMPO2 = 1.45, 1.15; K = PITCH * TEMPO2
+subprocess.run(["ffmpeg", "-v", "error", "-y", "-i", "assets/voice/tmp/voice_raw.wav", "-af", f"asetrate=44100*{PITCH},aresample=44100,atempo={TEMPO2}", "-c:a", "pcm_s16le", "assets/voice/voice.wav"], check=True)
+for w in words: w["s"] = round(w["s"] / K, 3); w["e"] = round(w["e"] / K, 3)
+t /= K
 json.dump(words, open("assets/voice/words.json", "w"), ensure_ascii=False, indent=0)
 print("Summe", round(t, 3), "Datei", dur("assets/voice/voice.wav"), "Wörter", len(words))
