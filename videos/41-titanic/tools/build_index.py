@@ -12,7 +12,8 @@ def loop(i, f, s, e, v, fi="0.4", fo="0.6"):
         if x + d >= e - 0.01: break
         x += d - 0.25; k += 1
     return out
-SFX = loop("oc", "ocean", 0, T["wasser"], 0.06) + loop("wi", "wind", 0, T["dawn"], 0.05) + loop("wa", "walla", T["lachen"] - 0.2, T["sinkt"], 0.05) + loop("pa", "panic", T["boote"], TB, 0.045) + loop("hb", "heartbeat", T["messer"], T["dawn"], 0.07) + [
+SFX = loop("oc", "ocean", 0, T["wasser"], 0.06) + loop("wi", "wind", 0, E, 0.05) + loop("wa", "walla", T["lachen"] - 0.2, T["sinkt"], 0.05) + loop("pa", "panic", T["boote"], TB, 0.045) + loop("hb", "heartbeat", T["messer"], T["still"] + 0.6, 0.07, fo="1.5") + loop("sh", "shiver", T["messer"] + 0.1, T["still"], 0.09, fo="1.2") + loop("sx", "screams", T["hilfe"] - 0.5, T["still"], 0.05, fo="2") + loop("pe", "pad", T["still"] + 0.2, E, 0.07, fi="1.5", fo="2") + [
+  ("sw1", "swim", T["hilfe"] - 0.3, 3.4, 0.07, 'data-fade-out="0.6"'),
   ("ho1", "horn", 0.3, 4.0, 0.08, 'data-fade-out="0.8"'), ("be1", "bell", T["eisberg"] - 0.1, 2.6, 0.13, 'data-fade-out="0.5"'),
   ("gr1", "groan", T["schramm"] - 0.05, 3.0, 0.13, 'data-fade-out="0.5"'), ("ru1", "rumble", T["schramm"], 3.6, 0.11, 'data-fade-out="0.8"'), ("ib1", "icebreak", T["schramm"] + 0.3, 2.5, 0.1, ""),
   ("ch1", "chunk", TC + 0.6, 1.5, 0.1, ""), ("uw1", "underwater", T["reisst"], T["lachen"] - T["reisst"], 0.1, 'data-fade-out="0.2"'), ("ch2", "chunk", T["lachen"] + 0.4, 1.5, 0.08, ""),
@@ -23,9 +24,7 @@ SFX = loop("oc", "ocean", 0, T["wasser"], 0.06) + loop("wi", "wind", 0, T["dawn"
   ("pd1", "pad", T["band"] - 0.1, T["bricht"] - T["band"] + 0.6, 0.07, 'data-fade-in="0.4" data-fade-out="0.5"'),
   ("pw1", "powerdown", TB - 0.6, 2.5, 0.11, ""), ("de1", "debris", TB - 0.1, 4.0, 0.13, 'data-fade-out="0.8"'), ("ru2", "rumble", TB, 4.0, 0.12, 'data-fade-out="1"'), ("sc1", "screams", TB + 0.4, 3.0, 0.05, 'data-fade-out="1"'),
   ("wo1", "whoosh", JT0, 1.2, 0.1, ""), ("sp1", "splash", T["wasser"] - 0.05, 2.2, 0.14, 'data-fade-out="0.5"'),
-  ("uw2", "underwater", T["wasser"] + 0.05, 37.55 - T["wasser"], 0.12, 'data-fade-out="0.15"'), ("ga1", "gasp", 37.55, 3.0, 0.11, 'data-fade-out="0.5"'),
-  ("sh1", "shiver", 39.05, T["boot"] - 39.05, 0.1, 'data-fade-out="0.3"'), ("sw1", "swim", T["boot"], T["kipp"] - T["boot"], 0.08, 'data-fade-out="0.3"'),
-  ("da1", "dawn", T["dawn"] - 0.1, E - T["dawn"] + 0.1, 0.08, 'data-fade-in="0.8" data-fade-out="1.5"'), ("sw2", "swell", T["tote"], 6.0, 0.07, 'data-fade-in="0.6" data-fade-out="1"'),
+  ("uw2", "underwater", T["wasser"] + 0.05, 37.4 - T["wasser"], 0.12, 'data-fade-out="0.15"'), ("ga1", "gasp", 37.4, 3.0, 0.11, 'data-fade-out="0.5"'), ("sw2", "swell", T["tote"], 6.0, 0.06, 'data-fade-in="0.6" data-fade-out="1"'),
   ("pg1", "ping", T["frage"] + 1.8, 1.0, 0.09, "")]
 SFX = [x for x in SFX if os.path.exists(f"assets/sfx/{x[1]}.mp3")]
 comp = lambda i, src, s, d, tr, z, kind="graphics": f'      <div id="{i}" data-composition-id="{i}" data-composition-src="compositions/{src}.html" data-start="{s:.2f}" data-duration="{d:.2f}" data-track-index="{tr}" data-track-kind="{kind}" data-width="1080" data-height="1920" style="z-index:{z}"></div>'

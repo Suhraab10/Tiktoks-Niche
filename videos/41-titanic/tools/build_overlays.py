@@ -5,8 +5,8 @@ S = json.load(open("skript.json"))
 NAMES = {"W": "AUSGUCK", "O": "OFFIZIER"}
 for k, ws in enumerate(SEG):
     disp = S[k]["text"].split(); SEG[k] = [(disp[j], a, b) for (_, a, b, j) in ws]
-ROT = ("titanic", "eiskalt", "eisberg", "spät", "rumpf", "sinkt", "hälfte", "frauen", "kinder", "platz", "schräger", "band", "springst", "minus", "messer", "umgekippt", "carpathia", "700", "1.500")
-EMOJI = {"spiegelglatt": "🌊", "eisberg": "🧊", "rumpf": "💥", "rettungsboote": "🛟", "band": "🎻", "minus": "🥶", "carpathia": "🚢", "1.500": "🕯️"}
+ROT = ("titanic", "eiskalt", "eisberg", "spät", "rumpf", "sinkt", "hälfte", "frauen", "kinder", "platz", "schräger", "band", "springst", "minus", "messer", "hilfe", "umdrehen", "still", "1.500", "einer")
+EMOJI = {"spiegelglatt": "🌊", "eisberg": "🧊", "rumpf": "💥", "rettungsboote": "🛟", "band": "🎻", "minus": "🥶", "hilfe": "🆘", "hände": "🫳", "1.500": "🕯️"}
 used, items = set(), []
 for k in range(1, len(SEG)):  # Hook-Sätze (0 und letzter) übernimmt die Hook-Animation
     ws = SEG[k]; who = S[k]["who"]; cur = []

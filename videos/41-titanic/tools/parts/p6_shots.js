@@ -28,12 +28,8 @@ function lightsAt(t) { const k = lightK(t); for (const m of LITM) m.emissiveInte
 const JT0 = T.spring + 0.35; shipAt(JT0);
 const JUMP0 = A.localToWorld(V(11.75, BD + 1.62, 50)); const W0 = V(JUMP0.x + 6, 0, JUMP0.z + 1);
 for (const R of ROCKETS) { shipAt(R.t0); R.base = F.localToWorld(V(12, BD + 3, -58)); }
-const B0 = W0.clone().add(V(40, 0, 14)); const CB_YAW = 0.35;
-CB.position.copy(B0); CB.rotation.y = CB_YAW; CB.updateMatrixWorld(true);
-const BS = CB.localToWorld(V(-1.9, 0, -0.4));
-const CARP0 = B0.clone().add(V(430, 0, -300));
-function cbAt(t) { const h = waveH(B0.x, B0.z, t); CB.position.set(B0.x, h + 0.05, B0.z); CB.rotation.set(Math.sin(t * 0.9) * 0.02, CB_YAW, Math.sin(t * 0.7) * 0.03); CB.updateMatrixWorld(true); }
-const PK = [[T.wasser, W0.x, W0.z], [37.45, W0.x + 22, W0.z + 7], [T.messer + 0.6, W0.x + 26, W0.z + 8.5], [T.boot + 0.1, BS.x - 1.4, BS.z - 0.3], [T.boot + 0.9, BS.x, BS.z]];
+const PP = W0.clone().add(V(26, 0, 8.5)); const CC = PP;
+const PK = [[T.wasser, W0.x, W0.z], [37.45, W0.x + 22, W0.z + 7], [T.messer + 0.6, PP.x, PP.z]];
 function PXZ(t) { let x = PK[0][1], z = PK[0][2]; for (let i = 0; i < PK.length - 1; i++) if (t >= PK[i][0]) { const u = smooth(PK[i][0], PK[i + 1][0], t); x = lerp(PK[i][1], PK[i + 1][1], u); z = lerp(PK[i][2], PK[i + 1][2], u); } return [x + Math.sin(t * 0.7) * 0.12, z + Math.cos(t * 0.53) * 0.1]; }
 const talking = (who, t) => TALK.some((q) => q.who === who && t >= q.s && t <= q.e + 0.05);
 const headW = (c) => { c.neck.updateMatrixWorld(true); return c.neck.localToWorld(V(0, 0.44, 0)); };
@@ -45,7 +41,7 @@ const HANDICE = new THREE.Mesh(new THREE.IcosahedronGeometry(0.32, 0), iceM); HA
 const RAIL_P = V(11.55, BD, -34);
 function playerAt(t) {
   const vest = t > T.sinkt - 0.05; const c = vest ? PLV : PL; PL.root.visible = !vest; PLV.root.visible = vest;
-  resetPose(c); c.expr = "neutral"; c.talk = 0; HANDICE.visible = false;
+  resetPose(c); c.expr = "neutral"; c.talk = 0; c.closed = 0; HANDICE.visible = false;
   if (t < T.lachen) { deckPose(c, F, RAIL_P, Math.PI / 2); c.arms.forEach((a, i) => a.rotation.set(-1.0, 0, (i ? 1 : -1) * 0.12)); c.neck.rotation.x = 0.12;
     c.expr = t < T.kalt ? "smile" : t < T.eisberg ? "squint" : "shock"; if (t > T.kalt && t < T.eisberg) c.root.position.x += Math.sin(t * 50) * 0.008; if (t > T.eisberg) c.neck.rotation.y = 0.9; }
   else if (t < T.sinkt) { deckPose(c, F, V(3.2, 12, -97.5), -Math.PI / 2); c.expr = "laugh"; c.arms[1].rotation.set(-1.4, 0, -0.1); HANDICE.visible = true; c.arms[0].rotation.set(-0.4, 0, -0.3); }
@@ -55,19 +51,19 @@ function playerAt(t) {
     if (t > T.band) { p = V(9.6, BD, -23.5); yaw = -Math.PI / 2 - 0.3; c.expr = "neutral"; }
     deckPose(c, F, p, yaw); }
   else if (t < T.wasser) { deckPose(c, A, V(11.6, BD, 50), Math.PI / 2); c.arms.forEach((a) => a.rotation.set(-1.0, 0, 0)); c.expr = "fear"; }
-  else if (t < T.boot + 0.9) { const [x, z] = PXZ(t); const h = waveH(x, z, t); let y = h - 1.38; if (t < T.wasser + 1.3) y = lerp(-2.8, h - 1.38, smooth(T.wasser, T.wasser + 1.3, t));
-    c.root.position.set(x, y, z); c.root.rotation.set(-0.12, Math.atan2(BS.x - x, BS.z - z), 0); const w = t * 5.5; c.arms.forEach((a, i) => { const s = i ? -1 : 1; a.rotation.set(-0.9 + Math.sin(w + i) * 0.35, 0, s * (1.15 + Math.sin(w + i * 1.3) * 0.35)); });
-    c.legs.forEach((l, i) => (l.rotation.x = Math.sin(t * 8 + i * Math.PI) * 0.5)); c.expr = "shock"; c.talk = 0.15 + Math.abs(Math.sin(t * 7)) * 0.2; c.root.position.x += Math.sin(t * 45) * 0.01; }
-  else if (t < T.dawn) { // liegt bäuchlings auf dem Kiel
-    c.root.position.copy(CB.localToWorld(V(-0.15, 0.95, -0.6))); c.root.rotation.order = "YXZ"; c.root.rotation.set(1.45, CB_YAW + Math.PI, 0); c.arms.forEach((a, i) => a.rotation.set(-2.4, 0, (i ? -1 : 1) * 0.3)); c.neck.rotation.x = -0.6; c.expr = "fear"; c.root.position.y += Math.sin(t * 40) * 0.006; }
-  else { // sitzt auf dem Kiel, Morgengrauen
-    c.root.position.copy(CB.localToWorld(V(0.15, 0.7 - 1.0 * c.sc + 0.12, -0.8))); c.root.rotation.order = "YXZ"; const toC = Math.atan2(CARP0.x - B0.x, CARP0.z - B0.z); c.root.rotation.set(0, toC + 0.5, 0);
-    c.legs.forEach((l, i) => l.rotation.set(-1.45, 0, (i ? -1 : 1) * 0.12)); c.arms.forEach((a, i) => a.rotation.set(-0.9, 0, (i ? 1 : -1) * 0.35)); c.expr = t > T.tote ? "neutral" : "smile"; c.root.position.x += Math.sin(t * 38) * 0.004; }
+  else { const [x, z] = PXZ(t); const h = waveH(x, z, t); let y = h - 1.38; if (t < T.wasser + 1.3) y = lerp(-2.8, h - 1.38, smooth(T.wasser, T.wasser + 1.3, t));
+    const k = 1 - smooth(T.haende, T.still, t); // Kraft lässt nach
+    c.root.position.set(x, y, z); c.root.rotation.order = "YXZ"; c.root.rotation.set(-0.12 - 0.75 * smooth(T.still + 0.8, T.einer, t), 0.6 + Math.sin(t * 0.2) * 0.05, 0); const w = t * 5.5;
+    c.arms.forEach((a, i) => { const s = i ? -1 : 1; a.rotation.set(lerp(-0.4, -0.9 + Math.sin(w + i) * 0.35, k), 0, s * lerp(1.0, 1.15 + Math.sin(w + i * 1.3) * 0.35, k)); });
+    c.legs.forEach((l, i) => (l.rotation.x = Math.sin(t * 8 + i * Math.PI) * 0.5 * k)); c.expr = t < T.haende ? "shock" : "fear"; c.talk = k * (0.15 + Math.abs(Math.sin(t * 7)) * 0.2);
+    if (t > T.hilfe && t < T.umdreh) { c.expr = "shock"; c.talk = 0.5 + Math.abs(Math.sin(t * 9)) * 0.5; c.arms[1].rotation.set(-2.7 + Math.sin(t * 8) * 0.2, 0, -0.2); }
+    c.root.position.x += Math.sin(t * 45) * 0.012 * smooth(T.messer, T.haende, t) * k; // Zittern
+    c.closed = smooth(T.still + 0.4, T.tote - 0.1, t); if (c.closed > 0.5) { c.expr = "neutral"; c.talk = 0; } c.neck.rotation.x = -0.45 * smooth(T.tote, T.einer, t); c.neck.rotation.z = 0.2 * c.closed; c.root.position.y += 0.45 * smooth(T.still + 0.8, T.einer, t); }
   faceUpdate(c, t); return c; }
 // POV-Arme (marineblaue Mantelärmel)
 const POVA = new THREE.Group(); SEA.add(POVA);
 const povArm = [-1, 1].map((s) => { const sh = new THREE.Group(); sh.position.set(s * 0.21, -0.27, 0.02); POVA.add(sh); const sl = box(0.13, 0.13, 0.6, M("#22304e", { roughness: 0.8 }), 0.03); sl.position.z = -0.3; sh.add(sl);
-  const cuff = box(0.135, 0.135, 0.05, M("#1a2440"), 0.02); cuff.position.z = -0.58; sh.add(cuff); const hd = box(0.11, 0.055, 0.15, M("#efc2a0", { roughness: 0.6 }), 0.02); hd.position.z = -0.68; sh.add(hd); return { sh, hd, s }; });
+  const cuff = box(0.135, 0.135, 0.05, M("#1a2440"), 0.02); cuff.position.z = -0.58; sh.add(cuff); const hd = box(0.11, 0.055, 0.15, PSKIN, 0.02); hd.position.z = -0.68; sh.add(hd); return { sh, hd, s }; });
 const POVICE = new THREE.Mesh(new THREE.IcosahedronGeometry(0.11, 0), iceM); POVICE.position.set(0, 0.05, -0.76); povArm[1].sh.add(POVICE);
 function povArms(mode, t) { POVA.visible = !!mode; POVICE.visible = mode === "ice"; if (!mode) return; POVA.position.copy(camera.position); POVA.quaternion.copy(camera.quaternion); POVA.updateMatrixWorld(true);
   for (const { sh, s } of povArm) { sh.rotation.set(0, 0, 0); sh.position.set(s * 0.21, -0.27, 0.02);
@@ -77,6 +73,7 @@ function povArms(mode, t) { POVA.visible = !!mode; POVICE.visible = mode === "ic
     if (mode === "ice") { if (s > 0) sh.rotation.set(0.02 + Math.sin(t * 2) * 0.03, 0.22, 0); else sh.rotation.set(-0.5, 0.2, 0); }
     if (mode === "reach") { if (s > 0) sh.rotation.set(-0.12 + Math.sin(t * 9) * 0.03, 0.14 + Math.sin(t * 7) * 0.04, 0); else sh.rotation.set(-0.45, 0.25, 0); }
     if (mode === "fall") sh.rotation.set(0.8 + Math.sin(t * 13 + s) * 0.45, -s * (0.5 + Math.sin(t * 11 + s) * 0.2), 0);
+    if (mode === "pale") { sh.rotation.set(0.24 + Math.sin(t * 1.1 + s) * 0.03, s * 0.12, 0); sh.position.y += 0.03; sh.position.x += Math.sin(t * 47 + s) * 0.004; sh.position.y += Math.sin(t * 53 + s * 2) * 0.004; }
     if (mode === "climb") { const ph = t * 4 + (s > 0 ? 1.6 : 0); sh.rotation.set(-0.02 + Math.sin(ph) * 0.2, s * 0.14, 0); sh.position.z -= Math.max(0, Math.sin(ph)) * 0.06; } } }
 // =====================================================================
 // Nebenfiguren
@@ -100,19 +97,18 @@ function crowdAt(t) { const vis = t > T.sinkt - 0.05 && t < T.bricht + 0.5; for 
     if (t > T.schraeg) { yaw = Math.PI / 2; c.arms.forEach((a) => a.rotation.set(-1.1, 0, 0)); x = Math.max(x, 11.4 - (w.i % 3) * 0.2); c.root.rotation.z = 0; }
     c.root.position.set(x, BD, z); c.root.rotation.y = yaw; faceUpdate(c, t); } }
 function sternAt(t) { for (const w of STERNP) { const c = w.c; resetPose(c); c.root.position.set(w.x, 15.5, w.z); c.root.rotation.y = Math.PI; c.expr = "fear"; c.arms.forEach((a) => a.rotation.set(-2.6 + Math.sin(t * 3 + w.i) * 0.2, 0, 0)); faceUpdate(c, t); } }
-function survAt(t) { const vis = t > T.wasser; SURV.forEach((c, i) => { c.root.visible = vis; if (!vis) return; resetPose(c); c.root.rotation.order = "YXZ"; const pos = [V(0.1, 0.72, 2.7), V(-0.1, 0.72, 1.2), V(0.15, 0.72, -2.6)][i];
-    c.root.position.copy(CB.localToWorld(pos)); c.root.rotation.set(0, CB_YAW + [0.4, 1.4, -2.5][i], 0); c.expr = t > T.dawn ? "neutral" : "fear";
-    if (i === 1) { c.root.position.y -= 1.0 * c.sc - 0.1; c.legs.forEach((l, k) => l.rotation.set(-1.45, 0, (k ? -1 : 1) * 0.15)); c.arms.forEach((a, k) => a.rotation.set(-0.8, 0, (k ? 1 : -1) * 0.4)); }
-    if (i === 0) { c.arms.forEach((a, k) => a.rotation.set(-0.3, 0, (k ? 1 : -1) * 0.5)); if (t > T.dawn + 0.5) c.arms[1].rotation.set(-2.9, 0, -0.3 + Math.sin(t * 8) * 0.3); }
-    if (i === 2) { c.root.position.y -= 0.45 * c.sc; c.legs.forEach((l) => l.rotation.set(-0.7, 0, 0)); c.arms.forEach((a) => a.rotation.set(-0.9, 0, 0)); }
-    c.root.position.x += Math.sin(t * 35 + i) * 0.004; faceUpdate(c, t); }); }
+function floatAt(t) { const vis = t > T.wasser - 0.2; const k = 1 - smooth(T.schreie, T.still, t); for (const q of FLOAT) { const c = q.c; c.root.visible = vis; if (!vis) continue; resetPose(c); c.root.rotation.order = "YXZ";
+    const x = CC.x + Math.cos(q.a) * q.d, z = CC.z + Math.sin(q.a) * q.d; const h = waveH(x, z, t); const dead = q.i % 3 === 0 ? 1 : 1 - k;
+    c.root.position.set(x + Math.sin(t * 0.3 + q.s) * 0.2, h - lerp(1.3 * c.sc / 0.62, 0.42, dead), z); c.root.rotation.set(-0.1 - 1.3 * dead, q.yaw + t * 0.01, Math.sin(t * 0.5 + q.s) * 0.06);
+    const w = t * 5 + q.s; c.arms.forEach((a, i) => { const s = i ? -1 : 1; a.rotation.set(lerp(-0.3, -1.6 + Math.sin(w + i) * 0.4, 1 - dead), 0, s * lerp(1.1, 1.3, 1 - dead)); });
+    c.closed = dead; c.expr = dead > 0.5 ? "neutral" : "fear"; c.talk = (1 - dead) * Math.abs(Math.sin(t * 8 + q.s)) * 0.4; c.neck.rotation.x = -0.4 * dead; c.neck.rotation.z = (q.i % 2 ? 0.25 : -0.25) * dead; faceUpdate(c, t); } }
 // Boote, Eis, Leck, Raketen, Trümmer
 function boatsAt(t) { for (const q of BOATS) { let vis = true; if (t > T.sinkt - 0.05) vis = q === LB || (q.s > 0 && q.z === -51 && t < T.platz) || (q.s < 0 && q.z === -41); q.b.visible = vis; q.b.position.y = q.y0; }
   const low = 10.5 * ease.io(smooth(T.platz + 0.3, T.platz + 2.3, t)); LB.b.position.y = LB.y0 - low; LB.b.position.x = lerp(12.35, 15.6, smooth(T.platz - 0.7, T.platz + 0.35, t)); LB.b.visible = t < T.band; LB.b.occ.forEach((p, i) => { p.visible = t > T.frauen - 0.3 + i * 0.12; p.rotation.x = t > T.platz ? -0.35 : 0; });
   for (const { r, dz } of ROPE) { r.visible = LB.b.visible; const a = V(12.75, BD + 2.85, LB.z + dz), b = V(LB.b.position.x, LB.b.position.y + 0.5, LB.z + dz); r.position.copy(a).add(b).multiplyScalar(0.5); r.scale.y = Math.max(0.01, a.distanceTo(b)); r.rotation.z = Math.atan2(b.x - a.x, a.y - b.y); }
   const rr = smooth(T.sinkt - 0.1, T.bricht + 3, t); ROWB[0].visible = ROWB[1].visible = t > T.sinkt - 0.05;
-  if (t < T.dawn - 0.1) { ROWB[0].position.set(lerp(36, 95, rr), waveH(36, -40, t) + 0.05, lerp(-60, -10, rr)); ROWB[0].rotation.y = 0.9; ROWB[1].position.set(lerp(-34, -90, rr), 0.05, lerp(-30, 10, rr)); ROWB[1].rotation.y = -0.7; }
-  else { const u = smooth(T.dawn, DURATION, t); const d = CARP0.clone().sub(B0).normalize(); const p = B0.clone().add(V(-d.z * 30, 0, d.x * 30)).add(d.clone().multiplyScalar(lerp(60, 85, u))); ROWB[0].position.set(p.x, waveH(p.x, p.z, t) + 0.05, p.z); ROWB[0].rotation.y = Math.atan2(d.x, d.z); ROWB[1].visible = false; }
+  if (t < T.wasser) { ROWB[0].position.set(lerp(36, 95, rr), waveH(36, -40, t) + 0.05, lerp(-60, -10, rr)); ROWB[0].rotation.y = 0.9; ROWB[1].position.set(lerp(-34, -90, rr), 0.05, lerp(-30, 10, rr)); ROWB[1].rotation.y = -0.7; }
+  else ROWB.forEach((b, i) => { const a = [0.35, -0.55][i], dd = [lerp(26, 62, smooth(T.hilfe - 2, T.ende, t)), lerp(48, 90, smooth(T.wasser, T.ende, t))][i]; const x = PP.x + Math.cos(a) * dd, z = PP.z + Math.sin(a) * dd; b.position.set(x, waveH(x, z, t) + 0.05, z); b.rotation.set(0, Math.atan2(Math.cos(a), Math.sin(a)), Math.sin(t * 0.9 + i) * 0.03); });
   ROWB.forEach((b) => b.occ.forEach((p) => (p.visible = true))); }
 function iceAt(t) { for (const q of ICE) { const t0 = TC + 0.2 + q.d * 0.7; q.m.visible = t > t0; if (!q.m.visible) continue; const u = clamp((t - t0) / 0.55); q.m.position.y = q.y0 + 9 * (1 - u) * (1 - u); }
   drops.visible = t > TC && t < TC + 4 && t < T.lachen; if (drops.visible) { const r = mulberry32(17); for (let i = 0; i < DROP_N; i++) { const ts = TC + i * 0.09, dt = t - ts; const x = BERG.position.x - 9 + r() * 3, z = BERG.position.z + (r() - 0.5) * 16, y0 = 6 + r() * 12; const y = y0 - 4.9 * dt * dt; const s = 0.25 + r() * 0.5;
@@ -124,11 +120,10 @@ function rocketsAt(t) { rocketL.intensity = 0; for (const R of ROCKETS) { const 
     if (dt >= 1.1) { const b = dt - 1.1; const c = V(base.x + 3.3, base.y + 62, base.z); const r = mulberry32(R.seed); const fade = 1 - smooth(0.6, 2.5, b);
       R.stars.forEach((s) => { const a = r() * 6.283, el = (r() - 0.3) * 1.6, sp = 10 + r() * 8; const k = 1 - Math.exp(-b * 2.6); s.position.set(c.x + Math.cos(a) * Math.cos(el) * sp * k, c.y + Math.sin(el) * sp * k - 2.5 * b * b, c.z + Math.sin(a) * Math.cos(el) * sp * k); s.material.opacity = 0.95 * fade; s.scale.setScalar(3.2 * (0.6 + fade * 0.4)); });
       rocketL.position.copy(c); rocketL.intensity = Math.max(rocketL.intensity, 260 * fade * (b < 0.15 ? b / 0.15 : 1)); } } }
-const CC = W0.clone().lerp(B0, 0.55);
+
 function debrisAt(t) { const vis = t > T.wasser - 0.2; for (const q of DEBRIS) { q.m.visible = vis; if (!vis) continue; const x = CC.x + Math.cos(q.a) * q.d, z = CC.z + Math.sin(q.a) * q.d; const h = waveH(x, z, t);
-    if (Math.hypot(x - B0.x, z - B0.z) < 5.5) { q.m.visible = false; continue; } q.m.position.set(x + Math.sin(t * 0.3 + q.s) * 0.3, h + (q.chair ? -0.25 : 0.02), z); q.m.rotation.set(Math.sin(t * 0.8 + q.s) * 0.08 + (q.chair ? 1.2 : 0), q.ry + t * 0.02, Math.cos(t * 0.6 + q.s) * 0.08); }
+    if (Math.hypot(x - PP.x, z - PP.z) < 2.6) { q.m.visible = false; continue; } q.m.position.set(x + Math.sin(t * 0.3 + q.s) * 0.3, h + (q.chair ? -0.25 : 0.02), z); q.m.rotation.set(Math.sin(t * 0.8 + q.s) * 0.08 + (q.chair ? 1.2 : 0), q.ry + t * 0.02, Math.cos(t * 0.6 + q.s) * 0.08); }
   VIOLIN.visible = vis; const vx = CC.x + 1.2, vz = CC.z + 0.6; VIOLIN.position.set(vx, waveH(vx, vz, t) + 0.04, vz); VIOLIN.rotation.set(Math.sin(t) * 0.05, 0.8 + t * 0.03, 0); }
-function carpAt(t) { CARP.visible = t > T.dawn - 0.1; const d = B0.clone().sub(CARP0); const u = smooth(T.dawn, DURATION, t); CARP.position.copy(CARP0).add(d.clone().normalize().multiplyScalar(40 * u)); CARP.position.y = 0; CARP.rotation.y = Math.atan2(-d.x, -d.z); }
 // =====================================================================
 // Kamera-Helfer
 // =====================================================================
@@ -146,7 +141,7 @@ const EYE = BD + 1.62;
 // Shots
 // =====================================================================
 const S = []; const shot = (s, e, f) => S.push({ s, e, f });
-const ST0 = { gash: false, pov: false, arms: null, uw: null, dark: 0, vig: 0.5, sat: 1, warm: 0, breath: 0, fill: 0, fog: null };
+const ST0 = { gash: false, pov: false, arms: null, uw: null, dark: 0, vig: 0.5, sat: 1, warm: 0, breath: 0, fill: 0, fog: null, lit: false, star: 1 };
 const st = { ...ST0 };
 // 1) Luftaufnahme: die leuchtende Titanic auf dem schwarzen, spiegelglatten Meer – Sturzflug zur Reling
 shot(0, T.deck, (lt, t, d) => splineLocal(F, lt, d, [V(150, 95, -300), V(72, 50, -150), V(27, 25, -54), V(15.6, 22.2, -37.5)], [V(0, 14, -60), V(4, 18, -50), V(10, 20.5, -38), V(11.6, 21.1, -34)], ease.io, 54, 46, true));
@@ -193,24 +188,28 @@ shot(T.spring, T.wasser, (lt, t, d) => { if (t < JT0) { povLocal(A, V(11.75, EYE
   const u = clamp((t - JT0) / (T.wasser - JT0)); const p = V(lerp(JUMP0.x, W0.x, ease.out(u)), lerp(JUMP0.y, 0.25, ease.in(u)), lerp(JUMP0.z, W0.z, u)); const pitch = lerp(-0.55, -1.25, u);
   camera.position.copy(p); camera.up.set(0, 1, 0); camera.lookAt(p.clone().add(V(Math.cos(pitch), Math.sin(pitch), 0.1))); camera.rotateZ(Math.sin(u * 3) * 0.25); camera.fov = 70; camera.updateProjectionMatrix(); st.pov = true; st.arms = "fall"; });
 // 22) Unter Wasser: minus zwei Grad
-shot(T.wasser, 37.55, (lt, t, d) => { const u = lt / d; camera.position.set(W0.x, lerp(-2.6, -0.8, u), W0.z); camera.up.set(0, 1, 0); camera.lookAt(W0.x + 1.2 + Math.sin(t * 3) * 0.4, 1.5, W0.z + 0.6); camera.fov = 72; camera.updateProjectionMatrix(); camera.rotateZ(Math.sin(t * 4) * 0.2); st.pov = true; st.uw = true; st.arms = "tread"; st.fill = 0.6; });
+shot(T.wasser, 37.4, (lt, t, d) => { const u = lt / d; camera.position.set(W0.x, lerp(-2.6, -0.8, u), W0.z); camera.up.set(0, 1, 0); camera.lookAt(W0.x + 1.2 + Math.sin(t * 3) * 0.4, 1.5, W0.z + 0.6); camera.fov = 72; camera.updateProjectionMatrix(); camera.rotateZ(Math.sin(t * 4) * 0.2); st.pov = true; st.uw = true; st.arms = "tread"; st.fill = 0.6; });
 // 23) Ego: das Heck steht senkrecht in der Nacht
-shot(37.55, 39.05, (lt, t, d) => { const [x, z] = PXZ(t); const h = waveH(x, z, t); camera.position.set(x, h + 0.32 + Math.sin(t * 2.2) * 0.05, z); A.updateMatrixWorld(true); const tg = A.localToWorld(V(0, 10, 100)); const yaw = Math.atan2(tg.x - x, tg.z - z);
+shot(37.4, T.messer + 0.1, (lt, t, d) => { const [x, z] = PXZ(t); const h = waveH(x, z, t); camera.position.set(x, h + 0.32 + Math.sin(t * 2.2) * 0.05, z); A.updateMatrixWorld(true); const tg = A.localToWorld(V(0, 10, 100)); const yaw = Math.atan2(tg.x - x, tg.z - z);
   camera.up.set(0, 1, 0); camera.lookAt(x + Math.sin(yaw), camera.position.y + 0.62, z + Math.cos(yaw)); camera.fov = 70; camera.updateProjectionMatrix(); camera.rotateZ(Math.sin(t * 2.6) * 0.05); st.pov = true; st.arms = "tread"; st.breath = 1; hand(t, 0.02); });
 // 24) Nah: es sticht wie tausend Messer
-shot(39.05, T.boot, (lt, t, d) => { st.fill = 2.4; { const h = headW(PLV); const yaw = PLV.root.rotation.y; const fw = V(Math.sin(yaw), 0, Math.cos(yaw)), sd = V(fw.z, 0, -fw.x); const c = h.clone().add(fw.multiplyScalar(lerp(1.7, 1.3, lt / d))).add(sd.multiplyScalar(0.55)); c.y = Math.max(waveH(c.x, c.z, t) + 0.25, h.y + 0.1); look(c, h.clone().add(V(0, 0.02, 0)), 44); shakeCam(t, 0.006); st.breath = 1; }; });
-// 25) Ego: mit letzter Kraft aufs umgekippte Rettungsboot
-shot(T.boot, T.kipp, (lt, t, d) => { const u = ease.io(clamp(lt / d)); const lp = V(lerp(-3.2, -1.6, u), lerp(0.3, 1.25, u), -0.5); const lt2 = V(0.4, 0.5, 3.8); camera.position.copy(CB.localToWorld(lp)); camera.up.set(0, 1, 0); camera.lookAt(CB.localToWorld(lt2)); camera.fov = 64; camera.updateProjectionMatrix(); camera.rotateZ(Math.sin(t * 3) * 0.06); st.pov = true; st.arms = "climb"; st.breath = 0.7; hand(t, 0.02); });
-// 26) Von oben: allein auf dem Kiel, ringsum Trümmer
-shot(T.kipp, T.dawn, (lt, t, d) => { const u = ease.sine(clamp(lt / d)); const a = 0.5 + u * 0.35; camera.position.copy(B0).add(V(1.5, lerp(11, 24, u), 2)); camera.up.set(Math.sin(a), 0, Math.cos(a)); camera.lookAt(B0.x + 0.3, 0, B0.z + 0.3); camera.fov = 52; camera.updateProjectionMatrix(); st.vig = 0.75; });
-// 27) Morgengrauen: die Carpathia kommt
-shot(T.dawn, T.ueber, (lt, t, d) => { const dC = CARP0.clone().sub(B0).normalize(); const sd = V(-dC.z, 0, dC.x); const c = B0.clone().add(dC.clone().multiplyScalar(-lerp(15, 13, lt / d))).add(sd.multiplyScalar(3.2)); c.y = 1.9 + waveH(c.x, c.z, t); look(c, B0.clone().add(dC.multiplyScalar(80)).add(V(0, 4, 0)), 42); hand(t, 0.02); st.warm = 0.12; });
-// 28) Orbit: du hast überlebt – einer von rund 700
-shot(T.ueber, T.tote, (lt, t, d) => { st.fill = 2.4; { const h = headW(PLV); const a = PLV.root.rotation.y + lerp(-0.9, -0.1, ease.sine(clamp(lt / d))); const c = h.clone().add(V(Math.sin(a) * 3.0, 0.5, Math.cos(a) * 3.0)); look(c, h.clone().add(V(0, -0.2, 0)), 44); st.warm = 0.12; }; });
-// 29) Von oben: Trümmer, leere Schwimmwesten, eine Geige
-shot(T.tote, T.frage, (lt, t, d) => { const u = lt / d; const p = V(CC.x - 2 + u * 2.5, lerp(11, 14, u), CC.z + 1.5); camera.position.copy(p); camera.up.set(0, 0, -1); camera.lookAt(p.x + 0.2, 0, p.z - 0.4); camera.fov = 50; camera.updateProjectionMatrix(); st.sat = 0.55; st.vig = 0.75; });
-// 30) Nah: du schaust in die Kamera – hättest du einen Platz bekommen?
-shot(T.frage, DURATION + 1, (lt, t, d) => { st.fill = 2.4; { const h = headW(PLV); const yaw = PLV.root.rotation.y; const fw = V(Math.sin(yaw), 0, Math.cos(yaw)); const c = h.clone().add(fw.multiplyScalar(lerp(3.7, 3.0, ease.sine(clamp(lt / 3.6))))).add(V(0, 0.1, 0)); look(c, h.clone().add(V(0, -0.1, 0)), 42); st.warm = 0.1; st.vig = 0.7; }; });
+shot(T.messer + 0.1, T.hilfe, (lt, t, d) => { st.fill = 2.4; const h = headW(PLV); const yaw = PLV.root.rotation.y; const fw = V(Math.sin(yaw), 0, Math.cos(yaw)), sd = V(fw.z, 0, -fw.x); const c = h.clone().add(fw.multiplyScalar(lerp(1.7, 1.3, lt / d))).add(sd.multiplyScalar(0.55)); c.y = Math.max(waveH(c.x, c.z, t) + 0.25, h.y + 0.1); look(c, h.clone().add(V(0, 0.02, 0)), 44); shakeCam(t, 0.006); st.breath = 1; });
+// 25) Froschperspektive knapp über dem Wasser: du schreist um Hilfe
+shot(T.hilfe, T.umdreh, (lt, t, d) => { st.fill = 2.4; const h = headW(PLV); const yaw = PLV.root.rotation.y; const fw = V(Math.sin(yaw), 0, Math.cos(yaw)), sd = V(fw.z, 0, -fw.x); const c = h.clone().add(fw.multiplyScalar(lerp(2.3, 1.9, lt / d))).add(sd.multiplyScalar(-0.8)); c.y = waveH(c.x, c.z, t) + 0.18; look(c, h.clone().add(V(0, 0.15, 0)), 46); shakeCam(t, 0.008); st.breath = 1; });
+// 26) Ego: die Laternen der Rettungsboote entfernen sich
+shot(T.umdreh, T.haende, (lt, t, d) => { const [x, z] = PXZ(t); const h = waveH(x, z, t); camera.position.set(x, h + 0.3 + Math.sin(t * 2) * 0.04, z); const b = ROWB[0].position; camera.up.set(0, 1, 0); camera.lookAt(b.x, b.y + 1.0, b.z); camera.fov = lerp(60, 48, ease.sine(clamp(lt / d))); camera.updateProjectionMatrix(); camera.rotateZ(Math.sin(t * 2.4) * 0.04); st.pov = true; st.arms = "reach"; st.breath = 0.8; hand(t, 0.015); });
+// 27) Ego: deine Hände – weiß, zitternd, gefühllos
+shot(T.haende, T.schreie, (lt, t, d) => { const [x, z] = PXZ(t); const h = waveH(x, z, t); camera.position.set(x, h + 0.62, z); camera.up.set(0, 1, 0); camera.lookAt(x + Math.sin(0.6) * 1, h + 0.62 - lerp(0.5, 0.6, lt / d), z + Math.cos(0.6) * 1); camera.fov = 70; camera.updateProjectionMatrix(); st.pov = true; st.arms = "pale"; st.breath = 0.6; st.lit = true; st.fill = 1.2; st.sat = 0.6; st.vig = 0.8; hand(t, 0.006); });
+// 28) Hohe Totale: hunderte treibende Menschen, die Boote weit weg
+shot(T.schreie, T.still, (lt, t, d) => { const u = ease.sine(clamp(lt / d)); camSpline(lt, d, [PP.clone().add(V(-22, 9, -18)), PP.clone().add(V(-26, 12, -14))], [PP.clone().add(V(10, 0, 6))], ease.sine, 50, 48); st.sat = 0.7; st.vig = 0.7; });
+// 29) Nah: deine Augen fallen zu
+shot(T.still, T.tote, (lt, t, d) => { st.fill = 2.0; const h = headW(PLV); const yaw = PLV.root.rotation.y; const fw = V(Math.sin(yaw), 0, Math.cos(yaw)), sd = V(fw.z, 0, -fw.x); const c = h.clone().add(fw.multiplyScalar(lerp(2.2, 1.7, ease.sine(clamp(lt / d))))).add(V(0, lerp(0.1, 0.45, ease.sine(clamp(lt / d))), 0)); look(c, h.clone().add(V(0, -0.02, 0)), 42); st.sat = 0.6; st.vig = 0.85; });
+// 30) Vogelperspektive: Drohne steigt über das Feld der Schwimmwesten
+shot(T.tote, T.einer, (lt, t, d) => { const u = ease.sine(clamp(lt / d)); const p = V(CC.x + 2, lerp(9, 42, u), CC.z + 1); camera.position.copy(p); camera.up.set(Math.sin(0.4 + u * 0.3), 0, -Math.cos(0.4 + u * 0.3)); camera.lookAt(p.x, 0, p.z - 0.01); camera.fov = 52; camera.updateProjectionMatrix(); st.sat = 0.4; st.vig = 0.8; st.star = 0.2; });
+// 31) Von oben auf dich: einer von ihnen – Kamera zieht langsam hoch
+shot(T.einer, T.frage, (lt, t, d) => { st.star = 0.2; const h = headW(PLV); const u = ease.sine(clamp(lt / d)); const yaw = PLV.root.rotation.y; const fw = V(Math.sin(yaw), 0, Math.cos(yaw)), sd = V(fw.z, 0, -fw.x); const c = h.clone().add(fw.multiplyScalar(0.6)).add(V(0, lerp(2.2, 6.5, u), 0)); camera.position.copy(c); camera.up.copy(fw); camera.lookAt(h); camera.fov = 44; camera.updateProjectionMatrix(); st.sat = 0.45; st.vig = 0.85; });
+// 32) Leeres, stilles Meer unter den Sternen
+shot(T.frage, DURATION + 1, (lt, t, d) => { const u = ease.sine(clamp(lt / d)); const p = PP.clone().add(V(-60, 1.4 + u * 0.6, 40)); look(p, p.clone().add(V(-Math.cos(0.4), lerp(0.03, 0.28, u), Math.sin(0.4))), 56); st.sat = 0.6; st.vig = 0.7; });
 // =====================================================================
 // Rendern
 // =====================================================================
@@ -221,9 +220,10 @@ function renderAt(t) {
   const s = S.find((q) => t >= q.s && t < q.e) || S[S.length - 1]; const lt = t - s.s, d = s.e - s.s;
   Object.assign(st, ST0);
   const g = grade.uniforms; g.rgb.value = 0; g.tear.value = 0; g.time.value = t; g.flash.value = 0; g.sat.value = 1; g.warm.value = 0; g.dark.value = 0; g.heat.value = 0; g.vig.value = 0.5;
-  seaU.uT.value = t; shipAt(t); bergAt(t); lightsAt(t); cbAt(t);
-  const pc = playerAt(t); lookoutAt(t); officerAt(t); bandAt(t); wellAt(t); crowdAt(t); sternAt(t); survAt(t); boatsAt(t); iceAt(t); rocketsAt(t); debrisAt(t); carpAt(t);
+  oceanM.envMapIntensity = t > T.wasser - 0.1 ? 0 : 0.12; seaU.uT.value = t; shipAt(t); bergAt(t); lightsAt(t);
+  const pc = playerAt(t); lookoutAt(t); officerAt(t); bandAt(t); wellAt(t); crowdAt(t); sternAt(t); floatAt(t); boatsAt(t); iceAt(t); rocketsAt(t); debrisAt(t);
   CHAIRS.forEach((q, i) => { q.c.position.z = q.z - (t > T.schraeg ? (i < 2 ? 3.5 : 1.5) * ease.in(smooth(T.schraeg, T.bricht, t)) : 0); });
+  PSKIN.color.set("#efc2a1").lerp(new THREE.Color("#a8b4c4"), 0.75 * smooth(T.haende - 0.5, T.tote, t));
   SEA.updateMatrixWorld(true);
   s.f(lt, t, d);
   SEA.updateMatrixWorld(true);
@@ -238,17 +238,17 @@ function renderAt(t) {
   breath.visible = st.breath > 0; if (breath.visible) { const fw = new THREE.Vector3(); camera.getWorldDirection(fw); const ph = (t * 0.55) % 1; const pos = st.pov ? cp.clone().add(fw.clone().multiplyScalar(0.45 + ph * 0.5)).add(V(0, -0.1 + ph * 0.12, 0)) : headW(pc).add(V(0, -0.15 + ph * 0.25, 0)).add(V(Math.sin(pc.root.rotation.y), 0, Math.cos(pc.root.rotation.y)).multiplyScalar(0.45 + ph * 0.4));
     breath.position.copy(pos); breath.scale.setScalar((st.pov ? 0.35 : 0.5) + ph * 0.6); breath.material.opacity = 0.13 * st.breath * Math.sin(ph * Math.PI); }
   // Morgengrauen
-  const dawn = smooth(T.dawn - 0.05, T.dawn + 0.5, t); skyU.dawn.value = dawn; seaU.uDawn.value = dawn; skyU.time.value = t;
-  sHemi.color.set("#4a5a86").lerp(new THREE.Color("#c8a8bc"), dawn); sHemi.groundColor.set("#04070c").lerp(new THREE.Color("#3a3040"), dawn); sHemi.intensity = lerp(0.42, 1.0, dawn); starL.intensity = 0.32 * (1 - dawn); dawnL.intensity = 1.6 * dawn;
+  const dawn = 0; skyU.dawn.value = dawn; seaU.uDawn.value = dawn; skyU.time.value = t;
+  sHemi.color.set("#4a5a86").lerp(new THREE.Color("#c8a8bc"), dawn); sHemi.groundColor.set("#04070c").lerp(new THREE.Color("#3a3040"), dawn); sHemi.intensity = lerp(0.42, 1.0, dawn); starL.intensity = 0.32 * st.star; dawnL.intensity = 1.6 * dawn;
   // Nebel/Unterwasser
   if (under) { SEA.fog.color.copy(FOG_UNDER); SEA.fog.density = st.fog ?? 0.09; skyU.fogC.value.copy(FOG_UNDER); g.sat.value = 0.75; g.vig.value = 0.8; bubbles.visible = true; const fw = new THREE.Vector3(); camera.getWorldDirection(fw); if (st.gash) gashBubbles(t); else updateBubbles(t, cp, fw); camFill.decay = 1; } else camFill.decay = 1.4; if (under) {
   } else { SEA.fog.color.copy(FOG_AIR).lerp(FOG_DAWN, dawn); SEA.fog.density = lerp(0.0011, 0.00055, dawn); skyU.fogC.value.copy(SEA.fog.color); bubbles.visible = false; }
   // Licht an der Kamera
-  camFill.position.copy(cp).add(under ? V(0, -0.6, 0.3) : V(0, 1.0, 0.3)); camFill.intensity = st.pov && !under ? 0 : st.fill * (1 - dawn * 0.6); camFill.distance = under ? 30 : 14;
+  camFill.position.copy(cp).add(under ? V(0, -0.6, 0.3) : V(0, 1.0, 0.3)); camFill.intensity = st.pov && !under && !st.lit ? 0 : st.fill * (1 - dawn * 0.6); camFill.distance = under ? 30 : 14;
   g.dark.value = st.dark; g.vig.value = Math.max(g.vig.value, st.vig); if (st.pov && !under) g.vig.value = Math.max(g.vig.value, 0.6); g.sat.value = Math.min(g.sat.value, st.sat); g.warm.value = st.warm;
   camera.near = st.pov ? 0.04 : 0.08; camera.far = 9000; camera.updateProjectionMatrix();
   seaU.uOff.value.set(Math.round(cp.x * 4) / 4, Math.round(cp.z * 4) / 4);
-  bloom.strength = 0.75; bloom.threshold = 0.78;
+  bloom.strength = 0.6; bloom.threshold = 0.82;
   rpass.scene = SEA; camera.updateMatrixWorld(true);
   composer.render();
 }

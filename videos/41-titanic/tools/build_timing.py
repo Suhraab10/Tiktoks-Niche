@@ -12,8 +12,8 @@ T = {
   "lachen": st(4) - 0.15, "sinkt": st(5) - 0.15, "boote": word(5, "Und") - 0.1, "frauen": st(6) - 0.15,
   "platz": st(7) - 0.12, "schraeg": word(7, "Das") - 0.1, "band": word(7, "Und") - 0.1,
   "bricht": st(8) - 0.12, "spring": word(8, "Du") - 0.1, "wasser": st(9) - 0.2, "messer": word(9, "Es") - 0.1,
-  "boot": st(10) - 0.12, "kipp": word(10, "auf") - 0.1, "dawn": st(11) - 0.12, "ueber": word(11, "Du") - 0.1,
-  "tote": st(12) - 0.12, "frage": word(12, "Hättest") - 0.1,
+  "hilfe": st(10) - 0.12, "umdreh": word(10, "Aber") - 0.1, "haende": st(11) - 0.12, "schreie": word(11, "Die") - 0.1,
+  "still": st(12) - 0.12, "tote": word(12, "Über") - 0.1, "einer": word(12, "Und") - 0.1, "frage": st(13) - 0.12,
 }
 T["ende"] = en(len(S) - 1) + 1.6
 T = {k: round(v, 2) for k, v in T.items()}
