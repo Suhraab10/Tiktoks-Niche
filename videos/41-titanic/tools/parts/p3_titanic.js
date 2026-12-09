@@ -260,6 +260,8 @@ function period(seed, kind, ex = {}) { const r = mulberry32(seed * 977 + 3); con
 const PLO = { seed: 41, lines: false, top: "#22304e", pants: "#3a3228", coatLen: 0.62, flatCap: "#6a4626", scarf: "#c0392b", hairStyle: "short", hair: "#6a3e1e", skin: "#efc2a1", shoe: "#1c1c20", scale: 0.62 };
 const PSKIN = M("#efc2a1", { roughness: 0.6 });
 const PL = makeBlock(PLO, SEA), PLV = makeBlock({ ...PLO, lifevest: true }, SEA);
+// Liebespaar ganz vorne am Bug (sie vorne mit ausgebreiteten Armen, er hinter ihr)
+const COUPLE = [makeBlock(period(600, "lady", { bonnet: undefined, top: "#e8dcc8", pants: "#e8dcc8", hair: "#a8642e", pearls: true, scale: 0.6 }), F), makeBlock(period(601, "rich", { topHat: undefined, coatLen: undefined, top: "#22222a", pants: "#22222a", hair: "#3a2214", scale: 0.68 }), F)];
 // Ausguck im Krähennest
 const LOOKOUT = makeBlock(period(7, "crew", { scale: 0.6, scarf: "#d8d0c0" }), F);
 // Offizier

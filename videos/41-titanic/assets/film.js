@@ -505,6 +505,8 @@ function period(seed, kind, ex = {}) { const r = mulberry32(seed * 977 + 3); con
 const PLO = { seed: 41, lines: false, top: "#22304e", pants: "#3a3228", coatLen: 0.62, flatCap: "#6a4626", scarf: "#c0392b", hairStyle: "short", hair: "#6a3e1e", skin: "#efc2a1", shoe: "#1c1c20", scale: 0.62 };
 const PSKIN = M("#efc2a1", { roughness: 0.6 });
 const PL = makeBlock(PLO, SEA), PLV = makeBlock({ ...PLO, lifevest: true }, SEA);
+// Liebespaar ganz vorne am Bug (sie vorne mit ausgebreiteten Armen, er hinter ihr)
+const COUPLE = [makeBlock(period(600, "lady", { bonnet: undefined, top: "#e8dcc8", pants: "#e8dcc8", hair: "#a8642e", pearls: true, scale: 0.6 }), F), makeBlock(period(601, "rich", { topHat: undefined, coatLen: undefined, top: "#22222a", pants: "#22222a", hair: "#3a2214", scale: 0.68 }), F)];
 // Ausguck im Krähennest
 const LOOKOUT = makeBlock(period(7, "crew", { scale: 0.6, scarf: "#d8d0c0" }), F);
 // Offizier
@@ -619,6 +621,11 @@ function povArms(mode, t) { POVA.visible = !!mode; POVICE.visible = mode === "ic
 function lookoutAt(t) { const c = LOOKOUT; resetPose(c); c.root.position.set(0.35, 37.26, FM_Z - 1.6); c.root.rotation.y = Math.PI; c.expr = "neutral"; c.root.visible = t < T.sinkt;
   if (t > T.eisberg - 0.15) { c.expr = "shock"; c.arms[1].rotation.set(-2.55 + Math.sin(t * 9) * 0.06, 0, -0.1); c.arms[0].rotation.set(-1.6, 0, 0.2); c.neck.rotation.x = -0.1; }
   c.talk = talking("W", t) ? 0.35 + Math.abs(Math.sin(t * 13)) * 0.45 : 0; BELL.rotation.z = t > T.eisberg - 0.2 && t < T.zuspaet + 1 ? Math.sin(t * 17) * 0.55 : 0; faceUpdate(c, t); }
+const CZ = -129.6, CY = dk(CZ) + 3.4;
+function coupleAt(t) { const vis = t < T.eisberg - 0.3; COUPLE.forEach((c, i) => { c.root.visible = vis; if (!vis) return; resetPose(c); c.root.position.set(-0.08, CY, CZ + i * 0.5); c.root.rotation.y = Math.PI; c.expr = "smile";
+    if (i === 0) { c.arms.forEach((a, k) => a.rotation.set(-0.1, 0, (k ? 1 : -1) * (1.45 + Math.sin(t * 1.3 + k) * 0.05))); c.neck.rotation.x = -0.12; }
+    else { c.arms.forEach((a, k) => a.rotation.set(-0.95, 0, (k ? -1 : 1) * 0.42)); c.neck.rotation.x = 0.05; c.neck.rotation.y = 0.25; c.root.position.x = 0.32; }
+    faceUpdate(c, t); }); }
 function officerAt(t) { const c = OFFICER; c.root.visible = t > T.sinkt - 0.05 && t < T.bricht + 0.4; if (!c.root.visible) return; resetPose(c); c.root.position.set(10.9, BD, -45.6); c.root.rotation.y = 0; c.expr = "fear";
   if (t > T.frauen - 0.2) { c.expr = "shock"; c.arms[1].rotation.set(0, 0, 1.45 + Math.sin(t * 6) * 0.06); c.arms[0].rotation.set(-1.6, 0, -0.7); c.neck.rotation.y = 0.15; }
   c.talk = talking("O", t) ? 0.35 + Math.abs(Math.sin(t * 12)) * 0.5 : 0; faceUpdate(c, t); }
@@ -687,8 +694,8 @@ shot(0, T.deck, (lt, t, d) => splineLocal(F, lt, d, [V(150, 95, -300), V(72, 50,
 shot(T.deck, T.glatt, (lt, t, d) => { st.fill = 2.4; { const hw2 = headW(PL); splineLocal(F, lt, d, [V(15.0, 21.95, -32.0), V(14.3, 21.75, -32.7)], [Wd(hw2.clone().add(V(0, 0.05, 0)))], ease.sine, 40, 38, true); hand(t, 0.015); }; });
 // 3) Ego: über die Reling aufs spiegelglatte Meer
 shot(T.glatt, 7.1, (lt, t, d) => { povLocal(F, V(11.6, EYE, -34), Math.PI / 2 - 0.3 + lt * 0.06, lerp(-0.45, -0.1, ease.sine(clamp(lt / d))), 62); st.arms = "rail"; st.breath = 0.5; hand(t, 0.01); });
-// 4) Ego: Blick nach oben – kein Mond, nur Sterne
-shot(7.1, T.kalt, (lt, t, d) => { povLocal(F, V(11.6, EYE, -34), Math.PI / 2 + 0.75 + lt * 0.1, lerp(0.75, 1.0, lt / d), 68); hand(t, 0.01); });
+// 4) Ganz vorne am Bug: ein Liebespaar breitet die Arme aus – über ihnen nur Sterne, kein Mond
+shot(7.1, T.kalt, (lt, t, d) => { st.fill = 2.4; const u = ease.sine(clamp(lt / d)); const a = lerp(-0.5, 0.35, u); camLocal(F, V(Math.sin(a) * 4.6, CY + lerp(1.0, 1.3, u), CZ - Math.cos(a) * 4.6), V(0, CY + 1.25, CZ + 0.3), 50, true); hand(t, 0.01); });
 // 5) Ego: eiskalt – Hände reiben, Atemwolken
 shot(T.kalt, T.eisberg, (lt, t, d) => { povLocal(F, V(11.6, EYE, -34), Math.PI / 2 - 0.12, -0.22, 60); st.arms = "rub"; st.breath = 1; hand(t, 0.012); });
 // 6) Krähennest: der Ausguck schreit und läutet
@@ -759,7 +766,7 @@ function renderAt(t) {
   Object.assign(st, ST0);
   const g = grade.uniforms; g.rgb.value = 0; g.tear.value = 0; g.time.value = t; g.flash.value = 0; g.sat.value = 1; g.warm.value = 0; g.dark.value = 0; g.heat.value = 0; g.vig.value = 0.5;
   oceanM.envMapIntensity = t > T.wasser - 0.1 ? 0 : 0.12; seaU.uT.value = t; shipAt(t); bergAt(t); lightsAt(t);
-  const pc = playerAt(t); lookoutAt(t); officerAt(t); bandAt(t); wellAt(t); crowdAt(t); sternAt(t); floatAt(t); boatsAt(t); iceAt(t); rocketsAt(t); debrisAt(t);
+  const pc = playerAt(t); coupleAt(t); lookoutAt(t); officerAt(t); bandAt(t); wellAt(t); crowdAt(t); sternAt(t); floatAt(t); boatsAt(t); iceAt(t); rocketsAt(t); debrisAt(t);
   CHAIRS.forEach((q, i) => { q.c.position.z = q.z - (t > T.schraeg ? (i < 2 ? 3.5 : 1.5) * ease.in(smooth(T.schraeg, T.bricht, t)) : 0); });
   PSKIN.color.set("#efc2a1").lerp(new THREE.Color("#a8b4c4"), 0.75 * smooth(T.haende - 0.5, T.tote, t));
   SEA.updateMatrixWorld(true);
