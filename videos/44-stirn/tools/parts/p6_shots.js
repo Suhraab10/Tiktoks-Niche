@@ -130,7 +130,7 @@ shot(T.tur, T.date, (lt, t, d) => camSpline(lt, d, [V(162.9, UG + 1.9, 2.5), V(1
 shot(T.date, T.taxi, (lt, t, d) => camSpline(lt, d, [V(OPAT.x + 0.4, 1.6, OPAT.z + 3.4), V(OPAT.x + 0.2, 1.5, OPAT.z + 2.8)], [V(OPAT.x, 1.05, OPAT.z)], ease.sine, 50, 46), [34, 2, 10]);
 shot(T.taxi, T.dritte, (lt, t, d) => { const h = headW(TYP[1]); camSpline(lt, d, [V(OPAT.x + 0.9, 1.6, OPAT.z + 2.4), V(OPAT.x + 0.7, 1.55, OPAT.z + 2.1)], [h.clone().add(V(0, 0.1, 0))], ease.sine, 46, 42); }, [34, 2, 10]);
 // 9) Der Dritte zu Hause
-shot(T.dritte, T.mutter, (lt, t, d) => camSpline(lt, d, [V(15.8, 1.7, 12.4), V(15.5, 1.65, 12.8)], [V(13.5, 1.3, 14.6)], ease.sine, 50, 48), [13, 14, 12]);
+shot(T.dritte, T.mutter, (lt, t, d) => camSpline(lt, d, [V(16.6, 1.8, 10.2), V(16.2, 1.75, 10.8)], [V(13.5, 1.2, 13.6), V(13.5, 1.3, 14.6)], ease.sine, 50, 48), [13, 14, 12]);
 shot(T.mutter, T.haube, (lt, t, d) => { const h = headW(MUTTER); camSpline(lt, d, [V(15.1, 1.75, 14.5), V(14.95, 1.7, 14.65)], [V(13.6, 1.35, 15.7)], ease.out, 48, 44); shakeCam(t, 0.004); }, [13, 14, 12]);
 // 10) Sturmhauben
 shot(T.haube, T.keiner, (lt, t, d) => camSpline(lt, d, [V(-2, 1.5, 11.6), V(-2, 1.55, 12.4)], [V(-2, 1.3, 14.9)], ease.sine, 50, 46), [-2, 14, 12]);
