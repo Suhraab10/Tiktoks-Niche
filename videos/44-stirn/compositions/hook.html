@@ -18,11 +18,11 @@
     .hk-hl { color: #ff7b84; font-size: 76px; }
   </style>
   <div id="root" data-composition-id="hook" data-width="1080" data-height="1920">
-    <div id="hk" class="clip" data-start="0" data-duration="2.05" data-track-index="0">
+    <div id="hk" class="clip" data-start="0" data-duration="3.01" data-track-index="0">
       <div id="hk-glitch"><div id="hk-shake"><div id="hk-breath">
-        <div id="hk-icon">⚖️</div>
+        <div id="hk-icon">🗣️</div>
         <div id="hk-line1"><div id="hk-ring0" class="hk-ring"></div><div id="hk-ring1" class="hk-ring"></div><div id="hk-ring2" class="hk-ring"></div><span id="hk-w0" class="hk-big">IN</span><span id="hk-w1" class="hk-big">DIESER</span><span id="hk-w2" class="hk-big">STADT</span></div>
-        <div id="hk-line2"><span id="hk-r0" class="hk-word">sind</span> <span id="hk-r1" class="hk-word hk-hl">Frauenrechte</span> <span id="hk-r2" class="hk-word">heilig.</span></div>
+        <div id="hk-line2"><span id="hk-r0" class="hk-word">bleibt</span> <span id="hk-r1" class="hk-word">alles,</span> <span id="hk-r2" class="hk-word">was</span> <span id="hk-r3" class="hk-word">ein</span> <span id="hk-r4" class="hk-word">Mann</span> <span id="hk-r5" class="hk-word">sagt,</span> <span id="hk-r6" class="hk-word">für</span> <span id="hk-r7" class="hk-word">immer</span> <span id="hk-r8" class="hk-word">auf</span> <span id="hk-r9" class="hk-word">seiner</span> <span id="hk-r10" class="hk-word hk-hl">Stirn</span> <span id="hk-r11" class="hk-word">stehen.</span></div>
       </div></div></div>
     </div>
   </div>
@@ -32,21 +32,30 @@
     tl.fromTo("#hk-w0", { opacity: 0, scale: 2.8, rotation: 7, filter: "blur(14px)" }, { opacity: 1, scale: 1, rotation: 0, filter: "blur(0px)", duration: 0.16, ease: "power4.out" }, 0.000);
     tl.fromTo("#hk-ring0", { opacity: 0.9, scale: 0.2 }, { opacity: 0, scale: 2.4, duration: 0.55, ease: "power2.out" }, 0.100);
     tl.to("#hk-shake", { keyframes: [{ x: -14, y: 6, duration: 0.03 }, { x: 12, y: -8, duration: 0.03 }, { x: -6, y: 4, duration: 0.03 }, { x: 0, y: 0, duration: 0.04 }] }, 0.120);
-    tl.fromTo("#hk-w1", { opacity: 0, scale: 2.8, rotation: -7, filter: "blur(14px)" }, { opacity: 1, scale: 1, rotation: 0, filter: "blur(0px)", duration: 0.16, ease: "power4.out" }, 0.038);
-    tl.fromTo("#hk-ring1", { opacity: 0.9, scale: 0.2 }, { opacity: 0, scale: 2.4, duration: 0.55, ease: "power2.out" }, 0.138);
-    tl.to("#hk-shake", { keyframes: [{ x: -14, y: 6, duration: 0.03 }, { x: 12, y: -8, duration: 0.03 }, { x: -6, y: 4, duration: 0.03 }, { x: 0, y: 0, duration: 0.04 }] }, 0.158);
-    tl.fromTo("#hk-w2", { opacity: 0, scale: 2.8, rotation: 7, filter: "blur(14px)" }, { opacity: 1, scale: 1, rotation: 0, filter: "blur(0px)", duration: 0.16, ease: "power4.out" }, 0.273);
-    tl.fromTo("#hk-ring2", { opacity: 0.9, scale: 0.2 }, { opacity: 0, scale: 2.4, duration: 0.55, ease: "power2.out" }, 0.373);
-    tl.to("#hk-shake", { keyframes: [{ x: -14, y: 6, duration: 0.03 }, { x: 12, y: -8, duration: 0.03 }, { x: -6, y: 4, duration: 0.03 }, { x: 0, y: 0, duration: 0.04 }] }, 0.393);
-    tl.fromTo("#hk-line2", { opacity: 0 }, { opacity: 1, duration: 0.15 }, 0.466);
-    tl.fromTo("#hk-r0", { opacity: 0, y: 22 }, { opacity: 1, y: 0, duration: 0.22, ease: "power2.out" }, 0.486);
-    tl.fromTo("#hk-r1", { opacity: 0, scale: 0.3, y: 30 }, { opacity: 1, scale: 1, y: 0, duration: 0.32, ease: "back.out(3)" }, 0.677);
-    tl.fromTo("#hk-icon", { opacity: 0, y: -260, scale: 0.6 }, { opacity: 1, y: 0, scale: 1, duration: 0.55, ease: "bounce.out" }, 0.677);
-    tl.fromTo("#hk-r1", { textShadow: "0 0 10px rgba(120,190,255,.5)" }, { textShadow: "0 0 46px rgba(120,190,255,1)", duration: 0.6, ease: "sine.inOut", repeat: 1, yoyo: true }, 1.027);
-    tl.fromTo("#hk-r2", { opacity: 0, y: 22 }, { opacity: 1, y: 0, duration: 0.22, ease: "power2.out" }, 1.115);
-    tl.fromTo("#hk-breath", { scale: 1 }, { scale: 1.035, duration: 0.9, ease: "sine.inOut", repeat: 1, yoyo: true }, 1.519);
-    tl.to("#hk-glitch", { keyframes: [{ x: -26, skewX: 18, textShadow: "-14px 0 #ff0040, 14px 0 #00e5ff", duration: 0.05 }, { x: 22, skewX: -12, duration: 0.05 }, { x: -8, y: 12, duration: 0.04 }, { x: 30, skewX: 25, duration: 0.05 }, { x: -18, y: -10, duration: 0.05 }, { x: 0, skewX: 0, duration: 0.04 }], repeat: 1 }, 1.419);
-    tl.to("#hk-glitch", { keyframes: [{ opacity: 0.2, duration: 0.04 }, { opacity: 1, duration: 0.04 }, { opacity: 0, duration: 0.03 }, { opacity: 0.8, duration: 0.04 }, { opacity: 0, duration: 0.03 }] }, 1.829);
+    tl.fromTo("#hk-w1", { opacity: 0, scale: 2.8, rotation: -7, filter: "blur(14px)" }, { opacity: 1, scale: 1, rotation: 0, filter: "blur(0px)", duration: 0.16, ease: "power4.out" }, 0.012);
+    tl.fromTo("#hk-ring1", { opacity: 0.9, scale: 0.2 }, { opacity: 0, scale: 2.4, duration: 0.55, ease: "power2.out" }, 0.112);
+    tl.to("#hk-shake", { keyframes: [{ x: -14, y: 6, duration: 0.03 }, { x: 12, y: -8, duration: 0.03 }, { x: -6, y: 4, duration: 0.03 }, { x: 0, y: 0, duration: 0.04 }] }, 0.132);
+    tl.fromTo("#hk-w2", { opacity: 0, scale: 2.8, rotation: 7, filter: "blur(14px)" }, { opacity: 1, scale: 1, rotation: 0, filter: "blur(0px)", duration: 0.16, ease: "power4.out" }, 0.214);
+    tl.fromTo("#hk-ring2", { opacity: 0.9, scale: 0.2 }, { opacity: 0, scale: 2.4, duration: 0.55, ease: "power2.out" }, 0.314);
+    tl.to("#hk-shake", { keyframes: [{ x: -14, y: 6, duration: 0.03 }, { x: 12, y: -8, duration: 0.03 }, { x: -6, y: 4, duration: 0.03 }, { x: 0, y: 0, duration: 0.04 }] }, 0.334);
+    tl.fromTo("#hk-line2", { opacity: 0 }, { opacity: 1, duration: 0.15 }, 0.396);
+    tl.fromTo("#hk-r0", { opacity: 0, y: 22 }, { opacity: 1, y: 0, duration: 0.22, ease: "power2.out" }, 0.416);
+    tl.fromTo("#hk-r1", { opacity: 0, y: 22 }, { opacity: 1, y: 0, duration: 0.22, ease: "power2.out" }, 0.610);
+    tl.fromTo("#hk-r2", { opacity: 0, y: 22 }, { opacity: 1, y: 0, duration: 0.22, ease: "power2.out" }, 0.761);
+    tl.fromTo("#hk-r3", { opacity: 0, y: 22 }, { opacity: 1, y: 0, duration: 0.22, ease: "power2.out" }, 0.850);
+    tl.fromTo("#hk-r4", { opacity: 0, y: 22 }, { opacity: 1, y: 0, duration: 0.22, ease: "power2.out" }, 0.962);
+    tl.fromTo("#hk-r5", { opacity: 0, y: 22 }, { opacity: 1, y: 0, duration: 0.22, ease: "power2.out" }, 1.088);
+    tl.fromTo("#hk-r6", { opacity: 0, y: 22 }, { opacity: 1, y: 0, duration: 0.22, ease: "power2.out" }, 1.292);
+    tl.fromTo("#hk-r7", { opacity: 0, y: 22 }, { opacity: 1, y: 0, duration: 0.22, ease: "power2.out" }, 1.430);
+    tl.fromTo("#hk-r8", { opacity: 0, y: 22 }, { opacity: 1, y: 0, duration: 0.22, ease: "power2.out" }, 1.568);
+    tl.fromTo("#hk-r9", { opacity: 0, y: 22 }, { opacity: 1, y: 0, duration: 0.22, ease: "power2.out" }, 1.702);
+    tl.fromTo("#hk-r10", { opacity: 0, scale: 0.3, y: 30 }, { opacity: 1, scale: 1, y: 0, duration: 0.32, ease: "back.out(3)" }, 1.851);
+    tl.fromTo("#hk-icon", { opacity: 0, y: -260, scale: 0.6 }, { opacity: 1, y: 0, scale: 1, duration: 0.55, ease: "bounce.out" }, 1.851);
+    tl.fromTo("#hk-r10", { textShadow: "0 0 10px rgba(120,190,255,.5)" }, { textShadow: "0 0 46px rgba(120,190,255,1)", duration: 0.6, ease: "sine.inOut", repeat: 1, yoyo: true }, 2.201);
+    tl.fromTo("#hk-r11", { opacity: 0, y: 22 }, { opacity: 1, y: 0, duration: 0.22, ease: "power2.out" }, 2.124);
+    tl.fromTo("#hk-breath", { scale: 1 }, { scale: 1.035, duration: 0.9, ease: "sine.inOut", repeat: 1, yoyo: true }, 2.482);
+    tl.to("#hk-glitch", { keyframes: [{ x: -26, skewX: 18, textShadow: "-14px 0 #ff0040, 14px 0 #00e5ff", duration: 0.05 }, { x: 22, skewX: -12, duration: 0.05 }, { x: -8, y: 12, duration: 0.04 }, { x: 30, skewX: 25, duration: 0.05 }, { x: -18, y: -10, duration: 0.05 }, { x: 0, skewX: 0, duration: 0.04 }], repeat: 1 }, 2.382);
+    tl.to("#hk-glitch", { keyframes: [{ opacity: 0.2, duration: 0.04 }, { opacity: 1, duration: 0.04 }, { opacity: 0, duration: 0.03 }, { opacity: 0.8, duration: 0.04 }, { opacity: 0, duration: 0.03 }] }, 2.792);
     window.__timelines["hook"] = tl;
   </script>
 </template>

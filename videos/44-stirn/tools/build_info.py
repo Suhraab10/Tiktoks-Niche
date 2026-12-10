@@ -1,4 +1,4 @@
-# Video 42: Freiheitspunkte-HUD, Strafen-Stempel, FREI!-Karte, Kommentar-Frage + Folgen → compositions/info.html
+# Video 44: Stempel, Karten, Kommentar-Frage + Folgen → compositions/info.html
 import json
 T = json.load(open("tools/_timing.json"))["T"]; E = T["ende"]
 items, tl = [], []
@@ -6,35 +6,18 @@ def clip(i, s, e, inner, style="", tr=0):
     items.append(f'    <div id="{i}" class="clip box" data-start="{s:.2f}" data-duration="{e - s:.2f}" data-track-index="{tr}" style="{style}">{inner}</div>')
     tl.append(f'    tl.fromTo("#{i}", {{ opacity: 0, scale: 0.6, y: 30 }}, {{ opacity: 1, scale: 1, y: 0, duration: 0.28, ease: "back.out(2.6)" }}, {s:.2f});')
     tl.append(f'    tl.to("#{i}", {{ opacity: 0, scale: 0.9, duration: 0.12 }}, {e - 0.13:.2f});')
-# Punkte-HUD (oben links) von „Aber ich war anders“ bis „Endlich frei“
-H0, H1 = T["anders"], T["mayor"]
-steps = [(H0, 0), (T["abwasch"] + 0.4, 1000), (T["gehalt"] + 0.4, 2500), (T["binden"] + 0.15, 5000), (T["notruf"] + 0.15, 6500), (T["selbst"] + 0.15, 8000), (T["voll"] + 0.1, 10000)]
-spans = "".join(f'<span id="pv{k}">{v:,}'.replace(",", ".") + "</span>" for k, (_, v) in enumerate(steps))
-items.append(f'    <div id="hud" class="clip hud" data-start="{H0:.2f}" data-duration="{H1 - H0:.2f}" data-track-index="1"><span class="ic">🔓</span><div class="cnt">{spans}</div><span class="of">/ 10.000</span></div>')
-tl.append(f'    tl.fromTo("#hud", {{ opacity: 0, x: -300 }}, {{ opacity: 1, x: 0, duration: 0.3, ease: "power3.out" }}, {H0:.2f}); tl.to("#hud", {{ opacity: 0, duration: 0.15 }}, {H1 - 0.16:.2f});')
-for k, (t0, v) in enumerate(steps):
-    tl.append(f'    tl.set("#pv{k}", {{ opacity: 0 }}, 0); tl.set("#pv{k}", {{ opacity: 1 }}, {t0:.2f});' + (f' tl.set("#pv{k - 1}", {{ opacity: 0 }}, {t0:.2f});' if k else ""))
-    if k:
-        tl.append(f'    tl.fromTo("#pv{k}", {{ scale: 1.6 }}, {{ scale: 1, duration: 0.3, ease: "back.out(3)" }}, {t0:.2f});')
-        pid = f"plus{k}"; items.append(f'    <div id="{pid}" class="clip plus" data-start="{t0:.2f}" data-duration="0.9" data-track-index="{2 + k % 2}">+' + f'{v - steps[k - 1][1]:,}'.replace(',', '.') + '</div>')
-        tl.append(f'    tl.fromTo("#{pid}", {{ opacity: 0, y: 40, scale: 0.5 }}, {{ opacity: 1, y: 0, scale: 1, duration: 0.22, ease: "back.out(3)" }}, {t0:.2f}); tl.to("#{pid}", {{ opacity: 0, y: -60, duration: 0.3 }}, {t0 + 0.58:.2f});')
-tl.append(f'    tl.to("#hud", {{ borderColor: "#39ff88", boxShadow: "0 0 40px rgba(57,255,136,.9)", duration: 0.2 }}, {T["voll"] + 0.1:.2f});')
-# Strafen-Stempel
-for i, key, txt, end in [("st15", "j15", "15 JAHRE", "onkel"), ("st20", "j20", "20 JAHRE", "opa"), ("stl", "lebens", "LEBENSLÄNGLICH", "anders"), ("stm", "minus", "−5.000", "bruder")]:
-    t0 = T[key] + 0.05; t1 = T[end]
-    items.append(f'    <div id="{i}" class="clip stamp" data-start="{t0:.2f}" data-duration="{t1 - t0:.2f}" data-track-index="4"><span>{txt}</span></div>')
+# Stempel / Karten
+def stamp(i, t0, t1, txt, cls=""):
+    items.append(f'    <div id="{i}" class="clip stamp" data-start="{t0:.2f}" data-duration="{t1 - t0:.2f}" data-track-index="4"><span class="{cls}">{txt}</span></div>')
     tl.append(f'    tl.fromTo("#{i} span", {{ scale: 3, opacity: 0, rotation: -4 }}, {{ scale: 1, opacity: 1, rotation: -10, duration: 0.18, ease: "power4.in" }}, {t0:.2f}); tl.to("#{i}", {{ opacity: 0, duration: 0.12 }}, {t1 - 0.13:.2f});')
-# FREI!
-F0 = T["frei"]
-items.append(f'    <div id="frei" class="clip stamp" data-start="{F0:.2f}" data-duration="{T["mayor"] - F0:.2f}" data-track-index="4"><span class="g">FREI! 🔓</span></div>')
-tl.append(f'    tl.fromTo("#frei span", {{ scale: 0.2, opacity: 0, rotation: 8 }}, {{ scale: 1, opacity: 1, rotation: -6, duration: 0.3, ease: "back.out(3)" }}, {F0:.2f}); tl.to("#frei", {{ opacity: 0, duration: 0.12 }}, {T["mayor"] - 0.13:.2f});')
-# Regel-Karten
-clip("rg1", T["r1"], T["r2"] - 0.05, '<div class="rule">📜 REGEL 1</div>', "top:300px;", 5)
-clip("rg3", T["r3"], T["notall"] - 0.05, '<div class="rule">📜 REGEL 3</div>', "top:300px;", 5)
-clip("rg2", T["r2"], T["r3"] - 0.05, '<div class="rule">📜 REGEL 2</div>', "top:300px;", 5)
+stamp("j20", T["seit"] + 0.25, T["mama2"] + 0.6, "20 JAHRE ❤️", "g")
+stamp("st", T["gestieg"] + 0.1, T["satz"], "+20 % 💸")
+stamp("abg", T["tur"] + 0.1, T["date"], "ABGELEHNT")
+stamp("zen", T["dreien"] + 0.1, T["dreien"] + 1.6, "ZENSIERT")
+clip("rg1", T["wort"] + 0.1, T["papa"] - 0.05, '<div class="rule">🧽 GEHT NICHT AB</div>', "top:300px;", 5)
 # Ende: Frage + Folgen + Handle
 A = T["frage"] + 0.2
-clip("frage", A, E, '<div class="ask">Wie viele Punkte hättest du? 🤔<br><small>💬 Schreib\'s in die Kommentare!</small></div><div class="sub"><span class="bell">🔔</span> FOLGEN</div><div class="handle">@Knobelgedanken</div><div id="tap" class="tap">👆</div>', "top:230px;", 6)
+clip("frage", A, E, '<div class="ask">Was würde auf deiner Stirn stehen? 🤔<br><small>💬 Schreib\'s in die Kommentare!</small></div><div class="sub"><span class="bell">🔔</span> FOLGEN</div><div class="handle">@Knobelgedanken</div><div id="tap" class="tap">👆</div>', "top:230px;", 6)
 tl.append(f'    tl.fromTo("#tap", {{ opacity: 0, y: 80 }}, {{ opacity: 1, y: 0, duration: 0.3 }}, {A + 1.2:.2f}); tl.to("#tap", {{ scale: 0.8, duration: 0.1, yoyo: true, repeat: 1 }}, {A + 1.6:.2f});')
 tl.append(f'    tl.to("#frage .sub", {{ backgroundColor: "#3a3a44", duration: 0.1 }}, {A + 1.65:.2f});')
 tl.append(f'    tl.to("#frage .bell", {{ rotation: 20, duration: 0.08, yoyo: true, repeat: 7 }}, {A + 1.75:.2f});')

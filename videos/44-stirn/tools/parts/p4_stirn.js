@@ -77,6 +77,7 @@ const WALKW = mk({ seed: 531, top: "#39c06a", pants: "#2c3446", coatLen: 1.2, sk
 const CHEFIN = mk({ seed: 532, top: "#1f2a44", pants: "#1f2a44", suit: true, tie: "#1f2a44", coatLen: 1.2, skin: "#e8b896", hair: "#e8c26a", hairStyle: "bun", glasses: true, scale: 0.62 });
 const DATEW = mk({ seed: 533, top: "#e84393", pants: "#30336b", skin: "#f6d2b0", hair: "#1a1410", hairStyle: "long", scale: 0.59 });
 const MUTTER = mk({ seed: 534, top: "#8a6a9a", pants: "#4a4238", coatLen: 1.35, skin: "#efc2a0", hair: "#9a9a9a", hairStyle: "bun", glasses: true, scale: 0.6 });
-const ME = mk({ seed: 540, top: "#ff8a1e", pants: "#3a5a8a", shoe: "#f4f2ee", skin: "#f2c9a0", hair: "#6a3e1e", hairStyle: "short", scale: 0.56 }); ME.txt = brow(ME, "DU BIST DAS SCHÖNSTE, WAS ICH JE GESEHEN HABE", "#e2232b", { h: 0.24, y: 0.37 });
+const ICHM = mk({ seed: 540, top: "#ff8a1e", pants: "#3a5a8a", shoe: "#f4f2ee", skin: "#f2c9a0", hair: "#6a3e1e", hairStyle: "short", scale: 0.56 }); ICHM.txt = brow(ICHM, "DU BIST DAS SCHÖNSTE, WAS ICH JE GESEHEN HABE", "#e2232b", { h: 0.24, y: 0.37 });
 const LENA = mk({ seed: 541, top: "#7a5cff", pants: "#2c3446", shoe: "#f4f2ee", skin: "#f6d2b0", hair: "#c0502a", hairStyle: "long", scale: 0.54 });
 const CROWD = Array.from({ length: 9 }, (_, i) => mk(randomLook(600 + i, { scale: 0.58 + (i % 3) * 0.02 })));
+[BATH, KITCH, OFFICE].forEach((g) => g.children.forEach((o) => { if (o.isPointLight) { o.intensity = 4; o.position.z = 1.0; } }));
