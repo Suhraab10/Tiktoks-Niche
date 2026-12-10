@@ -1,0 +1,178 @@
+[
+ {
+  "who": "N",
+  "voice": "TX3LPaxmHKxFdv7VOQHJ",
+  "text": "Du bist Feuerwehrmann in Prypjat. 26. April 1986, kurz nach eins in der Nacht.",
+  "tts": "[mysterious] Du bist Feuerwehrmann in Prypjat. [dramatic] Sechsundzwanzigster April neunzehnhundertsechsundachtzig, kurz nach eins in der Nacht.",
+  "pause_after": 0.42,
+  "stability": 0.5
+ },
+ {
+  "who": "N",
+  "voice": "TX3LPaxmHKxFdv7VOQHJ",
+  "text": "Die Stadt schläft. Drei Kilometer entfernt steht das Atomkraftwerk Tschernobyl.",
+  "tts": "[calm] Die Stadt schläft. Drei Kilometer entfernt steht das Atomkraftwerk Tschernobyl.",
+  "pause_after": 0.42,
+  "stability": 0.5
+ },
+ {
+  "who": "N",
+  "voice": "TX3LPaxmHKxFdv7VOQHJ",
+  "text": "In Block vier läuft ein Test. Die Männer im Kontrollraum schalten dafür Sicherheitssysteme ab.",
+  "tts": "[tense] In Block vier läuft ein Test. Die Männer im Kontrollraum schalten dafür Sicherheitssysteme ab.",
+  "pause_after": 0.42,
+  "stability": 0.5
+ },
+ {
+  "who": "N",
+  "voice": "TX3LPaxmHKxFdv7VOQHJ",
+  "text": "Um 1 Uhr 23 gerät der Reaktor außer Kontrolle.",
+  "tts": "[urgent] Um ein Uhr dreiundzwanzig gerät der Reaktor außer Kontrolle.",
+  "pause_after": 0.42,
+  "stability": 0.5
+ },
+ {
+  "who": "N",
+  "voice": "TX3LPaxmHKxFdv7VOQHJ",
+  "text": "Zwei Explosionen. Der Deckel des Reaktors, tausend Tonnen schwer, fliegt in die Luft.",
+  "tts": "[shocked] Zwei Explosionen. Der Deckel des Reaktors, tausend Tonnen schwer, fliegt in die Luft.",
+  "pause_after": 0.42,
+  "stability": 0.5
+ },
+ {
+  "who": "N",
+  "voice": "TX3LPaxmHKxFdv7VOQHJ",
+  "text": "Radioaktiver Staub steigt in die Nacht. Der Wind trägt ihn bis nach Deutschland.",
+  "tts": "[serious] Radioaktiver Staub steigt in die Nacht. Der Wind trägt ihn bis nach Deutschland.",
+  "pause_after": 0.42,
+  "stability": 0.5
+ },
+ {
+  "who": "N",
+  "voice": "TX3LPaxmHKxFdv7VOQHJ",
+  "text": "Bei dir in der Wache geht der Alarm los.",
+  "tts": "[urgent] Bei dir in der Wache geht der Alarm los.",
+  "pause_after": 0.42,
+  "stability": 0.5
+ },
+ {
+  "who": "O",
+  "voice": "bIHbv24MWmeRgasZH58o",
+  "text": "Brand auf dem Dach vom Kraftwerk! Los, los, los!",
+  "tts": "[shouting] Brand auf dem Dach vom Kraftwerk! Los, los, los!",
+  "pause_after": 0.42,
+  "stability": 0.5
+ },
+ {
+  "who": "N",
+  "voice": "TX3LPaxmHKxFdv7VOQHJ",
+  "text": "Ihr fahrt los. Ohne Schutzanzüge. Niemand sagt euch, was wirklich passiert ist.",
+  "tts": "[serious] Ihr fahrt los. Ohne Schutzanzüge. Niemand sagt euch, was wirklich passiert ist.",
+  "pause_after": 0.42,
+  "stability": 0.5
+ },
+ {
+  "who": "N",
+  "voice": "TX3LPaxmHKxFdv7VOQHJ",
+  "text": "Über dem Reaktor leuchtet ein blaues Licht in den Himmel.",
+  "tts": "[whispers] Über dem Reaktor leuchtet ein blaues Licht in den Himmel.",
+  "pause_after": 0.42,
+  "stability": 0.5
+ },
+ {
+  "who": "N",
+  "voice": "TX3LPaxmHKxFdv7VOQHJ",
+  "text": "Auf dem Dach liegen schwarze Brocken. Du hebst einen hoch. Es ist Graphit aus dem Reaktorkern.",
+  "tts": "[tense] Auf dem Dach liegen schwarze Brocken. Du hebst einen hoch. [scared] Es ist Graphit aus dem Reaktorkern.",
+  "pause_after": 0.42,
+  "stability": 0.5
+ },
+ {
+  "who": "N",
+  "voice": "TX3LPaxmHKxFdv7VOQHJ",
+  "text": "Du schmeckst Metall im Mund. Deine Haut wird rot. Dir wird schlecht.",
+  "tts": "[scared] Du schmeckst Metall im Mund. Deine Haut wird rot. Dir wird schlecht.",
+  "pause_after": 0.42,
+  "stability": 0.5
+ },
+ {
+  "who": "N",
+  "voice": "TX3LPaxmHKxFdv7VOQHJ",
+  "text": "Ihr löscht trotzdem weiter. Stundenlang.",
+  "tts": "[determined] Ihr löscht trotzdem weiter. Stundenlang.",
+  "pause_after": 0.42,
+  "stability": 0.5
+ },
+ {
+  "who": "N",
+  "voice": "TX3LPaxmHKxFdv7VOQHJ",
+  "text": "Ein Kollege bricht neben dir zusammen. Du trägst ihn die Treppe runter.",
+  "tts": "[scared] Ein Kollege bricht neben dir zusammen. Du trägst ihn die Treppe runter.",
+  "pause_after": 0.42,
+  "stability": 0.5
+ },
+ {
+  "who": "N",
+  "voice": "TX3LPaxmHKxFdv7VOQHJ",
+  "text": "Am Morgen spielen Kinder in Prypjat draußen. Niemand warnt sie.",
+  "tts": "[sad] Am Morgen spielen Kinder in Prypjat draußen. Niemand warnt sie.",
+  "pause_after": 0.42,
+  "stability": 0.5
+ },
+ {
+  "who": "N",
+  "voice": "TX3LPaxmHKxFdv7VOQHJ",
+  "text": "Erst nach 36 Stunden kommen Busse. Fast 50.000 Menschen müssen gehen. Nur für drei Tage, heißt es.",
+  "tts": "[serious] Erst nach sechsunddreißig Stunden kommen Busse. Fast fünfzigtausend Menschen müssen gehen. Nur für drei Tage, heißt es.",
+  "pause_after": 0.42,
+  "stability": 0.5
+ },
+ {
+  "who": "N",
+  "voice": "TX3LPaxmHKxFdv7VOQHJ",
+  "text": "Sie kommen nie wieder zurück.",
+  "tts": "[sad] Sie kommen nie wieder zurück.",
+  "pause_after": 0.42,
+  "stability": 0.5
+ },
+ {
+  "who": "N",
+  "voice": "TX3LPaxmHKxFdv7VOQHJ",
+  "text": "Du liegst in einem Krankenhaus in Moskau. Deine Haut wird dunkel. Deine Familie darf dich nicht anfassen.",
+  "tts": "[sad] Du liegst in einem Krankenhaus in Moskau. Deine Haut wird dunkel. Deine Familie darf dich nicht anfassen.",
+  "pause_after": 0.42,
+  "stability": 0.5
+ },
+ {
+  "who": "N",
+  "voice": "TX3LPaxmHKxFdv7VOQHJ",
+  "text": "Zwei Wochen später stirbst du. Du bist 25 Jahre alt.",
+  "tts": "[sad] Zwei Wochen später stirbst du. [whispers] Du bist fünfundzwanzig Jahre alt.",
+  "pause_after": 0.42,
+  "stability": 0.5
+ },
+ {
+  "who": "N",
+  "voice": "TX3LPaxmHKxFdv7VOQHJ",
+  "text": "Das Riesenrad in Prypjat ist nie gefahren. Die Stadt ist bis heute leer.",
+  "tts": "[sad] Das Riesenrad in Prypjat ist nie gefahren. Die Stadt ist bis heute leer.",
+  "pause_after": 0.42,
+  "stability": 0.5
+ },
+ {
+  "who": "N",
+  "voice": "TX3LPaxmHKxFdv7VOQHJ",
+  "text": "Heute leben in der Sperrzone Wölfe, Wildpferde und Bären. Aber keine Menschen.",
+  "tts": "[calm] Heute leben in der Sperrzone Wölfe, Wildpferde und Bären. [sad] Aber keine Menschen.",
+  "pause_after": 0.42,
+  "stability": 0.5
+ },
+ {
+  "who": "N",
+  "voice": "TX3LPaxmHKxFdv7VOQHJ",
+  "text": "Wärst du aufs Dach gestiegen? Schreib's in die Kommentare!",
+  "tts": "[serious] Wärst du aufs Dach gestiegen? Schreib's in die Kommentare!",
+  "pause_after": 0.3,
+  "stability": 0.5
+ }
+]

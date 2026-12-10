@@ -1,0 +1,75 @@
+<template>
+  <style>
+    @font-face { font-family: "Lilita One"; src: url("assets/fonts/LilitaOne.ttf") format("truetype"); }
+    @font-face { font-family: "Emoji"; src: url("assets/fonts/NotoColorEmoji.ttf"); }
+    #root { position: absolute; inset: 0; pointer-events: none; font-family: "Lilita One", "Emoji", sans-serif; color: #fff; }
+    .box { position: absolute; left: 90px; width: 900px; display: flex; flex-direction: column; align-items: center; text-align: center; }
+    .hud { position: absolute; left: 44px; top: 170px; display: flex; align-items: center; gap: 12px; padding: 10px 28px 12px 18px; border-radius: 34px; background: rgba(8,10,24,.8); border: 4px solid #ffcf3a; box-shadow: 0 0 24px rgba(255,207,58,.55); font-size: 60px; }
+    .hud .ic { font-family: "Emoji"; font-size: 52px; }
+    .hud .cnt { position: relative; width: 210px; height: 70px; color: #ffcf3a; -webkit-text-stroke: 7px #000; paint-order: stroke fill; }
+    .hud .cnt span { position: absolute; right: 0; top: 0; line-height: 70px; }
+    .hud .of { font-size: 44px; color: #fff; -webkit-text-stroke: 6px #000; paint-order: stroke fill; }
+    .plus { position: absolute; left: 330px; top: 270px; font-size: 96px; color: #39ff88; -webkit-text-stroke: 9px #000; paint-order: stroke fill; text-shadow: 0 0 30px rgba(57,255,136,.9); }
+    .stamp { position: absolute; inset: 0; display: flex; align-items: flex-start; justify-content: center; }
+    .stamp span { margin-top: 330px; font-size: 140px; color: #ff2d3f; padding: 6px 40px; border: 14px solid #ff2d3f; border-radius: 26px; background: rgba(255,255,255,.88); -webkit-text-stroke: 4px #7a0010; paint-order: stroke fill; box-shadow: 0 10px 0 rgba(0,0,0,.35); }
+    .stamp span.k { color: #111; border-color: #111; -webkit-text-stroke: 3px #000; background: rgba(240,240,240,.9); }
+    .tag { font-size: 66px; line-height: 1.1; padding: 12px 36px 16px; border-radius: 26px; background: rgba(8,12,10,.78); border: 5px solid #c8ff3a; box-shadow: 0 0 30px rgba(170,255,60,.6); -webkit-text-stroke: 6px #000; paint-order: stroke fill; }
+    .tag small { font-size: 50px; color: #c8ff3a; }
+    .stamp span.g { color: #18b04a; border-color: #18b04a; -webkit-text-stroke: 4px #0a4a1e; font-size: 150px; }
+    .rule { font-size: 70px; padding: 12px 36px; border-radius: 26px; background: #e2232b; -webkit-text-stroke: 6px #000; paint-order: stroke fill; box-shadow: 0 0 34px rgba(255,40,60,.75); }
+    .ask { font-size: 62px; line-height: 1.15; padding: 18px 30px; border-radius: 26px; background: rgba(8,6,24,.8); -webkit-text-stroke: 6px #000; paint-order: stroke fill; margin-bottom: 26px; }
+    .ask small { font-size: 50px; color: #ffe11a; }
+    .sub { display: flex; align-items: center; gap: 18px; font-size: 92px; padding: 18px 56px; border-radius: 30px; background: #e0182a; box-shadow: 0 0 50px rgba(255,40,60,.85); }
+    .bell { font-family: "Emoji"; display: inline-block; }
+    .handle { margin-top: 14px; font-size: 54px; -webkit-text-stroke: 7px #000; paint-order: stroke fill; }
+    .tap { font-family: "Emoji"; font-size: 120px; margin-top: -40px; margin-left: 300px; }
+  </style>
+  <div id="root" data-composition-id="info" data-width="1080" data-height="1920">
+    <div id="s123" class="clip stamp" data-start="12.38" data-duration="1.63" data-track-index="4"><span class="">🕐 01:23</span></div>
+    <div id="tons" class="clip box" data-start="15.83" data-duration="1.42" data-track-index="5" style="top:300px;"><div class="tag">⚖️ 1.000 TONNEN</div></div>
+    <div id="map" class="clip box" data-start="18.76" data-duration="1.46" data-track-index="5" style="top:300px;"><div class="tag">☢️ ➜ 🇩🇪 DEUTSCHLAND<br><small>1.500 km</small></div></div>
+    <div id="sks" class="clip stamp" data-start="24.18" data-duration="1.02" data-track-index="4"><span class="">KEIN SCHUTZ</span></div>
+    <div id="dosi" class="clip box" data-start="25.30" data-duration="1.36" data-track-index="5" style="top:300px;"><div class="tag">📟 MESSGERÄT AM ANSCHLAG</div></div>
+    <div id="gra" class="clip box" data-start="30.78" data-duration="1.26" data-track-index="5" style="top:300px;"><div class="tag">⚫ GRAPHIT · REAKTORKERN</div></div>
+    <div id="std" class="clip box" data-start="34.27" data-duration="1.73" data-track-index="5" style="top:300px;"><div class="tag">🕐 01:30 ➜ 06:00</div></div>
+    <div id="h36" class="clip box" data-start="40.83" data-duration="1.17" data-track-index="5" style="top:300px;"><div class="tag">⏳ 36 STUNDEN SPÄTER</div></div>
+    <div id="p50" class="clip box" data-start="42.10" data-duration="1.51" data-track-index="5" style="top:300px;"><div class="tag">🚌 ≈ 50.000 MENSCHEN</div></div>
+    <div id="mos" class="clip box" data-start="46.28" data-duration="1.09" data-track-index="5" style="top:300px;"><div class="tag">🏥 MOSKAU, 1986</div></div>
+    <div id="s25" class="clip stamp" data-start="50.73" data-duration="1.47" data-track-index="4"><span class="k">† 25 JAHRE</span></div>
+    <div id="heute" class="clip box" data-start="52.25" data-duration="1.46" data-track-index="5" style="top:300px;"><div class="tag">📅 HEUTE</div></div>
+    <div id="zone" class="clip box" data-start="55.01" data-duration="1.33" data-track-index="5" style="top:300px;"><div class="tag">☢️ SPERRZONE · 30 km</div></div>
+    <div id="frage" class="clip box" data-start="58.41" data-duration="6.05" data-track-index="6" style="top:230px;"><div class="ask">Wärst du aufs Dach gestiegen? ☢️<br><small>💬 Schreib's in die Kommentare!</small></div><div class="sub"><span class="bell">🔔</span> FOLGEN</div><div class="handle">@Knobelgedanken</div><div id="tap" class="tap">👆</div></div>
+  </div>
+  <script>
+    const tl = gsap.timeline({ paused: true });
+    tl.fromTo("#s123 span", { scale: 3, opacity: 0, rotation: -4 }, { scale: 1, opacity: 1, rotation: -8, duration: 0.18, ease: "power4.in" }, 12.38); tl.to("#s123", { opacity: 0, duration: 0.12 }, 13.88);
+    tl.fromTo("#tons", { opacity: 0, scale: 0.6, y: 30 }, { opacity: 1, scale: 1, y: 0, duration: 0.28, ease: "back.out(2.6)" }, 15.83);
+    tl.to("#tons", { opacity: 0, scale: 0.9, duration: 0.12 }, 17.12);
+    tl.fromTo("#map", { opacity: 0, scale: 0.6, y: 30 }, { opacity: 1, scale: 1, y: 0, duration: 0.28, ease: "back.out(2.6)" }, 18.76);
+    tl.to("#map", { opacity: 0, scale: 0.9, duration: 0.12 }, 20.09);
+    tl.fromTo("#sks span", { scale: 3, opacity: 0, rotation: -4 }, { scale: 1, opacity: 1, rotation: -8, duration: 0.18, ease: "power4.in" }, 24.18); tl.to("#sks", { opacity: 0, duration: 0.12 }, 25.07);
+    tl.fromTo("#dosi", { opacity: 0, scale: 0.6, y: 30 }, { opacity: 1, scale: 1, y: 0, duration: 0.28, ease: "back.out(2.6)" }, 25.30);
+    tl.to("#dosi", { opacity: 0, scale: 0.9, duration: 0.12 }, 26.53);
+    tl.fromTo("#gra", { opacity: 0, scale: 0.6, y: 30 }, { opacity: 1, scale: 1, y: 0, duration: 0.28, ease: "back.out(2.6)" }, 30.78);
+    tl.to("#gra", { opacity: 0, scale: 0.9, duration: 0.12 }, 31.91);
+    tl.fromTo("#std", { opacity: 0, scale: 0.6, y: 30 }, { opacity: 1, scale: 1, y: 0, duration: 0.28, ease: "back.out(2.6)" }, 34.27);
+    tl.to("#std", { opacity: 0, scale: 0.9, duration: 0.12 }, 35.87);
+    tl.fromTo("#h36", { opacity: 0, scale: 0.6, y: 30 }, { opacity: 1, scale: 1, y: 0, duration: 0.28, ease: "back.out(2.6)" }, 40.83);
+    tl.to("#h36", { opacity: 0, scale: 0.9, duration: 0.12 }, 41.87);
+    tl.fromTo("#p50", { opacity: 0, scale: 0.6, y: 30 }, { opacity: 1, scale: 1, y: 0, duration: 0.28, ease: "back.out(2.6)" }, 42.10);
+    tl.to("#p50", { opacity: 0, scale: 0.9, duration: 0.12 }, 43.48);
+    tl.fromTo("#mos", { opacity: 0, scale: 0.6, y: 30 }, { opacity: 1, scale: 1, y: 0, duration: 0.28, ease: "back.out(2.6)" }, 46.28);
+    tl.to("#mos", { opacity: 0, scale: 0.9, duration: 0.12 }, 47.24);
+    tl.fromTo("#s25 span", { scale: 3, opacity: 0, rotation: -4 }, { scale: 1, opacity: 1, rotation: -8, duration: 0.18, ease: "power4.in" }, 50.73); tl.to("#s25", { opacity: 0, duration: 0.12 }, 52.07);
+    tl.fromTo("#heute", { opacity: 0, scale: 0.6, y: 30 }, { opacity: 1, scale: 1, y: 0, duration: 0.28, ease: "back.out(2.6)" }, 52.25);
+    tl.to("#heute", { opacity: 0, scale: 0.9, duration: 0.12 }, 53.58);
+    tl.fromTo("#zone", { opacity: 0, scale: 0.6, y: 30 }, { opacity: 1, scale: 1, y: 0, duration: 0.28, ease: "back.out(2.6)" }, 55.01);
+    tl.to("#zone", { opacity: 0, scale: 0.9, duration: 0.12 }, 56.21);
+    tl.fromTo("#frage", { opacity: 0, scale: 0.6, y: 30 }, { opacity: 1, scale: 1, y: 0, duration: 0.28, ease: "back.out(2.6)" }, 58.41);
+    tl.to("#frage", { opacity: 0, scale: 0.9, duration: 0.12 }, 64.33);
+    tl.fromTo("#tap", { opacity: 0, y: 80 }, { opacity: 1, y: 0, duration: 0.3 }, 59.61); tl.to("#tap", { scale: 0.8, duration: 0.1, yoyo: true, repeat: 1 }, 60.01);
+    tl.to("#frage .sub", { backgroundColor: "#3a3a44", duration: 0.1 }, 60.06);
+    tl.to("#frage .bell", { rotation: 20, duration: 0.08, yoyo: true, repeat: 7 }, 60.16);
+    window.__timelines["info"] = tl;
+  </script>
+</template>
