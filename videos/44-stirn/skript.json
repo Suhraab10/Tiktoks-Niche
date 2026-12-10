@@ -1,0 +1,189 @@
+[
+ {
+  "who": "N",
+  "voice": "TX3LPaxmHKxFdv7VOQHJ",
+  "text": "In dieser Stadt bleibt alles, was ein Mann sagt, für immer auf seiner Stirn stehen.",
+  "tts": "[excited] In dieser Stadt bleibt alles, was ein Mann sagt, für immer auf seiner Stirn stehen.",
+  "pause_after": 0.42,
+  "stability": 0.5
+ },
+ {
+  "who": "N",
+  "voice": "TX3LPaxmHKxFdv7VOQHJ",
+  "text": "Jedes Wort. Man kann es nicht abwaschen.",
+  "tts": "[dramatic] Jedes Wort. Man kann es nicht abwaschen.",
+  "pause_after": 0.42,
+  "stability": 0.5
+ },
+ {
+  "who": "N",
+  "voice": "TX3LPaxmHKxFdv7VOQHJ",
+  "text": "Mein Papa hat in seinem ganzen Leben nur einen Satz zu Mama gesagt:",
+  "tts": "Mein Papa hat in seinem ganzen Leben nur einen Satz zu Mama gesagt:",
+  "pause_after": 0.42,
+  "stability": 0.5
+ },
+ {
+  "who": "O",
+  "voice": "pqHfZKP75CvOlQylNhV4",
+  "text": "Ich liebe dich.",
+  "tts": "[warmly] Ich liebe dich.",
+  "pause_after": 0.42,
+  "stability": 0.5
+ },
+ {
+  "who": "N",
+  "voice": "TX3LPaxmHKxFdv7VOQHJ",
+  "text": "Seit 20 Jahren steht das auf seiner Stirn. Mama findet's immer noch süß.",
+  "tts": "Seit zwanzig Jahren steht das auf seiner Stirn. Mama findet's immer noch süß.",
+  "pause_after": 0.42,
+  "stability": 0.5
+ },
+ {
+  "who": "N",
+  "voice": "TX3LPaxmHKxFdv7VOQHJ",
+  "text": "Unser Bürgermeister hat im Wahlkampf versprochen:",
+  "tts": "Unser Bürgermeister hat im Wahlkampf versprochen:",
+  "pause_after": 0.42,
+  "stability": 0.5
+ },
+ {
+  "who": "B",
+  "voice": "IKne3meq5aSn9XLyUdCD",
+  "text": "Ich senke die Steuern!",
+  "tts": "[shouting confidently] Ich senke die Steuern!",
+  "pause_after": 0.42,
+  "stability": 0.5
+ },
+ {
+  "who": "N",
+  "voice": "TX3LPaxmHKxFdv7VOQHJ",
+  "text": "Die Steuern sind gestiegen. Der Satz steht immer noch da. Er trägt jetzt eine Mütze. Sogar im Sommer.",
+  "tts": "[laughs] Die Steuern sind gestiegen. Der Satz steht immer noch da. Er trägt jetzt eine Mütze. Sogar im Sommer.",
+  "pause_after": 0.42,
+  "stability": 0.5
+ },
+ {
+  "who": "N",
+  "voice": "TX3LPaxmHKxFdv7VOQHJ",
+  "text": "Deshalb überlegen sich Männer hier sehr genau, was sie sagen. Fast alle.",
+  "tts": "Deshalb überlegen sich Männer hier sehr genau, was sie sagen. Fast alle.",
+  "pause_after": 0.42,
+  "stability": 0.5
+ },
+ {
+  "who": "N",
+  "voice": "TX3LPaxmHKxFdv7VOQHJ",
+  "text": "An der Bushaltestelle hängen jeden Tag drei Typen ab. Als meine Schwester vorbeigeht, ruft einer:",
+  "tts": "[annoyed] An der Bushaltestelle hängen jeden Tag drei Typen ab. Als meine Schwester vorbeigeht, ruft einer:",
+  "pause_after": 0.42,
+  "stability": 0.5
+ },
+ {
+  "who": "M",
+  "voice": "N2lVS1w4EtoT3dr4eOWO",
+  "text": "Ey, geile T***n!",
+  "tts": "[mocking, loud] Ey, geile Titten!",
+  "pause_after": 0.42,
+  "stability": 0.5,
+  "bleep": [
+   2
+  ]
+ },
+ {
+  "who": "N",
+  "voice": "TX3LPaxmHKxFdv7VOQHJ",
+  "text": "Zack. Es steht auf seiner Stirn. In riesigen Buchstaben.",
+  "tts": "[dramatic] Zack. Es steht auf seiner Stirn. In riesigen Buchstaben.",
+  "pause_after": 0.42,
+  "stability": 0.5
+ },
+ {
+  "who": "N",
+  "voice": "TX3LPaxmHKxFdv7VOQHJ",
+  "text": "Seine Kumpels lachen sich kaputt. Dann rufen sie auch was hinterher.",
+  "tts": "Seine Kumpels lachen sich kaputt. Dann rufen sie auch was hinterher.",
+  "pause_after": 0.42,
+  "stability": 0.5
+ },
+ {
+  "who": "N",
+  "voice": "TX3LPaxmHKxFdv7VOQHJ",
+  "text": "Jetzt stehen bei allen dreien Sätze, die ich hier nicht vorlesen darf.",
+  "tts": "[laughs] Jetzt stehen bei allen dreien Sätze, die ich hier nicht vorlesen darf.",
+  "pause_after": 0.42,
+  "stability": 0.5
+ },
+ {
+  "who": "N",
+  "voice": "TX3LPaxmHKxFdv7VOQHJ",
+  "text": "Am nächsten Tag hat der Erste ein Vorstellungsgespräch. Die Chefin liest seine Stirn. Und zeigt auf die Tür.",
+  "tts": "Am nächsten Tag hat der Erste ein Vorstellungsgespräch. Die Chefin liest seine Stirn. Und zeigt auf die Tür.",
+  "pause_after": 0.42,
+  "stability": 0.5
+ },
+ {
+  "who": "N",
+  "voice": "TX3LPaxmHKxFdv7VOQHJ",
+  "text": "Der Zweite hat ein Date. Sie liest seine Stirn und bestellt sich ein Taxi.",
+  "tts": "Der Zweite hat ein Date. Sie liest seine Stirn und bestellt sich ein Taxi.",
+  "pause_after": 0.42,
+  "stability": 0.5
+ },
+ {
+  "who": "N",
+  "voice": "TX3LPaxmHKxFdv7VOQHJ",
+  "text": "Und der Dritte muss nach Hause. Zu seiner Mutter.",
+  "tts": "[dramatic] Und der Dritte muss nach Hause. Zu seiner Mutter.",
+  "pause_after": 0.42,
+  "stability": 0.5
+ },
+ {
+  "who": "N",
+  "voice": "TX3LPaxmHKxFdv7VOQHJ",
+  "text": "Seitdem tragen alle drei Sturmhauben. Und keiner von ihnen ruft je wieder einer Frau etwas hinterher.",
+  "tts": "Seitdem tragen alle drei Sturmhauben. Und keiner von ihnen ruft je wieder einer Frau etwas hinterher.",
+  "pause_after": 0.42,
+  "stability": 0.5
+ },
+ {
+  "who": "N",
+  "voice": "TX3LPaxmHKxFdv7VOQHJ",
+  "text": "Und ich? Ich hab mich nie getraut, was zu sagen. Meine Stirn ist komplett leer.",
+  "tts": "[thoughtful] Und ich? Ich hab mich nie getraut, was zu sagen. Meine Stirn ist komplett leer.",
+  "pause_after": 0.42,
+  "stability": 0.5
+ },
+ {
+  "who": "N",
+  "voice": "TX3LPaxmHKxFdv7VOQHJ",
+  "text": "Bis heute. Lena aus meiner Klasse steht vor mir. Und ich sage:",
+  "tts": "[nervous] Bis heute. Lena aus meiner Klasse steht vor mir. Und ich sage:",
+  "pause_after": 0.42,
+  "stability": 0.5
+ },
+ {
+  "who": "N",
+  "voice": "TX3LPaxmHKxFdv7VOQHJ",
+  "text": "Du bist das Schönste, was ich je gesehen habe.",
+  "tts": "[nervous, softly] Du bist das Schönste, was ich je gesehen habe.",
+  "pause_after": 0.42,
+  "stability": 0.5
+ },
+ {
+  "who": "N",
+  "voice": "TX3LPaxmHKxFdv7VOQHJ",
+  "text": "Jetzt steht es für immer auf meiner Stirn. Und Lena? Sie lacht. Und gibt mir einen Kuss. Genau auf den Satz.",
+  "tts": "[happy] Jetzt steht es für immer auf meiner Stirn. Und Lena? Sie lacht. Und gibt mir einen Kuss. Genau auf den Satz.",
+  "pause_after": 0.42,
+  "stability": 0.5
+ },
+ {
+  "who": "N",
+  "voice": "TX3LPaxmHKxFdv7VOQHJ",
+  "text": "Was würde auf deiner Stirn stehen? Schreib's in die Kommentare!",
+  "tts": "[excited] Was würde auf deiner Stirn stehen? Schreib's in die Kommentare!",
+  "pause_after": 0.3,
+  "stability": 0.5
+ }
+]
