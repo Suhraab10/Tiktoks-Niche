@@ -213,7 +213,7 @@ const GAUGE = new THREE.Group(); { const t = canvasTex(256, 256, (c, w, h) => { 
 const LEVER = new THREE.Group(); { const pl = box(0.9, 0.6, 0.06, M("#9a9888"), 0.02); LEVER.add(pl); const s1 = signMesh("NOTKÜHLUNG", 0.86, 0.16, "#9a9888", "#111", 70); s1.position.set(0, 0.2, 0.035); LEVER.add(s1);
   const lab = signMesh("EIN       AUS", 0.86, 0.12, "#9a9888", "#222", 60); lab.position.set(0, -0.22, 0.035); LEVER.add(lab);
   const arm = new THREE.Group(); arm.position.set(0, -0.04, 0.05); const st = cyl(0.025, 0.025, 0.26, M("#c8ccd0", { metalness: 0.8 }), 8); st.position.y = 0.13; arm.add(st); const kb = sph(0.055, M("#c0261e", { roughness: 0.3 })); kb.position.y = 0.27; arm.add(kb); LEVER.add(arm); LEVER.userData.arm = arm;
-  const lp = sph(0.05, NEON("#40ff60", 2)); lp.position.set(0.34, 0.02, 0.05); LEVER.add(lp); LEVER.userData.lp = lp; LEVER.position.set(0.6, UGY + 1.155, -3.23); LEVER.rotation.x = -1.05; ZONE.add(LEVER); }
+  const lp = sph(0.05, NEON("#40ff60", 2)); lp.position.set(0.34, 0.02, 0.05); LEVER.add(lp); LEVER.userData.lp = lp; LEVER.position.set(0.2, UGY + 1.155, -3.23); LEVER.rotation.x = -1.05; ZONE.add(LEVER); }
 const ALARM = new THREE.Group(); { const b = cyl(0.2, 0.25, 0.35, NEON("#ff2020", 2.4), 16); ALARM.add(b); const g = glow("#ff3030", 3, 0.9); ALARM.add(g); ALARM.position.set(0, UGY + 4.35, -2); ZONE.add(ALARM); }
 const alarmL = new THREE.PointLight("#ff2a1a", 0, 20, 1.2); alarmL.position.set(0, UGY + 3.6, -1); ZONE.add(alarmL);
 // Krankenhaus (Moskau)

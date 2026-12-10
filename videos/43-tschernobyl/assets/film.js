@@ -459,7 +459,7 @@ const GAUGE = new THREE.Group(); { const t = canvasTex(256, 256, (c, w, h) => { 
 const LEVER = new THREE.Group(); { const pl = box(0.9, 0.6, 0.06, M("#9a9888"), 0.02); LEVER.add(pl); const s1 = signMesh("NOTKÜHLUNG", 0.86, 0.16, "#9a9888", "#111", 70); s1.position.set(0, 0.2, 0.035); LEVER.add(s1);
   const lab = signMesh("EIN       AUS", 0.86, 0.12, "#9a9888", "#222", 60); lab.position.set(0, -0.22, 0.035); LEVER.add(lab);
   const arm = new THREE.Group(); arm.position.set(0, -0.04, 0.05); const st = cyl(0.025, 0.025, 0.26, M("#c8ccd0", { metalness: 0.8 }), 8); st.position.y = 0.13; arm.add(st); const kb = sph(0.055, M("#c0261e", { roughness: 0.3 })); kb.position.y = 0.27; arm.add(kb); LEVER.add(arm); LEVER.userData.arm = arm;
-  const lp = sph(0.05, NEON("#40ff60", 2)); lp.position.set(0.34, 0.02, 0.05); LEVER.add(lp); LEVER.userData.lp = lp; LEVER.position.set(0.6, UGY + 1.155, -3.23); LEVER.rotation.x = -1.05; ZONE.add(LEVER); }
+  const lp = sph(0.05, NEON("#40ff60", 2)); lp.position.set(0.34, 0.02, 0.05); LEVER.add(lp); LEVER.userData.lp = lp; LEVER.position.set(0.2, UGY + 1.155, -3.23); LEVER.rotation.x = -1.05; ZONE.add(LEVER); }
 const ALARM = new THREE.Group(); { const b = cyl(0.2, 0.25, 0.35, NEON("#ff2020", 2.4), 16); ALARM.add(b); const g = glow("#ff3030", 3, 0.9); ALARM.add(g); ALARM.position.set(0, UGY + 4.35, -2); ZONE.add(ALARM); }
 const alarmL = new THREE.PointLight("#ff2a1a", 0, 20, 1.2); alarmL.position.set(0, UGY + 3.6, -1); ZONE.add(alarmL);
 // Krankenhaus (Moskau)
@@ -527,7 +527,7 @@ function cast(t) {
   if (IN(T.pl - 0.1, T.wache, t)) { const p = sitAt(PL, BENCH.x, 0.5, BENCH.z + 0.05, 0.15); p.neck.rotation.x = -0.45; p.arms.forEach((a, i) => a.rotation.set(-0.5, 0, i ? -0.2 : 0.2)); p.expr = "smile";
     const k = at(KOLL, BENCH.x - 1.7, 0, BENCH.z + 0.7, 0.9); POSE.coffee(k, t); k.expr = "smile"; k.neck.rotation.y = 0.5; }
   // 7–8) Kontrollraum: Operatoren
-  if (IN(T.kontroll - 0.1, T.expl, t)) { const sh = t > T.gerat + 0.2; const o0 = at(OPS[0], 0.6, UGY, -2.35, Math.PI); const u = smooth(T.schalt + 0.05, T.schalt + 0.4, t) * (1 - smooth(T.ab + 0.3, T.ab + 0.6, t));
+  if (IN(T.kontroll - 0.1, T.expl, t)) { const sh = t > T.gerat + 0.2; const o0 = at(OPS[0], 0.8, UGY, -2.35, Math.PI); const u = smooth(T.schalt + 0.05, T.schalt + 0.4, t) * (1 - smooth(T.ab + 0.3, T.ab + 0.6, t));
     o0.arms[1].rotation.set(lerp(-0.3, -1.2, u), 0, lerp(0, 0.35, u)); o0.neck.rotation.x = 0.3; o0.expr = sh ? "shock" : "neutral"; if (sh) { o0.root.rotation.y = 0.4; o0.arms.forEach((a, i) => a.rotation.set(-2.2, 0, i ? -0.4 : 0.4)); }
     const o1 = at(OPS[1], -1.6, UGY, -0.6, sh ? 0.2 : 0.35); o1.expr = sh ? "shock" : "squint"; if (!sh) o1.arms.forEach((a, i) => a.rotation.set(-1.0, 0, i ? 0.7 : -0.7)); else o1.arms[1].rotation.set(-2.4, 0, -0.2);
     const o2 = at(OPS[2], -4.2, UGY, -2.35, sh ? 0.6 : Math.PI); o2.expr = sh ? "fear" : "neutral"; o2.arms.forEach((a) => a.rotation.set(-0.9, 0, 0)); }
@@ -665,7 +665,7 @@ shot(T.akw, T.block, (lt, t, d) => camSpline(lt, d, [V(10, 29.5, 24), V(8, 30.5,
 shot(T.block, T.kontroll, (lt, t, d) => camSpline(lt, d, [V(B4X + 24, 2, PZ + 112), V(B4X + 18, 2.5, PZ + 104)], [V(B4X, 55, PZ + 30)], ease.sine, 46, 42), { sun: [B4X, 0, PZ + 90], r: 60 });
 // 7) Kontrollraum
 shot(T.kontroll, T.schalt, (lt, t, d) => camSpline(lt, d, [V(5.5, UG + 3.4, 4.5), V(4.6, UG + 3.1, 3.8)], [V(-0.5, UG + 1.4, -3.5), V(0, UG + 1.5, -3.2)], ease.sine, 56, 52));
-shot(T.schalt, T.ab, (lt, t, d) => { camSpline(lt, d, [V(1.15, UG + 1.75, -2.35), V(0.95, UG + 1.62, -2.55)], [V(0.6, UG + 1.16, -3.22)], ease.out, 40, 36); });
+shot(T.schalt, T.ab, (lt, t, d) => { camSpline(lt, d, [V(-0.55, UG + 1.75, -2.3), V(-0.4, UG + 1.62, -2.5)], [V(0.2, UG + 1.16, -3.22)], ease.out, 40, 36); });
 shot(T.ab, T.uhr, (lt, t, d) => { /*UG*/ const h = headW(OPS[1]); camSpline(lt, d, [h.clone().add(V(0.9, 0.0, 2.0)), h.clone().add(V(0.7, -0.05, 1.6))], [h.clone().add(V(0, -0.06, 0))], ease.sine, 44, 40); }, { fill: 0 });
 // 8) 1:23 – Anzeige schießt in den roten Bereich
 shot(T.uhr, T.gerat + 0.25, (lt, t, d) => { camSpline(lt, d, [V(4.75, UG + 3.0, -4.2), V(4.65, UG + 3.04, -4.65)], [V(4.6, UG + 3.05, -5.9)], ease.sine, 44, 40); if (t > T.gerat) shakeCam(t, 0.006); });

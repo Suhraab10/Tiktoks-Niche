@@ -27,7 +27,7 @@ function cast(t) {
   if (IN(T.pl - 0.1, T.wache, t)) { const p = sitAt(PL, BENCH.x, 0.5, BENCH.z + 0.05, 0.15); p.neck.rotation.x = -0.45; p.arms.forEach((a, i) => a.rotation.set(-0.5, 0, i ? -0.2 : 0.2)); p.expr = "smile";
     const k = at(KOLL, BENCH.x - 1.7, 0, BENCH.z + 0.7, 0.9); POSE.coffee(k, t); k.expr = "smile"; k.neck.rotation.y = 0.5; }
   // 7–8) Kontrollraum: Operatoren
-  if (IN(T.kontroll - 0.1, T.expl, t)) { const sh = t > T.gerat + 0.2; const o0 = at(OPS[0], 0.6, UGY, -2.35, Math.PI); const u = smooth(T.schalt + 0.05, T.schalt + 0.4, t) * (1 - smooth(T.ab + 0.3, T.ab + 0.6, t));
+  if (IN(T.kontroll - 0.1, T.expl, t)) { const sh = t > T.gerat + 0.2; const o0 = at(OPS[0], 0.8, UGY, -2.35, Math.PI); const u = smooth(T.schalt + 0.05, T.schalt + 0.4, t) * (1 - smooth(T.ab + 0.3, T.ab + 0.6, t));
     o0.arms[1].rotation.set(lerp(-0.3, -1.2, u), 0, lerp(0, 0.35, u)); o0.neck.rotation.x = 0.3; o0.expr = sh ? "shock" : "neutral"; if (sh) { o0.root.rotation.y = 0.4; o0.arms.forEach((a, i) => a.rotation.set(-2.2, 0, i ? -0.4 : 0.4)); }
     const o1 = at(OPS[1], -1.6, UGY, -0.6, sh ? 0.2 : 0.35); o1.expr = sh ? "shock" : "squint"; if (!sh) o1.arms.forEach((a, i) => a.rotation.set(-1.0, 0, i ? 0.7 : -0.7)); else o1.arms[1].rotation.set(-2.4, 0, -0.2);
     const o2 = at(OPS[2], -4.2, UGY, -2.35, sh ? 0.6 : Math.PI); o2.expr = sh ? "fear" : "neutral"; o2.arms.forEach((a) => a.rotation.set(-0.9, 0, 0)); }
@@ -165,7 +165,7 @@ shot(T.akw, T.block, (lt, t, d) => camSpline(lt, d, [V(10, 29.5, 24), V(8, 30.5,
 shot(T.block, T.kontroll, (lt, t, d) => camSpline(lt, d, [V(B4X + 24, 2, PZ + 112), V(B4X + 18, 2.5, PZ + 104)], [V(B4X, 55, PZ + 30)], ease.sine, 46, 42), { sun: [B4X, 0, PZ + 90], r: 60 });
 // 7) Kontrollraum
 shot(T.kontroll, T.schalt, (lt, t, d) => camSpline(lt, d, [V(5.5, UG + 3.4, 4.5), V(4.6, UG + 3.1, 3.8)], [V(-0.5, UG + 1.4, -3.5), V(0, UG + 1.5, -3.2)], ease.sine, 56, 52));
-shot(T.schalt, T.ab, (lt, t, d) => { camSpline(lt, d, [V(1.15, UG + 1.75, -2.35), V(0.95, UG + 1.62, -2.55)], [V(0.6, UG + 1.16, -3.22)], ease.out, 40, 36); });
+shot(T.schalt, T.ab, (lt, t, d) => { camSpline(lt, d, [V(-0.55, UG + 1.75, -2.3), V(-0.4, UG + 1.62, -2.5)], [V(0.2, UG + 1.16, -3.22)], ease.out, 40, 36); });
 shot(T.ab, T.uhr, (lt, t, d) => { /*UG*/ const h = headW(OPS[1]); camSpline(lt, d, [h.clone().add(V(0.9, 0.0, 2.0)), h.clone().add(V(0.7, -0.05, 1.6))], [h.clone().add(V(0, -0.06, 0))], ease.sine, 44, 40); }, { fill: 0 });
 // 8) 1:23 – Anzeige schießt in den roten Bereich
 shot(T.uhr, T.gerat + 0.25, (lt, t, d) => { camSpline(lt, d, [V(4.75, UG + 3.0, -4.2), V(4.65, UG + 3.04, -4.65)], [V(4.6, UG + 3.05, -5.9)], ease.sine, 44, 40); if (t > T.gerat) shakeCam(t, 0.006); });
