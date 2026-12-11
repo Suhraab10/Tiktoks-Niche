@@ -1,0 +1,146 @@
+[
+{
+"who": "N",
+"voice": "TX3LPaxmHKxFdv7VOQHJ",
+"text": "In dieser Stadt läuft über jedem Kopf ein Countdown. Die Zeit, die du noch hast.",
+"tts": "[mysterious] In dieser Stadt läuft über jedem Kopf ein Countdown. Die Zeit, die du noch hast.",
+"pause_after": 0.6,
+"stability": 0.0
+},
+{
+"who": "N",
+"voice": "TX3LPaxmHKxFdv7VOQHJ",
+"text": "Alle sehen ihn. Nur du selbst nicht.",
+"tts": "[whispers] Alle sehen ihn. Nur du selbst nicht.",
+"pause_after": 2.2,
+"stability": 0.0
+},
+{
+"who": "N",
+"voice": "TX3LPaxmHKxFdv7VOQHJ",
+"text": "Der Bäcker hat noch 54 Jahre. Er lacht den ganzen Tag.",
+"tts": "[amused] Der Bäcker hat noch vierundfünfzig Jahre. Er lacht den ganzen Tag.",
+"pause_after": 0.6,
+"stability": 0.0
+},
+{
+"who": "N",
+"voice": "TX3LPaxmHKxFdv7VOQHJ",
+"text": "Frau Krüger hat noch 3 Stunden. Alle bringen ihr Blumen.",
+"tts": "[sad] Frau Krüger hat noch drei Stunden. Alle bringen ihr Blumen.",
+"pause_after": 2.6,
+"stability": 0.0
+},
+{
+"who": "N",
+"voice": "TX3LPaxmHKxFdv7VOQHJ",
+"text": "Ich bin Mika. Mama sagt immer:",
+"tts": "[softly] Ich bin Mika. Mama sagt immer:",
+"pause_after": 0.3,
+"stability": 0.0
+},
+{
+"who": "M",
+"voice": "EXAVITQu4vr4xnSDxMaL",
+"text": "Du wirst steinalt, Schatz.",
+"tts": "[warmly] Du wirst steinalt, Schatz.",
+"pause_after": 0.6,
+"stability": 0.5
+},
+{
+"who": "N",
+"voice": "TX3LPaxmHKxFdv7VOQHJ",
+"text": "Aber wenn sie mich ansieht, guckt sie nach oben. Und dann weg.",
+"tts": "[thoughtful] Aber wenn sie mich ansieht, guckt sie nach oben. Und dann weg.",
+"pause_after": 2.2,
+"stability": 0.0
+},
+{
+"who": "N",
+"voice": "TX3LPaxmHKxFdv7VOQHJ",
+"text": "Heute Morgen starren mich alle an. Jonas flüstert:",
+"tts": "[nervous] Heute Morgen starren mich alle an. Jonas flüstert:",
+"pause_after": 0.3,
+"stability": 0.0
+},
+{
+"who": "J",
+"voice": "IKne3meq5aSn9XLyUdCD",
+"text": "Mika … bei dir stehen nur noch 14 Stunden.",
+"tts": "[whispers] Mika... bei dir stehen nur noch vierzehn Stunden.",
+"pause_after": 3.0,
+"stability": 0.5
+},
+{
+"who": "N",
+"voice": "TX3LPaxmHKxFdv7VOQHJ",
+"text": "Ich renne nach Hause. Mama weint.",
+"tts": "[panicked] Ich renne nach Hause. Mama weint.",
+"pause_after": 0.6,
+"stability": 0.0
+},
+{
+"who": "M",
+"voice": "EXAVITQu4vr4xnSDxMaL",
+"text": "Als du drei warst, stand bei dir fast Null. Ich hab dich festgehalten. Seitdem lebst du von meiner Zeit.",
+"tts": "[crying] Als du drei warst, stand bei dir fast null. Ich hab dich festgehalten. Seitdem lebst du von meiner Zeit.",
+"pause_after": 0.9,
+"stability": 0.5
+},
+{
+"who": "N",
+"voice": "TX3LPaxmHKxFdv7VOQHJ",
+"text": "Jetzt will sie mir den Rest geben.",
+"tts": "[shocked] Jetzt will sie mir den Rest geben.",
+"pause_after": 0.3,
+"stability": 0.0
+},
+{
+"who": "N",
+"voice": "TX3LPaxmHKxFdv7VOQHJ",
+"text": "Nein, Mama! Das will ich nicht!",
+"tts": "[desperate] Nein, Mama! Das will ich nicht!",
+"pause_after": 2.8,
+"stability": 0.0
+},
+{
+"who": "N",
+"voice": "TX3LPaxmHKxFdv7VOQHJ",
+"text": "Ich will wach bleiben. Aber um halb zwölf fallen mir die Augen zu.",
+"tts": "[sad] Ich will wach bleiben. Aber um halb zwölf fallen mir die Augen zu.",
+"pause_after": 3.0,
+"stability": 0.0
+},
+{
+"who": "N",
+"voice": "TX3LPaxmHKxFdv7VOQHJ",
+"text": "Ich spüre nur noch, wie mich jemand ganz fest hält.",
+"tts": "[whispers] Ich spüre nur noch, wie mich jemand ganz fest hält.",
+"pause_after": 11.0,
+"stability": 0.0
+},
+{
+"who": "N",
+"voice": "TX3LPaxmHKxFdv7VOQHJ",
+"text": "Als ich aufwache, lächelt Mama. Über ihr steht nur noch Null.",
+"tts": "[sad] Als ich aufwache, lächelt Mama. Über ihr steht nur noch Null.",
+"pause_after": 6.0,
+"stability": 0.0
+},
+{
+"who": "N",
+"voice": "TX3LPaxmHKxFdv7VOQHJ",
+"text": "Ich weiß nicht, wie viel Zeit über mir läuft. Aber ich weiß, wie viel sie für sich behalten hat.",
+"tts": "[softly] Ich weiß nicht, wie viel Zeit über mir läuft. Aber ich weiß, wie viel sie für sich behalten hat.",
+"pause_after": 2.2,
+"stability": 0.0
+},
+{
+"who": "N",
+"voice": "TX3LPaxmHKxFdv7VOQHJ",
+"text": "Keine Sekunde.",
+"tts": "[crying] Keine Sekunde.",
+"pause_after": 0.3,
+"stability": 0.0
+}
+]
