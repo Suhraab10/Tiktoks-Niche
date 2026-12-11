@@ -19,7 +19,12 @@ tl.append(f'    tl.fromTo("#hud", {{ opacity: 0, x: -300 }}, {{ opacity: 1, x: 0
 for k, (t0, v) in enumerate(steps):
     tl.append(f'    tl.set("#pv{k}", {{ opacity: 0 }}, 0); tl.set("#pv{k}", {{ opacity: 1 }}, {t0:.2f});' + (f' tl.set("#pv{k - 1}", {{ opacity: 0 }}, {t0:.2f}); tl.fromTo("#pv{k}", {{ scale: 1.5 }}, {{ scale: 1, duration: 0.3, ease: "back.out(3)" }}, {t0:.2f});' if k else ""))
 stamp("r1", T["freiE"] + 0.05, T["freiE"] + 1.5, "RUNDE 1 🥊")
+stamp("r2", T["guckt"] + 0.05, T["guckt"] + 1.2, "RUNDE 2 🔔")
 stamp("ko", T["boden"] + 0.5, T["zahl"], "K.O.?!")
+# REC-Rahmen: Handy-Aufnahmen (Statement des Tätowierers, Gimble Walk)
+for i, (a, b) in enumerate([(T["tnull"], (T["tnull"] + T["ring"]) / 2 + 0.3), (T["filmt"], T["haken"])]):
+    items.append(f'    <div id="rec{i}" class="clip rec" data-start="{a:.2f}" data-duration="{b - a:.2f}" data-track-index="7"><span class="dot"></span>REC</div>')
+    tl.append(f'    tl.to("#rec{i} .dot", {{ opacity: 0.15, duration: 0.3, yoyo: true, repeat: 9 }}, {a:.2f});')
 for i, (key, n) in enumerate([("zahl", "7"), ("acht", "8"), ("neun", "9")]):
     t0 = T[key] + 0.1; t1 = (T["acht"], T["neun"], T["frage"])[i] + 0.05
     stamp(f"n{n}", t0, t1, n, "num")
@@ -37,6 +42,8 @@ out = f'''<template>
     @font-face {{ font-family: "Emoji"; src: url("assets/fonts/NotoColorEmoji.ttf"); }}
     #root {{ position: absolute; inset: 0; pointer-events: none; font-family: "Lilita One", "Emoji", sans-serif; color: #fff; }}
     .box {{ position: absolute; left: 90px; width: 900px; display: flex; flex-direction: column; align-items: center; text-align: center; }}
+    .rec {{ position: absolute; inset: 40px 40px 60px 40px; border: 6px solid rgba(255,255,255,.85); border-radius: 30px; font-size: 64px; padding: 150px 0 0 40px; -webkit-text-stroke: 6px #000; paint-order: stroke fill; }}
+    .rec .dot {{ display: inline-block; width: 46px; height: 46px; border-radius: 50%; background: #ff2b3a; margin-right: 16px; border: 5px solid #000; }}
     .hud {{ position: absolute; left: 44px; top: 170px; display: flex; align-items: center; gap: 12px; padding: 10px 28px 12px 18px; border-radius: 34px; background: rgba(8,10,24,.8); border: 4px solid #e2232b; box-shadow: 0 0 24px rgba(226,35,43,.55); font-size: 60px; }}
     .hud .ic {{ font-family: "Emoji"; font-size: 52px; }}
     .hud .cnt {{ position: relative; width: 300px; height: 70px; color: #ffcf3a; -webkit-text-stroke: 7px #000; paint-order: stroke fill; }}

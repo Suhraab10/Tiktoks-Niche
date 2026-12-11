@@ -122,6 +122,30 @@
  {
   "who": "N",
   "voice": "TX3LPaxmHKxFdv7VOQHJ",
+  "text": "Runde zwei. Das Ringgirl zeigt das Schild.",
+  "tts": "Runde zwei. Das Ringgirl zeigt das Schild.",
+  "pause_after": 1.6,
+  "stability": 0.5
+ },
+ {
+  "who": "K",
+  "voice": "bIHbv24MWmeRgasZH58o",
+  "text": "Wallah billah, Amena Sucuk, die ist so geil!",
+  "tts": "[excited] Wallah billah, Amena Sucuk, die ist so geil!",
+  "pause_after": 0.5,
+  "stability": 0.5
+ },
+ {
+  "who": "N",
+  "voice": "TX3LPaxmHKxFdv7VOQHJ",
+  "text": "Kony guckt nur noch ihr hinterher. Bamm! Voll erwischt.",
+  "tts": "Kohni guckt nur noch ihr hinterher. Bamm! Voll erwischt.",
+  "pause_after": 1.4,
+  "stability": 0.5
+ },
+ {
+  "who": "N",
+  "voice": "TX3LPaxmHKxFdv7VOQHJ",
   "text": "Aber Kony hat einen Move, den keiner kennt.",
   "tts": "[mysterious] Aber Kony hat einen Move, den keiner kennt.",
   "pause_after": 0.3,
@@ -130,17 +154,25 @@
  {
   "who": "K",
   "voice": "bIHbv24MWmeRgasZH58o",
-  "text": "Forehead Attack!",
-  "tts": "[shouting] Forehead Attack!",
-  "pause_after": 4.5,
+  "text": "Der Gimble Walk!",
+  "tts": "[shouting] Der Gimble Walk!",
+  "pause_after": 1.4,
   "stability": 0.5
  },
  {
   "who": "N",
   "voice": "TX3LPaxmHKxFdv7VOQHJ",
-  "text": "Der Tätowierer sieht das Tattoo aus der Nähe. Und lacht so sehr, dass er die Deckung vergisst.",
-  "tts": "Der Tätowierer sieht das Tattoo aus der Nähe. Und lacht so sehr, dass er die Deckung vergisst.",
-  "pause_after": 3.0,
+  "text": "In der Hocke. Arm hoch. Handy an. Er filmt sich dabei selbst.",
+  "tts": "[excited] In der Hocke. Arm hoch. Handy an. Er filmt sich dabei selbst.",
+  "pause_after": 0.9,
+  "stability": 0.5
+ },
+ {
+  "who": "N",
+  "voice": "TX3LPaxmHKxFdv7VOQHJ",
+  "text": "Der Tätowierer schwingt den rechten Haken. Kony duckt sich weg. Und kontert!",
+  "tts": "Der Tätowierer schwingt den rechten Haken. Kohni duckt sich weg. Und kontert!",
+  "pause_after": 1.5,
   "stability": 0.5
  },
  {

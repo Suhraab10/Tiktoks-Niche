@@ -9,6 +9,8 @@ description: Erstellt virale deutsche TikTok-Videos in der Nische "In dieser Sta
 - **Werkzeug:** Videos werden **in Claude Code mit HyperFrames** gebaut und gerendert (siehe Abschnitt „Produktion“).
 - Referenzanalyse der 4 Beispielvideos: `references/analysis.md`.
 
+> **Feste Vorgabe: KEINE Hintergrundmusik in den Videos** – nur Stimme, Soundeffekte und Atmo. (Ältere Abschnitte zu Musik unten gelten nicht mehr.)
+
 ## Kernformel (warum die guten Videos viral gehen)
 
 1. **Übernatürliche Regel, die für ALLE in der Stadt gilt**, in Sekunde 0 visuell gezeigt.
@@ -88,7 +90,7 @@ Regeln: Totale ↔ Nah abwechseln. Bei Schock: Schnitt auf Nahaufnahme. Bei Twis
 ## Audio (gemessen an der Referenz)
 
 - Stimme: lebendig erzählend, mittlere Lage (Grundton ~175 Hz, große Melodiebögen 115–260 Hz), **~170 Wörter/Min**, startet bei **0,0 s**, Pausen max. ~0,6 s (Pausen kürzen!).
-- Stimme mittig/mono, darunter **durchgehend leiser Musikteppich** (Pads/Synth je nach Genre, ca. 15–18 dB unter der Stimme).
+- **KEINE Hintergrundmusik** (feste Vorgabe des Creators ab Video 45): nur Stimme + SFX + Atmo (z. B. Publikum, Stadt, Regen). Stimme mittig/mono.
 - Gesamtlautheit ≈ **−19 LUFS** (Referenz-Audio), keine Stille.
 - Sounds auf sichtbare Aktionen (Tür, Schritte, Ast knackt, Atmen).
 
@@ -102,7 +104,7 @@ CLI: `NODE_USE_ENV_PROXY=1 npx -y hyperframes@0.10.4 <befehl>` im Projektordner 
 4. **Projekt**: `npx hyperframes init videos/<slug> --skip-skills`, **1080×1920, 30 fps**.
 5. **Voiceover** (Deutsch) über `media-use` (HeyGen-Stimme, `--type voice`), danach `npx hyperframes transcribe` für Wort-Zeitstempel → Untertitel und Schnitte daran ausrichten.
 6. **3D-Szene** in Three.js (`references/runtimes.md` von hyperframes): eine Stadt-Welt, Figuren-Rig (Position, Gliederwinkel, Gesichtszustand als Keyframes), Kamera pro Shot als Keyframe-Pfad. Alles deterministisch aus der Timeline-Zeit (`hf-seek`), Zufall nur geseedet.
-7. **Musik + SFX** über `media-use` (`bgm`, `sfx`), unter die Stimme mischen.
+7. **SFX + Atmo** (keine Musik!) über `media-use` (`sfx`), unter die Stimme mischen.
 8. `npx hyperframes check --json` → Fehler beheben → `snapshot --review` → Preview → Render als MP4.
 9. **Caption + 3–5 Hashtags** auf Deutsch (#geschichte #animation #roblox #storytime #fyp).
 
@@ -167,7 +169,7 @@ Vorlage: `videos/02-monte-knossi/` (größere Stadt, Spline-Kamera `camSpline`, 
 ## Ton-Mix (Vorgabe des Creators: Sprecher muss immer klar hörbar sein)
 
 - Nach jedem Render **immer** `python3 tools/mix_audio.py renders/<video>.mp4 renders/<video>-final.mp4` (Vorlage `templates/mix_audio.py`): normalisiert jede SFX-/Musikdatei, komprimiert den Hintergrund, duckt ihn unter der Stimme und kalibriert automatisch auf **24 dB Abstand** (ab Video 08; vorher 16 dB) (Median; 12 dB war dem Creator bei Video 04 noch zu laut) zwischen Stimme und Hintergrund in den Sprechfenstern; Endmix −15 LUFS.
-- Zusätzlich: Effekt-Knaller (99 %-Perzentil der 400-ms-Lautheit) liegen mindestens 6 dB unter der Stimme. SFX-`data-volume` grundsätzlich niedrig (0,15–0,35), Musik ~0,26.
+- Zusätzlich: Effekt-Knaller (99 %-Perzentil der 400-ms-Lautheit) liegen mindestens 6 dB unter der Stimme. SFX-`data-volume` grundsätzlich niedrig (0,15–0,35). **Keine Hintergrundmusik** einbauen.
 - Die Ausgabe „Kontrolle: … min / median / max“ prüfen: min ≥ 12 dB.
 - Film-Grain klein halten (`grain 0.012`), sonst wird der Render riesig (Video 04: 800 MB). Für den Versand mit `libx264 -crf 20 -maxrate 12M` neu kodieren.
 - Hintergrund: Video 03 v2 hatte Effekte bis 12 dB *über* dem Sprecher (ElevenLabs-Voiceover liegt nur bei ~−23 LUFS) → deshalb nie die rohen `data-volume`-Werte allein vertrauen.
@@ -218,7 +220,7 @@ Siehe `references/inspiration-what-if.md`. Bausteine aus Video 03 (`videos/03-oh
 | ≥8 Perspektiven, Schnitt alle 2–3 s, Kamera in Bewegung | ✅ | ❌ statisch, zentriert |
 | Detailreiche Welt + Menschenmengen | ✅ | ❌ leere Sets |
 | Weiße Ein-Wort-Untertitel mit schwarzer Kontur, unter der Bildmitte | ✅ | ❌ auf der Brust der Figur |
-| Stimme ab 0,0 s, ~170 WPM, Musikteppich, keine Wasserzeichen | ✅ | ❌ |
+| Stimme ab 0,0 s, ~170 WPM, keine Hintergrundmusik, keine Wasserzeichen | ✅ | ❌ |
 
 **Bei ≤8/11 Punkten: Idee überarbeiten, bevor produziert wird.**
 

@@ -4,6 +4,8 @@
     @font-face { font-family: "Emoji"; src: url("assets/fonts/NotoColorEmoji.ttf"); }
     #root { position: absolute; inset: 0; pointer-events: none; font-family: "Lilita One", "Emoji", sans-serif; color: #fff; }
     .box { position: absolute; left: 90px; width: 900px; display: flex; flex-direction: column; align-items: center; text-align: center; }
+    .rec { position: absolute; inset: 40px 40px 60px 40px; border: 6px solid rgba(255,255,255,.85); border-radius: 30px; font-size: 64px; padding: 150px 0 0 40px; -webkit-text-stroke: 6px #000; paint-order: stroke fill; }
+    .rec .dot { display: inline-block; width: 46px; height: 46px; border-radius: 50%; background: #ff2b3a; margin-right: 16px; border: 5px solid #000; }
     .hud { position: absolute; left: 44px; top: 170px; display: flex; align-items: center; gap: 12px; padding: 10px 28px 12px 18px; border-radius: 34px; background: rgba(8,10,24,.8); border: 4px solid #e2232b; box-shadow: 0 0 24px rgba(226,35,43,.55); font-size: 60px; }
     .hud .ic { font-family: "Emoji"; font-size: 52px; }
     .hud .cnt { position: relative; width: 300px; height: 70px; color: #ffcf3a; -webkit-text-stroke: 7px #000; paint-order: stroke fill; }
@@ -27,12 +29,15 @@
   <div id="root" data-composition-id="info" data-width="1080" data-height="1920">
     <div id="hud" class="clip hud" data-start="10.64" data-duration="4.70" data-track-index="1"><span class="live">LIVE</span><span class="ic">👁</span><div class="cnt"><span id="pv0">12</span><span id="pv1">8.400</span><span id="pv2">310.000</span><span id="pv3">1.200.000</span><span id="pv4">2.000.000</span></div></div>
     <div id="r1" class="clip stamp" data-start="32.41" data-duration="1.45" data-track-index="4"><span class="">RUNDE 1 🥊</span></div>
-    <div id="ko" class="clip stamp" data-start="53.35" data-duration="1.18" data-track-index="4"><span class="">K.O.?!</span></div>
-    <div id="n7" class="clip stamp" data-start="54.63" data-duration="0.42" data-track-index="4"><span class="num">7</span></div>
-    <div id="n8" class="clip stamp" data-start="55.10" data-duration="0.73" data-track-index="4"><span class="num">8</span></div>
-    <div id="n9" class="clip stamp" data-start="55.88" data-duration="0.65" data-track-index="4"><span class="num">9</span></div>
+    <div id="r2" class="clip stamp" data-start="46.29" data-duration="1.15" data-track-index="4"><span class="">RUNDE 2 🔔</span></div>
+    <div id="ko" class="clip stamp" data-start="60.50" data-duration="1.18" data-track-index="4"><span class="">K.O.?!</span></div>
+    <div id="rec0" class="clip rec" data-start="16.39" data-duration="1.63" data-track-index="7"><span class="dot"></span>REC</div>
+    <div id="rec1" class="clip rec" data-start="54.27" data-duration="1.31" data-track-index="7"><span class="dot"></span>REC</div>
+    <div id="n7" class="clip stamp" data-start="61.78" data-duration="0.43" data-track-index="4"><span class="num">7</span></div>
+    <div id="n8" class="clip stamp" data-start="62.26" data-duration="0.73" data-track-index="4"><span class="num">8</span></div>
+    <div id="n9" class="clip stamp" data-start="63.04" data-duration="0.65" data-track-index="4"><span class="num">9</span></div>
     <div id="vs" class="clip box" data-start="19.10" data-duration="0.95" data-track-index="5" style="top:300px;"><div class="rule"><span style="color:#ff5a5a">KONY</span> 🥊 <span style="color:#7fb0ff">TÄTOWIERER</span></div></div>
-    <div id="frage" class="clip box" data-start="56.68" data-duration="7.84" data-track-index="6" style="top:200px;"><div class="ask">Wer gewinnt? 🤔<br><span style="color:#7fb0ff">TÄTOWIERER</span> oder <span style="color:#ff5a5a">KONY</span>?<br><small>💬 Schreib deinen Tipp in die Kommentare!</small></div><div class="part">TEIL 2 KOMMT 🔥</div><div class="sub"><span class="bell">🔔</span> FOLGEN</div><div class="handle">@Knobelgedanken</div><div id="tap" class="tap">👆</div></div>
+    <div id="frage" class="clip box" data-start="63.84" data-duration="7.84" data-track-index="6" style="top:200px;"><div class="ask">Wer gewinnt? 🤔<br><span style="color:#7fb0ff">TÄTOWIERER</span> oder <span style="color:#ff5a5a">KONY</span>?<br><small>💬 Schreib deinen Tipp in die Kommentare!</small></div><div class="part">TEIL 2 KOMMT 🔥</div><div class="sub"><span class="bell">🔔</span> FOLGEN</div><div class="handle">@Knobelgedanken</div><div id="tap" class="tap">👆</div></div>
   </div>
   <script>
     const tl = gsap.timeline({ paused: true });
@@ -43,18 +48,21 @@
     tl.set("#pv3", { opacity: 0 }, 0); tl.set("#pv3", { opacity: 1 }, 13.54); tl.set("#pv2", { opacity: 0 }, 13.54); tl.fromTo("#pv3", { scale: 1.5 }, { scale: 1, duration: 0.3, ease: "back.out(3)" }, 13.54);
     tl.set("#pv4", { opacity: 0 }, 0); tl.set("#pv4", { opacity: 1 }, 14.54); tl.set("#pv3", { opacity: 0 }, 14.54); tl.fromTo("#pv4", { scale: 1.5 }, { scale: 1, duration: 0.3, ease: "back.out(3)" }, 14.54);
     tl.fromTo("#r1 span", { scale: 3, opacity: 0, rotation: -4 }, { scale: 1, opacity: 1, rotation: -10, duration: 0.18, ease: "power4.in" }, 32.41); tl.to("#r1", { opacity: 0, duration: 0.12 }, 33.73);
-    tl.fromTo("#ko span", { scale: 3, opacity: 0, rotation: -4 }, { scale: 1, opacity: 1, rotation: -10, duration: 0.18, ease: "power4.in" }, 53.35); tl.to("#ko", { opacity: 0, duration: 0.12 }, 54.40);
-    tl.fromTo("#n7 span", { scale: 3, opacity: 0, rotation: -4 }, { scale: 1, opacity: 1, rotation: -10, duration: 0.18, ease: "power4.in" }, 54.63); tl.to("#n7", { opacity: 0, duration: 0.12 }, 54.92);
-    tl.fromTo("#n8 span", { scale: 3, opacity: 0, rotation: -4 }, { scale: 1, opacity: 1, rotation: -10, duration: 0.18, ease: "power4.in" }, 55.10); tl.to("#n8", { opacity: 0, duration: 0.12 }, 55.70);
-    tl.fromTo("#n9 span", { scale: 3, opacity: 0, rotation: -4 }, { scale: 1, opacity: 1, rotation: -10, duration: 0.18, ease: "power4.in" }, 55.88); tl.to("#n9", { opacity: 0, duration: 0.12 }, 56.40);
+    tl.fromTo("#r2 span", { scale: 3, opacity: 0, rotation: -4 }, { scale: 1, opacity: 1, rotation: -10, duration: 0.18, ease: "power4.in" }, 46.29); tl.to("#r2", { opacity: 0, duration: 0.12 }, 47.31);
+    tl.fromTo("#ko span", { scale: 3, opacity: 0, rotation: -4 }, { scale: 1, opacity: 1, rotation: -10, duration: 0.18, ease: "power4.in" }, 60.50); tl.to("#ko", { opacity: 0, duration: 0.12 }, 61.55);
+    tl.to("#rec0 .dot", { opacity: 0.15, duration: 0.3, yoyo: true, repeat: 9 }, 16.39);
+    tl.to("#rec1 .dot", { opacity: 0.15, duration: 0.3, yoyo: true, repeat: 9 }, 54.27);
+    tl.fromTo("#n7 span", { scale: 3, opacity: 0, rotation: -4 }, { scale: 1, opacity: 1, rotation: -10, duration: 0.18, ease: "power4.in" }, 61.78); tl.to("#n7", { opacity: 0, duration: 0.12 }, 62.08);
+    tl.fromTo("#n8 span", { scale: 3, opacity: 0, rotation: -4 }, { scale: 1, opacity: 1, rotation: -10, duration: 0.18, ease: "power4.in" }, 62.26); tl.to("#n8", { opacity: 0, duration: 0.12 }, 62.86);
+    tl.fromTo("#n9 span", { scale: 3, opacity: 0, rotation: -4 }, { scale: 1, opacity: 1, rotation: -10, duration: 0.18, ease: "power4.in" }, 63.04); tl.to("#n9", { opacity: 0, duration: 0.12 }, 63.56);
     tl.fromTo("#vs", { opacity: 0, scale: 0.6, y: 30 }, { opacity: 1, scale: 1, y: 0, duration: 0.28, ease: "back.out(2.6)" }, 19.10);
     tl.to("#vs", { opacity: 0, scale: 0.9, duration: 0.12 }, 19.92);
-    tl.fromTo("#frage", { opacity: 0, scale: 0.6, y: 30 }, { opacity: 1, scale: 1, y: 0, duration: 0.28, ease: "back.out(2.6)" }, 56.68);
-    tl.to("#frage", { opacity: 0, scale: 0.9, duration: 0.12 }, 64.39);
-    tl.fromTo("#frage .part", { scale: 0.3, opacity: 0 }, { scale: 1, opacity: 1, duration: 0.35, ease: "back.out(3)" }, 59.29); tl.set("#frage .part", { opacity: 0 }, 0);
-    tl.fromTo("#tap", { opacity: 0, y: 80 }, { opacity: 1, y: 0, duration: 0.3 }, 59.88); tl.to("#tap", { scale: 0.8, duration: 0.1, yoyo: true, repeat: 1 }, 60.28);
-    tl.to("#frage .sub", { backgroundColor: "#3a3a44", duration: 0.1 }, 60.33);
-    tl.to("#frage .bell", { rotation: 20, duration: 0.08, yoyo: true, repeat: 7 }, 60.43);
+    tl.fromTo("#frage", { opacity: 0, scale: 0.6, y: 30 }, { opacity: 1, scale: 1, y: 0, duration: 0.28, ease: "back.out(2.6)" }, 63.84);
+    tl.to("#frage", { opacity: 0, scale: 0.9, duration: 0.12 }, 71.55);
+    tl.fromTo("#frage .part", { scale: 0.3, opacity: 0 }, { scale: 1, opacity: 1, duration: 0.35, ease: "back.out(3)" }, 66.45); tl.set("#frage .part", { opacity: 0 }, 0);
+    tl.fromTo("#tap", { opacity: 0, y: 80 }, { opacity: 1, y: 0, duration: 0.3 }, 67.04); tl.to("#tap", { scale: 0.8, duration: 0.1, yoyo: true, repeat: 1 }, 67.44);
+    tl.to("#frage .sub", { backgroundColor: "#3a3a44", duration: 0.1 }, 67.49);
+    tl.to("#frage .bell", { rotation: 20, duration: 0.08, yoyo: true, repeat: 7 }, 67.59);
     window.__timelines["info"] = tl;
   </script>
 </template>

@@ -1,6 +1,6 @@
 ---
 name: roblox-shorts
-description: Erstellt deutsche Roblox-YouTube-Shorts/TikToks (9:16, 30–60 s) mit 3D-Roblox-Avataren (Noob, Klötzchen-Figuren, Noppen-Bricks) in Roblox-Spielwelten (Obby, Lava, Tycoon, Brookhaven-artige Städte), emotionaler deutscher ElevenLabs-Stimme, leisen SFX, Hintergrundmusik und Ein-Wort-Untertiteln. Kombiniert den Stufen-Workflow des Skills directing-stickman-videos (Brief → Skript → Storyboard → Preview → Produktion → QA) mit der eigenen Three.js/HyperFrames-Roblox-Engine statt Strichmännchen. Nutzen, wenn ein Roblox-Video, eine Roblox-Geschichte oder ein Roblox-Short gewünscht ist.
+description: Erstellt deutsche Roblox-YouTube-Shorts/TikToks (9:16, 30–60 s) mit 3D-Roblox-Avataren (Noob, Klötzchen-Figuren, Noppen-Bricks) in Roblox-Spielwelten (Obby, Lava, Tycoon, Brookhaven-artige Städte), emotionaler deutscher ElevenLabs-Stimme, leisen SFX (ohne Hintergrundmusik) und Ein-Wort-Untertiteln. Kombiniert den Stufen-Workflow des Skills directing-stickman-videos (Brief → Skript → Storyboard → Preview → Produktion → QA) mit der eigenen Three.js/HyperFrames-Roblox-Engine statt Strichmännchen. Nutzen, wenn ein Roblox-Video, eine Roblox-Geschichte oder ein Roblox-Short gewünscht ist.
 ---
 
 # Roblox-Shorts (Stickman-Workflow × Roblox-3D-Engine)
@@ -35,7 +35,7 @@ Umsetzung: `hookMap(t)` in `renderAt` bildet 0 … s1 auf spätere Filmzeiten ab
    - Masten oder Requisiten vor Gesichtern
    - Lava/Bloom überstrahlt
    - Untertitel über Gesichtern
-6. **Produktion**: SFX + Musik, Overlays, Render, Mix, dann `downloads/`.
+6. **Produktion**: SFX (KEINE Hintergrundmusik), Overlays, Render, Mix, dann `downloads/`.
 7. **QA**: Kontaktbogen des fertigen Videos, Lautheit (Stimme klar vorn), Länge 30–60 s.
 
 ## Feste Vorgaben ab Video 10 (Creator)
@@ -71,7 +71,7 @@ Umsetzung: `hookMap(t)` in `renderAt` bildet 0 … s1 auf spätere Filmzeiten ab
   - Obby, Lava, Checkpoints
   - Chat-Zeilen, Admin/Ban-Memes
 - **Untertitel**: ein Wort bzw. Häppchen, weiß mit schwarzer Kontur, Schlüsselwörter rot/gelb, sparsam Emojis (🧱 🌋 🤓 💸 👑 🔨).
-- **SFX extrem leise, Musik leise darunter.** `python3 tools/mix_audio.py in out 20`
+- **SFX extrem leise, KEINE Hintergrundmusik** (Vorgabe des Creators ab Video 45). `python3 tools/mix_audio.py in out 20`
   - Hintergrund 20 dB unter der Stimme, Effekt-Spitzen mindestens 12 dB darunter.
   - SFX und Musik über ElevenLabs `sound-generation` (Musik mit `loop: true`, ~22 s). Das ist im Free-Plan enthalten.
   - Die Music-API ist kostenpflichtig, also vorher fragen.

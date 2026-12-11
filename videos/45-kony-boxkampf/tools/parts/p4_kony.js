@@ -85,7 +85,8 @@ BAG.face = BAG.children[0].material[0]; BAG.facemap = BAGFACE;
 { const s = signMesh("NO PAIN NO GAIN", 3.4, 0.6, "#151515", "#ffe14a", 90); s.position.set(0, 2.6, -3.47); GYM.add(s); plain(4, 0.05, 3, M("#2a5ad8", { roughness: 0.9 }), 0, 0.03, 0.4, GYM, false); }
 [STUDIO, KROOM, GYM].forEach((g) => g.children.forEach((o) => { if (o.isPointLight && o.intensity > 10) { o.intensity = 9; o.position.z = 0.6; } }));
 // ---------- Boxarena (x 300, unter der Welt) ----------
-const AX = 300, AY = -200, RH = 1.1;   // Ringboden-Höhe
+const AX = 300, AY = -200, RH = 1.1;
+const SROWS = 18, sD = (row) => 7.2 + row * 1.05, sH = (row) => row * 0.6;   // Tribünenreihe: Abstand, Sitzhöhe über 0.5   // Ringboden-Höhe
 const ARENA = new THREE.Group(); ARENA.position.set(AX, AY, 0); TOWN.add(ARENA);
 { const fl = new THREE.Mesh(new THREE.PlaneGeometry(60, 60), M("#121218", { roughness: 0.9 })); fl.rotation.x = -Math.PI / 2; ARENA.add(fl);
   const wm = M("#0b0b12", { roughness: 1, side: THREE.DoubleSide }); for (let k = 0; k < 4; k++) { const w = new THREE.Mesh(new THREE.PlaneGeometry(60, 22), wm); w.position.set(Math.sin(k * Math.PI / 2) * 30, 11, Math.cos(k * Math.PI / 2) * 30); w.rotation.y = k * Math.PI / 2 + Math.PI; ARENA.add(w); }
@@ -100,7 +101,9 @@ const ARENA = new THREE.Group(); ARENA.position.set(AX, AY, 0); TOWN.add(ARENA);
   P.forEach(([x, z], i) => { const p = cyl(0.09, 0.09, 1.6, M("#c8ccd2", { metalness: 0.8, roughness: 0.3 }), 10); p.position.set(x, RH + 0.8, z); ARENA.add(p); const pad = box(0.26, 1.3, 0.26, M(postC[(i + 1) % 4], { roughness: 0.5 }), 0.05); pad.position.set(x, RH + 0.75, z); ARENA.add(pad); });
   const ropeC = ["#d81e2c", "#f4f2ee", "#2350e0"]; for (let k = 0; k < 4; k++) for (let j = 0; j < 3; j++) { const a = P[k], b = P[(k + 1) % 4]; const r = cyl(0.035, 0.035, 6, M(ropeC[j], { roughness: 0.4 }), 8); r.position.set((a[0] + b[0]) / 2, RH + 0.42 + j * 0.42, (a[1] + b[1]) / 2); if (a[1] === b[1]) r.rotation.z = Math.PI / 2; else r.rotation.x = Math.PI / 2; ARENA.add(r); }
   // Tribünen
-  for (let k = 0; k < 4; k++) for (let row = 0; row < 4; row++) { const s = box(16, 0.5, 1.1, M("#1c1c26"), 0.02); const d = 7.2 + row * 1.25; s.position.set(Math.sin(k * Math.PI / 2) * d, 0.25 + row * 0.5, Math.cos(k * Math.PI / 2) * d); s.rotation.y = k * Math.PI / 2; ARENA.add(s); }
+  // Riesentribüne: 18 Reihen pro Seite, stufenweise ansteigend
+  for (let k = 0; k < 4; k++) for (let row = 0; row < SROWS; row++) { const d = sD(row); const s = box(2 * d + 1.2, sH(row) + 0.5, 1.1, M(row % 2 ? "#1c1c26" : "#22222e"), 0.02); s.position.set(Math.sin(k * Math.PI / 2) * d, (sH(row) + 0.5) / 2, Math.cos(k * Math.PI / 2) * d); s.rotation.y = k * Math.PI / 2; ARENA.add(s); }
+  for (let k = 0; k < 4; k++) { const L = new THREE.PointLight("#ffd0a8", 40, 30, 1.2); L.position.set(Math.sin(k * Math.PI / 2) * 17, 13, Math.cos(k * Math.PI / 2) * 17); ARENA.add(L); }
   // Licht-Traverse + Scheinwerfer
   const tr = box(8, 0.3, 8, M("#2a2a30", { metalness: 0.7 })); tr.position.y = 7.5; ARENA.add(tr);
   for (const [x, z] of [[-3.6, -3.6], [3.6, -3.6], [3.6, 3.6], [-3.6, 3.6]]) { const g = glow("#fff4dc", 2.2, 0.9); g.position.set(x, 7.2, z); ARENA.add(g); const sl = new THREE.SpotLight("#fff2dc", 14, 20, 0.55, 0.5, 1.2); sl.position.set(x, 7.2, z); sl.target.position.set(0, RH, 0); ARENA.add(sl); ARENA.add(sl.target); }
@@ -109,8 +112,8 @@ const ARENA = new THREE.Group(); ARENA.position.set(AX, AY, 0); TOWN.add(ARENA);
   const scr = signMesh("KONY  VS  TÄTOWIERER", 12, 2.2, "#0b0b18", "#ffe14a", 64, { border: "#ff2bd6" }); scr.position.set(0, 10, -29.8); ARENA.add(scr);
   const scr2 = scr.clone(); scr2.position.set(0, 10, 29.8); scr2.rotation.y = Math.PI; ARENA.add(scr2);
   // Handylichter im Publikum
-  const r = mulberry32(5); for (let i = 0; i < 90; i++) { const k = Math.floor(r() * 4), row = Math.floor(r() * 4), off = (r() - 0.5) * 15; const d = 7.4 + row * 1.25; const g = glow(r() > 0.5 ? "#ffffff" : "#bfe0ff", 0.18, 0.9); const a = k * Math.PI / 2;
-    g.position.set(Math.sin(a) * d + Math.cos(a) * off, 1.9 + row * 0.5, Math.cos(a) * d - Math.sin(a) * off); ARENA.add(g); } }
+  const r = mulberry32(5); for (let i = 0; i < 320; i++) { const k = Math.floor(r() * 4), row = Math.floor(r() * SROWS), d = sD(row) + 0.2, off = (r() - 0.5) * 2 * d * 0.9; const g = glow(r() > 0.5 ? "#ffffff" : "#bfe0ff", 0.18, 0.9); const a = k * Math.PI / 2;
+    g.position.set(Math.sin(a) * d + Math.cos(a) * off, 1.9 + sH(row), Math.cos(a) * d - Math.sin(a) * off); ARENA.add(g); } }
 const RINGC = V(AX, AY + RH, 0);
 // Gong / Glocke
 const BELL = new THREE.Group(); { const b = cyl(0.22, 0.22, 0.08, M("#d8b040", { metalness: 0.9, roughness: 0.2 }), 24); b.rotation.x = Math.PI / 2; BELL.add(b); BELL.position.set(AX + 4.2, AY + 1.6, 3.6); TOWN.add(BELL); }
@@ -127,3 +130,31 @@ const LIVETEX = (views) => canvasTex(360, 640, (c, w, h) => { c.fillStyle = "#1b
   c.fillStyle = "#e2232b"; c.beginPath(); c.roundRect(20, 20, 110, 48, 10); c.fill(); c.fillStyle = "#fff"; c.font = "700 36px 'Lilita One'"; c.fillText("LIVE", 38, 57); c.fillStyle = "rgba(0,0,0,.5)"; c.beginPath(); c.roundRect(140, 20, 200, 48, 10); c.fill(); c.fillStyle = "#fff"; c.font = "700 32px 'Lilita One'"; c.fillText("👁 " + views, 152, 55);
   c.font = "700 26px 'Lilita One'"; ["W Kony 🔥", "bro ist cooked 💀", "wallah billah", "SCHIEF?? 😂"].forEach((m2, i) => { c.fillStyle = "rgba(0,0,0,.45)"; c.fillRect(16, 470 + i * 40, 300, 34); c.fillStyle = "#fff"; c.fillText(m2, 24, 496 + i * 40); }); });
 const PHONEB = new THREE.Group(); { PHONEB.add(box(0.36, 0.66, 0.03, M("#111", { roughness: 0.3 }), 0.04)); PHONEB.scr = new THREE.Mesh(new THREE.PlaneGeometry(0.32, 0.6), new THREE.MeshBasicMaterial({ map: LIVETEX("2.000.000") })); PHONEB.scr.position.z = 0.017; PHONEB.add(PHONEB.scr); TOWN.add(PHONEB); PHONEB.visible = false; }
+
+// ---------- Ausverkauft: Publikum als Instanzen (Körper, Kopf, hochgerissener Arm) ----------
+const CROWD = (() => { const r = mulberry32(77), P = [];
+  for (let k = 0; k < 4; k++) for (let row = 0; row < SROWS; row++) { const d = sD(row), n = Math.floor((2 * d) / 0.62); for (let j = 0; j < n; j++) { const off = -d + (j + 0.5) * (2 * d / n) + (r() - 0.5) * 0.12;
+    if (row < 3 && Math.abs(off) < 5.4) continue; if (r() < 0.04) continue; P.push({ k, row, off, d: d + 0.1, ph: r() * 6.28, arm: r() < 0.45, s: 0.85 + r() * 0.25 }); } }
+  const N = P.length, cols = ["#c0392b", "#2e86c1", "#27ae60", "#8e44ad", "#e67e22", "#f1c40f", "#e84393", "#f4f2ee", "#111114", "#ff6b81", "#00a8cc", "#d81e2c", "#2350e0"], skins = ["#f2c9a0", "#e0ac84", "#c68a62", "#8d5a3c", "#f5d5b8"];
+  const body = new THREE.InstancedMesh(new THREE.CapsuleGeometry(0.2, 0.3, 4, 10), new THREE.MeshStandardMaterial({ roughness: 0.8 }), N);
+  const head = new THREE.InstancedMesh(new THREE.SphereGeometry(0.2, 14, 10), new THREE.MeshStandardMaterial({ roughness: 0.6 }), N);
+  const arm = new THREE.InstancedMesh(new THREE.CapsuleGeometry(0.05, 0.36, 3, 6), new THREE.MeshStandardMaterial({ roughness: 0.7 }), N);
+  const c = new THREE.Color(); P.forEach((p, i) => { body.setColorAt(i, c.set(cols[Math.floor(r() * cols.length)])); const sk = skins[Math.floor(r() * skins.length)]; head.setColorAt(i, c.set(sk)); arm.setColorAt(i, c.set(sk)); });
+  [body, head, arm].forEach((m) => { m.frustumCulled = false; ARENA.add(m); });
+  const o = new THREE.Object3D();
+  function update(t, hype) { P.forEach((p, i) => { const a = p.k * Math.PI / 2, x = Math.sin(a) * p.d + Math.cos(a) * p.off, z = Math.cos(a) * p.d - Math.sin(a) * p.off, y0 = 0.5 + sH(p.row);
+      const j = Math.abs(Math.sin(t * (hype ? 7 : 2.2) + p.ph)) * (hype ? 0.16 : 0.03);
+      o.rotation.set(0, a + Math.PI, 0); o.scale.setScalar(p.s); o.position.set(x, y0 + 0.36 * p.s + j, z); o.updateMatrix(); body.setMatrixAt(i, o.matrix);
+      o.position.set(x, y0 + 0.78 * p.s + j, z); o.updateMatrix(); head.setMatrixAt(i, o.matrix);
+      const up = hype || p.arm; o.position.set(x + Math.cos(a) * 0.2 * p.s, y0 + (up ? 0.86 : 0.4) * p.s + j, z - Math.sin(a) * 0.2 * p.s); o.rotation.set(0, a + Math.PI, up ? Math.sin(t * 6 + p.ph) * 0.3 : 0.2); o.updateMatrix(); arm.setMatrixAt(i, o.matrix); });
+    [body, head, arm].forEach((m) => (m.instanceMatrix.needsUpdate = true)); }
+  return { update, N }; })();
+// ---------- Ringgirl mit RUNDE-2-Schild ----------
+const RGIRL = mk({ seed: 730, skin: "#eebc98", top: "#ff3d7f", pants: "#14141a", shoe: "#f4f2ee", hair: "#3a2216", brow: "#3a2216", hairStyle: "long", scale: 0.6 });
+for (const s of [-1, 1]) { const e = mm(ell(0.05, 0.05, 0.05), M("#ffd760", { metalness: 0.9, roughness: 0.2 }), s * HR * 0.99, HC - 0.2, 0); RGIRL.neck.add(e); }
+{ const lips = mm(ell(0.085, 0.03, 0.02), M("#d81e5a", { roughness: 0.4 }), 0, -0.2, fz(0, -0.2, 0.0)); RGIRL.mouth.parent.add(lips); RGIRL.lips = lips; }
+const SIGN = new THREE.Group(); { const t = canvasTex(512, 300, (c, w, h) => { c.fillStyle = "#fff"; c.fillRect(0, 0, w, h); c.strokeStyle = "#ff3d7f"; c.lineWidth = 18; c.strokeRect(9, 9, w - 18, h - 18); c.fillStyle = "#111"; c.font = "700 70px 'Lilita One'"; c.textAlign = "center"; c.fillText("RUNDE", w / 2, 120); c.fillStyle = "#e2232b"; c.font = "700 150px 'Lilita One'"; c.fillText("2", w / 2, 262); });
+  SIGN.add(box(0.95, 0.56, 0.03, M("#f4f2ee"), 0.02)); for (const z of [0.017, -0.017]) { const p = new THREE.Mesh(new THREE.PlaneGeometry(0.9, 0.52), new THREE.MeshStandardMaterial({ map: t, roughness: 0.6 })); p.position.z = z; if (z < 0) p.rotation.y = Math.PI; SIGN.add(p); } SIGN.visible = false; TOWN.add(SIGN); }
+// ---------- Konys Handy für den Gimble Walk (Bildschirm zeigt Aufnahme) ----------
+const KPHONE = new THREE.Group(); { KPHONE.add(box(0.2, 0.38, 0.03, M("#111", { roughness: 0.3 }), 0.03)); const t = canvasTex(128, 240, (c, w, h) => { const g = c.createLinearGradient(0, 0, 0, h); g.addColorStop(0, "#3a4a6a"); g.addColorStop(1, "#1a1a2a"); c.fillStyle = g; c.fillRect(0, 0, w, h); c.fillStyle = "#ff2b3a"; c.beginPath(); c.arc(24, 24, 11, 0, 7); c.fill(); c.fillStyle = "#fff"; c.font = "700 22px 'Lilita One'"; c.fillText("REC", 42, 32); c.fillStyle = "#f0c8a8"; c.beginPath(); c.arc(64, 140, 40, 0, 7); c.fill(); c.fillStyle = "#ecd88e"; c.fillRect(30, 92, 68, 18); });
+  const sc = new THREE.Mesh(new THREE.PlaneGeometry(0.18, 0.35), new THREE.MeshBasicMaterial({ map: t })); sc.position.z = 0.017; KPHONE.add(sc); const lens = mm(ell(0.025, 0.025, 0.01), M("#333", { metalness: 0.8 }), 0.05, 0.14, -0.018); KPHONE.add(lens); KPHONE.visible = false; TOWN.add(KPHONE); }

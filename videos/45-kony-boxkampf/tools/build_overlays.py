@@ -6,8 +6,8 @@ NAMES = {"K": "KONYGEBONY", "T": "DER TÄTOWIERER", "R": "RINGRICHTER"}
 NCOL = {"K": "#ff5a5a", "T": "#5aa0ff", "R": "#ffd23a"}
 for k, ws in enumerate(SEG):
     disp = S[k]["text"].split(); SEG[k] = [(disp[j], a, b) for (_, a, b, j) in ws if j < len(disp)]
-ROT = ("stirn", "tattoo", "wallah", "billah", "skills", "ring", "millionen", "cooked", "sheesh", "tack", "forehead", "attack", "boden", "neun", "legende", "live", "schief", "gesicht", "ausverkauft", "gleichzeitig")
-EMOJI = {"tattoo": "🖋️", "legende": "👑", "live": "🔴", "millionen": "👀", "ring": "🥊", "cooked": "💀", "sheesh": "😮‍💨", "sandsack": "🎯", "ausverkauft": "🏟️", "tattoomaschine": "⚡", "move": "🤫", "forehead": "🤯", "lacht": "😂", "boden": "💥", "kommentare": "💬"}
+ROT = ("stirn", "tattoo", "wallah", "billah", "skills", "ring", "millionen", "cooked", "sheesh", "tack", "gimble", "walk", "amena", "sucuk", "geil", "ringgirl", "kontert", "haken", "boden", "neun", "legende", "live", "schief", "gesicht", "ausverkauft", "gleichzeitig")
+EMOJI = {"tattoo": "🖋️", "legende": "👑", "live": "🔴", "millionen": "👀", "ring": "🥊", "cooked": "💀", "sheesh": "😮‍💨", "sandsack": "🎯", "ausverkauft": "🏟️", "tattoomaschine": "⚡", "move": "🤫", "ringgirl": "😍", "gimble": "📱", "kontert": "🤯", "boden": "💥", "kommentare": "💬"}
 used, items = set(), []
 for k in range(1, len(SEG)):  # Hook-Sätze (0 und letzter) übernimmt die Hook-Animation
     ws = SEG[k]; who = S[k]["who"]; cur = []

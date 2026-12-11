@@ -571,7 +571,8 @@ BAG.face = BAG.children[0].material[0]; BAG.facemap = BAGFACE;
 { const s = signMesh("NO PAIN NO GAIN", 3.4, 0.6, "#151515", "#ffe14a", 90); s.position.set(0, 2.6, -3.47); GYM.add(s); plain(4, 0.05, 3, M("#2a5ad8", { roughness: 0.9 }), 0, 0.03, 0.4, GYM, false); }
 [STUDIO, KROOM, GYM].forEach((g) => g.children.forEach((o) => { if (o.isPointLight && o.intensity > 10) { o.intensity = 9; o.position.z = 0.6; } }));
 // ---------- Boxarena (x 300, unter der Welt) ----------
-const AX = 300, AY = -200, RH = 1.1;   // Ringboden-Höhe
+const AX = 300, AY = -200, RH = 1.1;
+const SROWS = 18, sD = (row) => 7.2 + row * 1.05, sH = (row) => row * 0.6;   // Tribünenreihe: Abstand, Sitzhöhe über 0.5   // Ringboden-Höhe
 const ARENA = new THREE.Group(); ARENA.position.set(AX, AY, 0); TOWN.add(ARENA);
 { const fl = new THREE.Mesh(new THREE.PlaneGeometry(60, 60), M("#121218", { roughness: 0.9 })); fl.rotation.x = -Math.PI / 2; ARENA.add(fl);
   const wm = M("#0b0b12", { roughness: 1, side: THREE.DoubleSide }); for (let k = 0; k < 4; k++) { const w = new THREE.Mesh(new THREE.PlaneGeometry(60, 22), wm); w.position.set(Math.sin(k * Math.PI / 2) * 30, 11, Math.cos(k * Math.PI / 2) * 30); w.rotation.y = k * Math.PI / 2 + Math.PI; ARENA.add(w); }
@@ -586,7 +587,9 @@ const ARENA = new THREE.Group(); ARENA.position.set(AX, AY, 0); TOWN.add(ARENA);
   P.forEach(([x, z], i) => { const p = cyl(0.09, 0.09, 1.6, M("#c8ccd2", { metalness: 0.8, roughness: 0.3 }), 10); p.position.set(x, RH + 0.8, z); ARENA.add(p); const pad = box(0.26, 1.3, 0.26, M(postC[(i + 1) % 4], { roughness: 0.5 }), 0.05); pad.position.set(x, RH + 0.75, z); ARENA.add(pad); });
   const ropeC = ["#d81e2c", "#f4f2ee", "#2350e0"]; for (let k = 0; k < 4; k++) for (let j = 0; j < 3; j++) { const a = P[k], b = P[(k + 1) % 4]; const r = cyl(0.035, 0.035, 6, M(ropeC[j], { roughness: 0.4 }), 8); r.position.set((a[0] + b[0]) / 2, RH + 0.42 + j * 0.42, (a[1] + b[1]) / 2); if (a[1] === b[1]) r.rotation.z = Math.PI / 2; else r.rotation.x = Math.PI / 2; ARENA.add(r); }
   // Tribünen
-  for (let k = 0; k < 4; k++) for (let row = 0; row < 4; row++) { const s = box(16, 0.5, 1.1, M("#1c1c26"), 0.02); const d = 7.2 + row * 1.25; s.position.set(Math.sin(k * Math.PI / 2) * d, 0.25 + row * 0.5, Math.cos(k * Math.PI / 2) * d); s.rotation.y = k * Math.PI / 2; ARENA.add(s); }
+  // Riesentribüne: 18 Reihen pro Seite, stufenweise ansteigend
+  for (let k = 0; k < 4; k++) for (let row = 0; row < SROWS; row++) { const d = sD(row); const s = box(2 * d + 1.2, sH(row) + 0.5, 1.1, M(row % 2 ? "#1c1c26" : "#22222e"), 0.02); s.position.set(Math.sin(k * Math.PI / 2) * d, (sH(row) + 0.5) / 2, Math.cos(k * Math.PI / 2) * d); s.rotation.y = k * Math.PI / 2; ARENA.add(s); }
+  for (let k = 0; k < 4; k++) { const L = new THREE.PointLight("#ffd0a8", 40, 30, 1.2); L.position.set(Math.sin(k * Math.PI / 2) * 17, 13, Math.cos(k * Math.PI / 2) * 17); ARENA.add(L); }
   // Licht-Traverse + Scheinwerfer
   const tr = box(8, 0.3, 8, M("#2a2a30", { metalness: 0.7 })); tr.position.y = 7.5; ARENA.add(tr);
   for (const [x, z] of [[-3.6, -3.6], [3.6, -3.6], [3.6, 3.6], [-3.6, 3.6]]) { const g = glow("#fff4dc", 2.2, 0.9); g.position.set(x, 7.2, z); ARENA.add(g); const sl = new THREE.SpotLight("#fff2dc", 14, 20, 0.55, 0.5, 1.2); sl.position.set(x, 7.2, z); sl.target.position.set(0, RH, 0); ARENA.add(sl); ARENA.add(sl.target); }
@@ -595,8 +598,8 @@ const ARENA = new THREE.Group(); ARENA.position.set(AX, AY, 0); TOWN.add(ARENA);
   const scr = signMesh("KONY  VS  TÄTOWIERER", 12, 2.2, "#0b0b18", "#ffe14a", 64, { border: "#ff2bd6" }); scr.position.set(0, 10, -29.8); ARENA.add(scr);
   const scr2 = scr.clone(); scr2.position.set(0, 10, 29.8); scr2.rotation.y = Math.PI; ARENA.add(scr2);
   // Handylichter im Publikum
-  const r = mulberry32(5); for (let i = 0; i < 90; i++) { const k = Math.floor(r() * 4), row = Math.floor(r() * 4), off = (r() - 0.5) * 15; const d = 7.4 + row * 1.25; const g = glow(r() > 0.5 ? "#ffffff" : "#bfe0ff", 0.18, 0.9); const a = k * Math.PI / 2;
-    g.position.set(Math.sin(a) * d + Math.cos(a) * off, 1.9 + row * 0.5, Math.cos(a) * d - Math.sin(a) * off); ARENA.add(g); } }
+  const r = mulberry32(5); for (let i = 0; i < 320; i++) { const k = Math.floor(r() * 4), row = Math.floor(r() * SROWS), d = sD(row) + 0.2, off = (r() - 0.5) * 2 * d * 0.9; const g = glow(r() > 0.5 ? "#ffffff" : "#bfe0ff", 0.18, 0.9); const a = k * Math.PI / 2;
+    g.position.set(Math.sin(a) * d + Math.cos(a) * off, 1.9 + sH(row), Math.cos(a) * d - Math.sin(a) * off); ARENA.add(g); } }
 const RINGC = V(AX, AY + RH, 0);
 // Gong / Glocke
 const BELL = new THREE.Group(); { const b = cyl(0.22, 0.22, 0.08, M("#d8b040", { metalness: 0.9, roughness: 0.2 }), 24); b.rotation.x = Math.PI / 2; BELL.add(b); BELL.position.set(AX + 4.2, AY + 1.6, 3.6); TOWN.add(BELL); }
@@ -613,11 +616,39 @@ const LIVETEX = (views) => canvasTex(360, 640, (c, w, h) => { c.fillStyle = "#1b
   c.fillStyle = "#e2232b"; c.beginPath(); c.roundRect(20, 20, 110, 48, 10); c.fill(); c.fillStyle = "#fff"; c.font = "700 36px 'Lilita One'"; c.fillText("LIVE", 38, 57); c.fillStyle = "rgba(0,0,0,.5)"; c.beginPath(); c.roundRect(140, 20, 200, 48, 10); c.fill(); c.fillStyle = "#fff"; c.font = "700 32px 'Lilita One'"; c.fillText("👁 " + views, 152, 55);
   c.font = "700 26px 'Lilita One'"; ["W Kony 🔥", "bro ist cooked 💀", "wallah billah", "SCHIEF?? 😂"].forEach((m2, i) => { c.fillStyle = "rgba(0,0,0,.45)"; c.fillRect(16, 470 + i * 40, 300, 34); c.fillStyle = "#fff"; c.fillText(m2, 24, 496 + i * 40); }); });
 const PHONEB = new THREE.Group(); { PHONEB.add(box(0.36, 0.66, 0.03, M("#111", { roughness: 0.3 }), 0.04)); PHONEB.scr = new THREE.Mesh(new THREE.PlaneGeometry(0.32, 0.6), new THREE.MeshBasicMaterial({ map: LIVETEX("2.000.000") })); PHONEB.scr.position.z = 0.017; PHONEB.add(PHONEB.scr); TOWN.add(PHONEB); PHONEB.visible = false; }
+
+// ---------- Ausverkauft: Publikum als Instanzen (Körper, Kopf, hochgerissener Arm) ----------
+const CROWD = (() => { const r = mulberry32(77), P = [];
+  for (let k = 0; k < 4; k++) for (let row = 0; row < SROWS; row++) { const d = sD(row), n = Math.floor((2 * d) / 0.62); for (let j = 0; j < n; j++) { const off = -d + (j + 0.5) * (2 * d / n) + (r() - 0.5) * 0.12;
+    if (row < 3 && Math.abs(off) < 5.4) continue; if (r() < 0.04) continue; P.push({ k, row, off, d: d + 0.1, ph: r() * 6.28, arm: r() < 0.45, s: 0.85 + r() * 0.25 }); } }
+  const N = P.length, cols = ["#c0392b", "#2e86c1", "#27ae60", "#8e44ad", "#e67e22", "#f1c40f", "#e84393", "#f4f2ee", "#111114", "#ff6b81", "#00a8cc", "#d81e2c", "#2350e0"], skins = ["#f2c9a0", "#e0ac84", "#c68a62", "#8d5a3c", "#f5d5b8"];
+  const body = new THREE.InstancedMesh(new THREE.CapsuleGeometry(0.2, 0.3, 4, 10), new THREE.MeshStandardMaterial({ roughness: 0.8 }), N);
+  const head = new THREE.InstancedMesh(new THREE.SphereGeometry(0.2, 14, 10), new THREE.MeshStandardMaterial({ roughness: 0.6 }), N);
+  const arm = new THREE.InstancedMesh(new THREE.CapsuleGeometry(0.05, 0.36, 3, 6), new THREE.MeshStandardMaterial({ roughness: 0.7 }), N);
+  const c = new THREE.Color(); P.forEach((p, i) => { body.setColorAt(i, c.set(cols[Math.floor(r() * cols.length)])); const sk = skins[Math.floor(r() * skins.length)]; head.setColorAt(i, c.set(sk)); arm.setColorAt(i, c.set(sk)); });
+  [body, head, arm].forEach((m) => { m.frustumCulled = false; ARENA.add(m); });
+  const o = new THREE.Object3D();
+  function update(t, hype) { P.forEach((p, i) => { const a = p.k * Math.PI / 2, x = Math.sin(a) * p.d + Math.cos(a) * p.off, z = Math.cos(a) * p.d - Math.sin(a) * p.off, y0 = 0.5 + sH(p.row);
+      const j = Math.abs(Math.sin(t * (hype ? 7 : 2.2) + p.ph)) * (hype ? 0.16 : 0.03);
+      o.rotation.set(0, a + Math.PI, 0); o.scale.setScalar(p.s); o.position.set(x, y0 + 0.36 * p.s + j, z); o.updateMatrix(); body.setMatrixAt(i, o.matrix);
+      o.position.set(x, y0 + 0.78 * p.s + j, z); o.updateMatrix(); head.setMatrixAt(i, o.matrix);
+      const up = hype || p.arm; o.position.set(x + Math.cos(a) * 0.2 * p.s, y0 + (up ? 0.86 : 0.4) * p.s + j, z - Math.sin(a) * 0.2 * p.s); o.rotation.set(0, a + Math.PI, up ? Math.sin(t * 6 + p.ph) * 0.3 : 0.2); o.updateMatrix(); arm.setMatrixAt(i, o.matrix); });
+    [body, head, arm].forEach((m) => (m.instanceMatrix.needsUpdate = true)); }
+  return { update, N }; })();
+// ---------- Ringgirl mit RUNDE-2-Schild ----------
+const RGIRL = mk({ seed: 730, skin: "#eebc98", top: "#ff3d7f", pants: "#14141a", shoe: "#f4f2ee", hair: "#3a2216", brow: "#3a2216", hairStyle: "long", scale: 0.6 });
+for (const s of [-1, 1]) { const e = mm(ell(0.05, 0.05, 0.05), M("#ffd760", { metalness: 0.9, roughness: 0.2 }), s * HR * 0.99, HC - 0.2, 0); RGIRL.neck.add(e); }
+{ const lips = mm(ell(0.085, 0.03, 0.02), M("#d81e5a", { roughness: 0.4 }), 0, -0.2, fz(0, -0.2, 0.0)); RGIRL.mouth.parent.add(lips); RGIRL.lips = lips; }
+const SIGN = new THREE.Group(); { const t = canvasTex(512, 300, (c, w, h) => { c.fillStyle = "#fff"; c.fillRect(0, 0, w, h); c.strokeStyle = "#ff3d7f"; c.lineWidth = 18; c.strokeRect(9, 9, w - 18, h - 18); c.fillStyle = "#111"; c.font = "700 70px 'Lilita One'"; c.textAlign = "center"; c.fillText("RUNDE", w / 2, 120); c.fillStyle = "#e2232b"; c.font = "700 150px 'Lilita One'"; c.fillText("2", w / 2, 262); });
+  SIGN.add(box(0.95, 0.56, 0.03, M("#f4f2ee"), 0.02)); for (const z of [0.017, -0.017]) { const p = new THREE.Mesh(new THREE.PlaneGeometry(0.9, 0.52), new THREE.MeshStandardMaterial({ map: t, roughness: 0.6 })); p.position.z = z; if (z < 0) p.rotation.y = Math.PI; SIGN.add(p); } SIGN.visible = false; TOWN.add(SIGN); }
+// ---------- Konys Handy für den Gimble Walk (Bildschirm zeigt Aufnahme) ----------
+const KPHONE = new THREE.Group(); { KPHONE.add(box(0.2, 0.38, 0.03, M("#111", { roughness: 0.3 }), 0.03)); const t = canvasTex(128, 240, (c, w, h) => { const g = c.createLinearGradient(0, 0, 0, h); g.addColorStop(0, "#3a4a6a"); g.addColorStop(1, "#1a1a2a"); c.fillStyle = g; c.fillRect(0, 0, w, h); c.fillStyle = "#ff2b3a"; c.beginPath(); c.arc(24, 24, 11, 0, 7); c.fill(); c.fillStyle = "#fff"; c.font = "700 22px 'Lilita One'"; c.fillText("REC", 42, 32); c.fillStyle = "#f0c8a8"; c.beginPath(); c.arc(64, 140, 40, 0, 7); c.fill(); c.fillStyle = "#ecd88e"; c.fillRect(30, 92, 68, 18); });
+  const sc = new THREE.Mesh(new THREE.PlaneGeometry(0.18, 0.35), new THREE.MeshBasicMaterial({ map: t })); sc.position.z = 0.017; KPHONE.add(sc); const lens = mm(ell(0.025, 0.025, 0.01), M("#333", { metalness: 0.8 }), 0.05, 0.14, -0.018); KPHONE.add(lens); KPHONE.visible = false; TOWN.add(KPHONE); }
 // =====================================================================
 // Video 45 „Kony vs. Tätowierer“ – Figuren, Kampf, Kamera, Rendern (reine Funktion von t)
 // =====================================================================
 function talkAmt(t, who) { const w = TALK.find((q) => q.who === who && t >= q.s && t < q.e); if (!w) return 0; return 0.15 + Math.abs(Math.sin(t * 15 + Math.sin(t * 7) * 2)) * 0.45; }
-const ALL = [...OLD, KONY, KONYR, TATT, TATTR, REF, ...FANS];
+const ALL = [...OLD, KONY, KONYR, TATT, TATTR, REF, RGIRL, ...FANS];
 function show(c) { c.root.visible = true; resetPose(c); c.root.rotation.order = "YXZ"; const w = c.wide || 1; c.root.scale.set(c.sc * w, c.sc, c.sc * w); c.closed = 0; }
 function at(c, x, y, z, yaw) { show(c); c.root.position.set(x, y, z); c.root.rotation.y = yaw; return c; }
 function walkTo(c, a, b, t0, t1, t, sp = 7) { const u = clamp((t - t0) / (t1 - t0)); const p = a.clone().lerp(b, u); const d = b.clone().sub(a); at(c, p.x, p.y, p.z, Math.atan2(d.x, d.z)); if (u > 0 && u < 1) walkPose(c, t * sp + c.o.seed, 0.9, 0.9); return u; }
@@ -635,37 +666,89 @@ function hitBack(c, u) { c.neck.rotation.x -= 0.5 * u; c.root.rotation.x -= 0.12
 function starAt(i, p, t, t0, size = 0.5) { const s = STAR[i]; if (t < t0 || t > t0 + 0.28) return; const u = (t - t0) / 0.28; s.visible = true; s.position.copy(p); s.scale.setScalar(size * (0.6 + u)); s.material.opacity = 1 - u; s.material.rotation = u * 1.2 + i; }
 function drops(p, t, t0, dir) { if (t < t0 || t > t0 + 0.6) return; const u = t - t0; SWEATD.forEach((d, i) => { d.visible = true; const a = i * 2.39; d.position.set(p.x + dir.x * u * (1 + (i % 3) * 0.4) + Math.sin(a) * u * 0.6, p.y + u * 1.2 - u * u * 3 + Math.cos(a) * 0.1, p.z + dir.z * u + Math.cos(a) * u * 0.6); }); }
 function lie(c, x, z, yaw, u) { c.root.position.set(x, RY + 0.22 * u, z); c.root.rotation.y = yaw; c.root.rotation.x = -1.5 * u; c.arms[0].rotation.set(-2.6 * u, 0, 0.6 * u); c.arms[1].rotation.set(-2.7 * u, 0, -0.5 * u); c.legs[0].rotation.x = -0.3 * u; c.legs[1].rotation.x = 0.2 * u; c.closed = u; c.expr = "neutral"; }
-// Kampf-Choreografie: Positionen beider Boxer zur Zeit t
-const KX0 = RX - 0.68, TX0 = RX + 0.68;
-function fighters(t) {
-  const k = at(KONYR, KX0, RY, 0, Math.PI / 2), b = at(TATTR, TX0, RY, 0, -Math.PI / 2); TATTR.root.scale.multiplyScalar(0.94);
-  if (t < T.freiE) { k.root.position.x = RX - 2.2; b.root.position.x = RX + 2.2; k.expr = "smile"; b.expr = "angry"; guard(k, t, 0); guard(b, t, 2); k.expr = "laugh"; k.arms[1].rotation.set(-2.9, 0, -0.4); return { k, b }; }
-  const circ = Math.sin(t * 0.9) * 0.25; k.root.position.z = circ; b.root.position.z = circ;
-  guard(k, t, 0); guard(b, t, 2);
-  if (t < T.tack) { // Abtasten: Jabs hin und her
-    [[33.0, b, 0, k], [33.6, k, 1, b], [34.2, b, 1, k], [34.7, k, 0, b], [35.1, b, 0, k]].forEach(([t0, a, i, o]) => { const u = jabU(t, t0); if (u) { punch(a, i, u); } const h = jabU(t, t0 + 0.08, 0.3); if (h) hitBack(o, h * 0.5); }); }
-  else if (t < T.chill) { // Tattoomaschine: schnelle Schlagserie, Kony deckt sich, rückwärts in die Seile
-    const u = smooth(T.tack, T.chill, t); k.root.position.x = KX0 - 1.4 * u; b.root.position.x = TX0 - 1.4 * u;
-    POSE.shield(k, t, 1); k.expr = "fear"; const f = t * 9; const i = Math.floor(f) % 2; punch(b, i, Math.abs(Math.sin(f * Math.PI)) * 0.95); b.expr = "angry";
-    hitBack(k, Math.abs(Math.sin(f * Math.PI)) * 0.25);
-    for (const [j, t0] of [[0, T.tack1], [1, T.tack1 + 0.25], [2, T.tack1 + 0.5]]) { const hh = jabU(t, t0, 0.3); if (hh) { punch(b, j % 2, hh); hitBack(k, hh); } } }
-  else if (t < T.move) { k.root.position.x = KX0 - 1.4; b.root.position.x = TX0 - 1.4 + 0.3 * smooth(T.chill, T.move, t); POSE.shield(k, t, 1); k.expr = "fear"; k.talk = talkAmt(t, "K"); k.neck.rotation.x = 0.1; k.root.rotation.x = -0.12; b.expr = "smile"; b.arms[0].rotation.x = -1.6; }
-  else if (t < T.fa) { // „Move, den keiner kennt“: Kony richtet sich auf
-    k.root.position.x = KX0 - 1.4; b.root.position.x = TX0 - 1.1; const u = smooth(T.move, T.move + 0.8, t); k.arms.forEach((a, i) => a.rotation.set(lerp(-2.4, -0.4, u), 0, (i ? -1 : 1) * lerp(0.5, 0.9, u))); k.expr = "squint"; k.neck.rotation.x = -0.1 * u; b.expr = "shock"; }
-  else if (t < T.lacht) { // Forehead Attack: Kopf runter, Stirn nach vorn
-    const u = smooth(T.fa, T.fa + 0.5, t); k.root.position.x = lerp(KX0 - 1.4, TX0 - 1.1 - 1.45, u); b.root.position.x = TX0 - 1.1; k.neck.rotation.x = 0.55 * u; k.root.rotation.x = 0.35 * u; k.arms.forEach((a, i) => a.rotation.set(0.5, 0, (i ? -1 : 1) * 0.5)); k.expr = "angry"; k.talk = talkAmt(t, "K");
-    b.expr = t > T.sieht ? "squint" : "shock"; b.neck.rotation.x = -0.1; }
-  else if (t < T.schlag) { // Tätowierer lacht, Deckung weg; Kony holt aus
-    const kx = TX0 - 1.1 - 1.2; k.root.position.x = kx; b.root.position.x = TX0 - 1.1; POSE.laugh(b, t); b.arms[1].rotation.set(-0.4, 0, -0.2); b.arms[0].rotation.set(-0.3, 0, 0.5); b.root.rotation.x = -0.15 + Math.sin(t * 14) * 0.04;
-    guard(k, t); const w = smooth(T.deckung, T.schlag, t); k.arms[1].rotation.set(lerp(-2.2, -0.6, w), 0, lerp(-0.55, -1.3, w)); k.root.rotation.y += -0.35 * w; k.expr = "angry"; }
-  else { // Doppel-K.o.: gleichzeitiger Schlag (Zeitlupe), dann beide zu Boden
-    const kx = TX0 - 1.1 - 1.2, bx = TX0 - 1.1; const u = smooth(T.schlag + 0.1, T.gleich + 0.15, t); const fall = smooth(T.boden, T.boden + 0.9, t);
-    if (fall <= 0) { k.root.position.x = kx; b.root.position.x = bx; guard(k, t); guard(b, t, 2); punch(k, 1, u); punch(b, 0, u); if (t > T.gleich + 0.12) { hitBack(k, 1); hitBack(b, 1); k.closed = b.closed = 1; } }
-    else { lie(k, kx + 0.3 * fall, k.root.position.z, Math.PI / 2, fall); lie(b, bx - 0.3 * fall, b.root.position.z, -Math.PI / 2, fall); if (t > T.frage + 2.2) { const tw = Math.max(0, Math.sin((t - T.frage) * 5)) * smooth(T.frage + 2.2, T.frage + 2.6, t); k.neck.rotation.x = -0.25 * tw; b.arms[1].rotation.x -= 0.4 * tw; } } }
-  return { k, b };
-}
+// ---------- Kampf: durchgehende Wege (keine Sprünge), weiche Pose-Übergänge, Handschuhe ohne Durchdringung ----------
+function track(keys, t) { if (t <= keys[0][0]) return V(keys[0][1], 0, keys[0][2]); for (let i = 1; i < keys.length; i++) { const a = keys[i - 1], b = keys[i]; if (t < b[0]) { const u = smooth(a[0], b[0], t); return V(lerp(a[1], b[1], u), 0, lerp(a[2], b[2], u)); } } const l = keys[keys.length - 1]; return V(l[1], 0, l[2]); }
+const JABS = [[33.85, 1, 1], [34.35, 0, 0], [34.8, 1, 0], [35.2, 0, 1]];   // [Zeit, 1 = Tätowierer schlägt, Arm]
+const KF = [-0.78, 0.5], BF = [0.52, 0.5];   // Endstellung (relativ zur Ringmitte)
+const KT = () => [[T.sams, -2.3, 2.3], [T.halle + 0.6, -2.3, 2.3], [T.frei + 0.3, -2.2, 0], [T.freiE + 0.3, -2.2, 0], [T.freiE + 1.3, -0.72, 0], [T.tack, -0.72, 0.1], [T.chill - 0.3, -2.25, 0.3], [T.runde + 0.2, -2.25, 0.3], [T.girl + 0.6, -2.3, 2.2], [T.bamm + 0.02, -2.3, 2.2], [T.bamm + 0.45, -2.5, 2.38], [T.move + 0.6, -2.4, 2.3], [T.gw + 0.3, -2.25, 2.1], [T.hocke + 0.2, -2.15, 2.0], [T.haken + 0.2, KF[0] - 0.2, KF[1]], [T.duck + 0.1, KF[0] - 0.5, KF[1]], [T.konter - 0.05, KF[0] - 0.5, KF[1]], [T.konter + 0.2, KF[0] + 0.12, KF[1]], [T.konter + 0.8, KF[0], KF[1]]];
+const BT = () => [[T.sams, 2.3, -2.3], [T.halle + 0.6, 2.3, -2.3], [T.frei + 0.3, 2.2, 0], [T.freiE + 0.3, 2.2, 0], [T.freiE + 1.3, 0.72, 0], [T.tack, 0.8, 0.1], [T.chill - 0.3, -0.62, 0.3], [T.runde + 0.2, -0.62, 0.3], [T.girl + 0.6, 2.3, -2.2], [T.guckt, 2.3, -2.2], [T.bamm - 0.3, -1.12, 1.92], [T.erw + 0.2, -1.12, 1.92], [T.move + 1.2, BF[0], BF[1]], [T.konter + 0.15, BF[0] + 0.06, BF[1]], [T.konter + 0.6, BF[0], BF[1]]];
+const GT = () => [[T.runde, -1.5, -1.6], [T.girl + 0.4, -1.5, -1.6], [T.guckt, 1.6, 1.0], [T.bamm + 0.8, 2.55, 2.45]];
+let KTR, BTR, GTR;
+const rP = (p) => V(RX + p.x, RY, p.z);
+const lerpAng = (a, b, u) => { let d = ((b - a + Math.PI) % (2 * Math.PI) + 2 * Math.PI) % (2 * Math.PI) - Math.PI; return a + d * u; };
+const yawTo = (from, to) => Math.atan2(to.x - from.x, to.z - from.z);
+const gloveW = (c, i) => { c.root.updateMatrixWorld(true); return c.gl[i].localToWorld(V(0, -0.05, 0.03)); };
+const gR = (c) => 0.29 * c.sc * (c.wide || 1), hR = (c) => HR * c.sc * (c.wide || 1);
+function aimRot(c, i, target) { c.root.updateMatrixWorld(true); const l = c.root.worldToLocal(target.clone()).sub(c.arms[i].position).normalize(); return [Math.atan2(-l.z, -l.y), Math.asin(clamp(l.x, -1, 1))]; }
+function clearance(c, i, o) { const g = gloveW(c, i); let m = g.distanceTo(headW(o)) - gR(c) - hR(o); for (const j of [0, 1]) m = Math.min(m, g.distanceTo(gloveW(o, j)) - gR(c) - gR(o)); return m; }
+// Schlag: Arm von der aktuellen Pose (Deckung) aufs Ziel, aber nie in Kopf/Handschuhe des Gegners hinein
+function punchAt(c, i, target, u, o) { const a = c.arms[i].rotation, b0 = [a.x, a.z], b1 = aimRot(c, i, target); (c.pb || (c.pb = {}))[i] = { b0, o };
+  const set = (v) => { a.x = lerp(b0[0], b1[0], v); a.z = lerp(b0[1], b1[1], v); };
+  set(u); if (u <= 0 || clearance(c, i, o) >= 0.005) return 0; let lo = 0, hi = u; for (let k = 0; k < 9; k++) { const m = (lo + hi) / 2; set(m); if (clearance(c, i, o) >= 0.005) lo = m; else hi = m; } set(lo); return 1; }
+function crouch(c, amt, lean = 0) { const al = 0.95 * amt; c.legs.forEach((l, i) => (l.rotation.x = -al - lean + (i ? 1 : -1) * 0.0)); c.root.rotation.x += lean; c.root.position.y -= 0.95 * c.sc * (1 - Math.cos(al)) + 0.06 * c.sc * amt; }
+function relaxed(c, t, k = 0) { c.arms[0].rotation.set(-0.35 + Math.sin(t * 2 + k) * 0.05, 0, 0.3); c.arms[1].rotation.set(-0.35 + Math.sin(t * 2 + k + 1) * 0.05, 0, -0.3); }
+function stepLegs(c, tr, t) { const p0 = track(tr, t - 0.05), p1 = track(tr, t + 0.05); const sp = p0.distanceTo(p1) / 0.1; if (sp > 0.15) { const a = Math.sin(t * 9 + c.o.seed) * 0.5 * Math.min(1, sp); c.legs[0].rotation.x += a; c.legs[1].rotation.x -= a; c.root.position.y += Math.abs(Math.cos(t * 9 + c.o.seed)) * 0.02 * Math.min(1, sp); } }
+function phoneOn(k) { KPHONE.visible = true; k.root.updateMatrixWorld(true); const g = gloveW(k, 1), s = k.arms[1].localToWorld(V(0, 0, 0)); const dir = g.clone().sub(s).normalize(); KPHONE.position.copy(g).addScaledVector(dir, gR(k) + 0.17); KPHONE.up.set(0, 1, 0); KPHONE.lookAt(headW(k)); }
+// Phasen: Posen (nur Rotationen) – Positionen kommen aus den Wegen
+const PH = [
+  [-1, (k, b, t) => { guard(k, t, 0); guard(b, t, 2); k.expr = "laugh"; k.arms[1].rotation.set(-2.9, 0, -0.4 + Math.sin(t * 6) * 0.15); b.expr = "angry"; }],
+  [() => T.freiE, (k, b, t) => { guard(k, t, 0); guard(b, t, 2);
+    for (const [t0, w, i] of JABS) { const a = w ? b : k, o = w ? k : b; const u = jabU(t, t0, 0.3); if (u && punchAt(a, i, headW(o), u, o)) hitBack(o, 0.45 * u); } }],
+  [() => T.tack, (k, b, t) => { guard(b, t, 2); POSE.shield(k, t, 1); k.expr = "fear"; b.expr = "angry"; const f = t * 8; const i = Math.floor(f) % 2; let u = Math.abs(Math.sin(f * Math.PI)) * 0.9;
+    for (const [j, t0] of [[0, T.tack1], [1, T.tack1 + 0.25], [0, T.tack1 + 0.5]]) { const hh = jabU(t, t0, 0.3); if (hh) { u = 0; if (punchAt(b, j, headW(k), hh, k)) hitBack(k, hh * 0.8); } }
+    if (u) { if (punchAt(b, i, headW(k), u, k)) hitBack(k, 0.25 * u); } }],
+  [() => T.chill, (k, b, t) => { POSE.shield(k, t, 0.8); k.expr = "fear"; k.talk = talkAmt(t, "K"); k.neck.rotation.x = 0.1; k.root.rotation.x = -0.1; guard(b, t, 2); b.expr = "smile"; b.arms[0].rotation.x = -1.2; }],
+  [() => T.runde, (k, b, t) => { relaxed(k, t, 0); relaxed(b, t, 2); k.expr = "smile"; b.expr = "neutral";
+    const gp = rP(track(GTR, t)); const w = smooth(T.girl, T.girl + 0.6, t); if (w > 0) { const kh = headW(k); k.neck.rotation.y = clamp(nAng(yawTo(kh, gp) - k.root.rotation.y) * w, -1.2, 1.2); k.expr = t > T.amena ? "laugh" : "smile"; }
+    if (t > T.amena - 0.2) { const u = smooth(T.amena - 0.2, T.amena + 0.3, t); k.arms[0].rotation.set(lerp(-0.35, -1.2, u), 0, lerp(0.3, 1.1, u)); k.arms[1].rotation.set(lerp(-0.35, -1.2, u), 0, lerp(-0.3, -1.1, u)); k.talk = talkAmt(t, "K"); k.root.position.y += Math.abs(Math.sin(t * 8)) * 0.03; } }],
+  [() => T.guckt, (k, b, t) => { relaxed(k, t, 0); k.expr = "smile"; const gp = rP(track(GTR, t)); k.neck.rotation.y = clamp(nAng(yawTo(headW(k), gp) - k.root.rotation.y), -1.2, 1.2); k.neck.rotation.z = 0.15; guard(b, t, 2); b.expr = "angry"; }],
+  [() => T.bamm - 0.3, (k, b, t) => { relaxed(k, t, 0); k.expr = "smile"; const gp = rP(track(GTR, t)); const hit = smooth(T.bamm - 0.02, T.bamm + 0.12, t); k.neck.rotation.y = clamp(nAng(yawTo(headW(k), gp) - k.root.rotation.y), -1.2, 1.2) * (1 - hit) - 0.5 * hit; k.neck.rotation.z = 0.15 * (1 - hit);
+    guard(b, t, 2); b.expr = "angry"; const u = jabU(t, T.bamm - 0.2, 0.5); if (u) punchAt(b, 1, headW(k), u, k); const h = jabU(t, T.bamm, 0.7); if (h) { hitBack(k, h); k.root.rotation.z = -0.15 * h; k.closed = h; k.expr = "shock"; } }],
+  [() => T.erw, (k, b, t) => { POSE.shield(k, t, 0.6); k.expr = "shock"; k.neck.rotation.z = Math.sin(t * 5) * 0.15; k.neck.rotation.x = 0.15 + Math.sin(t * 3.4) * 0.1; k.root.rotation.z = Math.sin(t * 2.6) * 0.06; guard(b, t, 2); b.expr = "smile"; }],
+  [() => T.move, (k, b, t) => { guard(k, t, 0); k.expr = "smile"; const u = smooth(T.move + 0.4, T.move + 1.2, t); k.arms[1].rotation.set(lerp(-2.2, -3.0, u), 0, lerp(-0.55, -0.18, u)); k.neck.rotation.x = lerp(0.18, -0.1, u); guard(b, t, 2); b.expr = "squint"; }],
+  [() => T.gw, (k, b, t) => { const u = smooth(T.gw, T.gw + 0.4, t); crouch(k, 0.75 * u, 0.12 * u); k.arms[1].rotation.set(-2.6, 0, -0.18); k.arms[0].rotation.set(-1.1, 0, 0.45); k.talk = talkAmt(t, "K"); k.expr = "laugh"; k.neck.rotation.x = -0.25; guard(b, t, 2); b.expr = "shock"; }],
+  [() => T.hocke, (k, b, t) => { crouch(k, 0.75, 0.12); const ph = t * 7; k.legs[0].rotation.x += Math.sin(ph) * 0.28; k.legs[1].rotation.x -= Math.sin(ph) * 0.28; k.root.rotation.z = Math.sin(ph) * 0.09; k.root.position.y += Math.abs(Math.cos(ph)) * 0.025;
+    k.arms[1].rotation.set(-2.6, 0, -0.18 + Math.sin(ph) * 0.04); k.arms[0].rotation.set(-1.1 + Math.sin(ph) * 0.2, 0, 0.45); k.expr = "laugh"; k.neck.rotation.x = -0.3; k.neck.rotation.y = 0.25; guard(b, t, 2); b.expr = "squint"; b.neck.rotation.z = 0.15; }],
+  [() => T.haken, (k, b, t) => { const dd = smooth(T.duck - 0.45, T.duck - 0.1, t); crouch(k, lerp(0.75, 1.3, dd), lerp(0.12, 0.42, dd)); k.arms[1].rotation.set(-2.6, 0, -0.18); k.arms[0].rotation.set(-1.0, 0, 0.5); k.expr = dd > 0.5 ? "squint" : "laugh"; k.neck.rotation.x = lerp(-0.3, -0.45, dd);
+    guard(b, t, 2); b.expr = "angry"; const w1 = smooth(T.schwing - 0.2, T.schwing + 0.25, t), w2 = smooth(T.duck - 0.3, T.duck + 0.12, t); const th = lerp(lerp(0.3, 1.35, w1), -1.05, w2);
+    b.root.rotation.y += lerp(0.25 * w1, -0.55, w2); b.root.updateMatrixWorld(true); const sh = b.arms[0].localToWorld(V(0, 0, 0)); const f = V(Math.sin(b.root.rotation.y), 0, Math.cos(b.root.rotation.y)), s = V(-f.z, 0, f.x);
+    const tg = sh.clone().addScaledVector(f, Math.cos(th)).addScaledVector(s, Math.sin(th)).add(V(0, 0.38, 0)); const fo = smooth(T.duck, T.duck + 0.4, t); b.arms[1].rotation.set(lerp(b.arms[1].rotation.x, -0.5, fo), 0, lerp(b.arms[1].rotation.z, -1.25, fo)); if (w1 > 0) punchAt(b, 0, tg, Math.min(1, w1 * 1.3), k); if (w2 > 0.6) b.expr = "shock"; }],
+  [() => T.konter, (k, b, t) => { const up = smooth(T.konter - 0.05, T.konter + 0.25, t); crouch(k, lerp(1.3, 0.2, up), lerp(0.42, -0.05, up)); k.arms[1].rotation.set(-3.2, 0, -0.18); k.arms[0].rotation.set(-0.5, 0, 0.3); k.expr = "angry";
+    const u = jabU(t, T.konter + 0.1, 0.5); if (u) punchAt(k, 0, headW(b).add(V(0, -0.3, 0)), u, b); guard(b, t, 2); const ob = 1 - smooth(T.konter + 0.6, T.schlag, t); b.arms[1].rotation.set(lerp(-2.2, -0.5, ob), 0, lerp(-0.55, -1.25, ob)); b.arms[0].rotation.set(lerp(-2.25, -0.5, ob), 0, lerp(0.55, 1.25, ob)); b.root.rotation.y -= 0.35 * (1 - smooth(T.konter, T.konter + 0.8, t)); const h = jabU(t, T.konter + 0.3, 0.7); if (h) { b.neck.rotation.x -= 0.7 * h; b.root.rotation.x -= 0.15 * h; b.expr = "shock"; b.closed = h; }
+    if (t > T.konter + 0.6) { k.expr = "laugh"; k.neck.rotation.x = -0.15; } }],
+  [() => T.schlag, (k, b, t) => { guard(k, t, 0); guard(b, t, 2); k.arms[1].rotation.set(-3.2, 0, -0.18); const u = smooth(T.schlag + 0.1, T.gleich + 0.15, t); if (t > T.gleich + 0.12) { hitBack(k, 1); hitBack(b, 1); k.closed = b.closed = 1; }
+    const sk = V(Math.cos(k.root.rotation.y), 0, -Math.sin(k.root.rotation.y)).multiplyScalar(-0.22), sb = V(Math.cos(b.root.rotation.y), 0, -Math.sin(b.root.rotation.y)).multiplyScalar(-0.22);
+    punchAt(k, 0, headW(b).add(sk).add(V(0, -0.08, 0)), u, b); punchAt(b, 0, headW(k).add(sb).add(V(0, 0.05, 0)), u, k); }],
+  [() => T.boden, (k, b, t) => { const fall = smooth(T.boden, T.boden + 0.9, t); const kp = k.root.position.clone(), bp = b.root.position.clone();
+    lie(k, kp.x - 0.3 * fall, kp.z, k.root.rotation.y, fall); lie(b, bp.x + 0.3 * fall, bp.z, b.root.rotation.y, fall);
+    if (t > T.frage + 2.2) { const tw = Math.max(0, Math.sin((t - T.frage) * 5)) * smooth(T.frage + 2.2, T.frage + 2.6, t); k.neck.rotation.x = -0.25 * tw; b.arms[1].rotation.x -= 0.4 * tw; } }],
+];
+const phStart = (i) => (typeof PH[i][0] === "function" ? PH[i][0]() : PH[i][0]);
+const nAng = (a) => lerpAng(0, a, 1);
+// nach allen Reaktionen/Übergängen: Schlagarme nachjustieren, bis nichts mehr eindringt
+function settle(c, o) { for (const i of [0, 1]) { if (clearance(c, i, o) >= 0.005) continue; const a = c.arms[i].rotation, p = c.pb && c.pb[i]; const b0 = p ? p.b0 : [-2.2, i ? -0.55 : 0.55], e0 = [a.x, a.z];
+  const set = (v) => { a.x = lerp(b0[0], e0[0], v); a.z = lerp(b0[1], e0[1], v); }; let lo = 0, hi = 1; for (let k = 0; k < 9; k++) { const m = (lo + hi) / 2; set(m); if (clearance(c, i, o) >= 0.005) lo = m; else hi = m; } set(lo); } }
+function place(t) { const kp = track(KTR, t), bp = track(BTR, t); const k = at(KONYR, RX + kp.x, RY, kp.z, 0), b = at(TATTR, RX + bp.x, RY, bp.z, 0); k.pb = {}; b.pb = {}; TATTR.root.scale.multiplyScalar(0.94);
+  // Blick: zum Gegner; in der Pause zur eigenen Ecke; Kony schaut dem Ringgirl hinterher
+  const br = smooth(T.runde, T.runde + 0.5, t) * (1 - smooth(T.girl + 0.3, T.girl + 0.9, t));
+  const gw = smooth(T.girl + 0.3, T.girl + 1.0, t) * (1 - smooth(T.guckt + 0.3, T.bamm - 0.3, t)) * 0.6;
+  k.root.rotation.y = lerpAng(lerpAng(yawTo(kp, bp), yawTo(kp, V(-2.9, 0, 2.9)), br), yawTo(kp, track(GTR, t)), gw);
+  b.root.rotation.y = lerpAng(yawTo(bp, kp), yawTo(bp, V(2.9, 0, -2.9)), br); return { k, b }; }
+function fighters(t) { if (!KTR) { KTR = KT(); BTR = BT(); GTR = GT(); }
+  let i = 0; while (i + 1 < PH.length && t >= phStart(i + 1)) i++;
+  const s0 = phStart(i), BL = 0.22;
+  let snapK = null, snapB = null;
+  if (i > 0 && t - s0 < BL) { const { k, b } = place(s0 - 1e-3); PH[i - 1][1](k, b, s0 - 1e-3); snapK = snap(k); snapB = snap(b); }
+  const { k, b } = place(t); PH[i][1](k, b, t);
+  if (snapK) { const w = smooth(s0, s0 + BL, t); blendFrom(k, snapK, w); blendFrom(b, snapB, w); }
+  stepLegs(k, KTR, t); stepLegs(b, BTR, t); settle(k, b); settle(b, k); if (t > T.move + 0.45) phoneOn(k);
+  return { k, b }; }
+const PARTS = (c) => [c.root.rotation, c.neck.rotation, c.arms[0].rotation, c.arms[1].rotation, c.legs[0].rotation, c.legs[1].rotation];
+function snap(c) { return { r: PARTS(c).map((e) => [e.x, e.y, e.z]), y: c.root.position.y }; }
+function blendFrom(c, s, w) { PARTS(c).forEach((e, i) => { e.x = lerpAng(s.r[i][0], e.x, w); e.y = lerpAng(s.r[i][1], e.y, w); e.z = lerpAng(s.r[i][2], e.z, w); }); c.root.position.y = lerp(s.y, c.root.position.y, w); }
+let RTR;
 function cast(t) {
-  ALL.forEach((c) => (c.root.visible = false)); [TMACH, PHONEB, BELL].forEach((o) => (o.visible = false)); BELL.visible = true; STAR.forEach((s) => (s.visible = false)); SWEATD.forEach((d) => (d.visible = false)); POVG.forEach((g) => (g.visible = false));
+  ALL.forEach((c) => (c.root.visible = false)); TATT.arms[1].visible = true; KONYR.arms[1].visible = true; [TMACH, PHONEB, BELL].forEach((o) => (o.visible = false)); BELL.visible = true; STAR.forEach((s) => (s.visible = false)); SWEATD.forEach((d) => (d.visible = false)); POVG.forEach((g) => (g.visible = false)); KPHONE.visible = false; SIGN.visible = false;
   BAG.rotation.set(0, 0, 0);
   // 1) Hook: Kony läuft in der Stadt
   if (t < T.k1) { walkTo(KONY, V(-3.5, 0, 2.4), V(1.5, 0, 2.4), -0.5, 2.0, t, 6.5); KONY.expr = "smile"; if (t > T.stirn) { at(KONY, KONY.root.position.x, 0, 2.4, 0.15); KONY.expr = "smile"; KONY.neck.rotation.x = -0.12; } }
@@ -681,7 +764,7 @@ function cast(t) {
   // 5) Tätowierer schaut aufs Handy
   if (IN(T.views - 0.1, T.ring, t)) { const c = at(TATT, 80.4, UG, 0.2, 0.2); POSE.phoneLook(c, t); c.phone.visible = false; c.expr = t < T.schaut + 0.3 ? "neutral" : "angry"; PHONEB.visible = true; c.root.updateMatrixWorld(true);
     const hp = handW(c, 1).lerp(handW(c, 0), 0.5); PHONEB.position.copy(hp).add(V(0, 0.18, 0.05)); PHONEB.rotation.set(-0.45, c.root.rotation.y, 0);
-    if (t > T.tnull) { PHONEB.visible = false; c.talk = talkAmt(t, "T"); c.neck.rotation.x = 0; c.arms[0].rotation.set(-1.5, 0, 0.6); c.arms[1].rotation.set(-1.5, 0, -0.6); const cr = Math.abs(Math.sin(t * 3)) * 0.15; c.arms[0].rotation.z += cr; c.arms[1].rotation.z -= cr; c.expr = "angry"; } }
+    if (t > T.tnull) { PHONEB.visible = false; resetPose(c); POSE.selfie(c, t); c.neck.rotation.z = 0; c.arms[0].rotation.set(-1.0, 0, 0.5 + Math.abs(Math.sin(t * 3)) * 0.2); c.talk = talkAmt(t, "T"); c.expr = "angry"; } }
   // 6) Kony lacht am Handy, trainiert
   if (IN(T.deal - 0.1, T.ttrain, t)) { const c = at(KONY, 120, UG, -0.5, 0);
     if (t < T.train) { POSE.selfie(c, t); c.expr = "laugh"; c.talk = talkAmt(t, "K"); }
@@ -691,19 +774,24 @@ function cast(t) {
     if (t < T.bag) { const f = t * 3.2; const u = Math.abs(Math.sin(f * Math.PI)); punch(c, Math.floor(f) % 2, u); BAG.rotation.x = -0.12 * Math.max(0, Math.sin(f * Math.PI - 0.6)); }
     else if (t < T.konysg) { c.arms[1].rotation.set(-1.55, 0, -0.05); c.arms[0].rotation.set(-1.3, 0, 0.3); c.expr = "squint"; c.neck.rotation.x = 0.1; TMACH.visible = true; TMACH.position.copy(handW(c, 1)); TMACH.rotation.set(-1.4, 0, Math.sin(t * 60) * 0.03); }
     else { at(TATT, 161.0, UG, 0.7, -2.4); guard(c, t); c.expr = "laugh"; POSE.laugh(c, t); const sw = Math.sin((t - T.konysg) * 4) * Math.exp(-(t - T.konysg) * 1.2); BAG.rotation.x = -0.35 * sw; if (t < T.konysg + 0.25) punch(c, 1, jabU(t, T.konysg, 0.25)); } }
-  // 8) Arena
+  // 8) Arena: ausverkaufte Riesentribüne, Kampf, Ringgirl, Ringrichter
   if (t >= T.sams - 0.1) {
-    FANS.forEach((c, i) => { const side = i % 4, n = Math.floor(i / 4), row = n % 3; const a = side * Math.PI / 2; const off = -4.8 + n * 1.6 + (row % 2) * 0.5; const d = 7.2 + row * 1.25;
-      const x = RX + Math.sin(a) * d + Math.cos(a) * off, z = Math.sin(a) * -off + Math.cos(a) * d; const p = at(c, x, AY + 0.5 + row * 0.5, z, Math.atan2(RX - x, -z));
-      const hype = t < T.frei || IN(T.gleich, T.zahl, t) || IN(T.fa, T.sieht, t); p.expr = hype ? "laugh" : (IN(T.tack, T.chill, t) ? "shock" : "smile");
+    const hype = t < T.frei || IN(T.gleich, T.zahl, t) || IN(T.konter, T.schlag, t) || IN(T.amena, T.guckt, t) || IN(T.bamm, T.erw, t) || IN(T.gw, T.hocke, t);
+    CROWD.update(t, hype);
+    FANS.forEach((c, i) => { const side = i % 4, n = Math.floor(i / 4), row = n % 3, col = Math.floor(n / 3); const a = side * Math.PI / 2; const off = -4.2 + col * 2.8 + (row % 2) * 0.9; const d = sD(row) + 0.1;
+      const x = RX + Math.sin(a) * d + Math.cos(a) * off, z = Math.cos(a) * d - Math.sin(a) * off; const p = at(c, x, AY + 0.5 + sH(row), z, Math.atan2(RX - x, -z));
+      p.expr = hype ? "laugh" : (IN(T.tack, T.chill, t) || IN(T.bamm, T.erw, t) ? "shock" : "smile");
       p.arms[i % 2].rotation.set(-2.6 - Math.sin(t * 7 + i) * 0.3, 0, (i % 2 ? -0.3 : 0.3)); if (hype) { p.arms[1 - (i % 2)].rotation.set(-2.7, 0, i % 2 ? 0.3 : -0.3); p.root.position.y += Math.abs(Math.sin(t * 7 + i)) * 0.08; } });
-    if (t >= T.frei - 0.2) { fighters(t);
-      const r = at(REF, RX, RY, -1.6, 0); r.expr = "neutral";
-      if (t < T.freiE + 0.4) { r.arms[1].rotation.set(-2.9, 0, -0.2); r.arms[0].rotation.set(-2.9, 0, 0.2); r.talk = talkAmt(t, "R"); r.root.position.z = -0.9; }
-      if (t > T.boden) { r.root.position.set(RX - 1.2, RY, -1.5); r.root.rotation.y = 0; r.talk = talkAmt(t, "R"); const c2 = Math.sin((t - T.zahl) * Math.PI / 0.5); r.arms[1].rotation.set(-1.6 - Math.max(0, c2) * 0.9, 0, -0.2); r.expr = "shock"; }
-    } else { // Einlauf: beide in ihrer Ecke
-      at(KONYR, RX - 2.3, RY, 2.3, Math.PI * 0.75); guard(KONYR, t); KONYR.expr = "laugh"; KONYR.arms[1].rotation.set(-2.9, 0, -0.5 + Math.sin(t * 6) * 0.2);
-      at(TATTR, RX + 2.3, RY, -2.3, -Math.PI * 0.25); guard(TATTR, t, 2); TATTR.expr = "angry"; }
+    const { k, b } = fighters(t);
+    // Ringrichter: läuft, nie teleportiert
+    if (!RTR) RTR = [[T.sams, 0.1, -2.0], [T.halle + 0.5, 0.1, -2.0], [T.frei - 0.1, 0, -0.9], [T.freiE + 0.5, 0, -0.9], [T.freiE + 1.3, 0.1, -2.0], [T.boden + 0.3, 0.1, -2.0], [T.boden + 1.2, -0.06, -0.95]];
+    const rp = track(RTR, t); const r = at(REF, RX + rp.x, RY, rp.z, 0); const mid = k.root.position.clone().lerp(b.root.position, 0.5); r.root.rotation.y = yawTo(r.root.position, mid); r.expr = "neutral"; relaxed(r, t, 4); stepLegs(r, RTR, t);
+    if (IN(T.frei - 0.1, T.freiE + 0.4, t)) { r.arms[1].rotation.set(-2.9, 0, -0.2); r.arms[0].rotation.set(-2.9, 0, 0.2); r.talk = talkAmt(t, "R"); }
+    if (t > T.boden + 1.1) { r.talk = talkAmt(t, "R"); const c2 = Math.sin((t - T.zahl) * Math.PI / 0.5); r.arms[1].rotation.set(-1.6 - Math.max(0, c2) * 0.9, 0, -0.2); r.expr = "shock"; }
+    // Ringgirl mit RUNDE-2-Schild
+    if (IN(T.runde, T.move + 0.5, t)) { const gp = track(GTR, t); const g = at(RGIRL, RX + gp.x, RY, gp.z, 0.4); stepLegs(g, GTR, t); g.root.rotation.z = Math.sin(t * 4.5) * 0.06; g.expr = "smile";
+      g.arms[0].rotation.set(-2.95, 0, 0.28); g.arms[1].rotation.set(-2.95, 0, -0.28); g.neck.rotation.z = Math.sin(t * 2) * 0.05; SIGN.visible = true; g.root.updateMatrixWorld(true);
+      const hp = g.arms[0].localToWorld(V(0, -1.05, 0)).lerp(g.arms[1].localToWorld(V(0, -1.05, 0)), 0.5); SIGN.position.copy(hp).add(V(0, 0.22, 0)); SIGN.rotation.set(0, g.root.rotation.y, g.root.rotation.z * 0.5); }
   }
   LADY.root.visible = true; resetPose(LADY); LADY.arms[1].rotation.set(-2.9, 0, -0.15); LADY.arms[0].rotation.set(-0.2, 0, 0.25); LADY.expr = "smile";
   ALL.forEach((c) => { if (c.root.visible) faceUpdate(c, t); });
@@ -739,7 +827,8 @@ shot(T.chat, T.views, (lt, t, d) => { /*UG*/ const h = headW(KONY); camSpline(lt
 // 5) Tätowierer sieht das Video
 shot(T.views, T.schaut, (lt, t, d) => { /*UG*/ PHONEB.updateMatrixWorld(true); const p = PHONEB.position.clone(); const n = V(0, 0, 1).applyQuaternion(PHONEB.quaternion); camSpline(lt, d, [p.clone().addScaledVector(n, 0.95), p.clone().addScaledVector(n, 0.75)], [p], ease.out, 46, 44); });
 shot(T.schaut, T.tnull, (lt, t, d) => { /*UG*/ near(TATT, V(0.35, 0.05, 1.25), 44, 38, ease.sine, V(0, 0, 0))(lt, t, d); });
-shot(T.tnull, T.ring, (lt, t, d) => { /*UG*/ near(TATT, V(-0.3, -0.15, 1.1), 42, 36, ease.sine, V(0, -0.05, 0))(lt, t, d); hand(t, 0.005); });
+shot(T.tnull, (T.tnull + T.ring) / 2 + 0.3, (lt, t, d) => { /*UG*/ TATT.root.updateMatrixWorld(true); const p = TATT.phone.localToWorld(V(0, 0, 0)), h = headW(TATT); TATT.phone.visible = false; TATT.arms[1].visible = false; camera.position.copy(p).addScaledVector(p.clone().sub(h).normalize(), 0.6); camera.up.set(0, 1, 0); camera.lookAt(h.add(V(0, -0.1, 0))); camera.fov = 62; camera.updateProjectionMatrix(); hand(t, 0.005); });
+shot((T.tnull + T.ring) / 2 + 0.3, T.ring, (lt, t, d) => { /*UG*/ near(TATT, V(-0.9, -0.1, 0.9), 46, 42, ease.sine, V(0, -0.15, 0))(lt, t, d); });
 shot(T.ring, T.deal, (lt, t, d) => { const c = V(-7.2, 3.4, -5.5), n = V(Math.sin(0.45), 0, Math.cos(0.45)); camSpline(lt, d, [c.clone().addScaledVector(n, 6.5).add(V(0, -1.2, 0)), c.clone().addScaledVector(n, 4.6).add(V(0, -0.6, 0))], [c], ease.out, 50, 48); }, [-4, 3, 14]);
 // 6) Kony: „Deal, Bro!“ + Training
 shot(T.deal, T.train, (lt, t, d) => { /*UG*/ near(KONY, V(-0.7, 0.1, 1.1), 46, 42)(lt, t, d); });
@@ -750,24 +839,35 @@ shot(T.ttrain, T.bag, (lt, t, d) => camSpline(lt, d, [V(162.6, UG + 1.3, 1.6), V
 shot(T.bag, T.konysg, (lt, t, d) => camSpline(lt, d, [V(158.0, UG + 1.6, -0.6), V(158.2, UG + 1.6, -0.5)], [V(160, UG + 1.5, -0.1)], ease.sine, 46, 42));
 shot(T.konysg, T.sams, (lt, t, d) => { /*UG*/ const p = BAG.localToWorld(V(0, -0.95, 0)); camSpline(lt, d, [p.clone().add(V(-0.9, 0.1, 2.0)), p.clone().add(V(-0.7, 0.1, 1.7))], [p], ease.out, 46, 42); });
 // 8) Arena
-shot(T.sams, T.halle, (lt, t, d) => camSpline(lt, d, [V(RX + 12, AY + 11, 14), V(RX + 8, AY + 8, 10)], [V(RX, RY, 0)], ease.sine, 56, 52));
+const faceDir = (c) => { const y = c.root.rotation.y + c.neck.rotation.y; return V(Math.sin(y), 0, Math.cos(y)); };
+const rotY = (v, a) => V(v.x * Math.cos(a) + v.z * Math.sin(a), v.y, -v.x * Math.sin(a) + v.z * Math.cos(a));
+const fightMid = () => headW(KONYR).lerp(headW(TATTR), 0.5);
+shot(T.sams, T.halle, (lt, t, d) => camSpline(lt, d, [V(RX + 16, AY + 15, 19), V(RX + 11, AY + 11, 14)], [V(RX, RY, 0)], ease.sine, 62, 56));
 shot(T.halle, T.frei, (lt, t, d) => camSpline(lt, d, [V(RX - 6.2, AY + 3.6, 6.2), V(RX - 4.6, AY + 3.0, 6.6)], [V(RX + 1, RY + 0.8, -1), V(RX + 1.5, RY + 0.8, -1.5)], ease.sine, 52, 50));
 shot(T.frei, T.freiE + 0.6, (lt, t, d) => camSpline(lt, d, [V(RX, RY + 1.2, 4.6), V(RX, RY + 1.3, 3.8)], [V(RX, RY + 1.4, -1.0)], ease.sine, 52, 48));
-shot(T.freiE + 0.6, 34.0, (lt, t, d) => { /*UG*/ const a = lerp(-0.4, 0.6, ease.sine(clamp(lt / d))); camera.position.set(RX + Math.sin(a) * 3.4, RY + 1.6, Math.cos(a) * 3.4); camera.lookAt(RX, RY + 1.3, 0); camera.fov = 50; camera.updateProjectionMatrix(); });
-shot(34.0, T.tack, (lt, t, d) => { /*UG*/ const k = KONYR, b = TATTR; let pu = [jabU(t, 34.7), jabU(t, 33.6)]; pov(k, b, "#d81e2c", t, pu, V(0, -0.1, 0), 62, -0.25); if (jabU(t, 34.28, 0.2)) shakeCam(t, 0.02); });
-shot(T.tack, T.tack1, (lt, t, d) => { /*UG*/ const h = headW(TATTR); camSpline(lt, d, [h.clone().add(V(-1.3, -0.3, 1.2)), h.clone().add(V(-1.3, -0.25, 0.9))], [h.clone().add(V(-0.6, -0.2, 0))], ease.sine, 50, 46); shakeCam(t, 0.008); });
-shot(T.tack1, T.chill, (lt, t, d) => { /*UG*/ const f = t * 9; pov(KONYR, TATTR, "#d81e2c", t, [0.15, 0.15], V(0, 0, 0), 64, -0.32); POVG.forEach((g) => g.mat.color.set("#d81e2c"));
-  const hb = TATTR.gl[Math.floor(f) % 2].localToWorld(V(0, 0, 0)); shakeCam(t, 0.012 + (IN(T.tack1, T.tack1 + 0.8, t) ? 0.02 : 0)); });
-shot(T.chill, T.move, (lt, t, d) => { /*UG*/ near(KONYR, V(0.9, 0.05, 1.0), 44, 40)(lt, t, d); });
-shot(T.move, T.fa, (lt, t, d) => { /*UG*/ near(KONYR, V(0.4, -0.35, 1.2), 46, 32, ease.io, V(0, 0.1, 0))(lt, t, d); });
-shot(T.fa, T.sieht, (lt, t, d) => { /*UG*/ pov(TATTR, KONYR, "#2350e0", t, [0, 0], V(0, 0.15, 0), lerp(62, 50, smooth(T.fa, T.faE, t)), -0.38); });
-shot(T.sieht, T.lacht, (lt, t, d) => { /*UG*/ const p = browW(KONYR); const h = headW(TATTR); const dir = p.clone().sub(h).normalize(); TATTR.root.visible = false; camSpline(lt, d, [p.clone().addScaledVector(dir, -0.9), p.clone().addScaledVector(dir, -0.55)], [p.clone().add(V(0, 0.03, 0))], ease.sine, 40, 34); });
-shot(T.lacht, T.deckung, (lt, t, d) => { /*UG*/ near(TATTR, V(-0.9, 0.0, 0.9), 44, 40)(lt, t, d); shakeCam(t, 0.004); });
-shot(T.deckung, T.schlag, (lt, t, d) => { /*UG*/ const h = headW(KONYR); camSpline(lt, d, [h.clone().add(V(-0.6, 0.1, -1.4)), h.clone().add(V(-0.4, 0.05, -1.2))], [h.clone().add(V(0.8, -0.1, 0))], ease.sine, 50, 46); });
-shot(T.schlag, T.boden, (lt, t, d) => { /*UG*/ const c = headW(KONYR).lerp(headW(TATTR), 0.5); const a = lerp(-1.2, 0.2, ease.sine(clamp(lt / d))); camera.position.set(c.x + Math.sin(a) * 2.2, c.y + 0.1, c.z + Math.cos(a) * 2.2); camera.lookAt(c); camera.fov = 46; camera.updateProjectionMatrix(); if (IN(T.gleich + 0.1, T.gleich + 0.5, t)) shakeCam(t, 0.03); });
-shot(T.boden, T.zahl, (lt, t, d) => camSpline(lt, d, [V(RX + 2.6, RY + 2.4, 0.9), V(RX + 2.2, RY + 2.8, 0.7)], [V(RX - 1.0, RY + 0.2, 0)], ease.sine, 54, 52));
-shot(T.zahl, T.frage, (lt, t, d) => { /*UG*/ const h = headW(KONYR); camSpline(lt, d, [h.clone().add(V(0, 0.1, 0)), h.clone().add(V(0, 0.12, 0))], [headW(REF).add(V(0, 0.3, 0))], ease.sine, 64, 60); KONYR.root.visible = false; hand(t, 0.012); });
-shot(T.frage, DURATION + 1, (lt, t, d) => { /*UG*/ const c = V(RX - 1.0, RY, 0.1); const u = ease.out(clamp(lt / 6)); camera.position.set(c.x + 0.01, c.y + lerp(3.6, 6.4, u), c.z + 0.6); camera.up.set(-1, 0, 0); camera.lookAt(c); camera.up.set(0, 1, 0); camera.fov = 50; camera.updateProjectionMatrix(); });
+shot(T.freiE + 0.6, 34.0, (lt, t, d) => { /*UG*/ const a = lerp(-0.4, 0.6, ease.sine(clamp(lt / d))); camera.position.set(RX + Math.sin(a) * 3.0, RY + 1.6, Math.cos(a) * 3.0); camera.lookAt(RX, RY + 1.3, 0); camera.fov = 50; camera.updateProjectionMatrix(); });
+shot(34.0, T.tack, (lt, t, d) => { /*UG*/ pov(KONYR, TATTR, "#d81e2c", t, [jabU(t, 34.35, 0.3), jabU(t, 35.2, 0.3)], V(0, -0.1, 0), 62, -0.25); if (jabU(t, 34.8, 0.25)) shakeCam(t, 0.015); });
+shot(T.tack, T.tack1, (lt, t, d) => { /*UG*/ const h = headW(TATTR); camSpline(lt, d, [h.clone().add(V(-1.3, -0.3, 1.2)), h.clone().add(V(-1.3, -0.25, 0.9))], [h.clone().add(V(-0.6, -0.2, 0))], ease.sine, 50, 46); shakeCam(t, 0.006); });
+shot(T.tack1, T.chill, (lt, t, d) => { /*UG*/ pov(KONYR, TATTR, "#d81e2c", t, [0.15, 0.15], V(0, 0, 0), 64, -0.32); shakeCam(t, 0.01 + (IN(T.tack1, T.tack1 + 0.8, t) ? 0.015 : 0)); });
+shot(T.chill, T.runde, (lt, t, d) => { /*UG*/ near(KONYR, V(0.9, 0.05, 1.0), 44, 40)(lt, t, d); });
+// Rundenpause: Ringgirl (Kamera fährt mit ihr, durch die Seile)
+shot(T.runde, T.amena, (lt, t, d) => { /*UG*/ const g = RGIRL.root.position; const u = clamp(lt / d); camera.position.set(g.x + lerp(-0.6, 0.4, u), RY + 1.7, Math.min(g.z + 3.1, 4.1)); camera.lookAt(g.x, RY + 1.25, g.z); camera.fov = 50; camera.updateProjectionMatrix(); });
+shot(T.amena, T.guckt, (lt, t, d) => { /*UG*/ const h = headW(KONYR), f = faceDir(KONYR); camSpline(lt, d, [h.clone().addScaledVector(rotY(f, 0.35), 1.6).add(V(0, 0.05, 0)), h.clone().addScaledVector(rotY(f, 0.3), 1.25)], [h.clone().add(V(0, -0.05, 0))], ease.sine, 44, 40); });
+shot(T.guckt, T.bamm, (lt, t, d) => { /*UG*/ const h = headW(KONYR), f = faceDir(KONYR); const p = h.clone().addScaledVector(f, -1.25).addScaledVector(rotY(f, Math.PI / 2), -0.75).add(V(0, 0.3, 0)); camera.position.copy(p); camera.lookAt(h.clone().addScaledVector(f, 3).add(V(0, -0.2, 0))); camera.fov = 52; camera.updateProjectionMatrix(); });
+shot(T.bamm, T.erw, (lt, t, d) => { /*UG*/ const m = fightMid(); const n = headW(TATTR).sub(headW(KONYR)); n.y = 0; n.normalize(); const pp = V(n.z, 0, -n.x); if (pp.z > 0) pp.multiplyScalar(-1); camSpline(lt, d, [m.clone().addScaledVector(pp, 2.4).add(V(0, 0.1, 0)), m.clone().addScaledVector(pp, 2.0)], [m], ease.out, 46, 42); if (IN(T.bamm, T.bamm + 0.35, t)) shakeCam(t, 0.03); });
+shot(T.erw, T.move, (lt, t, d) => { /*UG*/ near(KONYR, V(0.3, 0.05, -1.3), 46, 42)(lt, t, d); hand(t, 0.008); });
+shot(T.move, T.gw, (lt, t, d) => { /*UG*/ const h = headW(KONYR), f = faceDir(KONYR); camSpline(lt, d, [h.clone().addScaledVector(rotY(f, 0.7), 2.0).add(V(0, 0.2, 0)), h.clone().addScaledVector(rotY(f, 0.6), 1.6).add(V(0, 0.3, 0))], [h.clone().add(V(0, 0.3, 0))], ease.sine, 50, 46); });
+// Gimble Walk
+shot(T.gw, T.hocke, (lt, t, d) => { /*UG*/ const k = KONYR.root.position, f = V(Math.sin(KONYR.root.rotation.y), 0, Math.cos(KONYR.root.rotation.y)); camSpline(lt, d, [k.clone().addScaledVector(rotY(f, 0.45), 1.9).add(V(0, 0.3, 0)), k.clone().addScaledVector(rotY(f, 0.35), 1.6).add(V(0, 0.25, 0))], [headW(KONYR).add(V(0, 0.25, 0))], ease.out, 58, 54); });
+shot(T.hocke, T.filmt, (lt, t, d) => { /*UG*/ pov(TATTR, KONYR, "#2350e0", t, [0, 0], V(0, -0.15, 0), 60, -0.3); });
+shot(T.filmt, T.haken, (lt, t, d) => { /*UG*/ KPHONE.updateMatrixWorld(true); const p = KPHONE.position.clone(), h = headW(KONYR); KPHONE.visible = false; KONYR.arms[1].visible = false; camera.position.copy(p).addScaledVector(p.clone().sub(h).normalize(), 0.45); camera.up.set(0, 1, 0); camera.lookAt(h.addScaledVector(faceDir(KONYR), 0.25).add(V(0, -0.1, 0))); camera.fov = 72; camera.updateProjectionMatrix(); hand(t, 0.006); });
+shot(T.haken, T.konter, (lt, t, d) => { /*UG*/ const m = V(RX + (KF[0] + BF[0]) / 2, RY + 1.0, 0.5); camSpline(lt, d, [m.clone().add(V(-0.3, 0.15, 2.6)), m.clone().add(V(-0.2, 0.1, 2.5))], [m.clone().add(V(-0.2, -0.1, 0))], ease.sine, 66, 62); });
+shot(T.konter, T.schlag, (lt, t, d) => { /*UG*/ const hb = headW(TATTR); const m = V(RX + (KF[0] + BF[0]) / 2, RY, 0.5); camSpline(lt, d, [m.clone().add(V(-0.35, 0.45, 1.5)), m.clone().add(V(-0.3, 0.5, 1.35))], [hb.clone().add(V(-0.15, -0.25, 0))], ease.out, 52, 48); if (IN(T.konter + 0.15, T.konter + 0.45, t)) shakeCam(t, 0.02); });
+shot(T.schlag, T.boden, (lt, t, d) => { /*UG*/ const c = fightMid(); const a = lerp(-1.2, 0.2, ease.sine(clamp(lt / d))); camera.position.set(c.x + Math.sin(a) * 2.1, c.y + 0.1, c.z + Math.cos(a) * 2.1); camera.lookAt(c); camera.fov = 46; camera.updateProjectionMatrix(); if (IN(T.gleich + 0.1, T.gleich + 0.5, t)) shakeCam(t, 0.03); });
+const LM = () => V(RX + (KF[0] + BF[0]) / 2, RY, 0.5);
+shot(T.boden, T.zahl, (lt, t, d) => { const c = LM(); camSpline(lt, d, [c.clone().add(V(2.4, 2.4, 1.6)), c.clone().add(V(2.0, 2.8, 1.4))], [c.clone().add(V(0, 0.2, 0))], ease.sine, 54, 52); });
+shot(T.zahl, T.frage, (lt, t, d) => { /*UG*/ const h = headW(KONYR); camSpline(lt, d, [h.clone().add(V(0, 0.1, 0)), h.clone().add(V(0, 0.12, 0))], [headW(REF).add(V(0, 0.3, 0))], ease.sine, 64, 60); KONYR.root.visible = false; KPHONE.visible = false; hand(t, 0.012); });
+shot(T.frage, DURATION + 1, (lt, t, d) => { /*UG*/ const c = LM(); const u = ease.out(clamp(lt / 6)); camera.position.set(c.x + 0.01, c.y + lerp(3.6, 6.4, u), c.z + 0.01); camera.up.set(-1, 0, 0); camera.lookAt(c); camera.up.set(0, 1, 0); camera.fov = 50; camera.updateProjectionMatrix(); });
 // =====================================================================
 // Rendern
 // =====================================================================
@@ -782,12 +882,13 @@ function renderAt(t) {
   const arena = ug && camera.position.x > 250; if (arena) { hemi.intensity = 0.2; TOWN.environmentIntensity = 0.12; g.vig.value = 0.45; }
   // Treffer-Effekte im Ring
   if (t > T.frei) { const kh = headW(KONYR), bh = headW(TATTR);
-    for (const [t0, p, i] of [[33.08, kh, 0], [33.68, bh, 1], [34.28, kh, 2], [34.78, bh, 0], [T.tack1 + 0.08, kh, 0], [T.tack1 + 0.33, kh, 1], [T.tack1 + 0.58, kh, 2], [T.gleich + 0.12, kh, 0], [T.gleich + 0.12, bh, 1]]) starAt(i, p.clone().add(V(0, 0.05, 0)), t, t0, 0.7);
-    drops(kh, t, T.tack1 + 0.6, V(-1, 0, 0.3)); if (t > T.gleich) drops(bh, t, T.gleich + 0.12, V(1, 0, -0.3)); }
+    for (const [t0, p, i] of [[JABS[0][0] + 0.12, kh, 0], [JABS[1][0] + 0.12, bh, 1], [JABS[2][0] + 0.12, kh, 2], [JABS[3][0] + 0.12, bh, 0], [T.tack1 + 0.12, kh, 0], [T.tack1 + 0.37, kh, 1], [T.tack1 + 0.62, kh, 2], [T.bamm + 0.05, kh, 0], [T.konter + 0.33, bh, 1], [T.gleich + 0.12, kh, 0], [T.gleich + 0.12, bh, 1]]) starAt(i, p.clone().add(V(0, 0.05, 0)), t, t0, 0.7);
+    drops(kh, t, T.bamm + 0.05, V(-1, 0, 0.3)); if (t > T.konter) drops(bh, t, T.konter + 0.33, V(1, 0, -0.3)); if (t > T.gleich) drops(bh, t, T.gleich + 0.12, V(1, 0, -0.3)); }
   const fl = (t0, dur, k, col) => { if (t > t0 - 0.02 && t < t0 + dur) { g.flash.value = Math.max(g.flash.value, k * (1 - (t - t0) / dur)); g.flashCol.value.set(col); } };
-  fl(T.freiE, 0.25, 0.3, "#ffffff"); for (const t0 of [T.tack1 + 0.08, T.tack1 + 0.33, T.tack1 + 0.58]) fl(t0, 0.15, 0.35, "#ffffff"); fl(T.gleich + 0.12, 0.3, 0.45, "#ffffff"); fl(T.faE - 0.1, 0.2, 0.3, "#ffe0a0");
+  fl(T.freiE, 0.25, 0.3, "#ffffff"); for (const t0 of [T.tack1 + 0.12, T.tack1 + 0.37, T.tack1 + 0.62, T.bamm + 0.05, T.konter + 0.33]) fl(t0, 0.15, 0.35, "#ffffff"); fl(T.gleich + 0.12, 0.3, 0.45, "#ffffff"); fl(T.gw + 0.1, 0.2, 0.3, "#ffe0a0");
   if (t > T.gleich + 0.12 && t < T.gleich + 0.5) g.rgb.value = 0.8 * (1 - (t - T.gleich - 0.12) / 0.38);
-  if (IN(T.move, T.fa, t)) { g.dark.value = 0.35 * smooth(T.move, T.move + 0.6, t); g.warm.value = 0.2; }
+  if (IN(T.move, T.gw, t)) { g.dark.value = 0.3 * smooth(T.move, T.move + 0.6, t); g.warm.value = 0.2; }
+  if (IN(T.amena, T.guckt + 0.5, t)) { g.warm.value = 0.35; }
   if (IN(T.zahl, T.frage, t)) { g.vig.value = 0.7; g.rgb.value = 0.15; }
   if (t >= T.teil) { const u = smooth(T.teil, T.teil + 0.4, t); g.sat.value = lerp(1.12, 0.25, u); g.dark.value = 0.25 * u; }
   camera.near = 0.03; camera.far = 2000; camera.updateProjectionMatrix();
@@ -796,6 +897,12 @@ function renderAt(t) {
   composer.render();
 }
 window.DBG = () => ({ shots: S.length });
+// Kollisionsprüfung: kleinster Abstand Handschuh↔Kopf / Handschuh↔Handschuh / Körper↔Körper im Kampf
+window.CLIP = (t0, t1, dt = 1 / 30) => { const out = []; for (let t = t0; t < t1; t += dt) { cast(t); const k = KONYR, b = TATTR; if (!k.root.visible || !b.root.visible) continue; let m = 9, what = "";
+  for (const [c, o] of [[k, b], [b, k]]) for (const i of [0, 1]) { const g = gloveW(c, i); const dh = g.distanceTo(headW(o)) - gR(c) - hR(o); if (dh < m) { m = dh; what = (c === k ? "K" : "T") + i + ">head"; } for (const j of [0, 1]) { const dg = g.distanceTo(gloveW(o, j)) - gR(c) - gR(o); if (dg < m) { m = dg; what = (c === k ? "K" : "T") + i + ">gl" + j; } } }
+  const dh2 = headW(k).distanceTo(headW(b)) - hR(k) - hR(b); if (dh2 < m) { m = dh2; what = "heads"; }
+  const kp = k.root.position, bp = b.root.position; const db = Math.hypot(kp.x - bp.x, kp.z - bp.z) - 0.85; if (db < m) { m = db; what = "bodies"; }
+  let h = 9; for (const [c, o] of [[k, b], [b, k]]) for (const i of [0, 1]) h = Math.min(h, gloveW(c, i).distanceTo(headW(o)) - gR(c) - hR(o)); out.push([+t.toFixed(2), +m.toFixed(3), what, +h.toFixed(3)]); } return out; };
 let ready = false, pending = 0;
 window.addEventListener("hf-seek", (e) => { pending = e.detail.time; if (ready) renderAt(e.detail.time); });
 export const ready$ = (async () => { await document.fonts.ready; renderer.compile(TOWN, camera); ready = true; renderAt(pending); window.renderAt = renderAt; window.ready = true; })();
