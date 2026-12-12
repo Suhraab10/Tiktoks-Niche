@@ -47,7 +47,7 @@ for i, seg in enumerate(S):
 open("assets/voice/tmp/list.txt", "w").write("".join(f"file '{os.path.basename(p)}'\n" for p in parts))
 subprocess.run(["ffmpeg", "-v", "error", "-y", "-f", "concat", "-safe", "0", "-i", "assets/voice/tmp/list.txt", "-c:a", "pcm_s16le", "assets/voice/tmp/voice_raw.wav"], check=True)
 # Hochgepitcht + schneller (wie doppelt abgespielt): Tonhöhe ×PITCH, zusätzlich Tempo ×TEMPO2 → Zeiten ÷ (PITCH·TEMPO2)
-PITCH, TEMPO2 = 1.25, 1.334; K = PITCH * TEMPO2
+PITCH, TEMPO2 = 1.0, 1.0; K = PITCH * TEMPO2  # Creator: Originalstimme, ohne Pitch/Tempo
 subprocess.run(["ffmpeg", "-v", "error", "-y", "-i", "assets/voice/tmp/voice_raw.wav", "-af", f"asetrate=44100*{PITCH},aresample=44100,atempo={TEMPO2}", "-c:a", "pcm_s16le", "assets/voice/voice.wav"], check=True)
 for w in words: w["s"] = round(w["s"] / K, 3); w["e"] = round(w["e"] / K, 3)
 t /= K

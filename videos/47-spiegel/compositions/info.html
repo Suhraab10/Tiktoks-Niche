@@ -23,22 +23,22 @@
     .tap { font-family: "Emoji"; font-size: 120px; margin-top: -40px; margin-left: 300px; }
   </style>
   <div id="root" data-composition-id="info" data-width="1080" data-height="1920">
-    <div id="rb" class="clip stamp" data-start="38.06" data-duration="1.35" data-track-index="4"><span class="f">3:00 UHR</span></div>
-    <div id="ru" class="clip stamp" data-start="12.92" data-duration="2.92" data-track-index="4"><span class="f">23:47 UHR</span></div>
-    <div id="rg1" class="clip box" data-start="0.15" data-duration="3.68" data-track-index="5" style="top:300px;"><div class="rule">🪞 AB 22 UHR: KEIN SPIEGEL!</div></div>
-    <div id="frage" class="clip box" data-start="57.91" data-duration="5.40" data-track-index="6" style="top:230px;"><div class="ask">Hättest du das Tuch weggerissen? 👀<br><small>💬 Schreib's in die Kommentare!</small></div><div class="sub"><span class="bell">🔔</span> FOLGEN</div><div class="handle">@Knobelgedanken</div><div id="tap" class="tap">👆</div></div>
+    <div id="rb" class="clip stamp" data-start="55.82" data-duration="1.88" data-track-index="4"><span class="f">3:00 UHR</span></div>
+    <div id="ru" class="clip stamp" data-start="19.77" data-duration="3.91" data-track-index="4"><span class="f">23:47 UHR</span></div>
+    <div id="rg1" class="clip box" data-start="0.15" data-duration="6.04" data-track-index="5" style="top:300px;"><div class="rule">🪞 AB 22 UHR: KEIN SPIEGEL!</div></div>
+    <div id="frage" class="clip box" data-start="82.69" data-duration="5.40" data-track-index="6" style="top:230px;"><div class="ask">Hättest du das Tuch weggerissen? 👀<br><small>💬 Schreib's in die Kommentare!</small></div><div class="sub"><span class="bell">🔔</span> FOLGEN</div><div class="handle">@Knobelgedanken</div><div id="tap" class="tap">👆</div></div>
   </div>
   <script>
     const tl = gsap.timeline({ paused: true });
-    tl.fromTo("#rb span", { scale: 3, opacity: 0, rotation: -4 }, { scale: 1, opacity: 1, rotation: -10, duration: 0.18, ease: "power4.in" }, 38.06); tl.to("#rb", { opacity: 0, duration: 0.12 }, 39.28);
-    tl.fromTo("#ru span", { scale: 3, opacity: 0, rotation: -4 }, { scale: 1, opacity: 1, rotation: -10, duration: 0.18, ease: "power4.in" }, 12.92); tl.to("#ru", { opacity: 0, duration: 0.12 }, 15.71);
+    tl.fromTo("#rb span", { scale: 3, opacity: 0, rotation: -4 }, { scale: 1, opacity: 1, rotation: -10, duration: 0.18, ease: "power4.in" }, 55.82); tl.to("#rb", { opacity: 0, duration: 0.12 }, 57.57);
+    tl.fromTo("#ru span", { scale: 3, opacity: 0, rotation: -4 }, { scale: 1, opacity: 1, rotation: -10, duration: 0.18, ease: "power4.in" }, 19.77); tl.to("#ru", { opacity: 0, duration: 0.12 }, 23.55);
     tl.fromTo("#rg1", { opacity: 0, scale: 0.6, y: 30 }, { opacity: 1, scale: 1, y: 0, duration: 0.28, ease: "back.out(2.6)" }, 0.15);
-    tl.to("#rg1", { opacity: 0, scale: 0.9, duration: 0.12 }, 3.70);
-    tl.fromTo("#frage", { opacity: 0, scale: 0.6, y: 30 }, { opacity: 1, scale: 1, y: 0, duration: 0.28, ease: "back.out(2.6)" }, 57.91);
-    tl.to("#frage", { opacity: 0, scale: 0.9, duration: 0.12 }, 63.18);
-    tl.fromTo("#tap", { opacity: 0, y: 80 }, { opacity: 1, y: 0, duration: 0.3 }, 59.11); tl.to("#tap", { scale: 0.8, duration: 0.1, yoyo: true, repeat: 1 }, 59.51);
-    tl.to("#frage .sub", { backgroundColor: "#3a3a44", duration: 0.1 }, 59.56);
-    tl.to("#frage .bell", { rotation: 20, duration: 0.08, yoyo: true, repeat: 7 }, 59.66);
+    tl.to("#rg1", { opacity: 0, scale: 0.9, duration: 0.12 }, 6.06);
+    tl.fromTo("#frage", { opacity: 0, scale: 0.6, y: 30 }, { opacity: 1, scale: 1, y: 0, duration: 0.28, ease: "back.out(2.6)" }, 82.69);
+    tl.to("#frage", { opacity: 0, scale: 0.9, duration: 0.12 }, 87.96);
+    tl.fromTo("#tap", { opacity: 0, y: 80 }, { opacity: 1, y: 0, duration: 0.3 }, 83.89); tl.to("#tap", { scale: 0.8, duration: 0.1, yoyo: true, repeat: 1 }, 84.29);
+    tl.to("#frage .sub", { backgroundColor: "#3a3a44", duration: 0.1 }, 84.34);
+    tl.to("#frage .bell", { rotation: 20, duration: 0.08, yoyo: true, repeat: 7 }, 84.44);
     window.__timelines["info"] = tl;
   </script>
 </template>
