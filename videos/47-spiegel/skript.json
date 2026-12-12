@@ -1,0 +1,173 @@
+[
+{
+"who": "N",
+"voice": "a16036cf",
+"engine": "voicestudio",
+"text": "In dieser Stadt darfst du nach zweiundzwanzig Uhr nicht in den Spiegel schauen.",
+"tts": "In dieser Stadt darfst du nach zweiundzwanzig Uhr nicht in den Spiegel schauen.",
+"pause_after": 0.8
+},
+{
+"who": "N",
+"voice": "a16036cf",
+"engine": "voicestudio",
+"text": "Um Punkt zehn läutet die Glocke. Und alle Spiegel werden zugedeckt.",
+"tts": "Um Punkt zehn läutet die Glocke. Und alle Spiegel werden zugedeckt.",
+"pause_after": 0.9
+},
+{
+"who": "N",
+"voice": "a16036cf",
+"engine": "voicestudio",
+"text": "Keiner weiß, warum. Aber jeder hält sich dran.",
+"tts": "Keiner weiß, warum. Aber jeder hält sich dran.",
+"pause_after": 1.2
+},
+{
+"who": "N",
+"voice": "a16036cf",
+"engine": "voicestudio",
+"text": "Ich auch. Jede Nacht.",
+"tts": "Ich auch. Jede Nacht.",
+"pause_after": 0.6
+},
+{
+"who": "L",
+"voice": "cgSgspJ2msm6clMCkdW9",
+"text": "Gute Nacht!",
+"tts": "[cheerful] Gute Nacht!",
+"pause_after": 1.0,
+"stability": 0.0
+},
+{
+"who": "N",
+"voice": "a16036cf",
+"engine": "voicestudio",
+"text": "Doch in dieser Nacht rutscht das Tuch runter.",
+"tts": "Doch in dieser Nacht rutscht das Tuch runter.",
+"pause_after": 3.0
+},
+{
+"who": "N",
+"voice": "a16036cf",
+"engine": "voicestudio",
+"text": "Mein Spiegelbild bewegt sich nicht mit.",
+"tts": "Mein Spiegelbild bewegt sich nicht mit.",
+"pause_after": 2.2
+},
+{
+"who": "N",
+"voice": "a16036cf",
+"engine": "voicestudio",
+"text": "Es steht einfach da. Und lächelt.",
+"tts": "Es steht einfach da. Und lächelt.",
+"pause_after": 3.4
+},
+{
+"who": "N",
+"voice": "a16036cf",
+"engine": "voicestudio",
+"text": "Am nächsten Morgen ist Lea komisch.",
+"tts": "Am nächsten Morgen ist Lea komisch.",
+"pause_after": 0.6
+},
+{
+"who": "N",
+"voice": "a16036cf",
+"engine": "voicestudio",
+"text": "Sie schreibt plötzlich mit links. Und ihre Haarspange sitzt auf der falschen Seite.",
+"tts": "Sie schreibt plötzlich mit links. Und ihre Haarspange sitzt auf der falschen Seite.",
+"pause_after": 0.8
+},
+{
+"who": "M",
+"voice": "EXAVITQu4vr4xnSDxMaL",
+"text": "Lea, Schatz, seit wann bist du Linkshänderin?",
+"tts": "[surprised] Lea, Schatz, seit wann bist du Linkshänderin?",
+"pause_after": 0.4,
+"stability": 0.0
+},
+{
+"who": "L",
+"voice": "cgSgspJ2msm6clMCkdW9",
+"text": "Schon immer, Mama.",
+"tts": "[sweetly] Schon immer, Mama.",
+"pause_after": 1.4,
+"stability": 0.0,
+"fx": "asplit[x][y];[y]asetrate=44100*0.8,aresample=44100,atempo=1.25[y2];[x][y2]amix=inputs=2:weights=1 0.45:normalize=0,aecho=0.8:0.6:60:0.35"
+},
+{
+"who": "N",
+"voice": "a16036cf",
+"engine": "voicestudio",
+"text": "Und Mama merkt nichts.",
+"tts": "Und Mama merkt nichts.",
+"pause_after": 2.8
+},
+{
+"who": "N",
+"voice": "a16036cf",
+"engine": "voicestudio",
+"text": "In der nächsten Nacht steht Lea vor meinem Spiegel. Barfuß. Um drei Uhr früh.",
+"tts": "In der nächsten Nacht steht Lea vor meinem Spiegel. Barfuß. Um drei Uhr früh.",
+"pause_after": 1.2
+},
+{
+"who": "N",
+"voice": "a16036cf",
+"engine": "voicestudio",
+"text": "Sie flüstert mit dem Tuch.",
+"tts": "Sie flüstert mit dem Tuch.",
+"pause_after": 0.9
+},
+{
+"who": "L",
+"voice": "cgSgspJ2msm6clMCkdW9",
+"text": "Bald ist er dran.",
+"tts": "[whispers] Bald ist er dran.",
+"pause_after": 2.6,
+"stability": 0.0,
+"fx": "asplit[x][y];[y]asetrate=44100*0.8,aresample=44100,atempo=1.25[y2];[x][y2]amix=inputs=2:weights=1 0.45:normalize=0,aecho=0.8:0.6:60:0.35"
+},
+{
+"who": "N",
+"voice": "a16036cf",
+"engine": "voicestudio",
+"text": "Ich muss es wissen. Ich reiße das Tuch weg.",
+"tts": "Ich muss es wissen. Ich reiße das Tuch weg.",
+"pause_after": 1.6
+},
+{
+"who": "N",
+"voice": "a16036cf",
+"engine": "voicestudio",
+"text": "Und da ist sie. Die echte Lea.",
+"tts": "Und da ist sie. Die echte Lea.",
+"pause_after": 1.0
+},
+{
+"who": "N",
+"voice": "a16036cf",
+"engine": "voicestudio",
+"text": "Sie hämmert gegen das Glas. Sie schreit. Aber man hört nichts.",
+"tts": "Sie hämmert gegen das Glas. Sie schreit. Aber man hört nichts.",
+"pause_after": 3.2
+},
+{
+"who": "N",
+"voice": "a16036cf",
+"engine": "voicestudio",
+"text": "Hinter mir knarrt der Boden.",
+"tts": "Hinter mir knarrt der Boden.",
+"pause_after": 2.4
+},
+{
+"who": "L",
+"voice": "cgSgspJ2msm6clMCkdW9",
+"text": "Jetzt bist du dran.",
+"tts": "[whispers] Jetzt bist du dran.",
+"pause_after": 0.3,
+"stability": 0.0,
+"fx": "asplit[x][y];[y]asetrate=44100*0.8,aresample=44100,atempo=1.25[y2];[x][y2]amix=inputs=2:weights=1 0.45:normalize=0,aecho=0.8:0.6:60:0.35"
+}
+]
