@@ -17,6 +17,7 @@ SFX = loop("wi", "wind", 0, T["ich"], 0.06, "0.3", "0.4") + loop("st", "steps", 
   loop("d1", "drone", T["rutsch"], T["morgen"], 0.06, "1.0", "0.6") + loop("d2", "drone", T["nacht2"], E, 0.07, "1.0", "2.5") + [
   ("be", "bell", T["glocke"] + 0.3, 3.0, 0.14, ""), ("br", "breath", T["bild"], 2.5, 0.06, ""), ("h1", "heart", T["steht"], T["sE7"] + 1.0 - T["steht"], 0.07, ""),
   ("wh", "whispers", T["fl"], T["baldE"] + 0.5 - T["fl"], 0.06, ""), ("cr", "creak", T["knarrt"] - 0.05, 2.0, 0.14, ""), ("h2", "heart", T["knarrt"] + 0.5, E - T["knarrt"] - 0.5, 0.08, 'data-fade-out="2.0"')] + \
+  loop("b1", "breath", T["wissen"], T["reisse"] + 0.4, 0.13, "0.1", "0.3") + loop("b3", "breath", T["knarrt"], T["jetzt"] + 0.3, 0.14, "0.1", "0.2") + [("b2", "breath", T["hebe"], 2.6, 0.12, "")] + \
   [(f"th{k}", "thud", x, 0.6, 0.04, "") for k, x in enumerate(HIT)]
 SFX = [x for x in SFX if os.path.exists(f"assets/sfx/{x[1]}.mp3")]
 comp = lambda i, src, s, d, tr, z, kind="graphics": f'      <div id="{i}" data-composition-id="{i}" data-composition-src="compositions/{src}.html" data-start="{s:.2f}" data-duration="{d:.2f}" data-track-index="{tr}" data-track-kind="{kind}" data-width="1080" data-height="1920" style="z-index:{z}"></div>'

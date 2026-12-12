@@ -50,7 +50,7 @@ out = f'''<template>
       text-shadow: 0 0 30px rgba(120,190,255,.9), 0 8px 0 rgba(0,0,0,.6); }}
     .hk-ring {{ position: absolute; left: 50%; top: 50%; width: 520px; height: 520px; margin: -260px 0 0 -260px; border-radius: 50%; border: 8px solid rgba(160,210,255,.9); opacity: 0; }}
     #hk-line2 {{ margin-top: 18px; padding: 10px 24px 16px; border-radius: 28px; background: rgba(4,8,20,.5); display: inline-block; max-width: 760px;
-      font-family: "EB Garamond Italic", serif; font-style: italic; font-size: 62px; line-height: 1.1; color: #fff; text-shadow: 0 3px 12px rgba(0,0,0,.9); }}
+      font-family: "Lilita One", sans-serif; font-size: 62px; line-height: 1.15; color: #fff; -webkit-text-stroke: 9px #000; paint-order: stroke fill; text-shadow: 0 5px 0 rgba(0,0,0,.75); }}
     .hk-word {{ display: inline-block; margin: 0 8px; }}
     .hk-hl {{ color: #ff7b84; font-size: 76px; }}
   </style>

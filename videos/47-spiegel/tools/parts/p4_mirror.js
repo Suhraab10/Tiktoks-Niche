@@ -5,22 +5,27 @@
 [MYPL, MYSTAT.root, MEDAL, HAMMER, PAD, CHECK, FLOWERS, PLATE, STACK, BOOK, OPENBOOK, CRIB, RAIN, DINO, SCOREM].forEach((o) => { if (o) o.visible = false; });
 CHUNKS.forEach((k) => (k.m.visible = false)); BILLS.forEach((b) => (b.visible = false));
 const UGY = -200;
-// ---------- Haar: einzelne Strähnen (InstancedMesh im Kopfraum, Radius 1) ----------
-const STRG = new THREE.CapsuleGeometry(0.5, 1, 3, 8);
-function addStrands(c, { n = 420, len = 0.45, r = 0.04, part = 0.3, fringe = 1, back = 1, ymin = 0.2, seed = 1, col } = {}) {
-  const base = new THREE.Color(col || c.o.hair), rnd = mulberry32(seed), up = V(0, 1, 0), q = new THREE.Quaternion(), m4 = new THREE.Matrix4();
-  const im = new THREE.InstancedMesh(STRG, new THREE.MeshStandardMaterial({ color: "#ffffff", roughness: 0.55, metalness: 0.05 }), n);
-  for (let k = 0, guard = 0; k < n && guard < 20000; guard++) {
+// ---------- Haar: Strähnen-Büschel (InstancedMesh im Kopfraum, Radius 1) ----------
+// Eine Strähne: flaches, spitz zulaufendes Band, das sich an die Kopfkugel anschmiegt; Ansatz dunkler, Spitze heller.
+const LOCKG = (() => { const g = new THREE.CylinderGeometry(0.5, 0.5, 1, 7, 12); g.translate(0, 0.5, 0); const P = g.attributes.position, col = [];
+  for (let i = 0; i < P.count; i++) { const y = P.getY(i), k = 1 - y * 0.85; P.setX(i, P.getX(i) * k); P.setZ(i, P.getZ(i) * k * 0.07 - 0.2 * y * y); const c = 0.55 + 0.6 * y; col.push(c, c, c); }
+  g.setAttribute("color", new THREE.Float32BufferAttribute(col, 3)); g.computeVertexNormals(); return g; })();
+function addStrands(c, { n = 420, len = 0.45, part = 0.3, fringe = 1, back = 1, ymin = 0.2, seed = 1, col } = {}) {
+  const base = new THREE.Color(col || c.o.hair), rnd = mulberry32(seed), m4 = new THREE.Matrix4();
+  const mat = new THREE.MeshStandardMaterial({ color: "#ffffff", vertexColors: true, roughness: 0.48, metalness: 0.05, side: THREE.DoubleSide });
+  const layers = [[Math.round(n * 0.5), 0.15, 0.27, 1.25], [Math.round(n * 1.6), 0.03, 0.05, 1.05]];   // [Anzahl, Breite min, max, Länge] – erst breite Büschel, dann feine Strähnen
+  const im = new THREE.InstancedMesh(LOCKG, mat, layers[0][0] + layers[1][0]); let k = 0;
+  for (const [cnt, w0, w1, lk] of layers) for (let j = 0, guard = 0; j < cnt && guard < 40000; guard++) {
     const a = rnd() * Math.PI * 2, y = ymin + rnd() * (1 - ymin), rr = Math.sqrt(1 - y * y); const p = V(Math.sin(a) * rr, y, Math.cos(a) * rr);
     if (p.z > 0.35 && p.y < 0.7) continue;   // Gesicht frei lassen
-    const side = Math.sign(p.x - part) || 1; let d = V(side * 0.9, -0.65, -0.35 * back);
-    if (fringe && p.z > 0.25 && p.y > 0.62) d = V(side * fringe, -0.3, 0.45);
-    d.addScaledVector(p, -d.dot(p)).normalize();
-    const L = len * (0.7 + rnd() * 0.6), R = r * (0.75 + rnd() * 0.5); q.setFromUnitVectors(up, d);
-    m4.compose(p.clone().multiplyScalar(1.05).addScaledVector(d, L * 0.4), q, V(R * 2, L / 2, R * 1.1)); im.setMatrixAt(k, m4);
-    im.setColorAt(k, base.clone().offsetHSL(0, 0, (rnd() - 0.5) * 0.14)); k++;
+    const side = Math.sign(p.x - part) || 1; let d = V(side * 0.9, -0.65, -0.35 * back); let L = len * lk * (0.75 + rnd() * 0.5);
+    if (fringe && p.z > 0.25 && p.y > 0.62) { d = V(side * fringe, -0.3, 0.45); L *= 0.6; }
+    d.add(V(rnd() - 0.5, rnd() - 0.5, rnd() - 0.5).multiplyScalar(0.25)); d.addScaledVector(p, -d.dot(p)).normalize();
+    const X = new THREE.Vector3().crossVectors(d, p).normalize(), W = w0 + rnd() * (w1 - w0);
+    m4.makeBasis(X.multiplyScalar(W), d.clone().multiplyScalar(L), p.clone().multiplyScalar(2.5 * L * L * (0.2 + rnd() * 0.35) + 0.14)); m4.setPosition(p.clone().multiplyScalar(1.03 + rnd() * 0.05));
+    im.setMatrixAt(k, m4); im.setColorAt(k, base.clone().offsetHSL((rnd() - 0.5) * 0.02, 0, (rnd() - 0.5) * 0.12)); k++; j++;
   }
-  im.castShadow = true; c.HG.add(im); return im;
+  im.count = k; im.castShadow = true; c.HG.add(im); return im;
 }
 const hairPart = (c, g, m, x, y, z) => { const o = mm(g, m, x, y, z); c.HG.add(o); return o; };
 function braids(c, col, tie) { const hm = M(col, { roughness: 0.6 }), tm = M(tie, { roughness: 0.4 });
@@ -34,8 +39,12 @@ const ICH_O = { seed: 610, top: "#2f8f6a", pants: "#2c3446", shoe: "#f4f2ee", sk
 const ICH = mk(ICH_O); addStrands(ICH, { n: 520, len: 0.5, part: 0.35, fringe: 0.9, seed: 11 });
 const DOUBLE = mk({ ...ICH_O }); addStrands(DOUBLE, { n: 520, len: 0.5, part: 0.35, fringe: 0.9, seed: 11 });
 const LEA_O = { seed: 620, top: "#ff9cc8", pants: "#b98cff", shoe: "#f6d2b0", skin: "#f6d2b0", hair: "#e0b45a", hairStyle: "short", strands: 1, print: "star", printCol: "#ffffff", scale: 0.4 };
-function makeLea() { const c = mk(LEA_O); addStrands(c, { n: 460, len: 0.42, part: 0.0, fringe: 0.6, back: 1.4, seed: 21 }); braids(c, "#d4a64e", "#ff3d7f"); bow(c, -1, "#e2232b"); return c; }
-const LEA = makeLea(); LEA.mir = true; LEA.noBlink = true;   // die falsche Lea: seitenverkehrt, blinzelt nie
+function makeLea(fake) { const c = mk(fake ? { ...LEA_O, skin: "#eadcd6", shoe: "#eadcd6" } : LEA_O); addStrands(c, { n: 460, len: 0.42, part: 0.0, fringe: 0.6, back: 1.4, seed: 21 }); braids(c, "#d4a64e", "#ff3d7f"); bow(c, -1, "#e2232b");
+  if (fake) { c.mir = true; c.noBlink = true; const em = M("#4a0005", { emissive: "#ff1428", emissiveIntensity: 1.1, roughness: 0.25 }), hm = M("#ffd6d6", { emissive: "#ff7070", emissiveIntensity: 1.2 });   // rote Augen
+    c.eyes.forEach(({ e, p }) => { e.material = em; p.material = hm; }); }
+  return c; }
+const LEA = makeLea(true);   // die falsche Lea: seitenverkehrt, blass, rote Augen, blinzelt nie
+const LEAM = makeLea(true);  // ihr Spiegelbild (in der Spiegelwelt)
 const LEAR = makeLea();                  // die echte Lea (im Spiegel gefangen)
 const MAMA = mk({ seed: 630, top: "#7a4ac0", pants: "#3a3048", coatLen: 1.2, skin: "#efc2a0", hair: "#7a3e1e", hairStyle: "bun", strands: 1, scale: 0.6 });
 addStrands(MAMA, { n: 420, len: 0.36, part: 0.0, fringe: 0, back: 1.6, seed: 31 });
@@ -113,7 +122,7 @@ function buildBoyRoom(g) {
 const BRG = new THREE.Group(); BRG.position.set(BR, UGY, 0); TOWN.add(BRG);
 const MW = new THREE.Group(); MW.position.z = 2 * ZW; MW.scale.z = -1; BRG.add(MW);   // Spiegelwelt: alles hinter dem Glas, an z = ZW gespiegelt
 const ROOMA = buildBoyRoom(BRG), ROOMB = buildBoyRoom(MW);
-[DOUBLE, LEAR].forEach((c) => MW.add(c.root));
+[DOUBLE, LEAR, LEAM].forEach((c) => MW.add(c.root));
 // Glas (leicht bläulich, Glanzstreifen)
 const glassTex = canvasTex(256, 512, (c, w, h) => { c.clearRect(0, 0, w, h); const g = c.createLinearGradient(0, 0, w, h); g.addColorStop(0, "rgba(255,255,255,0.0)"); g.addColorStop(0.42, "rgba(255,255,255,0.0)"); g.addColorStop(0.5, "rgba(255,255,255,0.5)"); g.addColorStop(0.56, "rgba(255,255,255,0.0)"); g.addColorStop(0.68, "rgba(255,255,255,0.25)"); g.addColorStop(0.72, "rgba(255,255,255,0.0)"); c.fillStyle = g; c.fillRect(0, 0, w, h); });
 const GLASS = new THREE.Mesh(new THREE.PlaneGeometry(MWD, MHT), new THREE.MeshBasicMaterial({ map: glassTex, color: "#cfe0f0", transparent: true, opacity: 0.18, depthWrite: false, toneMapped: false })); GLASS.position.set(MX, MB + MHT / 2, ZW + 0.004); BRG.add(GLASS);

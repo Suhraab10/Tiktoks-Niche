@@ -64,7 +64,7 @@ function cast(t) {
   if (IN(T.rutsch - 0.1, T.bild, t)) { if (t < T.rE + 0.6) { lieBed(ICH); ROOMA.bl.position.set(-1.9, 0.82, 0.55); } else { const m = inBed(ICH); m.expr = "shock"; m.arms.forEach((a) => a.rotation.set(-0.8, 0, 0)); ROOMA.bl.position.set(-1.9, 0.66, 0.4); } }
   // 4) Spiegelbild bewegt sich nicht mit … und lächelt
   if (IN(T.bild - 0.1, T.morgen, t)) { const m = atMirror(ICH, 1.5); fearIdle(m, t);
-    if (t < T.steht) { m.arms[1].rotation.set(-2.6, 0, -0.3 + Math.sin(t * 9) * 0.35); }
+    if (t > T.hebe && t < T.steht) { m.arms[1].rotation.set(-1.75 * smooth(T.hebe, T.hebe + 0.3, t), 0, -0.45 + Math.sin(t * 9) * 0.3); }
     if (t > T.sE7 + 0.1) { const u = smooth(T.sE7 + 0.1, T.sE7 + 0.5, t); m.arms.forEach((a, i) => a.rotation.set(lerp(-0.2, -2.4, u) + smooth(T.sE7 + 0.6, T.sE7 + 1.0, t) * 2.0, 0, i ? -0.2 : 0.2)); m.expr = "shock"; } }
   // Spiegelbild (Doppelgänger)
   if (IN(T.ich - 0.1, T.morgen, t) && ICH.root.visible && ICH.root.position.x > BR - 10) { mirrorPose(ICH, DOUBLE);
@@ -93,9 +93,12 @@ function cast(t) {
     if (t > T.da - 0.05) { const l = at(LEAR, MX, 0, ZW + 0.42, Math.PI); l.expr = "fear"; tears(l, t); l.arms.forEach((a, i) => a.rotation.set(-2.3, 0, i ? -0.45 : 0.45));
       if (t > T.haemmert) { const ph = ((t - T.haemmert) * 2.3) % 1; const hit = ph < 0.25 ? 1 - ph / 0.25 : smooth(0.4, 1, ph); l.arms.forEach((a, i) => a.rotation.set(-2.0 - 0.7 * hit, 0, i ? -0.4 : 0.4)); l.root.position.z += 0.05 * (1 - hit); l.expr = "shock"; l.talk = 0.6 + Math.abs(Math.sin(t * 7)) * 0.4;
         setCracks(Math.min(5, Math.floor((t - T.haemmert) * 2.3) + 1)); }
-      if (t > T.hE) setCracks(5); }
-    if (t > T.knarrt + 0.2) { const u = walkTo(LEA, W3(2.6, 0, 1.1), W3(MIRP[0] + 0.32, 0, ZW + 1.92), T.knarrt + 0.2, T.jetzt - 0.1, t, 4.5); LEA.expr = "smile"; LEA.closed = 0.3;
+      if (t > T.hE) setCracks(5);
+      if (t > T.knarrt) { const u = smooth(T.knarrt, T.knarrt + 0.6, t); l.root.position.x = MX - 0.45 * u; l.arms[1].rotation.set(-1.7, 0, -0.5 * u); l.arms[0].rotation.set(-0.3, 0, 0.3); l.expr = "shock"; } }
+    if (t > T.knarrt + 0.2) { const u = walkTo(LEA, W3(2.6, 0, 1.1), W3(MIRP[0] + 0.45, 0, ZW + 1.92), T.knarrt + 0.2, T.jetzt - 0.1, t, 4.5); LEA.expr = "smile"; LEA.closed = 0.3;
       if (u >= 1) { LEA.root.rotation.y = Math.PI + 0.5; LEA.neck.rotation.set(-0.35, -0.3, 0.2); LEA.talk = talkWho(t, "L"); LEA.arms[0].rotation.set(-1.9, 0, 0.3); } } }
+  if (t > T.reisse) mirrorPose(ICH, DOUBLE);
+  if (t > T.knarrt + 0.2 && LEA.root.visible) { mirrorPose(LEA, LEAM); LEAM.talk = LEA.talk; }
   LADY.root.visible = true; resetPose(LADY); LADY.arms[1].rotation.set(-2.9, 0, -0.15); LADY.arms[0].rotation.set(-0.2, 0, 0.25); LADY.expr = "neutral";
   ALL.forEach((c) => { if (c.root.visible) faceUpdate(c, t); });
 }
@@ -111,6 +114,8 @@ function shakeCam(t, amp) { camera.position.x += (Math.sin(t * 41) + Math.sin(t 
 const S = []; const shot = (s, e, f, o = {}) => { if (e > s) S.push({ s, e, f, ...o }); };
 const faceCam = (c, dist, ang, dy, fov0 = 44, fov1 = 40, lookDy = 0, push = 0.85) => (lt, t, d) => { const h = headW(c); const yaw = c.root.rotation.y + c.neck.rotation.y * (c.mir ? -1 : 1); const dir = V(Math.sin(yaw + ang), 0, Math.cos(yaw + ang)); camSpline(lt, d, [h.clone().addScaledVector(dir, dist).add(V(0, dy, 0)), h.clone().addScaledVector(dir, dist * push).add(V(0, dy * 0.9, 0))], [h.clone().add(V(0, lookDy, 0))], ease.sine, fov0, fov1); };
 const lookHead = (c, from0, from1, fov0, fov1, dy = 0, e = ease.sine) => (lt, t, d) => camSpline(lt, d, [from0, from1], [headW(c).add(V(0, dy, 0))], e, fov0, fov1);
+const pov = (c, tgt, amp = 1, off = 1.15, fov = 56) => (lt, t, d) => { const h = headW(c), f = tgt.clone().sub(h).normalize(); camera.position.copy(h).addScaledVector(f, HR * c.sc * off); camera.position.y += Math.sin(t * 4.4) * 0.012 * amp;
+  camera.up.set(0, 1, 0); camera.lookAt(tgt); hand(t, 0.008 * amp, 3); shakeCam(t, 0.0022 * amp); camera.fov = fov; camera.updateProjectionMatrix(); };
 const TW = { town: 1 }, EVE = { room: "eve" }, NIGHT = { room: "night" }, KM = { kitchen: 1 };
 // 1) Luftbild über die nächtliche Stadt → Sturzflug zum Jungen
 shot(0, 2.7, (lt, t, d) => { const x = bx(t); camSpline(lt, d, [V(-48, 38, 9), V(-24, 13, 8), V(x - 2.5, 2.6, 8.0)], [V(-10, 4, 0), V(-8, 1.5, 2), V(x + 0.5, 1.3, 2.0)], ease.io, 60, 48); }, TW);
@@ -133,8 +138,8 @@ shot(T.rutsch, T.ganz, (lt, t, d) => camSpline(lt, d, [W3(MX - 1.0, 1.15, ZW + 2
 shot(T.rE + 0.1, T.rE + 0.75, (lt, t, d) => { camera.position.copy(W3(1.3, 2.2, -1.5)); camera.lookAt(W3(2.49, 2.3, -1.5)); camera.fov = 30 - lt * 3; camera.updateProjectionMatrix(); }, { ...NIGHT, roomClock: 23 * 60 + 47 });
 shot(T.rE + 0.75, T.bild, lookHead(ICH, W3(-1.75, 1.45, -0.3), W3(-1.8, 1.4, -0.05), 46, 40), NIGHT);
 // 7) Er winkt – das Spiegelbild nicht
-shot(T.bild, T.bild + 1.4, (lt, t, d) => camSpline(lt, d, [W3(MX + 0.95, 1.8, ZW + 2.9), W3(MX + 0.8, 1.75, ZW + 2.7)], [W3(MX - 0.3, 1.15, ZW + 0.2)], ease.sine, 52, 48), NIGHT);
-shot(T.bild + 1.4, T.steht, lookHead(ICH, W3(MX - 0.85, 1.5, ZW + 0.2), W3(MX - 0.75, 1.52, ZW + 0.28), 62, 56), NIGHT);
+shot(T.bild, T.hebe, (lt, t, d) => camSpline(lt, d, [W3(MX + 0.95, 1.8, ZW + 2.9), W3(MX + 0.8, 1.75, ZW + 2.7)], [W3(MX - 0.3, 1.15, ZW + 0.2)], ease.sine, 52, 48), NIGHT);
+shot(T.hebe, T.steht, pov(ICH, W3(MX - 0.1, 1.0, ZW), 1, 1.15, 66), NIGHT);   // Ego: er hebt die Hand – das Spiegelbild nicht
 shot(T.steht, T.sE7 + 0.3, (lt, t, d) => { const h = headW(DOUBLE); camSpline(lt, d, [W3(MX + 0.08, 1.52, ZW + 0.55), W3(MX + 0.05, 1.5, ZW + 0.25)], [h], ease.sine, 44, 36); }, NIGHT);
 shot(T.sE7 + 0.3, T.morgen, (lt, t, d) => camSpline(lt, d, [W3(-1.6, 1.6, ZW + 2.7), W3(-1.4, 1.55, ZW + 2.5)], [W3(MX, 1.1, ZW + 0.6)], ease.sine, 52, 48), NIGHT);
 // 8) Küche
@@ -154,12 +159,12 @@ shot(T.fl, T.bald, lookHead(LEA, W3(MX - 1.35, 1.12, ZW + 0.1), W3(MX - 1.25, 1.
 shot(T.bald, T.baldE + 0.3, lookHead(LEA, W3(MX - 1.0, 1.2, ZW + 1.75), W3(MX - 0.7, 1.15, ZW + 1.35), 46, 38, 0), NIGHT);
 shot(T.baldE + 0.3, T.wissen, (lt, t, d) => camSpline(lt, d, [W3(-0.6, 1.9, 2.3), W3(-0.4, 1.85, 2.2)], [W3(1.4, 0.9, 0.4)], ease.sine, 54, 50), NIGHT);
 // 10) Tuch weg – die echte Lea
-shot(T.wissen, T.reisse + 0.15, (lt, t, d) => { const h = headW(ICH); camSpline(lt, d, [h.clone().add(V(0.8, 0.25, 1.4)), h.clone().add(V(0.6, 0.2, 1.1))], [W3(MX, 1.2, ZW)], ease.sine, 50, 46); }, NIGHT);
-shot(T.reisse + 0.15, T.da, (lt, t, d) => { camSpline(lt, d, [W3(MX - 1.5, 1.35, ZW + 2.0), W3(MX - 1.35, 1.35, ZW + 1.85)], [W3(MX + 0.45, 1.1, ZW + 0.35)], ease.out, 52, 48); shakeCam(t, 0.004 * Math.exp(-(t - T.reisse - 0.25) * 3)); }, NIGHT);
+shot(T.wissen, T.reisse - 0.3, pov(ICH, W3(MX, 1.2, ZW), 1.3, 0.75, 60), NIGHT);   // Ego: zitternd zum verhängten Spiegel
+shot(T.reisse - 0.3, T.da, (lt, t, d) => { camSpline(lt, d, [W3(MX - 1.5, 1.35, ZW + 2.0), W3(MX - 1.35, 1.35, ZW + 1.85)], [W3(MX + 0.45, 1.1, ZW + 0.35)], ease.out, 52, 48); shakeCam(t, 0.004 * Math.exp(-(t - T.reisse - 0.25) * 3)); }, NIGHT);
 shot(T.da, T.haemmert, (lt, t, d) => camSpline(lt, d, [W3(MX + 1.3, 1.8, ZW + 2.3), W3(MX + 1.05, 1.65, ZW + 2.0)], [W3(MX, 1.0, ZW - 0.4)], ease.out, 50, 44), NIGHT);
 shot(T.haemmert, T.knarrt, (lt, t, d) => { camSpline(lt, d, [W3(MX + 0.05, 1.05, ZW + 0.55), W3(MX + 0.03, 1.08, ZW + 0.42)], [headW(LEAR).add(V(0, 0.05, 0))], ease.sine, 46, 40); const ph = ((t - T.haemmert) * 2.3) % 1; shakeCam(t, ph < 0.15 ? 0.004 : 0); }, NIGHT);
 // 11) Hinter mir knarrt der Boden …
-shot(T.knarrt, T.jetzt, lookHead(ICH, W3(MX - 0.85, 1.45, ZW + 0.2), W3(MX - 0.75, 1.47, ZW + 0.28), 64, 58, -0.2), NIGHT);
+shot(T.knarrt, T.jetzt, pov(ICH, W3(MX + 0.15, 1.0, ZW), 1.7), NIGHT);   // Ego: im Spiegel taucht sie hinter ihm auf
 shot(T.jetzt, T.jE + 0.6, (lt, t, d) => { const h = headW(ICH), l = headW(LEA); camera.fov = 58; camSpline(lt, d, [W3(MX + 0.95, 1.3, ZW + 0.22), W3(MX + 0.85, 1.3, ZW + 0.3)], [h.clone().lerp(l, 0.5)], ease.sine, 58, 52); }, NIGHT);
 shot(T.jE + 0.6, DURATION + 1, (lt, t, d) => camSpline(lt, d, [W3(MX + 1.3, 1.9, ZW + 3.2), W3(MX, 2.3, ZW + 3.4), W3(MX - 1.3, 2.5, ZW + 3.2)], [W3(MX, 1.1, ZW - 0.2)], ease.io, 52, 56), { ...NIGHT, fadeEnd: 1 });
 // =====================================================================
@@ -187,7 +192,7 @@ function renderAt(t) {
   if (town) { g.vig.value = 0.5; g.dark.value = 0.1; g.sat.value = 0.9; }
   if (s.fadeEnd) g.dark.value = lerp(0.12, 0.55, smooth(T.jE + 1.5, DURATION, t));
   // Doppelgänger nur zwischen Tuch-Szene und Morgen sichtbar
-  if (!IN(T.ich - 0.1, T.morgen, t)) DOUBLE.root.visible = false;
+  if (!IN(T.ich - 0.1, T.morgen, t) && t <= T.reisse) DOUBLE.root.visible = false;
   if (s.hideIch) ICH.root.visible = false;
   TOWN.updateMatrixWorld(true);
   s.f(lt, t, d);

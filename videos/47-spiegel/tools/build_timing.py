@@ -8,7 +8,7 @@ word = lambda k, txt, nth=0: hit(k, txt, nth)["s"]
 st = lambda k: seg[k][0]["s"]; en = lambda k: seg[k][-1]["e"]
 T = {
   "glocke": st(1) - 0.1, "zu": word(1, "Und") - 0.05, "keiner": st(2) - 0.1, "aber": word(2, "Aber") - 0.05, "jemand": word(2, "jemanden") - 0.05, "danach": word(2, "danach") - 0.05,
-  "ich": st(3) - 0.1, "gn": st(4) - 0.1, "gnE": en(4), "rutsch": st(5) - 0.1, "ganz": word(5, "Ganz") - 0.05, "rE": en(5), "bild": st(6) - 0.1, "bE": en(6),
+  "ich": st(3) - 0.1, "gn": st(4) - 0.1, "gnE": en(4), "rutsch": st(5) - 0.1, "ganz": word(5, "Ganz") - 0.05, "rE": en(5), "bild": st(6) - 0.1, "hebe": word(6, "Ich") - 0.05, "bE": en(6),
   "steht": st(7) - 0.1, "lae": word(7, "lächelt") - 0.05, "sE7": en(7), "morgen": st(8) - 0.1, "links": st(9) - 0.1, "spange": word(9, "Und") - 0.05,
   "mama": st(10) - 0.1, "immer": st(11) - 0.1, "iE": en(11), "merkt": st(12) - 0.1, "aber12": word(12, "Aber") - 0.05, "mE": en(12),
   "nacht2": st(13) - 0.1, "barfuss": word(13, "Barfuß") - 0.05, "drei": word(13, "Um") - 0.05, "fl": st(14) - 0.1, "bald": st(15) - 0.1, "baldE": en(15),
