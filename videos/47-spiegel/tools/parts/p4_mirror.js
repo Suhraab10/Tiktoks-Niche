@@ -35,7 +35,7 @@ const ICH = mk(ICH_O); addStrands(ICH, { n: 520, len: 0.5, part: 0.35, fringe: 0
 const DOUBLE = mk({ ...ICH_O }); addStrands(DOUBLE, { n: 520, len: 0.5, part: 0.35, fringe: 0.9, seed: 11 });
 const LEA_O = { seed: 620, top: "#ff9cc8", pants: "#b98cff", shoe: "#f6d2b0", skin: "#f6d2b0", hair: "#e0b45a", hairStyle: "short", strands: 1, print: "star", printCol: "#ffffff", scale: 0.4 };
 function makeLea() { const c = mk(LEA_O); addStrands(c, { n: 460, len: 0.42, part: 0.0, fringe: 0.6, back: 1.4, seed: 21 }); braids(c, "#d4a64e", "#ff3d7f"); bow(c, -1, "#e2232b"); return c; }
-const LEA = makeLea(); LEA.mir = true;   // die falsche Lea: komplett seitenverkehrt
+const LEA = makeLea(); LEA.mir = true; LEA.noBlink = true;   // die falsche Lea: seitenverkehrt, blinzelt nie
 const LEAR = makeLea();                  // die echte Lea (im Spiegel gefangen)
 const MAMA = mk({ seed: 630, top: "#7a4ac0", pants: "#3a3048", coatLen: 1.2, skin: "#efc2a0", hair: "#7a3e1e", hairStyle: "bun", strands: 1, scale: 0.6 });
 addStrands(MAMA, { n: 420, len: 0.36, part: 0.0, fringe: 0, back: 1.6, seed: 31 });

@@ -181,7 +181,7 @@ function makeBlock(o, scene) {
 function resetPose(c) { c.legs.forEach((l) => l.rotation.set(0, 0, 0)); c.arms.forEach((a, i) => a.rotation.set(0, 0, i ? -0.06 : 0.06)); c.neck.rotation.set(0, 0, 0); c.root.rotation.set(0, 0, 0); c.expr = "neutral"; c.talk = 0; c.phone.visible = false; }
 function walkPose(c, ph, amt = 1, armAmt = 1) { const a = Math.sin(ph) * 0.65 * amt; c.legs[0].rotation.x = a; c.legs[1].rotation.x = -a; c.arms[0].rotation.x = -a * 0.8 * armAmt; c.arms[1].rotation.x = a * 0.8 * armAmt; c.root.position.y += Math.abs(Math.cos(ph)) * 0.05 * amt * c.sc; }
 function faceUpdate(c, t) {
-  const blink = Math.min(((t * 0.9 + c.o.seed * 0.37) % 4) < 0.12 ? 0.15 : 1, 1 - 0.93 * (c.closed || 0)); const wide = c.expr === "shock" || c.expr === "fear" ? 1.25 : 1;
+  const blink = c.noBlink ? 1 : Math.min(((t * 0.9 + c.o.seed * 0.37) % 4) < 0.12 ? 0.15 : 1, 1 - 0.93 * (c.closed || 0)); const wide = c.expr === "shock" || c.expr === "fear" ? 1.25 : 1;
   c.eyes.forEach(({ e, p }) => { e.scale.set(1, wide * blink, 1); p.scale.set(c.expr === "shock" ? 0.7 : 1, blink, 1); });
   const ex = c.expr; const ta = c.talk; const sm = ex === "smile" || ex === "laugh";
   c.brows.forEach((b, i) => { const s = i ? 1 : -1; b.position.y = ex === "shock" || ex === "fear" ? 0.29 : sm ? 0.27 : 0.24; b.rotation.z = ex === "fear" ? -s * 0.3 : ex === "squint" || ex === "angry" ? s * 0.4 : 0; if (ex === "angry") b.position.y = 0.2; });
@@ -521,7 +521,7 @@ const ICH = mk(ICH_O); addStrands(ICH, { n: 520, len: 0.5, part: 0.35, fringe: 0
 const DOUBLE = mk({ ...ICH_O }); addStrands(DOUBLE, { n: 520, len: 0.5, part: 0.35, fringe: 0.9, seed: 11 });
 const LEA_O = { seed: 620, top: "#ff9cc8", pants: "#b98cff", shoe: "#f6d2b0", skin: "#f6d2b0", hair: "#e0b45a", hairStyle: "short", strands: 1, print: "star", printCol: "#ffffff", scale: 0.4 };
 function makeLea() { const c = mk(LEA_O); addStrands(c, { n: 460, len: 0.42, part: 0.0, fringe: 0.6, back: 1.4, seed: 21 }); braids(c, "#d4a64e", "#ff3d7f"); bow(c, -1, "#e2232b"); return c; }
-const LEA = makeLea(); LEA.mir = true;   // die falsche Lea: komplett seitenverkehrt
+const LEA = makeLea(); LEA.mir = true; LEA.noBlink = true;   // die falsche Lea: seitenverkehrt, blinzelt nie
 const LEAR = makeLea();                  // die echte Lea (im Spiegel gefangen)
 const MAMA = mk({ seed: 630, top: "#7a4ac0", pants: "#3a3048", coatLen: 1.2, skin: "#efc2a0", hair: "#7a3e1e", hairStyle: "bun", strands: 1, scale: 0.6 });
 addStrands(MAMA, { n: 420, len: 0.36, part: 0.0, fringe: 0, back: 1.6, seed: 31 });
@@ -659,7 +659,7 @@ function clothAt(t) {
   if (t < T.ich + 0.2) { CLOTH.visible = false; return; }
   if (t < T.ich + 1.0) return throwOn(T.ich + 0.2);
   const s0 = T.rutsch + 0.3;
-  if (t >= s0 && t < T.sE7 + 0.3) { const u = ease.in(clamp((t - s0) / 1.7)); if (u >= 1) { CLOTH.visible = false; CRUMPLE.visible = true; CRUMPLE.position.set(MX, 0, ZW + 0.45); return; }
+  if (t >= s0 && t < T.sE7 + 0.3) { const u = ease.in(clamp((t - s0) / Math.max(1.7, T.rE - 0.5 - s0)));  // "ganz langsam" if (u >= 1) { CLOTH.visible = false; CRUMPLE.visible = true; CRUMPLE.position.set(MX, 0, ZW + 0.45); return; }
     CLOTH.position.y -= u * 1.9; CLOTH.position.z += u * 0.35; CLOTH.rotation.x = u * 1.1; CLOTH.scale.y = 1 - u * 0.5; return; }
   if (t >= T.sE7 + 0.3 && t < T.sE7 + 1.1) return throwOn(T.sE7 + 0.3);
   const r0 = T.reisse + 0.25;
@@ -749,12 +749,15 @@ shot(T.glocke, T.zu, (lt, t, d) => camSpline(lt, d, [V(PRI.gx + 5, 3.5, 10), V(P
 shot(T.zu, T.keiner, (lt, t, d) => camSpline(lt, d, [V(6.2, 1.4, 7.6), V(5.6, 1.6, 7.0)], [V(3.0, 2.6, 3.8)], ease.sine, 48, 44), TW);
 // 4) Alle eilen nach Hause (Froschperspektive), dann der Junge schaut hin
 shot(T.keiner, T.aber, (lt, t, d) => camSpline(lt, d, [V(4.6, 0.35, 5.8), V(4.2, 0.4, 5.4)], [V(0.5, 2.6, 2.0)], ease.sine, 58, 54), TW);
-shot(T.aber, T.ich, faceCam(ICH, 2.0, 0.6, 0.12, 42, 38, 0.05), TW);
+shot(T.aber, T.jemand, faceCam(ICH, 2.0, 0.6, 0.12, 42, 38, 0.05), TW);
+shot(T.jemand, T.danach, (lt, t, d) => camSpline(lt, d, [V(-2, 15, 14), V(1, 11, 10)], [V(0, 0, 2), V(1.5, 0, 2.5)], ease.sine, 50, 46), TW);
+shot(T.danach, T.ich, (lt, t, d) => camSpline(lt, d, [V(4.4, 0.6, 7.4), V(3.6, 1.2, 5.6)], [V(3.0, 2.4, 3.7)], ease.in, 44, 30), TW);
 // 5) Kinderzimmer: Tuch drüber (Spiegelbild macht noch mit)
 shot(T.ich, T.gn - 0.3, (lt, t, d) => camSpline(lt, d, [W3(MX + 1.35, 1.9, ZW + 2.4), W3(MX + 1.15, 1.85, ZW + 2.2)], [W3(MX - 0.1, 1.1, ZW - 0.4)], ease.sine, 52, 48), EVE);
 shot(T.gn - 0.3, T.rutsch, faceCam(LEA0, 1.9, 0.0, 0.05, 44, 40, 0.0), EVE);
 // 6) Nacht: Tuch rutscht, Uhr, Aufwachen
-shot(T.rutsch, T.rE + 0.1, (lt, t, d) => camSpline(lt, d, [W3(MX - 1.0, 1.15, ZW + 2.4), W3(MX - 0.7, 1.1, ZW + 2.1)], [W3(MX, 1.0, ZW)], ease.sine, 48, 44), NIGHT);
+shot(T.ganz, T.rE + 0.1, (lt, t, d) => camSpline(lt, d, [W3(MX + 1.0, 0.75, ZW + 2.4), W3(MX + 0.8, 0.8, ZW + 2.1)], [W3(MX, 1.3, ZW), W3(MX, 1.05, ZW)], ease.sine, 46, 40), NIGHT);
+shot(T.rutsch, T.ganz, (lt, t, d) => camSpline(lt, d, [W3(MX - 1.0, 1.15, ZW + 2.4), W3(MX - 0.7, 1.1, ZW + 2.1)], [W3(MX, 1.0, ZW)], ease.sine, 48, 44), NIGHT);
 shot(T.rE + 0.1, T.rE + 0.75, (lt, t, d) => { camera.position.copy(W3(1.3, 2.2, -1.5)); camera.lookAt(W3(2.49, 2.3, -1.5)); camera.fov = 30 - lt * 3; camera.updateProjectionMatrix(); }, { ...NIGHT, roomClock: 23 * 60 + 47 });
 shot(T.rE + 0.75, T.bild, lookHead(ICH, W3(-1.75, 1.45, -0.3), W3(-1.8, 1.4, -0.05), 46, 40), NIGHT);
 // 7) Er winkt – das Spiegelbild nicht
@@ -768,7 +771,8 @@ shot(T.links, T.spange, (lt, t, d) => { const h = handW(LEA, 0); camSpline(lt, d
 shot(T.spange, T.mama, faceCam(LEA, 2.0, 0.85, 0.15, 40, 36, 0.12), KM);
 shot(T.mama, T.immer, faceCam(MAMA, 2.0, -0.8, 0.05, 44, 40, 0.05), KM);
 shot(T.immer, T.merkt, faceCam(LEA, 1.9, -0.15, -0.1, 42, 36, 0.02, 0.8), KM);
-shot(T.merkt, T.mE + 0.3, (lt, t, d) => camSpline(lt, d, [K3(1.85, 2.1, -1.95), K3(1.7, 2.05, -1.8)], [K3(0.05, 0.95, 1.45)], ease.sine, 50, 46), KM);
+shot(T.aber12, T.mE + 0.3, faceCam(LEA, 1.7, 0.15, 0.0, 40, 32, 0.02, 0.8), KM);
+shot(T.merkt, T.aber12, (lt, t, d) => camSpline(lt, d, [K3(1.85, 2.1, -1.95), K3(1.7, 2.05, -1.8)], [K3(0.05, 0.95, 1.45)], ease.sine, 50, 46), KM);
 shot(T.mE + 0.3, T.nacht2, faceCam(LEA, 2.3, 0.6, 0.05, 44, 36, 0.02, 0.7), KM);
 // 9) Nacht 2: Lea vor dem verhängten Spiegel
 shot(T.nacht2, T.barfuss, (lt, t, d) => { camSpline(lt, d, [W3(-1.75, 1.32, 0.95), W3(-1.65, 1.3, 0.8)], [W3(MX, 0.85, ZW + 0.4)], ease.sine, 48, 42); hand(t, 0.006); }, { ...NIGHT, hideIch: 1 });

@@ -31,7 +31,7 @@ function clothAt(t) {
   if (t < T.ich + 0.2) { CLOTH.visible = false; return; }
   if (t < T.ich + 1.0) return throwOn(T.ich + 0.2);
   const s0 = T.rutsch + 0.3;
-  if (t >= s0 && t < T.sE7 + 0.3) { const u = ease.in(clamp((t - s0) / 1.7)); if (u >= 1) { CLOTH.visible = false; CRUMPLE.visible = true; CRUMPLE.position.set(MX, 0, ZW + 0.45); return; }
+  if (t >= s0 && t < T.sE7 + 0.3) { const u = ease.in(clamp((t - s0) / Math.max(1.7, T.rE - 0.5 - s0)));  // "ganz langsam" if (u >= 1) { CLOTH.visible = false; CRUMPLE.visible = true; CRUMPLE.position.set(MX, 0, ZW + 0.45); return; }
     CLOTH.position.y -= u * 1.9; CLOTH.position.z += u * 0.35; CLOTH.rotation.x = u * 1.1; CLOTH.scale.y = 1 - u * 0.5; return; }
   if (t >= T.sE7 + 0.3 && t < T.sE7 + 1.1) return throwOn(T.sE7 + 0.3);
   const r0 = T.reisse + 0.25;
@@ -121,12 +121,15 @@ shot(T.glocke, T.zu, (lt, t, d) => camSpline(lt, d, [V(PRI.gx + 5, 3.5, 10), V(P
 shot(T.zu, T.keiner, (lt, t, d) => camSpline(lt, d, [V(6.2, 1.4, 7.6), V(5.6, 1.6, 7.0)], [V(3.0, 2.6, 3.8)], ease.sine, 48, 44), TW);
 // 4) Alle eilen nach Hause (Froschperspektive), dann der Junge schaut hin
 shot(T.keiner, T.aber, (lt, t, d) => camSpline(lt, d, [V(4.6, 0.35, 5.8), V(4.2, 0.4, 5.4)], [V(0.5, 2.6, 2.0)], ease.sine, 58, 54), TW);
-shot(T.aber, T.ich, faceCam(ICH, 2.0, 0.6, 0.12, 42, 38, 0.05), TW);
+shot(T.aber, T.jemand, faceCam(ICH, 2.0, 0.6, 0.12, 42, 38, 0.05), TW);
+shot(T.jemand, T.danach, (lt, t, d) => camSpline(lt, d, [V(-2, 15, 14), V(1, 11, 10)], [V(0, 0, 2), V(1.5, 0, 2.5)], ease.sine, 50, 46), TW);
+shot(T.danach, T.ich, (lt, t, d) => camSpline(lt, d, [V(4.4, 0.6, 7.4), V(3.6, 1.2, 5.6)], [V(3.0, 2.4, 3.7)], ease.in, 44, 30), TW);
 // 5) Kinderzimmer: Tuch drüber (Spiegelbild macht noch mit)
 shot(T.ich, T.gn - 0.3, (lt, t, d) => camSpline(lt, d, [W3(MX + 1.35, 1.9, ZW + 2.4), W3(MX + 1.15, 1.85, ZW + 2.2)], [W3(MX - 0.1, 1.1, ZW - 0.4)], ease.sine, 52, 48), EVE);
 shot(T.gn - 0.3, T.rutsch, faceCam(LEA0, 1.9, 0.0, 0.05, 44, 40, 0.0), EVE);
 // 6) Nacht: Tuch rutscht, Uhr, Aufwachen
-shot(T.rutsch, T.rE + 0.1, (lt, t, d) => camSpline(lt, d, [W3(MX - 1.0, 1.15, ZW + 2.4), W3(MX - 0.7, 1.1, ZW + 2.1)], [W3(MX, 1.0, ZW)], ease.sine, 48, 44), NIGHT);
+shot(T.ganz, T.rE + 0.1, (lt, t, d) => camSpline(lt, d, [W3(MX + 1.0, 0.75, ZW + 2.4), W3(MX + 0.8, 0.8, ZW + 2.1)], [W3(MX, 1.3, ZW), W3(MX, 1.05, ZW)], ease.sine, 46, 40), NIGHT);
+shot(T.rutsch, T.ganz, (lt, t, d) => camSpline(lt, d, [W3(MX - 1.0, 1.15, ZW + 2.4), W3(MX - 0.7, 1.1, ZW + 2.1)], [W3(MX, 1.0, ZW)], ease.sine, 48, 44), NIGHT);
 shot(T.rE + 0.1, T.rE + 0.75, (lt, t, d) => { camera.position.copy(W3(1.3, 2.2, -1.5)); camera.lookAt(W3(2.49, 2.3, -1.5)); camera.fov = 30 - lt * 3; camera.updateProjectionMatrix(); }, { ...NIGHT, roomClock: 23 * 60 + 47 });
 shot(T.rE + 0.75, T.bild, lookHead(ICH, W3(-1.75, 1.45, -0.3), W3(-1.8, 1.4, -0.05), 46, 40), NIGHT);
 // 7) Er winkt – das Spiegelbild nicht
@@ -140,7 +143,8 @@ shot(T.links, T.spange, (lt, t, d) => { const h = handW(LEA, 0); camSpline(lt, d
 shot(T.spange, T.mama, faceCam(LEA, 2.0, 0.85, 0.15, 40, 36, 0.12), KM);
 shot(T.mama, T.immer, faceCam(MAMA, 2.0, -0.8, 0.05, 44, 40, 0.05), KM);
 shot(T.immer, T.merkt, faceCam(LEA, 1.9, -0.15, -0.1, 42, 36, 0.02, 0.8), KM);
-shot(T.merkt, T.mE + 0.3, (lt, t, d) => camSpline(lt, d, [K3(1.85, 2.1, -1.95), K3(1.7, 2.05, -1.8)], [K3(0.05, 0.95, 1.45)], ease.sine, 50, 46), KM);
+shot(T.aber12, T.mE + 0.3, faceCam(LEA, 1.7, 0.15, 0.0, 40, 32, 0.02, 0.8), KM);
+shot(T.merkt, T.aber12, (lt, t, d) => camSpline(lt, d, [K3(1.85, 2.1, -1.95), K3(1.7, 2.05, -1.8)], [K3(0.05, 0.95, 1.45)], ease.sine, 50, 46), KM);
 shot(T.mE + 0.3, T.nacht2, faceCam(LEA, 2.3, 0.6, 0.05, 44, 36, 0.02, 0.7), KM);
 // 9) Nacht 2: Lea vor dem verhängten Spiegel
 shot(T.nacht2, T.barfuss, (lt, t, d) => { camSpline(lt, d, [W3(-1.75, 1.32, 0.95), W3(-1.65, 1.3, 0.8)], [W3(MX, 0.85, ZW + 0.4)], ease.sine, 48, 42); hand(t, 0.006); }, { ...NIGHT, hideIch: 1 });

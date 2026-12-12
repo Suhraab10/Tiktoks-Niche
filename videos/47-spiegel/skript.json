@@ -11,24 +11,24 @@
   "who": "N",
   "voice": "e108e9bd",
   "engine": "voicestudio",
-  "text": "Um Punkt zehn läutet die Glocke. Und alle Spiegel werden zugedeckt.",
-  "tts": "Um Punkt zehn läutet die Glocke. Und alle Spiegel werden zugedeckt.",
+  "text": "Um Punkt zehn läutet die Glocke. Und alle Spiegel werden zugedeckt. Jeder einzelne.",
+  "tts": "Um Punkt zehn läutet die Glocke. Und alle Spiegel werden zugedeckt. Jeder einzelne.",
   "pause_after": 0.54
  },
  {
   "who": "N",
   "voice": "e108e9bd",
   "engine": "voicestudio",
-  "text": "Keiner weiß, warum. Aber jeder hält sich dran.",
-  "tts": "Keiner weiß, warum. Aber jeder hält sich dran.",
+  "text": "Keiner weiß, warum. Aber jeder kennt jemanden, der doch hingeschaut hat. Und danach war er nicht mehr er selbst.",
+  "tts": "Keiner weiß, warum. Aber jeder kennt jemanden, der doch hingeschaut hat. Und danach war er nicht mehr er selbst.",
   "pause_after": 0.72
  },
  {
   "who": "N",
   "voice": "e108e9bd",
   "engine": "voicestudio",
-  "text": "Ich auch. Jede Nacht.",
-  "tts": "Ich auch. Jede Nacht.",
+  "text": "Ich hab mich immer dran gehalten. Jede Nacht.",
+  "tts": "Ich hab mich immer dran gehalten. Jede Nacht.",
   "pause_after": 0.36
  },
  {
@@ -44,24 +44,24 @@
   "who": "N",
   "voice": "e108e9bd",
   "engine": "voicestudio",
-  "text": "Doch in dieser Nacht rutscht das Tuch runter.",
-  "tts": "Doch in dieser Nacht rutscht das Tuch runter.",
+  "text": "Doch um dreiundzwanzig Uhr siebenundvierzig rutscht das Tuch runter. Ganz langsam. Als würde jemand von innen daran ziehen.",
+  "tts": "Doch um dreiundzwanzig Uhr siebenundvierzig rutscht das Tuch runter. Ganz langsam. Als würde jemand von innen daran ziehen.",
   "pause_after": 1.8
  },
  {
   "who": "N",
   "voice": "e108e9bd",
   "engine": "voicestudio",
-  "text": "Mein Spiegelbild bewegt sich nicht mit.",
-  "tts": "Mein Spiegelbild bewegt sich nicht mit.",
+  "text": "Mein Spiegelbild bewegt sich nicht mit. Ich hebe die Hand. Es nicht.",
+  "tts": "Mein Spiegelbild bewegt sich nicht mit. Ich hebe die Hand. Es nicht.",
   "pause_after": 1.32
  },
  {
   "who": "N",
   "voice": "e108e9bd",
   "engine": "voicestudio",
-  "text": "Es steht einfach da. Und lächelt.",
-  "tts": "Es steht einfach da. Und lächelt.",
+  "text": "Es steht einfach da. Starrt mich an. Und dann lächelt es. Ich lächle nicht.",
+  "tts": "Es steht einfach da. Starrt mich an. Und dann lächelt es. Ich lächle nicht.",
   "pause_after": 2.04
  },
  {
@@ -76,8 +76,8 @@
   "who": "N",
   "voice": "e108e9bd",
   "engine": "voicestudio",
-  "text": "Sie schreibt plötzlich mit links. Und ihre Haarspange sitzt auf der falschen Seite.",
-  "tts": "Sie schreibt plötzlich mit links. Und ihre Haarspange sitzt auf der falschen Seite.",
+  "text": "Sie schreibt plötzlich mit links. Und ihre Haarspange sitzt auf der falschen Seite. Als wäre sie gespiegelt.",
+  "tts": "Sie schreibt plötzlich mit links. Und ihre Haarspange sitzt auf der falschen Seite. Als wäre sie gespiegelt.",
   "pause_after": 0.48
  },
  {
@@ -103,8 +103,8 @@
   "who": "N",
   "voice": "e108e9bd",
   "engine": "voicestudio",
-  "text": "Und Mama merkt nichts.",
-  "tts": "Und Mama merkt nichts.",
+  "text": "Und Mama merkt nichts. Aber Lea starrt mich an. Die ganze Zeit. Ohne ein einziges Mal zu blinzeln.",
+  "tts": "Und Mama merkt nichts. Aber Lea starrt mich an. Die ganze Zeit. Ohne ein einziges Mal zu blinzeln.",
   "pause_after": 1.68
  },
  {
@@ -119,8 +119,8 @@
   "who": "N",
   "voice": "e108e9bd",
   "engine": "voicestudio",
-  "text": "Sie flüstert mit dem Tuch.",
-  "tts": "Sie flüstert mit dem Tuch.",
+  "text": "Sie flüstert mit dem Tuch. Und das Tuch flüstert zurück.",
+  "tts": "Sie flüstert mit dem Tuch. Und das Tuch flüstert zurück.",
   "pause_after": 0.54
  },
  {
@@ -145,24 +145,24 @@
   "who": "N",
   "voice": "e108e9bd",
   "engine": "voicestudio",
-  "text": "Und da ist sie. Die echte Lea.",
-  "tts": "Und da ist sie. Die echte Lea.",
+  "text": "Und da ist sie. Die echte Lea. Gefangen im Glas.",
+  "tts": "Und da ist sie. Die echte Lea. Gefangen im Glas.",
   "pause_after": 0.6
  },
  {
   "who": "N",
   "voice": "e108e9bd",
   "engine": "voicestudio",
-  "text": "Sie hämmert gegen das Glas. Sie schreit. Aber man hört nichts.",
-  "tts": "Sie hämmert gegen das Glas. Sie schreit. Aber man hört nichts.",
+  "text": "Sie hämmert gegen den Spiegel. Sie schreit. Aber man hört nichts. Ihre Lippen formen nur ein Wort: Lauf.",
+  "tts": "Sie hämmert gegen den Spiegel. Sie schreit. Aber man hört nichts. Ihre Lippen formen nur ein Wort: Lauf.",
   "pause_after": 1.92
  },
  {
   "who": "N",
   "voice": "e108e9bd",
   "engine": "voicestudio",
-  "text": "Hinter mir knarrt der Boden.",
-  "tts": "Hinter mir knarrt der Boden.",
+  "text": "Hinter mir knarrt der Boden. Und kalte Finger berühren meinen Nacken.",
+  "tts": "Hinter mir knarrt der Boden. Und kalte Finger berühren meinen Nacken.",
   "pause_after": 1.44
  },
  {

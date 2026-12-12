@@ -6,8 +6,8 @@ NAMES = {"M": "MAMA", "L": "LEA"}
 NCOL = {"M": "#c9a0ff", "L": "#ff7ab0"}
 for k, ws in enumerate(SEG):
     disp = S[k]["text"].split(); SEG[k] = [(disp[j], a, b) for (_, a, b, j) in ws if j < len(disp)]
-ROT = ("spiegel", "zweiundzwanzig", "lächelt", "links", "falschen", "drei", "dran", "echte", "nichts", "knarrt", "barfuß")
-EMOJI = {"glocke": "🔔", "lächelt": "🙂", "links": "✍️", "haarspange": "🎀", "drei": "🕒", "flüstert": "🤫", "reiße": "🫳", "glas": "🪞", "knarrt": "👣"}
+ROT = ("spiegel", "zweiundzwanzig", "lächelt", "links", "falschen", "drei", "dran", "echte", "nichts", "knarrt", "barfuß", "blinzeln", "zurück", "gefangen", "lauf", "nacken", "innen")
+EMOJI = {"glocke": "🔔", "lächelt": "🙂", "links": "✍️", "haarspange": "🎀", "drei": "🕒", "flüstert": "🤫", "reiße": "🫳", "gefangen": "🪞", "lauf": "🏃", "knarrt": "👣"}
 used, items = set(), []
 for k in range(1, len(SEG)):  # Hook-Sätze (0 und letzter) übernimmt die Hook-Animation
     ws = SEG[k]; who = S[k]["who"]; cur = []
