@@ -5,7 +5,7 @@
 import json, sys, base64, re, subprocess, urllib.request
 S = json.load(open("skript.json"))
 TEMPO = {"N": 1.22, "W": 1.12, "B": 1.12, "M": 1.12, "O": 1.08}  # Erzähler schneller (v3 kennt keinen speed-Parameter)
-VS_NETTO = 1.05  # Wunsch des Creators für seine eigene Stimme (gesamt, inkl. TEMPO2 aus build_voice)
+VS_NETTO = 1.0  # Creator: natürliches Tempo, kein Pitch/Tempo mehr in build_voice
 only = [int(x) for x in sys.argv[1:]]
 for i, s in enumerate(S):
     if s.get("drop") or (only and i not in only): continue
@@ -23,7 +23,7 @@ for i, s in enumerate(S):
     txt = "".join(chars); keep = [True] * len(chars)
     for m in re.finditer(r"\[[^\]]*\]\s*", txt):
         for j in range(m.start(), m.end()): keep[j] = False
-    tp = VS_NETTO / 1.334 if vs else TEMPO.get(s["who"], 1.12)  # 1.334 = TEMPO2 in build_voice.py
+    tp = VS_NETTO if vs else TEMPO.get(s["who"], 1.12)  # 1.334 = TEMPO2 in build_voice.py
     al = {"characters": [c for c, k in zip(chars, keep) if k], "character_start_times_seconds": [x / tp for x, k in zip(st, keep) if k], "character_end_times_seconds": [x / tp for x, k in zip(en, keep) if k]}
     subprocess.run(["ffmpeg", "-v", "error", "-y", "-i", raw, "-af", f"atempo={tp}", f"assets/voice/seg{i:02d}.mp3"], check=True)
     json.dump(al, open(f"assets/voice/seg{i:02d}.json", "w"), ensure_ascii=False)
