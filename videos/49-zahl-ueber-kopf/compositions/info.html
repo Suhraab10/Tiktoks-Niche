@@ -19,22 +19,25 @@
     .ask small { font-size: 50px; color: #ffe11a; }
     .sub { display: flex; align-items: center; gap: 18px; font-size: 92px; padding: 18px 56px; border-radius: 30px; background: #e0182a; box-shadow: 0 0 50px rgba(255,40,60,.85); }
     .bell { font-family: "Emoji"; display: inline-block; }
+    .like { display: flex; align-items: center; gap: 14px; margin-top: 22px; font-size: 80px; padding: 14px 48px; border-radius: 30px; background: #ffffff; color: #e0182a; -webkit-text-stroke: 0; box-shadow: 0 0 40px rgba(255,80,120,.8); }
+    .heart { font-family: "Emoji"; display: inline-block; }
     .handle { margin-top: 14px; font-size: 54px; -webkit-text-stroke: 7px #000; paint-order: stroke fill; }
     .tap { font-family: "Emoji"; font-size: 120px; margin-top: -40px; margin-left: 300px; }
   </style>
   <div id="root" data-composition-id="info" data-width="1080" data-height="1920">
-    <div id="folg" class="clip box" data-start="16.75" data-duration="2.60" data-track-index="5" style="top:300px;"><div class="sub"><span class="bell">🔔</span> FOLG MIR</div></div>
-    <div id="frage" class="clip box" data-start="34.07" data-duration="4.88" data-track-index="6" style="top:230px;"><div class="ask">Welche Zahl steht über deinem Kopf? 🤔<br><small>💬 Schreib's in die Kommentare!</small></div><div class="sub"><span class="bell">🔔</span> FOLGEN</div><div class="handle">@Knobelgedanken</div><div id="tap" class="tap">👆</div></div>
+    <div id="abo" class="clip box" data-start="16.70" data-duration="3.33" data-track-index="5" style="top:250px;"><div class="sub"><span class="bell">🔔</span> ABONNIEREN</div><div class="like"><span class="heart">❤️</span> LIKE</div></div>
+    <div id="frage" class="clip box" data-start="37.70" data-duration="4.89" data-track-index="6" style="top:230px;"><div class="ask">Welche Zahl steht über deinem Kopf? 🤔<br><small>💬 Schreib's in die Kommentare!</small></div><div class="sub"><span class="bell">🔔</span> FOLGEN</div><div class="handle">@Knobelgedanken</div><div id="tap" class="tap">👆</div></div>
   </div>
   <script>
     const tl = gsap.timeline({ paused: true });
-    tl.fromTo("#folg", { opacity: 0, scale: 0.6, y: 30 }, { opacity: 1, scale: 1, y: 0, duration: 0.28, ease: "back.out(2.6)" }, 16.75);
-    tl.to("#folg", { opacity: 0, scale: 0.9, duration: 0.12 }, 19.22);
-    tl.to("#folg .bell", { rotation: 20, duration: 0.08, yoyo: true, repeat: 7 }, 17.15);
-    tl.fromTo("#frage", { opacity: 0, scale: 0.6, y: 30 }, { opacity: 1, scale: 1, y: 0, duration: 0.28, ease: "back.out(2.6)" }, 34.07);
-    tl.to("#frage", { opacity: 0, scale: 0.9, duration: 0.12 }, 38.82);
-    tl.fromTo("#tap", { opacity: 0, y: 80 }, { opacity: 1, y: 0, duration: 0.3 }, 35.27); tl.to("#tap", { scale: 0.8, duration: 0.1, yoyo: true, repeat: 1 }, 35.67);
-    tl.to("#frage .sub", { backgroundColor: "#3a3a44", duration: 0.1 }, 35.72);
+    tl.fromTo("#abo", { opacity: 0, scale: 0.6, y: 30 }, { opacity: 1, scale: 1, y: 0, duration: 0.28, ease: "back.out(2.6)" }, 16.70);
+    tl.to("#abo", { opacity: 0, scale: 0.9, duration: 0.12 }, 19.90);
+    tl.to("#abo .bell", { rotation: 20, duration: 0.08, yoyo: true, repeat: 7 }, 17.20);
+    tl.fromTo("#abo .like", { scale: 0.4, opacity: 0 }, { scale: 1, opacity: 1, duration: 0.3, ease: "back.out(3)" }, 17.90); tl.to("#abo .heart", { scale: 1.35, duration: 0.15, yoyo: true, repeat: 3 }, 18.30);
+    tl.fromTo("#frage", { opacity: 0, scale: 0.6, y: 30 }, { opacity: 1, scale: 1, y: 0, duration: 0.28, ease: "back.out(2.6)" }, 37.70);
+    tl.to("#frage", { opacity: 0, scale: 0.9, duration: 0.12 }, 42.46);
+    tl.fromTo("#tap", { opacity: 0, y: 80 }, { opacity: 1, y: 0, duration: 0.3 }, 38.90); tl.to("#tap", { scale: 0.8, duration: 0.1, yoyo: true, repeat: 1 }, 39.30);
+    tl.to("#frage .sub", { backgroundColor: "#3a3a44", duration: 0.1 }, 39.35);
     window.__timelines["info"] = tl;
   </script>
 </template>

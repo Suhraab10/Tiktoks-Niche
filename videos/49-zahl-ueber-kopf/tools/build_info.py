@@ -10,10 +10,11 @@ def clip(i, s, e, inner, style="", tr=0):
 def stamp(i, t0, t1, txt, cls=""):
     items.append(f'    <div id="{i}" class="clip stamp" data-start="{t0:.2f}" data-duration="{t1 - t0:.2f}" data-track-index="4"><span class="{cls}">{txt}</span></div>')
     tl.append(f'    tl.fromTo("#{i} span", {{ scale: 3, opacity: 0, rotation: -4 }}, {{ scale: 1, opacity: 1, rotation: -10, duration: 0.18, ease: "power4.in" }}, {t0:.2f}); tl.to("#{i}", {{ opacity: 0, duration: 0.12 }}, {t1 - 0.13:.2f});')
-# „FOLG MIR“-Button mitten im Video (Stil der Referenz)
-F0 = T["warb"] + 0.3
-clip("folg", F0, F0 + 2.6, '<div class="sub"><span class="bell">🔔</span> FOLG MIR</div>', "top:300px;", 5)
-tl.append(f'    tl.to("#folg .bell", {{ rotation: 20, duration: 0.08, yoyo: true, repeat: 7 }}, {F0 + 0.4:.2f});')
+# 4. Wand: Abo-Button + Like-Herz, nur während der eingefrorenen Stadt
+A0, A1 = T["abo"] + 0.25, T["warb"] - 0.05
+clip("abo", A0, A1, '<div class="sub"><span class="bell">🔔</span> ABONNIEREN</div><div class="like"><span class="heart">❤️</span> LIKE</div>', "top:250px;", 5)
+tl.append(f'    tl.to("#abo .bell", {{ rotation: 20, duration: 0.08, yoyo: true, repeat: 7 }}, {A0 + 0.5:.2f});')
+tl.append(f'    tl.fromTo("#abo .like", {{ scale: 0.4, opacity: 0 }}, {{ scale: 1, opacity: 1, duration: 0.3, ease: "back.out(3)" }}, {A0 + 1.2:.2f}); tl.to("#abo .heart", {{ scale: 1.35, duration: 0.15, yoyo: true, repeat: 3 }}, {A0 + 1.6:.2f});')
 A = T["frage"] + 2.4
 clip("frage", A, E, '<div class="ask">Welche Zahl steht über deinem Kopf? 🤔<br><small>💬 Schreib\'s in die Kommentare!</small></div><div class="sub"><span class="bell">🔔</span> FOLGEN</div><div class="handle">@Knobelgedanken</div><div id="tap" class="tap">👆</div>', "top:230px;", 6)
 tl.append(f'    tl.fromTo("#tap", {{ opacity: 0, y: 80 }}, {{ opacity: 1, y: 0, duration: 0.3 }}, {A + 1.2:.2f}); tl.to("#tap", {{ scale: 0.8, duration: 0.1, yoyo: true, repeat: 1 }}, {A + 1.6:.2f});')
@@ -39,6 +40,8 @@ out = f'''<template>
     .ask small {{ font-size: 50px; color: #ffe11a; }}
     .sub {{ display: flex; align-items: center; gap: 18px; font-size: 92px; padding: 18px 56px; border-radius: 30px; background: #e0182a; box-shadow: 0 0 50px rgba(255,40,60,.85); }}
     .bell {{ font-family: "Emoji"; display: inline-block; }}
+    .like {{ display: flex; align-items: center; gap: 14px; margin-top: 22px; font-size: 80px; padding: 14px 48px; border-radius: 30px; background: #ffffff; color: #e0182a; -webkit-text-stroke: 0; box-shadow: 0 0 40px rgba(255,80,120,.8); }}
+    .heart {{ font-family: "Emoji"; display: inline-block; }}
     .handle {{ margin-top: 14px; font-size: 54px; -webkit-text-stroke: 7px #000; paint-order: stroke fill; }}
     .tap {{ font-family: "Emoji"; font-size: 120px; margin-top: -40px; margin-left: 300px; }}
   </style>

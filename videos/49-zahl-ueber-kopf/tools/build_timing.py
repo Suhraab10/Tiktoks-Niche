@@ -9,9 +9,9 @@ st = lambda k: seg[k][0]["s"]; en = lambda k: seg[k][-1]["e"]
 T = {
   "wie": word(0, "wie") - 0.05, "baecker": st(1) - 0.1, "lehrerin": word(1, "Meine") - 0.05, "nachbar": word(1, "Unser") - 0.05,
   "mir": st(2) - 0.1, "null": word(2, "Null") - 0.05, "beneid": st(3) - 0.1, "jeder": word(3, "Jeder") - 0.05,
-  "morgen": st(4) - 0.1, "mE": en(4), "eins": st(5) - 0.05, "wer": word(5, "Wer") - 0.05, "warb": st(6) - 0.1, "bfreund": word(6, "Mein") - 0.05, "nachb2": word(6, "Der", 1) - 0.05,
-  "schwoer": st(7) - 0.1, "spiegel": st(8) - 0.1, "springt": st(9) - 0.1, "genau": word(9, "Genau") - 0.05,
-  "mensch": st(10) - 0.1, "binich": word(10, "Bin") - 0.05, "frage": st(11) - 0.1,
+  "morgen": st(4) - 0.1, "mE": en(4), "eins": st(5) - 0.05, "wer": word(5, "Wer") - 0.05, "abo": st(6) - 0.1, "aboE": en(6), "warb": st(7) - 0.1, "bfreund": word(7, "Mein") - 0.05, "nachb2": word(7, "Der", 1) - 0.05,
+  "schwoer": st(8) - 0.1, "spiegel": st(9) - 0.1, "springt": st(10) - 0.1, "genau": word(10, "Genau") - 0.05,
+  "mensch": st(11) - 0.1, "binich": word(11, "Bin") - 0.05, "frage": st(12) - 0.1,
 }
 T["ende"] = en(len(S) - 1) + 5.5
 T = {k: round(v, 2) for k, v in T.items()}

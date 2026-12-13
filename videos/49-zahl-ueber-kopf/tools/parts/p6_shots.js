@@ -26,14 +26,56 @@ function walkers(t, keep = () => true, sp = 1.0, tags = true) {
 }
 const ICHP = V(2.0, 0, 3.7);   // Hauptfigur auf dem Platz vor dem Rathaus
 // ---------- Besetzung ----------
+const BAEP = V(-1.7, 0, 15.2), LEHP = V(6.5, 0, 14.6), NACP = V(12, 0, 14.4), FREP = V(-6.5, 0, 14.6);
+const W3 = (x, y, z) => V(BR + x, UG + y, z);
+const MIRP = [MX, ZW + 1.0];   // Platz vor dem Spiegel
+function mirrorPose(src, dst) { show(dst); dst.root.position.set(src.root.position.x - BR, src.root.position.y - UG, src.root.position.z); dst.root.rotation.copy(src.root.rotation);
+  dst.legs.forEach((l, i) => l.rotation.copy(src.legs[i].rotation)); dst.arms.forEach((a, i) => a.rotation.copy(src.arms[i].rotation)); dst.neck.rotation.copy(src.neck.rotation); dst.expr = src.expr; dst.closed = src.closed; }
+const pop = (t, t0) => smooth(t0, t0 + 0.35, t);
+const nope = (c, t) => { c.neck.rotation.y = Math.sin(t * 11 + c.o.seed) * 0.45; c.arms.forEach((a, i) => a.rotation.set(-1.5, 0, i ? -0.6 : 0.6)); c.expr = "fear"; };
+const noCrowdNear = (P, r = 1.8) => (x, z) => !(Math.abs(x - P.x) < r && Math.abs(z - P.z) < r);
+const myNum = (t) => (t < T.mE + 0.45 ? 0 : 1);
 function cast(t) {
-  ALL.forEach((c) => { c.root.visible = false; }); hideTags(); TEARS.forEach((d) => (d.visible = false));
+  ALL.forEach((c) => { c.root.visible = false; }); DOUBLE.root.visible = false; hideTags(); TEARS.forEach((d) => (d.visible = false));
   [FORM, NEWS, CLIP, PROTEST, PILE, CNTM, RAIN, CAR, BALLOT].forEach((o) => (o.visible = false));
-  // 1) Regel: Stadt voller Zahlen, Push-in auf mich
-  if (t < T.baecker) { walkers(t, (x, z) => !(Math.abs(x - ICHP.x) < 1.6 && Math.abs(z - ICHP.z) < 1.6));
-    const b = at(ICH, ICHP.x, 0, ICHP.z, 0.35); b.expr = "neutral"; b.neck.rotation.y = Math.sin(t * 0.8) * 0.15; numTag(b, 0, { glow: 1.6 }); }
+  const town = t < T.spiegel || t >= T.frage + 1.9;
+  if (town) {
+    const tt = IN(T.abo, T.warb, t) ? T.abo : t;   // 4. Wand: die Stadt friert ein
+    const keep = (x, z) => noCrowdNear(ICHP)(x, z) && noCrowdNear(BAEP, 3.2)(x, z) && noCrowdNear(LEHP, 3.2)(x, z) && noCrowdNear(NACP, 3.2)(x, z) && noCrowdNear(FREP, 3.2)(x, z);
+    if (!IN(T.morgen, T.abo, t) && !IN(T.schwoer, T.spiegel, t) && !IN(T.beneid, T.morgen, t)) walkers(tt, keep);
+    // Verdächtige / Zahlen-Träger
+    const bk = at(BAECKER, BAEP.x, 0, BAEP.z, Math.PI); bk.expr = "smile"; numTag(bk, 3, { pop: t < T.baecker + 0.4 ? 0 : t < T.lehrerin ? pop(t, T.baecker + 0.45) : 1 });
+    const le = at(LEHRERIN, LEHP.x, 0, LEHP.z, Math.PI); le.expr = "squint"; numTag(le, 12, { pop: t < T.lehrerin + 0.4 ? 0 : t < T.nachbar ? pop(t, T.lehrerin + 0.45) : 1 });
+    const na = at(NACHBAR, NACP.x, 0, NACP.z, Math.PI); na.expr = "angry"; numTag(na, 47, { pop: t < T.nachbar + 0.5 ? 0 : t < T.mir ? pop(t, T.nachbar + 0.55) : 1 });
+    const fr = at(FREUND, FREP.x, 0, FREP.z, Math.PI); fr.expr = "smile"; numTag(fr, 2);
+    // ich
+    const b = at(ICH, ICHP.x, 0, ICHP.z, 0.35); b.expr = "neutral"; b.neck.rotation.y = Math.sin(t * 0.8) * 0.15;
+    let n = myNum(t), glow = 1.6, size = 1, pp = 1;
+    if (IN(T.mir, T.morgen, t)) { glow = 2.2 + Math.sin(t * 6) * 0.4; size = 1.15; b.expr = t > T.null ? "laugh" : "smile"; b.neck.rotation.x = -0.15; }
+    if (IN(T.beneid, T.morgen, t)) { b.expr = "laugh"; b.arms.forEach((a, i) => a.rotation.set(-0.3, 0, i ? -1.1 : 1.1)); b.root.position.y += Math.abs(Math.sin(t * 4)) * 0.03;
+      CROWD.slice(0, 9).forEach((c, i) => { const ang = Math.PI - 1.3 + i * 0.32, r = 2.0 + (i % 3) * 0.6; const p = at(c, ICHP.x + Math.sin(ang) * r, 0, ICHP.z + Math.cos(ang) * r, 0); face(p, ICHP.x, ICHP.z); p.expr = i % 2 ? "squint" : "angry"; p.arms.forEach((a, k) => a.rotation.set(-0.4, 0, k ? -0.7 : 0.7)); numTag(p, crowdNum(i)); }); }
+    if (IN(T.morgen, T.eins, t)) { b.expr = "neutral"; b.root.rotation.y = 0.2; if (t > T.mE + 0.45) { pp = pop(t, T.mE + 0.45); b.expr = "fear"; } }
+    if (IN(T.eins, T.abo, t)) { b.expr = "shock"; b.arms.forEach((a, i) => a.rotation.set(-2.9, 0, i ? -0.5 : 0.5)); glow = 2.0 + Math.sin(t * 14) * 0.6; size = 1.15; }
+    if (IN(T.abo, T.warb, t)) { b.expr = "smile"; const u = smooth(T.abo, T.abo + 0.5, t); b.root.rotation.y = lerp(0.35, -1.25, u); b.arms[1].rotation.set(-1.55 * u, 0, -0.15); b.neck.rotation.set(-0.05, 0, 0.08 * Math.sin(t * 3)); }
+    if (IN(T.warb, T.schwoer, t)) { glow = 1.8; const tgt = t < T.bfreund ? BAEP : t < T.nachb2 ? FREP : NACP; const P = tgt.clone().add(V(0.2, 0, -1.25));
+      const t0 = t < T.bfreund ? T.warb : t < T.nachb2 ? T.bfreund : T.nachb2; walkTo(ICH, P.clone().add(V(-1.8, 0, -1.4)), P, t0, t0 + 0.45, t, 9); if (t > t0 + 0.45) face(ICH, tgt.x, tgt.z); b.expr = "angry"; b.arms[1].rotation.set(-1.6, 0, -0.1);
+      const sus = t < T.bfreund ? bk : t < T.nachb2 ? fr : na; if (t > t0 + 0.35) nope(sus, t); }
+    if (IN(T.schwoer, T.spiegel, t)) { b.expr = "fear"; b.neck.rotation.x = 0.35; b.arms.forEach((a, i) => a.rotation.set(0.05, 0, i ? -0.12 : 0.12)); }
+    numTag(b, n, { glow, size, pop: pp });
+  } else {
+    // Zimmer mit Spiegel (abends)
+    const b = ICH; const u = walkTo(b, W3(3.6, 0, 1.1), W3(MIRP[0], 0, MIRP[1]), T.spiegel - 0.1, T.spiegel + 1.6, t, 6); if (u >= 1) { b.root.rotation.y = Math.PI; }
+    b.expr = "fear"; b.neck.rotation.x = 0.05;
+    let n = 1, glow = 1.6, pp = 1;
+    if (IN(T.springt, T.genau, t)) { n = Math.floor(t * 7) % 2; glow = 2.2; }
+    if (IN(T.genau, T.mensch, t)) { pp = 0.4 + 0.6 * pop(t, T.genau); glow = 2.4; b.expr = "shock"; }
+    if (t >= T.mensch) { b.expr = "fear"; tears(b, t); glow = 1.2 + (Math.sin(t * 23) > 0.2 ? 1.2 : 0); b.neck.rotation.x = 0.2; b.arms.forEach((a, i) => a.rotation.set(0.05, 0, i ? -0.1 : 0.1)); }
+    if (t >= T.frage) { const k = smooth(T.frage, T.frage + 0.7, t); b.root.rotation.y = Math.PI + k * Math.PI; b.expr = "neutral"; b.neck.rotation.x = 0; }
+    numTag(b, n, { glow, pop: pp });
+    mirrorPose(b, DOUBLE); numTag(DOUBLE, n, { glow, pop: pp });
+  }
   LADY.root.visible = true; resetPose(LADY); LADY.arms[1].rotation.set(-2.9, 0, -0.15); LADY.arms[0].rotation.set(-0.2, 0, 0.25); LADY.expr = "neutral";
-  ALL.forEach((c) => { if (c.root.visible) faceUpdate(c, t); });
+  ALL.forEach((c) => { if (c.root.visible) faceUpdate(c, t); }); if (DOUBLE.root.visible) faceUpdate(DOUBLE, t);
 }
 // =====================================================================
 // Kamera
@@ -45,9 +87,45 @@ const S = []; const shot = (s, e, f, o = {}) => { if (e > s) S.push({ s, e, f, .
 const faceCam = (c, dist, ang, dy, fov0 = 44, fov1 = 40, lookDy = 0, push = 0.85) => (lt, t, d) => { const h = headW(c); const yaw = c.root.rotation.y + c.neck.rotation.y; const dir = V(Math.sin(yaw + ang), 0, Math.cos(yaw + ang)); camSpline(lt, d, [h.clone().addScaledVector(dir, dist).add(V(0, dy, 0)), h.clone().addScaledVector(dir, dist * push).add(V(0, dy * 0.9, 0))], [h.clone().add(V(0, lookDy, 0))], ease.sine, fov0, fov1); };
 const fixed = (p0, p1, tg, fov0 = 50, fov1 = fov0, e = ease.sine) => (lt, t, d) => camSpline(lt, d, [p0, p1], [tg], e, fov0, fov1);
 const TW = { town: 1 }, IN_ = { room: 1 }, EVE = { room: 1, eve: 1 };
+// Wischschwenk: Kamera fährt langsam, Blickziel reißt in 0,25 s vom alten zum neuen Ziel
+const whip = (p0, p1, from, to, fov0 = 46, fov1 = 42) => (lt, t, d) => { const u = ease.sine(clamp(lt / d)), w = ease.out(clamp(lt / 0.25)); camera.position.copy(p0.clone().lerp(p1, u)); camera.up.set(0, 1, 0); camera.lookAt(from().clone().lerp(to(), w)); camera.fov = lerp(fov0, fov1, u); camera.updateProjectionMatrix(); };
+const DRONE = (lt, t, d) => camSpline(lt, d, [V(-46, 24, 8), V(-26, 14, 8.5), V(-8, 6.5, 9.5)], [V(-20, 0, 7), V(-6, 0, 6), V(ICHP.x, 1.0, ICHP.z)], ease.io, 60, 50);
 // 1) Drohnenflug über die Stadt → schneller Push-in auf mich
-shot(0, T.wie, (lt, t, d) => camSpline(lt, d, [V(-46, 24, 8), V(-26, 14, 8.5), V(-8, 6.5, 9.5)], [V(-20, 0, 7), V(-6, 0, 6), V(ICHP.x, 1.0, ICHP.z)], ease.io, 60, 50), TW);
+shot(0, T.wie, DRONE, TW);
 shot(T.wie, T.baecker, (lt, t, d) => { const h = headW(ICH); camSpline(lt, d, [V(-8, 6.5, 9.5), h.clone().add(V(-1.2, 1.0, 5.0)), h.clone().add(V(0.6, 0.3, 2.2))], [V(ICHP.x, 1.0, ICHP.z), h.clone().add(V(0, 0.35, 0))], ease.io, 50, 40); }, TW);
+// 2) Bäcker / Lehrerin / Nachbar – Wischschwenks, Zahlen ploppen auf
+const top = (c) => () => headW(c).add(V(0, 0.45, 0));
+shot(T.baecker, T.lehrerin, whip(V(-0.6, 1.7, 9.6), V(-1.0, 1.6, 10.5), () => headW(ICH), top(BAECKER), 50, 46), TW);
+shot(T.lehrerin, T.nachbar, whip(V(5.4, 1.7, 9.8), V(5.9, 1.6, 10.6), top(BAECKER), top(LEHRERIN), 50, 46), TW);
+shot(T.nachbar, T.mir, whip(V(10.9, 1.7, 9.6), V(11.4, 1.6, 10.5), top(LEHRERIN), top(NACHBAR), 50, 44), TW);
+// 3) „Null“ – Heldenshot von unten
+shot(T.mir, T.beneid, (lt, t, d) => { const h = headW(ICH); camSpline(lt, d, [h.clone().add(V(0.5, -1.05, 2.0)), h.clone().add(V(0.3, -1.0, 1.55))], [h.clone().add(V(0, 0.55, 0))], ease.sine, 52, 46); }, TW);
+// 4) Alle beneiden mich – Orbit
+shot(T.beneid, T.morgen, (lt, t, d) => { const u = ease.sine(clamp(lt / d)); const a = -0.6 + u * 1.5, h = headW(ICH); camera.position.set(ICHP.x + Math.sin(a) * 6.2, 3.0 - u * 0.6, ICHP.z + Math.cos(a) * 6.2); camera.up.set(0, 1, 0); camera.lookAt(h.clone().add(V(0, 0.2, 0))); camera.fov = 48; camera.updateProjectionMatrix(); }, TW);
+// 5) „Bis heute Morgen“ – ruhiger Push-in, Ding, Crash-Zoom auf die Zahl
+shot(T.morgen, T.mE + 0.4, (lt, t, d) => { const h = headW(ICH); camSpline(lt, d, [h.clone().add(V(1.6, 0.5, 3.6)), h.clone().add(V(1.3, 0.45, 3.0))], [h.clone().add(V(0, 0.3, 0))], ease.sine, 46, 44); }, { ...TW, quiet: 1 });
+shot(T.mE + 0.4, T.eins, (lt, t, d) => { const h = headW(ICH), g = h.clone().add(V(0, ICH.sc * 1.45, 0)); camSpline(lt, d, [h.clone().add(V(0.6, 0.6, 3.0)), g.clone().add(V(0.05, 0.02, 0.85))], [g], (x) => ease.out(clamp(x * 3)), 46, 40); }, { ...TW, quiet: 1 });
+// 6) „EINS?! WER WAR DAS?!“ – Nahaufnahme mit Wackeln
+shot(T.eins, T.abo, (lt, t, d) => { faceCam(ICH, 1.9, 0.15, 0.25, 50, 44, 0.25, 0.85)(lt, t, d); shakeCam(t, 0.012); }, TW);
+// 6b) 4. Wand: Stadt friert ein, ich rede mit dir
+shot(T.abo, T.warb, (lt, t, d) => { const h = headW(ICH); camSpline(lt, d, [h.clone().add(V(-2.4, 0.15, 1.0)), h.clone().add(V(-1.9, 0.12, 0.8))], [h.clone().add(V(0, 0.05, 0))], ease.sine, 44, 40); }, { ...TW, freeze: 1 });
+// 7) Verdächtige – Handheld-Verfolgung über die Schulter, Wischschwenks
+const susCam = (P, prev) => whip(P.clone().add(V(-1.6, 1.75, -4.8)), P.clone().add(V(-1.1, 1.65, -4.0)), prev, () => headW(ICH).lerp(P.clone().add(V(0, 1.3, 0)), 0.75), 48, 44);
+shot(T.warb, T.bfreund, (lt, t, d) => { susCam(BAEP, () => headW(ICH))(lt, t, d); hand(t, 0.03); }, TW);
+shot(T.bfreund, T.nachb2, (lt, t, d) => { susCam(FREP, () => BAEP.clone().add(V(0, 1.3, 0)))(lt, t, d); hand(t, 0.03, 2); }, TW);
+shot(T.nachb2, T.schwoer, (lt, t, d) => { susCam(NACP, () => FREP.clone().add(V(0, 1.3, 0)))(lt, t, d); hand(t, 0.03, 3); }, TW);
+// 8) Alle schwören – Top-down, allein auf dem Platz
+shot(T.schwoer, T.spiegel, (lt, t, d) => { const u = ease.sine(clamp(lt / d)); camera.position.set(ICHP.x + 0.01, 6 + u * 10, ICHP.z + 0.3); camera.up.set(Math.sin(u * 1.2), 0, -Math.cos(u * 1.2)); camera.lookAt(V(ICHP.x, 0, ICHP.z)); camera.fov = 50; camera.updateProjectionMatrix(); }, TW);
+// 9) Abends vorm Spiegel – Fahrt durch die Tür
+shot(T.spiegel, T.springt, fixed(W3(2.75, 1.55, 1.2), W3(1.6, 1.5, 1.6), W3(MX, 1.1, ZW), 56, 48), EVE);
+// 10) Die Zahl springt – Vertigo auf das Spiegelbild
+shot(T.springt, T.mensch, (lt, t, d) => { const u = ease.io(clamp(lt / d)); const h = headW(DOUBLE); const f = lerp(26, 41, u); const dist = 4.0 * Math.tan(13 * Math.PI / 180) / Math.tan(f / 2 * Math.PI / 180);
+  camera.position.copy(V(BR + MX + 0.9, UG + 1.5, ZW - 1.0 + dist)); camera.up.set(0, 1, 0); camera.lookAt(h); camera.fov = f; camera.updateProjectionMatrix(); }, EVE);
+// 11) „… bin ich“ – zieht langsam raus
+shot(T.mensch, T.frage, (lt, t, d) => { const h = headW(DOUBLE); camSpline(lt, d, [h.clone().add(V(0.15, 0.05, 1.15)), W3(MX + 0.5, 1.6, 1.9)], [h.clone(), W3(MX, 1.1, ZW)], ease.sine, 40, 50); }, EVE);
+// 12) Frage an dich – ich drehe mich zur Kamera, harter Schnitt zurück zum Anfang (Loop)
+shot(T.frage, T.frage + 1.9, (lt, t, d) => { const h = headW(ICH); camSpline(lt, d, [W3(MX + 0.1, 1.45, MIRP[1] + 2.0), W3(MX + 0.08, 1.4, MIRP[1] + 1.6)], [h.clone().add(V(0, 0.1, 0))], ease.sine, 44, 40); }, EVE);
+shot(T.frage + 1.9, DURATION + 1, DRONE, TW);
 // =====================================================================
 // Rendern
 // =====================================================================
@@ -63,10 +141,14 @@ function renderAt(t) {
   drawClock(BCLK, 12 * 60, false); BELL.rotation.z = 0;
   if (s.rain) { g.sat.value = 0.7; g.dark.value = 0.12; g.vig.value = 0.45; }
   if (s.room) { g.warm.value = 0.08; g.vig.value = 0.3; }
+  if (s.freeze) { g.sat.value = 0.25; g.vig.value = 0.5; }
+  if (s.quiet) { g.sat.value = 0.85; g.warm.value = 0.1; }
+  for (const R of [ROOMA, ROOMB]) { R.ceil.intensity = 1.6; R.lampL.intensity = 5; }
   if (s.eve) { g.warm.value = 0.22; g.dark.value = 0.06; KSUN.color.set("#ffb070"); } else KSUN.color.set("#ffe2b0");
   TOWN.updateMatrixWorld(true);
   s.f(lt, t, d); tagsForCam();
   const fl = (t0, dur, k, col) => { if (t > t0 - 0.02 && t < t0 + dur) { g.flash.value = Math.max(g.flash.value, k * (1 - (t - t0) / dur)); g.flashCol.value.set(col); } };
+  fl(T.eins, 0.25, 0.4, "#ff2040"); fl(T.abo, 0.2, 0.5, "#ffffff"); fl(T.warb, 0.2, 0.5, "#ffffff"); fl(T.frage + 1.9, 0.15, 0.6, "#ffffff");
     camera.near = 0.03; camera.far = 2000; camera.updateProjectionMatrix();
   bloom.strength = 0.25; bloom.threshold = 0.9;
   rpass.scene = TOWN; camera.updateMatrixWorld(true);

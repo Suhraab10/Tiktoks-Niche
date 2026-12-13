@@ -56,6 +56,15 @@
  {
   "who": "N",
   "voice": "1c98b822",
+  "text": "Kurze Pause! Abonnier und lass ein Like da, für mehr Storys. So. Weiter geht's.",
+  "tts": "Kurze Pause! Abonnier und lass ein Like da, für mehr Storys. So. Weiter geht's.",
+  "pause_after": 0.3,
+  "engine": "voicestudio",
+  "tempo": 1.05
+ },
+ {
+  "who": "N",
+  "voice": "1c98b822",
   "text": "War's der Bäcker? Mein bester Freund? Der Nachbar?!",
   "tts": "War's der Bäcker? Mein bester Freund? Der Nachbar?!",
   "pause_after": 0.5,

@@ -15,7 +15,7 @@ SFX = loop("st", "street", 0, T["morgen"], 0.07, "0.3", "0.5") + loop("bi", "bir
   ("wo", "whoosh", 0.2, 1.5, 0.12, ""), ("wo2", "whoosh", T["wie"], 1.5, 0.12, ""),
   ("p1", "pop", T["baecker"] + 0.6, 0.6, 0.14, ""), ("p2", "pop", T["lehrerin"] + 0.6, 0.6, 0.14, ""), ("p3", "pop", T["nachbar"] + 0.8, 0.6, 0.14, ""),
   ("sp", "sparkle", T["null"], 2.0, 0.12, ""), ("ap", "applause", T["beneid"], 3.0, 0.08, 'data-fade-out="0.8"'),
-  ("dg", "ding", T["mE"] + 0.4, 2.5, 0.16, ""), ("sh", "shock", T["eins"], 1.5, 0.14, ""), ("wh", "whoosh", T["warb"], 1.5, 0.1, ""), ("wh2", "whoosh", T["bfreund"], 1.5, 0.1, ""), ("wh3", "whoosh", T["nachb2"], 1.5, 0.1, ""),
+  ("dg", "ding", T["mE"] + 0.4, 2.5, 0.16, ""), ("sh", "shock", T["eins"], 1.5, 0.14, ""), ("ab", "whoosh", T["abo"], 1.5, 0.12, ""), ("ab2", "pop", T["abo"] + 1.45, 0.6, 0.14, ""), ("wh", "whoosh", T["warb"], 1.5, 0.12, ""), ("wh2", "whoosh", T["bfreund"], 1.5, 0.1, ""), ("wh3", "whoosh", T["nachb2"], 1.5, 0.1, ""),
   ("dr", "drone", T["spiegel"], T["frage"] - T["spiegel"], 0.07, 'data-fade-in="1.0" data-fade-out="1.0"'), ("ht", "heart", T["springt"], T["frage"] - T["springt"], 0.08, ""),
   ("gl", "glitch", T["genau"], 1.0, 0.1, ""), ("ti", "tinnitus", T["binich"], 2.5, 0.05, ""), ("dg2", "ding", T["frage"], 2.5, 0.1, "")]
 SFX = [x for x in SFX if os.path.exists(f"assets/sfx/{x[1]}.mp3")]
