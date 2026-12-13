@@ -18,11 +18,11 @@
     .hk-hl { color: #ff7b84; font-size: 76px; }
   </style>
   <div id="root" data-composition-id="hook" data-width="1080" data-height="1920">
-    <div id="hk" class="clip" data-start="0" data-duration="3.29" data-track-index="0">
+    <div id="hk" class="clip" data-start="0" data-duration="2.59" data-track-index="0">
       <div id="hk-glitch"><div id="hk-shake"><div id="hk-breath">
-        <div id="hk-icon">🪞</div>
+        <div id="hk-icon">🚫</div>
         <div id="hk-line1"><div id="hk-ring0" class="hk-ring"></div><div id="hk-ring1" class="hk-ring"></div><div id="hk-ring2" class="hk-ring"></div><span id="hk-w0" class="hk-big">IN</span><span id="hk-w1" class="hk-big">DIESER</span><span id="hk-w2" class="hk-big">STADT</span></div>
-        <div id="hk-line2"><span id="hk-r0" class="hk-word">darfst</span> <span id="hk-r1" class="hk-word">du</span> <span id="hk-r2" class="hk-word">nach</span> <span id="hk-r3" class="hk-word">zweiundzwanzig</span> <span id="hk-r4" class="hk-word">Uhr</span> <span id="hk-r5" class="hk-word">nicht</span> <span id="hk-r6" class="hk-word">in</span> <span id="hk-r7" class="hk-word">den</span> <span id="hk-r8" class="hk-word hk-hl">Spiegel</span> <span id="hk-r9" class="hk-word">schauen.</span></div>
+        <div id="hk-line2"><span id="hk-r0" class="hk-word">haben</span> <span id="hk-r1" class="hk-word hk-hl">Männer</span> <span id="hk-r2" class="hk-word">keine</span> <span id="hk-r3" class="hk-word">Rechte.</span> <span id="hk-r4" class="hk-word">Gar</span> <span id="hk-r5" class="hk-word">keine.</span></div>
       </div></div></div>
     </div>
   </div>
@@ -32,28 +32,24 @@
     tl.fromTo("#hk-w0", { opacity: 0, scale: 2.8, rotation: 7, filter: "blur(14px)" }, { opacity: 1, scale: 1, rotation: 0, filter: "blur(0px)", duration: 0.16, ease: "power4.out" }, 0.000);
     tl.fromTo("#hk-ring0", { opacity: 0.9, scale: 0.2 }, { opacity: 0, scale: 2.4, duration: 0.55, ease: "power2.out" }, 0.100);
     tl.to("#hk-shake", { keyframes: [{ x: -14, y: 6, duration: 0.03 }, { x: 12, y: -8, duration: 0.03 }, { x: -6, y: 4, duration: 0.03 }, { x: 0, y: 0, duration: 0.04 }] }, 0.120);
-    tl.fromTo("#hk-w1", { opacity: 0, scale: 2.8, rotation: -7, filter: "blur(14px)" }, { opacity: 1, scale: 1, rotation: 0, filter: "blur(0px)", duration: 0.16, ease: "power4.out" }, 0.066);
-    tl.fromTo("#hk-ring1", { opacity: 0.9, scale: 0.2 }, { opacity: 0, scale: 2.4, duration: 0.55, ease: "power2.out" }, 0.166);
-    tl.to("#hk-shake", { keyframes: [{ x: -14, y: 6, duration: 0.03 }, { x: 12, y: -8, duration: 0.03 }, { x: -6, y: 4, duration: 0.03 }, { x: 0, y: 0, duration: 0.04 }] }, 0.186);
-    tl.fromTo("#hk-w2", { opacity: 0, scale: 2.8, rotation: 7, filter: "blur(14px)" }, { opacity: 1, scale: 1, rotation: 0, filter: "blur(0px)", duration: 0.16, ease: "power4.out" }, 0.309);
-    tl.fromTo("#hk-ring2", { opacity: 0.9, scale: 0.2 }, { opacity: 0, scale: 2.4, duration: 0.55, ease: "power2.out" }, 0.409);
-    tl.to("#hk-shake", { keyframes: [{ x: -14, y: 6, duration: 0.03 }, { x: 12, y: -8, duration: 0.03 }, { x: -6, y: 4, duration: 0.03 }, { x: 0, y: 0, duration: 0.04 }] }, 0.429);
-    tl.fromTo("#hk-line2", { opacity: 0 }, { opacity: 1, duration: 0.15 }, 0.501);
-    tl.fromTo("#hk-r0", { opacity: 0, y: 22 }, { opacity: 1, y: 0, duration: 0.22, ease: "power2.out" }, 0.521);
-    tl.fromTo("#hk-r1", { opacity: 0, y: 22 }, { opacity: 1, y: 0, duration: 0.22, ease: "power2.out" }, 0.764);
-    tl.fromTo("#hk-r2", { opacity: 0, y: 22 }, { opacity: 1, y: 0, duration: 0.22, ease: "power2.out" }, 0.846);
-    tl.fromTo("#hk-r3", { opacity: 0, y: 22 }, { opacity: 1, y: 0, duration: 0.22, ease: "power2.out" }, 1.008);
-    tl.fromTo("#hk-r4", { opacity: 0, y: 22 }, { opacity: 1, y: 0, duration: 0.22, ease: "power2.out" }, 1.576);
-    tl.fromTo("#hk-r5", { opacity: 0, y: 22 }, { opacity: 1, y: 0, duration: 0.22, ease: "power2.out" }, 1.697);
-    tl.fromTo("#hk-r6", { opacity: 0, y: 22 }, { opacity: 1, y: 0, duration: 0.22, ease: "power2.out" }, 1.900);
-    tl.fromTo("#hk-r7", { opacity: 0, y: 22 }, { opacity: 1, y: 0, duration: 0.22, ease: "power2.out" }, 1.981);
-    tl.fromTo("#hk-r8", { opacity: 0, scale: 0.3, y: 30 }, { opacity: 1, scale: 1, y: 0, duration: 0.32, ease: "back.out(3)" }, 2.103);
-    tl.fromTo("#hk-icon", { opacity: 0, y: -260, scale: 0.6 }, { opacity: 1, y: 0, scale: 1, duration: 0.55, ease: "bounce.out" }, 2.103);
-    tl.fromTo("#hk-r8", { textShadow: "0 0 10px rgba(120,190,255,.5)" }, { textShadow: "0 0 46px rgba(120,190,255,1)", duration: 0.6, ease: "sine.inOut", repeat: 1, yoyo: true }, 2.453);
-    tl.fromTo("#hk-r9", { opacity: 0, y: 22 }, { opacity: 1, y: 0, duration: 0.22, ease: "power2.out" }, 2.386);
-    tl.fromTo("#hk-breath", { scale: 1 }, { scale: 1.035, duration: 0.9, ease: "sine.inOut", repeat: 1, yoyo: true }, 2.761);
-    tl.to("#hk-glitch", { keyframes: [{ x: -26, skewX: 18, textShadow: "-14px 0 #ff0040, 14px 0 #00e5ff", duration: 0.05 }, { x: 22, skewX: -12, duration: 0.05 }, { x: -8, y: 12, duration: 0.04 }, { x: 30, skewX: 25, duration: 0.05 }, { x: -18, y: -10, duration: 0.05 }, { x: 0, skewX: 0, duration: 0.04 }], repeat: 1 }, 2.661);
-    tl.to("#hk-glitch", { keyframes: [{ opacity: 0.2, duration: 0.04 }, { opacity: 1, duration: 0.04 }, { opacity: 0, duration: 0.03 }, { opacity: 0.8, duration: 0.04 }, { opacity: 0, duration: 0.03 }] }, 3.071);
+    tl.fromTo("#hk-w1", { opacity: 0, scale: 2.8, rotation: -7, filter: "blur(14px)" }, { opacity: 1, scale: 1, rotation: 0, filter: "blur(0px)", duration: 0.16, ease: "power4.out" }, 0.074);
+    tl.fromTo("#hk-ring1", { opacity: 0.9, scale: 0.2 }, { opacity: 0, scale: 2.4, duration: 0.55, ease: "power2.out" }, 0.174);
+    tl.to("#hk-shake", { keyframes: [{ x: -14, y: 6, duration: 0.03 }, { x: 12, y: -8, duration: 0.03 }, { x: -6, y: 4, duration: 0.03 }, { x: 0, y: 0, duration: 0.04 }] }, 0.194);
+    tl.fromTo("#hk-w2", { opacity: 0, scale: 2.8, rotation: 7, filter: "blur(14px)" }, { opacity: 1, scale: 1, rotation: 0, filter: "blur(0px)", duration: 0.16, ease: "power4.out" }, 0.343);
+    tl.fromTo("#hk-ring2", { opacity: 0.9, scale: 0.2 }, { opacity: 0, scale: 2.4, duration: 0.55, ease: "power2.out" }, 0.443);
+    tl.to("#hk-shake", { keyframes: [{ x: -14, y: 6, duration: 0.03 }, { x: 12, y: -8, duration: 0.03 }, { x: -6, y: 4, duration: 0.03 }, { x: 0, y: 0, duration: 0.04 }] }, 0.463);
+    tl.fromTo("#hk-line2", { opacity: 0 }, { opacity: 1, duration: 0.15 }, 0.557);
+    tl.fromTo("#hk-r0", { opacity: 0, y: 22 }, { opacity: 1, y: 0, duration: 0.22, ease: "power2.out" }, 0.577);
+    tl.fromTo("#hk-r1", { opacity: 0, scale: 0.3, y: 30 }, { opacity: 1, scale: 1, y: 0, duration: 0.32, ease: "back.out(3)" }, 0.802);
+    tl.fromTo("#hk-icon", { opacity: 0, y: -260, scale: 0.6 }, { opacity: 1, y: 0, scale: 1, duration: 0.55, ease: "bounce.out" }, 0.802);
+    tl.fromTo("#hk-r1", { textShadow: "0 0 10px rgba(120,190,255,.5)" }, { textShadow: "0 0 46px rgba(120,190,255,1)", duration: 0.6, ease: "sine.inOut", repeat: 1, yoyo: true }, 1.152);
+    tl.fromTo("#hk-r2", { opacity: 0, y: 22 }, { opacity: 1, y: 0, duration: 0.22, ease: "power2.out" }, 1.071);
+    tl.fromTo("#hk-r3", { opacity: 0, y: 22 }, { opacity: 1, y: 0, duration: 0.22, ease: "power2.out" }, 1.296);
+    tl.fromTo("#hk-r4", { opacity: 0, y: 22 }, { opacity: 1, y: 0, duration: 0.22, ease: "power2.out" }, 1.610);
+    tl.fromTo("#hk-r5", { opacity: 0, y: 22 }, { opacity: 1, y: 0, duration: 0.22, ease: "power2.out" }, 1.744);
+    tl.fromTo("#hk-breath", { scale: 1 }, { scale: 1.035, duration: 0.9, ease: "sine.inOut", repeat: 1, yoyo: true }, 2.063);
+    tl.to("#hk-glitch", { keyframes: [{ x: -26, skewX: 18, textShadow: "-14px 0 #ff0040, 14px 0 #00e5ff", duration: 0.05 }, { x: 22, skewX: -12, duration: 0.05 }, { x: -8, y: 12, duration: 0.04 }, { x: 30, skewX: 25, duration: 0.05 }, { x: -18, y: -10, duration: 0.05 }, { x: 0, skewX: 0, duration: 0.04 }], repeat: 1 }, 1.963);
+    tl.to("#hk-glitch", { keyframes: [{ opacity: 0.2, duration: 0.04 }, { opacity: 1, duration: 0.04 }, { opacity: 0, duration: 0.03 }, { opacity: 0.8, duration: 0.04 }, { opacity: 0, duration: 0.03 }] }, 2.373);
     window.__timelines["hook"] = tl;
   </script>
 </template>

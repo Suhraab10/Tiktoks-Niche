@@ -798,7 +798,7 @@ shot(T.pant, T.frisur, fixed(K3(1.2, 0.35, 1.9), K3(1.4, 0.3, 1.75), K3(2.45, 0.
 shot(T.frisur, T.mama, faceCam(PAPA, 2.2, 0.0, 0.1, 42, 36, 0.05), IN_);
 // 7) Mama kommt heim
 shot(T.mama, T.frage, fixed(K3(-1.9, 1.9, 2.3), K3(-1.7, 1.85, 2.1), K3(1.4, 1.0, 0.8), 54, 50), IN_);
-shot(T.frage, T.strahlt, faceCam(MAMA, 2.3, 0.55, 0.08, 42, 38, 0.0), IN_);
+shot(T.frage, T.strahlt, faceCam(MAMA, 1.7, 0.2, 0.1, 62, 54, -0.1, 0.9), IN_);
 shot(T.strahlt, T.kuchen, faceCam(PAPA, 2.7, -0.6, 0.1, 44, 38, 0.05), IN_);
 shot(T.kuchen, T.ich, fixed(K3(-0.9, 1.6, -0.8), K3(-0.9, 1.45, -1.05), K3(-0.9, 1.1, -2.05), 48, 42), IN_);
 // 8) Der Junge will Bürgermeister werden
