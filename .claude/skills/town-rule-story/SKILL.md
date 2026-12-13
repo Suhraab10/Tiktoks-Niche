@@ -9,6 +9,18 @@ description: Erstellt virale deutsche TikTok-Videos in der Nische "In dieser Sta
 - **Werkzeug:** Videos werden **in Claude Code mit HyperFrames** gebaut und gerendert (siehe Abschnitt „Produktion“).
 - Referenzanalyse der 4 Beispielvideos: `references/analysis.md`.
 
+## Arbeitsregeln des Creators (immer gültig)
+
+- Antworten **auf Deutsch und kurz**.
+- **API-Keys nie anzeigen, einfügen oder ausgeben.** Der ElevenLabs-Key wird vom Proxy eingesetzt; im Request nur den Dummy-Header `xi-api-key: x` verwenden.
+- **Vor kostenpflichtigen Diensten oder Geldausgaben immer fragen.** ElevenLabs-Credit-Stand am Ende melden.
+- **Keine bestehenden Einstellungen ändern ohne Zustimmung** (Environment, Netzwerk, settings.json …).
+- **Alles committen und pushen**, bevor eine Antwort endet (der Stop-Hook verlangt einen sauberen Stand). Render-Ordner nicht committen, fertige Videos nach `downloads/`.
+- **Keine Stimmklone realer Personen.** Nur die eigene Stimme des Creators (`voice-ref/`) oder Standardstimmen.
+- **VoiceStudio-Docker (31 GB) nicht löschen.**
+- Video-Pflicht: über 1 Minute, Untertitel mit schwarzer Kontur, Outro mit **@Knobelgedanken**, nur SFX.
+- Fertiges Video dem Creator direkt schicken; bei „vertrau dir, render direkt“ ohne Hörprobe rendern, sonst vorher Hörprobe.
+
 > **Feste Vorgabe: KEINE Hintergrundmusik in den Videos** – nur Stimme, Soundeffekte und Atmo. (Ältere Abschnitte zu Musik unten gelten nicht mehr.)
 
 ## Kernformel (warum die guten Videos viral gehen)
