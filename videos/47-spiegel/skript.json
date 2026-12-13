@@ -5,7 +5,8 @@
   "engine": "voicestudio",
   "text": "In dieser Stadt darfst du nach zweiundzwanzig Uhr nicht in den Spiegel schauen.",
   "tts": "In dieser Stadt darfst du nach zweiundzwanzig Uhr nicht in den Spiegel schauen.",
-  "pause_after": 0.48
+  "pause_after": 0.48,
+  "seed": 23
  },
  {
   "who": "N",

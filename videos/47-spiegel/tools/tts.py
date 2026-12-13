@@ -12,6 +12,7 @@ for i, s in enumerate(S):
     vs = s.get("engine") == "voicestudio"
     if vs:
         body = {"text": re.sub(r"\[[^\]]*\]\s*", "", s["tts"]), "language_code": "de"}
+        if "seed" in s: body["seed"] = s["seed"]
         url = f"http://127.0.0.1:3900/elevenlabs/v1/text-to-speech/{s['voice']}/with-timestamps"
     else:
         body = {"text": s["tts"], "model_id": "eleven_v3", "language_code": "de", "voice_settings": {"stability": s.get("stability", 0.5)}}
