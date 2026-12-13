@@ -1,0 +1,113 @@
+[
+ {
+  "who": "N",
+  "voice": "1c98b822",
+  "text": "In dieser Stadt sieht man über jedem Kopf, wie viele Menschen einen heimlich hassen.",
+  "tts": "In dieser Stadt sieht man über jedem Kopf, wie viele Menschen einen heimlich hassen.",
+  "pause_after": 0.5,
+  "engine": "voicestudio"
+ },
+ {
+  "who": "N",
+  "voice": "1c98b822",
+  "text": "Der Bäcker: drei. Meine Lehrerin: zwölf. Unser Nachbar: siebenundvierzig.",
+  "tts": "Der Bäcker: drei! Meine Lehrerin: zwölf! Unser Nachbar: siebenundvierzig!",
+  "pause_after": 0.5,
+  "engine": "voicestudio"
+ },
+ {
+  "who": "N",
+  "voice": "1c98b822",
+  "text": "Und bei mir? Da steht eine Null.",
+  "tts": "Und bei mir, da steht eine Null!",
+  "pause_after": 0.5,
+  "engine": "voicestudio",
+  "tempo": 0.95,
+  "seed": 41
+ },
+ {
+  "who": "N",
+  "voice": "1c98b822",
+  "text": "Alle beneiden mich. Jeder will mein Freund sein.",
+  "tts": "Alle beneiden mich! Jeder will mein Freund sein!",
+  "pause_after": 0.8,
+  "engine": "voicestudio"
+ },
+ {
+  "who": "N",
+  "voice": "1c98b822",
+  "text": "Bis heute Morgen.",
+  "tts": "Bis heute Morgen.",
+  "pause_after": 1.0,
+  "engine": "voicestudio",
+  "tempo": 0.88,
+  "af": "volume=-3dB"
+ },
+ {
+  "who": "N",
+  "voice": "1c98b822",
+  "text": "Eins?! Wer war das?!",
+  "tts": "EINS?! WER WAR DAS?!",
+  "pause_after": 0.4,
+  "engine": "voicestudio",
+  "tempo": 1.08,
+  "af": "volume=4dB"
+ },
+ {
+  "who": "N",
+  "voice": "1c98b822",
+  "text": "War's der Bäcker? Mein bester Freund? Der Nachbar?!",
+  "tts": "War's der Bäcker? Mein bester Freund? Der Nachbar?!",
+  "pause_after": 0.5,
+  "engine": "voicestudio",
+  "tempo": 1.1
+ },
+ {
+  "who": "N",
+  "voice": "1c98b822",
+  "text": "Alle schwören, sie waren's nicht.",
+  "tts": "Alle schwören, sie waren's nicht.",
+  "pause_after": 0.8,
+  "engine": "voicestudio",
+  "tempo": 0.95
+ },
+ {
+  "who": "N",
+  "voice": "1c98b822",
+  "text": "Abends steh ich vorm Spiegel…",
+  "tts": "Abends steh ich vorm Spiegel.",
+  "pause_after": 0.6,
+  "engine": "voicestudio",
+  "tempo": 0.9,
+  "af": "volume=-3dB"
+ },
+ {
+  "who": "N",
+  "voice": "1c98b822",
+  "text": "…und sehe, wie die Zahl springt. Genau in dem Moment, in dem ich mich anschaue.",
+  "tts": "Und sehe, wie die Zahl springt. Genau in dem Moment, in dem ich mich anschaue.",
+  "pause_after": 0.9,
+  "engine": "voicestudio",
+  "tempo": 0.92,
+  "af": "volume=-5dB"
+ },
+ {
+  "who": "N",
+  "voice": "1c98b822",
+  "text": "Der Mensch, der mich heimlich hasst… bin ich.",
+  "tts": "Der Mensch, der mich heimlich hasst. Bin ich.",
+  "pause_after": 1.0,
+  "engine": "voicestudio",
+  "tempo": 0.88,
+  "af": "volume=-4dB"
+ },
+ {
+  "who": "N",
+  "voice": "1c98b822",
+  "text": "Welche Zahl steht über deinem Kopf?",
+  "tts": "Welche Zahl steht über deinem Kopf?",
+  "pause_after": 0.2,
+  "engine": "voicestudio",
+  "tempo": 0.95
+ }
+]

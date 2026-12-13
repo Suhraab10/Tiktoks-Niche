@@ -12,8 +12,9 @@ description: Erstellt virale deutsche TikTok-Videos in der Nische "In dieser Sta
 ## Arbeitsregeln des Creators (immer gültig)
 
 - Antworten **auf Deutsch und kurz**.
-- **API-Keys nie anzeigen, einfügen oder ausgeben.** Der ElevenLabs-Key wird vom Proxy eingesetzt; im Request nur den Dummy-Header `xi-api-key: x` verwenden.
-- **Vor kostenpflichtigen Diensten oder Geldausgaben immer fragen.** ElevenLabs-Credit-Stand am Ende melden.
+- **Stimme: VoiceStudio (lokal, eigene Stimme), NICHT ElevenLabs.** ElevenLabs nur, wenn der Creator es ausdrücklich verlangt.
+- **API-Keys nie anzeigen, einfügen oder ausgeben.**
+- **Vor kostenpflichtigen Diensten oder Geldausgaben immer fragen.**
 - **Keine bestehenden Einstellungen ändern ohne Zustimmung** (Environment, Netzwerk, settings.json …).
 - **Alles committen und pushen**, bevor eine Antwort endet (der Stop-Hook verlangt einen sauberen Stand). Render-Ordner nicht committen, fertige Videos nach `downloads/`.
 - **Keine Stimmklone realer Personen.** Nur die eigene Stimme des Creators (`voice-ref/`) oder Standardstimmen.
