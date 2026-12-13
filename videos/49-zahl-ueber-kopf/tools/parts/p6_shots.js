@@ -73,7 +73,7 @@ function cast(t) {
     // Zimmer mit Spiegel (abends)
     const b = ICH; const u = walkTo(b, W3(3.6, 0, 1.1), W3(MIRP[0], 0, MIRP[1]), T.spiegel - 0.1, T.spiegel + 1.6, t, 6); if (u >= 1) { b.root.rotation.y = Math.PI; }
     b.expr = "fear"; b.neck.rotation.x = 0.05;
-    let n = 21, glow = 1.6, pp = 1;
+    let n = t < T.springt ? 20 : 21, glow = 1.6, pp = 1;
     if (IN(T.springt, T.genau, t)) { n = 20 + Math.floor(t * 7) % 2; glow = 2.2; }
     if (IN(T.genau, T.mensch, t)) { pp = 0.4 + 0.6 * pop(t, T.genau); glow = 2.4; b.expr = "shock"; }
     if (t >= T.mensch) { b.expr = "fear"; tears(b, t); glow = 1.2 + (Math.sin(t * 23) > 0.2 ? 1.2 : 0); b.neck.rotation.x = 0.2; b.arms.forEach((a, i) => a.rotation.set(0.05, 0, i ? -0.1 : 0.1)); }
@@ -139,7 +139,7 @@ shot(T.mensch, T.versteh, (lt, t, d) => { const h = headW(DOUBLE); camSpline(lt,
 // 12) Twist: „Und dann verstehe ich es“ – schneller Push-in aufs Spiegelbild
 shot(T.versteh, T.dich, (lt, t, d) => { const h = headW(DOUBLE); camSpline(lt, d, [W3(MX + 0.85, 1.5, 0.2), W3(MX + 0.7, 1.45, -0.4)], [h.clone()], ease.out, 42, 34); }, EVE);
 // 13) „… wie viele DU hasst“ – Orbit um mich im Zimmer
-shot(T.dich, T.erst, (lt, t, d) => { const u = ease.sine(clamp(lt / d)); const h = headW(ICH); const a = 0.5 - u * 1.2; camera.position.copy(h.clone().add(V(Math.sin(a) * 1.9, 0.3, Math.cos(a) * 1.9))); camera.up.set(0, 1, 0); camera.lookAt(h.clone().add(V(0, 0.15, 0))); camera.fov = 48; camera.updateProjectionMatrix(); }, EVE);
+shot(T.dich, T.erst, (lt, t, d) => camSpline(lt, d, [W3(MX + 1.1, 1.8, 0.9), W3(MX + 0.6, 1.75, 0.9)], [headW(DOUBLE)], ease.sine, 50, 44), EVE);
 // 14) „Erst mich selbst“ – Gesicht im Spiegel
 shot(T.erst, T.dann, (lt, t, d) => { const h = headW(DOUBLE); camSpline(lt, d, [W3(MX + 0.75, 1.5, -0.2), W3(MX + 0.6, 1.48, -0.6)], [h.clone()], ease.sine, 40, 36); }, EVE);
 // 15) „Dann jeden, den ich verdächtigt habe“ – Wischschwenks, meine Zahl steigt
