@@ -1,16 +1,15 @@
 [
  {
   "who": "N",
-  "voice": "003d076a",
+  "voice": "1c98b822",
   "engine": "voicestudio",
   "text": "In dieser Stadt darfst du nach zweiundzwanzig Uhr nicht in den Spiegel schauen.",
   "tts": "In dieser Stadt darfst du nach zweiundzwanzig Uhr nicht in den Spiegel schauen.",
-  "pause_after": 0.48,
-  "seed": 23
+  "pause_after": 0.48
  },
  {
   "who": "N",
-  "voice": "003d076a",
+  "voice": "1c98b822",
   "engine": "voicestudio",
   "text": "Um Punkt zehn läutet die Glocke. Und alle Spiegel werden zugedeckt. Jeder einzelne.",
   "tts": "Um Punkt zehn läutet die Glocke. Und alle Spiegel werden zugedeckt. Jeder einzelne.",
@@ -18,7 +17,7 @@
  },
  {
   "who": "N",
-  "voice": "003d076a",
+  "voice": "1c98b822",
   "engine": "voicestudio",
   "text": "Keiner weiß, warum. Aber jeder kennt jemanden, der doch hingeschaut hat. Und danach war er nicht mehr er selbst.",
   "tts": "Keiner weiß, warum. Aber jeder kennt jemanden, der doch hingeschaut hat. Und danach war er nicht mehr er selbst.",
@@ -26,7 +25,7 @@
  },
  {
   "who": "N",
-  "voice": "003d076a",
+  "voice": "1c98b822",
   "engine": "voicestudio",
   "text": "Ich hab mich immer dran gehalten. Jede Nacht.",
   "tts": "Ich hab mich immer dran gehalten. Jede Nacht.",
@@ -34,7 +33,7 @@
  },
  {
   "who": "L",
-  "voice": "003d076a",
+  "voice": "1c98b822",
   "text": "Gute Nacht!",
   "tts": "[cheerful] Gute Nacht!",
   "pause_after": 0.6,
@@ -43,7 +42,7 @@
  },
  {
   "who": "N",
-  "voice": "003d076a",
+  "voice": "1c98b822",
   "engine": "voicestudio",
   "text": "Doch um dreiundzwanzig Uhr siebenundvierzig rutscht das Tuch runter. Ganz langsam. Als würde jemand von innen daran ziehen.",
   "tts": "Doch um dreiundzwanzig Uhr siebenundvierzig rutscht das Tuch runter. Ganz langsam. Als würde jemand von innen daran ziehen.",
@@ -51,7 +50,7 @@
  },
  {
   "who": "N",
-  "voice": "003d076a",
+  "voice": "1c98b822",
   "engine": "voicestudio",
   "text": "Mein Spiegelbild bewegt sich nicht mit. Ich hebe die Hand. Es nicht.",
   "tts": "Mein Spiegelbild bewegt sich nicht mit. Ich hebe die Hand. Es nicht.",
@@ -59,7 +58,7 @@
  },
  {
   "who": "N",
-  "voice": "003d076a",
+  "voice": "1c98b822",
   "engine": "voicestudio",
   "text": "Es steht einfach da. Starrt mich an. Und dann lächelt es. Ich lächle nicht.",
   "tts": "Es steht einfach da. Starrt mich an. Und dann lächelt es. Ich lächle nicht.",
@@ -67,7 +66,7 @@
  },
  {
   "who": "N",
-  "voice": "003d076a",
+  "voice": "1c98b822",
   "engine": "voicestudio",
   "text": "Am nächsten Morgen ist Lea komisch.",
   "tts": "Am nächsten Morgen ist Lea komisch.",
@@ -75,7 +74,7 @@
  },
  {
   "who": "N",
-  "voice": "003d076a",
+  "voice": "1c98b822",
   "engine": "voicestudio",
   "text": "Sie schreibt plötzlich mit links. Und ihre Haarspange sitzt auf der falschen Seite. Als wäre sie gespiegelt.",
   "tts": "Sie schreibt plötzlich mit links. Und ihre Haarspange sitzt auf der falschen Seite. Als wäre sie gespiegelt.",
@@ -83,7 +82,7 @@
  },
  {
   "who": "M",
-  "voice": "003d076a",
+  "voice": "1c98b822",
   "text": "Lea, Schatz, seit wann bist du Linkshänderin?",
   "tts": "[surprised] Lea, Schatz, seit wann bist du Linkshänderin?",
   "pause_after": 0.24,
@@ -92,7 +91,7 @@
  },
  {
   "who": "L",
-  "voice": "003d076a",
+  "voice": "1c98b822",
   "text": "Schon immer, Mama.",
   "tts": "[sweetly] Schon immer, Mama.",
   "pause_after": 0.84,
@@ -101,7 +100,7 @@
  },
  {
   "who": "N",
-  "voice": "003d076a",
+  "voice": "1c98b822",
   "engine": "voicestudio",
   "text": "Und Mama merkt nichts. Aber Lea starrt mich an. Die ganze Zeit. Ohne ein einziges Mal zu blinzeln.",
   "tts": "Und Mama merkt nichts. Aber Lea starrt mich an. Die ganze Zeit. Ohne ein einziges Mal zu blinzeln.",
@@ -109,7 +108,7 @@
  },
  {
   "who": "N",
-  "voice": "003d076a",
+  "voice": "1c98b822",
   "engine": "voicestudio",
   "text": "In der nächsten Nacht steht Lea vor meinem Spiegel. Barfuß. Um drei Uhr früh.",
   "tts": "In der nächsten Nacht steht Lea vor meinem Spiegel. Barfuß. Um drei Uhr früh.",
@@ -117,7 +116,7 @@
  },
  {
   "who": "N",
-  "voice": "003d076a",
+  "voice": "1c98b822",
   "engine": "voicestudio",
   "text": "Sie flüstert mit dem Tuch. Und das Tuch flüstert zurück.",
   "tts": "Sie flüstert mit dem Tuch. Und das Tuch flüstert zurück.",
@@ -125,7 +124,7 @@
  },
  {
   "who": "L",
-  "voice": "003d076a",
+  "voice": "1c98b822",
   "text": "Bald ist er dran.",
   "tts": "[whispers] Bald ist er dran.",
   "pause_after": 1.56,
@@ -134,7 +133,7 @@
  },
  {
   "who": "N",
-  "voice": "003d076a",
+  "voice": "1c98b822",
   "engine": "voicestudio",
   "text": "Ich muss es wissen. Ich reiße das Tuch weg.",
   "tts": "Ich muss es wissen. Ich reiße das Tuch weg!",
@@ -142,7 +141,7 @@
  },
  {
   "who": "N",
-  "voice": "003d076a",
+  "voice": "1c98b822",
   "engine": "voicestudio",
   "text": "Und da ist sie. Die echte Lea. Gefangen im Glas.",
   "tts": "Und da ist sie. Die echte Lea. Gefangen im Glas.",
@@ -150,7 +149,7 @@
  },
  {
   "who": "N",
-  "voice": "003d076a",
+  "voice": "1c98b822",
   "engine": "voicestudio",
   "text": "Sie hämmert gegen den Spiegel. Sie schreit. Aber man hört nichts. Ihre Lippen formen nur ein Wort: Lauf.",
   "tts": "Sie hämmert gegen den Spiegel! Sie schreit! Aber man hört nichts. Ihre Lippen formen nur ein Wort: Lauf!",
@@ -158,7 +157,7 @@
  },
  {
   "who": "N",
-  "voice": "003d076a",
+  "voice": "1c98b822",
   "engine": "voicestudio",
   "text": "Hinter mir knarrt der Boden. Und kalte Finger berühren meinen Nacken.",
   "tts": "Hinter mir knarrt der Boden. Und kalte Finger berühren meinen Nacken.",
@@ -166,7 +165,7 @@
  },
  {
   "who": "L",
-  "voice": "003d076a",
+  "voice": "1c98b822",
   "text": "Jetzt bist du dran.",
   "tts": "[whispers] Jetzt bist du dran.",
   "pause_after": 0.18,
