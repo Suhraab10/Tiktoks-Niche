@@ -16,8 +16,11 @@ SFX = loop("st", "street", 0, T["morgen"], 0.07, "0.3", "0.5") + loop("bi", "bir
   ("p1", "pop", T["baecker"] + 0.6, 0.6, 0.14, ""), ("p2", "pop", T["lehrerin"] + 0.6, 0.6, 0.14, ""), ("p3", "pop", T["nachbar"] + 0.8, 0.6, 0.14, ""),
   ("sp", "sparkle", T["null"], 2.0, 0.12, ""), ("ap", "applause", T["beneid"], 3.0, 0.08, 'data-fade-out="0.8"'),
   ("dg", "ding", T["mE"] + 0.4, 2.5, 0.16, ""), ("sh", "shock", T["eins"], 1.5, 0.14, ""), ("ab", "whoosh", T["abo"], 1.5, 0.12, ""), ("ab2", "pop", T["abo"] + 1.45, 0.6, 0.14, ""), ("wh", "whoosh", T["warb"], 1.5, 0.12, ""), ("wh2", "whoosh", T["bfreund"], 1.5, 0.1, ""), ("wh3", "whoosh", T["nachb2"], 1.5, 0.1, ""),
-  ("dr", "drone", T["spiegel"], T["frage"] - T["spiegel"], 0.07, 'data-fade-in="1.0" data-fade-out="1.0"'), ("ht", "heart", T["springt"], T["frage"] - T["springt"], 0.08, ""),
-  ("gl", "glitch", T["genau"], 1.0, 0.1, ""), ("ti", "tinnitus", T["binich"], 2.5, 0.05, ""), ("dg2", "ding", T["frage"], 2.5, 0.1, "")]
+  ("dr", "drone", T["spiegel"], T["dann"] - T["spiegel"], 0.07, 'data-fade-in="1.0" data-fade-out="1.0"'), ("ht", "heart", T["springt"], T["dann"] - T["springt"], 0.08, ""),
+  ("gl", "glitch", T["genau"], 1.0, 0.1, ""), ("ti", "tinnitus", T["binich"], 2.5, 0.05, ""), ("dg2", "ding", T["frage"], 2.5, 0.1, ""),
+  ("q1", "pop", T["zwei"] + 0.2, 0.6, 0.14, ""), ("q2", "pop", T["fuenf"] + 0.2, 0.6, 0.14, ""), ("q3", "pop", T["zwanzig"] + 0.2, 0.6, 0.16, ""), ("q4", "shock", T["zwanzig"] + 0.2, 1.5, 0.1, ""),
+  ("vs", "shock", T["versteh"], 1.5, 0.12, ""), ("sp2", "sparkle", T["dich"], 2.0, 0.1, ""),
+  ("d1", "whoosh", T["dann"], 1.5, 0.12, ""), ("d2", "whoosh", T["dann"] + (T["nach47"] - T["dann"]) / 3, 1.5, 0.12, ""), ("d3", "whoosh", T["dann"] + 2 * (T["nach47"] - T["dann"]) / 3, 1.5, 0.12, ""), ("n47", "pop", T["nach47"], 0.6, 0.14, "")] + loop("st2", "street", T["dann"], E, 0.06, "0.5", "0.8")
 SFX = [x for x in SFX if os.path.exists(f"assets/sfx/{x[1]}.mp3")]
 comp = lambda i, src, s, d, tr, z, kind="graphics": f'      <div id="{i}" data-composition-id="{i}" data-composition-src="compositions/{src}.html" data-start="{s:.2f}" data-duration="{d:.2f}" data-track-index="{tr}" data-track-kind="{kind}" data-width="1080" data-height="1920" style="z-index:{z}"></div>'
 lines = [comp("film", "film", 0, E, 0, 1), comp("info", "info", 0, E, 2, 4), comp("untertitel", "untertitel", 0, E, 3, 5, "captions"),

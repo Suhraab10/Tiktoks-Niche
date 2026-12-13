@@ -10,8 +10,11 @@ T = {
   "wie": word(0, "wie") - 0.05, "baecker": st(1) - 0.1, "lehrerin": word(1, "Meine") - 0.05, "nachbar": word(1, "Unser") - 0.05,
   "mir": st(2) - 0.1, "null": word(2, "Null") - 0.05, "beneid": st(3) - 0.1, "jeder": word(3, "Jeder") - 0.05,
   "morgen": st(4) - 0.1, "mE": en(4), "eins": st(5) - 0.05, "wer": word(5, "Wer") - 0.05, "abo": st(6) - 0.1, "aboE": en(6), "warb": st(7) - 0.1, "bfreund": word(7, "Mein") - 0.05, "nachb2": word(7, "Der", 1) - 0.05,
-  "schwoer": st(8) - 0.1, "spiegel": st(9) - 0.1, "springt": st(10) - 0.1, "genau": word(10, "Genau") - 0.05,
-  "mensch": st(11) - 0.1, "binich": word(11, "Bin") - 0.05, "frage": st(12) - 0.1,
+  "schwoer": st(8) - 0.1, "tag": st(9) - 0.1, "zwei": word(9, "zwei") - 0.05, "fuenf": word(9, "fünf") - 0.05, "zwanzig": word(9, "zwanzig") - 0.05,
+  "jemehr": st(10) - 0.1, "traue": word(10, "Ich") - 0.05,
+  "spiegel": st(11) - 0.1, "springt": st(12) - 0.1, "genau": word(12, "Genau") - 0.05,
+  "mensch": st(13) - 0.1, "binich": word(13, "Bin") - 0.05, "versteh": st(14) - 0.1, "dich": st(15) - 0.1, "sondern": word(15, "Sondern") - 0.05,
+  "erst": st(16) - 0.1, "dann": word(16, "Dann") - 0.05, "nach47": st(17) - 0.1, "jeden": word(17, "Der", 1) - 0.05, "frage": st(18) - 0.1,
 }
 T["ende"] = en(len(S) - 1) + 5.5
 T = {k: round(v, 2) for k, v in T.items()}

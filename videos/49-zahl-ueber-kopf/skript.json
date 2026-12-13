@@ -83,6 +83,24 @@
  {
   "who": "N",
   "voice": "1c98b822",
+  "text": "Am nächsten Tag: zwei. Dann fünf. Dann zwanzig.",
+  "tts": "Am nächsten Tag: zwei. Dann fünf. Dann zwanzig.",
+  "pause_after": 0.5,
+  "engine": "voicestudio",
+  "tempo": 1.0
+ },
+ {
+  "who": "N",
+  "voice": "1c98b822",
+  "text": "Je mehr Leute ich verdächtige, desto höher steigt sie. Ich traue keinem mehr.",
+  "tts": "Je mehr Leute ich verdächtige, desto höher steigt sie. Ich traue keinem mehr.",
+  "pause_after": 0.7,
+  "engine": "voicestudio",
+  "tempo": 0.97
+ },
+ {
+  "who": "N",
+  "voice": "1c98b822",
   "text": "Abends steh ich vorm Spiegel…",
   "tts": "Abends steh ich vorm Spiegel.",
   "pause_after": 0.6,
@@ -109,6 +127,43 @@
   "engine": "voicestudio",
   "tempo": 0.88,
   "af": "volume=-4dB"
+ },
+ {
+  "who": "N",
+  "voice": "1c98b822",
+  "text": "Und dann verstehe ich es.",
+  "tts": "Und dann verstehe ich es.",
+  "pause_after": 0.5,
+  "engine": "voicestudio",
+  "tempo": 0.9,
+  "af": "volume=-3dB"
+ },
+ {
+  "who": "N",
+  "voice": "1c98b822",
+  "text": "Die Zahl zeigt nicht, wie viele Menschen dich hassen. Sondern wie viele du hasst.",
+  "tts": "Die Zahl zeigt nicht, wie viele Menschen dich hassen. Sondern wie viele du hasst.",
+  "pause_after": 0.6,
+  "engine": "voicestudio",
+  "tempo": 0.95
+ },
+ {
+  "who": "N",
+  "voice": "1c98b822",
+  "text": "Erst mich selbst. Dann jeden, den ich verdächtigt habe.",
+  "tts": "Erst mich selbst. Dann jeden, den ich verdächtigt habe.",
+  "pause_after": 0.6,
+  "engine": "voicestudio",
+  "tempo": 0.95
+ },
+ {
+  "who": "N",
+  "voice": "1c98b822",
+  "text": "Und der Nachbar mit siebenundvierzig? Der hasst einfach jeden.",
+  "tts": "Und der Nachbar mit siebenundvierzig? Der hasst einfach jeden.",
+  "pause_after": 0.7,
+  "engine": "voicestudio",
+  "tempo": 1.05
  },
  {
   "who": "N",
