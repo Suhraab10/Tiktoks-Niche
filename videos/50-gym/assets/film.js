@@ -670,7 +670,7 @@ for (let i = 0; i < 8; i++) SOFAS.push({ g: sofa(SOFC[(i + 3) % 8], -41 + i * 6.
 SOFAS.forEach((s) => handProp(s.c, 1, doener(), 0, -1.08, 0.14));
 const BAEP = V(-6.5, 0, 13.9), NACP = V(9.5, 0, 13.9);
 sofa("#f4d6a0", BAEP.x, BAEP.z, Math.PI); const NSOFA = sofa("#6a7a4a", NACP.x, NACP.z, Math.PI);
-handProp(BAECKER, 1, croissant(), 0, -1.1, 0.16);
+const CROI = handProp(BAECKER, 1, croissant(), 0, -1.1, 0.16);
 // Wurzeln: Nachbar ist mit dem Sofa verwachsen
 { const r = mulberry32(5); for (let i = 0; i < 9; i++) { const l = 0.7 + r() * 0.8; const c = cyl(0.05, 0.09, l, M("#6a4a26", { roughness: 0.95 }), 8); const a = r() * Math.PI * 2;
   c.position.set(Math.cos(a) * 0.9, 0.22, Math.sin(a) * 0.45); c.rotation.set(Math.sin(a) * 0.9, 0, -Math.cos(a) * 0.9); NSOFA.add(c); } }
@@ -811,7 +811,8 @@ function cast(t) {
     c.neck.rotation.x = 0.22; c.arms[1].rotation.set(-1.35 - 0.35 * Math.max(0, Math.sin(t * 2.1 + i)), 0, -0.1); c.closed = 0.45; c.expr = "neutral";
     if (lookAtMe) { c.closed = 0; c.expr = "shock"; c.neck.rotation.x = t >= T.schweb ? -0.7 : 0; if (t < T.schweb) c.neck.rotation.y = clamp((b.root.position.x - s.g.position.x) * 0.12 * Math.cos(ry), -0.9, 0.9); } });
   const bk = sitAt(BAECKER, BAEP.x, seatY(BAECKER, SEAT), BAEP.z - 0.12, Math.PI); bk.expr = "smile"; bk.arms[1].rotation.set(-1.9 - 0.4 * Math.max(0, Math.sin(t * 3)), 0, -0.25); bk.closed = 0.3;
-  const na = sitAt(NACHBAR, NACP.x, seatY(NACHBAR, SEAT) - 0.05, NACP.z - 0.05, Math.PI); na.expr = "neutral"; na.closed = 0.6; na.neck.rotation.set(0.35, 0.2, 0.1); na.arms.forEach((a, i) => a.rotation.set(-0.2, 0, i ? -0.4 : 0.4));
+  CROI.position.y = -1.1; if (t >= T.croi && t < T.hart) { bk.expr = "shock"; bk.closed = 0; bk.arms[1].rotation.set(-1.9, 0, -0.25); const u = Math.max(0, t - T.croi - 0.6); CROI.position.y = -1.1 - Math.min(1.3, 4.9 * u * u); }
+  const na = sitAt(NACHBAR, NACP.x, seatY(NACHBAR, SEAT) - 0.05, NACP.z - 0.05, Math.PI); na.expr = "neutral"; na.closed = 0.6; na.neck.rotation.set(0.35, 0.2, 0.1); na.arms.forEach((a, i) => a.rotation.set(-0.2, 0, i ? -0.4 : 0.4)); if (t >= T.kopf && t < T.hart) { const u = smooth(T.kopf + 0.4, T.kopf + 1.6, t); na.neck.rotation.set(0.35 * (1 - u), lerp(0.2, -1.0, u), 0.1 * (1 - u)); na.closed = 0.6 * (1 - u); if (u > 0.5) na.expr = "shock"; }
   if (t < T.halle) {
     BAG.visible = true;
     if (t < T.rund) { walkTo(b, V(-9, 0, ICHP.z), V(2, 0, ICHP.z), 0, T.baeck + 1.0, t, 7); b.expr = "smile"; }
@@ -886,7 +887,9 @@ shot(T.abo, T.warb, (lt, t, d) => faceCam(ICH, 3.4, 0, 0.3, 50, 46, -0.2)(lt, t,
 // 7) Stadt starrt mich an
 shot(T.warb, T.mund, follow(V(-2.5, 0.6, 4.5), V(-1.5, 0.4, 4.0), 0, 54, 50), TW);
 shot(T.mund, T.keiner, faceCam(LAZY[12], 1.6, 0.25, 0.1, 44, 40), TW);
-shot(T.keiner, T.hart, fixed(V(-6, 3.5, -2.2), V(-9, 3.2, -2.0), V(-16, 1.2, 3.4), 58, 54), TW);
+shot(T.keiner, T.croi, fixed(V(-6, 3.5, -2.2), V(-9, 3.2, -2.0), V(-16, 1.2, 3.4), 58, 54), TW);
+shot(T.croi, T.kopf, (lt, t, d) => fixed(V(-5.5, 1.55, 11.0), V(-5.8, 1.5, 11.6), headW(BAECKER).add(V(0, -0.35, 0)), 46, 42)(lt, t, d), TW);
+shot(T.kopf, T.hart, (lt, t, d) => fixed(V(8.4, 1.55, 11.0), V(8.8, 1.5, 11.6), headW(NACHBAR).add(V(0, -0.15, 0)), 46, 42)(lt, t, d), TW);
 // 8) Noch härter: Brust – Rücken – Schultern – Bus
 shot(T.hart, T.brust, fixed(G3(0.6, 3.6, 3.6), G3(0.5, 3.0, 3.0), G3(0, 0.9, 0.4), 54, 50), HL);
 shot(T.brust, T.ruecken, (lt, t, d) => { fixed(G3(-2.8, 1.4, 1.8), G3(-2.4, 1.3, 1.4), G3(0, 1.0, 0.2), 52, 48)(lt, t, d); shakeCam(t, 0.01); }, HL);

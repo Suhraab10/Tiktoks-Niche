@@ -26,35 +26,29 @@
     .tap { font-family: "Emoji"; font-size: 120px; margin-top: -40px; margin-left: 300px; }
   </style>
   <div id="root" data-composition-id="info" data-width="1080" data-height="1920">
-    <div id="h1" class="clip hud" data-start="0.00" data-duration="41.70" data-track-index="1">GYM-BESUCHER HEUTE: <span class="cnt">1</span></div>
-    <div id="h0" class="clip hud" data-start="41.70" data-duration="0.60" data-track-index="1">GYM-BESUCHER HEUTE: <span class="cnt">0</span></div>
-    <div id="u1" class="clip hud" data-start="42.30" data-duration="5.02" data-track-index="1">UMZUGSHELFER HEUTE: <span class="cnt">1</span></div>
-    <div id="u2" class="clip hud" data-start="47.32" data-duration="14.96" data-track-index="1">UMZUGSHELFER HEUTE: <span class="cnt">2</span></div>
-    <div id="m0" class="clip box" data-start="5.33" data-duration="2.84" data-track-index="3" style="top:330px;"><div class="meme">Bro hat Wurzeln geschlagen 💀</div></div>
-    <div id="m1" class="clip box" data-start="15.55" data-duration="3.74" data-track-index="3" style="top:330px;"><div class="meme">Bro ist ein Gebirge 💀</div></div>
-    <div id="m2" class="clip box" data-start="45.00" data-duration="6.66" data-track-index="3" style="top:330px;"><div class="meme">Bro hat fürs Arbeiten BEZAHLT 💀</div></div>
-    <div id="abo" class="clip box" data-start="31.16" data-duration="3.34" data-track-index="5" style="top:330px;"><div class="sub"><span class="bell">🔔</span> ABONNIEREN</div><div class="like"><span class="heart">❤️</span> LIKE</div></div>
-    <div id="frage" class="clip box" data-start="58.98" data-duration="3.30" data-track-index="6" style="top:420px;"><div class="ask">Hebst du schon – oder liegst du noch? 💪<br><small>💬 Schreib's in die Kommentare!</small></div><div class="sub"><span class="bell">🔔</span> FOLGEN</div><div class="handle">@Knobelgedanken</div><div id="tap" class="tap">👆</div></div>
+    <div id="h1" class="clip hud" data-start="0.00" data-duration="60.65" data-track-index="1">GYM-BESUCHER HEUTE: <span class="cnt">1</span></div>
+    <div id="m0" class="clip box" data-start="4.71" data-duration="2.46" data-track-index="3" style="top:330px;"><div class="meme">Bro hat Wurzeln geschlagen 💀</div></div>
+    <div id="m1" class="clip box" data-start="21.39" data-duration="0.73" data-track-index="3" style="top:330px;"><div class="meme">Bro hat das Shirt gesprengt 💀</div></div>
+    <div id="m2" class="clip box" data-start="44.72" data-duration="1.37" data-track-index="3" style="top:330px;"><div class="meme">Bro ist jetzt ein Heißluftballon 💀</div></div>
+    <div id="abo" class="clip box" data-start="24.64" data-duration="2.90" data-track-index="5" style="top:330px;"><div class="sub"><span class="bell">🔔</span> ABONNIEREN</div><div class="like"><span class="heart">❤️</span> LIKE</div></div>
+    <div id="frage" class="clip box" data-start="56.75" data-duration="3.90" data-track-index="6" style="top:420px;"><div class="ask">Gym oder Sofa? 💪🛋️<br><small>💬 Schreib's in die Kommentare!</small></div><div class="sub"><span class="bell">🔔</span> FOLGEN</div><div class="handle">@Knobelgedanken</div><div id="tap" class="tap">👆</div></div>
   </div>
   <script>
     const tl = gsap.timeline({ paused: true });
-    tl.fromTo("#h0 .cnt", { scale: 2.4, opacity: 0 }, { scale: 1, opacity: 1, duration: 0.22, ease: "back.out(3)" }, 41.70); tl.fromTo("#h0", { rotationX: 90 }, { rotationX: 0, duration: 0.2 }, 41.70);
-    tl.fromTo("#u1 .cnt", { scale: 2.4, opacity: 0 }, { scale: 1, opacity: 1, duration: 0.22, ease: "back.out(3)" }, 42.30); tl.fromTo("#u1", { rotationX: 90 }, { rotationX: 0, duration: 0.2 }, 42.30);
-    tl.fromTo("#u2 .cnt", { scale: 2.4, opacity: 0 }, { scale: 1, opacity: 1, duration: 0.22, ease: "back.out(3)" }, 47.32); tl.fromTo("#u2", { rotationX: 90 }, { rotationX: 0, duration: 0.2 }, 47.32);
-    tl.fromTo("#m0", { opacity: 0, scale: 0.6, y: 30 }, { opacity: 1, scale: 1, y: 0, duration: 0.28, ease: "back.out(2.6)" }, 5.33);
-    tl.to("#m0", { opacity: 0, scale: 0.9, duration: 0.12 }, 8.04);
-    tl.fromTo("#m1", { opacity: 0, scale: 0.6, y: 30 }, { opacity: 1, scale: 1, y: 0, duration: 0.28, ease: "back.out(2.6)" }, 15.55);
-    tl.to("#m1", { opacity: 0, scale: 0.9, duration: 0.12 }, 19.16);
-    tl.fromTo("#m2", { opacity: 0, scale: 0.6, y: 30 }, { opacity: 1, scale: 1, y: 0, duration: 0.28, ease: "back.out(2.6)" }, 45.00);
-    tl.to("#m2", { opacity: 0, scale: 0.9, duration: 0.12 }, 51.53);
-    tl.fromTo("#abo", { opacity: 0, scale: 0.6, y: 30 }, { opacity: 1, scale: 1, y: 0, duration: 0.28, ease: "back.out(2.6)" }, 31.16);
-    tl.to("#abo", { opacity: 0, scale: 0.9, duration: 0.12 }, 34.37);
-    tl.to("#abo .bell", { rotation: 20, duration: 0.08, yoyo: true, repeat: 7 }, 31.66);
-    tl.fromTo("#abo .like", { scale: 0.4, opacity: 0 }, { scale: 1, opacity: 1, duration: 0.3, ease: "back.out(3)" }, 32.36); tl.to("#abo .heart", { scale: 1.35, duration: 0.15, yoyo: true, repeat: 3 }, 32.76);
-    tl.fromTo("#frage", { opacity: 0, scale: 0.6, y: 30 }, { opacity: 1, scale: 1, y: 0, duration: 0.28, ease: "back.out(2.6)" }, 58.98);
-    tl.to("#frage", { opacity: 0, scale: 0.9, duration: 0.12 }, 62.15);
-    tl.fromTo("#tap", { opacity: 0, y: 80 }, { opacity: 1, y: 0, duration: 0.3 }, 60.18); tl.to("#tap", { scale: 0.8, duration: 0.1, yoyo: true, repeat: 1 }, 60.58);
-    tl.to("#frage .sub", { backgroundColor: "#3a3a44", duration: 0.1 }, 60.63);
+    tl.fromTo("#m0", { opacity: 0, scale: 0.6, y: 30 }, { opacity: 1, scale: 1, y: 0, duration: 0.28, ease: "back.out(2.6)" }, 4.71);
+    tl.to("#m0", { opacity: 0, scale: 0.9, duration: 0.12 }, 7.04);
+    tl.fromTo("#m1", { opacity: 0, scale: 0.6, y: 30 }, { opacity: 1, scale: 1, y: 0, duration: 0.28, ease: "back.out(2.6)" }, 21.39);
+    tl.to("#m1", { opacity: 0, scale: 0.9, duration: 0.12 }, 21.99);
+    tl.fromTo("#m2", { opacity: 0, scale: 0.6, y: 30 }, { opacity: 1, scale: 1, y: 0, duration: 0.28, ease: "back.out(2.6)" }, 44.72);
+    tl.to("#m2", { opacity: 0, scale: 0.9, duration: 0.12 }, 45.96);
+    tl.fromTo("#abo", { opacity: 0, scale: 0.6, y: 30 }, { opacity: 1, scale: 1, y: 0, duration: 0.28, ease: "back.out(2.6)" }, 24.64);
+    tl.to("#abo", { opacity: 0, scale: 0.9, duration: 0.12 }, 27.41);
+    tl.to("#abo .bell", { rotation: 20, duration: 0.08, yoyo: true, repeat: 7 }, 25.14);
+    tl.fromTo("#abo .like", { scale: 0.4, opacity: 0 }, { scale: 1, opacity: 1, duration: 0.3, ease: "back.out(3)" }, 25.84); tl.to("#abo .heart", { scale: 1.35, duration: 0.15, yoyo: true, repeat: 3 }, 26.24);
+    tl.fromTo("#frage", { opacity: 0, scale: 0.6, y: 30 }, { opacity: 1, scale: 1, y: 0, duration: 0.28, ease: "back.out(2.6)" }, 56.75);
+    tl.to("#frage", { opacity: 0, scale: 0.9, duration: 0.12 }, 60.52);
+    tl.fromTo("#tap", { opacity: 0, y: 80 }, { opacity: 1, y: 0, duration: 0.3 }, 57.95); tl.to("#tap", { scale: 0.8, duration: 0.1, yoyo: true, repeat: 1 }, 58.35);
+    tl.to("#frage .sub", { backgroundColor: "#3a3a44", duration: 0.1 }, 58.40);
     window.__timelines["info"] = tl;
   </script>
 </template>

@@ -21,7 +21,7 @@
   "voice": "1c98b822",
   "text": "Die ganze Stadt wird jeden Tag runder. Und ich? Jeden Tag Gym. Fünf Uhr morgens.",
   "tts": "Die ganze Stadt wird jeden Tag runder. Und ich? Jeden Tag Gym! Fünf Uhr morgens!",
-  "pause_after": 0.4,
+  "pause_after": 0.5,
   "engine": "voicestudio"
  },
  {
@@ -74,8 +74,16 @@
  {
   "who": "N",
   "voice": "1c98b822",
-  "text": "Also trainier ich noch härter. Brust. Rücken. Schultern. Ich werd breiter als ein Bus.",
-  "tts": "Also trainier ich noch härter! Brust! Rücken! Schultern! Ich werd breiter als ein Bus!",
+  "text": "Der Bäcker lässt vor Schreck sein Croissant fallen. Mein Nachbar dreht zum ersten Mal seit Jahren den Kopf.",
+  "tts": "Der Bäcker lässt vor Schreck sein Croissant fallen! Mein Nachbar dreht zum ersten Mal seit Jahren den Kopf.",
+  "pause_after": 0.35,
+  "engine": "voicestudio"
+ },
+ {
+  "who": "N",
+  "voice": "1c98b822",
+  "text": "Also trainiere ich noch härter. Brust. Rücken. Schultern. Ich werde breiter als ein Bus.",
+  "tts": "Also trainiere ich noch härter! Brust! Rücken! Schultern! Ich werde breiter als ein Bus!",
   "pause_after": 0.3,
   "engine": "voicestudio"
  },
@@ -90,10 +98,11 @@
  {
   "who": "N",
   "voice": "1c98b822",
-  "text": "Noch ein letzter Satz. Noch eine Wiederholung. Und dann heb ich ab!",
-  "tts": "Noch ein letzter Satz. Noch eine Wiederholung. Und dann... heb ich ab!",
-  "pause_after": 0.5,
-  "engine": "voicestudio"
+  "text": "Noch ein letzter Satz. Noch eine Wiederholung. Und dann hebe ich ab!",
+  "tts": "Noch ein letzter Satz. Noch eine Wiederholung. Und dann... hebe ich ab!",
+  "pause_after": 0.9,
+  "engine": "voicestudio",
+  "seed": 23
  },
  {
   "who": "N",

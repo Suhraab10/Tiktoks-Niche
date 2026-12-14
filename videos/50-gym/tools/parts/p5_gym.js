@@ -21,7 +21,7 @@ for (let i = 0; i < 8; i++) SOFAS.push({ g: sofa(SOFC[(i + 3) % 8], -41 + i * 6.
 SOFAS.forEach((s) => handProp(s.c, 1, doener(), 0, -1.08, 0.14));
 const BAEP = V(-6.5, 0, 13.9), NACP = V(9.5, 0, 13.9);
 sofa("#f4d6a0", BAEP.x, BAEP.z, Math.PI); const NSOFA = sofa("#6a7a4a", NACP.x, NACP.z, Math.PI);
-handProp(BAECKER, 1, croissant(), 0, -1.1, 0.16);
+const CROI = handProp(BAECKER, 1, croissant(), 0, -1.1, 0.16);
 // Wurzeln: Nachbar ist mit dem Sofa verwachsen
 { const r = mulberry32(5); for (let i = 0; i < 9; i++) { const l = 0.7 + r() * 0.8; const c = cyl(0.05, 0.09, l, M("#6a4a26", { roughness: 0.95 }), 8); const a = r() * Math.PI * 2;
   c.position.set(Math.cos(a) * 0.9, 0.22, Math.sin(a) * 0.45); c.rotation.set(Math.sin(a) * 0.9, 0, -Math.cos(a) * 0.9); NSOFA.add(c); } }
