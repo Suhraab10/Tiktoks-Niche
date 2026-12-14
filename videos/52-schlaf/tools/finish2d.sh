@@ -2,7 +2,7 @@
 # Stimme → Timing → Overlays → 2D-Render → Download. Aufruf: sh tools/finish2d.sh <ausgabe.mp4>
 set -e
 cd "$(dirname "$0")/.."
-python3 tools/build_voice.py && python3 tools/build_timing.py && python3 tools/build_overlays.py && python3 tools/build_info.py && python3 tools/build_index.py
+python3 tools/build_voice.py && python3 ../../tools/emph.py assets/voice/voice.wav assets/voice/tmp/emph.wav 1.6 && mv assets/voice/tmp/emph.wav assets/voice/voice.wav && python3 tools/build_timing.py && python3 tools/build_overlays.py && python3 tools/build_info.py && python3 tools/build_index.py
 sed 's/^export const /const /' assets/timing.js > assets/sm/timing.js
 E=$(python3 -c "import json;print(json.load(open('tools/_timing.json'))['T']['ende'])")
 sed -i "s/duration: [0-9.]* }, 0)/duration: $E }, 0)/" compositions/film.html
