@@ -3,7 +3,7 @@
 import json, subprocess, os
 def dur(p): return float(subprocess.check_output(["ffprobe", "-v", "error", "-show_entries", "format=duration", "-of", "csv=p=0", p]))
 S = json.load(open("skript.json"))
-CAP = 0.16
+CAP = 0.12
 os.makedirs("assets/voice/tmp", exist_ok=True)
 sil = lambda d, out: subprocess.run(["ffmpeg", "-v", "error", "-y", "-f", "lavfi", "-i", "anullsrc=r=44100:cl=mono", "-t", f"{d:.3f}", out], check=True)
 parts, words, t = [], [], 0.0
@@ -47,7 +47,7 @@ for i, seg in enumerate(S):
 open("assets/voice/tmp/list.txt", "w").write("".join(f"file '{os.path.basename(p)}'\n" for p in parts))
 subprocess.run(["ffmpeg", "-v", "error", "-y", "-f", "concat", "-safe", "0", "-i", "assets/voice/tmp/list.txt", "-c:a", "pcm_s16le", "assets/voice/tmp/voice_raw.wav"], check=True)
 # Hochgepitcht + schneller (wie doppelt abgespielt): Tonhöhe ×PITCH, zusätzlich Tempo ×TEMPO2 → Zeiten ÷ (PITCH·TEMPO2)
-PITCH, TEMPO2 = 1.0, 1.1; K = PITCH * TEMPO2  # Creator: ohne Pitch, aber schnell (nicht langweilig)
+PITCH, TEMPO2 = 1.0, 1.25; K = PITCH * TEMPO2  # Creator: ohne Pitch, aber schnell (nicht langweilig)
 subprocess.run(["ffmpeg", "-v", "error", "-y", "-i", "assets/voice/tmp/voice_raw.wav", "-af", f"asetrate=44100*{PITCH},aresample=44100,atempo={TEMPO2}", "-c:a", "pcm_s16le", "assets/voice/voice.wav"], check=True)
 for w in words: w["s"] = round(w["s"] / K, 3); w["e"] = round(w["e"] / K, 3)
 t /= K

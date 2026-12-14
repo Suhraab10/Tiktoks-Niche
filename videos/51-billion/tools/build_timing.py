@@ -9,11 +9,11 @@ st = lambda k: seg[k][0]["s"]; en = lambda k: seg[k][-1]["e"]
 T = {
   "aber": word(0, "Aber") - 0.05, "acht": st(1) - 0.1, "konto": word(1, "Eine") - 0.05, "lambo": st(2) - 0.1, "autohaus": word(2, "Autohaus") - 0.05,
   "fuenfzig": st(3) - 0.1, "kaum": word(3, "Kaum") - 0.05, "hyper": st(4) - 0.1, "alle": word(4, "Alle") - 0.05, "jets": st(5) - 0.1, "flotte": word(5, "Eine") - 0.05,
-  "yacht": st(6) - 0.1, "heli": word(6, "Mit") - 0.05, "abo": st(7) - 0.1, "warb": st(8) - 0.1, "basket": word(8, "Also") - 0.05,
-  "warriors": st(9) - 0.1, "lakers": word(9, "Die", 1) - 0.05, "celtics": word(9, "Die", 2) - 0.05, "bulls": word(9, "Die", 3) - 0.05, "gekauft": word(9, "Gekauft") - 0.05,
-  "real": st(10) - 0.1, "barca": word(10, "Barcelona") - 0.05, "ach": st(11) - 0.1, "fuenfzig2": word(11, "fünfzig") - 0.05,
-  "nacht": st(12) - 0.1, "wie": word(12, "Wie") - 0.05, "firma": st(13) - 0.1, "apple": word(13, "Apple") - 0.05, "moment": st(14) - 0.1,
-  "schulden": st(15) - 0.1, "fast": word(15, "Ich", 1) - 0.05, "frage": st(16) - 0.1, "cut": en(16) + 0.4,
+  "yacht": st(6) - 0.1, "heli": word(6, "Mit") - 0.05, "insel": st(7) - 0.1, "abo": st(8) - 0.1, "warb": st(9) - 0.1, "basket": word(9, "Also") - 0.05,
+  "warriors": st(10) - 0.1, "lakers": word(10, "Die", 1) - 0.05, "celtics": word(10, "Die", 2) - 0.05, "bulls": word(10, "Die", 3) - 0.05, "gekauft": word(10, "Gekauft") - 0.05,
+  "real": st(11) - 0.1, "barca": word(11, "Barcelona") - 0.05, "ach": st(12) - 0.1, "fuenfzig2": word(12, "fünfzig") - 0.05,
+  "nacht": st(13) - 0.1, "wie": word(13, "Wie") - 0.05, "lambos": st(14) - 0.1, "firma": st(15) - 0.1, "apple": word(15, "Apple") - 0.05, "moment": st(16) - 0.1,
+  "schulden": st(17) - 0.1, "fast": word(17, "Ich", 1) - 0.05, "anruf": st(18) - 0.1, "frage": st(19) - 0.1, "cut": en(19) + 0.4,
 }
 T["ende"] = T["cut"] + 3.6
 T = {k: round(v, 2) for k, v in T.items()}

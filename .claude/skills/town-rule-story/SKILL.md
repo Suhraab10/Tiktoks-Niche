@@ -20,6 +20,9 @@ description: Erstellt virale deutsche TikTok-Videos in der Nische "In dieser Sta
 - **Keine Stimmklone realer Personen.** Nur die eigene Stimme des Creators (`voice-ref/`) oder Standardstimmen.
 - **VoiceStudio-Docker (31 GB) nicht löschen.**
 - Video-Pflicht: über 1 Minute, Untertitel mit schwarzer Kontur, Outro mit **@Knobelgedanken**, nur SFX.
+- **Nur EIN Erzähler, KEINE direkte Rede (Pflicht, ab Video 50 v2):** Die Hauptfigur erzählt die ganze Story im Erzähler-Modus. Keine Dialoge, keine Zitate anderer Figuren, keine zweite Stimme. Andere Figuren reagieren nur stumm im Bild.
+- **Schnell sprechen:** `build_voice.py` mit `TEMPO2 = 1.25`, `CAP = 0.12` (Pausen im Satz kurz).
+- **Stickman-3D-Look (ab Video 51):** weißer runder Kopf mit Gesicht + schwarzer Kontur, Körper aus schwarzen Kapseln (`stickify()` in `videos/51-billion/tools/parts/p5_billion.js`), Signatur-Accessoire in Signalfarbe (z. B. gelbe Cap).
 - **Abo-Pause in JEDEM Video (Pflicht, ab Video 50):** etwa in der Mitte die 4. Wand brechen – Bild friert ein (Entsättigung + weißer Blitz), Ich-Figur dreht sich zur Kamera und zeigt drauf, Erzähler: „Kurze Pause! Abonnier und lass ein Like da, für mehr Storys. So. Weiter geht's.“ (~3,5 s), Overlay „🔔 ABONNIEREN“ + „❤️ LIKE“, Blitz zurück. Audio fertig wiederverwendbar: `videos/49-zahl-ueber-kopf/assets/voice/seg06.mp3` + `.json` (eigene Stimme). Vorlage: Video 50 (`shot(T.abo, T.warb …)`, `build_info.py`).
 - Fertiges Video dem Creator direkt schicken; bei „vertrau dir, render direkt“ ohne Hörprobe rendern, sonst vorher Hörprobe.
 

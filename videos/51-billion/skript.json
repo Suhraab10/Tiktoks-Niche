@@ -61,6 +61,14 @@
  {
   "who": "N",
   "voice": "1c98b822",
+  "text": "Plus eine Privatinsel. Kostet ja nur fünfzig Millionen.",
+  "tts": "Plus eine Privatinsel! Kostet ja nur fünfzig Millionen.",
+  "pause_after": 0.35,
+  "engine": "voicestudio"
+ },
+ {
+  "who": "N",
+  "voice": "1c98b822",
   "text": "Kurze Pause! Abonnier und lass ein Like da, für mehr Storys. So. Weiter geht's.",
   "tts": "Kurze Pause! Abonnier und lass ein Like da, für mehr Storys. So. Weiter geht's.",
   "pause_after": 0.3,
@@ -113,6 +121,14 @@
  {
   "who": "N",
   "voice": "1c98b822",
+  "text": "Ich schenk jedem in der Stadt einen Lambo. Der Balken? Wackelt nicht mal.",
+  "tts": "Ich schenk jedem in der Stadt einen Lambo! Der Balken? Wackelt nicht mal.",
+  "pause_after": 0.35,
+  "engine": "voicestudio"
+ },
+ {
+  "who": "N",
+  "voice": "1c98b822",
   "text": "Dann kauf ich halt die teuerste Firma der Welt. Apple.",
   "tts": "Dann kauf ich halt die teuerste Firma der Welt. Apple!",
   "pause_after": 0.6,
@@ -136,6 +152,14 @@
   "pause_after": 0.5,
   "engine": "voicestudio",
   "tempo": 0.92
+ },
+ {
+  "who": "N",
+  "voice": "1c98b822",
+  "text": "Meine Bank ruft an. Um Mitternacht. Zum ersten Mal klingt sie panisch.",
+  "tts": "Meine Bank ruft an. Um Mitternacht. Zum ersten Mal klingt sie panisch.",
+  "pause_after": 0.35,
+  "engine": "voicestudio"
  },
  {
   "who": "N",

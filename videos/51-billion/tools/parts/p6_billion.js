@@ -47,7 +47,7 @@ function cast(t) {
   else if (t < T.firma) { sitAt(b, BENCH.x, seatY(b, 0.5), BENCH.z, 0); b.expr = "fear"; b.arms.forEach((a, i) => a.rotation.set(-2.6, 0, i ? -0.75 : 0.75)); b.neck.rotation.x = 0.25; if (t > T.wie) { b.expr = "shock"; b.neck.rotation.y = Math.sin(t * 9) * 0.3; } }
   else if (t < T.schulden) { walkTo(b, V(41, 0, 7), V(41, 0, 4.2), T.firma, T.apple, t, 7); b.expr = t > T.apple ? "laugh" : "angry"; if (t > T.apple && t < T.moment) cheer(b); if (t >= T.moment) { at(b, 41, 0, 4.2, 0); b.expr = "fear"; b.neck.rotation.x = 0.15; } }
   else if (t < T.cut) { sitAt(b, 36, seatY(b, 0.05), 1.3, 0.25); b.legs.forEach((l) => (l.rotation.x = -1.5)); b.expr = "fear"; b.neck.rotation.x = 0.3; b.arms.forEach((a, i) => a.rotation.set(-1.0, 0, i ? -0.25 : 0.25));
-    CARD.visible = true; const h = handW(b, 1).lerp(handW(b, 0), 0.5); CARD.position.copy(h).add(V(0, 0.05, 0.08)); CARD.rotation.set(-0.1, b.root.rotation.y, 0); tears(b, t); if (t >= T.frage) { b.neck.rotation.x = 0; b.expr = "neutral"; } }
+    CARD.visible = true; const h = handW(b, 1).lerp(handW(b, 0), 0.5); CARD.position.copy(h).add(V(0, 0.05, 0.08)); CARD.rotation.set(-0.1, b.root.rotation.y, 0); tears(b, t); if (t >= T.anruf && t < T.frage) { CARD.visible = false; b.arms[1].rotation.set(-2.5, 0, -0.65); b.phone.visible = true; b.phone.rotation.set(0, 0, 0); b.phone.position.set(-0.05, -1.12, 0.12); b.expr = "fear"; } if (t >= T.frage) { b.neck.rotation.x = 0; b.expr = "neutral"; } }
   else { at(b, ICHP.x, 0, ICHP.z, 0.2); b.expr = "smile"; }
   b.talk = talkWho(t, "N");
   ALL.forEach((c) => { if (c.root.visible) faceUpdate(c, t); });
@@ -83,8 +83,9 @@ shot(T.jets, T.flotte, (lt, t, d) => { const u = ease.sine(clamp(lt / d)); camer
 shot(T.flotte, T.yacht, fixed(V(AIR.x + 30, 14, AIR.z + 28), V(AIR.x + 18, 22, AIR.z + 26), V(AIR.x - 3, 0, AIR.z), 54, 50), TW);
 // 6) Yachten – über das Wasser, Hubschrauber landet
 shot(T.yacht, T.heli, fixed(V(SEA.x + 12, 1.2, SEA.z + 20), V(SEA.x + 6, 1.6, SEA.z + 16), V(SEA.x - 8, 3, SEA.z + 6), 52, 48), TW);
-shot(T.heli, T.abo, (lt, t, d) => { camSpline(lt, d, [V(SEA.x - 2, 8, SEA.z + 22), V(SEA.x - 6, 9, SEA.z + 19)], [HELI.position.clone()], ease.sine, 46, 42); }, TW);
+shot(T.heli, T.insel, (lt, t, d) => { camSpline(lt, d, [V(SEA.x - 2, 8, SEA.z + 22), V(SEA.x - 6, 9, SEA.z + 19)], [HELI.position.clone()], ease.sine, 46, 42); }, TW);
 // 7) 4. Wand: Freeze, ich dreh mich zur Kamera
+shot(T.insel, T.abo, fixed(V(SEA.x + 32, 14, SEA.z + 8), V(SEA.x + 28, 9, SEA.z + 2), V(SEA.x + 20, 0.8, SEA.z - 8), 50, 44), TW);
 shot(T.abo, T.warb, (lt, t, d) => faceCam(ICH, 2.3, 0, 0.15, 46, 42, 0.05)(lt, t, d), { town: 1, freeze: 1 });
 // 8) Basketball – Dolly auf mich mit Ball, dann Wischschwenks zu den Bannern
 shot(T.warb, T.warriors, fixed(A3(0.6, 1.4, 8), A3(0.4, 1.3, 5.6), A3(0, 1.1, 2.2), 52, 46), IN1);
@@ -99,15 +100,17 @@ shot(T.ach, T.fuenfzig2, (lt, t, d) => { const h = headW(ICH); camSpline(lt, d, 
 shot(T.fuenfzig2, T.nacht, fixed(V(PITCH.x, 3, PITCH.z + 14), V(PITCH.x, 14, PITCH.z + 24), V(PITCH.x, 5, PITCH.z - 14), 52, 58), TW);
 // 11) Nacht, verzweifelt auf der Bank
 shot(T.nacht, T.wie, fixed(V(BENCH.x + 3.5, 1.6, BENCH.z + 5), V(BENCH.x + 2.4, 1.3, BENCH.z + 3.6), V(BENCH.x, 0.9, BENCH.z), 50, 46), NT);
-shot(T.wie, T.firma, (lt, t, d) => { faceCam(ICH, 1.6, 0.1, 0.0, 44, 38)(lt, t, d); shakeCam(t, 0.012); }, NT);
+shot(T.wie, T.lambos, (lt, t, d) => { faceCam(ICH, 1.6, 0.1, 0.0, 44, 38)(lt, t, d); shakeCam(t, 0.012); }, NT);
 // 12) Die teuerste Firma der Welt – Heldenshot von unten, Blitz
+shot(T.lambos, T.firma, fixed(V(BENCH.x - 2, 2.2, BENCH.z + 6), V(BENCH.x - 6, 9, BENCH.z + 14), V(BENCH.x, 0.8, BENCH.z), 52, 58), NT);
 shot(T.firma, T.apple, (lt, t, d) => { const p = ICH.root.position; camera.position.copy(p.clone().add(V(1.3, 1.1, 2.4))); camera.up.set(0, 1, 0); camera.lookAt(V(41, 3.2, -6)); camera.fov = 56; camera.updateProjectionMatrix(); hand(t, 0.03); }, NT);
 shot(T.apple, T.moment, fixed(V(42.5, 0.4, 7.5), V(42, 0.35, 6.6), V(41, 5.2, -2.5), 60, 56), NT);
 // 13) „Moment … über vier Billionen“ – ganz langsamer Push-in aufs Gesicht
 shot(T.moment, T.schulden, (lt, t, d) => faceCam(ICH, 1.9, 0, 0.05, 44, 34, 0, 0.6)(lt, t, d), { town: 1, night: 1, quiet: 1 });
 // 14) Schulden – auf der Straße mit Pappschild, Kran runter
-shot(T.schulden, T.frage, (lt, t, d) => { const h = headW(ICH); camSpline(lt, d, [h.clone().add(V(0.8, 4.0, 4.5)), h.clone().add(V(0.4, 0.4, 2.2))], [h.clone().add(V(0, -0.4, 0))], ease.sine, 50, 46); }, NT);
+shot(T.schulden, T.anruf, (lt, t, d) => { const h = headW(ICH); camSpline(lt, d, [h.clone().add(V(0.8, 4.0, 4.5)), h.clone().add(V(0.4, 0.4, 2.2))], [h.clone().add(V(0, -0.4, 0))], ease.sine, 50, 46); }, NT);
 // 15) Frage an dich → harter Schnitt zurück zum Anfang
+shot(T.anruf, T.frage, (lt, t, d) => { faceCam(ICH, 1.7, 0.4, 0.05, 44, 38)(lt, t, d); shakeCam(t, 0.006); }, NT);
 shot(T.frage, T.cut, (lt, t, d) => faceCam(ICH, 1.6, 0, 0.05, 44, 40)(lt, t, d), NT);
 shot(T.cut, DURATION + 1, DRONE, TW);
 // =====================================================================

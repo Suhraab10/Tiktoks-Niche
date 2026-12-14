@@ -9,10 +9,10 @@ def clip(i, s, e, inner, style="", tr=0):
 # Fortschrittsbalken oben: AUSGEGEBEN x € von 1 Billion (immer sichtbar)
 def eur(m):  # m in Mrd €
     return f"{round(m * 1e9):,}".replace(",", ".") + " €"
-BUY = [(T["autohaus"], .05, "+50 Mio €"), (T["alle"], .25, "+200 Mio €"), (T["flotte"], 10.25, "+10 Mrd €"), (T["heli"], 15.25, "+5 Mrd €"),
-  (T["warriors"] + .6, 26.25, "+11 Mrd €"), (T["lakers"] + .6, 36.25, "+10 Mrd €"), (T["celtics"] + .6, 42.95, "+6,7 Mrd €"), (T["bulls"] + .6, 48.95, "+6 Mrd €"),
-  (T["real"] + .3, 58.45, "+9,5 Mrd €"), (T["barca"] + .3, 65.95, "+7,5 Mrd €"), (T["fuenfzig2"] + .4, 365.95, "+300 Mrd €"), (T["apple"] + .4, 1000, "+634 Mrd €")]
-CLOCK = [(0, "08:00"), (T["autohaus"], "09:15"), (T["hyper"], "10:40"), (T["jets"], "12:30"), (T["yacht"], "14:10"), (T["basket"], "16:45"), (T["real"], "19:20"), (T["ach"], "21:05"), (T["nacht"], "23:30"), (T["apple"], "23:58")]
+BUY = [(T["autohaus"], .05, "+50 Mio €"), (T["alle"], .25, "+200 Mio €"), (T["flotte"], 10.25, "+10 Mrd €"), (T["heli"], 15.25, "+5 Mrd €"), (T["insel"] + .3, 15.30, "+50 Mio €"),
+  (T["warriors"] + .6, 26.30, "+11 Mrd €"), (T["lakers"] + .6, 36.30, "+10 Mrd €"), (T["celtics"] + .6, 43.00, "+6,7 Mrd €"), (T["bulls"] + .6, 49.00, "+6 Mrd €"),
+  (T["real"] + .3, 58.50, "+9,5 Mrd €"), (T["barca"] + .3, 66.00, "+7,5 Mrd €"), (T["fuenfzig2"] + .4, 366.00, "+300 Mrd €"), (T["lambos"] + .4, 369.00, "+3 Mrd €"), (T["apple"] + .4, 1000, "+631 Mrd €")]
+CLOCK = [(0, "08:00"), (T["autohaus"], "09:15"), (T["hyper"], "10:40"), (T["jets"], "12:30"), (T["yacht"], "14:10"), (T["basket"], "16:45"), (T["real"], "19:20"), (T["ach"], "21:05"), (T["nacht"], "23:30"), (T["apple"], "23:58"), (T["anruf"], "00:00")]
 items.append('    <div id="bar" class="clip bar" data-start="0" data-duration="%.2f" data-track-index="1"><div class="track"><div id="fill" class="fill"></div></div></div>' % E)
 tl.append('    tl.set("#fill", { width: "0.6%" }, 0);')
 steps = [(0, 0)] + [(t, m) for t, m, _ in BUY]
@@ -21,7 +21,7 @@ for k, (t, m) in enumerate(steps):
     pct = (f"{m / 10:.2f}" if m < 100 else f"{m / 10:.1f}").replace(".", ",")
     items.append(f'    <div id="am{k}" class="clip amt" data-start="{t:.2f}" data-duration="{t1 - t:.2f}" data-track-index="2"><span class="v">{eur(m)}</span> <span class="p">{pct} %</span></div>')
     if k: tl.append(f'    tl.fromTo("#am{k} .v", {{ scale: 1.5, color: "#39ff88" }}, {{ scale: 1, color: "#ffffff", duration: 0.4, ease: "back.out(3)" }}, {t:.2f}); tl.to("#fill", {{ width: "{max(m / 10, 0.6):.2f}%", duration: {0.9 if m < 900 else 1.6}, ease: "power2.out" }}, {t:.2f});')
-items.append(f'    <div id="amX" class="clip amt red" data-start="{T["schulden"]:.2f}" data-duration="{E - T["schulden"]:.2f}" data-track-index="2"><span class="v">−3.765.950.000.000 €</span> <span class="p">SCHULDEN</span></div>')
+items.append(f'    <div id="amX" class="clip amt red" data-start="{T["schulden"]:.2f}" data-duration="{E - T["schulden"]:.2f}" data-track-index="2"><span class="v">−3.769.000.000.000 €</span> <span class="p">SCHULDEN</span></div>')
 tl.append(f'    tl.to("#fill", {{ backgroundColor: "#ff2d3f", boxShadow: "0 0 30px #ff2d3f", duration: 0.2 }}, {T["schulden"]:.2f}); tl.to("#bar .track", {{ borderColor: "#ff2d3f", duration: 0.2 }}, {T["schulden"]:.2f}); tl.fromTo("#amX", {{ scale: 1.6 }}, {{ scale: 1, duration: 0.4, ease: "back.out(3)" }}, {T["schulden"]:.2f}); tl.to("#bar", {{ x: 10, duration: 0.05, yoyo: true, repeat: 9 }}, {T["schulden"]:.2f});')
 for k, (t, c) in enumerate(CLOCK):
     t1 = CLOCK[k + 1][0] if k + 1 < len(CLOCK) else E

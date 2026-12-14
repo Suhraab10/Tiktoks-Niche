@@ -10,13 +10,9 @@ def clip(i, s, e, inner, style="", tr=0):
 def hud(i, t0, t1, label, n, pop=True):
     items.append(f'    <div id="{i}" class="clip hud" data-start="{t0:.2f}" data-duration="{t1 - t0:.2f}" data-track-index="1">{label}: <span class="cnt">{n}</span></div>')
     if pop: tl.append(f'    tl.fromTo("#{i} .cnt", {{ scale: 2.4, opacity: 0 }}, {{ scale: 1, opacity: 1, duration: 0.22, ease: "back.out(3)" }}, {t0:.2f}); tl.fromTo("#{i}", {{ rotationX: 90 }}, {{ rotationX: 0, duration: 0.2 }}, {t0:.2f});')
-F0 = T["schrei"] + 0.35
-hud("h1", 0, F0, "GYM-BESUCHER HEUTE", 1, False)
-hud("h0", F0, F0 + 0.6, "GYM-BESUCHER HEUTE", 0)
-hud("u1", F0 + 0.6, T["k94"] + 0.3, "UMZUGSHELFER HEUTE", 1)
-hud("u2", T["k94"] + 0.3, E, "UMZUGSHELFER HEUTE", 2)
+hud("h1", 0, E, "GYM-BESUCHER HEUTE", 1, False)
 # Meme-Texte
-for i, (t0, t1, txt) in enumerate([(T["hat"] + 0.2, T["ich"], "Bro hat Wurzeln geschlagen 💀"), (T["bub"] + 0.5, T["moment"], "Bro ist ein Gebirge 💀"), (T["beitrag"] + 0.2, T["ehrlich"], "Bro hat fürs Arbeiten BEZAHLT 💀")]):
+for i, (t0, t1, txt) in enumerate([(T["hat"] + 0.2, T["rund"], "Bro hat Wurzeln geschlagen 💀"), (T["bank"] + 0.9, T["knie"], "Bro hat das Shirt gesprengt 💀"), (T["ab"] + 0.3, T["schweb"], "Bro ist jetzt ein Heißluftballon 💀")]):
     clip(f"m{i}", t0, t1, f'<div class="meme">{txt}</div>', "top:330px;", 3)
 # 4. Wand (Pflicht in jedem Video): Abo-Button + Like-Herz während des Freeze
 A0, A1 = T["abo"] + 0.25, T["warb"] - 0.05
@@ -25,7 +21,7 @@ tl.append(f'    tl.to("#abo .bell", {{ rotation: 20, duration: 0.08, yoyo: true,
 tl.append(f'    tl.fromTo("#abo .like", {{ scale: 0.4, opacity: 0 }}, {{ scale: 1, opacity: 1, duration: 0.3, ease: "back.out(3)" }}, {A0 + 1.2:.2f}); tl.to("#abo .heart", {{ scale: 1.35, duration: 0.15, yoyo: true, repeat: 3 }}, {A0 + 1.6:.2f});')
 # Ende: Frage + Folgen
 A = T["cut"] + 0.3
-clip("frage", A, E, '<div class="ask">Hebst du schon – oder liegst du noch? 💪<br><small>💬 Schreib\'s in die Kommentare!</small></div><div class="sub"><span class="bell">🔔</span> FOLGEN</div><div class="handle">@Knobelgedanken</div><div id="tap" class="tap">👆</div>', "top:420px;", 6)
+clip("frage", A, E, '<div class="ask">Gym oder Sofa? 💪🛋️<br><small>💬 Schreib\'s in die Kommentare!</small></div><div class="sub"><span class="bell">🔔</span> FOLGEN</div><div class="handle">@Knobelgedanken</div><div id="tap" class="tap">👆</div>', "top:420px;", 6)
 tl.append(f'    tl.fromTo("#tap", {{ opacity: 0, y: 80 }}, {{ opacity: 1, y: 0, duration: 0.3 }}, {A + 1.2:.2f}); tl.to("#tap", {{ scale: 0.8, duration: 0.1, yoyo: true, repeat: 1 }}, {A + 1.6:.2f});')
 tl.append(f'    tl.to("#frage .sub", {{ backgroundColor: "#3a3a44", duration: 0.1 }}, {A + 1.65:.2f});')
 out = f'''<template>

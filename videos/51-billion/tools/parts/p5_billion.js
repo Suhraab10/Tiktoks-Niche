@@ -85,3 +85,8 @@ const HQ = new THREE.Group(); HQ.position.set(41, 0, -6); TOWN.add(HQ);
   const s = signMesh("APPLE", 5, 1.2, "#ffffff", "#111114", 120, { neon: true }); s.position.set(0, 5.6, 3.52); HQ.add(s); const L = new THREE.PointLight("#e8f4ff", 0, 14, 1.2); L.position.set(0, 3.5, 0); HQ.add(L); HQ.userData.L = L; }
 // Ende: Pappschild
 const CARD = new THREE.Mesh(new THREE.PlaneGeometry(0.9, 0.6), new THREE.MeshStandardMaterial({ map: textTex2(360, 240, "#c99a5e", ["SCHULDEN:", "3,8 BILLIONEN €"], "#1a1a1a", 52), side: THREE.DoubleSide, roughness: 0.9 })); TOWN.add(CARD); CARD.visible = false;
+// Privatinsel im Hafen
+const ISLE = new THREE.Group(); ISLE.position.set(SEA.x + 20, 0, SEA.z - 8); TOWN.add(ISLE);
+{ const s = cyl(5, 6, 0.8, M("#f2dca0", { roughness: 0.95 }), 32); s.position.y = 0.2; ISLE.add(s); const g = cyl(3.2, 4, 0.5, M("#4caf50", { roughness: 0.9 }), 28); g.position.y = 0.6; ISLE.add(g);
+  for (const [x, z, k] of [[-1.5, 0.5, 1.2], [1.2, -1, 1.0], [2.2, 1.6, 0.8]]) tree(x, z, k, 7 + x, ISLE);
+  const h = box(2.2, 1.4, 1.6, M("#ffffff", { roughness: 0.5 }), 0.1); h.position.set(0.5, 1.5, 1.2); ISLE.add(h); const f = signMesh("MEINS", 1.6, 0.45, "#e0b04a", "#111", 100); f.position.set(0.5, 2.6, 2.02); ISLE.add(f); }

@@ -12,7 +12,7 @@ def loop(i, f, s, e, v, fi="0.4", fo="0.6"):
         x += d - 0.25; k += 1
     return out
 # Creator: KEINE Musik/Effekte – nur Stimmen + Phonk in den beiden Gigachad-Edits
-SFX = [("ph1", "phonk", T["giga1"] - 0.15, T["abo"] - T["giga1"] + 0.15, 0.45, 'data-fade-out="0.3"'), ("ph2", "phonk", T["giga2"] - 0.15, T["frage"] - T["giga2"] + 0.5, 0.45, 'data-fade-out="0.3"')]
+SFX = []  # v2: nur Stimme (Gigachad-Phonk entfernt)
 SFX = [x for x in SFX if os.path.exists(f"assets/sfx/{x[1]}.mp3")]
 comp = lambda i, src, s, d, tr, z, kind="graphics": f'      <div id="{i}" data-composition-id="{i}" data-composition-src="compositions/{src}.html" data-start="{s:.2f}" data-duration="{d:.2f}" data-track-index="{tr}" data-track-kind="{kind}" data-width="1080" data-height="1920" style="z-index:{z}"></div>'
 lines = [comp("film", "film", 0, E, 0, 1), comp("info", "info", 0, E, 2, 4), comp("untertitel", "untertitel", 0, E, 3, 5, "captions"),

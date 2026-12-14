@@ -648,7 +648,7 @@ const DESK = new THREE.Group(); OFF.add(DESK); DESK.position.set(0.3, 0, 0.6);
   const nm = signMesh("MONTAG 6:00", 1.4, 0.4, "#c0262d", "#ffffff", 90, { border: "#7a1218" }); nm.position.set(0, 2.2, -1.1); DESK.add(nm); }
 const ITIE = mm(cap(0.045, 0.32), M("#1f2a44", { roughness: 0.4 }), 0, 1.78, TZ + 0.02); ICH.root.add(ITIE);
 // =====================================================================
-// Video 50 „In dieser Stadt geht keiner ins Gym“ – Sofa-Stadt, Gym-Halle (eigentlich Umzugslager), Koloss, Chef
+// Video 50 „In dieser Stadt geht keiner ins Gym“ – Sofa-Stadt (alle dick), volles Gym, ich wachse bis ich wegfliege
 // =====================================================================
 NOMEN.visible = false; BOARDM.visible = false; VBAN.visible = false; ITIE.visible = false;
 const BAECKER = mk({ seed: 910, top: "#f4f2ee", pants: "#3a3a42", skin: "#e8b890", hair: "#3a2416", hairStyle: "short", beard: true, scale: 0.64 }); apron(BAECKER, "#ffffff");
@@ -688,60 +688,82 @@ const HALL = room(GX, 26, 40, 9, new THREE.MeshStandardMaterial({ map: rubTex, r
 for (let i = 0; i < 6; i++) for (const x of [-6, 6]) { const p = box(3.2, 0.12, 1.0, NEON("#ffffff", 1.4)); p.position.set(x, 8.9, -16 + i * 6.5); HALL.add(p); }
 for (const [x, z] of [[-6, -12], [6, -12], [-6, 4], [6, 4]]) { const L = new THREE.PointLight("#f2f6ff", 26, 22, 1.2); L.position.set(x, 8.2, z); HALL.add(L); }
 { const s = signMesh("NO PAIN NO GAIN", 12, 1.6, "#111318", "#ffe14a", 110); s.position.set(0, 6.2, -19.9); HALL.add(s);
-  const l = signMesh("LAGER 3", 3.2, 0.9, "#f4f2ee", "#555", 110); l.position.set(-12.9, 5.4, -6); l.rotation.y = Math.PI / 2; HALL.add(l);
   for (let i = 0; i < 5; i++) { const st = box(26, 0.04, 0.12, M("#ffe14a"), 0); st.position.set(0, 0.02, -18 + i * 9); HALL.add(st); } }
-// Kartons (Etikett „ZERBRECHLICH – KÜCHE“)
-const cardTex = canvasTex(256, 256, (c, w, h) => { c.fillStyle = "#c99a5e"; c.fillRect(0, 0, w, h); c.fillStyle = "#e0c08a"; c.fillRect(0, h * 0.44, w, h * 0.12);
-  c.fillStyle = "#b02020"; c.font = "700 44px 'Lilita One'"; c.textAlign = "center"; c.fillText("ZERBRECHLICH", w / 2, 80); c.fillStyle = "#1a1a1a"; c.font = "700 54px 'Lilita One'"; c.fillText("– KÜCHE –", w / 2, 210);
-  c.strokeStyle = "#b02020"; c.lineWidth = 6; c.beginPath(); c.moveTo(60, 98); c.lineTo(196, 98); c.stroke(); });
-const cardM = new THREE.MeshStandardMaterial({ map: cardTex, roughness: 0.9 });
-const carton = (s) => { const b = box(s, s, s, cardM, 0.01); b.castShadow = true; return b; };
-// „Hantel“ = zwei Kartons an einer Stange
-function hantel(s = 0.32) { const g = new THREE.Group(); const h = cyl(0.04, 0.04, s * 2.6, M("#8a8f98", { metalness: 0.7, roughness: 0.35 }), 10); h.rotation.z = Math.PI / 2; g.add(h);
-  for (const k of [-1, 1]) { const b = carton(s); b.position.x = k * s * 1.05; g.add(b); } return g; }
-{ const rack = new THREE.Group(); rack.position.set(-8, 0, -8); HALL.add(rack); plain(5.2, 0.1, 0.9, M("#3a3e46"), 0, 0.55, 0, rack); plain(5.2, 0.1, 0.9, M("#3a3e46"), 0, 1.15, 0, rack);
-  for (const x of [-2.5, 2.5]) plain(0.1, 1.3, 0.9, M("#3a3e46"), x, 0.65, 0, rack);
-  for (let i = 0; i < 5; i++) for (const y of [0.78, 1.38]) { const h = hantel(0.22 + (i % 3) * 0.03); h.position.set(-2 + i * 1.0, y, 0); rack.add(h); } }
-const HERO_H = hantel(0.42); HERO_H.position.set(1.8, 0.21, 1.4); HERO_H.rotation.y = 0.35; HALL.add(HERO_H);
-// Bankdrücken
-const BENCHG = new THREE.Group(); HALL.add(BENCHG); { plain(0.55, 0.14, 1.7, M("#c0262d", { roughness: 0.5 }), 0, 0.5, 0, BENCHG); for (const z of [-0.6, 0.6]) plain(0.3, 0.45, 0.3, M("#3a3e46"), 0, 0.22, z, BENCHG);
-  for (const x of [-0.75, 0.75]) plain(0.1, 1.6, 0.1, M("#3a3e46"), x, 0.8, -0.65, BENCHG); }
-const BAR = new THREE.Group(); { const b = cyl(0.035, 0.035, 2.2, M("#c8ccd4", { metalness: 0.8, roughness: 0.3 }), 10); b.rotation.z = Math.PI / 2; BAR.add(b);
-  for (const k of [-1, 1]) for (const [x, r] of [[0.85, 0.34], [0.95, 0.26]]) { const p = cyl(r, r, 0.07, M("#1a1a1e", { roughness: 0.5 }), 24); p.rotation.z = Math.PI / 2; p.position.x = k * x; BAR.add(p); } }
+// ---------- Dick machen (alle außer mir) ----------
+function fatten(c, k) { c.root.children.forEach((o) => { if (!o.isMesh) return; if (Math.abs(o.position.y - 1.58) < 0.01) o.scale.set(k, 1.04, k * 1.05); if (Math.abs(o.position.y - 1.08) < 0.01) o.scale.set(k * 0.95, 1.1, k); });
+  c.arms.forEach((a) => (a.position.x *= 0.62 + 0.4 * k)); c.legs.forEach((l) => { l.position.x *= 0.7 + 0.35 * k; l.scale.set(1.35, 1, 1.35); });
+  const b = sph(0.5, M(c.o.top, { roughness: 0.8 })); b.position.set(0, 1.35, 0.28); b.scale.set(k * 0.85, 0.9, 0.85); c.root.add(b);
+  const ch = sph(0.3, M(c.o.skin, { roughness: 0.6 })); ch.position.set(0, -0.5, 0.18); ch.scale.set(1.5, 0.55, 1); c.HG.add(ch); }
+[BAECKER, NACHBAR, ...LAZY].forEach((c, i) => fatten(c, 1.55 + (i % 3) * 0.15));
+// ---------- Muskeln (ich) ----------
+const MUS = (() => { const c = ICH, o = {}; o.torso = c.root.children.find((q) => q.isMesh && Math.abs(q.position.y - 1.58) < 0.01); o.hip = c.root.children.find((q) => q.isMesh && Math.abs(q.position.y - 1.08) < 0.01);
+  o.ax = c.arms.map((a) => a.position.x); o.lx = c.legs.map((l) => l.position.x); o.ny = c.neck.position.y;
+  o.shirt = o.torso.material.clone(); o.torso.material = o.shirt; o.skin = new THREE.MeshStandardMaterial({ color: c.o.skin, roughness: 0.5 });
+  o.sleeves = c.arms.map((a) => a.children.slice(0, 2)); o.sleeves.flat().forEach((m) => (m.material = o.shirt));
+  // Muskelberge: Bizeps, Schultern, Brust, Bauch (Haut) – wachsen mit m
+  o.bi = c.arms.map((a) => { const b = sph(0.2, o.skin); b.position.set(0, -0.42, 0.12); a.add(b); return b; });
+  o.delt = c.arms.map((a) => { const b = sph(0.24, o.skin); b.position.set(0, 0.02, 0); a.add(b); return b; });
+  o.pec = [-1, 1].map((s) => { const b = sph(0.26, o.skin); b.position.set(s * 0.22, 1.78, 0.3); c.root.add(b); return b; });
+  o.abs = []; for (let r = 0; r < 3; r++) for (const s of [-1, 1]) { const b = box(0.17, 0.13, 0.08, o.skin, 0.05); b.position.set(s * 0.1, 1.5 - r * 0.16, 0.42); c.root.add(b); o.abs.push(b); }
+  return o; })();
+function muscle(m, bare) { const c = ICH, o = MUS; const w = 1 + 0.55 * m;
+  o.torso.scale.set(w, 1 + 0.1 * m, 1 + 0.45 * m); o.hip.scale.set(1 + 0.25 * m, 1, 1 + 0.25 * m);
+  c.arms.forEach((a, i) => { a.position.x = o.ax[i] * (1 + 0.62 * m); a.position.y = 2.0 + 0.12 * m; a.children[1].scale.set(1 + 0.8 * m, 1, 1 + 0.8 * m); a.children[2].scale.setScalar(1 + 0.35 * m); });
+  o.bi.forEach((b) => { b.visible = m > 0.15; b.scale.set(0.6 + 1.0 * m, 0.6 + 0.8 * m, 0.6 + 1.0 * m); b.material = bare ? o.skin : o.shirt; });
+  o.delt.forEach((b) => { b.visible = m > 0.15; b.scale.setScalar(0.6 + 0.95 * m); b.material = bare ? o.skin : o.shirt; });
+  o.pec.forEach((b, i) => { b.visible = m > 0.15; b.position.set((i ? 1 : -1) * 0.22 * w, 1.8 + 0.08 * m, 0.3 + 0.2 * m); b.scale.set(1 + 0.5 * m, 0.7 + 0.25 * m, 0.5 + 0.35 * m); b.material = bare ? o.skin : o.shirt; });
+  o.abs.forEach((b, k) => { b.visible = bare; b.position.z = 0.42 + 0.21 * m; b.scale.set(1 + 0.3 * m, 1, 1); });
+  c.legs.forEach((l, i) => { l.position.x = o.lx[i] * (1 + 0.45 * m); l.scale.set(1 + 0.55 * m, 1, 1 + 0.55 * m); });
+  c.neck.position.y = o.ny + 0.12 * m; o.shirt.color.set(bare ? c.o.skin : c.o.top); o.sleeves.flat().forEach((q) => (q.material = bare ? o.skin : o.shirt)); }
+// T-Shirt-Fetzen
+const RAGS = Array.from({ length: 14 }, (_, i) => { const p = new THREE.Mesh(new THREE.PlaneGeometry(0.28, 0.2), new THREE.MeshStandardMaterial({ color: ICH.o.top, side: THREE.DoubleSide, roughness: 0.8 })); p.visible = false; TOWN.add(p); return p; });
+// ---------- Volles Gym ----------
+const IRON = M("#2a2d33", { roughness: 0.5, metalness: 0.4 }), STEEL = M("#c8ccd4", { metalness: 0.8, roughness: 0.3 }), RED = M("#c0262d", { roughness: 0.5 }), PLT = M("#16171b", { roughness: 0.55 });
+function dumb(s = 0.12, len = 0.42) { const g = new THREE.Group(); const h = cyl(0.03, 0.03, len, STEEL, 8); h.rotation.z = Math.PI / 2; g.add(h);
+  for (const k of [-1, 1]) { const p = cyl(s, s, s * 0.9, PLT, 16); p.rotation.z = Math.PI / 2; p.position.x = k * len * 0.45; g.add(p); } return g; }
+function benchPress(x, z, ry = 0) { const g = new THREE.Group(); g.position.set(x, 0, z); g.rotation.y = ry; HALL.add(g); plain(0.55, 0.14, 1.7, RED, 0, 0.5, 0, g); for (const zz of [-0.6, 0.6]) plain(0.3, 0.45, 0.3, IRON, 0, 0.22, zz, g);
+  for (const xx of [-0.75, 0.75]) plain(0.1, 1.6, 0.1, IRON, xx, 0.8, -0.65, g); const b = cyl(0.035, 0.035, 2.2, STEEL, 8); b.rotation.z = Math.PI / 2; b.position.set(0, 1.35, -0.65); g.add(b);
+  for (const k of [-1, 1]) { const p = cyl(0.3, 0.3, 0.08, PLT, 20); p.rotation.z = Math.PI / 2; p.position.set(k * 0.9, 1.35, -0.65); g.add(p); } return g; }
+function rack(x, z, ry = 0) { const g = new THREE.Group(); g.position.set(x, 0, z); g.rotation.y = ry; HALL.add(g); for (const xx of [-0.8, 0.8]) for (const zz of [-0.6, 0.6]) plain(0.1, 2.6, 0.1, IRON, xx, 1.3, zz, g);
+  plain(1.7, 0.1, 0.1, IRON, 0, 2.6, -0.6, g); plain(1.7, 0.1, 0.1, IRON, 0, 2.6, 0.6, g); const b = cyl(0.035, 0.035, 2.3, STEEL, 8); b.rotation.z = Math.PI / 2; b.position.set(0, 1.55, 0); g.add(b);
+  for (const k of [-1, 1]) for (const [d, r] of [[0.95, 0.34], [1.05, 0.28]]) { const p = cyl(r, r, 0.08, PLT, 20); p.rotation.z = Math.PI / 2; p.position.set(k * d, 1.55, 0); g.add(p); } return g; }
+function cable(x, z, ry = 0) { const g = new THREE.Group(); g.position.set(x, 0, z); g.rotation.y = ry; HALL.add(g); plain(0.5, 2.6, 0.5, IRON, 0, 1.3, 0, g); for (let i = 0; i < 10; i++) plain(0.36, 0.1, 0.3, PLT, 0, 0.2 + i * 0.12, 0.3, g);
+  plain(0.08, 0.08, 1.4, STEEL, 0, 2.5, 0.7, g); const s = signMesh("POWER", 0.46, 0.18, "#111318", "#39ff88", 90); s.position.set(0, 2.2, 0.26); g.add(s); return g; }
+function tread(x, z, ry = 0) { const g = new THREE.Group(); g.position.set(x, 0, z); g.rotation.y = ry; HALL.add(g); plain(0.9, 0.25, 2.2, IRON, 0, 0.13, 0, g); plain(0.76, 0.04, 2.1, M("#111214"), 0, 0.27, 0, g);
+  for (const xx of [-0.42, 0.42]) plain(0.06, 1.3, 0.06, IRON, xx, 0.9, -0.95, g); plain(0.9, 0.4, 0.12, IRON, 0, 1.55, -1.0, g); const s = signMesh("RUN 12 km/h", 0.8, 0.25, "#0b2a14", "#39ff88", 70, { neon: true }); s.position.set(0, 1.56, -0.93); g.add(s); return g; }
+function dbRack(x, z, ry = 0) { const g = new THREE.Group(); g.position.set(x, 0, z); g.rotation.y = ry; HALL.add(g); for (const y of [0.55, 1.0]) plain(4.2, 0.08, 0.7, IRON, 0, y, 0, g); for (const xx of [-2.05, 2.05]) plain(0.08, 1.1, 0.7, IRON, xx, 0.55, 0, g);
+  for (let i = 0; i < 9; i++) for (const y of [0.7, 1.15]) { const d = dumb(0.09 + (i % 4) * 0.02, 0.36); d.rotation.y = Math.PI / 2; d.position.set(-1.8 + i * 0.45, y, 0); g.add(d); } return g; }
+function plateTree(x, z) { const g = new THREE.Group(); g.position.set(x, 0, z); HALL.add(g); plain(0.08, 1.6, 0.08, IRON, 0, 0.8, 0, g); for (let i = 0; i < 6; i++) { const p = cyl(0.36 - i * 0.03, 0.36 - i * 0.03, 0.07, i % 2 ? RED : PLT, 20); p.rotation.x = Math.PI / 2; p.position.set(0, 0.5 + (i >> 1) * 0.45, (i % 2 ? 0.09 : -0.09)); g.add(p); } }
+function bag(x, z) { const g = new THREE.Group(); g.position.set(x, 0, z); HALL.add(g); const b = cyl(0.3, 0.3, 1.3, M("#b0262d", { roughness: 0.6 }), 16); b.position.y = 2.6; g.add(b); plain(0.04, 5.2, 0.04, STEEL, 0, 6.3, 0, g); }
+// Linke Wand: Hantelregale + Spiegel; rechts: Laufbänder; Mitte: Bänke, Racks, Kabelzüge
+for (const z of [-15, -9, -3, 3, 9]) dbRack(-11.8, z, Math.PI / 2);
+{ const mir = box(0.05, 2.6, 30, M("#bfe3ff", { roughness: 0.05, metalness: 0.9 })); mir.position.set(-12.9, 2.6, -3); HALL.add(mir); }
+for (let i = 0; i < 6; i++) tread(10.8, -16 + i * 3.0, -Math.PI / 2);
+for (const [x, z] of [[-7.5, -14], [-4, -14], [-0.5, -14], [3, -14], [-7.5, -9.5], [3, -9.5]]) rack(x, z);
+for (const [x, z] of [[-6, -4.5], [-3, -4.5], [3, -4.5], [6, -4.5], [-6, 5], [5.5, 5]]) benchPress(x, z);
+for (const [x, z] of [[-8.5, 9], [-6.5, 9], [-4.5, 9], [7.5, -9.5], [7.5, -12.5],]) cable(x, z, x > 0 ? -Math.PI / 2 : 0);
+for (const [x, z] of [[-9, -1.5], [8.5, 0.5], [-9.2, 3.5], [8.5, 3], [0, -18.6]]) plateTree(x, z);
+for (const x of [-1.5, 1.5]) bag(x, -9.5);
+{ for (const [t, x, c] of [["BEAST MODE", -6, "#ff3b4a"], ["NO EXCUSES", 6, "#39ff88"]]) { const s = signMesh(t, 6, 1.1, "#111318", c, 110, { neon: true, glow: c, border: c }); s.position.set(x, 7.3, -19.9); HALL.add(s); } }
+// Hauptbank (meine), Hantel für Curls
+const BENCHG = new THREE.Group(); HALL.add(BENCHG); { plain(0.55, 0.14, 1.7, RED, 0, 0.5, 0, BENCHG); for (const z of [-0.6, 0.6]) plain(0.3, 0.45, 0.3, IRON, 0, 0.22, z, BENCHG);
+  for (const x of [-0.75, 0.75]) plain(0.1, 1.6, 0.1, IRON, x, 0.8, -0.65, BENCHG); }
+const BAR = new THREE.Group(); { const b = cyl(0.035, 0.035, 2.2, STEEL, 10); b.rotation.z = Math.PI / 2; BAR.add(b);
+  for (const k of [-1, 1]) for (const [x, r] of [[0.85, 0.34], [0.95, 0.26]]) { const p = cyl(r, r, 0.07, PLT, 24); p.rotation.z = Math.PI / 2; p.position.x = k * x; BAR.add(p); } }
 ICH.root.add(BAR); BAR.visible = false;
-// Laufbänder = Förderbänder mit Kartons
-const BELTS = []; for (let i = 0; i < 4; i++) { const g = new THREE.Group(); g.position.set(6 + i * 1.9, 0, -6); HALL.add(g);
-  plain(1.0, 0.3, 3.2, M("#3a3e46"), 0, 0.15, 0, g); plain(0.86, 0.04, 3.1, M("#15161a", { roughness: 0.9 }), 0, 0.32, 0, g);
-  for (const x of [-0.45, 0.45]) plain(0.07, 1.3, 0.07, M("#3a3e46"), x, 0.95, -1.4, g); plain(1.0, 0.35, 0.12, M("#2a2d33"), 0, 1.55, -1.45, g);
-  const scr = signMesh("FÖRDERN", 0.8, 0.25, "#0b2a14", "#39ff88", 90, { neon: true }); scr.position.set(0, 1.56, -1.38); g.add(scr);
-  const bx = [0, 1, 2].map(() => { const b = carton(0.42); g.add(b); return b; }); BELTS.push(bx); }
-// Waschmaschinen
-function wama() { const g = new THREE.Group(); const b = box(0.85, 0.85, 0.8, M("#f4f4f6", { roughness: 0.35 }), 0.06); g.add(b); const d = cyl(0.27, 0.27, 0.04, M("#7a8aa0", { roughness: 0.1, metalness: 0.4 }), 24); d.rotation.x = Math.PI / 2; d.position.set(0, -0.05, 0.41); g.add(d);
-  const r = new THREE.Mesh(new THREE.TorusGeometry(0.29, 0.04, 8, 24), M("#c8ccd4", { metalness: 0.6 })); r.position.set(0, -0.05, 0.42); g.add(r); g.traverse((o) => { if (o.isMesh) o.castShadow = true; }); return g; }
-const WAMAS = [0, 1, 2].map(() => wama());
-// ---------- Der Koloss ----------
-const KOLOSS = mk({ seed: 970, top: "#f4f2ee", pants: "#2a2a30", shoe: "#111", skin: "#c99772", hair: "#1a1410", hairStyle: "bald", sleeve: false, print: 0, scale: 0.9 });
-{ const k = KOLOSS; k.root.children.forEach((o) => { if (!o.isMesh) return; if (Math.abs(o.position.y - 1.58) < 0.01) o.scale.set(2.2, 1.25, 1.6); if (Math.abs(o.position.y - 1.08) < 0.01) o.scale.set(1.75, 1.1, 1.45); });
-  k.arms.forEach((a) => { a.position.x *= 2.15; a.position.y = 2.2; a.scale.set(2.0, 1.1, 2.0); }); k.legs.forEach((l) => { l.position.x *= 1.7; l.scale.set(1.8, 1, 1.8); });
-  k.neck.position.y = 2.42; k.neck.scale.setScalar(0.5);
-  const ch = new THREE.Mesh(new THREE.TorusGeometry(0.34, 0.035, 8, 28), M("#e0b04a", { metalness: 0.9, roughness: 0.25 })); ch.position.set(0, 2.12, 0.42); ch.rotation.x = -1.0; k.root.add(ch); }
-function shades(c) { const f = c.mouth.parent; const m = M("#0b0b0e", { roughness: 0.15, metalness: 0.4 });
-  for (const s of [-1, 1]) { const l = mm(ell(0.11, 0.075, 0.03), m, s * 0.17, 0.05, fz(s * 0.17, 0.05, -0.02)); f.add(l); } const b = mm(ell(0.07, 0.015, 0.02), m, 0, 0.09, fz(0, 0.09, -0.02)); f.add(b); }
-shades(KOLOSS);
-const bucketTex = canvasTex(512, 160, (c, w, h) => { c.fillStyle = "#f4f2ee"; c.fillRect(0, 0, w, h); c.fillStyle = "#1a1a1a"; c.font = "700 92px 'Lilita One'"; c.textAlign = "center"; c.textBaseline = "middle"; c.fillText("EIWEISS", w / 4, h / 2 + 6); c.fillText("EIWEISS", w * 3 / 4, h / 2 + 6); });
-const BUCKET = new THREE.Group(); { const b = new THREE.Mesh(new THREE.CylinderGeometry(0.3, 0.25, 0.46, 24), new THREE.MeshStandardMaterial({ map: bucketTex, roughness: 0.5 })); BUCKET.add(b); const h = new THREE.Mesh(new THREE.TorusGeometry(0.3, 0.018, 6, 20, Math.PI), M("#888")); h.position.y = 0.22; BUCKET.add(h); }
-handProp(KOLOSS, 1, BUCKET, 0, -1.25, 0.22);
-// Gigachad-Kinn (nur im Edit)
-const CHINS = [ICH, KOLOSS].map((c) => { const j = box(1.25, 0.55, 0.75, M(c.o.skin, { roughness: 0.55 }), 0.08); j.position.set(0, -0.72, 0.38); c.HG.add(j); j.visible = false; return j; });
-// ---------- Chef / Trainer mit Umzugs-Weste ----------
-const CHEF = mk({ seed: 980, top: "#ff8a1e", pants: "#2c3446", skin: "#e8b896", hair: "#6a3e1e", hairStyle: "short", mustache: true, scale: 0.62 });
-{ const t = canvasTex(400, 220, (c, w, h) => { c.fillStyle = "#ff8a1e"; c.fillRect(0, 0, w, h); c.fillStyle = "#ffffff"; c.font = "700 74px 'Lilita One'"; c.textAlign = "center"; c.textBaseline = "middle"; c.fillText("MÜLLER", w / 2, 70); c.fillText("UMZÜGE", w / 2, 155); });
-  for (const s of [1, -1]) { const p = new THREE.Mesh(new THREE.PlaneGeometry(0.78, 0.43), new THREE.MeshStandardMaterial({ map: t, roughness: 0.7 })); p.position.set(0, 1.66, s * (TZ + 0.03)); if (s < 0) p.rotation.y = Math.PI; CHEF.root.add(p); } }
-const MONEY = new THREE.Group(); { for (let i = 0; i < 5; i++) { const b = new THREE.Mesh(new THREE.PlaneGeometry(0.34, 0.17), new THREE.MeshStandardMaterial({ map: billTex, side: THREE.DoubleSide, roughness: 0.7 })); b.rotation.set(-1.2, 0, -0.5 + i * 0.25); b.position.set(0, 0.01 * i, 0); MONEY.add(b); } }
-handProp(CHEF, 1, MONEY, 0, -1.14, 0.18);
-for (const z of [-4]) { const p = box(3.2, 0.12, 1.4, NEON("#ffffff", 1.6)); p.position.set(0, 8.9, z); HALL.add(p); }
+const DB = [0, 1].map((i) => { const d = dumb(0.13, 0.4); d.rotation.y = Math.PI / 2; handProp(ICH, i, d, 0, -1.02, 0.05); d.visible = false; return d; });
+// Umkleide-Wand mit Tür (Kniebeugen-Gag), rechts vorne
+const DOORX = 8.5, DOORZ = 14;
+{ const wm = M("#dfe3ea", { roughness: 0.9 }); plain(DOORX - 0.75 - 3.5, 4, 0.3, wm, (3.5 + DOORX - 0.75) / 2, 2, DOORZ, HALL); plain(13 - DOORX - 0.75, 4, 0.3, wm, (DOORX + 0.75 + 13) / 2, 2, DOORZ, HALL);
+  plain(1.5, 1.4, 0.3, wm, DOORX, 3.3, DOORZ, HALL); for (const k of [-1, 1]) plain(0.12, 2.6, 0.36, M("#8a5a2b"), DOORX + k * 0.75, 1.3, DOORZ, HALL);
+  const s = signMesh("UMKLEIDE", 2.2, 0.5, "#1d5fbf", "#ffffff", 100); s.position.set(DOORX, 3.1, DOORZ - 0.16); s.rotation.y = Math.PI; HALL.add(s); }
+// Bus in der Stadt
+const BUS = new THREE.Group(); TOWN.add(BUS); { const y = M("#ffcf1f", { roughness: 0.45 }); plain(11, 2.9, 2.6, y, 0, 1.85, 0, BUS); plain(10.6, 0.9, 2.64, M("#203040", { roughness: 0.1, metalness: 0.3 }), 0, 2.45, 0, BUS);
+  for (const x of [-3.6, 3.6]) for (const z of [-1.2, 1.2]) { const w = cyl(0.5, 0.5, 0.3, PLT, 20); w.rotation.x = Math.PI / 2; w.position.set(x, 0.5, z); BUS.add(w); }
+  const s = signMesh("LINIE 5", 2.4, 0.5, "#111", "#ffb020", 100, { neon: true }); s.position.set(5.52, 3.0, 0); s.rotation.y = Math.PI / 2; BUS.add(s); }
+BUS.visible = false;
 // =====================================================================
-// Video 50 „Keiner geht ins Gym“ – Figuren, Kamera, Rendern (reine Funktion von t)
+// Video 50 v2 „Keiner geht ins Gym“ – Figuren, Kamera, Rendern (reine Funktion von t)
 // =====================================================================
 const lip = (t) => ENVV[Math.min(ENVV.length - 1, Math.max(0, Math.floor(t * 30)))] || 0;
 const talkWho = (t, who) => (TALK.some((q) => q.who === who && t >= q.s && t < q.e + 0.05) ? 0.05 + lip(t) * 0.75 : 0);
@@ -762,63 +784,60 @@ const TEARS = [0, 1, 2, 3].map(() => { const d = new THREE.Mesh(new THREE.Sphere
 function tears(c, t) { TEARS.forEach((d, i) => { c.mouth.parent.add(d); d.visible = true; const ph = (t * 0.8 + i * 0.27) % 1; d.position.set(i % 2 ? 0.17 : -0.17, -0.02 - ph * 0.3, 0.42 - ph * 0.04); }); }
 // ---------- Besetzung ----------
 const ICHP = V(0, 0, 3.4);
-const inHall = (t) => t >= T.leer && t < T.cut;
-const giga = (t) => IN(T.giga1, T.abo, t) || IN(T.giga2, T.frage, t);
-const press = (t) => (IN(T.huss, T.hussE + 0.1, t) ? 0.5 + 0.5 * Math.cos((t - T.huss) * Math.PI * 2 / 0.42) : 0.5 + 0.5 * Math.cos(t * 3.6));
-function lieOnBench(b, t) { show(b); const p = G3(0, 0.75, 0.75); b.root.position.copy(p); b.root.rotation.set(-Math.PI / 2, 0, 0);
-  b.legs.forEach((l) => l.rotation.set(1.45, 0, 0)); const k = press(t); b.arms.forEach((a, i) => { a.rotation.set(-Math.PI / 2, 0, i ? -0.12 : 0.12); a.scale.set(1, 0.55 + 0.45 * k, 1); });
-  BAR.visible = true; BAR.position.set(0, 2.0, 1.02 * (0.55 + 0.45 * k) + 0.06); b.expr = "angry"; }
-const flex = (c) => c.arms.forEach((a, i) => a.rotation.set(-0.15, 0, i ? 2.25 : -2.25));
+const HALLT = (t) => (t >= T.halle && t < T.abo) || (t >= T.hart && t < T.bus) || (t >= T.pump && t < T.letzt) || (t >= T.abo && t < T.warb);
+// Muskel-Kurve: wächst in Schüben (pro Wiederholung ein „Plopp“ mit Überschwingen)
+function grow(t, t0, t1, m0, m1, per) { if (t < t0) return m0; const n = Math.max(1, Math.round((t1 - t0) / per)), k = Math.min((t - t0) / per, n), f = Math.floor(k), fr = k - f;
+  const pop = f >= n ? 0 : 1 - Math.pow(1 - clamp(fr * 4), 3); const wob = f >= n ? 0 : Math.sin(clamp(fr * 4) * Math.PI) * 0.25;
+  return m0 + (m1 - m0) * (Math.min(n, f + pop) + wob / n) / n; }
+function mOf(t) { if (t < T.huss) return 0; if (t < T.komisch) return grow(t, T.huss, T.hussE, 0, 0.8, 0.42);
+  if (t < T.bank) return grow(t, T.komisch, T.bank, 0.8, 1.6, 0.5); if (t < T.knie) return grow(t, T.bank, T.knie, 1.6, 2.3, 0.45); if (t < T.abo) return grow(t, T.knie, T.abo, 2.3, 2.7, 0.6);
+  if (t < T.hart) return 2.7; if (t < T.bus) return t < T.brust ? 2.7 : t < T.ruecken ? grow(t, T.brust, T.ruecken, 2.7, 3.05, T.ruecken - T.brust) : t < T.schult ? grow(t, T.ruecken, T.schult, 3.05, 3.4, T.schult - T.ruecken) : grow(t, T.schult, T.bus, 3.4, 3.8, T.bus - T.schult);
+  if (t < T.pump) return 3.8; if (t < T.letzt) return grow(t, T.pump, T.letzt, 3.8, 4.4, 0.7); if (t < T.ab) return grow(t, T.letzt, T.ab, 4.4, 5.0, 0.45); return 5.0 + 0.08 * Math.sin(t * 2); }
+const press = (t, per = 0.42) => 0.5 + 0.5 * Math.cos(t * Math.PI * 2 / per);
+function lieOnBench(b, t, per) { const p = G3(0, 0.75, 0.75); b.root.position.copy(p); b.root.rotation.set(-Math.PI / 2, 0, 0);
+  b.legs.forEach((l) => l.rotation.set(1.45, 0, 0)); const k = press(t, per); b.arms.forEach((a, i) => { a.rotation.set(-Math.PI / 2, 0, i ? -0.12 : 0.12); a.scale.set(1, 0.55 + 0.45 * k, 1); });
+  BAR.visible = true; BAR.position.set(0, 2.0 + 0.12 * mOf(t), (1.02 * (0.55 + 0.45 * k) + 0.06) * 1); b.expr = "angry"; }
+function curl(b, t, per = 0.5) { DB.forEach((d) => (d.visible = true)); b.arms.forEach((a, i) => { const k = 0.5 + 0.5 * Math.sin(t * Math.PI * 2 / per + i * Math.PI); a.rotation.set(-0.2 - 2.2 * k, 0, i ? -0.25 : 0.25); }); b.expr = "angry"; }
+const spread = (b, m) => b.arms.forEach((a, i) => (a.rotation.z += (i ? -1 : 1) * Math.min(0.9, 0.12 * m)));
 function cast(t) {
   ALL.forEach((c) => { c.root.visible = false; c.arms.forEach((a) => a.scale.set(1, 1, 1)); }); TEARS.forEach((d) => (d.visible = false));
   [FORM, NEWS, CLIP, PROTEST, PILE, CNTM, RAIN, CAR, BALLOT].forEach((o) => (o.visible = false));
-  BAR.visible = false; BAG.visible = false; WAMAS.forEach((w) => (w.visible = false)); CHINS.forEach((j) => (j.visible = giga(t)));
-  if (!inHall(t)) {
-    // Sofa-Stadt: alle sitzen mit Döner, leere NPC-Gesichter
-    SOFAS.forEach((s, i) => { const ry = s.g.rotation.y; const c = sitAt(s.c, s.g.position.x, seatY(s.c, SEAT), s.g.position.z + Math.cos(ry) * 0.12, ry);
-      c.neck.rotation.x = 0.22; c.arms[1].rotation.set(-1.35 - 0.35 * Math.max(0, Math.sin(t * 2.1 + i)), 0, -0.1); c.closed = 0.45; c.expr = "neutral"; });
-    const bk = sitAt(BAECKER, BAEP.x, seatY(BAECKER, SEAT), BAEP.z - 0.12, Math.PI); bk.expr = "smile"; bk.arms[1].rotation.set(-1.9 - 0.4 * Math.max(0, Math.sin(t * 3)), 0, -0.25); bk.closed = 0.3;
-    const na = sitAt(NACHBAR, NACP.x, seatY(NACHBAR, SEAT) - 0.05, NACP.z - 0.05, Math.PI); na.expr = "neutral"; na.closed = 0.6; na.neck.rotation.set(0.35, 0.2, 0.1); na.arms.forEach((a, i) => a.rotation.set(-0.2, 0, i ? -0.4 : 0.4));
-    const b = ICH; BAG.visible = true;
-    if (t < T.ich) { walkTo(b, V(-9, 0, ICHP.z), V(2, 0, ICHP.z), 0, T.baeck + 1.0, t, 7); b.expr = "smile"; }
-    else if (t < T.leer) { at(b, 22, 0.5, 1.6, 0); b.expr = t > T.fuenf ? "laugh" : "smile"; b.arms[1].rotation.set(-2.9, 0, -0.35); b.neck.rotation.x = -0.12; }
-    else { at(b, 2, 0, ICHP.z, 0.3); b.expr = "smile"; }   // Loop-Drohne
-    b.talk = talkWho(t, "N");
-  } else {
-    BELTS.forEach((bx, i) => bx.forEach((q, j) => q.position.set(0, 0.55, ((t * 0.8 + j * 1.07 + i * 0.4) % 3.2) - 1.6)));
-    const b = ICH; let ichOn = true;
-    const kb = KOLOSS; at(kb, GX, UGY, -6, 0); kb.root.visible = false; kb.expr = "neutral"; kb.neck.rotation.y = Math.sin(t * 0.7) * 0.1;
-    if (t < T.moment) {
-      lieOnBench(b, t); if (t < T.huss) b.expr = "smile";
-      if (t >= T.bub - 0.3) { const u = smooth(T.bub - 0.3, T.bub + 0.9, t); at(kb, GX, UGY, lerp(-4.6, -2.3, u), 0); kb.root.rotation.x = lerp(0, 0.42, u); b.expr = "fear";
-        if (t > T.gew) { kb.root.rotation.x = 0.1; kb.root.position.z = -2.1; kb.arms[1].rotation.set(-2.1 - 0.2 * Math.sin(t * 2), 0, 0.1); } }
-    } else if (t < T.auf) {
-      at(b, GX + 1.0, UGY, 0.9, 0); face(b, GX - 0.9, -1.0); b.expr = "fear"; at(kb, GX - 0.9, UGY, -1.0, 0); face(kb, GX + 1.0, 0.9);
-      if (t > T.inv) { b.expr = "squint"; kb.arms[1].rotation.set(-1.0, 0, 0.1); }
-      if (t > T.drei) { kb.expr = "neutral"; kb.neck.rotation.x = -0.1; }
-      if (t > T.giga1) { at(b, GX + 1.0, UGY, 3, 0); at(kb, GX - 1.2, UGY, 3, 0); flex(b); flex(kb); b.expr = "angry"; kb.expr = "neutral"; b.closed = 0.35; BUCKET.visible = false; }
-      if (t >= T.abo) { resetPose(b); at(b, GX + 1.0, UGY, 3, 0); const u = smooth(T.abo, T.abo + 0.5, t); b.expr = "smile"; b.closed = 0; b.arms[1].rotation.set(-1.55 * u, 0, -0.15); b.neck.rotation.set(-0.05, 0, 0.08 * Math.sin(t * 3)); }
-    } else if (t < T.chef) {
-      at(kb, GX - 3, UGY, -9, 0.4); kb.arms[1].rotation.set(-1.2, 0, 0.1);
-      if (t < T.kartons) { at(b, GX + 1.2, UGY, 2.8, 0); face(b, GX - 6, -7); b.expr = "squint"; b.neck.rotation.x = 0.15; }
-      else if (t < T.lauf) { at(b, GX + 1.2, UGY, 2.8, 0); face(b, GX + 1.8, 1.4); b.expr = "fear"; b.neck.rotation.x = 0.45; }
-      else if (t < T.schrei) { at(b, GX + 4, UGY, -1.0, Math.PI); b.expr = "fear"; ichOn = t > T.trainer; }
-      else { at(b, GX + 4, UGY, -1.0, 0); b.expr = "shock"; b.arms.forEach((a, i) => a.rotation.set(-2.9, 0, i ? -0.5 : 0.5)); }
-      const ch = at(CHEF, GX + 12.5, UGY, -3.5, -0.2); ch.expr = "smile"; ch.arms[1].rotation.set(-0.3, 0, 0);
-    } else if (t < T.frage) {
-      const ch = at(CHEF, GX + 3, UGY, -1.6, 0); ch.expr = "smile"; ch.arms[1].rotation.set(-1.25, 0, -0.1); ch.arms[0].rotation.set(-1.05 - 0.15 * Math.max(0, Math.sin(t * 9)), 0, 0.35);
-      at(b, GX + 3, UGY, 0.2, Math.PI); b.expr = "shock";
-      if (t >= T.k94) { const u = clamp((t - T.k94) / (T.ehrlich - T.k94)); at(kb, GX + lerp(-5, -1.5, u), UGY, -4.5, Math.PI / 2); walkPose(kb, t * 4, 0.6, 0); kb.arms.forEach((a, i) => a.rotation.set(-3.0, 0, i ? -0.25 : 0.25)); BUCKET.visible = false;
-        WAMAS.forEach((w, i) => { w.visible = true; if (!w.parent) TOWN.add(w); w.position.copy(headW(kb)).add(V(0, 0.75 + i * 0.86, 0)); w.rotation.y = i * 0.2; }); kb.expr = "smile"; }
-      if (t >= T.ehrlich) { at(b, GX + 3, UGY, 0.2, 0); b.expr = t > T.ehrlich + 0.75 ? "laugh" : "shock"; if (t > T.ehrlich + 0.6) b.arms[1].rotation.set(0, 0, 2.0); }
-      if (t >= T.giga2) { at(b, GX + 1.0, UGY, 3, 0); at(kb, GX - 1.2, UGY, 3, 0); flex(b); flex(kb); b.expr = "angry"; kb.expr = "neutral"; b.closed = 0.35; BUCKET.visible = false; CHEF.root.visible = false; }
-    } else {
-      ichOn = false; const u = smooth(T.frage, T.cut, t); at(kb, GX, UGY, lerp(0, 1.25, u), 0); kb.root.rotation.x = 0.18 * u; kb.expr = "smile";
-    }
-    if (!ichOn) b.root.visible = false;
-    if (!(t >= T.k94 && t < T.giga2) && !giga(t)) BUCKET.visible = true;
-    b.talk = talkWho(t, "N"); kb.talk = talkWho(t, "K"); CHEF.talk = talkWho(t, "C");
+  BAR.visible = false; BAG.visible = false; DB.forEach((d) => (d.visible = false)); RAGS.forEach((r) => (r.visible = false)); BUS.visible = false;
+  const m = mOf(t), bare = t > T.bank + 0.7; muscle(m, bare);
+  const b = ICH; const big = (c) => c.root.scale.setScalar(c.sc * (1 + 0.12 * m));
+  // Sofa-Stadt immer bevölkert (auch aus der Luft zu sehen)
+  const lookAtMe = t >= T.warb && t < T.hart || t >= T.schweb;
+  SOFAS.forEach((s, i) => { const ry = s.g.rotation.y; const c = sitAt(s.c, s.g.position.x, seatY(s.c, SEAT), s.g.position.z + Math.cos(ry) * 0.12, ry);
+    c.neck.rotation.x = 0.22; c.arms[1].rotation.set(-1.35 - 0.35 * Math.max(0, Math.sin(t * 2.1 + i)), 0, -0.1); c.closed = 0.45; c.expr = "neutral";
+    if (lookAtMe) { c.closed = 0; c.expr = "shock"; c.neck.rotation.x = t >= T.schweb ? -0.7 : 0; if (t < T.schweb) c.neck.rotation.y = clamp((b.root.position.x - s.g.position.x) * 0.12 * Math.cos(ry), -0.9, 0.9); } });
+  const bk = sitAt(BAECKER, BAEP.x, seatY(BAECKER, SEAT), BAEP.z - 0.12, Math.PI); bk.expr = "smile"; bk.arms[1].rotation.set(-1.9 - 0.4 * Math.max(0, Math.sin(t * 3)), 0, -0.25); bk.closed = 0.3;
+  const na = sitAt(NACHBAR, NACP.x, seatY(NACHBAR, SEAT) - 0.05, NACP.z - 0.05, Math.PI); na.expr = "neutral"; na.closed = 0.6; na.neck.rotation.set(0.35, 0.2, 0.1); na.arms.forEach((a, i) => a.rotation.set(-0.2, 0, i ? -0.4 : 0.4));
+  if (t < T.halle) {
+    BAG.visible = true;
+    if (t < T.rund) { walkTo(b, V(-9, 0, ICHP.z), V(2, 0, ICHP.z), 0, T.baeck + 1.0, t, 7); b.expr = "smile"; }
+    else { at(b, 22, 0.5, 1.6, 0); b.expr = t > T.fuenf ? "laugh" : "smile"; b.arms[1].rotation.set(-2.9, 0, -0.35); b.neck.rotation.x = -0.12; }
+  } else if (t < T.huss) { walkTo(b, G3(0, 0, 9), G3(0, 0, 3), T.halle, T.keine, t, 7); if (t > T.keine) { b.arms.forEach((a, i) => a.rotation.set(-0.2, 0, i ? 2.4 : -2.4)); b.expr = "laugh"; b.root.rotation.y = (t - T.keine) * 2.2; } else b.expr = "smile"; }
+  else if (t < T.komisch) { show(b); lieOnBench(b, t, 0.42); }
+  else if (t < T.bank) { at(b, GX, UGY, 2.5, 0); curl(b, t); if (t < T.wachs) { b.expr = "shock"; b.neck.rotation.x = 0.35; b.neck.rotation.y = -0.5; } }
+  else if (t < T.knie) { show(b); lieOnBench(b, t, 0.45); const tb = T.bank + 0.7; if (t > tb - 0.05) { b.expr = t < tb + 1 ? "shock" : "laugh"; }
+    RAGS.forEach((r, i) => { const u = t - tb; if (u < 0 || u > 1.4) return; r.visible = true; const a = i * 2.4, sp = 1.6 + (i % 4) * 0.5; r.position.copy(G3(Math.cos(a) * sp * u, 1.4 + 3 * u - 4.5 * u * u, 0.75 + Math.sin(a) * sp * u)); r.rotation.set(u * 9 + i, u * 7, i); }); }
+  else if (t < T.abo) { const sq = T.knie + (T.abo - T.knie) * 0.42;
+    if (t < sq) { at(b, GX + 4, UGY, 9, 0); const k = 0.5 + 0.5 * Math.cos((t - T.knie) * Math.PI * 2 / 0.6); b.root.position.y -= 0.55 * (1 - k) * b.sc; b.legs.forEach((l) => (l.rotation.x = -1.2 * (1 - k))); b.root.rotation.x = 0.25 * (1 - k);
+      b.arms.forEach((a, i) => a.rotation.set(-2.6, 0, i ? -0.7 : 0.7)); BAR.visible = true; BAR.position.set(0, 2.45 + 0.12 * m, -0.35); b.expr = "angry"; }
+    else { at(b, GX + DOORX, UGY, DOORZ + 0.55, Math.PI); b.root.position.z -= Math.max(0, Math.sin(t * 9)) * 0.08; walkPose(b, t * 9, 0.5, 0); b.expr = t > sq + 0.8 ? "fear" : "angry"; b.neck.rotation.x = 0.1; } }
+  else if (t < T.warb) { at(b, GX, UGY, 3, 0); const u = smooth(T.abo, T.abo + 0.5, t); b.expr = "smile"; b.arms[1].rotation.set(-1.55 * u, 0, -0.15); b.neck.rotation.set(-0.05, 0, 0.08 * Math.sin(t * 3)); }
+  else if (t < T.hart) { walkTo(b, V(-30, 0, 4.4), V(-6, 0, 4.4), T.warb, T.hart + 0.5, t, 4.5); b.expr = "smile"; }
+  else if (t < T.bus) {
+    if (t < T.ruecken) { show(b); lieOnBench(b, t, 0.38); if (t < T.brust) b.expr = "angry"; }
+    else if (t < T.schult) { at(b, GX + 7.5 - 1.6, UGY, -12.5, -Math.PI / 2); b.arms.forEach((a, i) => { const k = 0.5 + 0.5 * Math.sin(t * 9); a.rotation.set(-2.4 + 1.4 * k, 0, i ? -0.5 - 0.6 * k : 0.5 + 0.6 * k); }); b.expr = "angry"; }
+    else { at(b, GX, UGY, 2.5, 0); DB.forEach((d) => (d.visible = true)); const k = 0.5 + 0.5 * Math.sin(t * 9); b.arms.forEach((a, i) => a.rotation.set(0, 0, (i ? -1 : 1) * (1.6 + 1.3 * k))); b.expr = "angry"; }
   }
+  else if (t < T.pump) { BUS.visible = true; BUS.position.set(24, 0, 6.5); BUS.rotation.y = -Math.PI / 2; at(b, 28.6, 0, 11.6, 0); b.expr = "laugh"; spread(b, m); }
+  else if (t < T.letzt) { at(b, GX, UGY, 3, 0); b.root.position.y += 0.08 + 0.14 * (0.5 + 0.5 * Math.sin(t * 3.2)); b.legs.forEach((l, i) => (l.rotation.x = 0.15 * Math.sin(t * 3.2 + i * 3))); spread(b, m); b.arms.forEach((a, i) => (a.rotation.z = (i ? -1 : 1) * 0.95)); b.expr = "shock"; }
+  else if (t < T.schweb) { at(b, 22, 0, 3.6, 0); if (t < T.ab) { curl(b, t, 0.45); DB[0].visible = false; b.arms[0].rotation.set(0, 0, 0.9); } else { const u = t - T.ab; b.root.position.y = 0.6 * u * u + 0.4 * u; b.arms.forEach((a, i) => a.rotation.set(-0.3, 0, (i ? -1 : 1) * 1.1)); b.legs.forEach((l, i) => (l.rotation.x = 0.25 * Math.sin(t * 4 + i * 3))); b.expr = "shock"; } }
+  else { const u = t - T.schweb; at(b, 22 - u * 1.6, 26 + Math.sin(t * 0.9) * 0.4, 3.6 + u * 0.4, -0.3); b.arms.forEach((a, i) => a.rotation.set(-0.3, 0, (i ? -1 : 1) * 1.15)); b.legs.forEach((l, i) => (l.rotation.x = 0.3 * Math.sin(t * 2 + i * 3))); b.root.rotation.z = Math.sin(t * 0.8) * 0.08; b.expr = t > T.ehrlich ? "laugh" : "smile"; if (t >= T.frage) b.expr = "smile"; }
+  if (b.root.visible) big(b);
+  b.talk = 0;
   ALL.forEach((c) => { if (c.root.visible) faceUpdate(c, t); });
 }
 // =====================================================================
@@ -830,57 +849,60 @@ function shakeCam(t, amp) { camera.position.x += (Math.sin(t * 41) + Math.sin(t 
 const S = []; const shot = (s, e, f, o = {}) => { if (e > s) S.push({ s, e, f, ...o }); };
 const faceCam = (c, dist, ang, dy, fov0 = 44, fov1 = 40, lookDy = 0, push = 0.85) => (lt, t, d) => { const h = headW(c); const yaw = c.root.rotation.y + c.neck.rotation.y; const dir = V(Math.sin(yaw + ang), 0, Math.cos(yaw + ang)); camSpline(lt, d, [h.clone().addScaledVector(dir, dist).add(V(0, dy, 0)), h.clone().addScaledVector(dir, dist * push).add(V(0, dy * 0.9, 0))], [h.clone().add(V(0, lookDy, 0))], ease.sine, fov0, fov1); };
 const fixed = (p0, p1, tg, fov0 = 50, fov1 = fov0, e = ease.sine) => (lt, t, d) => camSpline(lt, d, [p0, p1], [tg], e, fov0, fov1);
-// Wischschwenk: Kamera fährt langsam, Blickziel reißt in 0,25 s vom alten zum neuen Ziel
 const whip = (p0, p1, from, to, fov0 = 46, fov1 = 42) => (lt, t, d) => { const u = ease.sine(clamp(lt / d)), w = ease.out(clamp(lt / 0.25)); camera.position.copy(p0.clone().lerp(p1, u)); camera.up.set(0, 1, 0); camera.lookAt(from().clone().lerp(to(), w)); camera.fov = lerp(fov0, fov1, u); camera.updateProjectionMatrix(); };
-const TW = { town: 1 }, DAWN = { town: 1, dawn: 1 }, HL = { hall: 1 }, GG = { hall: 1, giga: 1 };
+// Kamera folgt mir (Zielpunkt = Brust), Abstand wächst mit der Größe
+const follow = (off0, off1, dy = 0, fov0 = 50, fov1 = fov0) => (lt, t, d) => { const s = 1 + 0.3 * mOf(t); const c = ICH.root.position.clone().add(V(0, (1.6 + dy) * ICH.sc * (1 + 0.12 * mOf(t)), 0)); camSpline(lt, d, [c.clone().addScaledVector(off0, s), c.clone().addScaledVector(off1, s)], [c], ease.sine, fov0, fov1); };
+const TW = { town: 1 }, DAWN = { town: 1, dawn: 1 }, HL = { hall: 1 };
 const DRONE = (lt, t, d) => camSpline(lt, d, [V(-46, 24, 8), V(-26, 14, 8.5), V(-10, 6.5, 9.0)], [V(-20, 0, 7), V(-8, 0, 6), V(ICH.root.position.x, 1.0, ICHP.z)], ease.io, 60, 50);
 const top = (c) => () => headW(c).add(V(0, 0.1, 0));
-// 1) Drohne über die Sofa-Stadt → Push-in auf mich mit Sporttasche
+// 1) Drohne über die Sofa-Stadt → ich mit Sporttasche
 shot(0, T.ausser, DRONE, TW);
 shot(T.ausser, T.baeck, (lt, t, d) => { const h = headW(ICH); camSpline(lt, d, [V(-10, 6.5, 9.0), h.clone().add(V(0.6, 0.9, 4.2)), h.clone().add(V(0.9, 0.1, 2.1))], [h.clone().add(V(0, -0.15, 0))], ease.io, 50, 44); }, TW);
-// 2) Bäcker → Nachbar (Wischschwenks), Wurzeln
 shot(T.baeck, T.nach, whip(V(-5.4, 1.5, 11.0), V(-5.9, 1.4, 11.7), () => headW(ICH), top(BAECKER), 44, 40), TW);
 shot(T.nach, T.hat, whip(V(8.4, 1.5, 11.0), V(8.9, 1.4, 11.7), top(BAECKER), top(NACHBAR), 44, 40), TW);
-shot(T.hat, T.ich, fixed(V(11.2, 0.45, 11.6), V(10.7, 0.55, 12.1), V(9.5, 0.75, 13.7), 50, 44), TW);
-// 3) Heldenshot vor dem Gym, Sonnenaufgang – dann Crash-Zoom auf 05:00
+shot(T.hat, T.rund, fixed(V(11.2, 0.45, 11.6), V(10.7, 0.55, 12.1), V(9.5, 0.75, 13.7), 50, 44), TW);
+// 2) Die ganze Stadt wird runder – Kran über die Sofareihe
+shot(T.rund, T.ich, fixed(V(-34, 9, 7.5), V(-14, 6, 7.5), V(-20, 0.5, 13), 54, 50), TW);
 shot(T.ich, T.fuenf, fixed(V(22.5, 0.25, 4.6), V(22.3, 0.2, 4.1), V(22, 5.0, 0.6), 66, 62), DAWN);
-shot(T.fuenf, T.leer, fixed(V(22.0, 2.4, 7.0), V(22.0, 3.5, 3.4), V(22, 3.62, 0.14), 46, 30, ease.out), DAWN);
-// 4) Leere Halle – Dolly, dann Orbit beim Bankdrücken, dann HUSS ganz nah
-shot(T.leer, T.halle, fixed(G3(-9, 6.5, 15), G3(-5.5, 4.2, 9), G3(0, 0.6, 0), 56, 50), HL);
-shot(T.halle, T.huss, (lt, t, d) => { const a = 0.5 + ease.sine(clamp(lt / d)) * 1.4; camera.position.copy(G3(Math.sin(a) * 3.3, 1.7, Math.cos(a) * 3.3)); camera.up.set(0, 1, 0); camera.lookAt(G3(0, 0.8, -0.1)); camera.fov = 50; camera.updateProjectionMatrix(); }, HL);
-shot(T.huss, T.bub, (lt, t, d) => { const h = headW(ICH); const u = ease.sine(clamp(lt / d)); camera.position.copy(h.clone().add(V(0.05, lerp(1.35, 1.15, u), 0.2))); camera.up.set(0, 0, -1); camera.lookAt(h.clone().add(V(0, 0, 0.25))); camera.fov = 52; camera.updateProjectionMatrix(); shakeCam(t, IN(T.huss, T.hussE, t) ? 0.006 : 0); }, HL);
-// 4b) Koloss taucht von unten auf, verdeckt das Licht
-shot(T.bub, T.gew, fixed(G3(0.2, 0.98, -0.45), G3(0.2, 0.92, -0.3), G3(0, 6, -3.4), 62, 58), HL);
-shot(T.gew, T.moment, (lt, t, d) => { const h = headW(KOLOSS); camSpline(lt, d, [G3(1.9, 1.1, 1.9), G3(1.6, 1.0, 1.5)], [h.clone().add(V(0, -0.5, 0))], ease.sine, 50, 46); }, HL);
-// 5) „Moment…“ – Handheld nah, dann weit raus: allein in der Riesenhalle
-shot(T.moment, T.inv, (lt, t, d) => { faceCam(ICH, 2.1, 0.35, 0.1, 46, 42)(lt, t, d); hand(t, 0.03); }, HL);
-shot(T.inv, T.drei, fixed(G3(2.6, 1.9, 3.6), G3(9, 7.8, 17), G3(0, 1.0, -0.2), 48, 58), HL);
-// 6) Weisheit – langsamer Push-in, Bild wird schwarz-weiß; dann Gigachad-Edit (3 Schnitte auf den Beat)
-shot(T.drei, T.giga1, (lt, t, d) => { const h = headW(KOLOSS); camSpline(lt, d, [h.clone().add(V(1.3, -1.0, 2.6)), h.clone().add(V(0.7, -0.75, 1.5))], [h.clone().add(V(0, 0.05, 0))], ease.sine, 46, 38); }, { hall: 1, bw: 1 });
-const gigaCuts = (t0, t1, alt) => { const L = (t1 - t0) / 3;
-  shot(t0, t0 + L, fixed(G3(alt ? 0.5 : -0.5, 1.2, 9.8), G3(alt ? 0.3 : -0.3, 1.1, 9.0), G3(-0.35, 2.0, 3), 56, 52), GG);
-  shot(t0 + L, t0 + 2 * L, (lt, t, d) => { const h = headW(KOLOSS); const a = (alt ? -0.5 : -1.1) - lt * 0.5; camera.position.copy(h.clone().add(V(Math.sin(a) * 1.6, -0.45, Math.cos(a) * 1.6))); camera.up.set(0, 1, 0); camera.lookAt(h.clone().add(V(0, -0.2, 0))); camera.fov = 44; camera.updateProjectionMatrix(); }, GG);
-  shot(t0 + 2 * L, t1, (lt, t, d) => { const h = headW(ICH); camSpline(lt, d, [h.clone().add(V(alt ? -1.4 : 1.4, -0.6, 1.0)), h.clone().add(V(alt ? -1.1 : 1.1, -0.55, 0.8))], [h.clone().add(V(0, -0.15, 0))], ease.sine, 46, 40); }, GG); };
-gigaCuts(T.giga1, T.abo, false);
+shot(T.fuenf, T.halle, fixed(V(22.0, 2.4, 7.0), V(22.0, 3.5, 3.4), V(22, 3.62, 0.14), 46, 30, ease.out), DAWN);
+// 3) Volles Gym, keiner da
+shot(T.halle, T.keine, fixed(G3(-9, 7.5, 18), G3(-3, 5, 13), G3(0, 1, -6), 62, 54), HL);
+shot(T.keine, T.huss, (lt, t, d) => { const a = -0.6 + ease.sine(clamp(lt / d)) * 1.2; camera.position.copy(G3(Math.sin(a) * 4.5, 0.5, 3 + Math.cos(a) * 4.5)); camera.up.set(0, 1, 0); camera.lookAt(G3(0, 1.6, 3)); camera.fov = 60; camera.updateProjectionMatrix(); }, HL);
+// 4) HUSS – von oben aufs Gesicht, dann seitlich: Brust und Arme ploppen
+{ const h = (T.huss + T.hussE) / 2;
+  shot(T.huss, h, (lt, t, d) => { const hw = headW(ICH); camera.position.copy(hw.clone().add(V(0.05, 1.35, 0.2))); camera.up.set(0, 0, -1); camera.lookAt(hw.clone().add(V(0, 0, 0.25))); camera.fov = 52; camera.updateProjectionMatrix(); shakeCam(t, 0.006); }, HL);
+  shot(h, T.komisch, fixed(G3(2.8, 1.6, 1.4), G3(2.5, 1.5, 1.0), G3(0, 0.9, 0.3), 54, 50), HL); }
+// 5) „Was Komisches“ – Gesicht, dann Orbit bei Curls, Crash-Zoom auf den Bizeps
+shot(T.komisch, T.wachs, faceCam(ICH, 2.0, 0.3, 0.1, 46, 42), HL);
+shot(T.wachs, T.sek, (lt, t, d) => { const a = 0.2 + ease.sine(clamp(lt / d)) * 1.4; const r = 4 + 0.8 * mOf(t); camera.position.copy(G3(Math.sin(a) * r, 2.2, 2.5 + Math.cos(a) * r)); camera.up.set(0, 1, 0); camera.lookAt(G3(0, 1.6, 2.5)); camera.fov = 52; camera.updateProjectionMatrix(); }, HL);
+shot(T.sek, T.bank, (lt, t, d) => { const u = ease.out(clamp(lt / 0.35)); const tg = handW(ICH, 1).add(V(0, 0.5, 0)); camera.position.copy(tg.clone().add(V(-1.2 + 0.6 * u, 0.4, 3.4 - 1.6 * u))); camera.up.set(0, 1, 0); camera.lookAt(tg); camera.fov = lerp(50, 40, u); camera.updateProjectionMatrix(); shakeCam(t, 0.01 * (1 - u)); }, HL);
+// 6) T-Shirt platzt, dann Kniebeugen + Tür
+shot(T.bank, T.knie, (lt, t, d) => { fixed(G3(3.2, 2.0, 2.6), G3(2.8, 1.9, 2.2), G3(0, 0.9, 0.2), 52, 48)(lt, t, d); shakeCam(t, IN(T.bank + 0.65, T.bank + 1.0, t) ? 0.04 : 0); }, HL);
+{ const sq = T.knie + (T.abo - T.knie) * 0.42;
+  shot(T.knie, sq, fixed(G3(4 + 4.5, 1.2, 9 + 4.2), G3(4 + 4.0, 1.0, 9 + 3.6), G3(4, 1.6, 9), 56, 52), HL);
+  shot(sq, T.abo, (lt, t, d) => { fixed(G3(DOORX - 1.2, 1.9, DOORZ - 5.5), G3(DOORX - 0.9, 1.8, DOORZ - 4.6), G3(DOORX, 1.7, DOORZ), 50, 46)(lt, t, d); shakeCam(t, 0.008); }, HL); }
 // 4. Wand: Bild friert ein, ich dreh mich zur Kamera – Abo + Like
-shot(T.abo, T.warb, (lt, t, d) => faceCam(ICH, 2.3, 0, 0.15, 46, 42, 0.05)(lt, t, d), { hall: 1, freeze: 1 });
-// 7) Moment… Kartons?! – Über die Schulter, dann Crash-Zoom aufs Etikett
-shot(T.auf, T.kartons, fixed(G3(2.9, 2.2, 5.4), G3(2.5, 2.1, 4.9), G3(-4, 0.9, -6), 50, 46), HL);
-shot(T.kartons, T.lauf, (lt, t, d) => { const u = ease.out(clamp(lt / 0.35)); camera.position.copy(G3(3.6, 1.7, 4.8).lerp(G3(2.55, 0.5, 2.25), u)); camera.up.set(0, 1, 0); camera.lookAt(G3(2.2, 0.24, 1.25)); camera.fov = lerp(50, 30, u); camera.updateProjectionMatrix(); shakeCam(t, 0.004 * (1 - u)); }, HL);
-// 8) Laufbänder = Förderbänder, Trainer-Weste – Handheld-Schwenks
-shot(T.lauf, T.trainer, (lt, t, d) => { const u = ease.sine(clamp(lt / d)); camera.position.copy(G3(lerp(4.5, 10.5, u), 1.9, -1.6)); camera.up.set(0, 1, 0); camera.lookAt(G3(lerp(6, 11.5, u), 0.5, -6)); camera.fov = 50; camera.updateProjectionMatrix(); hand(t, 0.05); }, HL);
-shot(T.trainer, T.schrei, (lt, t, d) => { whip(G3(12.1, 1.15, -1.3), G3(12.2, 1.1, -1.7), () => G3(11.5, 0.5, -6), () => G3(12.5, 0.98, -3.5), 46, 40)(lt, t, d); hand(t, 0.025); }, HL);
-// 9) DAS IST GAR KEIN GYM?! – Gesicht, starker Shake
-shot(T.schrei, T.chef, (lt, t, d) => { faceCam(ICH, 1.15, 0, 0.05, 44, 34, 0, 0.7)(lt, t, d); shakeCam(t, 0.035); }, HL);
-// 10) Chef zählt Geld (über die Schulter) → Wischschwenk zum Koloss mit Waschmaschinen
-shot(T.chef, T.beitrag, fixed(G3(3.55, 1.5, 1.55), G3(3.45, 1.45, 1.2), G3(3, 1.2, -1.6), 46, 42), HL);
-shot(T.beitrag, T.k94, faceCam(CHEF, 1.7, 0.25, 0.1, 44, 38), HL);
-shot(T.k94, T.ehrlich, whip(G3(2.2, 1.7, 1.6), G3(1.6, 1.6, 1.8), () => headW(CHEF), () => headW(KOLOSS).add(V(0, 1.2, 0)), 54, 56), HL);
-// 11) Bizeps, Kamera fährt in die Untersicht → zweiter Gigachad-Edit
-shot(T.ehrlich, T.giga2, (lt, t, d) => { const h = headW(ICH); camSpline(lt, d, [h.clone().add(V(0.3, 0.1, 1.8)), h.clone().add(V(0.4, -0.85, 1.35))], [h.clone().add(V(0.1, -0.15, 0))], ease.sine, 46, 50); }, HL);
-gigaCuts(T.giga2, T.frage, true);
-// 12) Koloss beugt sich in die Kamera, bis nur noch Brustmuskel zu sehen ist → harter Schnitt zum Anfang
-shot(T.frage, T.cut, (lt, t, d) => { const u = ease.sine(clamp(lt / d)); camera.position.copy(G3(0, lerp(2.25, 1.95, u), 2.75)); camera.up.set(0, 1, 0); camera.lookAt(G3(0, lerp(2.45, 1.85, u), 0)); camera.fov = lerp(50, 46, u); camera.updateProjectionMatrix(); }, HL);
+shot(T.abo, T.warb, (lt, t, d) => faceCam(ICH, 3.4, 0, 0.3, 50, 46, -0.2)(lt, t, d), { hall: 1, freeze: 1 });
+// 7) Stadt starrt mich an
+shot(T.warb, T.mund, follow(V(-2.5, 0.6, 4.5), V(-1.5, 0.4, 4.0), 0, 54, 50), TW);
+shot(T.mund, T.keiner, faceCam(LAZY[12], 1.6, 0.25, 0.1, 44, 40), TW);
+shot(T.keiner, T.hart, fixed(V(-6, 3.5, -2.2), V(-9, 3.2, -2.0), V(-16, 1.2, 3.4), 58, 54), TW);
+// 8) Noch härter: Brust – Rücken – Schultern – Bus
+shot(T.hart, T.brust, fixed(G3(0.6, 3.6, 3.6), G3(0.5, 3.0, 3.0), G3(0, 0.9, 0.4), 54, 50), HL);
+shot(T.brust, T.ruecken, (lt, t, d) => { fixed(G3(-2.8, 1.4, 1.8), G3(-2.4, 1.3, 1.4), G3(0, 1.0, 0.2), 52, 48)(lt, t, d); shakeCam(t, 0.01); }, HL);
+shot(T.ruecken, T.schult, fixed(G3(7.5 - 6.5, 2.6, -12.5 + 1.2), G3(7.5 - 5.6, 2.4, -12.5 + 0.9), G3(7.5 - 1.6, 2.2, -12.5), 54, 50), HL);
+shot(T.schult, T.bus, follow(V(0.6, -0.6, 3.0), V(0.4, -0.7, 2.6), 0.2, 56, 52), HL);
+shot(T.bus, T.pump, fixed(V(31.5, 2.2, 19.5), V(31, 2.3, 18.5), V(26.5, 2.4, 10), 56, 52), TW);
+// 9) Füße heben ab – Bodenkamera
+shot(T.pump, T.letzt, fixed(G3(2.2, 0.25, 8.6), G3(1.8, 0.25, 8.0), G3(0, 1.3, 3), 60, 56), HL);
+// 10) Letzte Wiederholung draußen → Abheben (Untersicht)
+shot(T.letzt, T.ab, follow(V(1.2, -0.5, 3.2), V(0.9, -0.55, 2.7), 0, 56, 52), TW);
+shot(T.ab, T.schweb, (lt, t, d) => { const c = ICH.root.position.clone().add(V(0, 3, 0)); camera.position.set(22 + 2.5, 0.6, 3.6 + 9); camera.up.set(0, 1, 0); camera.lookAt(c); camera.fov = 62; camera.updateProjectionMatrix(); }, TW);
+// 11) Über der Stadt
+shot(T.schweb, T.unter, (lt, t, d) => { const p = ICH.root.position; camSpline(lt, d, [V(p.x + 9, p.y + 3, p.z + 12), V(p.x + 6, p.y + 2, p.z + 9)], [V(p.x, p.y + 2, p.z)], ease.sine, 58, 54); }, TW);
+shot(T.unter, T.ehrlich, (lt, t, d) => { const p = ICH.root.position; camSpline(lt, d, [V(p.x + 1.5, p.y + 9, p.z - 3), V(p.x + 1, p.y + 7, p.z - 2.2)], [V(p.x - 4, 0, 10)], ease.sine, 62, 58); }, TW);
+shot(T.ehrlich, T.frage, faceCam(ICH, 3.8, 0.4, 0.6, 46, 42, -0.3), TW);
+shot(T.frage, T.cut, faceCam(ICH, 3.4, 0, 0.3, 46, 40, -0.2), TW);
 shot(T.cut, DURATION + 1, DRONE, TW);
 // =====================================================================
 // Rendern
@@ -896,16 +918,14 @@ function renderAt(t) {
   drawClock(BCLK, 5 * 60, false); BELL.rotation.z = 0;
   if (s.dawn) { g.warm.value = 0.32; g.vig.value = 0.4; }
   if (hall) { g.warm.value = 0.02; g.sat.value = 1.08; }
-  if (s.bw) { g.sat.value = lerp(1.0, 0.0, smooth(s.s, s.e, t)); g.vig.value = 0.45; }
   if (s.freeze) { g.sat.value = 0.25; g.vig.value = 0.5; }
-  if (s.giga) { g.sat.value = 0; g.vig.value = 0.65; g.dark.value = 0.04; g.grain.value = 0.03; } else g.grain.value = 0.012;
+  g.grain.value = 0.012;
   TOWN.updateMatrixWorld(true);
   s.f(lt, t, d);
   const fl = (t0, dur, k, col) => { if (t > t0 - 0.02 && t < t0 + dur) { g.flash.value = Math.max(g.flash.value, k * (1 - (t - t0) / dur)); g.flashCol.value.set(col); } };
-  for (const [a, b] of [[T.giga1, T.auf], [T.giga2, T.frage]]) for (let k = 0; k < 3; k++) fl(a + k * (b - a) / 3, 0.12, 0.55, "#ffffff");
-  fl(T.kartons, 0.15, 0.4, "#ffffff"); fl(T.abo, 0.2, 0.5, "#ffffff"); fl(T.warb, 0.2, 0.5, "#ffffff"); fl(T.schrei, 0.2, 0.45, "#ff2040"); fl(T.cut, 0.12, 0.6, "#ffffff");
+  fl(T.bank + 0.7, 0.2, 0.55, "#ffffff"); for (const k of [T.brust, T.ruecken, T.schult, T.bus, T.ab]) fl(k, 0.12, 0.4, "#ffffff"); fl(T.abo, 0.2, 0.5, "#ffffff"); fl(T.warb, 0.2, 0.5, "#ffffff"); fl(T.cut, 0.12, 0.6, "#ffffff");
   camera.near = 0.03; camera.far = 2000; camera.updateProjectionMatrix();
-  bloom.strength = s.giga ? 0.45 : 0.25; bloom.threshold = 0.9;
+  bloom.strength = 0.25; bloom.threshold = 0.9;
   rpass.scene = TOWN; camera.updateMatrixWorld(true);
   composer.render();
 }

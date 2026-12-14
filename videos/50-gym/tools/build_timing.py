@@ -8,11 +8,12 @@ word = lambda k, txt, nth=0: hit(k, txt, nth)["s"]
 st = lambda k: seg[k][0]["s"]; en = lambda k: seg[k][-1]["e"]
 T = {
   "ausser": word(0, "Außer") - 0.05, "baeck": st(1) - 0.1, "nach": word(1, "Mein") - 0.05, "hat": word(1, "Hat") - 0.05,
-  "ich": st(2) - 0.1, "fuenf": word(2, "Fünf") - 0.05, "leer": st(3) - 0.1, "halle": word(3, "Die") - 0.05,
-  "huss": st(4) - 0.05, "hussE": en(4), "bub": st(5) - 0.1, "gew": word(5, "Des", 1) - 0.05, "moment": st(6) - 0.1, "inv": st(7) - 0.1,
-  "drei": st(8) - 0.1, "giga1": en(8) + 0.1, "abo": st(9) - 0.1, "warb": st(10) - 0.1, "auf": st(10) - 0.1, "kartons": word(10, "Kartons") - 0.05, "lauf": st(11) - 0.1, "trainer": word(11, "Der") - 0.05,
-  "schrei": st(12) - 0.1, "chef": st(13) - 0.1, "beitrag": word(13, "Und") - 0.05, "k94": st(14) - 0.1, "ehrlich": st(15) - 0.1, "giga2": en(15) + 0.1,
-  "frage": st(16) - 0.1, "cut": en(16) + 0.4,
+  "rund": st(2) - 0.1, "ich": word(2, "Und") - 0.05, "fuenf": word(2, "Fünf") - 0.05, "halle": st(3) - 0.1, "keine": word(3, "Und") - 0.05,
+  "huss": st(4) - 0.05, "hussE": en(4), "komisch": st(5) - 0.1, "wachs": word(5, "Mit") - 0.05, "sek": word(5, "In", 1) - 0.05,
+  "bank": st(6) - 0.1, "knie": word(6, "Nach", 1) - 0.05, "abo": st(7) - 0.1, "warb": st(8) - 0.1, "mund": word(8, "Mit") - 0.05, "keiner": word(8, "Aber") - 0.05,
+  "hart": st(9) - 0.1, "brust": word(9, "Brust") - 0.05, "ruecken": word(9, "Rücken") - 0.05, "schult": word(9, "Schultern") - 0.05, "bus": word(9, "Ich") - 0.05,
+  "pump": st(10) - 0.1, "letzt": st(11) - 0.1, "ab": word(11, "Und") - 0.05, "schweb": st(12) - 0.1, "unter": word(12, "Unter") - 0.05,
+  "ehrlich": st(13) - 0.1, "frage": st(14) - 0.1, "cut": en(14) + 0.4,
 }
 T["ende"] = T["cut"] + 3.6
 T = {k: round(v, 2) for k, v in T.items()}
