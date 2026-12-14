@@ -35,23 +35,23 @@
     .tap { font-family: "Emoji"; font-size: 120px; margin-top: -40px; margin-left: 300px; }
   </style>
   <div id="root" data-composition-id="info" data-width="1080" data-height="1920">
-    <div id="tag0" class="clip box" data-start="7.48" data-duration="1.36" data-track-index="8" style="top:300px;"><div class="tag">+1.000.000 €</div></div>
-    <div id="tag1" class="clip box" data-start="8.89" data-duration="1.60" data-track-index="8" style="top:300px;"><div class="tag">+2.000.000 €</div></div>
-    <div id="tag2" class="clip box" data-start="12.11" data-duration="1.60" data-track-index="8" style="top:300px;"><div class="tag">⚠️ NICHT IM SKRIPT</div></div>
-    <div id="frage" class="clip box" data-start="26.04" data-duration="2.80" data-track-index="6" style="top:420px;"><div class="ask">Lässt du ihn raus? 🔓<br><small>💬 Schreib's in die Kommentare!</small></div><div class="sub"><span class="bell">🔔</span> FOLGEN</div><div class="handle">@Knobelgedanken</div><div id="tap" class="tap">👆</div></div>
+    <div id="tag0" class="clip box" data-start="6.55" data-duration="1.14" data-track-index="8" style="top:300px;"><div class="tag">+1.000.000 €</div></div>
+    <div id="tag1" class="clip box" data-start="7.74" data-duration="1.60" data-track-index="8" style="top:300px;"><div class="tag">+2.000.000 €</div></div>
+    <div id="tag2" class="clip box" data-start="10.66" data-duration="1.60" data-track-index="8" style="top:300px;"><div class="tag">⚠️ NICHT IM SKRIPT</div></div>
+    <div id="frage" class="clip box" data-start="23.14" data-duration="2.80" data-track-index="6" style="top:420px;"><div class="ask">Lässt du ihn raus? 🔓<br><small>💬 Schreib's in die Kommentare!</small></div><div class="sub"><span class="bell">🔔</span> FOLGEN</div><div class="handle">@Knobelgedanken</div><div id="tap" class="tap">👆</div></div>
   </div>
   <script>
     const tl = gsap.timeline({ paused: true });
-    tl.fromTo("#tag0", { opacity: 0, scale: 0.6, y: 30 }, { opacity: 1, scale: 1, y: 0, duration: 0.28, ease: "back.out(2.6)" }, 7.48);
-    tl.to("#tag0", { opacity: 0, scale: 0.9, duration: 0.12 }, 8.71);
-    tl.fromTo("#tag1", { opacity: 0, scale: 0.6, y: 30 }, { opacity: 1, scale: 1, y: 0, duration: 0.28, ease: "back.out(2.6)" }, 8.89);
-    tl.to("#tag1", { opacity: 0, scale: 0.9, duration: 0.12 }, 10.36);
-    tl.fromTo("#tag2", { opacity: 0, scale: 0.6, y: 30 }, { opacity: 1, scale: 1, y: 0, duration: 0.28, ease: "back.out(2.6)" }, 12.11);
-    tl.to("#tag2", { opacity: 0, scale: 0.9, duration: 0.12 }, 13.58);
-    tl.fromTo("#frage", { opacity: 0, scale: 0.6, y: 30 }, { opacity: 1, scale: 1, y: 0, duration: 0.28, ease: "back.out(2.6)" }, 26.04);
-    tl.to("#frage", { opacity: 0, scale: 0.9, duration: 0.12 }, 28.71);
-    tl.fromTo("#tap", { opacity: 0, y: 80 }, { opacity: 1, y: 0, duration: 0.3 }, 27.04); tl.to("#tap", { scale: 0.8, duration: 0.1, yoyo: true, repeat: 1 }, 27.44);
-    tl.to("#frage .sub", { backgroundColor: "#3a3a44", duration: 0.1 }, 27.49);
+    tl.fromTo("#tag0", { opacity: 0, scale: 0.6, y: 30 }, { opacity: 1, scale: 1, y: 0, duration: 0.28, ease: "back.out(2.6)" }, 6.55);
+    tl.to("#tag0", { opacity: 0, scale: 0.9, duration: 0.12 }, 7.56);
+    tl.fromTo("#tag1", { opacity: 0, scale: 0.6, y: 30 }, { opacity: 1, scale: 1, y: 0, duration: 0.28, ease: "back.out(2.6)" }, 7.74);
+    tl.to("#tag1", { opacity: 0, scale: 0.9, duration: 0.12 }, 9.21);
+    tl.fromTo("#tag2", { opacity: 0, scale: 0.6, y: 30 }, { opacity: 1, scale: 1, y: 0, duration: 0.28, ease: "back.out(2.6)" }, 10.66);
+    tl.to("#tag2", { opacity: 0, scale: 0.9, duration: 0.12 }, 12.13);
+    tl.fromTo("#frage", { opacity: 0, scale: 0.6, y: 30 }, { opacity: 1, scale: 1, y: 0, duration: 0.28, ease: "back.out(2.6)" }, 23.14);
+    tl.to("#frage", { opacity: 0, scale: 0.9, duration: 0.12 }, 25.81);
+    tl.fromTo("#tap", { opacity: 0, y: 80 }, { opacity: 1, y: 0, duration: 0.3 }, 24.14); tl.to("#tap", { scale: 0.8, duration: 0.1, yoyo: true, repeat: 1 }, 24.54);
+    tl.to("#frage .sub", { backgroundColor: "#3a3a44", duration: 0.1 }, 24.59);
     window.__timelines["info"] = tl;
   </script>
 </template>
