@@ -1,0 +1,149 @@
+<template>
+  <style>
+    @font-face { font-family: "Lilita One"; src: url("assets/fonts/LilitaOne.ttf") format("truetype"); }
+    @font-face { font-family: "Emoji"; src: url("assets/fonts/NotoColorEmoji.ttf"); }
+    #root { position: absolute; inset: 0; pointer-events: none; font-family: "Lilita One", "Emoji", sans-serif; color: #fff; }
+    .box { position: absolute; left: 90px; width: 900px; display: flex; flex-direction: column; align-items: center; text-align: center; }
+    .hud { position: absolute; left: 0; right: 0; margin: 0 auto; width: fit-content; top: 175px; padding: 12px 34px 14px; border-radius: 30px; background: rgba(8,10,24,.82); border: 5px solid #39ff88; box-shadow: 0 0 24px rgba(57,255,136,.55); font-size: 54px; -webkit-text-stroke: 6px #000; paint-order: stroke fill; white-space: nowrap; }
+    .bar { position: absolute; left: 70px; width: 940px; top: 150px; }
+    .track { height: 46px; border-radius: 24px; background: rgba(8,10,24,.82); border: 5px solid #39ff88; box-shadow: 0 0 24px rgba(57,255,136,.5); overflow: hidden; }
+    .fill { height: 100%; width: 0.6%; background: linear-gradient(#7dffb0, #18c060); }
+    .amt { position: absolute; left: 0; right: 0; top: 210px; text-align: center; font-size: 58px; -webkit-text-stroke: 7px #000; paint-order: stroke fill; white-space: nowrap; }
+    .amt .v { display: inline-block; }
+    .amt .p { color: #39ff88; font-size: 46px; }
+    .amt.red .v, .amt.red .p { color: #ff3b4a; }
+    .clock { position: absolute; right: 70px; top: 82px; font-size: 48px; -webkit-text-stroke: 6px #000; paint-order: stroke fill; }
+    .tag { font-size: 96px; color: #39ff88; -webkit-text-stroke: 9px #000; paint-order: stroke fill; text-shadow: 0 0 30px rgba(57,255,136,.9); }
+    .meme { font-size: 70px; line-height: 1.1; -webkit-text-stroke: 9px #000; paint-order: stroke fill; text-shadow: 0 6px 0 rgba(0,0,0,.4); }
+    .hud .ic { font-family: "Emoji"; font-size: 52px; }
+    .hud .cnt { display: inline-block; color: #39ff88; }
+    .hud .cnt span { position: absolute; right: 0; top: 0; line-height: 70px; }
+    .hud .of { font-size: 44px; color: #fff; -webkit-text-stroke: 6px #000; paint-order: stroke fill; }
+    .plus { position: absolute; left: 330px; top: 270px; font-size: 96px; color: #39ff88; -webkit-text-stroke: 9px #000; paint-order: stroke fill; text-shadow: 0 0 30px rgba(57,255,136,.9); }
+    .stamp { position: absolute; inset: 0; display: flex; align-items: flex-start; justify-content: center; }
+    .stamp span { margin-top: 330px; font-size: 140px; color: #ff2d3f; padding: 6px 40px; border: 14px solid #ff2d3f; border-radius: 26px; background: rgba(255,255,255,.88); -webkit-text-stroke: 4px #7a0010; paint-order: stroke fill; box-shadow: 0 10px 0 rgba(0,0,0,.35); }
+    .stamp span.g { color: #18b04a; border-color: #18b04a; -webkit-text-stroke: 4px #0a4a1e; font-size: 150px; }
+    .stamp span.f { font-size: 92px; color: #fff3d6; border-color: #fff3d6; background: rgba(40,30,20,.72); -webkit-text-stroke: 3px #3a2a10; }
+    .rule { font-size: 70px; padding: 12px 36px; border-radius: 26px; background: #e2232b; -webkit-text-stroke: 6px #000; paint-order: stroke fill; box-shadow: 0 0 34px rgba(255,40,60,.75); }
+    .ask { font-size: 62px; line-height: 1.15; padding: 18px 30px; border-radius: 26px; background: rgba(8,6,24,.8); -webkit-text-stroke: 6px #000; paint-order: stroke fill; margin-bottom: 26px; }
+    .ask small { font-size: 50px; color: #ffe11a; }
+    .sub { display: flex; align-items: center; gap: 18px; font-size: 92px; padding: 18px 56px; border-radius: 30px; background: #e0182a; box-shadow: 0 0 50px rgba(255,40,60,.85); }
+    .bell { font-family: "Emoji"; display: inline-block; }
+    .like { display: flex; align-items: center; gap: 14px; margin-top: 22px; font-size: 80px; padding: 14px 48px; border-radius: 30px; background: #ffffff; color: #e0182a; -webkit-text-stroke: 0; box-shadow: 0 0 40px rgba(255,80,120,.8); }
+    .heart { font-family: "Emoji"; display: inline-block; }
+    .handle { margin-top: 14px; font-size: 54px; -webkit-text-stroke: 7px #000; paint-order: stroke fill; }
+    .tap { font-family: "Emoji"; font-size: 120px; margin-top: -40px; margin-left: 300px; }
+  </style>
+  <div id="root" data-composition-id="info" data-width="1080" data-height="1920">
+    <div id="bar" class="clip bar" data-start="0" data-duration="61.17" data-track-index="1"><div class="track"><div id="fill" class="fill"></div></div></div>
+    <div id="am0" class="clip amt" data-start="0.00" data-duration="8.22" data-track-index="2"><span class="v">0 €</span> <span class="p">0,00 %</span></div>
+    <div id="am1" class="clip amt" data-start="8.22" data-duration="5.19" data-track-index="2"><span class="v">50.000.000 €</span> <span class="p">0,01 %</span></div>
+    <div id="am2" class="clip amt" data-start="13.41" data-duration="1.31" data-track-index="2"><span class="v">250.000.000 €</span> <span class="p">0,03 %</span></div>
+    <div id="am3" class="clip amt" data-start="14.72" data-duration="3.31" data-track-index="2"><span class="v">10.250.000.000 €</span> <span class="p">1,02 %</span></div>
+    <div id="am4" class="clip amt" data-start="18.03" data-duration="1.83" data-track-index="2"><span class="v">15.250.000.000 €</span> <span class="p">1,52 %</span></div>
+    <div id="am5" class="clip amt" data-start="19.86" data-duration="8.60" data-track-index="2"><span class="v">15.300.000.000 €</span> <span class="p">1,53 %</span></div>
+    <div id="am6" class="clip amt" data-start="28.46" data-duration="1.60" data-track-index="2"><span class="v">26.300.000.000 €</span> <span class="p">2,63 %</span></div>
+    <div id="am7" class="clip amt" data-start="30.06" data-duration="0.63" data-track-index="2"><span class="v">36.300.000.000 €</span> <span class="p">3,63 %</span></div>
+    <div id="am8" class="clip amt" data-start="30.69" data-duration="0.47" data-track-index="2"><span class="v">43.000.000.000 €</span> <span class="p">4,30 %</span></div>
+    <div id="am9" class="clip amt" data-start="31.16" data-duration="1.08" data-track-index="2"><span class="v">49.000.000.000 €</span> <span class="p">4,90 %</span></div>
+    <div id="am10" class="clip amt" data-start="32.24" data-duration="0.52" data-track-index="2"><span class="v">58.500.000.000 €</span> <span class="p">5,85 %</span></div>
+    <div id="am11" class="clip amt" data-start="32.76" data-duration="2.89" data-track-index="2"><span class="v">66.000.000.000 €</span> <span class="p">6,60 %</span></div>
+    <div id="am12" class="clip amt" data-start="35.65" data-duration="5.76" data-track-index="2"><span class="v">366.000.000.000 €</span> <span class="p">36,6 %</span></div>
+    <div id="am13" class="clip amt" data-start="41.41" data-duration="4.83" data-track-index="2"><span class="v">369.000.000.000 €</span> <span class="p">36,9 %</span></div>
+    <div id="am14" class="clip amt" data-start="46.24" data-duration="2.70" data-track-index="2"><span class="v">1.000.000.000.000 €</span> <span class="p">100,0 %</span></div>
+    <div id="amX" class="clip amt red" data-start="48.94" data-duration="12.23" data-track-index="2"><span class="v">−3.769.000.000.000 €</span> <span class="p">SCHULDEN</span></div>
+    <div id="ck0" class="clip clock" data-start="0.00" data-duration="8.22" data-track-index="7">🕗 08:00</div>
+    <div id="ck1" class="clip clock" data-start="8.22" data-duration="3.24" data-track-index="7">🕗 09:15</div>
+    <div id="ck2" class="clip clock" data-start="11.46" data-duration="2.54" data-track-index="7">🕗 10:40</div>
+    <div id="ck3" class="clip clock" data-start="14.00" data-duration="2.56" data-track-index="7">🕗 12:30</div>
+    <div id="ck4" class="clip clock" data-start="16.56" data-duration="9.97" data-track-index="7">🕗 14:10</div>
+    <div id="ck5" class="clip clock" data-start="26.53" data-duration="5.41" data-track-index="7">🕗 16:45</div>
+    <div id="ck6" class="clip clock" data-start="31.94" data-duration="1.76" data-track-index="7">🕗 19:20</div>
+    <div id="ck7" class="clip clock" data-start="33.70" data-duration="3.51" data-track-index="7">🕗 21:05</div>
+    <div id="ck8" class="clip clock" data-start="37.21" data-duration="8.63" data-track-index="7">🕗 23:30</div>
+    <div id="ck9" class="clip clock" data-start="45.84" data-duration="6.51" data-track-index="7">🕗 23:58</div>
+    <div id="ck10" class="clip clock" data-start="52.35" data-duration="8.82" data-track-index="7">🕗 00:00</div>
+    <div id="tag0" class="clip box" data-start="8.22" data-duration="1.30" data-track-index="8" style="top:360px;"><div class="tag">+50 Mio €</div></div>
+    <div id="tag1" class="clip box" data-start="13.41" data-duration="1.30" data-track-index="8" style="top:360px;"><div class="tag">+200 Mio €</div></div>
+    <div id="tag2" class="clip box" data-start="14.72" data-duration="1.30" data-track-index="8" style="top:360px;"><div class="tag">+10 Mrd €</div></div>
+    <div id="tag3" class="clip box" data-start="18.03" data-duration="1.30" data-track-index="8" style="top:360px;"><div class="tag">+5 Mrd €</div></div>
+    <div id="tag4" class="clip box" data-start="19.86" data-duration="1.30" data-track-index="8" style="top:360px;"><div class="tag">+50 Mio €</div></div>
+    <div id="tag5" class="clip box" data-start="28.46" data-duration="1.30" data-track-index="8" style="top:360px;"><div class="tag">+11 Mrd €</div></div>
+    <div id="tag6" class="clip box" data-start="30.06" data-duration="1.30" data-track-index="8" style="top:360px;"><div class="tag">+10 Mrd €</div></div>
+    <div id="tag7" class="clip box" data-start="30.69" data-duration="1.30" data-track-index="8" style="top:360px;"><div class="tag">+6,7 Mrd €</div></div>
+    <div id="tag8" class="clip box" data-start="31.16" data-duration="1.30" data-track-index="8" style="top:360px;"><div class="tag">+6 Mrd €</div></div>
+    <div id="tag9" class="clip box" data-start="32.24" data-duration="1.30" data-track-index="8" style="top:360px;"><div class="tag">+9,5 Mrd €</div></div>
+    <div id="tag10" class="clip box" data-start="32.76" data-duration="1.30" data-track-index="8" style="top:360px;"><div class="tag">+7,5 Mrd €</div></div>
+    <div id="tag11" class="clip box" data-start="35.65" data-duration="1.30" data-track-index="8" style="top:360px;"><div class="tag">+300 Mrd €</div></div>
+    <div id="tag12" class="clip box" data-start="41.41" data-duration="1.30" data-track-index="8" style="top:360px;"><div class="tag">+3 Mrd €</div></div>
+    <div id="tag13" class="clip box" data-start="46.24" data-duration="1.30" data-track-index="8" style="top:360px;"><div class="tag">+631 Mrd €</div></div>
+    <div id="abo" class="clip box" data-start="22.36" data-duration="2.90" data-track-index="5" style="top:330px;"><div class="sub"><span class="bell">🔔</span> ABONNIEREN</div><div class="like"><span class="heart">❤️</span> LIKE</div></div>
+    <div id="frage" class="clip box" data-start="57.87" data-duration="3.30" data-track-index="6" style="top:420px;"><div class="ask">Was hättest DU als Erstes gekauft? 🤔<br><small>💬 Schreib's in die Kommentare!</small></div><div class="sub"><span class="bell">🔔</span> FOLGEN</div><div class="handle">@Knobelgedanken</div><div id="tap" class="tap">👆</div></div>
+  </div>
+  <script>
+    const tl = gsap.timeline({ paused: true });
+    tl.set("#fill", { width: "0.6%" }, 0);
+    tl.fromTo("#am1 .v", { scale: 1.5, color: "#39ff88" }, { scale: 1, color: "#ffffff", duration: 0.4, ease: "back.out(3)" }, 8.22); tl.to("#fill", { width: "0.60%", duration: 0.9, ease: "power2.out" }, 8.22);
+    tl.fromTo("#am2 .v", { scale: 1.5, color: "#39ff88" }, { scale: 1, color: "#ffffff", duration: 0.4, ease: "back.out(3)" }, 13.41); tl.to("#fill", { width: "0.60%", duration: 0.9, ease: "power2.out" }, 13.41);
+    tl.fromTo("#am3 .v", { scale: 1.5, color: "#39ff88" }, { scale: 1, color: "#ffffff", duration: 0.4, ease: "back.out(3)" }, 14.72); tl.to("#fill", { width: "1.02%", duration: 0.9, ease: "power2.out" }, 14.72);
+    tl.fromTo("#am4 .v", { scale: 1.5, color: "#39ff88" }, { scale: 1, color: "#ffffff", duration: 0.4, ease: "back.out(3)" }, 18.03); tl.to("#fill", { width: "1.52%", duration: 0.9, ease: "power2.out" }, 18.03);
+    tl.fromTo("#am5 .v", { scale: 1.5, color: "#39ff88" }, { scale: 1, color: "#ffffff", duration: 0.4, ease: "back.out(3)" }, 19.86); tl.to("#fill", { width: "1.53%", duration: 0.9, ease: "power2.out" }, 19.86);
+    tl.fromTo("#am6 .v", { scale: 1.5, color: "#39ff88" }, { scale: 1, color: "#ffffff", duration: 0.4, ease: "back.out(3)" }, 28.46); tl.to("#fill", { width: "2.63%", duration: 0.9, ease: "power2.out" }, 28.46);
+    tl.fromTo("#am7 .v", { scale: 1.5, color: "#39ff88" }, { scale: 1, color: "#ffffff", duration: 0.4, ease: "back.out(3)" }, 30.06); tl.to("#fill", { width: "3.63%", duration: 0.9, ease: "power2.out" }, 30.06);
+    tl.fromTo("#am8 .v", { scale: 1.5, color: "#39ff88" }, { scale: 1, color: "#ffffff", duration: 0.4, ease: "back.out(3)" }, 30.69); tl.to("#fill", { width: "4.30%", duration: 0.9, ease: "power2.out" }, 30.69);
+    tl.fromTo("#am9 .v", { scale: 1.5, color: "#39ff88" }, { scale: 1, color: "#ffffff", duration: 0.4, ease: "back.out(3)" }, 31.16); tl.to("#fill", { width: "4.90%", duration: 0.9, ease: "power2.out" }, 31.16);
+    tl.fromTo("#am10 .v", { scale: 1.5, color: "#39ff88" }, { scale: 1, color: "#ffffff", duration: 0.4, ease: "back.out(3)" }, 32.24); tl.to("#fill", { width: "5.85%", duration: 0.9, ease: "power2.out" }, 32.24);
+    tl.fromTo("#am11 .v", { scale: 1.5, color: "#39ff88" }, { scale: 1, color: "#ffffff", duration: 0.4, ease: "back.out(3)" }, 32.76); tl.to("#fill", { width: "6.60%", duration: 0.9, ease: "power2.out" }, 32.76);
+    tl.fromTo("#am12 .v", { scale: 1.5, color: "#39ff88" }, { scale: 1, color: "#ffffff", duration: 0.4, ease: "back.out(3)" }, 35.65); tl.to("#fill", { width: "36.60%", duration: 0.9, ease: "power2.out" }, 35.65);
+    tl.fromTo("#am13 .v", { scale: 1.5, color: "#39ff88" }, { scale: 1, color: "#ffffff", duration: 0.4, ease: "back.out(3)" }, 41.41); tl.to("#fill", { width: "36.90%", duration: 0.9, ease: "power2.out" }, 41.41);
+    tl.fromTo("#am14 .v", { scale: 1.5, color: "#39ff88" }, { scale: 1, color: "#ffffff", duration: 0.4, ease: "back.out(3)" }, 46.24); tl.to("#fill", { width: "100.00%", duration: 1.6, ease: "power2.out" }, 46.24);
+    tl.to("#fill", { backgroundColor: "#ff2d3f", boxShadow: "0 0 30px #ff2d3f", duration: 0.2 }, 48.94); tl.to("#bar .track", { borderColor: "#ff2d3f", duration: 0.2 }, 48.94); tl.fromTo("#amX", { scale: 1.6 }, { scale: 1, duration: 0.4, ease: "back.out(3)" }, 48.94); tl.to("#bar", { x: 10, duration: 0.05, yoyo: true, repeat: 9 }, 48.94);
+    tl.fromTo("#ck1", { scale: 1.5 }, { scale: 1, duration: 0.3, ease: "back.out(3)" }, 8.22);
+    tl.fromTo("#ck2", { scale: 1.5 }, { scale: 1, duration: 0.3, ease: "back.out(3)" }, 11.46);
+    tl.fromTo("#ck3", { scale: 1.5 }, { scale: 1, duration: 0.3, ease: "back.out(3)" }, 14.00);
+    tl.fromTo("#ck4", { scale: 1.5 }, { scale: 1, duration: 0.3, ease: "back.out(3)" }, 16.56);
+    tl.fromTo("#ck5", { scale: 1.5 }, { scale: 1, duration: 0.3, ease: "back.out(3)" }, 26.53);
+    tl.fromTo("#ck6", { scale: 1.5 }, { scale: 1, duration: 0.3, ease: "back.out(3)" }, 31.94);
+    tl.fromTo("#ck7", { scale: 1.5 }, { scale: 1, duration: 0.3, ease: "back.out(3)" }, 33.70);
+    tl.fromTo("#ck8", { scale: 1.5 }, { scale: 1, duration: 0.3, ease: "back.out(3)" }, 37.21);
+    tl.fromTo("#ck9", { scale: 1.5 }, { scale: 1, duration: 0.3, ease: "back.out(3)" }, 45.84);
+    tl.fromTo("#ck10", { scale: 1.5 }, { scale: 1, duration: 0.3, ease: "back.out(3)" }, 52.35);
+    tl.fromTo("#tag0", { opacity: 0, scale: 0.6, y: 30 }, { opacity: 1, scale: 1, y: 0, duration: 0.28, ease: "back.out(2.6)" }, 8.22);
+    tl.to("#tag0", { opacity: 0, scale: 0.9, duration: 0.12 }, 9.39);
+    tl.fromTo("#tag1", { opacity: 0, scale: 0.6, y: 30 }, { opacity: 1, scale: 1, y: 0, duration: 0.28, ease: "back.out(2.6)" }, 13.41);
+    tl.to("#tag1", { opacity: 0, scale: 0.9, duration: 0.12 }, 14.58);
+    tl.fromTo("#tag2", { opacity: 0, scale: 0.6, y: 30 }, { opacity: 1, scale: 1, y: 0, duration: 0.28, ease: "back.out(2.6)" }, 14.72);
+    tl.to("#tag2", { opacity: 0, scale: 0.9, duration: 0.12 }, 15.89);
+    tl.fromTo("#tag3", { opacity: 0, scale: 0.6, y: 30 }, { opacity: 1, scale: 1, y: 0, duration: 0.28, ease: "back.out(2.6)" }, 18.03);
+    tl.to("#tag3", { opacity: 0, scale: 0.9, duration: 0.12 }, 19.20);
+    tl.fromTo("#tag4", { opacity: 0, scale: 0.6, y: 30 }, { opacity: 1, scale: 1, y: 0, duration: 0.28, ease: "back.out(2.6)" }, 19.86);
+    tl.to("#tag4", { opacity: 0, scale: 0.9, duration: 0.12 }, 21.03);
+    tl.fromTo("#tag5", { opacity: 0, scale: 0.6, y: 30 }, { opacity: 1, scale: 1, y: 0, duration: 0.28, ease: "back.out(2.6)" }, 28.46);
+    tl.to("#tag5", { opacity: 0, scale: 0.9, duration: 0.12 }, 29.63);
+    tl.fromTo("#tag6", { opacity: 0, scale: 0.6, y: 30 }, { opacity: 1, scale: 1, y: 0, duration: 0.28, ease: "back.out(2.6)" }, 30.06);
+    tl.to("#tag6", { opacity: 0, scale: 0.9, duration: 0.12 }, 31.23);
+    tl.fromTo("#tag7", { opacity: 0, scale: 0.6, y: 30 }, { opacity: 1, scale: 1, y: 0, duration: 0.28, ease: "back.out(2.6)" }, 30.69);
+    tl.to("#tag7", { opacity: 0, scale: 0.9, duration: 0.12 }, 31.86);
+    tl.fromTo("#tag8", { opacity: 0, scale: 0.6, y: 30 }, { opacity: 1, scale: 1, y: 0, duration: 0.28, ease: "back.out(2.6)" }, 31.16);
+    tl.to("#tag8", { opacity: 0, scale: 0.9, duration: 0.12 }, 32.33);
+    tl.fromTo("#tag9", { opacity: 0, scale: 0.6, y: 30 }, { opacity: 1, scale: 1, y: 0, duration: 0.28, ease: "back.out(2.6)" }, 32.24);
+    tl.to("#tag9", { opacity: 0, scale: 0.9, duration: 0.12 }, 33.41);
+    tl.fromTo("#tag10", { opacity: 0, scale: 0.6, y: 30 }, { opacity: 1, scale: 1, y: 0, duration: 0.28, ease: "back.out(2.6)" }, 32.76);
+    tl.to("#tag10", { opacity: 0, scale: 0.9, duration: 0.12 }, 33.93);
+    tl.fromTo("#tag11", { opacity: 0, scale: 0.6, y: 30 }, { opacity: 1, scale: 1, y: 0, duration: 0.28, ease: "back.out(2.6)" }, 35.65);
+    tl.to("#tag11", { opacity: 0, scale: 0.9, duration: 0.12 }, 36.82);
+    tl.fromTo("#tag12", { opacity: 0, scale: 0.6, y: 30 }, { opacity: 1, scale: 1, y: 0, duration: 0.28, ease: "back.out(2.6)" }, 41.41);
+    tl.to("#tag12", { opacity: 0, scale: 0.9, duration: 0.12 }, 42.58);
+    tl.fromTo("#tag13", { opacity: 0, scale: 0.6, y: 30 }, { opacity: 1, scale: 1, y: 0, duration: 0.28, ease: "back.out(2.6)" }, 46.24);
+    tl.to("#tag13", { opacity: 0, scale: 0.9, duration: 0.12 }, 47.41);
+    tl.fromTo("#abo", { opacity: 0, scale: 0.6, y: 30 }, { opacity: 1, scale: 1, y: 0, duration: 0.28, ease: "back.out(2.6)" }, 22.36);
+    tl.to("#abo", { opacity: 0, scale: 0.9, duration: 0.12 }, 25.13);
+    tl.to("#abo .bell", { rotation: 20, duration: 0.08, yoyo: true, repeat: 7 }, 22.86);
+    tl.fromTo("#abo .like", { scale: 0.4, opacity: 0 }, { scale: 1, opacity: 1, duration: 0.3, ease: "back.out(3)" }, 23.56); tl.to("#abo .heart", { scale: 1.35, duration: 0.15, yoyo: true, repeat: 3 }, 23.96);
+    tl.fromTo("#frage", { opacity: 0, scale: 0.6, y: 30 }, { opacity: 1, scale: 1, y: 0, duration: 0.28, ease: "back.out(2.6)" }, 57.87);
+    tl.to("#frage", { opacity: 0, scale: 0.9, duration: 0.12 }, 61.04);
+    tl.fromTo("#tap", { opacity: 0, y: 80 }, { opacity: 1, y: 0, duration: 0.3 }, 59.07); tl.to("#tap", { scale: 0.8, duration: 0.1, yoyo: true, repeat: 1 }, 59.47);
+    tl.to("#frage .sub", { backgroundColor: "#3a3a44", duration: 0.1 }, 59.52);
+    window.__timelines["info"] = tl;
+  </script>
+</template>
