@@ -110,7 +110,7 @@ function passers(x, t, cam) { const tt = ft(t); PASS.forEach((ch, i) => { const 
 const PRESS = () => [T.m1 - .2, T.drueck2 + .25];
 const pressK = t => Math.max(0, ...PRESS().map(k => Math.sin(clamp((t - k + .35) / .5) * Math.PI)));
 function pressHero(t, k, o = {}) { const p = hero(t, Object.assign({ x: 480, look: .8, lookY: .5 }, o)); const tgt = w2l(p, BTNTOP()); p.hands = { r: [lerp(96, tgt[0], k), lerp(222, tgt[1], k)] }; p.showH = { r: k > .3 }; return p }
-const W2 = makeWalk({ pts: [[540, FY], [860, FY]], t0: T.kein, t1: T.kein + 1.2, steps: 3, s: HS });
+const W2 = makeWalk({ pts: [[540, FY + 40], [740, FY + 40]], t0: T.kein, t1: T.waende, steps: 2, s: HS });
 
 // 0) Hook: Straße, Sockel mit rotem Knopf, er entdeckt ihn
 shot(0, (u) => push(u, [600, 820, .9], [620, 760, 1.25]), (x, t, u, cam) => { city(x, t, cam); passers(x, t, cam); pedestal(x, false); actor(x, 'h', HERO, hero(t, { x: 480, look: .9, lookY: .4, wide: 1, open: .4, brow: .8 }), cam); rain(x, t) });
@@ -131,7 +131,7 @@ shot(T.imp1, (u, t) => { const h = headW(hero(t, { x: 480 })); const sh = IMP().
 // 7) Draußen: alles weiß, das kaputte Video hinter ihm
 shot(T.draussen, (u, t) => push(u, [540, 760, 1.5], [540, 700, .8]), (x, t, u, cam) => { voidBg(x, cam); brokenFrame(x, 540, 640, 1.05, 1); const p = hero(t, { x: 540, y: standY(FY + 40, HS), look: t > T.nichts ? Math.sin((t - T.nichts) * 2.4) * .9 : 0, lookY: -.2, brow: 1, sad: .6, wide: 1, open: t > T.nichts ? .5 : .1, mouth: -.3 }); actor(x, 'h', HERO, p, cam) });
 // 8) Kein Boden, keine Wände, kein Ausgang: Wand ertasten, Rahmen verschwindet
-shot(T.kein, (u) => push(u, [700, 720, .85], [700, 700, .95]), (x, t, u, cam) => { voidBg(x, cam); brokenFrame(x, 320, 640, .9, 1 - easeIO(seg(t, T.ausgang, T.ausgang + .7))); const q = W2.at(t); const wall = t > T.waende; const p = hero(t, { x: q.c[0], y: standY(q.c[1] + 40, q.s), look: t > T.ausgang ? -.9 : .6, brow: 1.1, sad: .9, open: .3 }); walkPose(p, q); if (wall && !q.moving) { p.hands = { l: [PALMS.r[0] - 60, -40], r: [PALMS.r[0], -90] }; p.showH = {} } actor(x, 'h', HERO, p, cam); if (wall && !q.moving) palms(x, p) });
+shot(T.kein, (u) => push(u, [700, 720, .85], [700, 700, .95]), (x, t, u, cam) => { voidBg(x, cam); brokenFrame(x, 320, 640, .9, 1 - easeIO(seg(t, T.ausgang, T.ausgang + .7))); const q = W2.at(t); const wall = t > T.waende; const p = hero(t, { x: q.c[0], y: standY(q.c[1], q.s), look: t > T.ausgang ? -.9 : .6, brow: 1.1, sad: .9, open: .3 }); walkPose(p, q); if (wall && !q.moving) { p.hands = { l: [PALMS.r[0] - 60, -40], r: [PALMS.r[0], -90] }; p.showH = {} } actor(x, 'h', HERO, p, cam); if (wall && !q.moving) palms(x, p) });
 // 9) Gefangen: winzig im Weiß
 shot(T.gefangen, (u) => push(u, [540, 800, .7], [540, 820, .3]), (x, t, u, cam) => { voidBg(x, cam); actor(x, 'h', HERO, hero(t, { x: 540, y: standY(FY + 40, HS), look: Math.sin(t * 1.5) * .6, brow: 1, sad: 1.2, mouth: -.6 }), cam) });
 // 10) „Lässt du ihn raus?“ – Hände an deinem Bildschirm
