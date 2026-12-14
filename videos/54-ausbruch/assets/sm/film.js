@@ -71,14 +71,11 @@ function street(x, t, k = 0, cam) { const b = layer('bg', cam, .55); duskSky(b, 
 const S = [];  // [t0, cam(u,t), draw(x,t,u,cam)]
 const shot = (t0, cam, draw) => S.push({ t0, cam, draw });
 // ===== Video 54 =====
-const FREEZE = () => T.drueck + .15;
-const ft = t => Math.min(t, FREEZE());                       // Weltzeit: steht nach dem Knopfdruck still
+const FREEZE = () => T.dritt + .1;   // die Welt bleibt stehen, sobald er aus der Geschichte aussteigt
+const ft = t => Math.min(t, FREEZE());
 function rain(x, tt, a = 1) { const r = rng(9); x.strokeStyle = `rgba(200,215,255,${.55 * a})`; x.lineWidth = 4; x.lineCap = 'round'; for (let i = 0; i < 140; i++) { const rx = -500 + r() * 2100, sp = 1300 + r() * 500, ry = ((r() * 2800 + tt * sp) % 2800) - 900; x.beginPath(); x.moveTo(rx, ry); x.lineTo(rx - 8, ry + 46); x.stroke() } }
 function birds(x, tt) { x.strokeStyle = '#1C1530'; x.lineWidth = 7; x.lineCap = 'round'; for (let i = 0; i < 5; i++) { const bx = ((tt * 160 + i * 260) % 1700) - 300, by = 260 + i * 55 + Math.sin(i * 3) * 40, f = Math.sin(tt * 12 + i) * 18; x.beginPath(); x.moveTo(bx - 30, by - f); x.quadraticCurveTo(bx - 12, by - 14, bx, by); x.quadraticCurveTo(bx + 12, by - 14, bx + 30, by - f); x.stroke() } }
 function traffic(x, tt) { const cols = ['#E4493F', '#2DB2AE', '#F6B73C']; for (let i = 0; i < 3; i++) car(x, ((tt * 420 + i * 760) % 2300) - 600, FY - 40, .55, cols[i], 1) }
-function eisStand(x, cx) { x.fillStyle = '#7A4234'; x.fillRect(cx - 150, FY - 330, 300, 190); x.fillStyle = '#F4F0FA'; x.fillRect(cx - 120, FY - 560, 18, 240); x.fillRect(cx + 102, FY - 560, 18, 240);
-  for (let i = 0; i < 6; i++) { x.fillStyle = i % 2 ? '#F4F0FA' : '#FF8FB0'; x.fillRect(cx - 170 + i * 57, FY - 620, 57, 80) } sign(x, cx, FY - 260, 180, 70, 'EIS', '#F4F0FA', '#E4493F', 50) }
-function cone(x, hx, hy, s = 1) { x.fillStyle = '#E0A050'; x.beginPath(); x.moveTo(hx - 24 * s, hy - 10 * s); x.lineTo(hx + 24 * s, hy - 10 * s); x.lineTo(hx, hy + 60 * s); x.closePath(); x.fill(); x.fillStyle = '#FF8FB0'; x.beginPath(); x.arc(hx, hy - 24 * s, 30 * s, 0, 7); x.fill() }
 function button(x, hx, hy, down) { x.fillStyle = '#2A2238'; x.beginPath(); x.roundRect(hx - 46, hy - 40, 92, 60, 14); x.fill(); x.fillStyle = down ? '#A0202A' : '#FF3B4A'; x.beginPath(); x.ellipse(hx, hy - (down ? 38 : 50), 34, 18, 0, 0, 7); x.fill(); if (!down) x.fillRect(hx - 34, hy - 50, 68, 12) }
 function city(x, t, cam) { street(x, ft(t), 0, cam); traffic(x, ft(t)); birds(x, ft(t)) }
 // Leeres Weiß: kein Boden, keine Wand
@@ -101,27 +98,38 @@ const hits = t => IMP().filter(k => t >= k).length;
 const PALMS = { l: [-165, -70], r: [165, -70] };
 function palms(x, p) { for (const k of ['l', 'r']) { const h = h2w(p, k); openHand(x, h[0], h[1] - 20 * p.s, 0, HERO, 1.15 * p.s) } }
 function holdBtn(x, p, down) { const h = h2w(p, 'r'); button(x, h[0] + 10, h[1] - 10, down); gripHand(x, h[0], h[1], -1.2, HERO, .85) }
-const W1 = makeWalk({ pts: [[200, FY], [640, FY]], t0: T.lauf, t1: T.stopp - .1, steps: Math.max(3, Math.round((T.stopp - T.lauf) * 2.2)), s: HS });
+const PX = 700;                                           // Sockel mit dem Knopf
+function pedestal(x, down) { x.fillStyle = '#C9C3D8'; x.fillRect(PX - 70, FY - 430, 140, 430); x.fillStyle = '#E8E4F4'; x.fillRect(PX - 95, FY - 450, 190, 30); x.fillRect(PX - 95, FY - 20, 190, 30); button(x, PX, FY - 450, down) }
+const BTNTOP = () => [PX, FY - 500];
+// Passanten im Hintergrund – bei jedem Drücken verschwindet einer
+const PASS = [GUEST_A, WOMAN, GUEST_B, FRIEND, GUEST_A];
+const VAN = () => [T.weg1, T.m1, T.m2];
+function passers(x, t, cam) { const tt = ft(t); PASS.forEach((ch, i) => { const v = VAN()[i]; let a = 1; if (v !== undefined && t > v) { a = 1 - seg(t, v, v + .5); if (a <= 0) return } const dir = i % 2 ? -1 : 1, px = ((((tt * 110 * dir + i * 430) % 1700) + 1700) % 1700) - 300;
+  x.save(); x.globalAlpha = a; actor(x, 'p' + i, ch, { x: px, y: standY(FY - 70, .5) - Math.abs(Math.sin(tt * 6 + i)) * 6, s: .5, face: dir, breath: tt * 2 + i, look: dir * .6, mouth: .3, time: tt }, cam); x.restore();
+  if (a < 1) { const r = rng(i + 3); x.fillStyle = `rgba(255,240,180,${a})`; for (let k = 0; k < 12; k++) { const sx = px + (r() - .5) * 120, sy = FY - 70 - r() * 300 - (1 - a) * 200; x.beginPath(); x.arc(sx, sy, 6 + r() * 6, 0, 7); x.fill() } } }) }
+const PRESS = () => [T.m1 - .2, T.drueck2 + .25];
+const pressK = t => Math.max(0, ...PRESS().map(k => Math.sin(clamp((t - k + .35) / .5) * Math.PI)));
+function pressHero(t, k, o = {}) { const p = hero(t, Object.assign({ x: 480, look: .8, lookY: .5 }, o)); const tgt = w2l(p, BTNTOP()); p.hands = { r: [lerp(96, tgt[0], k), lerp(222, tgt[1], k)] }; p.showH = { r: k > .3 }; return p }
 const W2 = makeWalk({ pts: [[540, FY], [860, FY]], t0: T.kein, t1: T.kein + 1.2, steps: 3, s: HS });
 
-// 0) Hook: Regenstraße, er hält den Knopf
-shot(0, (u) => push(u, [540, 820, .9], [560, 760, 1.2]), (x, t, u, cam) => { city(x, t, cam); const p = hero(t, { x: 560, tuck: { r: true }, hands: { r: [130, 40] }, look: .5, lookY: .5, brow: .6, mouth: .5, open: .3 }); actor(x, 'h', HERO, p, cam); holdBtn(x, p, false); rain(x, t) });
-// 1) Knopfdruck: alles friert ein
-shot(T.drueck, (u) => push(u, [560, 700, 1.5], [540, 820, .95]), (x, t, u, cam) => { city(x, t, cam); const p = hero(t, { x: 560, tuck: { r: true }, hands: { r: [130, 40] }, look: t > T.steht ? -.6 : .5, lookY: t > T.steht ? -.3 : .5, wide: t > T.steht ? 1.2 : 0, open: t > T.steht ? .5 : .2, laugh: t > T.autos + .6 ? 1 : 0 }); actor(x, 'h', HERO, p, cam); holdBtn(x, p, t > T.drueck + .1); rain(x, ft(t)) });
-// 2) Durch die stehende Stadt, Eis nehmen
-shot(T.lauf, (u) => push(u, [380, 820, 1.0], [640, 820, 1.05]), (x, t, u, cam) => { city(x, t, cam); eisStand(x, 820); const q = W1.at(t); const p = hero(t, { x: q.c[0], y: standY(q.c[1], q.s), look: .7, mouth: 1, laugh: 1 }); walkPose(p, q); const got = t > T.nehm + .3; if (got) { p.hands = Object.assign(p.hands || {}, { r: [120, 60] }); p.tuck = { r: true } } actor(x, 'h', HERO, p, cam); if (got) { const h = h2w(p, 'r'); cone(x, h[0] + 6, h[1] - 30); gripHand(x, h[0], h[1], -1.2, HERO, .85) } rain(x, ft(t)) });
-// 3) Er bleibt stehen – mitten in der Geschichte
-shot(T.stopp, (u) => push(u, [640, 800, 1.1], [640, 760, 1.4]), (x, t, u, cam) => { city(x, t, cam); eisStand(x, 820); const p = hero(t, { x: 640, tuck: { r: true }, hands: { r: [120, 60] }, look: kf(t, [[T.stopp, .7], [T.stopp + .8, .7], [T.stopp + 1.1, 0]]), mouth: 0, brow: .3, blink: blinkAt(t, BLINKS) }); actor(x, 'h', HERO, p, cam); const h = h2w(p, 'r'); cone(x, h[0] + 6, h[1] - 30); gripHand(x, h[0], h[1], -1.2, HERO, .85); rain(x, ft(t)) });
+// 0) Hook: Straße, Sockel mit rotem Knopf, er entdeckt ihn
+shot(0, (u) => push(u, [600, 820, .9], [620, 760, 1.25]), (x, t, u, cam) => { city(x, t, cam); passers(x, t, cam); pedestal(x, false); actor(x, 'h', HERO, hero(t, { x: 480, look: .9, lookY: .4, wide: 1, open: .4, brow: .8 }), cam); rain(x, t) });
+// 1) Der Haken: ein Fremder verschwindet
+shot(T.haken, (u) => push(u, [540, 860, .85], [540, 880, .95]), (x, t, u, cam) => { city(x, t, cam); passers(x, t, cam); pedestal(x, false); actor(x, 'h', HERO, hero(t, { x: 480, look: t > T.weg1 + .2 ? -.8 : .6, lookY: .2, brow: 1, sad: t > T.weg1 ? .9 : .2, open: t > T.weg1 ? .5 : 0, mouth: -.3 }), cam); rain(x, t) });
+// 2) Er drückt: eine Million, zwei Millionen – und jedes Mal ist einer weg
+shot(T.drueck, (u) => push(u, [600, 780, 1.1], [600, 820, 1.0]), (x, t, u, cam) => { city(x, t, cam); passers(x, t, cam); const k = pressK(t); pedestal(x, k > .8); const p = pressHero(t, k, { laugh: t > T.m1 ? 1 : 0, mouth: 1, wide: t > T.m1 ? 1 : 0 }); actor(x, 'h', HERO, p, cam); bills(x, t, T.m1, 40); bills(x, t, T.m2, 70, [-300, 1400]); rain(x, t) });
+// 3) Beim dritten Mal: Hand über dem Knopf – und er hört auf
+shot(T.stopp, (u) => push(u, [620, 640, 1.6], [600, 700, 1.9]), (x, t, u, cam) => { city(x, t, cam); passers(x, t, cam); pedestal(x, false); const k = .55 * easeIO(seg(t, T.stopp, T.dritt)); const p = pressHero(t, k, { look: kf(t, [[T.stopp, .8], [T.dritt + .3, .8], [T.dritt + .8, 0]]), lookY: kf(t, [[T.dritt + .3, .5], [T.dritt + .8, 0]]), mouth: 0, brow: .3 }); actor(x, 'h', HERO, p, cam); rain(x, ft(t)) });
 // 4) „Das steht nicht im Skript“ – Blick in die Kamera
-shot(T.moment, (u, t) => faceCam(hero(t, { x: 640 }), 1.8, 2.6, u), (x, t, u, cam) => { city(x, t, cam); eisStand(x, 820); const p = hero(t, { x: 640, look: 0, lookY: 0, mouth: -.2, brow: kf(t, [[T.moment, .2], [T.schaut, 1.2]]), sad: -.4, wide: t > T.schaut ? 1.2 : 0, blink: 0 }); actor(x, 'h', HERO, p, cam); rain(x, ft(t)) });
+shot(T.moment, (u, t) => faceCam(hero(t, { x: 480 }), 1.8, 2.6, u), (x, t, u, cam) => { city(x, t, cam); passers(x, t, cam); pedestal(x, false); const p = hero(t, { x: 480, look: 0, lookY: 0, mouth: -.2, brow: kf(t, [[T.moment, .2], [T.schaut, 1.2]]), sad: -.4, wide: t > T.schaut ? 1.2 : 0, blink: 0 }); actor(x, 'h', HERO, p, cam); rain(x, ft(t)) });
 // 5) Er rennt auf die Kamera zu
-shot(T.rennt, (u, t) => { const k = easeIO(seg(t, T.zu, T.imp1)); return C(640, lerp(760, 620, k), lerp(1.0, 3.2, k) + Math.sin(t * 30) * .02 * k) },
-  (x, t, u, cam) => { city(x, t, cam); const sw = Math.sin(t * 16), run = t > T.rennt + .2; const p = hero(t, { x: 640, y: standY(FY, HS) - (run ? Math.abs(sw) * 14 : 0), hands: run ? { l: [-96 + sw * 60, 160], r: [96 + sw * 60, 160] } : undefined, brow: -.8, sad: -.8, mouth: .4, open: .6, wide: 1, look: 0 }); actor(x, 'h', HERO, p, cam); rain(x, ft(t)) });
+shot(T.rennt, (u, t) => { const k = easeIO(seg(t, T.zu, T.imp1)); return C(480, lerp(760, 620, k), lerp(1.0, 3.2, k) + Math.sin(t * 30) * .02 * k) },
+  (x, t, u, cam) => { city(x, t, cam); const sw = Math.sin(t * 16), run = t > T.rennt + .2; const p = hero(t, { x: 480, y: standY(FY, HS) - (run ? Math.abs(sw) * 14 : 0), hands: run ? { l: [-96 + sw * 60, 160], r: [96 + sw * 60, 160] } : undefined, brow: -.8, sad: -.8, mouth: .4, open: .6, wide: 1, look: 0 }); actor(x, 'h', HERO, p, cam); rain(x, ft(t)) });
 // 6) Aufprall, Risse, nochmal – bis es bricht
-shot(T.imp1, (u, t) => { const h = headW(hero(t, { x: 640 })); const sh = IMP().reduce((a, k) => a + Math.exp(-Math.max(0, t - k) * 9) * (t >= k ? 1 : 0), 0); return C(h[0] + Math.sin(t * 70) * 24 * sh, h[1] + 120 + Math.cos(t * 60) * 18 * sh, 2.4 - .25 * sh, [14, 0]) },
-  (x, t, u, cam) => { city(x, t, cam); const back = IMP().map(k => Math.exp(-Math.max(0, t - k) * 7) * (t >= k ? 1 : 0)).reduce((a, b) => a + b); const p = hero(t, { x: 640, hands: PALMS, showH: {}, brow: -1, sad: -1, mouth: -.4, open: .3 + back * .5, wide: back > .3 ? 1.4 : 0, blink: back > .5 ? .8 : 0 }); actor(x, 'h', HERO, p, cam); palms(x, p); rain(x, ft(t)) });
+shot(T.imp1, (u, t) => { const h = headW(hero(t, { x: 480 })); const sh = IMP().reduce((a, k) => a + Math.exp(-Math.max(0, t - k) * 9) * (t >= k ? 1 : 0), 0); return C(h[0] + Math.sin(t * 70) * 24 * sh, h[1] + 120 + Math.cos(t * 60) * 18 * sh, 2.4 - .25 * sh, [14, 0]) },
+  (x, t, u, cam) => { city(x, t, cam); const back = IMP().map(k => Math.exp(-Math.max(0, t - k) * 7) * (t >= k ? 1 : 0)).reduce((a, b) => a + b); const p = hero(t, { x: 480, hands: PALMS, showH: {}, brow: -1, sad: -1, mouth: -.4, open: .3 + back * .5, wide: back > .3 ? 1.4 : 0, blink: back > .5 ? .8 : 0 }); actor(x, 'h', HERO, p, cam); palms(x, p); rain(x, ft(t)) });
 // 7) Draußen: alles weiß, das kaputte Video hinter ihm
-shot(T.draussen, (u, t) => push(u, [540, 760, 1.5], [540, 700, .8]), (x, t, u, cam) => { voidBg(x, cam); brokenFrame(x, 540, 640, 1.05, 1); const p = hero(t, { x: 540, y: standY(FY + 40, HS), look: t > T.nichts ? Math.sin((t - T.nichts) * 2.4) * .9 : 0, lookY: -.2, brow: 1, sad: .6, wide: 1, open: t > T.weiss ? .5 : .1, mouth: -.3 }); actor(x, 'h', HERO, p, cam) });
+shot(T.draussen, (u, t) => push(u, [540, 760, 1.5], [540, 700, .8]), (x, t, u, cam) => { voidBg(x, cam); brokenFrame(x, 540, 640, 1.05, 1); const p = hero(t, { x: 540, y: standY(FY + 40, HS), look: t > T.nichts ? Math.sin((t - T.nichts) * 2.4) * .9 : 0, lookY: -.2, brow: 1, sad: .6, wide: 1, open: t > T.nichts ? .5 : .1, mouth: -.3 }); actor(x, 'h', HERO, p, cam) });
 // 8) Kein Boden, keine Wände, kein Ausgang: Wand ertasten, Rahmen verschwindet
 shot(T.kein, (u) => push(u, [700, 720, .85], [700, 700, .95]), (x, t, u, cam) => { voidBg(x, cam); brokenFrame(x, 320, 640, .9, 1 - easeIO(seg(t, T.ausgang, T.ausgang + .7))); const q = W2.at(t); const wall = t > T.waende; const p = hero(t, { x: q.c[0], y: standY(q.c[1] + 40, q.s), look: t > T.ausgang ? -.9 : .6, brow: 1.1, sad: .9, open: .3 }); walkPose(p, q); if (wall && !q.moving) { p.hands = { l: [PALMS.r[0] - 60, -40], r: [PALMS.r[0], -90] }; p.showH = {} } actor(x, 'h', HERO, p, cam); if (wall && !q.moving) palms(x, p) });
 // 9) Gefangen: winzig im Weiß
@@ -134,4 +142,4 @@ FILM = { dur: T.ende, cuts: CUTS, fadeIn: 0, fadeOut: 0,
   cam(s, u, t) { return S[s].cam(u, t) },
   draw(t, cam, s, u) { layer('bg', cam, .55); const x = layer('mid', cam); S[s].draw(x, t, u, cam); comp([['bg', cam.b[0]], ['mid', 0]]);
     if (t >= T.imp1 && t < T.imp3) cracks(hits(t), 1); shards(t, T.imp3);
-    flash(t, T.drueck + .1, .25, '255,255,255', .6); for (const k of IMP()) flash(t, k, .12, '255,255,255', .5); flash(t, T.imp3, .45, '255,255,255', 1) } };
+    for (const k of [T.m1, T.m2]) flash(t, k, .2, '120,255,150', .35); for (const k of IMP()) flash(t, k, .12, '255,255,255', .5); flash(t, T.imp3, .45, '255,255,255', 1) } };

@@ -2,8 +2,8 @@
  {
   "who": "N",
   "voice": "107ef2b8",
-  "text": "Was wäre, wenn du einen Knopf findest, der die Zeit anhält?",
-  "tts": "Was wäre, wenn du einen Knopf findest, der die Zeit anhält?",
+  "text": "Was wäre, wenn du einen Knopf findest, der dir eine Million Euro gibt?",
+  "tts": "Was wäre, wenn du einen Knopf findest, der dir eine Million Euro gibt?",
   "pause_after": 0.4,
   "engine": "voicestudio",
   "tempo": 1.0
@@ -11,8 +11,17 @@
  {
   "who": "N",
   "voice": "107ef2b8",
-  "text": "Ich drück ihn. Alles bleibt stehen. Die Autos, die Vögel, sogar der Regen.",
-  "tts": "Ich drück ihn. Alles bleibt stehen. Die Autos, die Vögel, sogar der Regen.",
+  "text": "Der Haken: Jedes Mal verschwindet irgendwo ein Mensch, den du nicht kennst.",
+  "tts": "Der Haken: Jedes Mal verschwindet irgendwo ein Mensch, den du nicht kennst.",
+  "pause_after": 0.4,
+  "engine": "voicestudio",
+  "tempo": 1.0
+ },
+ {
+  "who": "N",
+  "voice": "107ef2b8",
+  "text": "Er drückt. Eine Million. Er drückt noch mal. Zwei Millionen.",
+  "tts": "Er drückt. Eine Million. Er drückt noch mal. Zwei Millionen.",
   "pause_after": 0.3,
   "engine": "voicestudio",
   "tempo": 1.0
@@ -20,17 +29,8 @@
  {
   "who": "N",
   "voice": "107ef2b8",
-  "text": "Ich lauf durch die Stadt und nehm mir einfach, was ich will.",
-  "tts": "Ich lauf durch die Stadt und nehm mir einfach, was ich will.",
-  "pause_after": 0.3,
-  "engine": "voicestudio",
-  "tempo": 1.0
- },
- {
-  "who": "N",
-  "voice": "107ef2b8",
-  "text": "Und dann bleibt er einfach stehen.",
-  "tts": "Und dann bleibt er einfach stehen.",
+  "text": "Beim dritten Mal bleibt er einfach stehen.",
+  "tts": "Beim dritten Mal bleibt er einfach stehen.",
   "pause_after": 0.5,
   "engine": "voicestudio",
   "tempo": 1.0
@@ -65,17 +65,8 @@
  {
   "who": "N",
   "voice": "107ef2b8",
-  "text": "Er ist draußen. Aber dahinter ist nichts. Alles weiß.",
-  "tts": "Er ist draußen. Aber dahinter ist nichts. Alles weiß.",
-  "pause_after": 0.4,
-  "engine": "voicestudio",
-  "tempo": 1.0
- },
- {
-  "who": "N",
-  "voice": "107ef2b8",
-  "text": "Kein Boden. Keine Wände. Kein Ausgang.",
-  "tts": "Kein Boden. Keine Wände. Kein Ausgang.",
+  "text": "Er ist draußen. Aber da ist nichts. Kein Boden, keine Wände, kein Ausgang.",
+  "tts": "Er ist draußen. Aber da ist nichts. Kein Boden, keine Wände, kein Ausgang.",
   "pause_after": 0.4,
   "engine": "voicestudio",
   "tempo": 1.0

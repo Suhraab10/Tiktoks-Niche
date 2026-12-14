@@ -7,13 +7,14 @@ def hit(k, txt, nth=0): return [w for w in seg[k] if w["w"].strip(".,?!…:—")
 word = lambda k, txt, nth=0: hit(k, txt, nth)["s"]
 st = lambda k: seg[k][0]["s"]; en = lambda k: seg[k][-1]["e"]
 T = {
-  "drueck": st(1) - 0.1, "steht": word(1, "Alles") - 0.05, "autos": word(1, "Die") - 0.05,
-  "lauf": st(2) - 0.1, "nehm": word(2, "nehm") - 0.05, "stopp": st(3) - 0.1,
+  "haken": st(1) - 0.1, "weg1": word(1, "verschwindet") - 0.05,
+  "drueck": st(2) - 0.1, "m1": word(2, "Eine") - 0.05, "drueck2": word(2, "Er", 1) - 0.05, "m2": word(2, "Zwei") - 0.05,
+  "stopp": st(3) - 0.1, "dritt": word(3, "bleibt") - 0.05,
   "moment": st(4) - 0.1, "schaut": word(4, "Er") - 0.05, "rennt": st(5) - 0.1, "zu": word(5, "Direkt") - 0.05,
   "imp1": st(6) - 0.3, "imp2": word(6, "Und") - 0.05, "imp3": word(6, "zerbricht") + 0.15,
-  "draussen": st(7) - 0.1, "nichts": word(7, "Aber") - 0.05, "weiss": word(7, "Alles") - 0.05,
-  "kein": st(8) - 0.1, "waende": word(8, "Keine") - 0.05, "ausgang": word(8, "Kein", 1) - 0.05,
-  "gefangen": st(9) - 0.1, "frage": word(9, "Lässt") - 0.05, "cut": en(9) + 0.4,
+  "draussen": st(7) - 0.1, "nichts": word(7, "Aber") - 0.05,
+  "kein": word(7, "Kein") - 0.05, "waende": word(7, "Kein", 1) - 0.05, "ausgang": word(7, "Kein", 2) - 0.05,
+  "gefangen": st(8) - 0.1, "frage": word(8, "Lässt") - 0.05, "cut": en(8) + 0.4,
 }
 T["ende"] = T["cut"] + 3.0
 T = {k: round(v, 2) for k, v in T.items()}

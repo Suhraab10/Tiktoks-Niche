@@ -6,9 +6,9 @@ def clip(i, s, e, inner, style="", tr=0):
     items.append(f'    <div id="{i}" class="clip box" data-start="{s:.2f}" data-duration="{e - s:.2f}" data-track-index="{tr}" style="{style}">{inner}</div>')
     tl.append(f'    tl.fromTo("#{i}", {{ opacity: 0, scale: 0.6, y: 30 }}, {{ opacity: 1, scale: 1, y: 0, duration: 0.28, ease: "back.out(2.6)" }}, {s:.2f});')
     tl.append(f'    tl.to("#{i}", {{ opacity: 0, scale: 0.9, duration: 0.12 }}, {e - 0.13:.2f});')
-TAGS = [(T["drueck"] + .2, "⏸️ ZEIT GESTOPPT"), (T["moment"] + .1, "⚠️ NICHT IM SKRIPT")]
+TAGS = [(T["m1"] + .1, "+1.000.000 €"), (T["m2"] + .1, "+2.000.000 €"), (T["moment"] + .1, "⚠️ NICHT IM SKRIPT")]
 for k, (t, txt) in enumerate(TAGS):
-    clip(f"tag{k}", t, t + 1.6, f'<div class="tag">{txt}</div>', "top:300px;", 8)
+    clip(f"tag{k}", t, min(t + 1.6, TAGS[k + 1][0] - .05) if k + 1 < len(TAGS) else t + 1.6, f'<div class="tag">{txt}</div>', "top:300px;", 8)
 # Ende: Frage + Folgen
 A = T["cut"] + 0.2
 clip("frage", A, E, '<div class="ask">Lässt du ihn raus? 🔓<br><small>💬 Schreib\'s in die Kommentare!</small></div><div class="sub"><span class="bell">🔔</span> FOLGEN</div><div class="handle">@Knobelgedanken</div><div id="tap" class="tap">👆</div>', "top:420px;", 6)
