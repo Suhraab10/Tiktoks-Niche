@@ -28,7 +28,7 @@ def mat(name, col, emit=0., rough=.6, alpha=1.):
     if alpha < 1: b.inputs["Alpha"].default_value = alpha
     return m
 def hexc(h): h = h.lstrip("#"); return tuple((int(h[i:i + 2], 16) / 255) ** 2.2 for i in (0, 2, 4))
-M = {k: mat(k, hexc(c)) for k, c in dict(hood="#FF6B4E", legs="#3A3048", skin="#F6E3C4", eye="#17141F", grass="#6BBF59", roof="#B04A3A", door="#5A2F2A",
+M = {k: mat(k, hexc(c)) for k, c in dict(hood="#FF6B4E", legs="#3A3048", skin="#F8D2B0", eye="#17141F", grass="#6BBF59", roof="#B04A3A", door="#5A2F2A",
      win="#BFE0F8", stand="#8A87A0", field="#3E9A50", bread="#D89A50", cloudm="#FFFFFF", plane="#F0EEF6", city="#A8A6B4", land="#5BBF6A", sea="#2A6AC8", heli="#E4493F").items()}
 M["atmo"] = mat("atmo", hexc("#78BEFF"), emit=1.5, alpha=.25); M["atmo"].blend_method = "BLEND" if hasattr(M["atmo"], "blend_method") else None
 HCOL = [mat(f"h{i}", hexc(c)) for i, c in enumerate(["#F2E3C8", "#FFB8A0", "#BFE0F8", "#F6D86A", "#C8E6A0", "#E0C8F0"])]
@@ -160,6 +160,9 @@ sun = bpy.data.objects.new("sun", bpy.data.lights.new("sun", "SUN")); link(sun, 
 cam = bpy.data.objects.new("cam", bpy.data.cameras.new("cam")); link(cam, None); sc.camera = cam; cam.data.lens = 35
 tgt = bpy.data.objects.new("tgt", None); link(tgt, None); tr = cam.constraints.new("TRACK_TO"); tr.target = tgt; tr.track_axis = "TRACK_NEGATIVE_Z"; tr.up_axis = "UP_Y"
 def camera(pos, look, lens=35): cam.location = pos; tgt.location = look; cam.data.lens = lens
+def path(u, *pts):  # Catmull-Rom-ähnlich: weich durch mehrere Punkte
+    n = len(pts) - 1; f = min(u * n, n - 1e-6); i = int(f); k = ease(f - i); a, b = Vector(pts[i]), Vector(pts[i + 1]); return tuple(a.lerp(b, k))
+def orbit(c, r, ang, z): return (c[0] + math.sin(ang) * r, c[1] - math.cos(ang) * r, z)
 
 # ---------- Shots ----------
 KEYS = ["t1", "t2", "t3", "t4", "abo", "t5", "t7", "t10", "t14", "t20", "t24", "morgen", "frage"]
@@ -178,36 +181,38 @@ def frame(t):
     world(SKY[st], st in ("s20", "s24")); HC.hide_render = False
     o = {"look": (0, 0), "smile": 0, "mouthO": .15}
     if s == "hook":
-        o.update(x=-1.2, wide=1, mouthO=.4); camera((lerp(1.5, .2, u), lerp(-16, -9, u), 2.6), (0.3, 3, 2.0))
+        o.update(x=-1.2, wide=1, mouthO=.4); camera(path(U(t, s), (0, -6, 40), (1.5, -14, 9), (.4, -8, 2.2)), path(U(t, s), (0, 2, 0), (0, 2, 1.2), (-.6, 0, 1.2)))  # Einstieg von oben, Sturzflug runter zu ihm
     elif s == "t1":
-        o.update(x=-.3, look=(0, -1) if t > T["hose"] else (0, 0), smile=0 if t > T["hose"] else .6); camera((.2, lerp(-5, -4.2, u), 1.3), (.3, 0, 1.0))
+        o.update(x=-.3, look=(0, -1) if t > T["hose"] else (0, 0), smile=0 if t > T["hose"] else .6); camera((.2, lerp(-4.4, -2.6, u), 1.4 if t < T["hose"] else .6), (-.3, 0, 1.45 if t < T["hose"] else .25), 40)  # Push-in aufs Gesicht, dann Schwenk auf die kurze Hose
     elif s == "t2":
-        k = ease(seg(t, T["knie"], T["knie"] + .6)); o.update(x=lerp(.5, 2.0, k), y=lerp(0, .25, k), kneel=k, mouthO=.3); camera((1.2, -5, 1.6), (1.2, .4, .9))
+        k = ease(seg(t, T["knie"], T["knie"] + .6)); o.update(x=lerp(.5, 2.0, k), y=lerp(0, .25, k), kneel=k, mouthO=.3); camera(path(U(t, s), (-1.5, -3.2, .5), (1.2, -3.6, .6), (3.0, -2.2, .8)), (lerp(.5, 2.0, k), .3, .8), 28)  # Tracking von der Seite, tief
     elif s == "t3":
-        o.update(y=1.1, look=(.8, -.3) if t > T["filmen"] else (0, 0), wide=.5); camera((.3, lerp(-5.5, -5, u), 1.6), (0, 0, 1.2))
+        o.update(y=1.1, look=(.8, -.3) if t > T["filmen"] else (0, 0), wide=.5); camera(orbit((0, -.3), 2.3, lerp(-.5, .35, U(t, s)), .2), (0, .8, 1.35), 30)  # Froschperspektive aus Nachbar-Höhe
     elif s in ("t4", "abo"):
         eat = s == "t4" and t > T["broetchen"]; nb = int(clamp((t - T["broetchen"]) * 50, 0, 70)) if eat else (70 if s == "abo" else 0)
         for i in range(70): bpy.data.objects[f"bread{i}"].hide_render = i >= nb
         o.update(smile=.8 if not eat else 0, mouthO=abs(math.sin(t * 9)) * .5 if eat else .15)
         if s == "abo": up = ease(seg(t, T["abo"] + .2, T["abo"] + .6)); o["hands"] = {"R": (lerp(.25, .32, up), -.05, lerp(-.05, 1.05, up))}; o["smile"] = .8
-        camera((0, lerp(-6.5, -5.8, u) if s == "t4" else -4.2, 2.2 if s == "t4" else 1.5), (0, 0, 1.0 if s == "t4" else 1.3))
+        if s == "abo": camera((0, lerp(-3.6, -3.0, u), 1.5), (0, 0, 1.4))
+        elif t < T["broetchen"]: camera(path(seg(t, T["t4"], T["broetchen"]), (0, -3, 9), (1.5, -6, 3.5), (.6, -5, 1.6)), (0, 1, .9))  # Kran ins Stadion
+        else: camera((.9, -1.9, 1.45), (.4, 0, 1.4), 40)  # Nah: er frisst Brötchen
     elif s == "t5":
-        o.update(look=(math.sin(t * 1.5) * .7, -.6)); camera((lerp(-1, 1, u), -5, 2.4), (0, 1, .9))
+        o.update(look=(math.sin(t * 1.5) * .7, -.6)); camera(orbit((0, 0), 1.5, lerp(-.8, .8, U(t, s)), .05), (0, 0, 1.25), 16)  # Ganz tief zwischen den Häusern, Orbit
     elif s == "t7":
-        o.update(look=(math.sin(t * 2) * .8, .2), wide=1 if t > T["flug"] else 0); camera((lerp(1.2, -.4, u), -4.6, 1.7), (0, 0, 1.2))
+        o.update(look=(math.sin(t * 2) * .8, .2), wide=1 if t > T["flug"] else 0); camera(orbit((0, 0), 2.4, lerp(.9, -.6, U(t, s)), 1.55), (0, 0, 1.5), 26)  # Orbit auf Kopfhöhe, Jets fliegen durchs Bild
         for i, (d, z) in enumerate(((1, 1.55), (-1, 1.3))):
             k = t - T["flug"]; x = d * (2.5 - k * 1.6); jet = bpy.data.objects[f"jet{i}"]; wing = bpy.data.objects[f"wing{i}"]
             jet.location = (x, -.6 - i * .3, z); wing.location = (x, -.6 - i * .3, z)
     elif s == "t10":
         q = sum(math.exp(-(t - k) * 8) for k in (T["beben"] + .1, T["beben"] + .8, T["beben"] + 1.5) if t >= k)
-        o.update(wide=0, mouthO=.05); camera((math.sin(t * 80) * .05 * q, -4.6, 1.4 + math.cos(t * 70) * .04 * q), (0, 0, 1.25))
+        o.update(wide=0, mouthO=.05); camera((.45 + math.sin(t * 80) * .06 * q, lerp(-1.5, -1.2, u), .04 + math.cos(t * 70) * .03 * q), (0, 0, 1.5), 14)  # Bodenkamera, Blick hoch in die Wolken
     elif s == "t14":
         ph = (t - T["staedte"]) * 7 if t > T["staedte"] else None; xx = lerp(-1, 1.2, seg(t, T["staedte"], T["armee"] + .3))
-        o.update(x=xx, walk=ph, look=(0, -.7)); camera((lerp(-1, 1.2, u), -5.5, 2.6), (xx * .6, 1, .9))
+        o.update(x=xx, walk=ph, look=(0, -.7)); camera((xx - .7, -1.1, .1), (xx, 0, .9), 16)  # Tracking neben den Beinen, Hubschrauber vor der Linse
         for i in range(4):
             h = bpy.data.objects[f"heli{i}"]; a = t * 1.5 + i * 1.57; h.location = (xx + math.cos(a) * .5, math.sin(a) * .5 - .2, .7 + i * .12) if t > T["armee"] else (0, 0, -5)
     elif s == "t20":
-        o.update(look=(math.sin(t * 1.3) * .7, .3), wide=1, mouthO=.05); camera((0, lerp(-4.2, -3.2, u), lerp(1.2, 1.5, u)), (0, 0, 1.3))
+        o.update(look=(math.sin(t * 1.3) * .7, .3), wide=1, mouthO=.05); camera(path(U(t, s), (0, -1.2, 4.5), (0, -2.5, 2.6), (0, -6, 1.2)), (0, 0, lerp(1.6, .6, U(t, s))))  # Aus dem All auf seinen Kopf, dann zurück
     elif s in ("t24", "morgen", "frage"):
         k = ease(seg(t, T["ball"], T["ball"] + .8)) if s == "t24" else 1.
         r = .76 if s != "morgen" and s != "frage" else lerp(.76, .38, ease(seg(t, T["doppelt"], T["doppelt"] + 1))) if s == "morgen" else .38
@@ -215,8 +220,13 @@ def frame(t):
         hip = Vector((0, 0, .95)); hx = r + .03
         o.update(hands={"L": tuple(Vector((-hx * k - .25 * (1 - k), lerp(0, -.75, k), lerp(-.05, -.45, k)))), "R": tuple(Vector((hx * k + .25 * (1 - k), lerp(0, -.75, k), lerp(-.05, -.45, k))))},
                  smile=.7 if s == "t24" else 0, look=(0, -.6 * k) if s != "frage" else (0, 0), wide=.6 if s == "morgen" else 0, z=math.sin(t * 1.2) * .03)
-        if s == "frage": camera((0, lerp(-1.9, -1.6, u), 1.6), (0, 0, 1.55), 50)
-        else: camera((0, lerp(-4.8, -4.4, u), 1.4), (0, 0, 1.1))
+        if s == "frage": camera((0, lerp(-2.6, -1.5, u), 1.6), (0, 0, 1.55), 50)
+        elif s == "morgen": camera((0, lerp(-3.2, -9, ease(seg(t, T["doppelt"], T["doppelt"] + 1.2))), 1.2), (0, 0, 1.0))  # schneller Rückzug
+        else: camera(orbit((0, 0), 3.6, lerp(-.9, .4, U(t, s)), 1.1), (0, 0, .9))  # Orbit um ihn und die Erde
+    t0 = T[s] if s != "hook" else 0
+    if t0 > 0:
+        w = 1 - ease(seg(t, t0, t0 + .3)); d = 1 if KEYS.index(s) % 2 else -1
+        cam.location = (cam.location[0] + d * w * 1.6, cam.location[1], cam.location[2] + w * .3)
     pose(t, o)
 
 FR = [int(x) for x in os.environ["FRAMES"].split(",")] if os.environ.get("FRAMES") else range(F0, min(F1, int(END * FPS)))
