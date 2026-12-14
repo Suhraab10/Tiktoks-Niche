@@ -1,0 +1,64 @@
+# Video 50: FOLG-MIR-Button, Karten, Kommentar-Frage + Folgen → compositions/info.html
+import json
+T = json.load(open("tools/_timing.json"))["T"]; E = T["ende"]
+items, tl = [], []
+def clip(i, s, e, inner, style="", tr=0):
+    items.append(f'    <div id="{i}" class="clip box" data-start="{s:.2f}" data-duration="{e - s:.2f}" data-track-index="{tr}" style="{style}">{inner}</div>')
+    tl.append(f'    tl.fromTo("#{i}", {{ opacity: 0, scale: 0.6, y: 30 }}, {{ opacity: 1, scale: 1, y: 0, duration: 0.28, ease: "back.out(2.6)" }}, {s:.2f});')
+    tl.append(f'    tl.to("#{i}", {{ opacity: 0, scale: 0.9, duration: 0.12 }}, {e - 0.13:.2f});')
+# Zähler oben, die ganze Zeit sichtbar
+def hud(i, t0, t1, label, n, pop=True):
+    items.append(f'    <div id="{i}" class="clip hud" data-start="{t0:.2f}" data-duration="{t1 - t0:.2f}" data-track-index="1">{label}: <span class="cnt">{n}</span></div>')
+    if pop: tl.append(f'    tl.fromTo("#{i} .cnt", {{ scale: 2.4, opacity: 0 }}, {{ scale: 1, opacity: 1, duration: 0.22, ease: "back.out(3)" }}, {t0:.2f}); tl.fromTo("#{i}", {{ rotationX: 90 }}, {{ rotationX: 0, duration: 0.2 }}, {t0:.2f});')
+F0 = T["schrei"] + 0.35
+hud("h1", 0, F0, "GYM-BESUCHER HEUTE", 1, False)
+hud("h0", F0, F0 + 0.6, "GYM-BESUCHER HEUTE", 0)
+hud("u1", F0 + 0.6, T["k94"] + 0.3, "UMZUGSHELFER HEUTE", 1)
+hud("u2", T["k94"] + 0.3, E, "UMZUGSHELFER HEUTE", 2)
+# Meme-Texte
+for i, (t0, t1, txt) in enumerate([(T["hat"] + 0.2, T["ich"], "Bro hat Wurzeln geschlagen 💀"), (T["bub"] + 0.5, T["moment"], "Bro ist ein Gebirge 💀"), (T["beitrag"] + 0.2, T["ehrlich"], "Bro hat fürs Arbeiten BEZAHLT 💀")]):
+    clip(f"m{i}", t0, t1, f'<div class="meme">{txt}</div>', "top:330px;", 3)
+# Ende: Frage + Folgen
+A = T["cut"] + 0.3
+clip("frage", A, E, '<div class="ask">Hebst du schon – oder liegst du noch? 💪<br><small>💬 Schreib\'s in die Kommentare!</small></div><div class="sub"><span class="bell">🔔</span> FOLGEN</div><div class="handle">@Knobelgedanken</div><div id="tap" class="tap">👆</div>', "top:420px;", 6)
+tl.append(f'    tl.fromTo("#tap", {{ opacity: 0, y: 80 }}, {{ opacity: 1, y: 0, duration: 0.3 }}, {A + 1.2:.2f}); tl.to("#tap", {{ scale: 0.8, duration: 0.1, yoyo: true, repeat: 1 }}, {A + 1.6:.2f});')
+tl.append(f'    tl.to("#frage .sub", {{ backgroundColor: "#3a3a44", duration: 0.1 }}, {A + 1.65:.2f});')
+out = f'''<template>
+  <style>
+    @font-face {{ font-family: "Lilita One"; src: url("assets/fonts/LilitaOne.ttf") format("truetype"); }}
+    @font-face {{ font-family: "Emoji"; src: url("assets/fonts/NotoColorEmoji.ttf"); }}
+    #root {{ position: absolute; inset: 0; pointer-events: none; font-family: "Lilita One", "Emoji", sans-serif; color: #fff; }}
+    .box {{ position: absolute; left: 90px; width: 900px; display: flex; flex-direction: column; align-items: center; text-align: center; }}
+    .hud {{ position: absolute; left: 0; right: 0; margin: 0 auto; width: fit-content; top: 175px; padding: 12px 34px 14px; border-radius: 30px; background: rgba(8,10,24,.82); border: 5px solid #39ff88; box-shadow: 0 0 24px rgba(57,255,136,.55); font-size: 54px; -webkit-text-stroke: 6px #000; paint-order: stroke fill; white-space: nowrap; }}
+    .meme {{ font-size: 70px; line-height: 1.1; -webkit-text-stroke: 9px #000; paint-order: stroke fill; text-shadow: 0 6px 0 rgba(0,0,0,.4); }}
+    .hud .ic {{ font-family: "Emoji"; font-size: 52px; }}
+    .hud .cnt {{ display: inline-block; color: #39ff88; }}
+    .hud .cnt span {{ position: absolute; right: 0; top: 0; line-height: 70px; }}
+    .hud .of {{ font-size: 44px; color: #fff; -webkit-text-stroke: 6px #000; paint-order: stroke fill; }}
+    .plus {{ position: absolute; left: 330px; top: 270px; font-size: 96px; color: #39ff88; -webkit-text-stroke: 9px #000; paint-order: stroke fill; text-shadow: 0 0 30px rgba(57,255,136,.9); }}
+    .stamp {{ position: absolute; inset: 0; display: flex; align-items: flex-start; justify-content: center; }}
+    .stamp span {{ margin-top: 330px; font-size: 140px; color: #ff2d3f; padding: 6px 40px; border: 14px solid #ff2d3f; border-radius: 26px; background: rgba(255,255,255,.88); -webkit-text-stroke: 4px #7a0010; paint-order: stroke fill; box-shadow: 0 10px 0 rgba(0,0,0,.35); }}
+    .stamp span.g {{ color: #18b04a; border-color: #18b04a; -webkit-text-stroke: 4px #0a4a1e; font-size: 150px; }}
+    .stamp span.f {{ font-size: 92px; color: #fff3d6; border-color: #fff3d6; background: rgba(40,30,20,.72); -webkit-text-stroke: 3px #3a2a10; }}
+    .rule {{ font-size: 70px; padding: 12px 36px; border-radius: 26px; background: #e2232b; -webkit-text-stroke: 6px #000; paint-order: stroke fill; box-shadow: 0 0 34px rgba(255,40,60,.75); }}
+    .ask {{ font-size: 62px; line-height: 1.15; padding: 18px 30px; border-radius: 26px; background: rgba(8,6,24,.8); -webkit-text-stroke: 6px #000; paint-order: stroke fill; margin-bottom: 26px; }}
+    .ask small {{ font-size: 50px; color: #ffe11a; }}
+    .sub {{ display: flex; align-items: center; gap: 18px; font-size: 92px; padding: 18px 56px; border-radius: 30px; background: #e0182a; box-shadow: 0 0 50px rgba(255,40,60,.85); }}
+    .bell {{ font-family: "Emoji"; display: inline-block; }}
+    .like {{ display: flex; align-items: center; gap: 14px; margin-top: 22px; font-size: 80px; padding: 14px 48px; border-radius: 30px; background: #ffffff; color: #e0182a; -webkit-text-stroke: 0; box-shadow: 0 0 40px rgba(255,80,120,.8); }}
+    .heart {{ font-family: "Emoji"; display: inline-block; }}
+    .handle {{ margin-top: 14px; font-size: 54px; -webkit-text-stroke: 7px #000; paint-order: stroke fill; }}
+    .tap {{ font-family: "Emoji"; font-size: 120px; margin-top: -40px; margin-left: 300px; }}
+  </style>
+  <div id="root" data-composition-id="info" data-width="1080" data-height="1920">
+{chr(10).join(items)}
+  </div>
+  <script>
+    const tl = gsap.timeline({{ paused: true }});
+{chr(10).join(tl)}
+    window.__timelines["info"] = tl;
+  </script>
+</template>
+'''
+open("compositions/info.html", "w").write(out)
+print("Info-Clips", len(items))

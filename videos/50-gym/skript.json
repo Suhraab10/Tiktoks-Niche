@@ -1,0 +1,150 @@
+[
+ {
+  "who": "N",
+  "voice": "1c98b822",
+  "text": "In dieser Stadt geht keiner ins Gym. Außer ich.",
+  "tts": "In dieser Stadt geht keiner ins Gym. Außer ich!",
+  "pause_after": 0.5,
+  "engine": "voicestudio",
+  "tempo": 0.95
+ },
+ {
+  "who": "N",
+  "voice": "1c98b822",
+  "text": "Der Bäcker? Isst seine eigenen Croissants. Mein Nachbar? Hat seit zweitausendneunzehn das Sofa nicht verlassen.",
+  "tts": "Der Bäcker? Isst seine eigenen Croissants. Mein Nachbar? Hat seit zweitausendneunzehn das Sofa nicht verlassen.",
+  "pause_after": 0.6,
+  "engine": "voicestudio"
+ },
+ {
+  "who": "N",
+  "voice": "1c98b822",
+  "text": "Und ich? Jeden Tag. Fünf Uhr morgens.",
+  "tts": "Und ich? Jeden Tag! Fünf Uhr morgens!",
+  "pause_after": 0.4,
+  "engine": "voicestudio",
+  "tempo": 1.05,
+  "af": "volume=3dB"
+ },
+ {
+  "who": "N",
+  "voice": "1c98b822",
+  "text": "Leere Hanteln, keine Warteschlange, die ganze Halle gehört mir.",
+  "tts": "Leere Hanteln! Keine Warteschlange! Die ganze Halle gehört mir!",
+  "pause_after": 0.2,
+  "engine": "voicestudio"
+ },
+ {
+  "who": "N",
+  "engine": "file",
+  "text": "HUSS! HUSS! HUSS! HUSS! HUSS! HUSS!",
+  "pause_after": 0.4
+ },
+ {
+  "who": "K",
+  "voice": "1c98b822",
+  "text": "Bub. Du machst des falsch. Des Gewicht is ned schwer. Du bist nur zu leicht.",
+  "tts": "Bub. Du machst des falsch. Des Gewicht is ned schwer. Du bist nur zu leicht.",
+  "pause_after": 0.6,
+  "engine": "voicestudio",
+  "tempo": 0.92,
+  "fx": "rubberband=pitch=0.74"
+ },
+ {
+  "who": "N",
+  "voice": "1c98b822",
+  "text": "Moment… ich dachte, ich bin der Einzige hier?",
+  "tts": "Moment. Ich dachte, ich bin der Einzige hier?",
+  "pause_after": 0.4,
+  "engine": "voicestudio",
+  "tempo": 0.95,
+  "af": "volume=-4dB"
+ },
+ {
+  "who": "K",
+  "voice": "1c98b822",
+  "text": "Ich zähl ned. Ich bin kein Besucher. Ich bin Inventar.",
+  "tts": "Ich zähl ned. Ich bin kein Besucher. Ich bin Inventar.",
+  "pause_after": 0.6,
+  "engine": "voicestudio",
+  "tempo": 0.92,
+  "fx": "rubberband=pitch=0.74"
+ },
+ {
+  "who": "K",
+  "voice": "1c98b822",
+  "text": "Drei Sätze brauchst du im Leben: Essen. Schlafen. Schwer heben.",
+  "tts": "Drei Sätze brauchst du im Leben: Essen. Schlafen. Schwer heben.",
+  "pause_after": 3.2,
+  "engine": "voicestudio",
+  "tempo": 0.9,
+  "fx": "rubberband=pitch=0.74"
+ },
+ {
+  "who": "N",
+  "voice": "1c98b822",
+  "text": "Aber dann fällt mir was auf. Die Hanteln sind… Kartons.",
+  "tts": "Aber dann fällt mir was auf. Die Hanteln sind. Kartons?",
+  "pause_after": 0.4,
+  "engine": "voicestudio",
+  "tempo": 0.97
+ },
+ {
+  "who": "N",
+  "voice": "1c98b822",
+  "text": "Die Laufbänder sind Förderbänder. Der Trainer trägt eine Weste mit: Müller Umzüge.",
+  "tts": "Die Laufbänder sind Förderbänder! Der Trainer trägt eine Weste mit: Müller Umzüge!",
+  "pause_after": 0.3,
+  "engine": "voicestudio",
+  "tempo": 1.08
+ },
+ {
+  "who": "N",
+  "voice": "1c98b822",
+  "text": "DAS IST GAR KEIN GYM?!",
+  "tts": "Das ist gar kein Gym?!",
+  "pause_after": 0.7,
+  "engine": "voicestudio",
+  "tempo": 1.05,
+  "af": "volume=5dB"
+ },
+ {
+  "who": "C",
+  "voice": "1c98b822",
+  "text": "Danke für drei Jahre Hilfe beim Umzug. Und danke für den Mitgliedsbeitrag.",
+  "tts": "Danke für drei Jahre Hilfe beim Umzug. Und danke für den Mitgliedsbeitrag.",
+  "pause_after": 0.5,
+  "engine": "voicestudio",
+  "tempo": 0.95,
+  "fx": "rubberband=pitch=0.86"
+ },
+ {
+  "who": "K",
+  "voice": "1c98b822",
+  "text": "Ich schlepp hier seit neunzehnhundertvierundneunzig Kartons. Bester Pump der Welt.",
+  "tts": "Ich schlepp hier seit neunzehnhundertvierundneunzig Kartons. Bester Pump der Welt.",
+  "pause_after": 0.6,
+  "engine": "voicestudio",
+  "tempo": 0.95,
+  "fx": "rubberband=pitch=0.74"
+ },
+ {
+  "who": "N",
+  "voice": "1c98b822",
+  "text": "…Ehrlich? Bester Deal meines Lebens.",
+  "tts": "Ehrlich? Bester Deal meines Lebens!",
+  "pause_after": 3.2,
+  "engine": "voicestudio",
+  "tempo": 1.0
+ },
+ {
+  "who": "K",
+  "voice": "1c98b822",
+  "text": "Und du? Hebst du schon, oder liegst du noch?",
+  "tts": "Und du? Hebst du schon, oder liegst du noch?",
+  "pause_after": 0.2,
+  "engine": "voicestudio",
+  "tempo": 0.92,
+  "fx": "rubberband=pitch=0.74"
+ }
+]
