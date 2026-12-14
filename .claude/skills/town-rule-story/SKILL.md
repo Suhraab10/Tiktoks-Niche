@@ -19,7 +19,7 @@ description: Erstellt virale deutsche TikTok-Videos in der Nische "In dieser Sta
 - **Alles committen und pushen**, bevor eine Antwort endet (der Stop-Hook verlangt einen sauberen Stand). Render-Ordner nicht committen, fertige Videos nach `downloads/`.
 - **Keine Stimmklone realer Personen.** Nur die eigene Stimme des Creators (`voice-ref/`) oder Standardstimmen.
 - **VoiceStudio-Docker (31 GB) nicht löschen.**
-- Video-Pflicht: über 1 Minute, Untertitel mit schwarzer Kontur, Outro mit **@Knobelgedanken**, nur SFX.
+- Video-Pflicht: über 1 Minute, **keine Untertitel** (ab Video 54), Outro mit **@Knobelgedanken**, nur SFX. **Hintergründe immer detailreich und schön** (Skyline, Himmel mit Verlauf, Wolken, Licht, Leben im Bild) – nie leere Flächen.
 - **Nur EIN Erzähler, KEINE direkte Rede (Pflicht, ab Video 50 v2):** Die Hauptfigur erzählt die ganze Story im Erzähler-Modus. Keine Dialoge, keine Zitate anderer Figuren, keine zweite Stimme. Andere Figuren reagieren nur stumm im Bild.
 - **Schnell sprechen:** `build_voice.py` mit `TEMPO2 = 1.25`, `CAP = 0.12` (Pausen im Satz kurz).
 - **Stickman-3D-Look (ab Video 51):** weißer runder Kopf mit Gesicht + schwarzer Kontur, Körper aus schwarzen Kapseln (`stickify()` in `videos/51-billion/tools/parts/p5_billion.js`), Signatur-Accessoire in Signalfarbe (z. B. gelbe Cap).
