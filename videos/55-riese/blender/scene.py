@@ -28,7 +28,7 @@ def mat(name, col, emit=0., rough=.6, alpha=1.):
     if alpha < 1: b.inputs["Alpha"].default_value = alpha
     return m
 def hexc(h): h = h.lstrip("#"); return tuple((int(h[i:i + 2], 16) / 255) ** 2.2 for i in (0, 2, 4))
-M = {k: mat(k, hexc(c)) for k, c in dict(hood="#FF6B4E", legs="#3A3048", skin="#F8D2B0", eye="#17141F", grass="#6BBF59", roof="#B04A3A", door="#5A2F2A",
+M = {k: mat(k, hexc(c)) for k, c in dict(crane="#F6B73C", pot="#8A87A0", lake="#2DA0E0", straw="#FFFFFF", moon="#C8C6D0", crater="#A09EAC", hood="#FF6B4E", legs="#3A3048", skin="#F8D2B0", eye="#17141F", grass="#6BBF59", roof="#B04A3A", door="#5A2F2A",
      win="#BFE0F8", stand="#8A87A0", field="#3E9A50", bread="#D89A50", cloudm="#FFFFFF", plane="#F0EEF6", city="#A8A6B4", land="#5BBF6A", sea="#2A6AC8", heli="#E4493F").items()}
 M["atmo"] = mat("atmo", hexc("#78BEFF"), emit=1.5, alpha=.25); M["atmo"].blend_method = "BLEND" if hasattr(M["atmo"], "blend_method") else None
 HCOL = [mat(f"h{i}", hexc(c)) for i, c in enumerate(["#F2E3C8", "#FFB8A0", "#BFE0F8", "#F6D86A", "#C8E6A0", "#E0C8F0"])]
@@ -63,6 +63,9 @@ J = {k: mk("sph", M["hood" if k[0] in "se" else "legs" if k[0] in "kh" else "ski
 FT = {k: mk("sph", M["legs"], HC, name=k) for k in ("fL", "fR")}
 HD = mk("sph", M["skin"], HC, name="head"); EY = [mk("sph", M["eye"], HC, name=f"eye{i}") for i in range(2)]; MO = mk("sph", M["eye"], HC, name="mouth")
 HAND = {k: mk("sph", M["skin"], HC, name="hand" + k) for k in "LR"}
+RIG = bpy.data.objects.new("rig", None); link(RIG, HC)
+for ob in list(HC.objects):
+    if ob is not RIG: ob.parent = RIG
 
 def pose(t, o):
     """o: x,y (Bodenpunkt), z, walk (Phase oder None), kneel 0..1, hands {L:(x,y,z),R:...} lokal, look (x,z), smile, wide, mouthO"""
@@ -74,7 +77,7 @@ def pose(t, o):
     HD.location = head; HD.scale = (.15, .14, .155)
     lx, lz = o.get("look", (0, 0)); wd = 1 + o.get("wide", 0) * .4
     for i, s in enumerate((-1, 1)):
-        EY[i].location = head + Vector((s * .05 + lx * .02, -.13, .02 + lz * .015)); EY[i].scale = (.022, .012, .028 * wd)
+        EY[i].location = head + Vector((s * .05 + lx * .02, -.13, .02 + lz * .015)); EY[i].scale = (.022, .012, .004 if o.get("closed") else .028 * wd)
     sm = o.get("smile", 0); mo = o.get("mouthO", .15)
     MO.location = head + Vector((0, -.135, -.06)); MO.scale = (.03 + sm * .02, .01, .008 + mo * .03)
     hands = o.get("hands", {})
@@ -139,6 +142,19 @@ def build():
     for i in range(6):
         l = mk("sph", M["land"], c, name=f"land{i}"); l.parent = E; a, b = rnd.uniform(0, 6.28), rnd.uniform(-1, 1)
         l.location = (math.cos(a) * math.sqrt(1 - b * b) * .93, math.sin(a) * math.sqrt(1 - b * b) * .93, b * .93); l.scale = (.35, .35, .2); l.rotation_mode = "QUATERNION"; l.rotation_quaternion = Vector((0, 0, 1)).rotation_difference(Vector(l.location))
+    c = s["s6"] = coll("s6"); ground(c, M["grass"]); houses(c, .031, 15, 14, y0=.9, rows=4)              # Tag 6: Kran bringt Essen
+    mk("cyl", M["crane"], c, loc=(.75, .25, 1.05), sca=(.035, .035, 2.1)); mk("box", M["crane"], c, loc=(.42, .25, 2.08), sca=(.95, .05, .05))
+    mk("cyl", M["pot"], c, name="pot", sca=(.09, .09, .08)); mk("cyl", M["eye"], c, name="cable", sca=(.004, .004, 1))
+    tinyp(c, .5, -.6, .05, M["heli"])
+    c = s["s12"] = coll("s12"); ground(c, M["land"])                                                     # Tag 12: See mit Strohhalm leer trinken
+    for i in range(60): mk("cyl", M["city"], c, loc=(rnd.uniform(-6, 6), rnd.uniform(-2, 10), .005), sca=(rnd.uniform(.03, .15), rnd.uniform(.03, .12), .01))
+    mk("cyl", M["lake"], c, name="lake", loc=(.75, -.55, .006), sca=(.45, .3, .006)); mk("cyl", M["straw"], c, name="straw")
+    c = s["s17"] = coll("s17"); R2 = 60; mk("sph", M["sea"], c, loc=(0, 0, -R2), sca=(R2,) * 3)           # Tag 17: ganz Deutschland
+    for x, y, a, b in ((0, 6, 5, 9), (-6, 14, 6, 5), (7, 18, 7, 6), (-2, 25, 12, 6)): mk("sph", M["land"], c, loc=(x, y, -R2 + math.sqrt(R2 * R2 - x * x - y * y)), sca=(a, b, .05))
+    for i in range(25): mk("sph", M["cloudm"], c, loc=(rnd.uniform(-4, 4), rnd.uniform(-1, 9), .08), sca=(rnd.uniform(.1, .3), rnd.uniform(.1, .2), .03))
+    c = s["s22"] = coll("s22"); mo = mk("sph", M["moon"], c, name="moon", sca=(.72,) * 3)                 # Tag 22: Mond als Kissen
+    for i, (a, b, r) in enumerate(((-.5, .3, .2), (.4, -.2, .15), (.1, .6, .12), (-.2, -.6, .1), (.7, .4, .1))):
+        cr = mk("sph", M["crater"], c, name=f"cr{i}"); cr.parent = mo; cr.location = (a, -math.sqrt(max(0, 1 - a * a - b * b)) * .97, b); cr.scale = (r, .05, r)
     # Flugzeuge (Tag 7)
     c = SETS["s7"]
     for i in range(2):
@@ -165,20 +181,20 @@ def path(u, *pts):  # Catmull-Rom-ähnlich: weich durch mehrere Punkte
 def orbit(c, r, ang, z): return (c[0] + math.sin(ang) * r, c[1] - math.cos(ang) * r, z)
 
 # ---------- Shots ----------
-KEYS = ["t1", "t2", "t3", "t4", "abo", "t5", "t7", "t10", "t14", "t20", "t24", "morgen", "frage"]
+KEYS = ["t1", "t2", "t3", "t4", "abo", "t5", "t6", "t7", "t10", "t12", "t14", "t17", "t20", "t22", "t24", "morgen", "frage"]
 def shot_at(t):
     s = "hook"
     for k in KEYS:
         if t >= T[k]: s = k
     return s
-SETOF = {"hook": "s0", "t1": "s0", "t2": "s2", "t3": "s3", "t4": "s4", "abo": "s4", "t5": "s5", "t7": "s7", "t10": "s10", "t14": "s14", "t20": "s20", "t24": "s24", "morgen": "s24", "frage": "s24"}
-SKY = {"s0": (.45, .7, .95), "s2": (.45, .7, .95), "s3": (.45, .7, .95), "s4": (.35, .55, .9), "s5": (.35, .55, .9), "s7": (.3, .5, .9), "s10": (.2, .32, .7), "s14": (.06, .1, .35), "s20": (0, 0, .005), "s24": (0, 0, .005)}
+SETOF = {"hook": "s0", "t1": "s0", "t2": "s2", "t3": "s3", "t4": "s4", "abo": "s4", "t5": "s5", "t6": "s6", "t12": "s12", "t17": "s17", "t22": "s22", "t7": "s7", "t10": "s10", "t14": "s14", "t20": "s20", "t24": "s24", "morgen": "s24", "frage": "s24"}
+SKY = {"s0": (.45, .7, .95), "s2": (.45, .7, .95), "s3": (.45, .7, .95), "s4": (.35, .55, .9), "s5": (.35, .55, .9), "s6": (.35, .55, .9), "s7": (.3, .5, .9), "s12": (.15, .25, .6), "s17": (.03, .05, .25), "s22": (0, 0, .005), "s10": (.2, .32, .7), "s14": (.06, .1, .35), "s20": (0, 0, .005), "s24": (0, 0, .005)}
 def U(t, s): a = T[s] if s != "hook" else 0; i = KEYS.index(s) + 1 if s in KEYS else 0; b = T[KEYS[i]] if i < len(KEYS) else END; return clamp((t - a) / (b - a))
 
 def frame(t):
     s = shot_at(t); st = SETOF[s]; u = ease(U(t, s))
     for k, c in SETS.items(): c.hide_render = k != st
-    world(SKY[st], st in ("s20", "s24")); HC.hide_render = False
+    world(SKY[st], st in ("s20", "s22", "s24")); HC.hide_render = False; RIG.rotation_euler = (0, 0, 0); post = None
     o = {"look": (0, 0), "smile": 0, "mouthO": .15}
     if s == "hook":
         o.update(x=-1.2, wide=1, mouthO=.4); camera(path(U(t, s), (0, -6, 40), (1.5, -14, 9), (.4, -8, 2.2)), path(U(t, s), (0, 2, 0), (0, 2, 1.2), (-.6, 0, 1.2)))  # Einstieg von oben, Sturzflug runter zu ihm
@@ -211,6 +227,26 @@ def frame(t):
         o.update(x=xx, walk=ph, look=(0, -.7)); camera((xx - .7, -1.1, .1), (xx, 0, .9), 16)  # Tracking neben den Beinen, Hubschrauber vor der Linse
         for i in range(4):
             h = bpy.data.objects[f"heli{i}"]; a = t * 1.5 + i * 1.57; h.location = (xx + math.cos(a) * .5, math.sin(a) * .5 - .2, .7 + i * .12) if t > T["armee"] else (0, 0, -5)
+    elif s == "t6":
+        k = ease(seg(t, T["kran"] + .1, T["kran"] + 1.5)); pz = lerp(.05, 1.4, k); P = bpy.data.objects["pot"]; P.location = (.18, -.28, pz)
+        between(bpy.data.objects["cable"], (.18, -.28, pz + .08), (.18, -.28, 2.06), .004)
+        o.update(look=(.5, -.3) if t > T["kran"] else (0, .3), mouthO=.6 if k > .9 else .15, smile=.6 if k > .9 else 0)
+        camera(orbit((0, 0), 2.6, lerp(.7, -.2, U(t, s)), .25), (.1, 0, 1.25), 18)  # Froschperspektive, Kran im Bild
+    elif s == "t12":
+        lk = 1 - ease(seg(t, T["see"] + .4, T["see"] + 2.2)); L = bpy.data.objects["lake"]; L.scale = (.45 * lk + .01, .3 * lk + .01, .006)
+        dr = t > T["see"]; o.update(look=(.5, -.8) if dr else (0, 0), mouthO=.05 if dr else .15, closed=dr and t < T["see"] + 2.2, smile=.7 if t > T["see"] + 2.3 else 0)
+        def post(P, t=t, dr=dr):
+            m = P["head"] + Vector((.03, -.14, -.06)); k = ease(seg(t, T["see"], T["see"] + .35)); tip = m.lerp(Vector((.75, -.55, .01)), k)
+            S = bpy.data.objects["straw"]; between(S, m, tip, .018 if dr else 0)
+        camera(path(U(t, s), (2.8, -3.2, 2.6), (1.8, -3.6, 1.9)), (.35, -.2, .9), 28)  # hohe Schräge, Dolly
+    elif s == "t17":
+        o.update(hands={"R": (.1, -.17, .72)}, look=(math.sin(t * 1.1) * .8, -.3), wide=1)
+        camera(path(U(t, s), (1.3, 2.2, 2.5), (1.0, 1.6, 2.2)), (-.4, -5, -.3), 24)  # über die Schulter auf Deutschland
+    elif s == "t22":
+        mk_ = ease(seg(t, T["t22"], T["mond"] + .6)); lean = ease(seg(t, T["kissen"], T["kissen"] + .7)); MN = bpy.data.objects["moon"]
+        MN.location = (lerp(3.5, 0, mk_), lerp(1.6, 1.55, mk_), lerp(2.6, 1.35, mk_)); MN.rotation_euler = (0, 0, t * .2)
+        RIG.rotation_euler = (-.5 * lean, 0, 0); o.update(look=(.8, 0) if lean < .5 else (0, 0), wide=1 if lean < .5 else 0, closed=t > T["kissen"] + .5, smile=.7 if lean > .5 else 0)
+        camera(orbit((0, .6), 3.6, lerp(-1.1, -.6, U(t, s)), 1.3), (0, .6, 1.2), 30)  # seitlicher Orbit
     elif s == "t20":
         o.update(look=(math.sin(t * 1.3) * .7, .3), wide=1, mouthO=.05); camera(path(U(t, s), (0, -1.2, 4.5), (0, -2.5, 2.6), (0, -6, 1.2)), (0, 0, lerp(1.6, .6, U(t, s))))  # Aus dem All auf seinen Kopf, dann zurück
     elif s in ("t24", "morgen", "frage"):
@@ -227,7 +263,9 @@ def frame(t):
     if t0 > 0:
         w = 1 - ease(seg(t, t0, t0 + .3)); d = 1 if KEYS.index(s) % 2 else -1
         cam.location = (cam.location[0] + d * w * 1.6, cam.location[1], cam.location[2] + w * .3)
-    pose(t, o)
+    P = pose(t, o)
+    if post: post(P)
+    elif "straw" in bpy.data.objects: bpy.data.objects["straw"].scale = (0, 0, 0)
 
 FR = [int(x) for x in os.environ["FRAMES"].split(",")] if os.environ.get("FRAMES") else range(F0, min(F1, int(END * FPS)))
 for f in FR:

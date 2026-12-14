@@ -7,7 +7,7 @@ def clip(i, s, e, inner, style="", tr=0):
     tl.append(f'    tl.fromTo("#{i}", {{ opacity: 0, scale: 0.6, y: 30 }}, {{ opacity: 1, scale: 1, y: 0, duration: 0.28, ease: "back.out(2.6)" }}, {s:.2f});')
     tl.append(f'    tl.to("#{i}", {{ opacity: 0, scale: 0.9, duration: 0.12 }}, {e - 0.13:.2f});')
 # HUD oben: TAG x + Größe
-N = [("t1", "1", "1,80 m"), ("t2", "2", "3,60 m"), ("t3", "3", "7,20 m"), ("t4", "4", "14,4 m"), ("t5", "5", "28,8 m"), ("t7", "7", "115 m"), ("t10", "10", "921 m"), ("t14", "14", "14,7 km"), ("t20", "20", "943 km"), ("t24", "24", "15.099 km")]
+N = [("t1", "1", "1,80 m"), ("t2", "2", "3,60 m"), ("t3", "3", "7,20 m"), ("t4", "4", "14,4 m"), ("t5", "5", "28,8 m"), ("t6", "6", "57,6 m"), ("t7", "7", "115 m"), ("t10", "10", "921 m"), ("t12", "12", "3,7 km"), ("t14", "14", "14,7 km"), ("t17", "17", "118 km"), ("t20", "20", "943 km"), ("t22", "22", "3.775 km"), ("t24", "24", "15.099 km")]
 for k, (key, n, h) in enumerate(N):
     t0 = T[key]; t1 = T["abo"] if key == "t4" else (T[N[k + 1][0]] if k + 1 < len(N) else T["cut"])
     items.append(f'    <div id="hn{k}" class="clip hud" data-start="{t0:.2f}" data-duration="{t1 - t0:.2f}" data-track-index="1">TAG {n} <span class="ic">📏</span> <span class="cnt">{h}</span></div>')

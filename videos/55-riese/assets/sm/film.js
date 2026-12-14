@@ -2,7 +2,7 @@
 // Engine des /stickman-Plugins, 1080×1920. Zeiten aus timing.js (T).
 const FY = 1250, HS = .85, HX = 540;               // Bodenlinie, Figurgröße, Standort der Hauptfigur
 const FONT = '"Lilita One", Arial, sans-serif';
-const BLINKS = []; for (let b = .7; b < 62; b += 2.9 + ((b * 7) % 1.3)) BLINKS.push(b);
+const BLINKS = []; for (let b = .7; b < 80; b += 2.9 + ((b * 7) % 1.3)) BLINKS.push(b);
 
 // ---------- Grundformen ----------
 function fill(x, top, bot, y0 = -1600, y1 = 3600) { const g = x.createLinearGradient(0, y0, 0, y1); g.addColorStop(0, top); g.addColorStop(1, bot); x.fillStyle = g; x.fillRect(-2000, y0, 5100, y1 - y0) }
@@ -107,18 +107,33 @@ shot(T.t4, (u) => push(u, [540, 900, .85], [540, 900, 1.0]), (x, t, u, cam) => {
 shot(T.abo, (u) => push(u, [540, 860, 1.4], [540, 840, 1.55]), (x, t, u, cam) => { const b = layer('bg', cam, .5); daySky(b, 1); grass(x); stadium(x, 45); const up = ease(seg(t, T.abo + .2, T.abo + .6)); actor(x, 'h', HERO, hero(t, { hands: { r: [lerp(96, 120, up), lerp(222, -150, up)] }, showH: { r: up > .5 }, mouth: 1, brow: .6 }), cam) });
 // 6) Tag 5: 29 m – größer als jedes Haus
 shot(T.t5, (u) => push(u, [540, 1000, .7], [540, 900, .95]), (x, t, u, cam) => { const b = layer('bg', cam, .5); daySky(b, 1); grass(x);houses(x, 22, 9, 12); actor(x, 'h', HERO, hero(t, { look: Math.sin(t * 1.5) * .6, lookY: .8, brow: .9, open: .3 }), cam);houses(x, 26, 5, 22) });
+// 6b) Tag 6: 58 m – Mama bringt das Essen mit dem Kran
+function crane(x, cx, top, jx) { x.fillStyle = '#F6B73C'; x.fillRect(cx - 16, top, 32, FY - top); x.strokeStyle = '#C8841C'; x.lineWidth = 4; for (let y = top; y < FY - 30; y += 34) { x.beginPath(); x.moveTo(cx - 16, y); x.lineTo(cx + 16, y + 34); x.stroke() } x.fillRect(jx, top - 6, cx + 90 - jx, 16); x.fillStyle = '#3A3854'; x.fillRect(cx + 40, top - 2, 50, 40); x.fillStyle = '#BFD8EA'; x.fillRect(cx - 30, top + 16, 28, 22) }
+function pot(x, cx, cy) { x.fillStyle = '#8A87A0'; x.beginPath(); x.roundRect(cx - 40, cy, 80, 56, 12); x.fill(); x.fillStyle = '#6A6880'; x.fillRect(cx - 50, cy, 100, 10); x.strokeStyle = 'rgba(255,255,255,.7)'; x.lineWidth = 5; for (const d of [-18, 0, 18]) { x.beginPath(); x.moveTo(cx + d, cy - 8); x.quadraticCurveTo(cx + d + 10, cy - 24, cx + d, cy - 40); x.stroke() } }
+shot(T.t6, (u) => push(u, [560, 980, .78], [600, 880, .95]), (x, t, u, cam) => { const b = layer('bg', cam, .5); daySky(b, 1); grass(x); houses(x, 11, 13, 12); const p = giant(t, { x: 460, look: t > T.kran ? .7 : 0, lookY: .3, mouth: t > T.kran + 1.4 ? .2 : .6, open: t > T.kran + 1.4 ? .8 : 0, brow: .5 }); const h = headW(p); crane(x, 900, h[1] - 140, h[0] + 60); actor(x, 'h', HERO, p, cam);
+  const k = easeIO(seg(t, T.kran + .1, T.kran + 1.5)), py = lerp(FY - 60, h[1] + 60, k); x.strokeStyle = '#2A1838'; x.lineWidth = 3; x.beginPath(); x.moveTo(h[0] + 110, h[1] - 140); x.lineTo(h[0] + 110, py); x.stroke(); pot(x, h[0] + 110, py); tiny(x, 760, FY, 11, '#E4493F') });
 // 7) Tag 7: 115 m – Flugzeuge fliegen um ihn herum
 shot(T.t7, (u) => push(u, [540, 700, 1.1], [540, 820, .95]), (x, t, u, cam) => { const b = layer('bg', cam, .5); daySky(b, 1); for (let i = 0; i < 4; i++) cloud(b, ((t * 40 + i * 400) % 1600) - 200, 200 + i * 130, .6); grass(x);houses(x, 5.5, 30, 12); const p = giant(t, { look: kf(t, [[T.flug, 0], [T.flug + .4, -.8], [T.flug + 1.4, .8]]), lookY: -.3, wide: t > T.flug ? 1.2 : 0, brow: 1, open: .4 }); actor(x, 'h', HERO, p, cam); const h = headW(p);
   if (t > T.flug - .3) { const k = (t - T.flug + .3); jet(x, 1300 - k * 700, h[1] - 120 + Math.sin(k * 2) * 30, .35, -.1); jet(x, -250 + k * 600, h[1] + 240, .3, .15) } });
 // 8) Tag 10: fast 1 km – Wolken im Gesicht, Erdbeben
 shot(T.t10, (u, t) => { const q = quake(t, STEPS10()); return C(540 + Math.sin(t * 80) * 20 * q, 860 + Math.cos(t * 70) * 16 * q, .95, [3, 0]) }, (x, t, u, cam) => { const b = layer('bg', cam, .5); daySky(b, 2); grass(x);houses(x, .7, 80, 14); const p = giant(t, { blink: t > T.wolken && t < T.beben ? .6 : 0, brow: .8, sad: .4, mouth: -.3 }); actor(x, 'h', HERO, p, cam); const h = headW(p);
   if (t > T.wolken) { cloud(x, h[0] - 150, h[1] + 50, .8, .9); cloud(x, h[0] + 150, h[1] - 60, .7, .8) } for (const k of STEPS10()) if (t > k && t < k + .8) { const a = 1 - (t - k) / .8; x.fillStyle = `rgba(200,170,120,${a * .6})`; x.beginPath(); x.ellipse(540, FY, 300 + (t - k) * 500, 40 + (t - k) * 40, 0, 0, 7); x.fill() } });
+// 8b) Tag 12: fast 4 km – trinkt einen See mit dem Strohhalm
+shot(T.t12, (u) => push(u, [540, 900, .85], [580, 860, 1.0]), (x, t, u, cam) => { const b = layer('bg', cam, .5); daySky(b, 1); for (let i = 0; i < 3; i++) cloud(b, 100 + i * 420, 700 + (i % 2) * 120, .4, .8); cityMap(x, t); const lk = 1 - easeIO(seg(t, T.see + .4, T.see + 2.2)); if (lk > 0) { x.fillStyle = '#2DA0E0'; x.beginPath(); x.ellipse(860, FY + 160, 190 * lk + 4, 60 * lk + 2, 0, 0, 7); x.fill() } x.fillStyle = 'rgba(110,90,60,.5)'; x.beginPath(); x.ellipse(860, FY + 160, 194, 62, 0, 0, 7); x.fill();
+  const dr = t > T.see; const p = giant(t, { look: dr ? .6 : 0, lookY: dr ? .6 : .2, mouth: dr ? -.2 : .6, brow: dr ? .3 : .6, blink: dr && t < T.see + 2.2 ? .5 : 0, laugh: t > T.see + 2.3 ? 1 : 0 }); actor(x, 'h', HERO, p, cam); const h = headW(p);
+  if (dr) { const k = easeIO(seg(t, T.see, T.see + .35)), mx = h[0] + 28 * p.s, my = h[1] + 40 * p.s; x.lineCap = 'round'; x.strokeStyle = '#fff'; x.lineWidth = 16; x.beginPath(); x.moveTo(mx, my); x.lineTo(lerp(mx, 860, k), lerp(my, FY + 160, k)); x.stroke(); x.setLineDash([22, 22]); x.strokeStyle = '#E4493F'; x.stroke(); x.setLineDash([]) } });
 // 9) Tag 14: 15 km – über Städte steigen, Armee ratlos
 const W14 = makeWalk({ pts: [[300, FY], [780, FY]], t0: T.staedte, t1: T.armee + .3, steps: 3, s: HS });
 shot(T.t14, (u) => push(u, [540, 860, .85], [600, 880, .9]), (x, t, u, cam) => { const b = layer('bg', cam, .5); fill(b, '#0E1440', '#7FA8E8', -1600, 1300); cityMap(x, t); const q = W14.at(t); const p = hero(t, { x: q.c[0], y: standY(q.c[1], q.s), look: .6, lookY: .5, brow: .7 }); walkPose(p, q); actor(x, 'h', HERO, p, cam);
   if (t > T.armee) for (let i = 0; i < 4; i++) { const hx = p.x - 300 + i * 190 + Math.sin(t * 2 + i) * 30; heli(x, hx, FY - 300 - i * 60, .18, t + i) } });
+// 9b) Tag 17: 118 km – sieht ganz Deutschland
+shot(T.t17, (u) => push(u, [540, 860, .95], [540, 820, 1.1]), (x, t, u, cam) => { const b = layer('bg', cam, .5); fill(b, '#0A1030', '#5A8AE0', -1600, 1300); stars(b, 40); horizon(x, 6000); for (let i = 0; i < 5; i++) cloud(x, -100 + i * 300, FY - 230 + (i % 2) * 30, .35, .9); const p = hero(t, { y: standY(FY + 200, HS), hands: { r: [70, -130] }, look: Math.sin(t * 1.1) * .8, lookY: .5, wide: 1, brow: 1, open: .3 }); actor(x, 'h', HERO, p, cam) });
 // 10) Tag 20: Kopf im Weltall
 shot(T.t20, (u) => push(u, [540, 900, .9], [540, 760, 1.2]), (x, t, u, cam) => { const b = layer('bg', cam, .5); space(b, t); horizon(x, 2600); actor(x, 'h', HERO, hero(t, { y: standY(FY + 300, HS), look: Math.sin(t * 1.3) * .7, lookY: -.3, wide: 1, brow: 1.1, open: .3, mouth: -.2 }), cam) });
+// 10b) Tag 22: größer als der Mond – Mond als Kissen
+function moon(x, cx, cy, r) { x.fillStyle = '#C8C6D0'; x.beginPath(); x.arc(cx, cy, r, 0, 7); x.fill(); x.fillStyle = '#A09EAC'; for (const [a, b, c] of [[-.3, -.2, .22], [.35, .1, .16], [-.05, .45, .12], [.2, -.45, .1]]) { x.beginPath(); x.arc(cx + a * r, cy + b * r, c * r, 0, 7); x.fill() } }
+shot(T.t22, (u) => push(u, [540, 860, .9], [560, 760, 1.25]), (x, t, u, cam) => { const b = layer('bg', cam, .5); space(b, t); const sl = t > T.kissen + .3, k = easeIO(seg(t, T.kissen, T.kissen + .6)); const p = hero(t, { y: standY(FY + 100, HS) + Math.sin(t * 1.2) * 10, tilt: k * .3, look: sl ? 0 : .8, lookY: .2, wide: sl ? 0 : 1, blink: sl ? 1 : 0, mouth: sl ? .5 : .3, brow: .4 }); const h = headW(p);
+  const mk = easeIO(seg(t, T.t22, T.mond + .6)); moon(x, lerp(1300, h[0] + 170, mk), h[1] + lerp(-200, 40, mk), 120); actor(x, 'h', HERO, p, cam); if (sl) txt(x, 'Z z z', h[0] - 160, h[1] - 170 - (t * 30 % 40), 60, '#fff', '#17141F') });
 // 11) Tag 24: größer als die Erde – hält sie wie einen Ball
 shot(T.t24, (u) => push(u, [540, 860, .85], [540, 820, 1.0]), (x, t, u, cam) => { const b = layer('bg', cam, .5); space(b, t); const k = easeIO(seg(t, T.ball, T.ball + .8)); const p = hero(t, { y: standY(FY + 100, HS) + Math.sin(t * 1.2) * 10, hands: { l: [lerp(-96, -150, k), lerp(222, 40, k)], r: [lerp(96, 150, k), lerp(222, 40, k)] }, look: 0, lookY: k * .7, mouth: .6, brow: .4, laugh: k > .9 ? 1 : 0 }); actor(x, 'h', HERO, p, cam);
   const ex = lerp(860, 540, k), ey = lerp(560, p.y + 140, k); earth(x, ex, ey, lerp(240, 150, k), t * .2); if (k > .9) for (const s of ['l', 'r']) { const h = h2w(p, s); openHand(x, h[0], h[1], 0, HERO, .9) } });
@@ -131,4 +146,4 @@ const CUTS = S.map((s) => Math.round(s.t0 * FPS)).concat([Math.round(T.ende * FP
 FILM = { dur: T.ende, cuts: CUTS, fadeIn: 0, fadeOut: 0,
   cam(s, u, t) { return S[s].cam(u, t) },
   draw(t, cam, s, u) { layer('bg', cam, .55); const x = layer('mid', cam); S[s].draw(x, t, u, cam); comp([['bg', cam.b[0]], ['mid', 0]]);
-    for (const k of ['t2', 't3', 't4', 't5', 't7', 't10', 't14', 't20', 't24']) flash(t, T[k], .2, '255,255,255', .4) } };
+    for (const k of ['t2', 't3', 't4', 't5', 't6', 't7', 't10', 't12', 't14', 't17', 't20', 't22', 't24']) flash(t, T[k], .2, '255,255,255', .4) } };

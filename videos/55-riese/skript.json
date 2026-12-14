@@ -65,6 +65,15 @@
  {
   "who": "N",
   "voice": "1c98b822",
+  "text": "Tag sechs: achtundfünfzig Meter. Seine Mama bringt ihm das Essen mit einem Kran.",
+  "tts": "Tag sechs: achtundfünfzig Meter. Seine Mama bringt ihm das Essen mit einem Kran.",
+  "pause_after": 0.3,
+  "engine": "voicestudio",
+  "tempo": 1.0
+ },
+ {
+  "who": "N",
+  "voice": "1c98b822",
   "text": "Tag sieben: hundertfünfzehn Meter. Flugzeuge müssen um ihn herumfliegen.",
   "tts": "Tag sieben: hundertfünfzehn Meter. Flugzeuge müssen um ihn herumfliegen.",
   "pause_after": 0.3,
@@ -83,6 +92,15 @@
  {
   "who": "N",
   "voice": "1c98b822",
+  "text": "Tag zwölf: fast vier Kilometer. Er trinkt einen ganzen See leer, in einem Schluck.",
+  "tts": "Tag zwölf: fast vier Kilometer. Er trinkt einen ganzen See leer, in einem Schluck.",
+  "pause_after": 0.3,
+  "engine": "voicestudio",
+  "tempo": 1.0
+ },
+ {
+  "who": "N",
+  "voice": "1c98b822",
   "text": "Tag vierzehn: fünfzehn Kilometer. Er steigt über ganze Städte, und die Armee weiß nicht, was sie tun soll.",
   "tts": "Tag vierzehn: fünfzehn Kilometer. Er steigt über ganze Städte, und die Armee weiß nicht, was sie tun soll.",
   "pause_after": 0.3,
@@ -92,8 +110,26 @@
  {
   "who": "N",
   "voice": "1c98b822",
+  "text": "Tag siebzehn: hundertachtzehn Kilometer. Er kann ganz Deutschland auf einmal sehen.",
+  "tts": "Tag siebzehn: hundertachtzehn Kilometer. Er kann ganz Deutschland auf einmal sehen.",
+  "pause_after": 0.3,
+  "engine": "voicestudio",
+  "tempo": 1.0
+ },
+ {
+  "who": "N",
+  "voice": "1c98b822",
   "text": "Tag zwanzig: neunhundert Kilometer. Sein Kopf steckt im Weltall.",
   "tts": "Tag zwanzig: neunhundert Kilometer. Sein Kopf steckt im Weltall.",
+  "pause_after": 0.3,
+  "engine": "voicestudio",
+  "tempo": 1.0
+ },
+ {
+  "who": "N",
+  "voice": "1c98b822",
+  "text": "Tag zweiundzwanzig: fast viertausend Kilometer. Er ist größer als der Mond und benutzt ihn als Kissen.",
+  "tts": "Tag zweiundzwanzig: fast viertausend Kilometer. Er ist größer als der Mond und benutzt ihn als Kissen.",
   "pause_after": 0.3,
   "engine": "voicestudio",
   "tempo": 1.0
