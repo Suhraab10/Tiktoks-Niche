@@ -18,6 +18,11 @@ hud("u2", T["k94"] + 0.3, E, "UMZUGSHELFER HEUTE", 2)
 # Meme-Texte
 for i, (t0, t1, txt) in enumerate([(T["hat"] + 0.2, T["ich"], "Bro hat Wurzeln geschlagen 💀"), (T["bub"] + 0.5, T["moment"], "Bro ist ein Gebirge 💀"), (T["beitrag"] + 0.2, T["ehrlich"], "Bro hat fürs Arbeiten BEZAHLT 💀")]):
     clip(f"m{i}", t0, t1, f'<div class="meme">{txt}</div>', "top:330px;", 3)
+# 4. Wand (Pflicht in jedem Video): Abo-Button + Like-Herz während des Freeze
+A0, A1 = T["abo"] + 0.25, T["warb"] - 0.05
+clip("abo", A0, A1, '<div class="sub"><span class="bell">🔔</span> ABONNIEREN</div><div class="like"><span class="heart">❤️</span> LIKE</div>', "top:330px;", 5)
+tl.append(f'    tl.to("#abo .bell", {{ rotation: 20, duration: 0.08, yoyo: true, repeat: 7 }}, {A0 + 0.5:.2f});')
+tl.append(f'    tl.fromTo("#abo .like", {{ scale: 0.4, opacity: 0 }}, {{ scale: 1, opacity: 1, duration: 0.3, ease: "back.out(3)" }}, {A0 + 1.2:.2f}); tl.to("#abo .heart", {{ scale: 1.35, duration: 0.15, yoyo: true, repeat: 3 }}, {A0 + 1.6:.2f});')
 # Ende: Frage + Folgen
 A = T["cut"] + 0.3
 clip("frage", A, E, '<div class="ask">Hebst du schon – oder liegst du noch? 💪<br><small>💬 Schreib\'s in die Kommentare!</small></div><div class="sub"><span class="bell">🔔</span> FOLGEN</div><div class="handle">@Knobelgedanken</div><div id="tap" class="tap">👆</div>', "top:420px;", 6)

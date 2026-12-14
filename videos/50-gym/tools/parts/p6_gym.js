@@ -21,7 +21,7 @@ function tears(c, t) { TEARS.forEach((d, i) => { c.mouth.parent.add(d); d.visibl
 // ---------- Besetzung ----------
 const ICHP = V(0, 0, 3.4);
 const inHall = (t) => t >= T.leer && t < T.cut;
-const giga = (t) => IN(T.giga1, T.auf, t) || IN(T.giga2, T.frage, t);
+const giga = (t) => IN(T.giga1, T.abo, t) || IN(T.giga2, T.frage, t);
 const press = (t) => (IN(T.huss, T.hussE + 0.1, t) ? 0.5 + 0.5 * Math.cos((t - T.huss) * Math.PI * 2 / 0.42) : 0.5 + 0.5 * Math.cos(t * 3.6));
 function lieOnBench(b, t) { show(b); const p = G3(0, 0.75, 0.75); b.root.position.copy(p); b.root.rotation.set(-Math.PI / 2, 0, 0);
   b.legs.forEach((l) => l.rotation.set(1.45, 0, 0)); const k = press(t); b.arms.forEach((a, i) => { a.rotation.set(-Math.PI / 2, 0, i ? -0.12 : 0.12); a.scale.set(1, 0.55 + 0.45 * k, 1); });
@@ -55,6 +55,7 @@ function cast(t) {
       if (t > T.inv) { b.expr = "squint"; kb.arms[1].rotation.set(-1.0, 0, 0.1); }
       if (t > T.drei) { kb.expr = "neutral"; kb.neck.rotation.x = -0.1; }
       if (t > T.giga1) { at(b, GX + 1.0, UGY, 3, 0); at(kb, GX - 1.2, UGY, 3, 0); flex(b); flex(kb); b.expr = "angry"; kb.expr = "neutral"; b.closed = 0.35; BUCKET.visible = false; }
+      if (t >= T.abo) { resetPose(b); at(b, GX + 1.0, UGY, 3, 0); const u = smooth(T.abo, T.abo + 0.5, t); b.expr = "smile"; b.closed = 0; b.arms[1].rotation.set(-1.55 * u, 0, -0.15); b.neck.rotation.set(-0.05, 0, 0.08 * Math.sin(t * 3)); }
     } else if (t < T.chef) {
       at(kb, GX - 3, UGY, -9, 0.4); kb.arms[1].rotation.set(-1.2, 0, 0.1);
       if (t < T.kartons) { at(b, GX + 1.2, UGY, 2.8, 0); face(b, GX - 6, -7); b.expr = "squint"; b.neck.rotation.x = 0.15; }
@@ -118,7 +119,9 @@ const gigaCuts = (t0, t1, alt) => { const L = (t1 - t0) / 3;
   shot(t0, t0 + L, fixed(G3(alt ? 0.5 : -0.5, 1.2, 9.8), G3(alt ? 0.3 : -0.3, 1.1, 9.0), G3(-0.35, 2.0, 3), 56, 52), GG);
   shot(t0 + L, t0 + 2 * L, (lt, t, d) => { const h = headW(KOLOSS); const a = (alt ? -0.5 : -1.1) - lt * 0.5; camera.position.copy(h.clone().add(V(Math.sin(a) * 1.6, -0.45, Math.cos(a) * 1.6))); camera.up.set(0, 1, 0); camera.lookAt(h.clone().add(V(0, -0.2, 0))); camera.fov = 44; camera.updateProjectionMatrix(); }, GG);
   shot(t0 + 2 * L, t1, (lt, t, d) => { const h = headW(ICH); camSpline(lt, d, [h.clone().add(V(alt ? -1.4 : 1.4, -0.6, 1.0)), h.clone().add(V(alt ? -1.1 : 1.1, -0.55, 0.8))], [h.clone().add(V(0, -0.15, 0))], ease.sine, 46, 40); }, GG); };
-gigaCuts(T.giga1, T.auf, false);
+gigaCuts(T.giga1, T.abo, false);
+// 4. Wand: Bild friert ein, ich dreh mich zur Kamera – Abo + Like
+shot(T.abo, T.warb, (lt, t, d) => faceCam(ICH, 2.3, 0, 0.15, 46, 42, 0.05)(lt, t, d), { hall: 1, freeze: 1 });
 // 7) Moment… Kartons?! – Über die Schulter, dann Crash-Zoom aufs Etikett
 shot(T.auf, T.kartons, fixed(G3(2.9, 2.2, 5.4), G3(2.5, 2.1, 4.9), G3(-4, 0.9, -6), 50, 46), HL);
 shot(T.kartons, T.lauf, (lt, t, d) => { const u = ease.out(clamp(lt / 0.35)); camera.position.copy(G3(3.6, 1.7, 4.8).lerp(G3(2.55, 0.5, 2.25), u)); camera.up.set(0, 1, 0); camera.lookAt(G3(2.2, 0.24, 1.25)); camera.fov = lerp(50, 30, u); camera.updateProjectionMatrix(); shakeCam(t, 0.004 * (1 - u)); }, HL);
@@ -152,12 +155,13 @@ function renderAt(t) {
   if (s.dawn) { g.warm.value = 0.32; g.vig.value = 0.4; }
   if (hall) { g.warm.value = 0.02; g.sat.value = 1.08; }
   if (s.bw) { g.sat.value = lerp(1.0, 0.0, smooth(s.s, s.e, t)); g.vig.value = 0.45; }
+  if (s.freeze) { g.sat.value = 0.25; g.vig.value = 0.5; }
   if (s.giga) { g.sat.value = 0; g.vig.value = 0.65; g.dark.value = 0.04; g.grain.value = 0.03; } else g.grain.value = 0.012;
   TOWN.updateMatrixWorld(true);
   s.f(lt, t, d);
   const fl = (t0, dur, k, col) => { if (t > t0 - 0.02 && t < t0 + dur) { g.flash.value = Math.max(g.flash.value, k * (1 - (t - t0) / dur)); g.flashCol.value.set(col); } };
   for (const [a, b] of [[T.giga1, T.auf], [T.giga2, T.frage]]) for (let k = 0; k < 3; k++) fl(a + k * (b - a) / 3, 0.12, 0.55, "#ffffff");
-  fl(T.kartons, 0.15, 0.4, "#ffffff"); fl(T.schrei, 0.2, 0.45, "#ff2040"); fl(T.cut, 0.12, 0.6, "#ffffff");
+  fl(T.kartons, 0.15, 0.4, "#ffffff"); fl(T.abo, 0.2, 0.5, "#ffffff"); fl(T.warb, 0.2, 0.5, "#ffffff"); fl(T.schrei, 0.2, 0.45, "#ff2040"); fl(T.cut, 0.12, 0.6, "#ffffff");
   camera.near = 0.03; camera.far = 2000; camera.updateProjectionMatrix();
   bloom.strength = s.giga ? 0.45 : 0.25; bloom.threshold = 0.9;
   rpass.scene = TOWN; camera.updateMatrixWorld(true);

@@ -44,11 +44,12 @@
   "who": "K",
   "voice": "1c98b822",
   "text": "Bub. Du machst des falsch. Des Gewicht is ned schwer. Du bist nur zu leicht.",
-  "tts": "Bub. Du machst des falsch. Des Gewicht is ned schwer. Du bist nur zu leicht.",
+  "tts": "Bub! Du machst des falsch. Des Gewicht is ned schwer. Du bist nur zu leicht.",
   "pause_after": 0.6,
   "engine": "voicestudio",
   "tempo": 0.92,
-  "fx": "rubberband=pitch=0.74"
+  "fx": "rubberband=pitch=0.74",
+  "seed": 23
  },
  {
   "who": "N",
@@ -83,6 +84,15 @@
  {
   "who": "N",
   "voice": "1c98b822",
+  "text": "Kurze Pause! Abonnier und lass ein Like da, für mehr Storys. So. Weiter geht's.",
+  "tts": "Kurze Pause! Abonnier und lass ein Like da, für mehr Storys. So. Weiter geht's.",
+  "pause_after": 0.3,
+  "engine": "voicestudio",
+  "tempo": 1.05
+ },
+ {
+  "who": "N",
+  "voice": "1c98b822",
   "text": "Aber dann fällt mir was auf. Die Hanteln sind… Kartons.",
   "tts": "Aber dann fällt mir was auf. Die Hanteln sind. Kartons?",
   "pause_after": 0.4,
@@ -112,11 +122,12 @@
   "who": "C",
   "voice": "1c98b822",
   "text": "Danke für drei Jahre Hilfe beim Umzug. Und danke für den Mitgliedsbeitrag.",
-  "tts": "Danke für drei Jahre Hilfe beim Umzug. Und danke für den Mitgliedsbeitrag.",
+  "tts": "Danke für drei Jahre Hilfe beim Umzug. Und danke für den Mitglieds-Beitrag.",
   "pause_after": 0.5,
   "engine": "voicestudio",
   "tempo": 0.95,
-  "fx": "rubberband=pitch=0.86"
+  "fx": "rubberband=pitch=0.86",
+  "seed": 23
  },
  {
   "who": "K",

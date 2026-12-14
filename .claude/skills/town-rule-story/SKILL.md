@@ -20,6 +20,7 @@ description: Erstellt virale deutsche TikTok-Videos in der Nische "In dieser Sta
 - **Keine Stimmklone realer Personen.** Nur die eigene Stimme des Creators (`voice-ref/`) oder Standardstimmen.
 - **VoiceStudio-Docker (31 GB) nicht löschen.**
 - Video-Pflicht: über 1 Minute, Untertitel mit schwarzer Kontur, Outro mit **@Knobelgedanken**, nur SFX.
+- **Abo-Pause in JEDEM Video (Pflicht, ab Video 50):** etwa in der Mitte die 4. Wand brechen – Bild friert ein (Entsättigung + weißer Blitz), Ich-Figur dreht sich zur Kamera und zeigt drauf, Erzähler: „Kurze Pause! Abonnier und lass ein Like da, für mehr Storys. So. Weiter geht's.“ (~3,5 s), Overlay „🔔 ABONNIEREN“ + „❤️ LIKE“, Blitz zurück. Audio fertig wiederverwendbar: `videos/49-zahl-ueber-kopf/assets/voice/seg06.mp3` + `.json` (eigene Stimme). Vorlage: Video 50 (`shot(T.abo, T.warb …)`, `build_info.py`).
 - Fertiges Video dem Creator direkt schicken; bei „vertrau dir, render direkt“ ohne Hörprobe rendern, sonst vorher Hörprobe.
 
 > **Feste Vorgabe: KEINE Hintergrundmusik in den Videos** – nur Stimme, Soundeffekte und Atmo. (Ältere Abschnitte zu Musik unten gelten nicht mehr.)

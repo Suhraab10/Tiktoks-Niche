@@ -10,9 +10,9 @@ T = {
   "ausser": word(0, "Außer") - 0.05, "baeck": st(1) - 0.1, "nach": word(1, "Mein") - 0.05, "hat": word(1, "Hat") - 0.05,
   "ich": st(2) - 0.1, "fuenf": word(2, "Fünf") - 0.05, "leer": st(3) - 0.1, "halle": word(3, "Die") - 0.05,
   "huss": st(4) - 0.05, "hussE": en(4), "bub": st(5) - 0.1, "gew": word(5, "Des", 1) - 0.05, "moment": st(6) - 0.1, "inv": st(7) - 0.1,
-  "drei": st(8) - 0.1, "giga1": en(8) + 0.1, "auf": st(9) - 0.1, "kartons": word(9, "Kartons") - 0.05, "lauf": st(10) - 0.1, "trainer": word(10, "Der") - 0.05,
-  "schrei": st(11) - 0.1, "chef": st(12) - 0.1, "beitrag": word(12, "Und") - 0.05, "k94": st(13) - 0.1, "ehrlich": st(14) - 0.1, "giga2": en(14) + 0.1,
-  "frage": st(15) - 0.1, "cut": en(15) + 0.4,
+  "drei": st(8) - 0.1, "giga1": en(8) + 0.1, "abo": st(9) - 0.1, "warb": st(10) - 0.1, "auf": st(10) - 0.1, "kartons": word(10, "Kartons") - 0.05, "lauf": st(11) - 0.1, "trainer": word(11, "Der") - 0.05,
+  "schrei": st(12) - 0.1, "chef": st(13) - 0.1, "beitrag": word(13, "Und") - 0.05, "k94": st(14) - 0.1, "ehrlich": st(15) - 0.1, "giga2": en(15) + 0.1,
+  "frage": st(16) - 0.1, "cut": en(16) + 0.4,
 }
 T["ende"] = T["cut"] + 3.6
 T = {k: round(v, 2) for k, v in T.items()}
