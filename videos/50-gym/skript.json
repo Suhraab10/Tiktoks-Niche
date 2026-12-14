@@ -11,7 +11,7 @@
  {
   "who": "N",
   "voice": "1c98b822",
-  "text": "Der Bäcker? Isst seine eigenen Croissants. Mein Nachbar? Hat seit zweitausendneunzehn das Sofa nicht verlassen.",
+  "text": "Der Bäcker? Isst seine eigenen Croissants. Mein Nachbar? Hat seit 2019 das Sofa nicht verlassen.",
   "tts": "Der Bäcker? Isst seine eigenen Croissants. Mein Nachbar? Hat seit zweitausendneunzehn das Sofa nicht verlassen.",
   "pause_after": 0.6,
   "engine": "voicestudio"
@@ -132,7 +132,7 @@
  {
   "who": "K",
   "voice": "1c98b822",
-  "text": "Ich schlepp hier seit neunzehnhundertvierundneunzig Kartons. Bester Pump der Welt.",
+  "text": "Ich schlepp hier seit 1994 Kartons. Bester Pump der Welt.",
   "tts": "Ich schlepp hier seit neunzehnhundertvierundneunzig Kartons. Bester Pump der Welt.",
   "pause_after": 0.6,
   "engine": "voicestudio",
