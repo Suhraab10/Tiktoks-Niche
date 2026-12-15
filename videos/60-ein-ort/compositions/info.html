@@ -1,0 +1,99 @@
+<template>
+  <style>
+    @font-face { font-family: "Lilita One"; src: url("assets/fonts/LilitaOne.ttf") format("truetype"); }
+    @font-face { font-family: "Emoji"; src: url("assets/fonts/NotoColorEmoji.ttf"); }
+    #root { position: absolute; inset: 0; pointer-events: none; font-family: "Lilita One", "Emoji", sans-serif; color: #fff; }
+    .box { position: absolute; left: 90px; width: 900px; display: flex; flex-direction: column; align-items: center; text-align: center; }
+    .hud { position: absolute; left: 0; right: 0; margin: 0 auto; width: fit-content; top: 175px; padding: 12px 34px 14px; border-radius: 30px; background: rgba(8,10,24,.82); border: 5px solid #39ff88; box-shadow: 0 0 24px rgba(57,255,136,.55); font-size: 54px; -webkit-text-stroke: 6px #000; paint-order: stroke fill; white-space: nowrap; }
+    .fact { font-size: 56px; line-height: 1.18; padding: 20px 34px; border-radius: 28px; background: rgba(8,10,24,.84); border: 5px solid #ffe11a; box-shadow: 0 0 26px rgba(255,225,26,.45); -webkit-text-stroke: 6px #000; paint-order: stroke fill; }
+    .bar { position: absolute; left: 70px; width: 940px; top: 150px; }
+    .track { height: 46px; border-radius: 24px; background: rgba(8,10,24,.82); border: 5px solid #39ff88; box-shadow: 0 0 24px rgba(57,255,136,.5); overflow: hidden; }
+    .fill { height: 100%; width: 0.6%; background: linear-gradient(#7dffb0, #18c060); }
+    .amt { position: absolute; left: 0; right: 0; top: 210px; text-align: center; font-size: 58px; -webkit-text-stroke: 7px #000; paint-order: stroke fill; white-space: nowrap; }
+    .amt .v { display: inline-block; }
+    .amt .p { color: #39ff88; font-size: 46px; }
+    .amt.red .v, .amt.red .p { color: #ff3b4a; }
+    .clock { position: absolute; right: 70px; top: 82px; font-size: 48px; -webkit-text-stroke: 6px #000; paint-order: stroke fill; }
+    .tag { font-size: 80px; color: #39ff88; -webkit-text-stroke: 9px #000; paint-order: stroke fill; text-shadow: 0 0 30px rgba(57,255,136,.9); }
+    .meme { font-size: 70px; line-height: 1.1; -webkit-text-stroke: 9px #000; paint-order: stroke fill; text-shadow: 0 6px 0 rgba(0,0,0,.4); }
+    .hud .ic { font-family: "Emoji"; font-size: 52px; }
+    .hud .cnt { display: inline-block; color: #39ff88; }
+    .hud .cnt span { position: absolute; right: 0; top: 0; line-height: 70px; }
+    .hud .of { font-size: 44px; color: #fff; -webkit-text-stroke: 6px #000; paint-order: stroke fill; }
+    .plus { position: absolute; left: 330px; top: 270px; font-size: 96px; color: #39ff88; -webkit-text-stroke: 9px #000; paint-order: stroke fill; text-shadow: 0 0 30px rgba(57,255,136,.9); }
+    .stamp { position: absolute; inset: 0; display: flex; align-items: flex-start; justify-content: center; }
+    .stamp span { margin-top: 330px; font-size: 140px; color: #ff2d3f; padding: 6px 40px; border: 14px solid #ff2d3f; border-radius: 26px; background: rgba(255,255,255,.88); -webkit-text-stroke: 4px #7a0010; paint-order: stroke fill; box-shadow: 0 10px 0 rgba(0,0,0,.35); }
+    .stamp span.g { color: #18b04a; border-color: #18b04a; -webkit-text-stroke: 4px #0a4a1e; font-size: 150px; }
+    .stamp span.f { font-size: 92px; color: #fff3d6; border-color: #fff3d6; background: rgba(40,30,20,.72); -webkit-text-stroke: 3px #3a2a10; }
+    .rule { font-size: 70px; padding: 12px 36px; border-radius: 26px; background: #e2232b; -webkit-text-stroke: 6px #000; paint-order: stroke fill; box-shadow: 0 0 34px rgba(255,40,60,.75); }
+    .ask { font-size: 62px; line-height: 1.15; padding: 18px 30px; border-radius: 26px; background: rgba(8,6,24,.8); -webkit-text-stroke: 6px #000; paint-order: stroke fill; margin-bottom: 26px; }
+    .ask small { font-size: 50px; color: #ffe11a; }
+    .sub { display: flex; align-items: center; gap: 18px; font-size: 92px; padding: 18px 56px; border-radius: 30px; background: #e0182a; box-shadow: 0 0 50px rgba(255,40,60,.85); }
+    .bell { font-family: "Emoji"; display: inline-block; }
+    .like { display: flex; align-items: center; gap: 14px; margin-top: 22px; font-size: 80px; padding: 14px 48px; border-radius: 30px; background: #ffffff; color: #e0182a; -webkit-text-stroke: 0; box-shadow: 0 0 40px rgba(255,80,120,.8); }
+    .heart { font-family: "Emoji"; display: inline-block; }
+    .handle { margin-top: 14px; font-size: 54px; -webkit-text-stroke: 7px #000; paint-order: stroke fill; }
+    .tap { font-family: "Emoji"; font-size: 120px; margin-top: -40px; margin-left: 300px; }
+  </style>
+  <div id="root" data-composition-id="info" data-width="1080" data-height="1920">
+    <div id="hn0" class="clip hud" data-start="2.13" data-duration="10.86" data-track-index="1">TAG 1 ☀️ <span class="cnt">Erde stoppt</span></div>
+    <div id="hn1" class="clip hud" data-start="12.99" data-duration="5.06" data-track-index="1">TAG 3 😵 <span class="cnt">72 h Licht</span></div>
+    <div id="hn2" class="clip hud" data-start="18.05" data-duration="4.99" data-track-index="1">TAG 7 🌡️ <span class="cnt">50 °C</span></div>
+    <div id="hn3" class="clip hud" data-start="23.04" data-duration="4.00" data-track-index="1">TAG 10 🌾 <span class="cnt">Ernte weg</span></div>
+    <div id="hn4" class="clip hud" data-start="31.24" data-duration="3.73" data-track-index="1">NACHTSEITE 🌡️ <span class="cnt">−80 °C</span></div>
+    <div id="hn5" class="clip hud" data-start="34.97" data-duration="5.86" data-track-index="1">MONAT 1 🌪️ <span class="cnt">300 km/h</span></div>
+    <div id="hn6" class="clip hud" data-start="40.83" data-duration="5.42" data-track-index="1">MONAT 3 🏜️ <span class="cnt">Wüste</span></div>
+    <div id="hn7" class="clip hud" data-start="46.25" data-duration="4.98" data-track-index="1">🌊 <span class="cnt">Neuer Kontinent</span></div>
+    <div id="hn8" class="clip hud" data-start="51.23" data-duration="5.91" data-track-index="1">🌅 <span class="cnt">Dämmerungszone</span></div>
+    <div id="fk0" class="clip box" data-start="4.51" data-duration="4.70" data-track-index="3" style="top:1380px;"><div class="fact">⚠️ Plötzlicher Stopp:<br>alles fliegt mit 1.000 km/h</div></div>
+    <div id="fk1" class="clip box" data-start="9.41" data-duration="3.53" data-track-index="3" style="top:1380px;"><div class="fact">☀️ Die Erde dreht sich nicht<br>→ Sonne steht still</div></div>
+    <div id="fk2" class="clip box" data-start="14.96" data-duration="3.04" data-track-index="3" style="top:1380px;"><div class="fact">😴 Melatonin entsteht<br>nur im Dunkeln</div></div>
+    <div id="fk3" class="clip box" data-start="18.20" data-duration="8.79" data-track-index="3" style="top:1380px;"><div class="fact">🔥 Ohne Nacht kühlt<br>der Boden nie ab</div></div>
+    <div id="fk4" class="clip box" data-start="31.94" data-duration="2.98" data-track-index="3" style="top:1380px;"><div class="fact">🧊 Ohne Sonne: −80 °C<br>Meere frieren zu</div></div>
+    <div id="fk5" class="clip box" data-start="37.48" data-duration="3.30" data-track-index="3" style="top:1380px;"><div class="fact">🔥 Heiße Luft steigt ↑<br>❄️ Kalte strömt nach</div></div>
+    <div id="fk6" class="clip box" data-start="42.67" data-duration="2.25" data-track-index="3" style="top:1380px;"><div class="fact">💧 Wasser → Nachtseite<br>→ fällt als Schnee</div></div>
+    <div id="fk7" class="clip box" data-start="48.94" data-duration="2.24" data-track-index="3" style="top:1380px;"><div class="fact">🌍 Fliehkraft hielt das<br>Wasser am Äquator</div></div>
+    <div id="fk8" class="clip box" data-start="52.91" data-duration="4.18" data-track-index="3" style="top:1380px;"><div class="fact">🌅 Nicht zu heiß,<br>nicht zu kalt</div></div>
+    <div id="abo" class="clip box" data-start="27.29" data-duration="3.90" data-track-index="5" style="top:330px;"><div class="sub"><span class="bell">🔔</span> ABONNIEREN</div><div class="like"><span class="heart">❤️</span> LIKE</div></div>
+    <div id="frage" class="clip box" data-start="61.31" data-duration="3.30" data-track-index="6" style="top:420px;"><div class="ask">Tag- oder Nachtseite? ☀️🌙<br><small>💬 Schreib's in die Kommentare!</small></div><div class="sub"><span class="bell">🔔</span> FOLGEN</div><div class="handle">@Knobelgedanken</div><div id="tap" class="tap">👆</div></div>
+  </div>
+  <script>
+    const tl = gsap.timeline({ paused: true });
+    tl.fromTo("#hn0", { scale: 1.6, opacity: 0 }, { scale: 1, opacity: 1, duration: 0.35, ease: "back.out(3)" }, 2.13);
+    tl.fromTo("#hn1", { scale: 1.6, opacity: 0 }, { scale: 1, opacity: 1, duration: 0.35, ease: "back.out(3)" }, 12.99);
+    tl.fromTo("#hn2", { scale: 1.6, opacity: 0 }, { scale: 1, opacity: 1, duration: 0.35, ease: "back.out(3)" }, 18.05);
+    tl.fromTo("#hn3", { scale: 1.6, opacity: 0 }, { scale: 1, opacity: 1, duration: 0.35, ease: "back.out(3)" }, 23.04);
+    tl.fromTo("#hn4", { scale: 1.6, opacity: 0 }, { scale: 1, opacity: 1, duration: 0.35, ease: "back.out(3)" }, 31.24);
+    tl.fromTo("#hn5", { scale: 1.6, opacity: 0 }, { scale: 1, opacity: 1, duration: 0.35, ease: "back.out(3)" }, 34.97);
+    tl.fromTo("#hn6", { scale: 1.6, opacity: 0 }, { scale: 1, opacity: 1, duration: 0.35, ease: "back.out(3)" }, 40.83);
+    tl.fromTo("#hn7", { scale: 1.6, opacity: 0 }, { scale: 1, opacity: 1, duration: 0.35, ease: "back.out(3)" }, 46.25);
+    tl.fromTo("#hn8", { scale: 1.6, opacity: 0 }, { scale: 1, opacity: 1, duration: 0.35, ease: "back.out(3)" }, 51.23);
+    tl.fromTo("#fk0", { opacity: 0, scale: 0.6, y: 30 }, { opacity: 1, scale: 1, y: 0, duration: 0.28, ease: "back.out(2.6)" }, 4.51);
+    tl.to("#fk0", { opacity: 0, scale: 0.9, duration: 0.12 }, 9.08);
+    tl.fromTo("#fk1", { opacity: 0, scale: 0.6, y: 30 }, { opacity: 1, scale: 1, y: 0, duration: 0.28, ease: "back.out(2.6)" }, 9.41);
+    tl.to("#fk1", { opacity: 0, scale: 0.9, duration: 0.12 }, 12.81);
+    tl.fromTo("#fk2", { opacity: 0, scale: 0.6, y: 30 }, { opacity: 1, scale: 1, y: 0, duration: 0.28, ease: "back.out(2.6)" }, 14.96);
+    tl.to("#fk2", { opacity: 0, scale: 0.9, duration: 0.12 }, 17.87);
+    tl.fromTo("#fk3", { opacity: 0, scale: 0.6, y: 30 }, { opacity: 1, scale: 1, y: 0, duration: 0.28, ease: "back.out(2.6)" }, 18.20);
+    tl.to("#fk3", { opacity: 0, scale: 0.9, duration: 0.12 }, 26.86);
+    tl.fromTo("#fk4", { opacity: 0, scale: 0.6, y: 30 }, { opacity: 1, scale: 1, y: 0, duration: 0.28, ease: "back.out(2.6)" }, 31.94);
+    tl.to("#fk4", { opacity: 0, scale: 0.9, duration: 0.12 }, 34.79);
+    tl.fromTo("#fk5", { opacity: 0, scale: 0.6, y: 30 }, { opacity: 1, scale: 1, y: 0, duration: 0.28, ease: "back.out(2.6)" }, 37.48);
+    tl.to("#fk5", { opacity: 0, scale: 0.9, duration: 0.12 }, 40.65);
+    tl.fromTo("#fk6", { opacity: 0, scale: 0.6, y: 30 }, { opacity: 1, scale: 1, y: 0, duration: 0.28, ease: "back.out(2.6)" }, 42.67);
+    tl.to("#fk6", { opacity: 0, scale: 0.9, duration: 0.12 }, 44.79);
+    tl.fromTo("#fk7", { opacity: 0, scale: 0.6, y: 30 }, { opacity: 1, scale: 1, y: 0, duration: 0.28, ease: "back.out(2.6)" }, 48.94);
+    tl.to("#fk7", { opacity: 0, scale: 0.9, duration: 0.12 }, 51.05);
+    tl.fromTo("#fk8", { opacity: 0, scale: 0.6, y: 30 }, { opacity: 1, scale: 1, y: 0, duration: 0.28, ease: "back.out(2.6)" }, 52.91);
+    tl.to("#fk8", { opacity: 0, scale: 0.9, duration: 0.12 }, 56.96);
+    tl.fromTo("#abo", { opacity: 0, scale: 0.6, y: 30 }, { opacity: 1, scale: 1, y: 0, duration: 0.28, ease: "back.out(2.6)" }, 27.29);
+    tl.to("#abo", { opacity: 0, scale: 0.9, duration: 0.12 }, 31.06);
+    tl.to("#abo .bell", { rotation: 20, duration: 0.08, yoyo: true, repeat: 7 }, 27.79);
+    tl.fromTo("#abo .like", { scale: 0.4, opacity: 0 }, { scale: 1, opacity: 1, duration: 0.3, ease: "back.out(3)" }, 28.49); tl.to("#abo .heart", { scale: 1.35, duration: 0.15, yoyo: true, repeat: 3 }, 28.89);
+    tl.fromTo("#frage", { opacity: 0, scale: 0.6, y: 30 }, { opacity: 1, scale: 1, y: 0, duration: 0.28, ease: "back.out(2.6)" }, 61.31);
+    tl.to("#frage", { opacity: 0, scale: 0.9, duration: 0.12 }, 64.48);
+    tl.fromTo("#tap", { opacity: 0, y: 80 }, { opacity: 1, y: 0, duration: 0.3 }, 62.51); tl.to("#tap", { scale: 0.8, duration: 0.1, yoyo: true, repeat: 1 }, 62.91);
+    tl.to("#frage .sub", { backgroundColor: "#3a3a44", duration: 0.1 }, 62.96);
+    window.__timelines["info"] = tl;
+  </script>
+</template>

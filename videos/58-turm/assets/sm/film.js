@@ -188,6 +188,7 @@ function sat(x, cx, cy, s, a) { x.save(); x.translate(cx, cy); x.rotate(a); x.sc
 function banana(x, cx, cy, s, a) { x.save(); x.translate(cx, cy); x.rotate(a); x.scale(s, s); x.fillStyle = '#FFD94A'; x.beginPath(); x.arc(0, 0, 60, .3, 2.8); x.arc(0, -16, 52, 2.7, .4, true); x.fill(); x.restore() }
 function bubble(x, cx, cy, w, h, s, k = 1) { if (k <= 0) return; x.save(); x.globalAlpha = clamp(k); x.fillStyle = '#fff'; x.beginPath(); x.roundRect(cx - w / 2, cy - h / 2, w, h, 30); x.fill(); x.beginPath(); x.moveTo(cx - 30, cy + h / 2 - 2); x.lineTo(cx - 60, cy + h / 2 + 50); x.lineTo(cx + 10, cy + h / 2 - 2); x.fill(); txt(x, s, cx, cy + 4, h * .5, '#17141F'); x.restore() }
 function cracks(x, cx, gy, k) { if (k <= 0) return; x.strokeStyle = '#3A3854'; x.lineWidth = 6; const r = rng(4); for (let i = 0; i < 6; i++) { let px = cx + (i - 2.5) * 40, py = gy; x.beginPath(); x.moveTo(px, py); for (let j = 0; j < 4 * k; j++) { px += (r() - .5) * 70 + (i - 2.5) * 20; py += 18 + r() * 20; x.lineTo(px, py) } x.stroke() } }
+function horizon(x, cy, R) { const g = x.createRadialGradient(540, cy + R, R * .98, 540, cy + R, R * 1.05); g.addColorStop(0, 'rgba(120,190,255,.9)'); g.addColorStop(1, 'rgba(120,190,255,0)'); x.fillStyle = g; x.beginPath(); x.arc(540, cy + R, R * 1.05, 0, 7); x.fill(); x.fillStyle = '#2A6AC8'; x.beginPath(); x.arc(540, cy + R, R, 0, 7); x.fill(); x.save(); x.clip(); x.fillStyle = '#5BBF6A'; x.beginPath(); x.ellipse(300, cy + 120, 380, 90, .1, 0, 7); x.ellipse(1000, cy + 200, 300, 120, -.1, 0, 7); x.fill(); x.fillStyle = 'rgba(255,255,255,.8)'; for (let i = 0; i < 4; i++) { x.beginPath(); x.ellipse(100 + i * 300, cy + 60 + (i % 2) * 50, 140, 26, 0, 0, 7); x.fill() } x.restore() }
 const topP = (t, o) => (px, py) => hero(t, Object.assign({ x: px, y: py }, o));
 const S_ = (s) => ({ s });
 
@@ -219,10 +220,10 @@ shot(T.flug, (u) => push(u, [540, 920, .95], [540, 860, 1.05]), (x0, t, u, cam) 
 shot(T.abo, (u) => push(u, [540, 820, 1.3], [540, 800, 1.45]), (x0, t, u, cam) => { const b = layer('bg', cam, .5); heightSky(b, .6); const x = layer('mid', cam); cloudSea(x, 1500, t); const up = ease(seg(t, T.abo + .2, T.abo + .6));
   stack(x, 540, 880 + 512 * .5 + 4 * STEP * .5, 5, .5, t, { cam, wob: .3, top: topP(t, { s: .5, hands: { r: [lerp(96, 120, up), lerp(222, -150, up)] }, showH: { r: up > .5 }, mouth: 1, brow: .6 }) }) });
 // 7) 67.000 Menschen: Weltraum, Stille – Held ruft, aber die Sprechblase bleibt leer
-shot(T.space, (u) => push(u, [540, 1100, .8], [540, 900, .95]), (x0, t, u, cam) => { const b = layer('bg', cam, .5); space(b); const x = layer('mid', cam); stack(x, 540, 820 + 512 * .36 + 9 * STEP * .36, 10, .36, t, { cam, top: topP(t, { s: .36, wide: 1, brow: 1, open: t > T.still ? .9 : .3, lookY: -.2 }) }); earth(x, 540, 3700, 2300, 1);
+shot(T.space, (u) => push(u, [540, 1100, .8], [540, 900, .95]), (x0, t, u, cam) => { const b = layer('bg', cam, .5); space(b); const x = layer('mid', cam); stack(x, 540, 820 + 512 * .36 + 9 * STEP * .36, 10, .36, t, { cam, top: topP(t, { s: .36, wide: 1, brow: 1, open: t > T.still ? .9 : .3, lookY: -.2 }) }); horizon(x, 1400, 2300);
   x.setLineDash([30, 20]); x.strokeStyle = 'rgba(255,255,255,.7)'; x.lineWidth = 5; x.beginPath(); x.moveTo(-400, 1150); x.lineTo(1500, 1150); x.stroke(); x.setLineDash([]); txt(x, '100 km', 860, 1110, 52, '#fff', '#17141F'); bubble(x, 760, 560, 260, 130, '…', seg(t, T.still + .2, T.still + .5)) });
 // 8) ISS: Astronauten winken, Banane schwebt vorbei
-shot(T.iss, (u) => push(u, [560, 900, .9], [520, 880, 1.0]), (x0, t, u, cam) => { const b = layer('bg', cam, .5); space(b); const x = layer('mid', cam); earth(x, 540, 3900, 2400, 1.4); issS(x, 800 - (t - T.iss) * 30, 620, 1.1, t); banana(x, 200 + (t - T.iss) * 90, 520 + Math.sin(t) * 40, .8, t * 2);
+shot(T.iss, (u) => push(u, [560, 900, .9], [520, 880, 1.0]), (x0, t, u, cam) => { const b = layer('bg', cam, .5); space(b); const x = layer('mid', cam); horizon(x, 1500, 2400); issS(x, 800 - (t - T.iss) * 30, 620, 1.1, t); banana(x, 200 + (t - T.iss) * 90, 520 + Math.sin(t) * 40, .8, t * 2);
   stack(x, 400, 900 + 512 * .36 + 9 * STEP * .36, 10, .36, t, { cam, top: topP(t, { s: .36, laugh: 1, look: .8, lookY: -.4, hands: { l: [-96, 222], r: [150 + Math.sin(t * 12) * 30, -170] }, showH: { r: 1 } }) }) });
 // 9) 24 Mio.: Erde von außen, ab 36.000 km fliegen die oberen Menschen nach oben weg
 shot(T.geo, (u) => push(u, [540, 1300, .75], [540, 420, 1.0]), (x0, t, u, cam) => { const b = layer('bg', cam, .5); space(b); const x = layer('mid', cam); const k = t - T.weg;
@@ -235,8 +236,8 @@ shot(T.mond, (u) => push(u, [540, 1000, .8], [540, 760, .95]), (x0, t, u, cam) =
   moon(x, 540, 330 + bump, 330); earthFace(x, 540, 330 + bump, 330, hit ? 'shock' : 'smile', t); const ty = lerp(1500, 810, k); stack(x, 540, ty + 512 * .45 + 6 * STEP * .45, 7, .45, t, { cam, wob: .4, top: topP(t, { s: .45, wide: hit ? 1 : 0, brow: hit ? 1 : .4, laugh: hit ? 0 : 1, open: hit ? .5 : 0, lookY: -.8, hands: { l: [-80, -330], r: [80, -330] }, showH: { l: 1, r: 1 } }) }) });
 // 11) Alle 8,2 Mrd.: Kamera zoomt raus – 32 Monde entlang des Turms
 const D = 420;
-shot(T.alle, (u) => push(u, [540, 1150, 1.0], [540, -5490, .115]), (x0, t, u, cam) => { const b = layer('bg', cam, .5); space(b); const x = layer('mid', cam); const g = ease(seg(t, T.alle + .3, T.x32 + .6)), z = cam.z;
-  x.strokeStyle = '#FF6B5E'; x.lineWidth = Math.max(6, 5 / z); x.beginPath(); x.moveTo(540, 1410); x.lineTo(540, 1410 - g * 32 * D); x.stroke(); earth(x, 540, 1500, 90, t * .4);
+shot(T.alle, (u) => push(u, [540, 1150, 1.0], [540, -6100, .115]), (x0, t, u, cam) => { const b = layer('bg', C(540, 960, 1)); space(b); const x = layer('mid', cam); const g = ease(seg(t, T.alle + .3, T.x32 + .6)), z = cam.z;
+  x.strokeStyle = '#FF6B5E'; x.lineWidth = Math.max(6, 5 / z); x.beginPath(); x.moveTo(540, 1410); x.lineTo(540, 1410 - g * 32 * D); x.stroke(); earth(x, 540, 1500, Math.max(90, 16 / z), t * .4);
   for (let k = 1; k <= 32; k++) if (g * 32 >= k) moon(x, 540 + 26 / z, 1410 - k * D, Math.max(22, 11 / z));
   const ty = 1410 - g * 32 * D; txt(x, (g * 12.3).toLocaleString('de-DE', { maximumFractionDigits: 1, minimumFractionDigits: 1 }) + ' Mio. km', 540, ty - 60 / z, 46 / z, '#fff', '#17141F'); if (t > T.x32) txt(x, '32 × 🌙', 540, ty - 140 / z, 70 / z, '#FFE11A', '#17141F') });
 // 12) Ganz unten: der arme Kerl wird zusammengedrückt, Passant macht ein Selfie
@@ -246,7 +247,7 @@ shot(T.unten, (u, t) => { const c = push(u, [540, 900, .95], [540, 1000, 1.1]); 
   stack(x, 540, F_ - (512 + 8) * s * sq, 4, s, t, { wob: .2 }); x.fillStyle = '#7AC8F8'; for (let i = 0; i < 3; i++) { const kk = (t * 1.5 + i / 3) % 1; x.beginPath(); x.ellipse(440 + i * 100, F_ - 300 * sq + kk * 120, 9, 15, 0, 0, 7); x.fill() }
   const pp = { x: 880, y: standY(FY - 20, .42), s: .42, face: -1, breath: t * 2, laugh: 1, hands: { r: [-120, -60] }, time: t }; actor(x, 'p', GUEST_B, pp, cam); const ph = h2w(pp, 'r'); phone(x, ph[0], ph[1] - 30, .5, -.2, [['LOL', 40]]) });
 // 13) Frage: Blick in die Kamera, hinten der Turm bis zum Mond
-shot(T.frage, (u, t) => faceCam(hero(t), 1.5, 1.8, u, 140), (x0, t, u, cam) => { const b = layer('bg', cam, .5); sky57(b, t, 'noon'); moon(b, 860, -200, 60); miniCol(b, 860, -150, 1080, 22, t); const x = layer('mid', cam); actor(x, 'h', HERO, hero(t, { look: Math.sin(t * 1.5) * .6, lookY: 0, mouth: .5, brow: .5 }), cam) });
+shot(T.frage, (u, t) => faceCam(hero(t), 1.5, 1.8, u, 140), (x0, t, u, cam) => { const x = city57(cam, t, 'noon', { seed: 3 }); const b = bgx(cam, .5); moon(b, 860, -200, 60); miniCol(b, 860, -150, 1000, 22, t); actor(x, 'h', HERO, hero(t, { look: Math.sin(t * 1.5) * .6, lookY: 0, mouth: .5, brow: .5 }), cam) });
 
 const PUNCH = [T.rekord, T.luft, T.pilot, T.still, T.weg, T.indo, T.x32];
 const CUTS = S.map((s) => Math.round(s.t0 * FPS)).concat([Math.round(T.ende * FPS)]);
