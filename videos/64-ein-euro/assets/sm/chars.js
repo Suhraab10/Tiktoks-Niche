@@ -1,6 +1,6 @@
 // ===== STICKMAN ENGINE: characters. One rig, fixed proportions, so identity never drifts. =====
 const INK='#1c1a2b';
-// Signature look: red beanie with white pompom, baby-blue baggy tracksuit with white stripes and a '?' logo, red sneakers.
+// Signature look: baby-blue baggy tracksuit with white stripes and a '?' logo, red sneakers.
 const HERO={skin:'#F8E9CC',cloth:'#9FD3F5',hood:'#7BB8E3',hand:'#F8E9CC',face:INK,leg:'#8EC6EE',shoe:'#E8343A',finger:INK,sig:true,baggy:true};
 const FRIEND={skin:'#17141F',cloth:'#F6B73C',hood:'#D9962A',hand:'#17141F',face:'#FFFFFF',leg:'#3A2F55',shoe:'#17141F',finger:'#5b5468'};
 const WOMAN={skin:'#E9C6A0',cloth:'#2DB2AE',hood:'#187E86',hand:'#E9C6A0',face:INK,leg:'#2C2A49',shoe:'#17141F',finger:INK,hair:'#3A2230'};
@@ -37,7 +37,7 @@ function drawPerson(x,ch,p){x.save();x.translate(p.x,p.y);x.scale(p.s,p.s);const
  x.save();x.translate(p.headX||0,-HR-20+br+(p.headY||0));x.rotate(p.tilt||0);
  if(ch.hair){x.fillStyle=ch.hair;x.beginPath();x.moveTo(-HR-16,44);x.quadraticCurveTo(-HR-24,-HR-22,0,-HR-16);x.quadraticCurveTo(HR+24,-HR-22,HR+16,44);x.quadraticCurveTo(HR+8,66,HR-18,62);x.lineTo(-HR+18,62);x.quadraticCurveTo(-HR-8,66,-HR-16,44);x.fill()}
  x.fillStyle=ch.skin;x.beginPath();x.arc(0,0,HR,0,7);x.fill();
- if(ch.sig&&!p.hat){x.fillStyle='#E8343A';x.beginPath();x.moveTo(-HR-4,-44);x.quadraticCurveTo(-HR+6,-HR-34,0,-HR-36);x.quadraticCurveTo(HR-6,-HR-34,HR+4,-44);x.closePath();x.fill();x.fillStyle='#B8222B';x.beginPath();x.roundRect(-HR-8,-66,2*HR+16,30,15);x.fill();x.fillStyle='#FFFFFF';x.beginPath();x.arc(4,-HR-40,25,0,7);x.fill()}
+
  if(ch.hair){x.fillStyle=ch.hair;x.beginPath();x.moveTo(-HR-4,-6);x.quadraticCurveTo(-HR+4,-HR-10,10,-HR-6);x.quadraticCurveTo(HR+4,-HR+4,HR+4,-6);x.quadraticCurveTo(HR-16,-52,44,-58);x.quadraticCurveTo(-30,-44,-HR-4,-6);x.fill()}
  if(!p.noFace){const lk=p.look||0,ly=p.lookY||0,fx=lk*46,fy=ly*18+6;x.strokeStyle=ch.face;x.fillStyle=ch.face;x.lineCap='round';const bl=p.blink||0;
   for(let i=0;i<2;i++){const e=(i?30:-30)+fx*(i?1.1:.9);x.lineWidth=8;
