@@ -21,6 +21,16 @@ description: Erstellt virale deutsche TikTok-Videos in der Nische "In dieser Sta
 - **VoiceStudio-Docker (31 GB) nicht löschen.**
 - Video-Pflicht: über 1 Minute, **mit Untertiteln** (wieder ab Video 58), Outro mit **@Knobelgedanken**, nur SFX. **Hintergründe immer detailreich und schön** (Skyline, Himmel mit Verlauf, Wolken, Licht, Leben im Bild) – nie leere Flächen. **Animationen witzig, flüssig und visuell:** jede Szene hat einen sichtbaren Gag (Sonne/Erde mit Gesicht, fliegende Kuh, Schafe zählen, Spiegelei auf dem Asphalt …), Figuren bewegen sich ständig (Passanten laufen, winken), weiche Whip-Übergänge statt harter Schnitte, Kamera atmet leicht, Zoom-Punch auf Schlüsselworte. Videos dürfen informativ sein (Faktenkarten mit echten Zahlen).
 - **Stimmen (ab 15.12.):** nur noch VoiceStudio `23a54827` „Lenny-Eigene-Stimme“ (Standard) und `fe2d6a05` „Hassan“, beide eigene Stimme des Creators. Alle anderen Stimmen sind gelöscht.
+  - Emotions-Varianten (pro Satz in `skript.json` → `voice` wählen):
+    | Emotion | Lenny | Hassan |
+    |---|---|---|
+    | neutral/staunend | `23a54827` | `fe2d6a05` |
+    | aufgeregt | `1ab325bf` | `40587c53` |
+    | flüsternd | `022763d5` | `06f0af1a` |
+    | lachend | `23375cb3` | `a3788d7f` |
+    | ernst | `4ca7fc8f` | `d1f760c9` |
+    | traurig | `8e04dfab` | `2bb3b115` |
+    | überrascht | `562a7546` | `e84d3a18` |
 - **Nur EIN Erzähler, KEINE direkte Rede (Pflicht, ab Video 50 v2):** Die Hauptfigur erzählt die ganze Story im Erzähler-Modus. Keine Dialoge, keine Zitate anderer Figuren, keine zweite Stimme. Andere Figuren reagieren nur stumm im Bild.
 - **Schnell sprechen:** `build_voice.py` mit `TEMPO2 = 1.25`, `CAP = 0.12` (Pausen im Satz kurz).
 - **Stickman-3D-Look (ab Video 51):** weißer runder Kopf mit Gesicht + schwarzer Kontur, Körper aus schwarzen Kapseln (`stickify()` in `videos/51-billion/tools/parts/p5_billion.js`), Signatur-Accessoire in Signalfarbe (z. B. gelbe Cap).
