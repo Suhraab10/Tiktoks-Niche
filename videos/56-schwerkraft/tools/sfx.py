@@ -1,0 +1,25 @@
+# Video 56: Soundeffekte (keine Musik) mit dem Ton-Baukasten des /stickman-Plugins → assets/sfx.wav
+import json, sys, glob
+sys.path.insert(0, glob.glob("/root/.claude/plugins/synced/*/stickman/skills/stickman/scripts")[0])
+from audio_kit import Mix
+T = json.load(open("tools/_timing.json"))["T"]; E = T["ende"]
+m = Mix(E, seed=56)
+m.street_bed([(0, .7), (T["h7"], .7), (T["schwarz"] + 1.5, 0), (E, 0)])
+m.wind_bed([(0, 0), (T["h7"], 0), (T["h7"] + .3, .8), (T["schwarz"] + 2, .2), (T["h9"], 0), (E, 0)])
+m.air_bed([(0, 0), (T["h9"], 0), (T["h9"] + .3, 1), (E, 1)])
+m.drone([(0, 0), (T["h7"], 0), (T["h9"], .4), (T["platzt"], .7), (E, .4)])
+for k in ("h1", "h2", "h3", "h4", "h5", "h7", "h9", "h12"): m.whoosh(T[k], 0, .6, .3)
+m.sfx("impactsoft-medium-000", 2.0, .6, 1500, .3)
+m.whoosh(T["dunk"], .3, 1.0, .35); m.sfx("impactmetal-light-001", T["dunk"] + .6, .9, 3000, .3)
+m.whoosh(T["mond"] + .3, -.4, 2.5, .3)
+for i in range(4): m.nb(T["luft"] + .3 + i * .6, 300, 1500, .35, .05, .2, .12)
+m.whoosh(T["sat"] + .2, .5, 1.2, .25); m.sfx("impactmetal-light-001", T["gps"] + .1, .5, 5000, .12)
+m.sfx("impactsoft-medium-000", T["hebt"] + .3, .5, 1500, .3); m.sfx("creak1", T["schieb"] + .3, 1.2, 1500, .3)
+m.nb(T["koch"] + .1, 800, 4000, 2.0, .2, .5, .1)
+m.whoosh(T["schweb"] - .6, 0, 1.5, .3)
+m.nb(T["schwarz"] - .3, 100, 900, 2.5, .5, 1.0, .25)
+m.whoosh(T["weg"], -.5, 1.5, .4); m.whoosh(T["weg"] + .5, .5, 1.5, .35)
+m.sfx("impactsoft-medium-000", T["platzt"], 1.2, 500, 1.0); m.nb(T["platzt"], 30, 300, 3.0, .02, 2.5, .9)
+m.sfx("impactmetal-light-001", T["abo"] + .4, 1.6, 6000, .2)
+m.write("assets/sfx.wav")
+print("SFX ok", E)
