@@ -6,9 +6,9 @@ python3 tools/build_voice.py && python3 ../../tools/emph.py assets/voice/voice.w
 sed 's/^export const /const /' assets/timing.js > assets/sm/timing.js
 E=$(python3 -c "import json;print(json.load(open('tools/_timing.json'))['T']['ende'])")
 sed -i "s/duration: [0-9.]* }, 0)/duration: $E }, 0)/" compositions/film.html
-rm -rf renders/parts; mkdir -p renders/parts
+[ "$RESUME" ] || rm -rf renders/parts; mkdir -p renders/parts
 for s in $(python3 -c "import math;print(' '.join(str(i*10) for i in range(math.ceil($E/10))))"); do
-  e=$(python3 -c "print(min($s+10,$E))"); f=renders/parts/p$(printf %03d $s).mp4
+  e=$(python3 -c "print(min($s+10,$E))"); f=renders/parts/p$(printf %03d $s).mp4; [ -f $f ] && continue
   NODE_USE_ENV_PROXY=1 npx -y hyperframes@0.10.4 render --start $s --end $e -o $f.tmp.mp4 > $f.log 2>&1 && mv $f.tmp.mp4 $f
   echo "done $s"
 done

@@ -268,6 +268,6 @@ def frame(t):
     elif "straw" in bpy.data.objects: bpy.data.objects["straw"].scale = (0, 0, 0)
 
 FR = [int(x) for x in os.environ["FRAMES"].split(",")] if os.environ.get("FRAMES") else range(F0, min(F1, int(END * FPS)))
-for f in FR:
+for f in [f for f in FR if not os.path.exists(f"renders/blender/{f:04d}.png")]:  # Fortsetzen nach Abbruch
     frame(f / FPS); sc.render.filepath = f"renders/blender/{f:04d}.png"; bpy.ops.render.render(write_still=True)
 print("DONE", F0, F1)

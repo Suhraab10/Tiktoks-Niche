@@ -5,7 +5,7 @@ set -e
 cd "$(dirname "$0")/.."
 E=$(python3 -c "import json;print(json.load(open('tools/_timing.json'))['T']['ende'])")
 N=$(python3 -c "print(int($E*30))")
-rm -rf renders/blender; mkdir -p renders/blender
+[ "$RESUME" ] || rm -rf renders/blender; mkdir -p renders/blender
 /root/blender-venv/bin/python blender/scene.py 0 $N 50 5 > renders/blender.log 2>&1
 ffmpeg -y -v error -framerate 30 -i renders/blender/%04d.png -vf "scale=1080:1920:flags=lanczos" -c:v libx264 -crf 16 -pix_fmt yuv420p renders/blender.mp4
 cp index.html renders/index2d.html
@@ -15,9 +15,9 @@ s = open("index.html").read()
 s = re.sub(r'      <div id="film"[^\n]*</div>', f'      <video id="film3d" class="clip" src="renders/blender.mp4" data-start="0" data-duration="{float(sys.argv[1]):.2f}" data-track-index="0" muted style="position:absolute;inset:0;width:1080px;height:1920px;object-fit:cover;z-index:1"></video>', s)
 assert "film3d" in s; open("index.html", "w").write(s)
 P
-rm -rf renders/parts3d; mkdir -p renders/parts3d
+[ "$RESUME" ] || rm -rf renders/parts3d; mkdir -p renders/parts3d
 for s in $(python3 -c "import math;print(' '.join(str(i*10) for i in range(math.ceil($E/10))))"); do
-  e=$(python3 -c "print(min($s+10,$E))"); f=renders/parts3d/p$(printf %03d $s).mp4
+  e=$(python3 -c "print(min($s+10,$E))"); f=renders/parts3d/p$(printf %03d $s).mp4; [ -f $f ] && continue
   NODE_USE_ENV_PROXY=1 npx -y hyperframes@0.10.4 render --start $s --end $e -o $f.tmp.mp4 > $f.log 2>&1 && mv $f.tmp.mp4 $f
   echo "done3d $s"
 done
