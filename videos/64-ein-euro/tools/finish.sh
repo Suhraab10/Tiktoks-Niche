@@ -14,5 +14,5 @@ for s in $(python3 -c "import math;print(' '.join(str(i*10) for i in range(math.
 done
 ls renders/parts/*.mp4 | sed "s#renders/##; s#.*#file '&'#" > renders/list.txt
 (cd renders && ffmpeg -y -v error -f concat -safe 0 -i list.txt -c copy film.mp4)
-ffmpeg -y -v error -i renders/film.mp4 -i assets/voice/voice.wav -i assets/sfx.wav -filter_complex "[1:a]aresample=44100,aformat=channel_layouts=stereo,apad,atrim=0:$E[v];[2:a]aresample=44100,volume=0.5[s];[v][s]amix=inputs=2:normalize=0:duration=first,loudnorm=I=-15:TP=-1.5:LRA=11[a]" -map 0:v -map "[a]" -c:v libx264 -crf 22 -preset medium -pix_fmt yuv420p -c:a aac -b:a 192k -shortest "$1"
+ffmpeg -y -v error -i renders/film.mp4 -i assets/voice/voice.wav -i assets/sfx.wav -filter_complex "[1:a]aresample=44100,aformat=channel_layouts=stereo,apad,atrim=0:$E[v];[2:a]aresample=44100,volume=0.3[s];[v][s]amix=inputs=2:normalize=0:duration=first,loudnorm=I=-15:TP=-1.5:LRA=11[a]" -map 0:v -map "[a]" -c:v libx264 -crf 22 -preset medium -pix_fmt yuv420p -c:a aac -b:a 192k -shortest "$1"
 echo FINISHED $E

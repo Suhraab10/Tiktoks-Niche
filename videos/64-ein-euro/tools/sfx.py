@@ -4,6 +4,7 @@ sys.path.insert(0, glob.glob("/root/.claude/plugins/synced/*/stickman/skills/sti
 from audio_kit import Mix
 T = json.load(open("tools/_timing.json"))["T"]; E = T["ende"]
 m = Mix(E, seed=64)
+sys.path.insert(0, "../../tools"); from quiet_mix import quiet; quiet(m)  # Creator: SFX leiser, kürzer, seltener
 m.street_bed([(0, .6), (E, .6)])
 for k in ("t1", "gewicht", "lkw", "stapel", "steuer", "zaehl", "bank", "reich", "x40", "de", "fuss"): m.whoosh(T[k], 0, .6, .3)
 for i in range(14): m.sfx("impactmetal-light-001", .9 + i * .1, 2.0 + (i % 3) * .2, 9000, .08)

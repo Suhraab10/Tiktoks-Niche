@@ -4,6 +4,7 @@ sys.path.insert(0, glob.glob("/root/.claude/plugins/synced/*/stickman/skills/sti
 from audio_kit import Mix
 T = json.load(open("tools/_timing.json"))["T"]; E = T["ende"]
 m = Mix(E, seed=60)
+sys.path.insert(0, "../../tools"); from quiet_mix import quiet; quiet(m)  # Creator: SFX leiser, kürzer, seltener
 m.street_bed([(0, .9), (T["t1"], .9), (T["t1"] + .2, 0), (T["qm"], 0), (T["qm"] + .2, 1), (T["saar"], 1), (T["saar"] + .2, 0), (T["abo"], 0), (T["abo"] + .2, .8), (E, .6)])
 m.air_bed([(0, 0), (T["t1"], 0), (T["t1"] + .2, .7), (T["qm"], .7), (T["qm"] + .2, 0), (T["all"], 0), (T["all"] + .2, .7), (T["abo"], .7), (T["abo"] + .2, 0), (T["kipp"], 0), (T["kipp"] + .2, .6), (T["frage"], .6), (T["frage"] + .2, 0), (E, 0)])
 for k in ("t1", "qm", "saar", "all", "waerme", "netz", "essen", "klo", "heim", "langsam", "kipp"): m.whoosh(T[k], 0, .6, .3)
