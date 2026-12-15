@@ -23,7 +23,8 @@ for n, (who, ws) in enumerate(items):
     for j, (w, ws_, we) in enumerate(ws):
         c = w.strip(".,?!…:„“").lower()
         cls = " r" if any(c.startswith(g) for g in ROT) else (" y" if re.search(r"[.?!…]$", w) else "")
-        spans.append(f'<span id="{sid}w{j}" class="w{cls}">{html.escape(w)}</span>')
+        fs = f' style="font-size:{max(40, 82 * 13 // len(w))}px"' if len(w) > 13 else ""  # long words must fit the 860px box
+        spans.append(f'<span id="{sid}w{j}" class="w{cls}"{fs}>{html.escape(w)}</span>')
         tl.append(f'    tl.fromTo("#{sid}w{j}", {{ opacity: 0, scale: 1.45, y: 10 }}, {{ opacity: 1, scale: 1, y: 0, duration: 0.14, ease: "back.out(3)" }}, {max(s, ws_ - 0.04):.2f});')
         for key, em in EMOJI.items():
             if c.startswith(key) and key not in used and not emo:
