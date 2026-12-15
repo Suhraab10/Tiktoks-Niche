@@ -1,7 +1,7 @@
 // ===== STICKMAN ENGINE: characters. One rig, fixed proportions, so identity never drifts. =====
 const INK='#1c1a2b';
-// Signature look: baby-blue baggy tracksuit with white stripes and a '?' logo, red sneakers.
-const HERO={skin:'#F8E9CC',cloth:'#9FD3F5',hood:'#7BB8E3',hand:'#F8E9CC',face:INK,leg:'#8EC6EE',shoe:'#E8343A',finger:INK,sig:true,baggy:true};
+// Signature look: baby-blue baggy tracksuit with white stripes and a '?' logo, white sneakers.
+const HERO={skin:'#F8E9CC',cloth:'#9FD3F5',hood:'#7BB8E3',hand:'#F8E9CC',face:INK,leg:'#8EC6EE',shoe:'#F7F7F7',finger:INK,sig:true,baggy:true};
 const FRIEND={skin:'#17141F',cloth:'#F6B73C',hood:'#D9962A',hand:'#17141F',face:'#FFFFFF',leg:'#3A2F55',shoe:'#17141F',finger:'#5b5468'};
 const WOMAN={skin:'#E9C6A0',cloth:'#2DB2AE',hood:'#187E86',hand:'#E9C6A0',face:INK,leg:'#2C2A49',shoe:'#17141F',finger:INK,hair:'#3A2230'};
 const STRANGER={skin:'#C9C3CF',cloth:'#2A2536',hood:'#191622',hand:'#C9C3CF',face:'#17141F',leg:'#17141F',shoe:'#0f0d15',finger:'#17141F',coat:true};
