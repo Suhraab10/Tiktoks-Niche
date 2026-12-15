@@ -1,0 +1,8 @@
+<!doctype html><html><head><meta charset="utf-8"><style>html,body{margin:0;background:#000}</style></head>
+<body><canvas id="c2d" width="1080" height="1920" style="width:1080px;height:1920px"></canvas>
+<script type="module">
+const load=(src)=>new Promise((ok,no)=>{const s=document.createElement("script");s.src=src;s.onload=ok;s.onerror=no;document.head.appendChild(s)});
+const ff=new FontFace("Lilita One","url(assets/fonts/LilitaOne.ttf)");document.fonts.add(ff);await ff.load();
+for(const f of ["timing","core","chars","motion","props","film"])await load(`assets/sm/${f}.js`);
+window.ready=true;
+</script></body></html>

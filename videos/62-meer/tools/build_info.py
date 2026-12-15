@@ -1,0 +1,81 @@
+# Video 62: FOLG-MIR-Button, Karten, Kommentar-Frage + Folgen → compositions/info.html
+import json
+T = json.load(open("tools/_timing.json"))["T"]; E = T["ende"]
+items, tl = [], []
+def clip(i, s, e, inner, style="", tr=0):
+    items.append(f'    <div id="{i}" class="clip box" data-start="{s:.2f}" data-duration="{e - s:.2f}" data-track-index="{tr}" style="{style}">{inner}</div>')
+    tl.append(f'    tl.fromTo("#{i}", {{ opacity: 0, scale: 0.6, y: 30 }}, {{ opacity: 1, scale: 1, y: 0, duration: 0.28, ease: "back.out(2.6)" }}, {s:.2f});')
+    tl.append(f'    tl.to("#{i}", {{ opacity: 0, scale: 0.9, duration: 0.12 }}, {e - 0.13:.2f});')
+# HUD oben
+N = [("t1", "🛁 PRO MENSCH", "66 Liter"), ("vol", "🌊 ALLE", "0,54 km³"), ("ozean", "📏 MEERESSPIEGEL", "+0,0015 mm"),
+     ("boden", "🏞️ BODENSEE", "+1 m"), ("stelle", "⚠️ EINE STELLE", "?"), ("alaska", "🏔️ ALASKA 1958", "1/18"), ("welle", "🌊 WELLE", "524 m"), ("verteilt", "🌍 ÜBERALL", "✅"), ("tuch", "🧺 HANDTÜCHER", "8,2 Mrd.")]
+for k, (key, n, h) in enumerate(N):
+    t0 = T[key]; t1 = T["abo"] if key == "ozean" else (T[N[k + 1][0]] if k + 1 < len(N) else T["frage"])
+    items.append(f'    <div id="hn{k}" class="clip hud" data-start="{t0:.2f}" data-duration="{t1 - t0:.2f}" data-track-index="1">{n} <span class="cnt">{h}</span></div>')
+    tl.append(f'    tl.fromTo("#hn{k}", {{ scale: 1.6, opacity: 0 }}, {{ scale: 1, opacity: 1, duration: 0.35, ease: "back.out(3)" }}, {t0:.2f});')
+F = [("wanne", "vol", "🧍 Mensch ≈ so dicht wie Wasser<br>→ 66 kg ≈ 66 Liter"), ("vol", "ozean", "🧮 8,2 Mrd. × 66 L<br>≈ 540 Mio. m³"), ("mm", "haar", "🌊 Ozeane: 361 Mio. km²"),
+     ("haar", "abo", "💇 Haar: ~0,07 mm dick"), ("boden", "stelle", "🏞️ Bodensee: 536 km²<br>540 Mio. m³ ÷ 536 km² ≈ 1 m"), ("alaska", "welle", "🏔️ Lituya-Bucht:<br>~30 Mio. m³ Fels"),
+     ("welle", "verteilt", "📈 Höchste je gemessene<br>Welle: 524 m"), ("tuch", "pipi", "🩴 8,2 Mrd. Paar Schlappen")]
+for k, (a, b, txt) in enumerate(F):
+    s0, s1 = T[a] + .15, T[b] - .05
+    if s1 - s0 < .5: continue
+    clip(f"fk{k}", s0, s1, f'<div class="fact">{txt}</div>', "top:1380px;", 3)
+# 4. Wand (Pflicht in jedem Video): Abo-Button + Like-Herz während des Freeze
+A0, A1 = T["abo"] + 0.25, T["warb"] - 0.05
+clip("abo", A0, A1, '<div class="sub"><span class="bell">🔔</span> ABONNIEREN</div><div class="like"><span class="heart">❤️</span> LIKE</div>', "top:330px;", 5)
+tl.append(f'    tl.to("#abo .bell", {{ rotation: 20, duration: 0.08, yoyo: true, repeat: 7 }}, {A0 + 0.5:.2f});')
+tl.append(f'    tl.fromTo("#abo .like", {{ scale: 0.4, opacity: 0 }}, {{ scale: 1, opacity: 1, duration: 0.3, ease: "back.out(3)" }}, {A0 + 1.2:.2f}); tl.to("#abo .heart", {{ scale: 1.35, duration: 0.15, yoyo: true, repeat: 3 }}, {A0 + 1.6:.2f});')
+# Ende: Frage + Folgen
+A = T["cut"] + 0.3
+clip("frage", A, E, '<div class="ask">In welches Meer<br>würdest du springen? 🌊<br><small>💬 Schreib\'s in die Kommentare!</small></div><div class="sub"><span class="bell">🔔</span> FOLGEN</div><div class="handle">@Knobelgedanken</div><div id="tap" class="tap">👆</div>', "top:420px;", 6)
+tl.append(f'    tl.fromTo("#tap", {{ opacity: 0, y: 80 }}, {{ opacity: 1, y: 0, duration: 0.3 }}, {A + 1.2:.2f}); tl.to("#tap", {{ scale: 0.8, duration: 0.1, yoyo: true, repeat: 1 }}, {A + 1.6:.2f});')
+tl.append(f'    tl.to("#frage .sub", {{ backgroundColor: "#3a3a44", duration: 0.1 }}, {A + 1.65:.2f});')
+out = f'''<template>
+  <style>
+    @font-face {{ font-family: "Lilita One"; src: url("assets/fonts/LilitaOne.ttf") format("truetype"); }}
+    @font-face {{ font-family: "Emoji"; src: url("assets/fonts/NotoColorEmoji.ttf"); }}
+    #root {{ position: absolute; inset: 0; pointer-events: none; font-family: "Lilita One", "Emoji", sans-serif; color: #fff; }}
+    .box {{ position: absolute; left: 90px; width: 900px; display: flex; flex-direction: column; align-items: center; text-align: center; }}
+    .hud {{ position: absolute; left: 0; right: 0; margin: 0 auto; width: fit-content; top: 175px; padding: 12px 34px 14px; border-radius: 30px; background: rgba(8,10,24,.82); border: 5px solid #39ff88; box-shadow: 0 0 24px rgba(57,255,136,.55); font-size: 54px; -webkit-text-stroke: 6px #000; paint-order: stroke fill; white-space: nowrap; }}
+    .fact {{ font-size: 56px; line-height: 1.18; padding: 20px 34px; border-radius: 28px; background: rgba(8,10,24,.84); border: 5px solid #ffe11a; box-shadow: 0 0 26px rgba(255,225,26,.45); -webkit-text-stroke: 6px #000; paint-order: stroke fill; }}
+    .bar {{ position: absolute; left: 70px; width: 940px; top: 150px; }}
+    .track {{ height: 46px; border-radius: 24px; background: rgba(8,10,24,.82); border: 5px solid #39ff88; box-shadow: 0 0 24px rgba(57,255,136,.5); overflow: hidden; }}
+    .fill {{ height: 100%; width: 0.6%; background: linear-gradient(#7dffb0, #18c060); }}
+    .amt {{ position: absolute; left: 0; right: 0; top: 210px; text-align: center; font-size: 58px; -webkit-text-stroke: 7px #000; paint-order: stroke fill; white-space: nowrap; }}
+    .amt .v {{ display: inline-block; }}
+    .amt .p {{ color: #39ff88; font-size: 46px; }}
+    .amt.red .v, .amt.red .p {{ color: #ff3b4a; }}
+    .clock {{ position: absolute; right: 70px; top: 82px; font-size: 48px; -webkit-text-stroke: 6px #000; paint-order: stroke fill; }}
+    .tag {{ font-size: 80px; color: #39ff88; -webkit-text-stroke: 9px #000; paint-order: stroke fill; text-shadow: 0 0 30px rgba(57,255,136,.9); }}
+    .meme {{ font-size: 70px; line-height: 1.1; -webkit-text-stroke: 9px #000; paint-order: stroke fill; text-shadow: 0 6px 0 rgba(0,0,0,.4); }}
+    .hud .ic {{ font-family: "Emoji"; font-size: 52px; }}
+    .hud .cnt {{ display: inline-block; color: #39ff88; }}
+    .hud .cnt span {{ position: absolute; right: 0; top: 0; line-height: 70px; }}
+    .hud .of {{ font-size: 44px; color: #fff; -webkit-text-stroke: 6px #000; paint-order: stroke fill; }}
+    .plus {{ position: absolute; left: 330px; top: 270px; font-size: 96px; color: #39ff88; -webkit-text-stroke: 9px #000; paint-order: stroke fill; text-shadow: 0 0 30px rgba(57,255,136,.9); }}
+    .stamp {{ position: absolute; inset: 0; display: flex; align-items: flex-start; justify-content: center; }}
+    .stamp span {{ margin-top: 330px; font-size: 140px; color: #ff2d3f; padding: 6px 40px; border: 14px solid #ff2d3f; border-radius: 26px; background: rgba(255,255,255,.88); -webkit-text-stroke: 4px #7a0010; paint-order: stroke fill; box-shadow: 0 10px 0 rgba(0,0,0,.35); }}
+    .stamp span.g {{ color: #18b04a; border-color: #18b04a; -webkit-text-stroke: 4px #0a4a1e; font-size: 150px; }}
+    .stamp span.f {{ font-size: 92px; color: #fff3d6; border-color: #fff3d6; background: rgba(40,30,20,.72); -webkit-text-stroke: 3px #3a2a10; }}
+    .rule {{ font-size: 70px; padding: 12px 36px; border-radius: 26px; background: #e2232b; -webkit-text-stroke: 6px #000; paint-order: stroke fill; box-shadow: 0 0 34px rgba(255,40,60,.75); }}
+    .ask {{ font-size: 62px; line-height: 1.15; padding: 18px 30px; border-radius: 26px; background: rgba(8,6,24,.8); -webkit-text-stroke: 6px #000; paint-order: stroke fill; margin-bottom: 26px; }}
+    .ask small {{ font-size: 50px; color: #ffe11a; }}
+    .sub {{ display: flex; align-items: center; gap: 18px; font-size: 92px; padding: 18px 56px; border-radius: 30px; background: #e0182a; box-shadow: 0 0 50px rgba(255,40,60,.85); }}
+    .bell {{ font-family: "Emoji"; display: inline-block; }}
+    .like {{ display: flex; align-items: center; gap: 14px; margin-top: 22px; font-size: 80px; padding: 14px 48px; border-radius: 30px; background: #ffffff; color: #e0182a; -webkit-text-stroke: 0; box-shadow: 0 0 40px rgba(255,80,120,.8); }}
+    .heart {{ font-family: "Emoji"; display: inline-block; }}
+    .handle {{ margin-top: 14px; font-size: 54px; -webkit-text-stroke: 7px #000; paint-order: stroke fill; }}
+    .tap {{ font-family: "Emoji"; font-size: 120px; margin-top: -40px; margin-left: 300px; }}
+  </style>
+  <div id="root" data-composition-id="info" data-width="1080" data-height="1920">
+{chr(10).join(items)}
+  </div>
+  <script>
+    const tl = gsap.timeline({{ paused: true }});
+{chr(10).join(tl)}
+    window.__timelines["info"] = tl;
+  </script>
+</template>
+'''
+open("compositions/info.html", "w").write(out)
+print("Info-Clips", len(items))
