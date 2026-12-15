@@ -5,18 +5,20 @@
 import json, re, subprocess, sys, os, difflib, urllib.request
 import numpy as np
 S = json.load(open("skript.json"))
-VOICE = os.environ.get("VS_VOICE", "d1f760c9")  # Hassan „ernst“ (Creator: ernst überwiegend)
+VOICE = os.environ.get("VS_VOICE", "0942866d")  # Stimme 8 (synthetisch, male young adult low pitch, seed 99) – Wahl des Creators
 FULL, MAXGAP, FADE = "assets/voice/full.mp3", 0.28, 0.012
-TEMPO = float(open("tools/voice_tempo.txt").read()) if os.path.exists("tools/voice_tempo.txt") else 1.1
+TEMPO = float(open("tools/voice_tempo.txt").read()) if os.path.exists("tools/voice_tempo.txt") else 1.0  # kein atempo: Tempo kommt nativ aus VoiceStudio (speed), sonst klingt es robotisch
 segs = [(i, s) for i, s in enumerate(S) if not s.get("drop")]
 clean = lambda t: re.sub(r"\[[^\]]*\]\s*", "", t).strip()
 os.makedirs("assets/voice/tmp", exist_ok=True)
 
 if sys.argv[1:] == ["tts"]:
-    body = {"text": " ".join(clean(s["tts"]) for _, s in segs), "language_code": "de"}
-    req = urllib.request.Request(f"http://127.0.0.1:3900/elevenlabs/v1/text-to-speech/{VOICE}", data=json.dumps(body).encode(),
-                                 headers={"xi-api-key": "x", "Content-Type": "application/json"})
-    open(FULL, "wb").write(urllib.request.urlopen(req, timeout=3600).read())
+    form = {"text": " ".join(clean(s["tts"]) for _, s in segs), "language": "German", "profile_id": VOICE,
+            "speed": "1.1", "num_step": "32", "seed": "7"}
+    bnd = "----vsfull"; data = "".join(f'--{bnd}\r\nContent-Disposition: form-data; name="{k}"\r\n\r\n{v}\r\n' for k, v in form.items()) + f"--{bnd}--\r\n"
+    req = urllib.request.Request("http://127.0.0.1:3900/generate", data=data.encode(), headers={"Content-Type": f"multipart/form-data; boundary={bnd}"})
+    open("assets/voice/tmp/full.wav", "wb").write(urllib.request.urlopen(req, timeout=3600).read())
+    subprocess.run(["ffmpeg", "-v", "error", "-y", "-i", "assets/voice/tmp/full.wav", "-b:a", "192k", FULL], check=True)
     print("tts ok", FULL); sys.exit()
 
 SR = 16000
