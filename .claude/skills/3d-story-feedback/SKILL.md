@@ -17,9 +17,13 @@ description: Gesammeltes Feedback des Creators zu den 3D-Story-Videos (Zack-D.-F
 - Hintergrundgeräusche und SFX leise, kurz und selten. Der Creator ärgert sich sehr, wenn sie zu laut, zu lang oder zu oft sind. (15.12., Stickman-Kanal)
 - Standard-Stimme bis auf Weiteres: VoiceStudio „Junge-Standard“ `cab3806c`. Alternative: „Eigene-Stimme-2“ `6154db02` (eigene Aufnahme des Creators). (15.12.)
 - Videos immer mindestens 1 Minute. (15.12.)
+- Shader nicht vergessen, alles High Quality (PBR, Haut-SSS, Haare, Stoffe). (15.12.)
+- Personen müssen Gegenstände richtig halten (Finger umschließen, kein Schweben oder Durchdringen). (15.12.)
+- Zu kurz für 1 Minute → mehrere Zeitstufen einbauen (Tag 1, nach drei Tagen, nach einer Woche, nach einem Monat), damit die Spannung bis zum Ende hält. (15.12.)
 
 ## Verlauf
 
 | Datum | Video | Feedback (Kurzform) | Umgesetzt als |
 |---|---|---|---|
 | 15.12.2026 | – (Start) | Neue Nische 3D-Stories im Stil von Zack D. Films, Stickman-Kanal beendet. Regeln: Frage als erster Satz ohne Twist, jeder Halbsatz ein Bild, alle 1–2 s neues Bild, nur echte Fälle mit Quellen, Blender + HyperFrames, wenige leise SFX, kein fremdes Material, erst Skript + Standbilder, dann nach OK das Video. | Skill `3d-story` angelegt |
+| 15.12.2026 | – | „Vergiss nicht die Shader, High Quality, Personen sollen die Sachen richtig halten. Unter 1 Minute → Stufen: Tag 1, nach drei Tagen, nach einer Woche/einem Monat.“ | Regeln 11–13 in `3d-story` |

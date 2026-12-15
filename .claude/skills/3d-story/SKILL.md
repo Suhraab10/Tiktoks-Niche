@@ -22,6 +22,9 @@ Mit dem Creator immer **Deutsch** und kurz sprechen.
 8. **Ablauf mit Freigabe:** zuerst **Skript + Quellen** zeigen, dann **ein paar Standbilder** (4–6 Key-Shots aus Blender). Das **ganze Video erst nach dem OK** des Creators rendern.
 9. **Fehlt ein Programm oder ein Zugang** (GPU, Figuren-Assets, API-Schlüssel …): dem Creator **Schritt für Schritt** sagen, was er einrichten muss. Nicht still umgehen, nichts kaufen oder aktivieren ohne Zustimmung.
 10. Jedes Feedback des Creators sofort im Skill `3d-story-feedback` eintragen.
+11. **High Quality, Shader nie vergessen:** jedes Material ist ein echter PBR-Shader (Principled BSDF mit Base Color, Roughness, Normal/Bump, ggf. Metallic). Haut mit Subsurface Scattering und Poren-Bump, Augen mit Glanz und Feuchtigkeit, Haare mit Anisotropie, Stoff mit Webmuster/Fussel, Metall/Glas mit Reflexion. Kein Objekt bleibt im grauen Standard-Material. EEVEE: Raytracing an, weiche Schatten, Ambient Occlusion, leichter Bloom, Volumetrie bei Nebel/Licht, AgX-Farbmanagement, ausreichend Samples (≥ 64).
+12. **Figuren halten Dinge richtig:** Finger umschließen das Objekt (jedes Fingerglied gebogen), das Objekt ist an den Hand-Knochen geparented, kein Schweben, kein Durchdringen (Hand nicht durch Glas, Waffe nicht durch Ärmel). Greifen/Ablegen mit IK-Constraints animieren. In jedem Standbild Hände und Kontaktpunkte prüfen.
+13. **Unter 1 Minute? Zeitstufen einbauen:** statt Füllsätzen eine Zeitleiste erzählen – „Tag 1 … nach drei Tagen … nach einer Woche … nach einem Monat …“ – jede Stufe mit eigenem Bild und einer neuen, größeren Folge. Das hält die Spannung bis zum Ende.
 
 ## Gemessene Werte der Referenz (4 Videos, 576×1024, 29,97 fps, Englisch)
 
@@ -52,7 +55,7 @@ Die Referenz springt **mitten in die Handlung** (r1 „She shot a gun at the pre
 | 0–3 s | **Hook-Frage** | konkrete, kuriose Frage zum Fall + stärkstes Bild (Action oder Detail). Kein Vorspann, kein Titel. |
 | 3–8 s | **Mitten rein** | der dramatischste Moment in kurzen Halbsätzen („Er biss in einen Boneless Wing – und etwas stimmte nicht.“) |
 | 8–20 s | **Rückblende / Kontext** | „Denn …“ / „Kurz davor …“: wer, wo, wann, mit echten Zahlen und Daten |
-| 20–45 s | **Eskalation** | 3–4 Stufen, jede größer; Ursache → Folge → Folge |
+| 20–45 s | **Eskalation** | 3–4 Stufen, jede größer; Ursache → Folge → Folge. Zu kurz? Zeitstufen (Tag 1 → 3 Tage → 1 Woche → 1 Monat), Regel 13 |
 | 45–58 s | **Wendung** | „Aber …“: das Unerwartete (Gericht entscheidet anders, Held wird verstoßen …) |
 | 58–65 s | **Ironie-Schlusssatz** | Ein Satz, der den Fall neu einordnet (r1: „… mit dem Dankesbrief noch gerahmt an der Wand.“). Kein „Folgt mir“, keine Moral, keine Frage zum Schluss. Nachlauf 0,5–0,7 s, dann Schwarz. |
 
