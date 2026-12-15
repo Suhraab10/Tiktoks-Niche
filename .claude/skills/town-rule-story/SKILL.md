@@ -21,6 +21,7 @@ description: Erstellt virale deutsche TikTok-Videos in der Nische "In dieser Sta
 - **VoiceStudio-Docker (31 GB) nicht löschen.**
 - Video-Pflicht: über 1 Minute, **mit Untertiteln** (wieder ab Video 58), Outro mit **@Knobelgedanken**, nur SFX. **Hintergründe immer detailreich und schön** (Skyline, Himmel mit Verlauf, Wolken, Licht, Leben im Bild) – nie leere Flächen. **Animationen witzig, flüssig und visuell:** jede Szene hat einen sichtbaren Gag (Sonne/Erde mit Gesicht, fliegende Kuh, Schafe zählen, Spiegelei auf dem Asphalt …), Figuren bewegen sich ständig (Passanten laufen, winken), weiche Whip-Übergänge statt harter Schnitte, Kamera atmet leicht, Zoom-Punch auf Schlüsselworte. Videos dürfen informativ sein (Faktenkarten mit echten Zahlen).
 - **Stimmen (ab 15.12.):** nur noch VoiceStudio `23a54827` „Lenny-Eigene-Stimme“ (Standard) und `fe2d6a05` „Hassan“, beide eigene Stimme des Creators. Alle anderen Stimmen sind gelöscht.
+  - **Standard ist die Variante „ernst“** (Lenny `4ca7fc8f`): für die meisten Sätze (ca. 70 %). Die anderen nur zur Abwechslung an passenden Stellen (Hook/Pointe → aufgeregt/überrascht, Geheimnis → flüsternd, Gag → lachend, Ende eines Dramas → traurig).
   - Emotions-Varianten (pro Satz in `skript.json` → `voice` wählen):
     | Emotion | Lenny | Hassan |
     |---|---|---|
