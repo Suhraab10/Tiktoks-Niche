@@ -1,7 +1,7 @@
 // ===== STICKMAN ENGINE: characters. One rig, fixed proportions, so identity never drifts. =====
 const INK='#1c1a2b';
-// Signature look: red beanie with white pompom, green hoodie with a '?' badge, red sneakers.
-const HERO={skin:'#F8E9CC',cloth:'#2FBF71',hood:'#1E9455',hand:'#F8E9CC',face:INK,leg:'#2C2A49',shoe:'#E8343A',finger:INK,sig:true};
+// Signature look: red beanie with white pompom, baby-blue baggy tracksuit with white stripes and a '?' logo, red sneakers.
+const HERO={skin:'#F8E9CC',cloth:'#9FD3F5',hood:'#7BB8E3',hand:'#F8E9CC',face:INK,leg:'#8EC6EE',shoe:'#E8343A',finger:INK,sig:true,baggy:true};
 const FRIEND={skin:'#17141F',cloth:'#F6B73C',hood:'#D9962A',hand:'#17141F',face:'#FFFFFF',leg:'#3A2F55',shoe:'#17141F',finger:'#5b5468'};
 const WOMAN={skin:'#E9C6A0',cloth:'#2DB2AE',hood:'#187E86',hand:'#E9C6A0',face:INK,leg:'#2C2A49',shoe:'#17141F',finger:INK,hair:'#3A2230'};
 const STRANGER={skin:'#C9C3CF',cloth:'#2A2536',hood:'#191622',hand:'#C9C3CF',face:'#17141F',leg:'#17141F',shoe:'#0f0d15',finger:'#17141F',coat:true};
@@ -15,7 +15,7 @@ const UA=102,FA=98,HR=96,TH=235,THIGH=130,SHIN=130,STANDY=TH+250,TW=215;
    Idle arms end with no hand, on purpose. Show a hand only when it is doing something. */
 function drawPerson(x,ch,p){x.save();x.translate(p.x,p.y);x.scale(p.s,p.s);const br=Math.sin(p.breath||0)*3,face=p.face||1;
  const ft=p.feet||{l:[-48,STANDY],r:[48,STANDY]};
- if(!p.noLegs)for(const k of (face<0?['r','l']:['l','r'])){const hip=[k=='l'?-46:46,TH-14],f=ft[k],r=ik(hip,f,THIGH,SHIN,face<0?1:-1);limb(x,hip,r.e,62,50,ch.leg);limb(x,r.e,r.h,50,38,ch.leg);
+ if(!p.noLegs)for(const k of (face<0?['r','l']:['l','r'])){const hip=[k=='l'?-46:46,TH-14],f=ft[k],r=ik(hip,f,THIGH,SHIN,face<0?1:-1);const bg=ch.baggy?16:0;limb(x,hip,r.e,62+bg,50+bg,ch.leg);limb(x,r.e,r.h,50+bg,38+bg*1.2,ch.leg);if(ch.baggy){limb(x,hip,r.e,9,9,'#FFFFFF');limb(x,r.e,r.h,9,9,'#FFFFFF')}
   x.fillStyle=ch.shoe;x.beginPath();x.roundRect(r.h[0]-(face<0?58:20),r.h[1]+6,78,28,13);x.fill()}
  if(p.bend){x.translate(0,TH-14);x.rotate(p.bend);x.translate(0,-(TH-14))}
  x.fillStyle=ch.hood;x.beginPath();x.ellipse(-8,-30+br,98,70,0,0,7);x.fill();
@@ -26,12 +26,12 @@ function drawPerson(x,ch,p){x.save();x.translate(p.x,p.y);x.scale(p.s,p.s);const
   x.fillStyle=ch.hood;x.beginPath();x.moveTo(-70,-10);x.lineTo(0,70);x.lineTo(70,-10);x.lineTo(30,-16);x.lineTo(0,18);x.lineTo(-30,-16);x.closePath();x.fill()}
  else{x.fillStyle=ch.cloth;x.beginPath();x.moveTo(-TW/2,TH);x.lineTo(-TW/2,60);x.quadraticCurveTo(-TW/2,-5,-TW/2+60,-8+br);x.lineTo(TW/2-60,-8+br);x.quadraticCurveTo(TW/2,-5,TW/2,60);x.lineTo(TW/2,TH);x.quadraticCurveTo(0,TH+14,-TW/2,TH);x.closePath();x.fill();
   x.strokeStyle=ch.hood;x.lineWidth=14;x.lineCap='round';x.beginPath();x.arc(0,-8+br,52,.15*Math.PI,.85*Math.PI);x.stroke();x.lineWidth=6;x.globalAlpha=.55;x.beginPath();x.moveTo(-60,TH-90);x.lineTo(60,TH-90);x.stroke();x.globalAlpha=1;
-  if(ch.sig){x.fillStyle='#FFFFFF';x.beginPath();x.arc(0,105+br,36,0,7);x.fill();x.fillStyle=ch.hood;x.font=`58px ${typeof FONT=='undefined'?'sans-serif':FONT}`;x.textAlign='center';x.textBaseline='middle';x.fillText('?',0,108+br)}}
+  if(ch.sig){x.strokeStyle='#FFFFFF';x.lineWidth=6;x.beginPath();x.moveTo(0,40+br);x.lineTo(0,TH-4);x.stroke();x.fillStyle='#FFFFFF';x.beginPath();x.arc(-55,85+br,24,0,7);x.fill();x.fillStyle='#3F8FD0';x.font=`40px ${typeof FONT=='undefined'?'sans-serif':FONT}`;x.textAlign='center';x.textBaseline='middle';x.fillText('?',-55,87+br)}}
  const sh={l:[-TW/2+34,34+br],r:[TW/2-34,34+br]},hd=p.hands||{};p._h={};p._over={};p._e={};
  for(const k of ['l','r']){const s=sh[k],tgt=hd[k]||[s[0]+(k=='l'?-24:24),s[1]+UA+FA-14],side=k=='l'?1:-1;
   // walking: elbows trail the direction of travel. A tucked arm folds toward the body to hold something close.
   const dir=(p.tuck&&p.tuck[k])?-side:(p.walk?(face>0?1:-1):side),r=ik(s,tgt,UA,FA,dir);
-  limb(x,s,r.e,66,54,ch.hood);limb(x,r.e,r.h,54,44,ch.hood);limb(x,s,r.e,58,48,ch.cloth);limb(x,r.e,r.h,46,38,ch.cloth);
+  const ba=ch.baggy?10:0;limb(x,s,r.e,66+ba,54+ba,ch.hood);limb(x,r.e,r.h,54+ba,44+ba,ch.hood);limb(x,s,r.e,58+ba,48+ba,ch.cloth);limb(x,r.e,r.h,46+ba,38+ba,ch.cloth);if(ch.baggy){limb(x,s,r.e,8,8,'#FFFFFF');limb(x,r.e,r.h,8,8,'#FFFFFF')}
   if(p.showH&&p.showH[k]){const a=Math.atan2(r.h[1]-r.e[1],r.h[0]-r.e[0]);x.save();x.translate(r.h[0],r.h[1]);x.rotate(a);x.fillStyle=ch.hand;x.beginPath();x.roundRect(-4,-12,32,24,12);x.fill();x.restore()}
   p._h[k]=r.h;p._over[k]=r.over;p._e[k]=r.e}
  x.save();x.translate(p.headX||0,-HR-20+br+(p.headY||0));x.rotate(p.tilt||0);
