@@ -1,4 +1,4 @@
-# Gemeinsame Bausteine für die Blender-Shots (Violet Jessop): Render-Setup, MPFB-Figuren, PBR-Materialien, Greifen.
+# Gemeinsame Bausteine für die Blender-Shots (alle 3D-Stories): Render-Setup, MPFB-Figuren, PBR-Materialien, Greifen.
 # Aufruf aus einem Shot-Skript: /root/blender-venv/bin/python shot_xx.py
 import bpy, addon_utils, math, os
 from mathutils import Vector, Euler
