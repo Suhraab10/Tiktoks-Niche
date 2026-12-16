@@ -25,7 +25,7 @@ function oldButton(cx, cy, press, t, lab = "ALTER KNOPF") { rrect(cx - 200, cy -
 
 // --- s0 Hook: Makro Arm, Haare stellen sich auf ---
 S(0, T.s1, (t) => { if (t < 1.5) { screen(); ctx.fillStyle = "#8ab8e8"; ctx.fillRect(0, 0, W, H); rect(0, 1300, W, 620, "#f4f8ff", { lw: 0 }); ctx.save(); bob(t); const z = 1 + 0.4 * ramp(t, 0.2, 1.5); ctx.translate(540, 1300); ctx.scale(z, z); ctx.translate(-540, -1300);
-    egoArm(80, 2150, 760, 1000, { bare: 1, hair: ramp(t, 0.5, 1.3) }); ctx.restore(); snow(t, 0.6, 30); } else skinMacro(t, 1); screen(); comic("GÄNSEHAUT?! 🐔", 540, 640, 92, -0.05, pop(t, 0.4), "#ffe14a"); if (t > T.millionen) comic("⏳ MILLIONEN JAHRE ALT", 540, 1560, 60, 0.04, pop(t, T.millionen), "#ffffff"); SHAKE = flash(t, 1.2, 0.4, 0.6); });
+    egoArm(80, 2150, 760, 1000, { bare: 1, hair: ramp(t, 0.5, 1.3) }); ctx.restore(); snow(t, 0.6, 30); } else skinMacro(t, 1); screen(); comic("GÄNSEHAUT?! 🐔", 540, 1540, 92, -0.05, pop(t, 0.4), "#ffe14a"); if (t > T.millionen) comic("⏳ MILLIONEN JAHRE ALT", 540, 1690, 60, 0.04, pop(t, T.millionen), "#ffffff"); SHAKE = flash(t, 1.2, 0.4, 0.6); });
 // --- s1: kalt / Lieblingslied ---
 S(T.s1, T.s2, (t) => { const m = t > T.lied - 0.2; if (!m) { head(t, [[T.s1, -100, -520, 1.0], [T.lied, -100, -460, 1.2]]); winter(t); kid(t, -100, 0, 1, { brow: 0.6, browUp: 1, mo: 0.4, teeth: 1, pose: shiver(t, 1) }); snow(t); screen(); comic("🥶 KALT", 540, 640, 100, -0.05, pop(t, T.s1 + 0.2), "#bfe8ff"); }
   else { head(t, [[T.lied, -100, -520, 1.15], [T.s2, -100, -560, 0.95]]); room(t); kid(t, -100, 0, 1, { smile: 0.9, open: 0.08, extra: phones, pose: (c) => { c.tilt = 0.1 * Math.sin(t * 6); } }); notes(t, 150, -600, 1); screen(); comic("🎧 LIEBLINGSLIED", 540, 640, 84, 0.04, pop(t, T.lied), "#ff9ad8"); }
