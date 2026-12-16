@@ -139,7 +139,7 @@ function jenga(t, fall = 0, pull = 0) { const L = [["🐻", "#c8a878"], ["🦊",
   for (let i = 0; i < L.length; i++) { const lvl = L.length - 1 - i, y = -110 - lvl * 120, bottom = i === L.length - 1;
     const fx = bottom ? -1400 * pull : Math.sin(i * 1.7) * 600 * fall * fall, fy = bottom ? 0 : (lvl + 1) * 115 * Math.min(1, fall * 1.4), r = bottom ? 0 : (i % 2 ? 1 : -1) * 1.2 * fall;
     ctx.save(); ctx.translate(fx, y + fy); ctx.rotate(r); rrect(-330, -55, 660, 110, 14, L[i][1], { lw: 7 }); text(L[i][0], 0, 4, 62, { font: "Nunito", weight: "900", fill: "#1a0f10" }); ctx.restore(); } }
-function hud(t) { if (t < T.s3 || t >= T.s17 || (t >= T.s6 && t < T.s7)) return; const v = t < T.s7 ? "TAG 1" : t < T.s10 ? "WOCHE 1" : t < T.s16 ? "WOCHE 2" : "MONATE";
+function hud(t) { if (t < T.s3 || t >= T.s17) return; const v = t < T.s7 ? "TAG 1" : t < T.s10 ? "WOCHE 1" : t < T.s16 ? "WOCHE 2" : "MONATE";
   hudBox("📅 OHNE INSEKTEN", v, "#ffd24a"); }
 const thumbs = (c) => { c.armR = { a: 1.2, b: 1.7, h: "thumb" }; };
 // ===== Ego-Perspektive (Bildschirmkoordinaten): eigener Arm von unten ins Bild =====

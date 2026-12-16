@@ -12,7 +12,7 @@ def loop(i, f, s, e, v, fi="0.4", fo="0.6"):
     return out
 one = lambda i, f, s, v, d=3.0: (i, f, s, d, v, "")
 SCN = [T[f"s{i}"] for i in range(1, 20)]
-CUTS = [c for c in SCN if c not in (T["s6"], T["s7"])]
+CUTS = SCN
 SFX = loop("rt", "roomtone", 0, T["kaul0"], 0.04, "0.1", "0.3") + loop("uw", "underwater", T["kaul0"], T["s1"], 0.04, "0.2", "0.2") + loop("rt2", "roomtone", T["s1"], T["s11"], 0.04, "0.2", "0.3") + loop("uw2", "underwater", T["s11"], T["s14"], 0.04, "0.3", "0.3") + loop("rt3", "roomtone", T["s14"], T["ende"], 0.04, "0.3", "0.8") + [
   *[one(f"h{k}", "hick", h, 0.08, 0.5) for k, h in enumerate([0.5, 1.4, 2.3, T["hick1"], T["s2"] + 0.3, T["s2"] + 1.5, T["s2"] + 2.7, T["s3"] + 1.2, T["hick9"], T["s15"] + 0.6, T["s15"] + 1.6, T["s15"] + 2.6, T["s16"] + 0.8, T["s16"] + 1.8, T["s18"] + 1.0, T["wasser18"] + 0.3])],
   one("sp", "splash", T["kaul0"], 0.04, 1.0), one("pp", "pop", T["schnell"], 0.05, 0.5), one("fz", "water", T["cola"], 0.04, 1.0), one("lg", "laugh", T["lachst"], 0.04, 1.2),

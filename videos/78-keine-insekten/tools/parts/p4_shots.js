@@ -9,7 +9,7 @@ const swat = (t) => (c) => { c.armL = { a: -2.2 + 0.6 * Math.sin(t * 14), b: -0.
 function bugsAll(t, cx, cy, a, n = 18, sp = 900) { for (let k = 0; k < n; k++) buzz(t, BUGS[k % 8], cx + (hash(k, 11) - 0.5) * sp, cy + (hash(k, 12) - 0.5) * sp * 1.6, 40, 80, a, k); }
 
 // --- s0 Hook: Kind regt sich über Mücke auf ---
-S(0, T.s1, (t) => { const w = t > T.wuensch - 0.3; head(t, w ? [[T.wuensch - 0.3, -150, -470, 1.9], [T.s1, -150, -470, 2.3]] : [[0, -150, -520, 1.0], [T.wuensch - 0.3, -150, -500, 1.3]]); bgPark();
+S(0, T.s1, (t) => { WHITE = flash(t, 0, 0.25, 0.7); SHAKE = flash(t, 0.05, 0.4, 0.6); const w = t > T.wuensch - 0.3; head(t, w ? [[T.wuensch - 0.3, -150, -470, 1.9], [T.s1, -150, -470, 2.3]] : [[0, -150, -520, 1.0], [T.wuensch - 0.3, -150, -500, 1.3]]); bgPark();
   kid(t, -150, 0, 1, { brow: 1, browUp: w ? -0.5 : 0.6, mo: 0.6, teeth: 1, turn: w ? 0 : 0.25, look: w ? [0, 0] : [0.4, -0.4], extra: icecream, pose: w ? (c) => { c.armL = { a: -0.5, b: -1.8, h: "fist" }; c.armR = { a: 0.5, b: 1.8, h: "fist" }; } : swat(t) });
   buzz(t, "🦟", -60, -620, 120, 70, 1, 1); buzz(t, "🐝", 60, -420, 90, 70, t > 0.6 ? 1 : 0, 2);
   screen(); comic(w ? "😤 ICH WÜNSCHTE…" : "IIIH! 🦟", 540, 640, 100, -0.05, pop(t, w ? T.wuensch - 0.3 : 0.2), w ? "#ff5a5a" : "#ffffff"); if (w) comic("KEINE INSEKTEN!", 540, 1560, 90, 0.04, pop(t, T.wuensch + 0.5), "#ffe14a"); });
@@ -35,8 +35,9 @@ S(T.s4, T.s5, (t) => { head(t, [[T.s4, -150, -480, 1.5], [T.s5, -150, -470, 2.1]
 S(T.s5, T.s6, (t) => { screen(); ctx.fillStyle = "#3a4a6a"; ctx.fillRect(0, 0, W, H); const off = t > T.dienst - 0.1; rrect(140, 560, 800, 900, 30, "#f4e8c8", { lw: 9 }); text("INSEKTEN GmbH", 540, 650, 64, { font: "Nunito", weight: "900", fill: "#1a0f10" });
   const J = [["🐝", "BESTÄUBEN"], ["🪲", "AUFRÄUMEN"], ["🐜", "BODEN"], ["🦋", "FUTTER"]]; J.forEach(([e, l], k) => { const y = 790 + k * 165; emoji(off ? "" : e, 270, y, 100); text(l, 590, y, 52, { font: "Nunito", weight: "900", fill: off ? "#b0a890" : "#3a6a3a" }); if (off) comic("FREI", 820, y, 50, 0.1, pop(t, T.dienst + k * 0.1), "#ff5a5a"); });
   comic("UNSICHTBARE ARBEITER 👷", 540, 470, 54, -0.03, pop(t, T.arbeiter), "#ffe14a"); if (off) comic("KEINER HAT DIENST", 540, 1620, 80, 0.03, pop(t, T.dienst), "#ff5a5a"); });
-// --- s6: Abo-Pause ---
-S(T.s6, T.s7, (t) => { view(-100, -500, 1.0); bgPark(); kid(t, -150, 0, 1, { smile: 0.8 }); GRAY = 1 - ramp(t, T.weiter - 0.2, T.weiter + 0.1); aboCard(t, T.s6); WHITE = flash(t, T.s6, 0.3, 0.9) + flash(t, T.weiter, 0.3, 0.8); });
+// --- s6: Teaser ---
+S(T.s6, T.s7, (t) => { screen(); ctx.fillStyle = "#3a2a3a"; ctx.fillRect(0, 0, W, H); ["🍕", "🍫", "🍓", "🍎", "☕"].forEach((e, k) => { const a = k / 5 * Math.PI * 2 + t * 0.8; emoji(e, 540 + Math.cos(a) * 300, 980 + Math.sin(a) * 300, 150, pop(t, T.s6 + 0.1 + k * 0.1)); }); emoji("😳", 540, 980, 200, pop(t, T.essen6));
+  comic("DEIN LIEBLINGSESSEN", 540, 560, 74, -0.04, pop(t, T.essen6), "#ffe14a"); });
 // --- s7: Blumen warten auf Bienen ---
 S(T.s7, T.s8, (t) => { const sad = ramp(t, T.niemand7 - 0.3, T.niemand7 + 0.5); head(t, [[T.s7, 0, -260, 1.5], [T.s8, 200, -260, 2.0]]); meadow(t, { sad });
   screen(); comic("🌸 WARTEN…", 540, 640, 96, -0.04, pop(t, T.s7 + 0.2), "#ffffff"); emoji("⏰", 900, 900, 130, pop(t, T.s7 + 0.4), Math.sin(t * 12) * 0.2); if (t > T.bienen) comic("🐝 ?", 300, 1500, 130, -0.06, pop(t, T.bienen), "#ffe14a"); });

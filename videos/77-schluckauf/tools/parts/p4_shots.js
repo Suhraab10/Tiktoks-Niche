@@ -9,7 +9,7 @@ const holding = (e) => (R, AL, AR) => emoji(e, AR.w[0], AR.w[1] - 40, 110);
 function tunnel(t, u) { screen(); ctx.fillStyle = "#0a2a3a"; ctx.fillRect(0, 0, W, H); ctx.save(); ctx.translate(540, 960); ctx.rotate(t * 2 * (0.3 + u)); for (let k = 0; k < 18; k++) { ctx.rotate(0.35); ell(0, 0, 900 - k * 48, 900 - k * 48, k % 2 ? "#1a6a7a" : "#2a8aa8", { lw: 0, alpha: 0.8 }); } ctx.restore(); }
 
 // --- s0 Hook: Hick! … Kaulquappen? ---
-S(0, T.s1, (t) => { const L = [0.5, 1.4, 2.3]; if (t < T.kaul0 - 0.2) { head(t, [[0, -150, -500, 1.3], [T.kaul0, -150, -480, 1.7]]); kitchen(t); kid(t, -150, 0, 1, { turn: 0, look: [0, 0.1], brow: 0.5, pose: hk(t, L) }); screen(); hickText(t, 540, 1500, L); }
+S(0, T.s1, (t) => { WHITE = flash(t, 0, 0.25, 0.7); SHAKE = flash(t, 0.05, 0.4, 0.6); const L = [0.5, 1.4, 2.3]; if (t < T.kaul0 - 0.2) { head(t, [[0, -150, -500, 1.3], [T.kaul0, -150, -480, 1.7]]); kitchen(t); kid(t, -150, 0, 1, { turn: 0, look: [0, 0.1], brow: 0.5, pose: hk(t, L) }); screen(); hickText(t, 540, 1500, L); }
   else { pond(t); tadpole(t, 540 + 60 * Math.sin(t * 2), 980, 2.2, 0.1 * Math.sin(t * 3)); comic("KAULQUAPPEN?! 🐸", 540, 640, 80, -0.04, pop(t, T.kaul0), "#ffe14a"); } });
 // --- s1: zu schnell essen, Cola, lachen → Hick ---
 S(T.s1, T.s2, (t) => { const ph = t < T.cola - 0.1 ? 0 : t < T.lachst - 0.1 ? 1 : 2; head(t, [[T.s1, -150, -520, 1.1], [T.s2, -150, -480, 1.4]]); kitchen(t);
@@ -27,8 +27,9 @@ S(T.s4, T.s5, (t) => { head(t, [[T.s4, -150, -520, 1.0], [T.s5, -150, -470, 1.5]
   screen(); comic("NUTZLOS? 🗑️", 540, 1500, 96, 0.04, pop(t, T.nutzlos), "#ffffff"); if (t > T.raetsel) comic("RÄTSELHAFT", 540, 1660, 80, -0.03, pop(t, T.raetsel), "#ffe14a"); });
 // --- s5: Spur Millionen Jahre zurück ---
 S(T.s5, T.s6, (t) => { const u = ramp(t, T.millionen - 0.3, T.s6); tunnel(t, u); emoji("⏳", 540, 960, 200 + 200 * u, 1, Math.sin(t * 3) * 0.3); comic("🐾 DIE SPUR…", 540, 640, 96, -0.04, pop(t, T.grund), "#ffffff"); if (t > T.millionen) comic("⏪ MILLIONEN JAHRE", 540, 1560, 80, 0.03, pop(t, T.millionen), "#ffe14a"); TUN = u * 0.5; });
-// --- s6: Abo-Pause ---
-S(T.s6, T.s7, (t) => { view(-100, -500, 1.0); kitchen(t); kid(t, -150, 0, 1, { smile: 0.8 }); GRAY = 1 - ramp(t, T.weiter - 0.2, T.weiter + 0.1); aboCard(t, T.s6); WHITE = flash(t, T.s6, 0.3, 0.9) + flash(t, T.weiter, 0.3, 0.8); });
+// --- s6: Teaser ---
+S(T.s6, T.s7, (t) => { screen(); ctx.fillStyle = "#3a2a1a"; ctx.fillRect(0, 0, W, H); const z = 1 + 0.15 * Math.sin(t * 5); emoji("🏆", 540, 960, 380 * z); emoji("❓", 260, 700, 140, 1, -0.3); emoji("❓", 820, 760, 140, 1, 0.3); sparkles(540, 960, 350, t, 1);
+  comic("UNGLAUBLICHER REKORD", 540, 560, 56, -0.04, pop(t, T.rekord6), "#ffe14a"); comic("…AM ENDE 👀", 540, 1500, 90, 0.04, pop(t, T.rekord6 + 0.5), "#ffffff"); });
 // --- s7: Zwerchfell ---
 S(T.s7, T.s8, (t) => { torso(t, {}); comic("ZWERCHFELL", 540, 1500, 90, -0.04, pop(t, T.zwerchfell), "#ff7a5a"); if (t > T.zwerchfell) { line([[540, 1420], [540, 1260]], { lw: 8, stroke: "#fff" }); } if (t > T.atmen) comic("🫁 HILFT BEIM ATMEN", 540, 1700, 64, 0.03, pop(t, T.atmen), "#ffffff"); });
 // --- s8: zuckt → blitzschnell einatmen ---

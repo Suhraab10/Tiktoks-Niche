@@ -704,7 +704,7 @@ function povBelly(t, wig = 1) { screen(); ctx.fillStyle = "#e2cfa8"; ctx.fillRec
   rrect(120, 760, 840, 1400, 260, "#3f86d8", { lw: 10 }); line([[540, 780], [540, 1150]], { lw: 8, stroke: "#2a5a9a" }); rrect(330, 1250, 420, 200, 50, "#3576c0", { lw: 7 }); egoArm(1180, 1700, 520 + 40 * Math.sin(t * 22) * wig, 1080, { sleeve: "#3f86d8" }); ctx.restore(); }
 
 // --- s0 Hook: probier's – klappt nicht ---
-S(0, T.s1, (t) => { head(t, [[0, -150, -520, 1.2], [T.s1, -150, -480, 1.6]]); bgRoom(); kid(t, -150, 0, 1, { turn: 0, smile: t > T.klappt ? -0.3 : 0.3, brow: t > T.klappt ? 0.8 : 0, look: [0, 0.1], pose: selfTickle(t) });
+S(0, T.s1, (t) => { WHITE = flash(t, 0, 0.25, 0.7); SHAKE = flash(t, 0.05, 0.4, 0.6); head(t, [[0, -150, -520, 1.2], [T.s1, -150, -480, 1.6]]); bgRoom(); kid(t, -150, 0, 1, { turn: 0, smile: t > T.klappt ? -0.3 : 0.3, brow: t > T.klappt ? 0.8 : 0, look: [0, 0.1], pose: selfTickle(t) });
   screen(); comic("PROBIER'S! 🤭", 540, 1500, 96, 0.04, pop(t, T.probier), "#ffe14a"); if (t > T.klappt) comic("KLAPPT NICHT 😐", 540, 1650, 84, -0.03, pop(t, T.klappt), "#ff5a5a"); });
 // --- s1: jemand anderes kitzelt – Lachanfall ---
 S(T.s1, T.s2, (t) => { head(t, [[T.s1, 0, -520, 0.95], [T.s2, -100, -500, 1.3]]); bgRoom(); kid(t, -150, 0, 1, { turn: 0.2, pose: laughPose(t, ramp(t, T.s1 + 0.3, T.s1 + 0.6)) }); person(t, 200, CAST.tim, { turn: -0.4, smile: 1, look: [-0.5, 0.2], pose: tickleArms(t) });
@@ -721,8 +721,9 @@ S(T.s4, T.s5, (t) => { screen(); ctx.fillStyle = "#1e2a44"; ctx.fillRect(0, 0, W
 // --- s5: Spoiler-Alarm ---
 S(T.s5, T.s6, (t) => { screen(); ctx.fillStyle = "#2a1a3a"; ctx.fillRect(0, 0, W, H); brain(540, 1000, 0.8, t, {}); const on = Math.sin(t * 12) > 0; ell(540, 640, 80, 80, on ? "#ff3a3a" : "#7a2a2a", { lw: 7 }); if (on) { ctx.save(); ctx.globalAlpha = 0.3; ell(540, 640, 220, 220, "#ff3a3a", { lw: 0 }); ctx.restore(); }
   comic("🚨 SPOILER-ALARM", 540, 460, 86, -0.04, pop(t, T.spoiler), "#ff5a5a"); if (t > T.voraus) comic("WEISS ALLES VORHER", 540, 1560, 72, 0.04, pop(t, T.voraus), "#ffffff"); });
-// --- s6: Abo-Pause ---
-S(T.s6, T.s7, (t) => { view(-100, -500, 1.0); bgRoom(); kid(t, -150, 0, 1, { smile: 0.8 }); GRAY = 1 - ramp(t, T.weiter - 0.2, T.weiter + 0.1); aboCard(t, T.s6); WHITE = flash(t, T.s6, 0.3, 0.9) + flash(t, T.weiter, 0.3, 0.8); });
+// --- s6: Teaser ---
+S(T.s6, T.s7, (t) => { head(t, [[T.s6, 300, -400, 1.3], [T.s7, 300, -380, 1.7]]); ctx.fillStyle = "#1a2030"; ctx.fillRect(-3000, -3000, 6000, 3200); ground("#2a3040", 0); robot(t, 300, 0, 0, -330 + 20 * Math.sin(t * 3)); emoji("❓", 300, -700, 160, pop(t, T.s6 + 0.2), Math.sin(t * 4) * 0.2);
+  screen(); comic("🤖 AUSGETRICKST?!", 540, 640, 88, -0.04, pop(t, T.robo6), "#ffe14a"); if (t > T.gleich) comic("GLEICH MEHR 👀", 540, 1560, 90, 0.04, pop(t, T.gleich), "#ffffff"); });
 // --- s7: Kleinhirn plant Bewegungen ---
 S(T.s7, T.s8, (t) => { sideHead(t, { kh: ramp(t, T.kleinhirn - 0.2, T.kleinhirn + 0.3) }); comic("KLEINHIRN 🧠", 380, 1380, 80, -0.04, pop(t, T.kleinhirn), "#ffe14a"); if (t > T.plant) comic("PLANT JEDE BEWEGUNG", 540, 1620, 64, 0.03, pop(t, T.plant), "#ffffff"); });
 // --- s8: Kopie des Plans ---
@@ -761,7 +762,7 @@ S(T.s16, T.s17, (t) => { screen(); ctx.fillStyle = "#f4e8d0"; ctx.fillRect(0, 0,
 // --- s17: Schutz: echte Gefahr vs. eigene Bewegung ---
 S(T.s17, T.s18, (t) => { const g = t > T.gefahr - 0.3; head(t, [[T.s17, -150, -520, 1.1], [T.s18, -150, -480, 1.4]]); bgPark(); kid(t, -150, 0, 1, g ? { brow: 1, browUp: 1, open: 1.5, mo: 0.7, lamp: 1, pose: (c) => { c.armL = { a: -1.2, b: -0.4, h: "open" }; } } : { smile: 0.4, pose: (c) => { c.armR = { a: -0.2, b: 2.0, h: "open" }; } });
   if (g) emoji("🕷️", -40, -330 + 10 * Math.sin(t * 9), 110, 1, Math.sin(t * 5) * 0.3);
-  screen(); comic(g ? "🚨 ECHTE GEFAHR" : "EIGENE HAND: ✔ EGAL", 540, 640, g ? 90 : 72, -0.04, pop(t, g ? T.gefahr - 0.3 : T.s17 + 0.2), g ? "#ff5a5a" : "#7ac85a"); });
+  screen(); comic(g ? "🚨 ECHTE GEFAHR" : "EIGENE HAND: EGAL ✔", 540, 640, g ? 90 : 62, -0.04, pop(t, g ? T.gefahr - 0.3 : T.s17 + 0.2), g ? "#ff5a5a" : "#7ac85a"); });
 // --- s18: Fazit ---
 S(T.s18, T.s19, (t) => { head(t, [[T.s18, -150, -520, 1.0], [T.s19, -150, -480, 1.4]]); bgRoom(); kid(t, -150, 0, 1, { turn: 0, smile: 0.9, teeth: 1, look: [0, 0.1], pose: selfTickle(t) }); thought(-150, -900, 520, 200, "🧠🙈 SPOILER", 56, pop(t, T.s18 + 0.3), [-0.5, 1]);
   screen(); if (t > T.ueberraschen) comic("SICH SELBST ÜBERRASCHEN? ❌", 540, 1560, 62, 0.03, pop(t, T.ueberraschen), "#ffe14a"); });

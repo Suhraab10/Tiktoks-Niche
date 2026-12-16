@@ -12,7 +12,7 @@ def loop(i, f, s, e, v, fi="0.4", fo="0.6"):
     return out
 one = lambda i, f, s, v, d=3.0: (i, f, s, d, v, "")
 SCN = [T[f"s{i}"] for i in range(1, 20)]
-CUTS = [c for c in SCN if c not in (T["s6"], T["s7"])]
+CUTS = SCN
 SFX = loop("bi", "birds", 0, T["puff"], 0.04, "0.1", "0.2") + loop("bz", "flies", 0, T["puff"], 0.025, "0.1", "0.2") + loop("rt", "roomtone", T["puff"], T["s14"], 0.035, "0.2", "0.3") + loop("fl", "flies", T["s14"], T["s15"], 0.03, "0.3", "0.3") + loop("rt2", "roomtone", T["s15"], T["zurueck"], 0.035, "0.3", "0.3") + loop("bi2", "birds", T["zurueck"] + 0.3, T["ende"], 0.04, "0.5", "0.8") + [
   one("gs", "gasp", T["muecke"], 0.04, 1.0), one("pu", "punch", T["wuensch"] + 0.5, 0.04, 0.6), one("sp", "sparkle", T["puff"] - 0.3, 0.05, 1.0), one("im", "implode", T["puff"], 0.05, 1.0),
   one("wo", "whoosh2", T["welt"], 0.04, 0.8), one("pp", "pop", T["s2"] + 0.1, 0.05, 0.5), one("pp2", "pop", T["wespen"], 0.05, 0.5), one("pp3", "pop", T["kakerlaken"], 0.05, 0.5),
