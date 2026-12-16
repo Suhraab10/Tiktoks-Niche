@@ -661,11 +661,11 @@ S(T.s7, T.s8, (t) => { SEPIA = SEP; head(t, [[T.s7, -60, -620, 1.2], [T.beule, -
   screen(); if (t > T.ei) emoji("🥚", 820, 820, 110, pop(t, T.ei)); if (t > T.beulenp) comic("BEULENPEST", 540, 1560, 96, -0.03, pop(t, T.beulenp), "#ff6a4a"); });
 // --- s8: Arzt kommt – kennt keine Bakterien ---
 S(T.s8, T.s9, (t) => { SEPIA = SEP; head(t, [[T.s8, 200, -560, 0.95], [T.s9, 250, -600, 1.15]]); sickRoom(t, { kid: { brow: 0.6, smile: -0.4 } });
-  const m = pose({ x: 640, y: 0, s: 1.05, turn: -0.3, blinkSeed: 31, look: [-0.5, 0.2], brow: 0.3, smile: 0.1 }); idle(m, t, 31); m.armR = { a: 0.6, b: 1.5, h: "fist" }; m.extra = (R, AL, AR, hx, hy) => { rect(hx - 70, hy - 160, 140, 110, "#1a1416", { lw: 5 }); rect(hx - 120, hy - 60, 240, 24, "#1a1416", { lw: 5 }); }; drawChar(m, CAST.medicus);
+  const m = pose({ x: 500, y: 0, s: 1.05, turn: -0.3, blinkSeed: 31, look: [-0.5, 0.2], brow: 0.3, smile: 0.1 }); idle(m, t, 31); m.armR = { a: 0.6, b: 1.5, h: "fist" }; m.extra = (R, AL, AR, hx, hy) => { rect(hx - 70, hy - 160, 140, 110, "#1a1416", { lw: 5 }); rect(hx - 120, hy - 60, 240, 24, "#1a1416", { lw: 5 }); }; drawChar(m, CAST.medicus);
   screen(); if (t > T.bakt) { thought(780, 640, 420, 300, "", 10, pop(t, T.bakt)); bact(780, 640, 80, t); comic("???", 900, 520, 70, 0.1, pop(t, T.bakt + 0.3), "#ffffff"); } });
 // --- s9: stinkende Luft, Kräuter, Aderlass ---
 S(T.s9, T.s10, (t) => { SEPIA = SEP; head(t, [[T.s9, 200, -600, 1.05], [T.s10, 160, -620, 1.25]]); sickRoom(t, { kid: { brow: 0.6, smile: -0.5 } });
-  const m = pose({ x: 640, y: 0, s: 1.05, turn: -0.3, blinkSeed: 31, look: [-0.5, 0.2], smile: 0.3 }); idle(m, t, 31); m.armR = { a: 1.8, b: 0.6, h: "fist" }; drawChar(m, CAST.medicus);
+  const m = pose({ x: 500, y: 0, s: 1.05, turn: -0.3, blinkSeed: 31, look: [-0.5, 0.2], smile: 0.3 }); idle(m, t, 31); m.armR = { a: 1.8, b: 0.6, h: "fist" }; drawChar(m, CAST.medicus);
   if (t > T.kraeuter) { rect(300, -360, 120, 60, "#5a3a26", { lw: 5 }); for (let k = 0; k < 4; k++) { const y = -380 - ((t * 140 + k * 100) % 400); ctx.save(); ctx.globalAlpha = 0.6; ell(350 + Math.sin(t * 3 + k) * 40, y, 50, 30, "#d8d0c0", { lw: 0 }); ctx.restore(); } }
   screen(); if (t > T.luft) comic("„SCHLECHTE LUFT!“", 540, 680, 74, -0.03, pop(t, T.luft), "#9ac85a"); if (t > T.ader) comic("🩸 ADERLASS", 540, 1560, 80, 0.03, pop(t, T.ader), "#e3262b"); });
 // --- s10: hilft nichts – Bakterien lachen ---
