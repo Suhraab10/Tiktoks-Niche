@@ -1,0 +1,8 @@
+<!doctype html><html><head><style>
+@font-face { font-family: "PatrickHand"; src: url("fonts/PatrickHand.woff2") format("woff2"); }
+@font-face { font-family: "Nunito"; font-weight: 900; src: url("fonts/Nunito900.woff2") format("woff2"); }
+@font-face { font-family: "Noto Color Emoji"; src: url("fonts/NotoColorEmoji.ttf"); }
+body{margin:0}</style></head><body><canvas id="film-canvas"></canvas>
+<script>const q=new URLSearchParams(location.search);const c=document.getElementById("film-canvas");c.width=+q.get("w")||1080;c.height=+q.get("h")||1080;</script>
+<script type="module">import("./film.js").then(m=>m.ready$).then(()=>{window.READY=1}).catch(e=>{window.ERR=String(e.stack||e)});</script>
+</body></html>
