@@ -1,32 +1,30 @@
 # Baut index.html (Bilder mit Kamerabewegung, Zeitkarten, Info-Labels, Untertitel) + assets/sfx.wav aus words.json.
-# Aufruf im Ordner hf/:  python3 build.py
+# Aufruf im Ordner <video>/hf/:  python3 ../../build3d.py   (Bildplan in ../plan.json)
 import json, subprocess, os, shutil
 W = json.load(open("../assets/voice/words.json")); S = json.load(open("../skript.json"))
-# Bilder je Halbsatz (Reihenfolge = Schnittfolge; mehrere Bilder teilen sich die Zeit des Halbsatzes)
-IMG = [["x_hook", "kopf"], ["teller"], ["essen"], ["larve"], ["nadel"], ["x_speise", "x_magen"], ["magen"], ["magen2"], ["blase"],
-       ["napf"], ["kopf"], ["x_woche"], ["woche"], ["front"], ["m_nahrung"], ["x_monat"], ["m_tunnel"], ["alltag"], ["tunnel"],
-       ["tunnel", "x_hook"], ["glieder"], ["eier"], ["eier2"], ["abloesen"], ["x_glied"], ["kriechen"], ["x_jahre"], ["x_jahre", "alltag"],
-       ["mass"], ["essen"], ["pfanne"]]
-CARD = {1: "TAG 1", 11: "NACH 1 WOCHE", 15: "NACH 1 MONAT", 18: "NACH 3 MONATEN", 26: "NACH JAHREN"}
-LABEL = {4: [("Stecknadelkopf", 30, 40), ("Larve", 66, 40)], 19: [("4–10 m", 50, 22)], 20: [("1.000–2.000 Glieder", 50, 22)],
-         22: [("bis 100.000 Eier", 50, 22)], 27: [("bis 25 Jahre", 50, 22)], 28: [("über 20 m", 50, 22)]}
-SFX = {6: ("drip", 0.5), 9: ("pop", 0.35), 17: ("heartbeat", 0.35), 30: ("sizzle", 0.45)}   # (Datei, Lautstärke) am Halbsatz-Anfang
+P = json.load(open("../plan.json"))
+IMG = P["IMG"]; CARD = {int(k): v for k, v in P["CARD"].items()}; LABEL = {int(k): v for k, v in P["LABEL"].items()}; SFX = {int(k): v for k, v in P["SFX"].items()}
 assert len(IMG) == len(S), (len(IMG), len(S))
 shutil.copytree("../shots", "shots", dirs_exist_ok=True); shutil.copy("../assets/voice/voice.wav", "assets/voice.wav")
-missing = {im for l in IMG for im in l if not os.path.exists(f"shots/{im}.png")}; assert not missing, missing
+missing = {im for l in IMG for im in l if im != "=" and not os.path.exists(f"shots/{im}.png")}; assert not missing, missing
 seg_start = {}
 for w in W: seg_start.setdefault(w["seg"], w["s"])
 END = round(W[-1]["e"] + 0.6, 2)
 starts = [0.0] + [seg_start[i] - 0.05 for i in range(1, len(S))] + [END]
-clips, anim, k = [], [], 0
+# "=" verlängert das vorige Bild (eine Einstellung über mehrere Halbsätze)
+runs = []
 for i, imgs in enumerate(IMG):
-    a, b = starts[i], starts[i + 1]; d = (b - a) / len(imgs)
-    for j, im in enumerate(imgs):
-        t0 = a + j * d; cid = f"c{k}"; zin = k % 2 == 0; dx = (-1) ** (k // 2) * 25
-        clips.append(f'<img id="{cid}" class="clip shot" src="shots/{im}.png" data-start="{t0:.3f}" data-duration="{d:.3f}" data-track-index="0">')
-        s0, s1 = (1.04, 1.13) if zin else (1.13, 1.04)
-        anim.append(f'tl.fromTo("#{cid}", {{scale:{s0}, x:{-dx}}}, {{scale:{s1}, x:{dx}, duration:{d:.3f}, ease:"sine.inOut"}}, {t0:.3f});')
-        k += 1
+    a, b = starts[i], starts[i + 1]
+    if imgs == ["="]: runs[-1][2] = b; continue
+    d = (b - a) / len(imgs)
+    for j, im in enumerate(imgs): runs.append([im, a + j * d, a + (j + 1) * d])
+clips, anim = [], []
+for k, (im, t0, t1) in enumerate(runs):
+    d = t1 - t0; cid = f"c{k}"; zin = k % 2 == 0; dx = (-1) ** (k // 2) * 25
+    clips.append(f'<img id="{cid}" class="clip shot" src="shots/{im}.png" data-start="{t0:.3f}" data-duration="{d:.3f}" data-track-index="0">')
+    s0, s1 = (1.04, 1.13) if zin else (1.13, 1.04)
+    anim.append(f'tl.fromTo("#{cid}", {{scale:{s0}, x:{-dx}}}, {{scale:{s1}, x:{dx}, duration:{d:.3f}, ease:"sine.inOut"}}, {t0:.3f});')
+k = len(runs)
 over = []
 for i, txt in CARD.items():
     a = starts[i]; d = min(1.6, starts[i + 1] - a + 0.4)

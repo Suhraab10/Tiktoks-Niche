@@ -16,3 +16,10 @@
 | Abtöten: einige Minuten bei mind. 70 °C oder 10 Tage bei −18 °C | LGL Bayern / t-online https://www.t-online.de/leben/id_53792646/parasiten-in-rohem-fleisch.html |
 
 Unsicher/abgerundet: „Nach einer Woche“ und „Nach einem Monat“ sind Zwischenstufen im 2–3-Monats-Wachstum (keine exakten Messwerte).
+
+## Ergänzungen (Länge ≥ 60 s)
+| Aussage | Quelle |
+|---|---|
+| Meist keine oder nur leichte Bauchbeschwerden | CDC Clinical Overview https://www.cdc.gov/taeniasis/hcp/clinical-overview/ |
+| Über 100 Mio. Eier im Jahr: 4–9 Glieder/Tag × ca. 100.000 Eier (LGL) ≈ 146–330 Mio./Jahr | LGL Bayern (Rechnung) |
+| Rinder nehmen Eier mit Gras/Futter auf, Larven wandern in die Muskulatur (Finnen) | CDC DPDx https://www.cdc.gov/dpdx/taeniasis |

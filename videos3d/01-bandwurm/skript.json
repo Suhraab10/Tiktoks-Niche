@@ -162,6 +162,15 @@
   "who": "n"
  },
  {
+  "text": "Höchstens ein leichtes Bauchgrummeln.",
+  "tts": "Höchstens ein leichtes Bauchgrummeln.",
+  "who": "n",
+  "bild": "Röntgen Bauch (Monat), anderer Ausschnitt",
+  "kamera": "langsamer Push-in",
+  "sfx": "",
+  "quelle": ""
+ },
+ {
   "text": "Nach drei Monaten.",
   "bild": "Insert-Karte NACH DREI MONATEN",
   "kamera": "Drift",
@@ -232,6 +241,33 @@
   "quelle": "",
   "tts": "Manche kriechen sogar von selbst aus dem After.",
   "who": "n"
+ },
+ {
+  "text": "So verteilt ein einziger Wurm über hundert Millionen Eier im Jahr.",
+  "tts": "So verteilt ein einziger Wurm über hundert Millionen Eier im Jahr.",
+  "who": "n",
+  "bild": "Endglieder voller Eier",
+  "kamera": "langsamer Push-in",
+  "sfx": "",
+  "quelle": ""
+ },
+ {
+  "text": "Sie landen auf Wiesen, wo Rinder grasen.",
+  "tts": "Sie landen auf Wiesen, wo Rinder grasen.",
+  "who": "n",
+  "bild": "Makro: Grashalme mit Eiern",
+  "kamera": "langsamer Push-in",
+  "sfx": "",
+  "quelle": ""
+ },
+ {
+  "text": "Und in deren Muskeln wachsen neue Larven heran.",
+  "tts": "Und in deren Muskeln wachsen neue Larven heran.",
+  "who": "n",
+  "bild": "Fleisch mit Larve",
+  "kamera": "langsamer Push-in",
+  "sfx": "",
+  "quelle": ""
  },
  {
   "text": "Nach Jahren.",

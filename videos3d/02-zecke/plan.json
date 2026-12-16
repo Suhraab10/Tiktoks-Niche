@@ -1,0 +1,182 @@
+{
+ "IMG": [
+  [
+   "stich",
+   "schnitt"
+  ],
+  [
+   "gras_beine"
+  ],
+  [
+   "="
+  ],
+  [
+   "halm"
+  ],
+  [
+   "lineal"
+  ],
+  [
+   "wald"
+  ],
+  [
+   "abstreifen"
+  ],
+  [
+   "haller"
+  ],
+  [
+   "haller2"
+  ],
+  [
+   "haut_krabbeln"
+  ],
+  [
+   "haut_krabbeln2"
+  ],
+  [
+   "stich"
+  ],
+  [
+   "schnitt"
+  ],
+  [
+   "="
+  ],
+  [
+   "zement"
+  ],
+  [
+   "speichel"
+  ],
+  [
+   "alltag"
+  ],
+  [
+   "tag1"
+  ],
+  [
+   "blut"
+  ],
+  [
+   "blut2"
+  ],
+  [
+   "borrelien"
+  ],
+  [
+   "fsme"
+  ],
+  [
+   "tag3"
+  ],
+  [
+   "tag3b"
+  ],
+  [
+   "tag7"
+  ],
+  [
+   "vergleich"
+  ],
+  [
+   "erbse"
+  ],
+  [
+   "tag10"
+  ],
+  [
+   "boden"
+  ],
+  [
+   "eier"
+  ],
+  [
+   "tot"
+  ],
+  [
+   "larven"
+  ],
+  [
+   "pinzette_weit"
+  ],
+  [
+   "pinzette"
+  ],
+  [
+   "rot"
+  ]
+ ],
+ "CARD": {
+  "1": "MINUTE 1",
+  "9": "KURZ DARAUF",
+  "17": "TAG 1",
+  "22": "TAG 3",
+  "24": "TAG 7"
+ },
+ "LABEL": {
+  "7": [
+   [
+    "Haller'sches Organ",
+    50,
+    22
+   ]
+  ],
+  "13": [
+   [
+    "Widerhaken",
+    50,
+    22
+   ]
+  ],
+  "25": [
+   [
+    "bis 120× schwerer",
+    50,
+    22
+   ]
+  ],
+  "27": [
+   [
+    "bis 10 Tage",
+    50,
+    22
+   ]
+  ],
+  "29": [
+   [
+    "bis 3.000 Eier",
+    50,
+    22
+   ]
+  ],
+  "20": [
+   [
+    "Borrelien",
+    50,
+    22
+   ]
+  ],
+  "21": [
+   [
+    "FSME-Viren",
+    50,
+    22
+   ]
+  ]
+ },
+ "SFX": {
+  "2": [
+   "swoosh",
+   0.25
+  ],
+  "18": [
+   "heartbeat",
+   0.3
+  ],
+  "28": [
+   "drip",
+   0.4
+  ]
+ }
+}

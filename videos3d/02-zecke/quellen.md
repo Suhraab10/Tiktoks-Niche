@@ -12,3 +12,10 @@
 | Entfernen: Pinzette nah an der Haut, langsam gerade ziehen, kein Öl/Kleber | ZDFheute; Öko-Test https://www.oekotest.de/gesundheit-medikamente/Zecken-entfernen-So-machen-Sie-es-richtig_11916_1.html |
 
 Unsicher/gerundet: „Minute eins“, „Kurz darauf“, „Tag drei“ sind Erzählstufen; „grau wie eine kleine Erbse“ = typisches Aussehen vollgesogener Weibchen (Größe ca. 1 cm).
+
+## Ergänzungen (Länge ≥ 60 s)
+| Aussage | Quelle |
+|---|---|
+| FSME-Viren sitzen schon in den Speicheldrüsen → Übertragung sofort | RKI-Epidemiologin, zitiert bei web.de https://web.de/magazine/wissen/tiere/zecken-gehasst-gefuerchtet-40742732 |
+| Weibchen fällt ab, legt ca. 2.000–3.000 Eier am Boden und stirbt | Planet Wissen https://www.planet-wissen.de/natur/insekten_und_spinnentiere/zecken_und_andere_blutsauger/pwielebenszyklusderzecken100.html ; DocCheck https://flexikon.doccheck.com/de/Gemeiner_Holzbock |
+| Stichstelle beobachten (Wanderröte) | AOK https://www.aok.de/pk/magazin/koerper-psyche/haut-und-allergie/borreliose-symptome-und-behandlung/ |

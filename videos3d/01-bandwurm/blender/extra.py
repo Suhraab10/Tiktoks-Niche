@@ -107,6 +107,22 @@ for shot in shots:
         light("AREA", (-0.4, -0.3, 0.5), 30, (1, 0.8, 0.6), 0.6, look=(0, 0, 0))
         light("AREA", (0.4, 0.4, 0.3), 10, (0.6, 0.7, 1), 0.5, look=(0, 0, 0))
         go("pfanne")
+    elif shot == "wiese":  # Makro: Grashalme im Morgenlicht, winzige Bandwurm-Eier auf den Halmen
+        world((0.5, 0.65, 0.85), 0.8)
+        bpy.ops.mesh.primitive_plane_add(size=6); put(bpy.context.object, mat("Erde", (0.12, 0.09, 0.05), rough=0.9, bump=0.5, scale=8))
+        rr = random.Random(7); gm = mat("Gras", (0.08, 0.32, 0.03), rough=0.35, sss=0.3, bump=0.1, scale=40)
+        egg = mat("Ei", (0.5, 0.38, 0.22), rough=0.4, sss=0.3); blades = []
+        for k in range(420):
+            x, y = (0.0, 0.0) if k == 0 else (rr.uniform(-0.6, 0.6), rr.uniform(-0.15, 2.0)); hgt = 0.5 if k == 0 else rr.uniform(0.25, 0.6); bend = 0.12 if k == 0 else rr.uniform(-0.25, 0.25); ph = rr.uniform(0, 6.28)
+            pts = [Vector((x + bend * (t ** 2) * math.cos(ph), y + bend * (t ** 2) * math.sin(ph), hgt * t)) for t in [i / 20 for i in range(21)]]
+            o = tube(f"H{k}", pts, lambda v: 0.006 * (1 - v * 0.95), 8, flat=0.25); put(o, gm); blades.append(pts)
+        for k in range(70):
+            pts = blades[0 if k < 40 else rr.randrange(1, 40)]; p = pts[rr.randrange(8, 19)]
+            bpy.ops.mesh.primitive_ico_sphere_add(subdivisions=2, radius=rr.uniform(0.0025, 0.0035), location=p + Vector((rr.uniform(-0.003, 0.003), -0.003, rr.uniform(-0.01, 0.01))))
+            put(bpy.context.object, egg)
+        c = cam((0.0, -0.32, 0.36), (-0.03, 0.0, 0.34), 70, 8.0)
+        light("SUN", (0, 0, 5), 4, (1, 0.9, 0.75), look=(0.5, 2, 0)); light("AREA", (0.3, -0.6, 0.6), 15, (1, 1, 1), 1, look=(0, 0, 0.3))
+        go("wiese")
     elif shot == "mass":  # über 20 m: Wurm ausgelegt in einem langen weißen Labor-Flur, Mensch als Maßstab
         world((0.75, 0.8, 0.85), 0.6)
         bpy.ops.mesh.primitive_plane_add(size=1, location=(0, 10, 0)); fl = bpy.context.object; fl.scale = (6, 30, 1); put(fl, mat("Boden", (0.82, 0.84, 0.86), rough=0.2, bump=0.03, scale=3))
