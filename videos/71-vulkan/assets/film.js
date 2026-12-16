@@ -738,11 +738,11 @@ const scared = { brow: 0.8, browUp: 1, open: 1.5, mo: 0.8, smile: -0.6 };
 function onLava(t, x, sink, o = {}) { aura(x, t, o.aura || 0, -280 + sink); kid(t, x, sink, 1, o); lavaFront(t, x, sink); }
 
 // --- s0 Hook: Sturz in den Krater ---
-S(0, T.s1, (t) => { if (t < 1.6) { volcanoExt(t, { z: lerp(1, 3.2, eio(ramp(t, 0, 1.6))) }); embers(t); comic("🌋 1.150 °C", 540, 640, 96, -0.04, pop(t, 0.3), "#ffcf3a"); return; } const u = ramp(t, 1.6, T.s1 - 0.4); view(0, lerp(-1500, -600, u), 0.62); craterScene(t); const y = lerp(-2300, 0, u * u);
+S(0, T.s1, (t) => { if (t < 1.0) { volcanoExt(t, { z: lerp(1, 3.2, eio(ramp(t, 0, 1.0))) }); embers(t); comic("🌋 1.150 °C", 540, 640, 96, -0.04, pop(t, 0.3), "#ffcf3a"); return; } const u = ramp(t, 1.0, T.s1 - 0.3); view(0, lerp(-1500, -600, u), 0.62); craterScene(t); const y = lerp(-2300, 0, u * u);
   kid(t, 0, y, 1, { ...scared, pose: armsUp(t), turn: 0 }); if (u >= 1) { lavaFront(t, 0, 20); SHAKE = flash(t, T.s1 - 0.4, 0.4, 0.6); }
   embers(t); comic("🌋 1.150 °C", 540, 640, 96, -0.04, pop(t, 0.4), "#ffcf3a"); });
 // --- s1: am Kraterrand, unten brodelt Lava ---
-S(T.s1, T.s2, (t) => { if (t < T.see - 0.4) { volcanoExt(t, { z: lerp(2.6, 5.5, eio(ramp(t, T.s1, T.see - 0.4))), kid: 1 }); embers(t); comic("AM KRATERRAND 😬", 540, 1500, 80, -0.03, pop(t, T.s1 + 0.2), "#ffcf3a"); return; } head(t, [[T.s1, -200, -520, 1.0], [T.see - 0.3, -200, -520, 1.0], [T.s2, 350, -200, 0.75]]); rimScene(t); kid(t, -100, 0, 1, { look: [0.6, 0.5], smile: 0.1, turn: 0.5 });
+S(T.s1, T.s2, (t) => { if (t < T.see - 0.4) { volcanoExt(t, { z: lerp(2.6, 5.5, eio(ramp(t, T.s1, T.see - 0.4))), kid: 1 }); embers(t); comic("AM KRATERRAND 😬", 540, 1500, 68, -0.03, pop(t, T.s1 + 0.2), "#ffcf3a"); return; } head(t, [[T.s1, -200, -520, 1.0], [T.see - 0.3, -200, -520, 1.0], [T.s2, 350, -200, 0.75]]); rimScene(t); kid(t, -100, 0, 1, { look: [0.6, 0.5], smile: 0.1, turn: 0.5 });
   steam(700, 600, t, 0.7); embers(t); if (t > T.see) comic("LAVASEE 🔥", 540, 1500, 90, -0.03, pop(t, T.see), "#ffcf3a"); });
 // --- s2: über 1000 Grad, vorbeugen, abrutschen ---
 S(T.s2, T.s3, (t) => { const fall = ramp(t, T.slip, T.s3 - 0.1); view(-60, -520 + fall * 500, 1.05); rimScene(t);
@@ -758,7 +758,7 @@ S(T.s4, T.s5, (t) => { if (t < T.dreimal - 0.2) { magmaCut(t, ramp(t, T.stein - 
   else { screen(); ctx.fillStyle = lin(0, 0, 0, H, [[0, "#1a0a12"], [1, "#6a1a10"]]); ctx.fillRect(0, 0, W, H); embers(t, 20); balance(t, -0.32 * back(clamp((t - T.dreimal) / 0.6)) * -1); comic("3× SCHWERER", 540, 620, 110, -0.04, pop(t, T.dreimal + 0.3), "#ffcf3a"); } });
 // --- s5: du landest obendrauf ---
 S(T.s5, T.s6, (t) => { head(t, [[T.s5, 0, -700, 0.8], [T.oben, 0, -450, 1.0], [T.s6, 0, -400, 1.15]]); craterScene(t); const land = T.oben - 0.4;
-  if (t < land) { const u = eio(ramp(t, T.s5, land)); aerialCrater(t); topKidV(540, 1050, lerp(3.2, 0.5, u), t, { arms: 1 }); embers(t); comic("VIEL LEICHTER 🪶", 540, 360, 80, -0.03, pop(t, T.leichter), "#7fe8ff"); }
+  if (t < land) { const u = eio(ramp(t, T.s5, land)); aerialCrater(t); topKidV(540, 1050, lerp(3.2, 0.5, u), t, { arms: 1 }); embers(t); comic("VIEL LEICHTER 🪶", 540, 560, 80, -0.03, pop(t, T.leichter), "#7fe8ff"); }
   else { const b = 40 * Math.exp(-(t - land) * 3) * Math.abs(Math.sin((t - land) * 9)); onLava(t, 0, 25 - b, { open: 1.3, brow: 0.5, browUp: 1, turn: 0, pose: (c) => { c.armL = { a: -1.3, b: -0.2, h: "open" }; c.armR = { a: 1.3, b: 0.2, h: "open" }; } });
     embers(t); comic("PLUMPS!", 540, 680, 110, -0.05, pop(t, land), "#ffcf3a"); if (t > T.matratze) comic("🛏️ ZÄHE MATRATZE", 540, 1520, 80, 0.03, pop(t, T.matratze), "#ff8a2a"); } });
 // --- s6: Abo-Pause ---

@@ -21,7 +21,7 @@ SFX = loop("rt", "roomtone", 0, T["ende"], 0.05, "0.1", "0.8") + [
   one("sp3", "sparkle", T["schlaefst"], 0.05, 1.0), one("th2", "think", T["kante"], 0.05, 1.2), one("sp4", "sparkle", T["karte"], 0.05, 1.0), one("al2", "alarm", T["alarm"], 0.04, 1.0),
   one("bl3", "blob", T["zurueck"], 0.05, 0.6), one("st", "stamp", T["aus"], 0.05, 0.6), one("ch3", "cheer", T["fussball"], 0.03, 1.5), one("st2", "stamp", T["treten"], 0.05, 0.6),
   one("pu", "punch", T["kinder"] + 0.5, 0.05, 0.6), one("pp4", "pop", T["schlechter"], 0.05, 0.5), one("jp", "jump", T["kreis"], 0.04, 0.8), one("pu2", "punch", T["gitter"], 0.04, 0.6),
-  one("lg", "laugh", T["gitter"] + 0.3, 0.04, 1.2), one("pu3", "punch", T["urlaub"] + 1, 0.05, 0.6), one("th3", "think", T["kennt"], 0.05, 1.2),
+  one("lg", "laugh", T["gitter"] + 0.3, 0.04, 1.2), one("pu3", "punch", T["urlaub"] - 0.2, 0.05, 0.6), one("th3", "think", T["kennt"], 0.05, 1.2),
   *[one(f"w{k}", "whoosh", c - 0.15, 0.04, 0.6) for k, c in enumerate(CUTS)]]
 SFX = [x for x in SFX if os.path.exists(f"assets/sfx/{x[1]}.mp3")]
 comp = lambda i, src, s, d, tr, z, kind="graphics": f'      <div id="{i}" data-composition-id="{i}" data-composition-src="compositions/{src}.html" data-start="{s:.2f}" data-duration="{d:.2f}" data-track-index="{tr}" data-track-kind="{kind}" data-width="1080" data-height="1920" style="z-index:{z}"></div>'
