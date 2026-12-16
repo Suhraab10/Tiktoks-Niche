@@ -6,7 +6,8 @@ P = json.load(open("../plan.json"))
 IMG = P["IMG"]; CARD = {int(k): v for k, v in P["CARD"].items()}; LABEL = {int(k): v for k, v in P["LABEL"].items()}; SFX = {int(k): v for k, v in P["SFX"].items()}
 assert len(IMG) == len(S), (len(IMG), len(S))
 shutil.copytree("../shots", "shots", dirs_exist_ok=True); shutil.copy("../assets/voice/voice.wav", "assets/voice.wav")
-missing = {im for l in IMG for im in l if im != "=" and not os.path.exists(f"shots/{im}.png")}; assert not missing, missing
+def has(im, ext): return os.path.exists(f"shots/{im}.{ext}")
+missing = {im for l in IMG for im in l if im != "=" and not (has(im, "mp4") or has(im, "png"))}; assert not missing, missing
 seg_start = {}
 for w in W: seg_start.setdefault(w["seg"], w["s"])
 END = round(W[-1]["e"] + 0.6, 2)
@@ -21,6 +22,9 @@ for i, imgs in enumerate(IMG):
 clips, anim = [], []
 for k, (im, t0, t1) in enumerate(runs):
     d = t1 - t0; cid = f"c{k}"; zin = k % 2 == 0; dx = (-1) ** (k // 2) * 25
+    if has(im, "mp4"):  # echte Blender-Kamerafahrt: läuft ab Clip-Beginn, kein Ken Burns
+        clips.append(f'<video id="{cid}" class="clip shot" src="shots/{im}.mp4" muted playsinline data-start="{t0:.3f}" data-duration="{d:.3f}" data-track-index="0"></video>')
+        continue
     clips.append(f'<img id="{cid}" class="clip shot" src="shots/{im}.png" data-start="{t0:.3f}" data-duration="{d:.3f}" data-track-index="0">')
     s0, s1 = (1.04, 1.13) if zin else (1.13, 1.04)
     anim.append(f'tl.fromTo("#{cid}", {{scale:{s0}, x:{-dx}}}, {{scale:{s1}, x:{dx}, duration:{d:.3f}, ease:"sine.inOut"}}, {t0:.3f});')

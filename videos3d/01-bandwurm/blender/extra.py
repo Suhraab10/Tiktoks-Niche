@@ -2,7 +2,7 @@
 import sys, os, math, random, time; sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), "../.."))
 from lib import *
 import bmesh
-from mathutils import noise
+from mathutils import noise, Matrix
 shots = sys.argv[1].split(","); W, H, S = (int(a) for a in (sys.argv[2:5] or (1080, 1920, 32)))
 OUT = os.path.join(os.path.dirname(os.path.abspath(__file__)), "../shots")
 
@@ -28,6 +28,7 @@ def wood():
 
 
 def go(name):
+    name = os.environ.get("PFX", "") + name
     t0 = time.time(); render(f"{OUT}/{name}.png"); print(name, "render s", round(time.time() - t0))
 
 
@@ -123,6 +124,65 @@ for shot in shots:
         c = cam((0.0, -0.32, 0.36), (-0.03, 0.0, 0.34), 70, 8.0)
         light("SUN", (0, 0, 5), 4, (1, 0.9, 0.75), look=(0.5, 2, 0)); light("AREA", (0.3, -0.6, 0.6), 15, (1, 1, 1), 1, look=(0, 0, 0.3))
         go("wiese")
+    elif shot == "weide":  # Drohnenflug über eine Weide mit Zaun und grasenden Kühen
+        world(sky={"sun_elevation": math.radians(35), "sun_rotation": math.radians(200)}, strength=0.12)
+        rr = random.Random(5)
+        gr = grid_mesh("Huegel", 120, 120, lambda u, v: Vector((-80 + 160 * u, -20 + 160 * v, 2.5 * noise.noise(Vector((u * 4, v * 4, 0))) + 6 * max(0, v - 0.5) ** 2)), closed=False)
+        gm = mat("Wiese", (0.12, 0.3, 0.05), rough=0.8, bump=0.4, scale=300); bsdf = gm.node_tree.nodes["Principled BSDF"]
+        nz = gm.node_tree.nodes.new("ShaderNodeTexNoise"); nz.inputs["Scale"].default_value = 0.08
+        cr = gm.node_tree.nodes.new("ShaderNodeValToRGB"); cr.color_ramp.elements[0].color = (0.07, 0.22, 0.03, 1); cr.color_ramp.elements[1].color = (0.22, 0.38, 0.07, 1)
+        gm.node_tree.links.new(nz.outputs[0], cr.inputs[0]); gm.node_tree.links.new(cr.outputs[0], bsdf.inputs["Base Color"])
+        put(gr, gm)
+        def hz(x, y): return 2.5 * noise.noise(Vector(((x + 80) / 160 * 4, (y + 20) / 160 * 4, 0))) + 6 * max(0, (y + 20) / 160 - 0.5) ** 2
+        cow = bpy.data.materials.new("Kuh"); cow.use_nodes = True; nt = cow.node_tree; cb = nt.nodes["Principled BSDF"]; cb.inputs["Roughness"].default_value = 0.6
+        cn = nt.nodes.new("ShaderNodeTexNoise"); cn.inputs["Scale"].default_value = 2.2; cn.inputs["Detail"].default_value = 1
+        cc = nt.nodes.new("ShaderNodeValToRGB"); cc.color_ramp.interpolation = "CONSTANT"; cc.color_ramp.elements[0].color = (0.02, 0.02, 0.02, 1)
+        cc.color_ramp.elements[1].position = 0.5; cc.color_ramp.elements[1].color = (0.85, 0.83, 0.8, 1)
+        nt.links.new(cn.outputs[0], cc.inputs[0]); nt.links.new(cc.outputs[0], cb.inputs["Base Color"])
+        pink = mat("Maul", (0.75, 0.45, 0.42), rough=0.5)
+        def rbox(loc, sc, m, rot=0.0):
+            bpy.ops.mesh.primitive_cube_add(size=1, location=loc, rotation=(0, 0, rot)); o = bpy.context.object; o.scale = sc
+            sd = o.modifiers.new("s", "SUBSURF"); sd.levels = sd.render_levels = 2; bpy.ops.object.shade_smooth(); put(o, m); return o
+        for k in range(8):  # Kuh aus abgerundeten Körpern: Rumpf, Hals, gesenkter Kopf (grasend), Maul, Euter, Beine
+            x, y = rr.uniform(-12, 12), rr.uniform(20, 45); a = rr.uniform(0, 6.28); z = hz(x, y)
+            R = Matrix.Rotation(a, 4, "Z"); P = lambda v: Vector((x, y, z)) + (R @ Vector(v))
+            rbox(P((0, 0, 1.2)), (2.1, 1.0, 1.05), cow, a)
+            rbox(P((1.15, 0, 1.0)), (0.7, 0.5, 0.55), cow, a)
+            rbox(P((1.55, 0, 0.55)), (0.42, 0.38, 0.7), cow, a); rbox(P((1.62, 0, 0.2)), (0.34, 0.34, 0.24), pink, a)
+            rbox(P((-0.55, 0, 0.62)), (0.35, 0.35, 0.22), pink, a)
+            for lx in (-0.7, 0.7):
+                for ly in (-0.3, 0.3):
+                    bpy.ops.mesh.primitive_cylinder_add(vertices=12, radius=0.12, depth=0.95, location=P((lx, ly, 0.47))); put(bpy.context.object, cow)
+        wood_ = mat("Pfahl", (0.25, 0.17, 0.1), rough=0.8, bump=0.4, scale=20)
+        for k in range(26):  # Weidezaun entlang der Kamera
+            x = -3.2; y = -2 + k * 2.2; z = hz(x, y)
+            bpy.ops.mesh.primitive_cylinder_add(vertices=10, radius=0.07, depth=1.3, location=(x, y, z + 0.55)); put(bpy.context.object, wood_)
+        for hh in (0.6, 1.0):
+            put(tube("Draht", [Vector((-3.2, -2 + k * 0.5, hz(-3.2, -2 + k * 0.5) + hh)) for k in range(115)], lambda v: 0.012, 6), mat("Draht", (0.5, 0.5, 0.5), rough=0.4, metal=1))
+        for k in range(30):  # Bäume am Horizont
+            x, y = rr.uniform(-60, 60), rr.uniform(70, 110); z = hz(x, y)
+            r_ = rr.uniform(3, 5); bpy.ops.mesh.primitive_ico_sphere_add(subdivisions=3, radius=r_, location=(x, y, z + 2 + r_)); put(bpy.context.object, mat("Baum", (0.05, 0.16, 0.04), rough=0.9, bump=0.6, scale=3))
+            bpy.ops.mesh.primitive_cylinder_add(vertices=10, radius=0.4, depth=4, location=(x, y, z + 2)); put(bpy.context.object, mat("Stamm", (0.15, 0.1, 0.06), rough=0.9))
+        cam((-1.0, 8.0, 1.9), (1.0, 25.0, 1.1), 35, 16)
+        light("SUN", (0, 0, 10), 2.2, (1, 0.95, 0.85), look=(0.6, 1.0, -0.6))
+        go("weide")
+    elif shot == "wc":  # Badezimmertür mit WC-Schild im Flur
+        world((0.06, 0.05, 0.04), 0.5)
+        bpy.ops.mesh.primitive_plane_add(size=1, location=(0, 0, 1.3), rotation=(math.radians(90), 0, 0)); w_ = bpy.context.object; w_.scale = (5, 3, 1)
+        put(w_, mat("Wand", (0.82, 0.78, 0.7), rough=0.9, bump=0.05, scale=15))
+        bpy.ops.mesh.primitive_plane_add(size=6, location=(0, -2.5, 0)); put(bpy.context.object, mat("Parkett", (0.35, 0.2, 0.1), rough=0.35, bump=0.2, scale=12))
+        bpy.ops.mesh.primitive_cube_add(size=1, location=(0, -0.03, 1.02)); d_ = bpy.context.object; d_.scale = (0.86, 0.05, 2.04)
+        bv = d_.modifiers.new("b", "BEVEL"); bv.width = 0.01; bv.segments = 3; put(d_, mat("Tuer", (0.92, 0.92, 0.9), rough=0.3, bump=0.02, scale=10))
+        bpy.ops.mesh.primitive_cube_add(size=1, location=(0, -0.01, 1.02)); f_ = bpy.context.object; f_.scale = (0.96, 0.04, 2.12); put(f_, mat("Zarge", (0.85, 0.85, 0.83), rough=0.3))
+        d_.location.y = -0.05
+        put(tube("Klinke", [Vector((0.33, -0.1, 1.05)), Vector((0.33, -0.14, 1.05)), Vector((0.2, -0.14, 1.05))], lambda v: 0.012, 10), mat("Chrom", (0.9, 0.9, 0.9), rough=0.1, metal=1))
+        bpy.ops.mesh.primitive_cube_add(size=1, location=(0, -0.085, 1.55)); sg = bpy.context.object; sg.scale = (0.26, 0.012, 0.18)
+        bv = sg.modifiers.new("b", "BEVEL"); bv.width = 0.02; bv.segments = 4; put(sg, mat("Schild", (0.1, 0.35, 0.75), rough=0.3))
+        bpy.ops.object.text_add(location=(0, -0.093, 1.55), rotation=(math.radians(90), 0, 0)); t_ = bpy.context.object; t_.data.body = "WC"
+        t_.data.align_x = "CENTER"; t_.data.align_y = "CENTER"; t_.data.size = 0.13; t_.data.extrude = 0.002; put(t_, mat("Schrift", (1, 1, 1), rough=0.4))
+        cam((0.5, -2.6, 1.35), (0, 0, 1.3), 40, 4)
+        light("AREA", (1.2, -1.8, 2.6), 120, (1, 0.85, 0.65), 1.5, look=(0, 0, 1.2)); light("AREA", (-1.5, -1.5, 1.5), 30, (0.7, 0.8, 1), 1, look=(0, 0, 1.2))
+        go("wc")
     elif shot == "mass":  # über 20 m: Wurm ausgelegt in einem langen weißen Labor-Flur, Mensch als Maßstab
         world((0.75, 0.8, 0.85), 0.6)
         bpy.ops.mesh.primitive_plane_add(size=1, location=(0, 10, 0)); fl = bpy.context.object; fl.scale = (6, 30, 1); put(fl, mat("Boden", (0.82, 0.84, 0.86), rough=0.2, bump=0.03, scale=3))

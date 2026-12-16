@@ -1,6 +1,6 @@
 # Gemeinsame Bausteine für die Blender-Shots (alle 3D-Stories): Render-Setup, MPFB-Figuren, PBR-Materialien, Greifen.
 # Aufruf aus einem Shot-Skript: /root/blender-venv/bin/python shot_xx.py
-import bpy, addon_utils, math, os
+import bpy, addon_utils, math, os, json
 from mathutils import Vector, Euler
 
 D = os.path.dirname(os.path.abspath(__file__))
@@ -140,9 +140,50 @@ def bone_world(arm, bone, tail=False):
 
 
 def render(path):
+    """Standbild – oder, wenn ANIM=<json {shot: [bewegung, sekunden]}> den Shot enthält, eine Kamerafahrt als shots/<shot>.mp4."""
     bpy.context.view_layer.update()
+    name = os.path.splitext(os.path.basename(path))[0]
+    spec = json.loads(os.environ.get("ANIM", "{}")).get(name)
+    if spec: return render_move(path, *spec)
     bpy.context.scene.render.filepath = path
     bpy.ops.render.render(write_still=True)
+
+
+ANIM_HOOKS = []  # Funktionen f(frames) für Objekt-Animation im Shot (z. B. Gabel hebt sich)
+ANIM_FPS = 12  # gerendert; beim Kodieren per Bewegungsinterpolation auf 24 fps
+
+
+def move_target(c, mv, k=1.0):
+    """Endlage der Kamera für eine benannte Bewegung (push, pull, orbitL/R, up, down, slideL/R, crane), k = Stärke."""
+    loc = c.matrix_world.translation.copy(); d = c.matrix_world.to_3x3() @ Vector((0, 0, -c.data.dof.focus_distance))
+    look = loc + d; dist = d.length; side = d.cross(Vector((0, 0, 1))).normalized(); up = Vector((0, 0, 1))
+    if mv == "push": return loc + d * 0.28 * k, look
+    if mv == "pull": return loc - d * 0.35 * k, look
+    if mv in ("orbitL", "orbitR"):
+        a = math.radians(22 * k) * (1 if mv == "orbitL" else -1); r = loc - look
+        return look + Vector((r.x * math.cos(a) - r.y * math.sin(a), r.x * math.sin(a) + r.y * math.cos(a), r.z)) + d * 0.08, look
+    if mv in ("up", "down"):
+        s_ = 0.18 * dist * k * (1 if mv == "up" else -1); return loc + up * s_, look + up * s_ * 0.5
+    if mv in ("slideL", "slideR"):
+        s_ = 0.2 * dist * k * (1 if mv == "slideR" else -1); return loc + side * s_ + d * 0.05, look + side * s_ * 0.7
+    if mv == "crane": return loc + up * 0.25 * dist * k - d * 0.15, look
+    raise ValueError(mv)
+
+
+def render_move(path, mv, sec, k=1.0):
+    import subprocess, shutil
+    c = bpy.context.scene.camera; frames = math.ceil(sec * ANIM_FPS) + 2
+    loc2, look2 = move_target(c, mv, k)
+    for h in ANIM_HOOKS: h(frames)
+    out = os.path.splitext(path)[0] + "_frames"
+    s = bpy.context.scene; s.render.image_settings.file_format = "JPEG"; s.render.image_settings.quality = 94
+    fahrt(c, loc2, look2, frames, out=out, fps=ANIM_FPS)
+    subprocess.run(["ffmpeg", "-v", "error", "-y", "-framerate", str(ANIM_FPS), "-i", os.path.join(out, "%04d.jpg"),
+                    "-vf", "minterpolate=fps=24:mi_mode=mci:mc_mode=aobmc:vsbmc=1,scale=1080:1920:flags=lanczos",
+                    "-c:v", "libx264", "-crf", "18", "-pix_fmt", "yuv420p", "-an", os.path.splitext(path)[0] + ".mp4"], check=True)
+    shutil.rmtree(out)
+    for o in list(c.constraints): c.constraints.remove(o)
+    c.animation_data_clear(); c.data.animation_data_clear()
 
 
 def grid_mesh(name, nu, nv, fn, smooth=True, flip=False, closed=True):
@@ -169,3 +210,26 @@ def tube(name, pts, radius, nu=16, flat=1.0):
         k = min(n - 1, round(v * (n - 1))); a = A[k]; b = a.cross(T[k]); r = radius(v) if callable(radius) else radius
         ang = u * 2 * math.pi; return pts[k] + a * (math.cos(ang) * r) + b * (math.sin(ang) * r * flat)
     return grid_mesh(name, nu, n, fn)
+
+
+def fahrt(c, loc2, look2, frames=48, out=None, fps=24, lens2=None):
+    """Kamerafahrt von c's aktueller Lage zu loc2/look2 (weich ein-/ausgeblendet), rendert die Bildfolge nach out/####.
+    Ohne out wird nur keyframed (z. B. für zusätzliche Objekt-Animation) und muss mit render_anim() gerendert werden."""
+    s = bpy.context.scene; s.render.fps = fps; s.frame_start, s.frame_end = 1, frames
+    look1 = c.location + (c.matrix_world.to_3x3() @ Vector((0, 0, -c.data.dof.focus_distance)))
+    t = bpy.data.objects.new("CamZiel", None); s.collection.objects.link(t); t.location = look1
+    tr = c.constraints.new("TRACK_TO"); tr.target = t; tr.track_axis = "TRACK_NEGATIVE_Z"; tr.up_axis = "UP_Y"
+    c.data.dof.focus_object = t
+    for f, l, k, ln in ((1, c.location.copy(), look1, c.data.lens), (frames, Vector(loc2), Vector(look2), lens2 or c.data.lens)):
+        c.location = l; t.location = k; c.data.lens = ln
+        c.keyframe_insert("location", frame=f); t.keyframe_insert("location", frame=f); c.data.keyframe_insert("lens", frame=f)
+    if out: render_anim(out)
+
+
+def render_anim(out):
+    s = bpy.context.scene; os.makedirs(out, exist_ok=True)
+    s.render.use_motion_blur = False
+    if os.environ.get("FAST"):  # shortcut: ohne Raytracing für Animationen (~3x schneller), Standbilder behalten es
+        s.eevee.use_raytracing = False; s.eevee.shadow_ray_count = 1; s.eevee.shadow_step_count = 4
+    s.render.filepath = os.path.join(out, "")
+    bpy.ops.render.render(animation=True)

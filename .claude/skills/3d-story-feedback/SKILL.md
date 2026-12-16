@@ -20,6 +20,10 @@ description: Gesammeltes Feedback des Creators zu den 3D-Story-Videos (Zack-D.-F
 - Shader nicht vergessen, alles High Quality (PBR, Haut-SSS, Haare, Stoffe). (15.12.)
 - Personen müssen Gegenstände richtig halten (Finger umschließen, kein Schweben oder Durchdringen). (15.12.)
 - Zu kurz für 1 Minute → mehrere Zeitstufen einbauen (Tag 1, nach drei Tagen, nach einer Woche, nach einem Monat), damit die Spannung bis zum Ende hält. (15.12.)
+- **Erster Frame = der Mensch** (die Szene mit der Person, um die es geht), nie ein Organ oder Röntgenbild. (16.12.)
+- **Kinderfreundlich:** keine ekligen Nahaufnahmen (Kot, After, Blut, Parasiten in Großaufnahme); Fakten mild formulieren. (16.12.)
+- **Wenig Innenansichten:** höchstens ein Viertel der Shots im Körperinneren; Rest außen: Person, Alltag, Röntgen-/Glas-Körper, Tiere, Orte. (16.12.)
+- **Fahrten statt Standbilder:** jeder Shot ist eine echte Blender-Animation (Kamerafahrt, Objekte bewegen sich), kein Ken-Burns auf Standbildern. (16.12.)
 
 ## Verlauf
 
@@ -29,3 +33,4 @@ description: Gesammeltes Feedback des Creators zu den 3D-Story-Videos (Zack-D.-F
 | 15.12.2026 | – | „Vergiss nicht die Shader, High Quality, Personen sollen die Sachen richtig halten. Unter 1 Minute → Stufen: Tag 1, nach drei Tagen, nach einer Woche/einem Monat.“ | Regeln 11–13 in `3d-story` |
 | 16.12.2026 | Video 01 | „Ich meine die Idee: So setzt sich ein Bandwurm in deinen Körper.“ – Ideen-Nummern beziehen sich auf die 20er-Themenliste; Erklär-Themen (Körper, Natur) sind erlaubt, wenn die Fakten belegt sind. | Violet Jessop als Entwurf beiseite, Video 01 = Bandwurm |
 | 16.12.2026 | Video 01 | „Was laberst du mit Tatar und weißer Blase, es geht doch um Bandwurm.“ – Das Thema gehört direkt in die Hook-Frage; keine verrätselten Umschreibungen oder Fachwörter (Finne) statt des Themas. | Hook: „Wie setzt sich ein Bandwurm in deinem Körper fest?“, Finne → Larve |
+| 16.12.2026 | Video 01 | „Viel zu viele Bandwurm-Shots von innen im Körper und zu wenig visuelle Animationen. Die Anfangsszene soll die sein, wo der Mensch ist, auch der erste Frame. Kinderfreundlicher, nicht so viele eklige Shots. Zu viele Standbilder, wenig Fahrten.“ | Regeln oben; Video 01 neu: Animationen statt Stills, Mensch-Szene zuerst, Innen-Shots reduziert, After-Zeile entschärft |

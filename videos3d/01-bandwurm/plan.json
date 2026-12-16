@@ -1,8 +1,7 @@
 {
  "IMG": [
   [
-   "x_hook",
-   "kopf"
+   "essen_room"
   ],
   [
    "teller"
@@ -17,23 +16,22 @@
    "nadel"
   ],
   [
-   "x_speise",
-   "x_magen"
+   "x_speise"
   ],
   [
    "magen"
   ],
   [
-   "magen2"
+   "="
   ],
   [
    "blase"
   ],
   [
-   "napf"
+   "kopf"
   ],
   [
-   "kopf"
+   "="
   ],
   [
    "x_woche"
@@ -42,29 +40,28 @@
    "woche"
   ],
   [
-   "front"
+   "m_nahrung"
   ],
   [
-   "m_nahrung"
+   "="
   ],
   [
    "x_monat"
   ],
   [
-   "m_tunnel"
+   "="
   ],
   [
    "alltag"
   ],
   [
-   "x_monat"
+   "bauch"
   ],
   [
-   "tunnel"
-  ],
-  [
-   "tunnel",
    "x_hook"
+  ],
+  [
+   "="
   ],
   [
    "glieder"
@@ -76,16 +73,16 @@
    "="
   ],
   [
-   "abloesen"
-  ],
-  [
    "x_glied"
   ],
   [
-   "kriechen"
+   "wc"
   ],
   [
-   "eier"
+   "abloesen"
+  ],
+  [
+   "weide"
   ],
   [
    "wiese"
@@ -97,8 +94,7 @@
    "x_jahre"
   ],
   [
-   "x_jahre",
-   "alltag"
+   "alt"
   ],
   [
    "mass"
@@ -182,13 +178,123 @@
    "pop",
    0.35
   ],
-  "17": [
+  "18": [
    "heartbeat",
    0.35
   ],
   "34": [
    "sizzle",
    0.45
+  ]
+ },
+ "MOVE": {
+  "essen_room": [
+   "push",
+   1.0
+  ],
+  "teller": [
+   "orbitL",
+   1.0
+  ],
+  "essen": [
+   "push",
+   0.8
+  ],
+  "larve": [
+   "push",
+   1.0
+  ],
+  "nadel": [
+   "slideR",
+   0.3
+  ],
+  "x_speise": [
+   "down",
+   1.5
+  ],
+  "magen": [
+   "orbitR",
+   1.0
+  ],
+  "blase": [
+   "orbitL",
+   1.0
+  ],
+  "kopf": [
+   "orbitR",
+   1.0
+  ],
+  "x_woche": [
+   "pull",
+   0.8
+  ],
+  "m_nahrung": [
+   "slideL",
+   0.8
+  ],
+  "x_monat": [
+   "orbitL",
+   1.0
+  ],
+  "alltag": [
+   "push",
+   0.8
+  ],
+  "bauch": [
+   "pull",
+   0.6
+  ],
+  "x_hook": [
+   "push",
+   0.8
+  ],
+  "glieder": [
+   "slideR",
+   0.8
+  ],
+  "eier": [
+   "push",
+   0.8
+  ],
+  "x_glied": [
+   "down",
+   1.0
+  ],
+  "wc": [
+   "push",
+   1.0
+  ],
+  "abloesen": [
+   "slideL",
+   0.8
+  ],
+  "weide": [
+   "push",
+   1.5
+  ],
+  "wiese": [
+   "up",
+   0.6
+  ],
+  "x_jahre": [
+   "orbitR",
+   1.0
+  ],
+  "alt": [
+   "push",
+   0.8
+  ],
+  "mass": [
+   "pull",
+   1.2
+  ],
+  "pfanne": [
+   "orbitL",
+   1.0
+  ],
+  "woche": [
+   "slideR",
+   0.8
   ]
  }
 }

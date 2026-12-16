@@ -83,5 +83,12 @@ for name in only:
     if bl: bite.location = bl
     if sg: seg.location = sg
     c = cam(loc, look, lens, 11.0); c.data.dof.use_dof = False
+    ANIM_HOOKS.clear(); bite.animation_data_clear(); seg.animation_data_clear()
+    def slide(o, a, b):  # Objekt gleitet während der Einstellung von a nach b (Bissen in den Magen, Glied nach unten)
+        def h(F):
+            o.location = a; o.keyframe_insert("location", frame=1); o.location = b; o.keyframe_insert("location", frame=F)
+        ANIM_HOOKS.append(h)
+    if name == "x_speise": slide(bite, Vector(bl), Vector(SH["x_magen"][4]))
+    if name == "x_glied": slide(seg, Vector(sg), Vector(sg) + Vector((0.0, 0, -0.06)))
     t0 = time.time(); render(os.path.join(os.path.dirname(os.path.abspath(__file__)), f"../shots/{name}.png")); print(name, "render s", round(time.time() - t0))
     bpy.data.objects.remove(c)
