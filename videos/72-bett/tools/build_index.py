@@ -12,7 +12,7 @@ def loop(i, f, s, e, v, fi="0.4", fo="0.6"):
     return out
 one = lambda i, f, s, v, d=3.0: (i, f, s, d, v, "")
 SCN = [T[f"s{i}"] for i in range(1, 20)]
-CUTS = [c for c in SCN if c not in (T["s6"], T["s7"])]
+CUTS = SCN
 SFX = loop("rt", "roomtone", 0, T["ende"], 0.05, "0.1", "0.8") + [
   one("bl", "blob", 0.4, 0.05, 0.6), one("al", "alarm", 1.8, 0.03, 0.8), one("tk", "tick", T["acht"], 0.05, 1.5), one("bl2", "blob", T["dutz"], 0.05, 0.6),
   one("pp", "pop", T["nichts"], 0.05, 0.5), one("ch", "chime", T["boden"], 0.04, 1.0), one("th", "think", T["s3"] + 0.1, 0.05, 1.2), one("pp2", "pop", T["breit"], 0.05, 0.5),

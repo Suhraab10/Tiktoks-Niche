@@ -33,7 +33,7 @@ S(T.s5, T.s6, (t) => { screen(); ctx.fillStyle = "#1e2a44"; ctx.fillRect(0, 0, W
   if (t > T.falsch) { comic("❌", 540, 950, 520, 0, pop(t, T.falsch), "#ff3a3a"); comic("FALSCH!", 540, 560, 120, -0.05, pop(t, T.falsch + 0.1), "#ff5a5a"); SHAKE = flash(t, T.falsch, 0.4, 0.5); }
   if (t > T.verrueckt) comic("DIE WAHRHEIT IST VERRÜCKTER 👀", 540, 1560, 54, 0.03, pop(t, T.verrueckt), "#ffe14a"); });
 // --- s6: Abo-Pause ---
-S(T.s6, T.s7, (t) => { view(0, -560, 0.72); classroom(t); chain(t, 99); GRAY = 1 - ramp(t, T.weiter - 0.2, T.weiter + 0.1); aboCard(t, T.s6); WHITE = flash(t, T.s6, 0.3, 0.9) + flash(t, T.weiter, 0.3, 0.8); });
+S(T.s6, T.s7, (t) => { head(t, [[T.s6, 0, -560, 0.72], [T.s7, 0, -560, 1.0]]); classroom(t); chain(t, 99); screen(); emoji("🐾", 540, 440, 170, pop(t, T.teaser), Math.sin(t * 4) * 0.15); comic("WELCHES TIER?", 540, 640, 90, -0.04, pop(t, T.teaser), "#ffe14a"); comic("…AM ENDE 👀", 540, 1540, 90, 0.04, pop(t, T.teaser + 0.5), "#ffffff"); WHITE = flash(t, T.s6, 0.3, 0.6); });
 // --- s7: Gähnen kühlt das Gehirn – Ventilator ---
 S(T.s7, T.s8, (t) => { headCut(t, 1 - ramp(t, T.kuehlt, T.kuehlt + 2.5) * 0.7, {}); comic("🧠 KÜHLUNG!", 540, 560, 100, -0.04, pop(t, T.kuehlt), "#7fe8ff");
   if (t > T.ventilator) { ctx.save(); ctx.translate(260, 700); ctx.rotate(t * 12); emoji("🌀", 0, 0, 160); ctx.restore(); comic("WIE EIN VENTILATOR", 540, 1620, 70, 0.03, pop(t, T.ventilator), "#ffffff"); } });
@@ -97,6 +97,7 @@ function renderAt(t) {
   const FR = [[1, 0, 0, 0], [1.24, -0.035, 70, 0], [1.1, 0.03, 0, -60], [1.34, 0, -70, 20], [1.16, -0.025, 0, 50]][(bk + SHOTS.indexOf(sh)) % 5], bz = FR[0] * (1 + 0.06 * bu), pnx = (bu - 0.5) * FR[2], pny = (bu - 0.5) * FR[3], ca = bz * Math.cos(FR[1]), sa = bz * Math.sin(FR[1]);
   BASE = [ca, sa, -sa, ca, fx - ca * fx + sa * fy + pnx, fy - sa * fx - ca * fy + pny];
   ctx.save(); screen(); sh.fn(t, lt, sh.b - sh.a); ctx.restore(); BASE = [1, 0, 0, 1, 0, 0];
+  WHITE = Math.max(WHITE, flash(t, 0, 0.25, 0.7)); SHAKE = Math.max(SHAKE, flash(t, 0.05, 0.4, 0.6)); // Hook-Punch
   screen();
   const g = ctx.createRadialGradient(W / 2, H / 2, 500, W / 2, H / 2, 1250); g.addColorStop(0, "rgba(10,10,14,0)"); g.addColorStop(1, "rgba(10,10,14,0.35)"); ctx.fillStyle = g; ctx.fillRect(0, 0, W, H);
   if (TUN > 0) { const r0 = lerp(1300, 80, TUN), tg = ctx.createRadialGradient(W / 2, H / 2, r0 * 0.4, W / 2, H / 2, r0); tg.addColorStop(0, "rgba(0,0,0,0)"); tg.addColorStop(1, "rgba(0,0,0,1)"); ctx.fillStyle = tg; ctx.fillRect(0, 0, W, H); }

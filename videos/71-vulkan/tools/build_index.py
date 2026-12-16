@@ -12,8 +12,8 @@ def loop(i, f, s, e, v, fi="0.4", fo="0.6"):
     return out
 one = lambda i, f, s, v, d=3.0: (i, f, s, d, v, "")
 SCN = [T[f"s{i}"] for i in range(1, 20)]
-CUTS = [c for c in SCN if c not in (T["s6"], T["s7"])]
-SFX = loop("rt", "fire", 0, T["s6"], 0.05, "0.1", "0.3") + loop("rm", "rumble", T["s7"], T["s16"], 0.04, "0.3", "0.3") + loop("wd", "wind", T["s16"], T["ende"], 0.04, "0.3", "0.8") + [
+CUTS = SCN
+SFX = loop("rt", "fire", 0, T["s7"], 0.05, "0.1", "0.3") + loop("rm", "rumble", T["s7"], T["s16"], 0.04, "0.3", "0.3") + loop("wd", "wind", T["s16"], T["ende"], 0.04, "0.3", "0.8") + [
   one("ga", "gasp", 0.2, 0.05, 1.0), one("sl", "splash", T["s1"] - 0.4, 0.05, 1.0), one("bl", "blob", T["see"], 0.05, 0.6), one("tk", "tick", T["s2"] + 0.3, 0.05, 1.2),
   one("al", "alarm", T["slip"], 0.03, 1.0), one("ga2", "gasp", T["slip"] + 0.1, 0.05, 1.0), one("st", "stamp", T["stimmt"], 0.06, 0.6), one("fi", "flash", T["stein"], 0.04, 0.8),
   one("pp", "pop", T["dreimal"], 0.05, 0.5), one("jp", "jump", T["oben"] - 0.4, 0.05, 0.8), one("bl2", "blob", T["matratze"], 0.05, 0.6), one("sp", "sparkle", T["s6"] + 0.4, 0.05, 1.0),

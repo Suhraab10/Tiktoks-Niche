@@ -34,7 +34,7 @@ S(T.s5, T.s6, (t) => { head(t, [[T.s5, 0, -700, 0.8], [T.oben, 0, -450, 1.0], [T
   else { const b = 40 * Math.exp(-(t - land) * 3) * Math.abs(Math.sin((t - land) * 9)); onLava(t, 0, 25 - b, { open: 1.3, brow: 0.5, browUp: 1, turn: 0, pose: (c) => { c.armL = { a: -1.3, b: -0.2, h: "open" }; c.armR = { a: 1.3, b: 0.2, h: "open" }; } });
     embers(t); comic("PLUMPS!", 540, 680, 110, -0.05, pop(t, land), "#ffcf3a"); if (t > T.matratze) comic("🛏️ ZÄHE MATRATZE", 540, 1520, 80, 0.03, pop(t, T.matratze), "#ff8a2a"); } });
 // --- s6: Abo-Pause ---
-S(T.s6, T.s7, (t) => { view(0, -420, 1.0); craterScene(t); onLava(t, 0, 25, { turn: 0, smile: 0.3 }); GRAY = 1 - ramp(t, T.weiter - 0.2, T.weiter + 0.1); aboCard(t, T.s6); WHITE = flash(t, T.s6, 0.3, 0.9) + flash(t, T.weiter, 0.3, 0.8); });
+S(T.s6, T.s7, (t) => { head(t, [[T.s6, 0, -460, 1.0], [T.s7, 0, -420, 1.4]]); craterScene(t); onLava(t, 0, 25, { turn: 0, sweat: 1, smile: -0.5 }); screen(); emoji("☠️", 540, 440, 170, pop(t, T.teaser), Math.sin(t * 4) * 0.15); comic("GEFÄHRLICHER?!", 540, 640, 90, -0.04, pop(t, T.teaser), "#ff5a5a"); comic("GLEICH 👀", 540, 1540, 90, 0.04, pop(t, T.teaser + 0.6), "#ffe14a"); WHITE = flash(t, T.s6, 0.3, 0.6); SHAKE = flash(t, T.teaser, 0.4, 0.4); });
 // --- s7: Problem Hitze – keine Chance ---
 S(T.s7, T.s8, (t) => { head(t, [[T.s7, 0, -480, 1.05], [T.s8, 0, -560, 1.35]]); craterScene(t); onLava(t, 0, 25, { sweat: 1, brow: 0.9, browUp: 1, open: 1.3, smile: -0.7, turn: 0 }); steam(-80, -40, t); steam(80, -40, t + 0.4);
   screen(); ctx.save(); ctx.globalAlpha = 0.25 + 0.1 * Math.sin(t * 8); ctx.fillStyle = "#ff2a00"; ctx.fillRect(0, 0, W, H); ctx.restore();
@@ -101,6 +101,7 @@ function renderAt(t) {
   const FR = [[1, 0, 0, 0], [1.24, -0.035, 70, 0], [1.1, 0.03, 0, -60], [1.34, 0, -70, 20], [1.16, -0.025, 0, 50]][(bk + SHOTS.indexOf(sh)) % 5], bz = FR[0] * (1 + 0.06 * bu), pnx = (bu - 0.5) * FR[2], pny = (bu - 0.5) * FR[3], ca = bz * Math.cos(FR[1]), sa = bz * Math.sin(FR[1]);
   BASE = [ca, sa, -sa, ca, fx - ca * fx + sa * fy + pnx, fy - sa * fx - ca * fy + pny];
   ctx.save(); screen(); sh.fn(t, lt, sh.b - sh.a); ctx.restore(); BASE = [1, 0, 0, 1, 0, 0];
+  WHITE = Math.max(WHITE, flash(t, 0, 0.25, 0.7)); SHAKE = Math.max(SHAKE, flash(t, 0.05, 0.4, 0.6)); // Hook-Punch
   screen();
   const g = ctx.createRadialGradient(W / 2, H / 2, 500, W / 2, H / 2, 1250); g.addColorStop(0, "rgba(10,10,14,0)"); g.addColorStop(1, "rgba(10,10,14,0.35)"); ctx.fillStyle = g; ctx.fillRect(0, 0, W, H);
   if (TUN > 0) { const r0 = lerp(1300, 80, TUN), tg = ctx.createRadialGradient(W / 2, H / 2, r0 * 0.4, W / 2, H / 2, r0); tg.addColorStop(0, "rgba(0,0,0,0)"); tg.addColorStop(1, "rgba(0,0,0,1)"); ctx.fillStyle = tg; ctx.fillRect(0, 0, W, H); }

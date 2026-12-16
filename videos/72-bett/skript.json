@@ -1,122 +1,122 @@
 [
  {
   "who": "N",
-  "text": "Warum fällst du eigentlich nachts nicht aus dem Bett?",
-  "tts": "Warum fällst du eigentlich nachts nicht aus dem Bett?",
-  "pause_after": 0.15
+  "text": "Warum fällst du nachts eigentlich nicht aus dem Bett? Dein Gehirn hat einen geheimen Trick.",
+  "tts": "Warum fällst du nachts eigentlich nicht aus dem Bett? Dein Gehirn hat einen geheimen Trick.",
+  "pause_after": 0.05
  },
  {
   "who": "N",
-  "text": "Du schläfst ungefähr acht Stunden. Und in dieser Zeit drehst du dich dutzende Male hin und her.",
-  "tts": "Du schläfst ungefähr acht Stunden. Und in dieser Zeit drehst du dich dutzende Male hin und her.",
-  "pause_after": 0.15
+  "text": "Du schläfst acht Stunden und drehst dich dabei dutzende Male.",
+  "tts": "Du schläfst acht Stunden und drehst dich dabei dutzende Male.",
+  "pause_after": 0.05
  },
  {
   "who": "N",
-  "text": "Du siehst nichts, du denkst nichts. Und trotzdem landest du am Morgen fast nie auf dem Boden.",
-  "tts": "Du siehst nichts, du denkst nichts. Und trotzdem landest du am Morgen fast nie auf dem Boden.",
-  "pause_after": 0.15
+  "text": "Du siehst nichts. Und trotzdem landest du fast nie auf dem Boden.",
+  "tts": "Du siehst nichts. Und trotzdem landest du fast nie auf dem Boden.",
+  "pause_after": 0.05
  },
  {
   "who": "N",
-  "text": "Wie kann das sein? Dein Bett ist doch gar nicht so breit.",
-  "tts": "Wie kann das sein? Dein Bett ist doch gar nicht so breit.",
-  "pause_after": 0.15
+  "text": "Dabei ist dein Bett gar nicht so breit.",
+  "tts": "Dabei ist dein Bett gar nicht so breit.",
+  "pause_after": 0.05
  },
  {
   "who": "N",
-  "text": "Die Antwort steckt in einem Sinn, von dem kaum jemand weiß. Neben Sehen, Hören, Riechen, Schmecken und Fühlen.",
-  "tts": "Die Antwort steckt in einem Sinn, von dem kaum jemand weiß. Neben Sehen, Hören, Riechen, Schmecken und Fühlen.",
-  "pause_after": 0.15
+  "text": "Die Antwort ist ein Sinn, den kaum jemand kennt. Neben Sehen, Hören, Riechen, Schmecken und Fühlen.",
+  "tts": "Die Antwort ist ein Sinn, den kaum jemand kennt. Neben Sehen, Hören, Riechen, Schmecken und Fühlen.",
+  "pause_after": 0.05
  },
  {
   "who": "N",
-  "text": "Er heißt Propriozeption. Klingt kompliziert, heißt aber einfach: Dein Körper weiß immer, wo er gerade ist.",
-  "tts": "Er heißt Propriozeption. Klingt kompliziert, heißt aber einfach: Dein Körper weiß immer, wo er gerade ist.",
-  "pause_after": 0.15
+  "text": "Er heißt Propriozeption. Heißt einfach: Dein Körper weiß immer, wo er ist.",
+  "tts": "Er heißt Propriozeption. Heißt einfach: Dein Körper weiß immer, wo er ist.",
+  "pause_after": 0.05
  },
  {
   "who": "N",
-  "text": "Kurze Pause! Abonnier und lass ein Like da, für mehr Storys. So. Weiter geht's.",
-  "tts": "Kurze Pause! Abonnier und lass ein Like da, für mehr Storys. So. Weiter geht's.",
-  "pause_after": 0.15
+  "text": "Und Kinder fallen trotzdem raus. Warum, erfährst du gleich.",
+  "tts": "Und Kinder fallen trotzdem raus. Warum, erfährst du gleich.",
+  "pause_after": 0.05
  },
  {
   "who": "N",
-  "text": "In deinen Muskeln und Gelenken sitzen winzige Sensoren. Sie melden deinem Gehirn ständig, wie du liegst.",
-  "tts": "In deinen Muskeln und Gelenken sitzen winzige Sensoren. Sie melden deinem Gehirn ständig, wie du liegst.",
-  "pause_after": 0.15
+  "text": "In Muskeln und Gelenken sitzen winzige Sensoren. Sie melden ständig, wie du liegst.",
+  "tts": "In Muskeln und Gelenken sitzen winzige Sensoren. Sie melden ständig, wie du liegst.",
+  "pause_after": 0.05
  },
  {
   "who": "N",
-  "text": "Und das Beste: Diese Sensoren arbeiten auch, wenn du schläfst.",
-  "tts": "Und das Beste: Diese Sensoren arbeiten auch, wenn du schläfst.",
-  "pause_after": 0.15
+  "text": "Und das Beste: Sie arbeiten auch, wenn du schläfst.",
+  "tts": "Und das Beste: Sie arbeiten auch, wenn du schläfst.",
+  "pause_after": 0.05
  },
  {
   "who": "N",
-  "text": "Forscher vermuten, dass sich dein Gehirn sogar merkt, wo ungefähr die Bettkante ist. Wie eine unsichtbare Karte.",
-  "tts": "Forscher vermuten, dass sich dein Gehirn sogar merkt, wo ungefähr die Bettkante ist. Wie eine unsichtbare Karte.",
-  "pause_after": 0.15
+  "text": "Forscher vermuten: Dein Gehirn merkt sich, wo die Bettkante ist. Wie eine unsichtbare Karte.",
+  "tts": "Forscher vermuten: Dein Gehirn merkt sich, wo die Bettkante ist. Wie eine unsichtbare Karte.",
+  "pause_after": 0.05
  },
  {
   "who": "N",
-  "text": "Rollst du zu weit, schlägt dein Gehirn leise Alarm. Und du drehst dich zurück, ohne aufzuwachen.",
-  "tts": "Rollst du zu weit, schlägt dein Gehirn leise Alarm. Und du drehst dich zurück, ohne aufzuwachen.",
-  "pause_after": 0.15
+  "text": "Rollst du zu weit, schlägt es leise Alarm. Du drehst dich zurück, ohne aufzuwachen.",
+  "tts": "Rollst du zu weit, schlägt es leise Alarm. Du drehst dich zurück, ohne aufzuwachen.",
+  "pause_after": 0.05
  },
  {
   "who": "N",
-  "text": "Dazu kommt ein zweiter Trick. In manchen Schlafphasen sind deine Muskeln fast komplett ausgeschaltet.",
-  "tts": "Dazu kommt ein zweiter Trick. In manchen Schlafphasen sind deine Muskeln fast komplett ausgeschaltet.",
-  "pause_after": 0.15
+  "text": "Zweiter Trick: In manchen Schlafphasen sind deine Muskeln fast ausgeschaltet.",
+  "tts": "Zweiter Trick: In manchen Schlafphasen sind deine Muskeln fast ausgeschaltet.",
+  "pause_after": 0.05
  },
  {
   "who": "N",
-  "text": "Vor allem, wenn du träumst. Sonst würdest du im Traum Fußball spielen und dabei wirklich treten.",
-  "tts": "Vor allem, wenn du träumst. Sonst würdest du im Traum Fußball spielen und dabei wirklich treten.",
-  "pause_after": 0.15
+  "text": "Vor allem, wenn du träumst. Sonst würdest du im Traum Fußball spielen und wirklich treten.",
+  "tts": "Vor allem, wenn du träumst. Sonst würdest du im Traum Fußball spielen und wirklich treten.",
+  "pause_after": 0.05
  },
  {
   "who": "N",
-  "text": "Aber warum fallen dann manchmal Kinder aus dem Bett?",
-  "tts": "Aber warum fallen dann manchmal Kinder aus dem Bett?",
-  "pause_after": 0.15
+  "text": "Und warum fallen Kinder dann raus?",
+  "tts": "Und warum fallen Kinder dann raus?",
+  "pause_after": 0.05
  },
  {
   "who": "N",
-  "text": "Bei Kindern ist dieser Körpersinn noch nicht fertig trainiert. Sie spüren im Schlaf schlechter, wo die Kante ist.",
-  "tts": "Bei Kindern ist dieser Körpersinn noch nicht fertig trainiert. Sie spüren im Schlaf schlechter, wo die Kante ist.",
-  "pause_after": 0.15
+  "text": "Ihr Körpersinn ist noch nicht fertig trainiert. Sie spüren die Kante schlechter.",
+  "tts": "Ihr Körpersinn ist noch nicht fertig trainiert. Sie spüren die Kante schlechter.",
+  "pause_after": 0.05
  },
  {
   "who": "N",
-  "text": "Und sie bewegen sich im Schlaf viel mehr als Erwachsene. Manche drehen sich einmal komplett im Kreis.",
-  "tts": "Und sie bewegen sich im Schlaf viel mehr als Erwachsene. Manche drehen sich einmal komplett im Kreis.",
-  "pause_after": 0.15
+  "text": "Und sie bewegen sich viel mehr. Manche drehen sich einmal komplett im Kreis.",
+  "tts": "Und sie bewegen sich viel mehr. Manche drehen sich einmal komplett im Kreis.",
+  "pause_after": 0.05
  },
  {
   "who": "N",
   "text": "Deshalb haben Kinderbetten oft ein Gitter.",
   "tts": "Deshalb haben Kinderbetten oft ein Gitter.",
-  "pause_after": 0.15
+  "pause_after": 0.05
  },
  {
   "who": "N",
-  "text": "Auch Erwachsene fallen manchmal raus. Besonders in einem fremden Bett, zum Beispiel im Urlaub.",
-  "tts": "Auch Erwachsene fallen manchmal raus. Besonders in einem fremden Bett, zum Beispiel im Urlaub.",
-  "pause_after": 0.15
+  "text": "Auch Erwachsene fallen manchmal raus. Vor allem in einem fremden Bett, im Urlaub.",
+  "tts": "Auch Erwachsene fallen manchmal raus. Vor allem in einem fremden Bett, im Urlaub.",
+  "pause_after": 0.05
  },
  {
   "who": "N",
-  "text": "Denn dann kennt dein Gehirn die Karte noch nicht.",
-  "tts": "Denn dann kennt dein Gehirn die Karte noch nicht.",
-  "pause_after": 0.15
+  "text": "Dann kennt dein Gehirn die Karte nämlich noch nicht.",
+  "tts": "Dann kennt dein Gehirn die Karte nämlich noch nicht.",
+  "pause_after": 0.05
  },
  {
   "who": "N",
-  "text": "Mach das Plus weg und abonnier, sonst verpasst du das nächste Rätsel!",
-  "tts": "Mach das Plus weg und abonnier, sonst verpasst du das nächste Rätsel!",
-  "pause_after": 0.15
+  "text": "Folg mir, sonst verpasst du das nächste Rätsel!",
+  "tts": "Folg mir, sonst verpasst du das nächste Rätsel!",
+  "pause_after": 0.05
  }
 ]

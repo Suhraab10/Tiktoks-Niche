@@ -1,122 +1,122 @@
 [
  {
   "who": "N",
-  "text": "Was passiert, wenn du in einen Vulkan fällst?",
-  "tts": "Was passiert, wenn du in einen Vulkan fällst?",
-  "pause_after": 0.15
+  "text": "Was passiert, wenn du in einen Vulkan fällst? Spoiler: Du versinkst nicht.",
+  "tts": "Was passiert, wenn du in einen Vulkan fällst? Spoiler: Du versinkst nicht.",
+  "pause_after": 0.05
  },
  {
   "who": "N",
-  "text": "Du stehst am Rand eines Vulkans. Unter dir brodelt ein See aus glühender Lava.",
-  "tts": "Du stehst am Rand eines Vulkans. Unter dir brodelt ein See aus glühender Lava.",
-  "pause_after": 0.15
+  "text": "Du stehst am Rand. Unter dir brodelt ein See aus glühender Lava.",
+  "tts": "Du stehst am Rand. Unter dir brodelt ein See aus glühender Lava.",
+  "pause_after": 0.05
  },
  {
   "who": "N",
-  "text": "Über tausend Grad heiß. Du beugst dich ein kleines bisschen zu weit vor. Und rutschst ab.",
-  "tts": "Über tausend Grad heiß. Du beugst dich ein kleines bisschen zu weit vor. Und rutschst ab.",
-  "pause_after": 0.15
+  "text": "Über tausend Grad. Du beugst dich zu weit vor. Und rutschst ab.",
+  "tts": "Über tausend Grad. Du beugst dich zu weit vor. Und rutschst ab.",
+  "pause_after": 0.05
  },
  {
   "who": "N",
-  "text": "In Filmen versinkt man jetzt langsam in der Lava. Aber das stimmt nicht.",
-  "tts": "In Filmen versinkt man jetzt langsam in der Lava. Aber das stimmt nicht.",
-  "pause_after": 0.15
+  "text": "In Filmen versinkt man langsam. Aber das stimmt nicht.",
+  "tts": "In Filmen versinkt man langsam. Aber das stimmt nicht.",
+  "pause_after": 0.05
  },
  {
   "who": "N",
-  "text": "Lava ist geschmolzener Stein. Und sie ist ungefähr dreimal so schwer wie Wasser.",
-  "tts": "Lava ist geschmolzener Stein. Und sie ist ungefähr dreimal so schwer wie Wasser.",
-  "pause_after": 0.15
+  "text": "Lava ist geschmolzener Stein. Etwa dreimal so schwer wie Wasser.",
+  "tts": "Lava ist geschmolzener Stein. Etwa dreimal so schwer wie Wasser.",
+  "pause_after": 0.05
  },
  {
   "who": "N",
-  "text": "Dein Körper ist viel leichter. Also gehst du nicht unter. Du landest obendrauf, wie auf einer zähen, heißen Matratze.",
-  "tts": "Dein Körper ist viel leichter. Also gehst du nicht unter. Du landest obendrauf, wie auf einer zähen, heißen Matratze.",
-  "pause_after": 0.15
+  "text": "Dein Körper ist viel leichter. Du landest obendrauf, wie auf einer heißen Matratze.",
+  "tts": "Dein Körper ist viel leichter. Du landest obendrauf, wie auf einer heißen Matratze.",
+  "pause_after": 0.05
  },
  {
   "who": "N",
-  "text": "Kurze Pause! Abonnier und lass ein Like da, für mehr Storys. So. Weiter geht's.",
-  "tts": "Kurze Pause! Abonnier und lass ein Like da, für mehr Storys. So. Weiter geht's.",
-  "pause_after": 0.15
+  "text": "Und es gibt etwas, das noch gefährlicher ist als die Hitze.",
+  "tts": "Und es gibt etwas, das noch gefährlicher ist als die Hitze.",
+  "pause_after": 0.05
  },
  {
   "who": "N",
-  "text": "Das Problem ist leider die Hitze. Ein normaler Mensch hätte hier keine Chance.",
-  "tts": "Das Problem ist leider die Hitze. Ein normaler Mensch hätte hier keine Chance.",
-  "pause_after": 0.15
+  "text": "Normal hättest du gegen die Hitze keine Chance.",
+  "tts": "Normal hättest du gegen die Hitze keine Chance.",
+  "pause_after": 0.05
  },
  {
   "who": "N",
-  "text": "Aber stell dir vor, du wärst feuerimmun. Hitze macht dir gar nichts.",
-  "tts": "Aber stell dir vor, du wärst feuerimmun. Hitze macht dir gar nichts.",
-  "pause_after": 0.15
+  "text": "Aber stell dir vor, du wärst feuerimmun.",
+  "tts": "Aber stell dir vor, du wärst feuerimmun.",
+  "pause_after": 0.05
  },
  {
   "who": "N",
-  "text": "Du stehst auf. Die Lava ist zäh wie Honig. Jeder Schritt fühlt sich an wie Laufen auf einem Wasserbett.",
-  "tts": "Du stehst auf. Die Lava ist zäh wie Honig. Jeder Schritt fühlt sich an wie Laufen auf einem Wasserbett.",
-  "pause_after": 0.15
+  "text": "Du stehst auf. Die Lava ist zäh wie Honig. Wie Laufen auf einem Wasserbett.",
+  "tts": "Du stehst auf. Die Lava ist zäh wie Honig. Wie Laufen auf einem Wasserbett.",
+  "pause_after": 0.05
  },
  {
   "who": "N",
-  "text": "Du willst abtauchen und den Vulkan von innen sehen. Doch du kommst nicht rein. Die Lava drückt dich immer wieder nach oben.",
-  "tts": "Du willst abtauchen und den Vulkan von innen sehen. Doch du kommst nicht rein. Die Lava drückt dich immer wieder nach oben.",
-  "pause_after": 0.15
+  "text": "Du willst abtauchen. Doch die Lava drückt dich immer wieder nach oben.",
+  "tts": "Du willst abtauchen. Doch die Lava drückt dich immer wieder nach oben.",
+  "pause_after": 0.05
  },
  {
   "who": "N",
-  "text": "Selbst mit voller Kraft schaffst du nur ein paar Zentimeter.",
-  "tts": "Selbst mit voller Kraft schaffst du nur ein paar Zentimeter.",
-  "pause_after": 0.15
+  "text": "Mit voller Kraft schaffst du nur ein paar Zentimeter.",
+  "tts": "Mit voller Kraft schaffst du nur ein paar Zentimeter.",
+  "pause_after": 0.05
  },
  {
   "who": "N",
-  "text": "Plötzlich wird dir schwindelig. Aus der Lava steigen giftige Gase. Schwefel und jede Menge Kohlendioxid.",
-  "tts": "Plötzlich wird dir schwindelig. Aus der Lava steigen giftige Gase. Schwefel und jede Menge Kohlendioxid.",
-  "pause_after": 0.15
+  "text": "Plötzlich wird dir schwindelig. Aus der Lava steigen giftige Gase. Schwefel und Kohlendioxid.",
+  "tts": "Plötzlich wird dir schwindelig. Aus der Lava steigen giftige Gase. Schwefel und Kohlendioxid.",
+  "pause_after": 0.05
  },
  {
   "who": "N",
-  "text": "Feuerimmun heißt eben nicht giftimmun. Du brauchst Luft. Und zwar schnell.",
-  "tts": "Feuerimmun heißt eben nicht giftimmun. Du brauchst Luft. Und zwar schnell.",
-  "pause_after": 0.15
+  "text": "Feuerimmun heißt nicht giftimmun. Du brauchst Luft. Schnell.",
+  "tts": "Feuerimmun heißt nicht giftimmun. Du brauchst Luft. Schnell.",
+  "pause_after": 0.05
  },
  {
   "who": "N",
-  "text": "Du siehst die Kraterwand. Du hüpfst über die Lava wie über ein Trampolin und kletterst nach oben.",
-  "tts": "Du siehst die Kraterwand. Du hüpfst über die Lava wie über ein Trampolin und kletterst nach oben.",
-  "pause_after": 0.15
+  "text": "Du hüpfst wie auf einem Trampolin zur Kraterwand und kletterst hoch.",
+  "tts": "Du hüpfst wie auf einem Trampolin zur Kraterwand und kletterst hoch.",
+  "pause_after": 0.05
  },
  {
   "who": "N",
-  "text": "Oben atmest du endlich frische Luft. Deine Schuhe? Leider komplett geschmolzen.",
-  "tts": "Oben atmest du endlich frische Luft. Deine Schuhe? Leider komplett geschmolzen.",
-  "pause_after": 0.15
+  "text": "Oben: endlich frische Luft. Deine Schuhe? Komplett geschmolzen.",
+  "tts": "Oben: endlich frische Luft. Deine Schuhe? Komplett geschmolzen.",
+  "pause_after": 0.05
  },
  {
   "who": "N",
   "text": "Und das Verrückteste: Die meisten Vulkane haben gar keinen offenen Lavasee.",
   "tts": "Und das Verrückteste: Die meisten Vulkane haben gar keinen offenen Lavasee.",
-  "pause_after": 0.15
+  "pause_after": 0.05
  },
  {
   "who": "N",
-  "text": "Nur sehr wenige auf der Welt haben so einen brodelnden See, zum Beispiel in Afrika und sogar in der Antarktis.",
-  "tts": "Nur sehr wenige auf der Welt haben so einen brodelnden See, zum Beispiel in Afrika und sogar in der Antarktis.",
-  "pause_after": 0.15
+  "text": "Nur sehr wenige weltweit, zum Beispiel in Afrika und sogar in der Antarktis.",
+  "tts": "Nur sehr wenige weltweit, zum Beispiel in Afrika und sogar in der Antarktis.",
+  "pause_after": 0.05
  },
  {
   "who": "N",
-  "text": "Also: In echt würdest du nicht versinken. Aber überleben würdest du es auch nicht.",
-  "tts": "Also: In echt würdest du nicht versinken. Aber überleben würdest du es auch nicht.",
-  "pause_after": 0.15
+  "text": "Also: Versinken würdest du nicht. Aber überleben auch nicht.",
+  "tts": "Also: Versinken würdest du nicht. Aber überleben auch nicht.",
+  "pause_after": 0.05
  },
  {
   "who": "N",
-  "text": "Mach das Plus weg und abonnier, sonst verpasst du das nächste Abenteuer!",
-  "tts": "Mach das Plus weg und abonnier, sonst verpasst du das nächste Abenteuer!",
-  "pause_after": 0.15
+  "text": "Folg mir, sonst verpasst du das nächste Abenteuer!",
+  "tts": "Folg mir, sonst verpasst du das nächste Abenteuer!",
+  "pause_after": 0.05
  }
 ]

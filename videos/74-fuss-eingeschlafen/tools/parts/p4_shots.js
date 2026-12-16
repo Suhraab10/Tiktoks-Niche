@@ -46,7 +46,7 @@ S(T.s5, T.s6, (t) => { screen(); ctx.fillStyle = "#1a1a24"; ctx.fillRect(0, 0, W
   if (g > 0) { emoji("⚡", 540, 1000, 110, Math.sin(t * 20) > 0 ? 1 : 0.3); } comic("🔌 EIN KABEL…", 540, 600, 96, -0.04, pop(t, T.kabel), "#ffe14a");
   tvStatic(t, g * 0.85, 140, 1200, 800, 450, { label: "📡 KEIN EMPFANG", size: 54 }); });
 // --- s6: Abo-Pause ---
-S(T.s6, T.s7, (t) => { view(-100, -480, 1.0); gameRoom(t); sitter(t, -150, { extra: pad }); GRAY = 1 - ramp(t, T.weiter - 0.2, T.weiter + 0.1); aboCard(t, T.s6); WHITE = flash(t, T.s6, 0.3, 0.9) + flash(t, T.weiter, 0.3, 0.8); });
+S(T.s6, T.s7, (t) => { head(t, [[T.s6, -100, -480, 1.0], [T.s7, -100, -440, 1.35]]); gameRoom(t); sitter(t, -150, { extra: pad }); screen(); emoji("🐜", 540, 440, 170, pop(t, T.teaser), Math.sin(t * 4) * 0.15); comic("KRIBBELN WEG?", 540, 640, 90, -0.04, pop(t, T.teaser), "#ffe14a"); comic("TIPP AM ENDE 👀", 540, 1540, 84, 0.04, pop(t, T.teaser + 0.6), "#ffffff"); WHITE = flash(t, T.s6, 0.3, 0.6); });
 // --- s7: Nerven = Kabel, Signale zum Gehirn ---
 S(T.s7, T.s8, (t) => { legXray(t, {}); comic("NERV = KABEL 🔌", 820, 820, 60, 0.06, pop(t, T.nerven), "#ffe14a"); if (t > T.signale) comic("📨 SIGNALE ⬆️", 260, 1300, 62, -0.06, pop(t, T.signale), "#ffffff"); });
 // --- s8: abgedrückt, Signal bricht ab ---
@@ -103,6 +103,7 @@ function renderAt(t) {
   const FR = [[1, 0, 0, 0], [1.24, -0.035, 70, 0], [1.1, 0.03, 0, -60], [1.34, 0, -70, 20], [1.16, -0.025, 0, 50]][(bk + SHOTS.indexOf(sh)) % 5], bz = FR[0] * (1 + 0.06 * bu), pnx = (bu - 0.5) * FR[2], pny = (bu - 0.5) * FR[3], ca = bz * Math.cos(FR[1]), sa = bz * Math.sin(FR[1]);
   BASE = [ca, sa, -sa, ca, fx - ca * fx + sa * fy + pnx, fy - sa * fx - ca * fy + pny];
   ctx.save(); screen(); sh.fn(t, lt, sh.b - sh.a); ctx.restore(); BASE = [1, 0, 0, 1, 0, 0];
+  WHITE = Math.max(WHITE, flash(t, 0, 0.25, 0.7)); SHAKE = Math.max(SHAKE, flash(t, 0.05, 0.4, 0.6)); // Hook-Punch
   screen();
   const g = ctx.createRadialGradient(W / 2, H / 2, 500, W / 2, H / 2, 1250); g.addColorStop(0, "rgba(10,10,14,0)"); g.addColorStop(1, "rgba(10,10,14,0.35)"); ctx.fillStyle = g; ctx.fillRect(0, 0, W, H);
   if (TUN > 0) { const r0 = lerp(1300, 80, TUN), tg = ctx.createRadialGradient(W / 2, H / 2, r0 * 0.4, W / 2, H / 2, r0); tg.addColorStop(0, "rgba(0,0,0,0)"); tg.addColorStop(1, "rgba(0,0,0,1)"); ctx.fillStyle = tg; ctx.fillRect(0, 0, W, H); }
