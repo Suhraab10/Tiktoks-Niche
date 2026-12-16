@@ -666,11 +666,14 @@ S(T.s1, T.s2, (t) => { const u = ramp(t, T.s1, T.s2); space(t, { speed: 1.3 }); 
     for (let k = 0; k < 2; k++) { ctx.save(); ctx.rotate(k * Math.PI); ctx.beginPath(); for (let i = 0; i < 60; i++) { const a = i / 60 * 7, r = 40 + i * 9; ctx.lineTo(Math.cos(a) * r, Math.sin(a) * r); } ctx.lineWidth = 60; ctx.strokeStyle = "rgba(200,190,255,0.35)"; ctx.lineCap = "round"; ctx.stroke(); ctx.restore(); }
     const g = ctx.createRadialGradient(0, 0, 0, 0, 0, 160); g.addColorStop(0, "#fff6d8"); g.addColorStop(1, "rgba(255,220,160,0)"); ctx.fillStyle = g; ctx.fillRect(-160, -160, 320, 320); ctx.restore();
   screen(); ship(540 + Math.sin(t * 2) * 20, 1250 + floaty(t), 1.0, t, { flame: 1, rot: -0.05, crew: crewIn(t, { smile: 0.7 }) });
-  if (t > T.lj) comic("🌌 26.000 Lichtjahre", 540, 1600, 74, -0.04, pop(t, T.lj)); });
+  if (t > T.lj) comic("🌌 26.000 Lichtjahre", 540, 1600, 74, -0.04, pop(t, T.lj));
+  if (t > T.lj + 0.7) { cabin(t, { window: () => { space(t, { speed: 1.3 }); } }); screen(); kollegin(t, 250, 1850, 1.3, { turn: 0.4, look: [0.5, -0.3], smile: 0.8 });
+    astro(t, 800, 1850, 1.3, { turn: -0.3, look: [-0.4, -0.3], smile: 0.9, teeth: 1, pose: thumbs }); comic("NOCH 26.000 LJ", 540, 1000, 70, -0.03, pop(t, T.lj + 0.7), "#9fd8ff"); } });
 // --- s2: Sagittarius A* taucht auf ---
 S(T.s2, T.s3, (t) => { space(t); const z = lerp(0.55, 1, eout(ramp(t, T.s2, T.loch + 0.8))); screen(); bhole(540, 900, 240 * z, t); screen(); ship(220, 1500, 0.35, t, { flame: 0.5 });
   if (t > T.s2 + 0.2) comic("SAGITTARIUS A*", 540, 470, 80, -0.03, pop(t, T.s2 + 0.2), "#ffd24a");
-  if (t > T.mio) { comic("× 4.000.000", 560, 1420, 96, 0.04, pop(t, T.mio), "#ffffff"); } if (t > T.sonne) emoji("☀️", 880, 1300, 110, pop(t, T.sonne)); });
+  if (t > T.mio) { comic("× 4.000.000", 560, 1420, 96, 0.04, pop(t, T.mio), "#ffffff"); } if (t > T.sonne) emoji("☀️", 880, 1300, 110, pop(t, T.sonne));
+  if (t > T.mio + 0.2) for (let k = 0; k < 14; k++) { const u = clamp((t - T.mio - 0.2 - k * 0.08) / 1.4); if (u <= 0 || u >= 1) continue; const a = k * 2.4 + u * 5, r = 620 * (1 - u); emoji("☀️", 540 + Math.cos(a) * r, 900 + Math.sin(a) * r * 0.6, 90 * (1 - u * 0.7), 1); } });
 // --- s3: nicht mal Licht entkommt ---
 S(T.s3, T.s4, (t) => { space(t); screen(); bhole(700, 820, 200, t); screen(); ship(170, 1350, 0.4, t, { rot: -0.4 });
   const u = ramp(t, T.licht - 0.4, T.s4 - 0.2), pts = []; for (let i = 0; i <= 30; i++) { const v = i / 30 * u, x = lerp(260, 700, v), y = lerp(1250, 820, v) + Math.sin(v * Math.PI) * -260 * v; pts.push([x, y]); }
@@ -721,9 +724,9 @@ S(T.s14, T.s15, (t) => { space(t); screen(); bhole(540, 1750, 90, t * 3, { spin:
   const fa = pop(t, T.fuss), ka = pop(t, T.kopf); ctx.save(); ctx.globalAlpha = 1; if (fa > 0) { ctx.save(); ctx.translate(540, 1420); ctx.scale(fa, fa); shape([[-50, -60], [50, -60], [50, 60], [100, 60], [0, 200], [-100, 60], [-50, 60]], "#ff4a5a", { lw: 7 }); ctx.restore(); text("STARK", 780, 1480, 64, { font: "Nunito", weight: "900", fill: "#ff4a5a", stroke: "#000", sw: 10 }); }
   if (ka > 0) { ctx.save(); ctx.translate(540, 520); ctx.scale(ka, ka); shape([[-25, -40], [25, -40], [25, 30], [50, 30], [0, 100], [-50, 30], [-25, 30]], "#9fd8ff", { lw: 6 }); ctx.restore(); text("SCHWACH", 780, 560, 58, { font: "Nunito", weight: "900", fill: "#9fd8ff", stroke: "#000", sw: 10 }); } ctx.restore(); });
 // --- s15: Spaghettifizierung (lustig) ---
-S(T.s15, T.s16, (t) => { space(t, { speed: 0.6, dir: [0, 1] }); screen(); bhole(540, 1800, 110, t * 3, { spin: 4 }); const st = lerp(1, 3.2, eio(ramp(t, T.nudel - 0.4, T.spag)));
-  ctx.save(); ctx.translate(540, 1150); ctx.rotate(Math.sin(t * 5) * 0.08); ctx.scale(1 / Math.sqrt(st), st); astro(t, 0, 0, 0.9, { smile: 0.5, teeth: 1, brow: -0.3, look: [0, 0.4] }); ctx.restore();
-  if (t > T.nudel) emoji("🍝", 850, 700, 150, pop(t, T.nudel), 0.2); if (t > T.spag) comic("SPAGHETTIFIZIERUNG", 540, 380, 74, -0.03, pop(t, T.spag), "#ffd24a"); });
+S(T.s15, T.s16, (t) => { space(t, { speed: 0.6, dir: [0, 1] }); screen(); bhole(540, 1800, 110, t * 3, { spin: 4 }); const st = lerp(1, 2.5, eio(ramp(t, T.nudel - 0.4, T.spag)));
+  ctx.save(); ctx.translate(540, 1640); ctx.rotate(Math.sin(t * 5) * 0.08); ctx.scale(1 / Math.sqrt(st), st); astro(t, 0, 0, 0.9, { smile: 0.5, teeth: 1, brow: -0.3, look: [0, 0.4] }); ctx.restore();
+  if (t > T.nudel) emoji("🍝", 850, 700, 150, pop(t, T.nudel), 0.2); if (t > T.spag) comic("SPAGHETTIFIZIERUNG", 540, 190, 74, -0.03, pop(t, T.spag), "#ffd24a"); });
 // --- s16: im Riesen erst tief drinnen ---
 S(T.s16, T.s17, (t) => { screen(); ctx.fillStyle = "#06040c"; ctx.fillRect(0, 0, W, H); const d = ramp(t, T.s16, T.s17);
   for (let k = 0; k < 14; k++) { const r = ((k / 14 + t * 0.25) % 1); ctx.beginPath(); ctx.arc(540, 960, r * 900, 0, 7); ctx.lineWidth = 3; ctx.strokeStyle = `rgba(160,120,255,${0.35 * (1 - r)})`; ctx.stroke(); }
@@ -740,6 +743,8 @@ S(T.s18, T.s19, (t) => { space(t); screen(); earth(260, 1300, 170, t, { smile: 0
 S(T.s19, T.s20, (t) => { space(t); screen(); earth(540, 1150, 330, t, { smile: 1 }); if (t > T.hoff) { const a = pop(t, T.hoff); ctx.save(); ctx.translate(840, 640); ctx.scale(a / 1.6, a * 1.6); astro(t, 0, 150, 0.45, { smile: 1, teeth: 1, pose: (c) => { c.armR = { a: 2.6 + 0.3 * Math.sin(t * 10), b: 0.3, h: "open" }; } }); ctx.restore(); emoji("👋", 960, 480, 80, a); } });
 // --- s20: Outro ---
 S(T.s20, T.ende + 1, (t) => { space(t); screen(); bhole(540, 1550, 200, t); });
+const FOC = [[540, 820], [540, 1250], [540, 900], [520, 1000], [540, 980], [540, 900], [420, 1200], [540, 1100], [420, 1150], [540, 1100], [780, 1200], [540, 1300], [540, 1050], [800, 1150], [540, 1000], [540, 900], [540, 700], [540, 1250], [540, 900], [700, 900], [540, 1300]];
+SHOTS.forEach((sh, i) => (sh.f = FOC[i]));
 // ===== Rendern =====
 let ready = false, pending = 0;
 function renderAt(t) {
@@ -756,9 +761,13 @@ function renderAt(t) {
   if (BLACK > 0) { ctx.fillStyle = `rgba(0,0,0,${BLACK})`; ctx.fillRect(0, 0, W, H); }
   main.setTransform(1, 0, 0, 1, 0, 0); main.fillStyle = "#000"; main.fillRect(0, 0, W, H); main.filter = GRAY > 0 ? `grayscale(${GRAY.toFixed(2)})` : HUE > 0 ? `hue-rotate(${Math.round(HUE * 160 * (0.6 + 0.4 * Math.sin(t * 2)))}deg) saturate(${1 + HUE * 0.6})` : WOB > 0 ? `blur(${(WOB * 2.5 * (0.5 + 0.5 * Math.sin(t * 3))).toFixed(1)}px)` : "none";
   if (WOB > 0) { const z = 1.06 + 0.03 * Math.sin(t * 1.7); main.translate(W / 2, H / 2); main.rotate(WOB * 0.05 * Math.sin(t * 1.3)); main.scale(z, z); main.translate(-W / 2, -H / 2); }
+  // Bildwechsel alle ~1,8 s: neuer Ausschnitt (Zoom/Schwenk um den Fokus) + leichte Fahrt
+  const BD = (sh.b - sh.a) / Math.max(1, Math.round((sh.b - sh.a) / 1.8)), bk = Math.floor(lt / BD), bu = (lt - bk * BD) / BD, [fx, fy] = sh.f || [540, 900];
+  const FR = [[1, 0], [1.32, -0.025], [1.12, 0.02], [1.5, 0]][bk % 4], bz = FR[0] * (1 + 0.05 * bu);
+  main.translate(fx, fy); main.rotate(FR[1]); main.scale(bz, bz); main.translate(-fx, -fy);
   const dx = SHAKE * noise(t * 23, 31) * 26, dy = SHAKE * noise(t * 23, 37) * 26; main.drawImage(buf, dx - 30 * Math.min(1, SHAKE), dy - 30 * Math.min(1, SHAKE), W + 60 * Math.min(1, SHAKE), H + 60 * Math.min(1, SHAKE)); main.filter = "none"; main.setTransform(1, 0, 0, 1, 0, 0);
   ctx.setTransform(1, 0, 0, 1, 0, 0); ctx.clearRect(0, 0, W, H); hud(t); main.drawImage(buf, 0, 0);
-  const cut = lt < 0.1 ? 1 - lt / 0.1 : 0;
+  const blt = lt - bk * BD, cut = blt < 0.1 ? 1 - blt / 0.1 : 0;
   if (cut > 0) { main.globalAlpha = 0.35 * cut; main.fillStyle = "#fff"; main.fillRect(0, 0, W, H); main.globalAlpha = 1; }
 }
 window.renderAt = renderAt;

@@ -365,3 +365,11 @@ Vorlage: `videos/12-superkraefte/` – eigene Canvas-2D-Engine statt Three.js (`
 - **Untertitel (ab Video 35): immer genau EIN Wort**, Wort für Wort nacheinander mit Pop (Scale 0,35→1, back.out), weiß, **dicke schwarze Kontur** (`-webkit-text-stroke: 30px`, paint-order stroke) + Schatten, 116 px (lange Wörter kleiner). Vorlage: `videos/35-everest/tools/build_overlays.py`.
 - Hook bleibt: Flash-Forward + „Was passiert, wenn …?“; Abspann „Plus weg & abonnieren“ + Handles-Karte bleibt.
 - Historische Rückblicke in **Sepia** (Canvas-Filter `sepia()`), Rückkehr in die Gegenwart mit Weißblitz. Vorlage: `videos/32-geld-wertlos/tools/parts/p4_shots.js`, `p5_world.js`.
+
+## Vorgaben 2D-Cartoon ab Video 66 (Creator, Dez 2026)
+
+- **Klare Hook + Frage** am Anfang („Was passiert, wenn …?“), die im Laufe des Videos Schritt für Schritt beantwortet wird.
+- **Über 1 Minute, aber nicht künstlich strecken**: Länge kommt aus Spannungsaufbau (Eskalation, Wendepunkte), nicht aus Füllsätzen.
+- **Alles visuell erklären** (Zahlen als Bild: z. B. Sonnen, die ins Loch gesaugt werden; Pfeile für Kräfte; Zeitlupe/Einfrieren).
+- **Alle 1,5–2 s ein neues Bild oder eine sichtbare Veränderung.** Technik in `p4_shots.js` (Video 66): Beat-Kamera im Compositing – jeder Shot wird in Beats à ~1,8 s geteilt, jeder Beat bekommt einen neuen Ausschnitt (Zoom 1 / 1,32 / 1,12 / 1,5 um den Fokuspunkt `FOC[i]`, leichte Drehung, langsame Fahrt) plus kurzen Schnitt-Blitz; dazu echte Unterszenen an Wort-Markern.
+- Vorlage: `videos/66-schwarzes-loch/` (Weltraum-Welt `p5_world.js`, `tools/sfx_mix.py` für leise, seltene SFX, `tools/finish.sh` Render + Mix).
