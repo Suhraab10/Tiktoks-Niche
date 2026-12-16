@@ -153,6 +153,6 @@ CAMS = {
 for shot in shots:
     loc, look, lens, fs = CAMS[shot](); loc, look = Vector(loc), Vector(look)
     c = cam(loc, look, lens, fs, focus=(look - loc).length)
-    sp = light("SPOT", loc + Vector((0.06, 0.0, 0.1)), max(4, 45 * (look - loc).length ** 2), (1, 0.93, 0.86), 0.06, look=look, spot=math.radians(80))
+    sp = light("SPOT", loc + Vector((0.06, 0.0, 0.1)), min(250, max(4, 45 * (look - loc).length ** 2)), (1, 0.93, 0.86), 0.06, look=look, spot=math.radians(80))
     t0 = time.time(); render(os.path.join(os.path.dirname(os.path.abspath(__file__)), f"../shots/{os.environ.get('TAG', '')}{shot}.png")); print(shot, "render s", round(time.time() - t0))
     bpy.data.objects.remove(sp); bpy.data.objects.remove(c)
