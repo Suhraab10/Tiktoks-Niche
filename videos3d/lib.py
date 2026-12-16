@@ -229,7 +229,9 @@ def fahrt(c, loc2, look2, frames=48, out=None, fps=24, lens2=None):
 def render_anim(out):
     s = bpy.context.scene; os.makedirs(out, exist_ok=True)
     s.render.use_motion_blur = False
-    if os.environ.get("FAST"):  # shortcut: ohne Raytracing für Animationen (~3x schneller), Standbilder behalten es
-        s.eevee.use_raytracing = False; s.eevee.shadow_ray_count = 1; s.eevee.shadow_step_count = 4
+    if os.environ.get("FAST"):  # Test: billigere Schatten/kein Raytracing
+        e = s.eevee; e.use_raytracing = False; e.shadow_ray_count = 1; e.shadow_step_count = 4
+        if hasattr(e, "shadow_resolution_scale"): e.shadow_resolution_scale = 0.5
+        if hasattr(e, "use_fast_gi"): e.use_fast_gi = False
     s.render.filepath = os.path.join(out, "")
     bpy.ops.render.render(animation=True)
