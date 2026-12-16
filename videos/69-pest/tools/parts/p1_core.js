@@ -103,8 +103,9 @@ function setCam(x, y, z, r = 0, shake = 0, shk = 0) {
   cam.y = y + shake * noise(t * 7 + shk, 13) * 18 + 3 * noise(t * 1.1, 14);
   cam.z = z; cam.r = r + shake * noise(t * 5, 15) * 0.015;
 }
-function applyCam() { ctx.setTransform(1, 0, 0, 1, 0, 0); ctx.translate(W / 2, H / 2); ctx.rotate(cam.r); ctx.scale(cam.z, cam.z); ctx.translate(-cam.x, -cam.y); }
-const screen = () => ctx.setTransform(1, 0, 0, 1, 0, 0);
+let BASE = [1, 0, 0, 1, 0, 0]; // Beat-Kamera als Vektor-Transform (scharf statt Bild hochskalieren)
+function applyCam() { ctx.setTransform(...BASE); ctx.translate(W / 2, H / 2); ctx.rotate(cam.r); ctx.scale(cam.z, cam.z); ctx.translate(-cam.x, -cam.y); }
+const screen = () => ctx.setTransform(...BASE);
 // Sprechen: Mund-Hüllkurve, wenn Sprecher `who` (oder Segment k) gerade redet
 function talk(who, t, k) {
   for (const w of TALK) if ((k === undefined ? w.who === who : w.k === k) && t >= w.s - 0.03 && t <= w.e + 0.05) return MOUTH[Math.round(t * 30)] || 0;
