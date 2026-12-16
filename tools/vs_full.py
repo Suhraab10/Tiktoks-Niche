@@ -17,7 +17,7 @@ if sys.argv[1:] == ["tts"]:
             "speed": os.environ.get("VS_SPEED", "1.1"), "num_step": "32", "seed": "7"}
     bnd = "----vsfull"; data = "".join(f'--{bnd}\r\nContent-Disposition: form-data; name="{k}"\r\n\r\n{v}\r\n' for k, v in form.items()) + f"--{bnd}--\r\n"
     req = urllib.request.Request("http://127.0.0.1:3900/generate", data=data.encode(), headers={"Content-Type": f"multipart/form-data; boundary={bnd}"})
-    open("assets/voice/tmp/full.wav", "wb").write(urllib.request.urlopen(req, timeout=3600).read())
+    open("assets/voice/tmp/full.wav", "wb").write(urllib.request.urlopen(req, timeout=14400).read())
     subprocess.run(["ffmpeg", "-v", "error", "-y", "-i", "assets/voice/tmp/full.wav", "-b:a", "192k", FULL], check=True)
     print("tts ok", FULL); sys.exit()
 

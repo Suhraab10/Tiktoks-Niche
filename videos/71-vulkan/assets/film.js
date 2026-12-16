@@ -616,25 +616,93 @@ function brain(x, y, s, t, o = {}) { const sw = o.swell || 0; ctx.save(); ctx.tr
   ctx.restore(); }
 
 // ===== Vulkan-Welt (Weltkoordinaten: Lava-Oberfläche bei y = 0) =====
-const LAVA = { hot: "#ffcf3a", mid: "#ff7a1a", deep: "#c8321a", crust: "#3a1e1a", rock: "#4a3430", rock2: "#2e2220" };
-function volcSky(t, dark = 0) { const g = ctx.createLinearGradient(0, -3000, 0, 400); g.addColorStop(0, mixc("#4a2a5a", "#1a1028", dark)); g.addColorStop(0.6, mixc("#e8743a", "#6a2a2a", dark)); g.addColorStop(1, "#ffb05a"); ctx.fillStyle = g; ctx.fillRect(-4000, -4000, 8000, 4400);
-  for (let k = 0; k < 6; k++) { const x = -1600 + k * 640 + Math.sin(t * 0.3 + k) * 60, y = -1900 - hash(k, 7) * 500; ctx.save(); ctx.globalAlpha = 0.35; ell(x, y, 380, 150, "#5a4a52", { lw: 0 }); ctx.restore(); } }
-function lavaBack(t, wide = 2600) { const g = ctx.createLinearGradient(0, -40, 0, 900); g.addColorStop(0, LAVA.hot); g.addColorStop(0.25, LAVA.mid); g.addColorStop(1, LAVA.deep); ctx.fillStyle = g; ctx.fillRect(-wide, -20, wide * 2, 1400);
-  for (let k = 0; k < 14; k++) { const x = ((hash(k, 1) * 3600 + t * 18 * (k % 2 ? 1 : -1)) % 3600) - 1800, y = 40 + hash(k, 2) * 500, w = 140 + hash(k, 3) * 160;
-    shape([[x - w, y], [x - w * 0.5, y - 26], [x + w * 0.6, y - 18], [x + w, y + 8], [x + w * 0.4, y + 34], [x - w * 0.6, y + 28]], LAVA.crust, { lw: 6, stroke: LAVA.hot }); }
-  for (let k = 0; k < 6; k++) { const u = (t * 0.7 + hash(k, 5)) % 1, x = -900 + hash(k, 4) * 1800, y = 80 + hash(k, 6) * 400; if (u < 0.8) { ctx.save(); ctx.globalAlpha = 1 - u; ell(x, y - u * 30, 20 + u * 50, 10 + u * 25, LAVA.hot, { lw: 4, stroke: LAVA.deep }); ctx.restore(); } } }
+const LAVA = { hot: "#ffcf3a", mid: "#ff7a1a", deep: "#c8321a", crust: "#2a120e", rock: "#3a2422", rock2: "#1e1416" };
+const lin = (x0, y0, x1, y1, stops) => { const g = ctx.createLinearGradient(x0, y0, x1, y1); stops.forEach(([o, c]) => g.addColorStop(o, c)); return g; };
+const rad = (x, y, r0, r1, stops) => { const g = ctx.createRadialGradient(x, y, r0, x, y, r1); stops.forEach(([o, c]) => g.addColorStop(o, c)); return g; };
+function glowLine(pts, w, t, o = {}) { line(pts, { lw: w * 2.6, stroke: "rgba(255,110,20,0.28)", wob: 0 }); line(pts, { lw: w, stroke: o.col || "#ff6a10", wob: 0.6 });
+  ctx.save(); ctx.setLineDash([w * 2.2, w * 1.6]); ctx.lineDashOffset = -t * (o.speed || 90); line(pts, { lw: w * 0.45, stroke: "#ffe08a", wob: 0 }); ctx.restore(); }
+// Nachthimmel mit Aschewolken, von unten rot angeleuchtet
+function volcSky(t, dark = 0) { ctx.fillStyle = lin(0, -3200, 0, 300, [[0, "#0c0610"], [0.5, mixc("#3a0e18", "#1e0810", dark)], [0.85, mixc("#8a2a16", "#4a1410", dark)], [1, mixc("#e8641a", "#7a2410", dark)]]); ctx.fillRect(-4000, -4000, 8000, 4400);
+  for (let k = 0; k < 8; k++) { const x = -2000 + k * 560 + Math.sin(t * 0.25 + k) * 80, y = -1700 - hash(k, 7) * 900, w = 420 + hash(k, 8) * 300;
+    ell(x, y, w, w * 0.38, "#24161c", { lw: 0, alpha: 0.9 }); ell(x + 30, y + w * 0.22, w * 0.8, w * 0.14, "#c8461a", { lw: 0, alpha: 0.22 }); } }
+// Lavasee: heiße Grundschicht, dunkle Krustenplatten (Lücken = glühende Risse), Hitzeflecken, Spritzer
+function lavaBack(t, wide = 2600) { ctx.fillStyle = lin(0, -10, 0, 900, [[0, "#fff0b0"], [0.06, "#ffc23a"], [0.35, "#ff6a10"], [1, "#a81a08"]]); ctx.fillRect(-wide, -10, wide * 2, 1600);
+  let y = 4; for (let r = 0; r < 10; r++) { const h = 12 + r * r * 5, w0 = 80 + r * 52, sp = (r % 2 ? 16 : -12) * (0.6 + hash(r, 9));
+    let x = -wide - w0 * 2 + (((t * sp + r * 177) % w0) + w0) % w0, i = 0;
+    while (x < wide) { const j = hash(r * 131 + i, 3, 1), w = w0 * (0.55 + j * 0.9), g = 7 + h * 0.2, dy = (hash(r, i, 4) - 0.5) * h * 0.35; i++;
+      if (j > 0.2) shape([[x + g, y + g * 0.6 + dy], [x + w * (0.3 + j * 0.3), y + dy * 0.5], [x + w - g, y + g + dy], [x + w - g * 0.4, y + h * (0.4 + j * 0.3)], [x + w - g * 1.2, y + h - g * 0.4], [x + w * (0.65 - j * 0.3), y + h + dy * 0.4], [x + g * 0.5, y + h - g], [x, y + h * 0.45]],
+        j > 0.85 ? "#5a1e10" : LAVA.crust, { lw: 2 + r * 0.4, stroke: "#ff8a2a", wob: 0.8 });
+      x += w; }
+    y += h * 0.92; }
+  ctx.save(); ctx.globalCompositeOperation = "lighter";
+  for (let k = 0; k < 8; k++) { const x = -1200 + hash(k, 4) * 2400, yy = 30 + hash(k, 6) * 420, p = (t * 0.45 + hash(k, 5)) % 1, r = 80 + yy * 0.3;
+    ctx.globalAlpha = 0.55 * Math.sin(p * Math.PI); ctx.fillStyle = rad(x, yy, 0, r, [[0, "#fff2b0"], [0.4, "#ffa020"], [1, "rgba(255,90,10,0)"]]); ctx.fillRect(x - r, yy - r, r * 2, r * 2);
+    if (p > 0.55) { const q = (p - 0.55) / 0.45; ctx.globalAlpha = 1 - q * 0.6; for (let d = 0; d < 6; d++) { const an = -Math.PI / 2 + (d - 2.5) * 0.3, v = 140 + d * 25; ell(x + Math.cos(an) * v * q, yy + Math.sin(an) * v * q * 1.6 + 420 * q * q, 10, 10, "#ffd24a", { lw: 0 }); } } }
+  ctx.globalAlpha = 0.5; ctx.fillStyle = lin(0, 0, 0, -700, [[0, "rgba(255,120,30,0.9)"], [1, "rgba(255,120,30,0)"]]); ctx.fillRect(-wide, -700, wide * 2, 700); ctx.restore(); }
 // vorderes Lava-Band: verdeckt die Füße einer Figur, die ein Stück einsinkt
-function lavaFront(t, x, sink = 0, w = 260) { if (sink <= 0) return; const y = -sink; shape([[x - w, y + 8 * Math.sin(t * 3)], [x - w * 0.3, y - 10], [x + w * 0.3, y + 6], [x + w, y - 6 * Math.sin(t * 3)], [x + w, 60], [x - w, 60]], LAVA.mid, { lw: 6, stroke: LAVA.hot });
-  ctx.save(); ctx.globalAlpha = 0.5; ell(x, y, w * 0.8, 26, LAVA.hot, { lw: 0 }); ctx.restore(); }
-function craterWalls(t, glow = 1) { for (const d of [-1, 1]) { shape([[d * 4000, -2600], [d * 900, -2600], [d * 820, -1700], [d * 980, -1100], [d * 760, -500], [d * 860, 40], [d * 4000, 40]], LAVA.rock, { lw: 8 });
-    for (let k = 0; k < 5; k++) line([[d * (840 + k * 30), -2300 + k * 420], [d * (1000 + k * 40), -2200 + k * 430]], { lw: 6, stroke: LAVA.rock2 }); }
-  ctx.save(); ctx.globalAlpha = 0.25 * glow; const g = ctx.createLinearGradient(0, 0, 0, -1400); g.addColorStop(0, "#ff8a2a"); g.addColorStop(1, "rgba(255,138,42,0)"); ctx.fillStyle = g; ctx.fillRect(-3000, -1400, 6000, 1400); ctx.restore(); }
+function lavaFront(t, x, sink = 0, w = 260) { if (sink <= 0) return; const ry = sink / 2 + 26, cy = -sink / 2 + 14;
+  ell(x, cy, w * 0.78, ry, lin(0, cy - ry, 0, cy + ry, [[0, "#fff0b0"], [0.25, "#ffb02a"], [1, "#ff6a10"]]), { lw: 0, wob: 0.8 });
+  for (let k = 0; k < 4; k++) { const a = k / 4 * Math.PI + t * 0.4; ell(x + Math.cos(a) * w * 0.55, cy + Math.sin(a) * ry * 0.5 + 8, 34, 10, LAVA.crust, { lw: 2, stroke: "#ff8a2a" }); }
+  line(ellPts(x, cy - ry * 0.55, w * 0.62, 12, 0, 18).slice(9, 18), { lw: 5, stroke: "#fff6c8", alpha: 0.8 });
+  ctx.save(); ctx.globalCompositeOperation = "lighter"; ctx.globalAlpha = 0.45; ell(x, -sink, w, 40, "#ffb02a", { lw: 0 }); ctx.restore(); }
+// Kraterwände: Basalt, von unten glühend angeleuchtet, Lavaadern + Lavafall
+function craterWalls(t) { for (const d of [-1, 1]) { const P = [[d * 4000, -2600], [d * 900, -2600], [d * 820, -1900], [d * 960, -1500], [d * 800, -1050], [d * 900, -600], [d * 740, -240], [d * 860, 40], [d * 4000, 40]];
+    shape(P, lin(0, 40, 0, -2400, [[0, "#d8561a"], [0.1, "#6a2618"], [0.35, "#2e1816"], [1, "#120c10"]]), { lw: 8, stroke: "#0e0808" });
+    for (let k = 0; k < 7; k++) { const y = -2300 + k * 330; line([[d * (870 + hash(k, d + 3) * 60), y], [d * (1300 + k * 40), y + 60], [d * 2200, y + 20]], { lw: 5, stroke: "#0e0808" }); }
+    glowLine([[d * 900, -1480], [d * 1000, -1250], [d * 960, -1020], [d * 1080, -760]], 9, t, { speed: 40 }); }
+  // Lavafall an der linken Wand
+  const fx = -870; shape([[fx - 40, -1100], [fx + 30, -1100], [fx + 70, -620], [fx + 60, -250], [fx + 90, 0], [fx - 90, 0], [fx - 50, -250], [fx - 70, -620]], lin(0, -1100, 0, 0, [[0, "#ff6a10"], [0.5, "#ffb02a"], [1, "#fff0b0"]]), { lw: 4, stroke: "#ffcf3a" });
+  ctx.save(); ctx.setLineDash([60, 90]); ctx.lineDashOffset = -t * 260; line([[fx - 10, -1080], [fx + 30, -620], [fx + 20, -250], [fx + 20, 0]], { lw: 14, stroke: "#fff6c8", wob: 0 }); ctx.restore();
+  ctx.save(); ctx.globalCompositeOperation = "lighter"; ctx.globalAlpha = 0.35; ell(fx, -10, 260, 70, "#ffb02a", { lw: 0 }); ctx.restore(); }
 function craterScene(t, o = {}) { volcSky(t, o.dark || 0); craterWalls(t); lavaBack(t); }
-// Kraterrand: Fels links, Abgrund rechts mit glühendem See tief unten
-function rimScene(t) { volcSky(t); shape([[150, -260], [900, -380], [1800, -300], [3000, -340], [3000, 600], [150, 600]], LAVA.rock2, { lw: 8 });
-  ctx.save(); ctx.beginPath(); ctx.rect(150, 0, 4000, 3000); ctx.clip(); ctx.translate(0, 560); lavaBack(t, 4000); ctx.restore();
-  ctx.save(); ctx.globalAlpha = 0.3; ell(900, 560, 900, 200, "#ffb02a", { lw: 0 }); ctx.restore();
-  shape([[-4000, 0], [80, 0], [160, 40], [230, 500], [190, 1400], [-4000, 1400]], LAVA.rock, { lw: 8 }); shape([[-4000, -20], [100, -8], [140, 12], [-4000, 24]], LAVA.rock2, { lw: 0 }); }
+// Glutfunken (Bildschirmraum, über allem)
+function embers(t, n = 34, a = 1) { screen(); ctx.save(); ctx.globalCompositeOperation = "lighter";
+  for (let k = 0; k < n; k++) { const sp = 0.08 + hash(k, 2) * 0.12, u = (t * sp + hash(k, 3)) % 1, x = hash(k, 1) * W + Math.sin(t * 1.3 + k) * 40, y = H * 1.05 - u * H * 1.15, r = 3 + hash(k, 4) * 6;
+    ctx.globalAlpha = a * (1 - u) * (0.6 + 0.4 * Math.sin(t * 9 + k)); ell(x, y, r * 2.4, r * 2.4, "#ff6a10", { lw: 0, wob: 0 }); ell(x, y, r, r, "#ffe08a", { lw: 0, wob: 0 }); } ctx.restore(); }
+// Kraterrand: Fels links, gegenüber die Kraterwand, unten der Lavasee
+function rimScene(t) { volcSky(t);
+  shape([[150, -80], [700, -170], [1500, -120], [3000, -180], [3000, 700], [150, 700]], lin(0, 600, 0, -180, [[0, "#c8481a"], [0.35, "#4a1c16"], [1, "#1a1214"]]), { lw: 8, stroke: "#0e0808" });
+  ctx.save(); ctx.beginPath(); ctx.rect(150, 0, 4000, 3000); ctx.clip(); ctx.translate(0, 600); lavaBack(t, 4000); ctx.restore();
+  glowLine([[900, -140], [960, 120], [900, 380], [980, 600]], 8, t, { speed: 40 });
+  shape([[-4000, 0], [80, 0], [160, 40], [230, 500], [190, 1400], [-4000, 1400]], lin(300, 0, -400, 0, [[0, "#7a2c18"], [0.3, "#3a2422"], [1, "#24181a"]]), { lw: 8, stroke: "#0e0808" });
+  line([[-600, 2], [80, 2], [160, 42], [230, 500]], { lw: 7, stroke: "#ff8a2a", alpha: 0.7 }); }
+// Vulkan von außen (Bildschirmraum), z = Zoom auf den Krater, calm = ohne Lava
+function volcanoExt(t, o = {}) { screen(); const z = o.z || 1; ctx.fillStyle = lin(0, 0, 0, H, [[0, "#0a0610"], [0.55, "#3a1020"], [0.8, "#8a2a18"], [1, "#2a1010"]]); ctx.fillRect(0, 0, W, H);
+  for (let k = 0; k < 30; k++) ell(hash(k, 1) * W, hash(k, 2) * 600, 2.5, 2.5, "#fff", { lw: 0, alpha: 0.5 + 0.5 * Math.sin(t * 2 + k) });
+  ctx.save(); ctx.translate(540, 760); ctx.scale(z, z); ctx.translate(-540, -760); const cx = 540, cy = 760;
+  shape([[-200, 1500], [-40, 1180], [160, 1260], [300, 1500]], "#1a0e14", { lw: 0 }); shape([[760, 1500], [980, 1150], [1200, 1300], [1300, 1500]], "#1a0e14", { lw: 0 });
+  if (!o.calm) for (let k = 0; k < 7; k++) { const u = (t * 0.12 + k / 7) % 1, x = cx + Math.sin(k * 2.3) * 80 * u + (k - 3) * 30 * u, y = cy - 60 - u * 900, r = 90 + u * 330;
+    ell(x, y, r, r * 0.75, "#2a1a1e", { lw: 0, alpha: 0.95 * (1 - u * 0.5) }); ell(x, y + r * 0.45, r * 0.75, r * 0.2, "#e8501a", { lw: 0, alpha: 0.35 * (1 - u) }); }
+  else for (let k = 0; k < 4; k++) { const u = (t * 0.15 + k / 4) % 1; ell(cx + u * 120, cy - 40 - u * 500, 60 + u * 160, 40 + u * 100, "#6a6064", { lw: 0, alpha: 0.6 * (1 - u) }); }
+  shape([[-120, 1600], [150, 1300], [380, 960], [470, cy], [610, cy], [700, 960], [930, 1300], [1200, 1600]], lin(0, cy, 0, 1600, [[0, o.calm ? "#4a3a3a" : "#5a2418"], [0.25, "#2e1a1a"], [1, "#160e12"]]), { lw: 8, stroke: "#0a0608" });
+  if (!o.calm) { ell(cx, cy, 72, 18, "#ffd24a", { lw: 4, stroke: "#ff6a10" }); ctx.save(); ctx.globalCompositeOperation = "lighter"; ctx.fillStyle = rad(cx, cy, 0, 260, [[0, "rgba(255,190,60,0.9)"], [1, "rgba(255,80,10,0)"]]); ctx.fillRect(cx - 260, cy - 260, 520, 520); ctx.restore();
+    glowLine([[cx - 40, cy + 10], [cx - 90, cy + 220], [cx - 70, cy + 420], [cx - 200, cy + 640], [cx - 260, cy + 840]], 16, t);
+    glowLine([[cx + 30, cy + 10], [cx + 110, cy + 260], [cx + 240, cy + 480], [cx + 300, cy + 760]], 13, t);
+    for (let k = 0; k < 6; k++) { const u = (t * 0.7 + k / 6) % 1, d = (k % 2 ? 1 : -1) * (150 + k * 40); ell(cx + d * u, cy - 520 * u + 640 * u * u, 13, 13, "#ffcf3a", { lw: 3, stroke: "#ff6a10" }); } }
+  if (o.kid) { ctx.save(); ctx.translate(cx + 60, cy - 6); ctx.scale(0.07, 0.07); kid(t, 0, 0, 1, { turn: 0.4 }); ctx.restore(); }
+  ctx.restore(); ctx.fillStyle = lin(0, 1500, 0, H, [[0, "rgba(10,6,8,0)"], [1, "#0a0608"]]); ctx.fillRect(0, 1500, W, H - 1500); }
+// Querschnitt: Magmakammer → Schlot → Krater (Bildschirmraum)
+function magmaCut(t, hi = 0) { screen(); ctx.fillStyle = lin(0, 0, 0, 700, [[0, "#0a0610"], [1, "#5a1a1a"]]); ctx.fillRect(0, 0, W, 700);
+  const cone = [[-100, 1100], [330, 640], [470, 470], [610, 470], [750, 640], [1180, 1100]];
+  ctx.fillStyle = "#2a1a18"; ctx.fillRect(0, 1060, W, H); shape([...cone, [1180, 1120], [-100, 1120]], "#3a2422", { lw: 8, stroke: "#0a0608" });
+  for (let k = 0; k < 8; k++) { const y = 1150 + k * 105; line([[0, y + Math.sin(k) * 10], [W, y - Math.sin(k) * 14]], { lw: 5, stroke: k % 2 ? "#1a1012" : "#4a3028" }); }
+  shape([[510, 480], [570, 480], [585, 900], [560, 1300], [600, 1480], [480, 1480], [520, 1300], [495, 900]], lin(0, 480, 0, 1500, [[0, "#ffe08a"], [0.5, "#ff7a1a"], [1, "#ff4a10"]]), { lw: 5, stroke: "#ffcf3a" });
+  const ch = 1 + 0.03 * Math.sin(t * 2); ell(540, 1600, 330 * ch, 170 * ch, rad(540, 1600, 20, 360, [[0, "#fff0b0"], [0.35, "#ff9a20"], [1, "#b82008"]]), { lw: 7, stroke: "#ffcf3a" });
+  ctx.save(); ctx.globalCompositeOperation = "lighter"; ctx.globalAlpha = 0.35 + 0.25 * hi; ctx.fillStyle = rad(540, 1600, 0, 520, [[0, "rgba(255,160,40,0.9)"], [1, "rgba(255,80,10,0)"]]); ctx.fillRect(0, 1080, W, 840); ctx.restore();
+  for (let k = 0; k < 8; k++) { const u = (t * 0.35 + k / 8) % 1; ell(540 + Math.sin(k * 3 + t) * 14, 1480 - u * 1000, 9, 9, "#fff6c8", { lw: 0, alpha: 1 - u }); }
+  ell(540, 478, 76, 14, "#ffd24a", { lw: 4, stroke: "#ff6a10" }); }
+// Luftaufnahme in den Krater (Bildschirmraum)
+function aerialCrater(t, o = {}) { screen(); const cx = 540, cy = o.cy || 1050, R = 470; ctx.fillStyle = rad(cx, cy, R, 1300, [[0, "#3a2420"], [1, "#120a0c"]]); ctx.fillRect(0, 0, W, H);
+  for (let k = 0; k < 26; k++) { const a = k / 26 * Math.PI * 2; ell(cx + Math.cos(a) * (R + 60), cy + Math.sin(a) * (R + 60), 50 + hash(k, 3) * 40, 34, "#2a1a1a", { lw: 5, stroke: "#0a0608" }); }
+  ell(cx, cy, R, R, rad(cx, cy, R * 0.7, R, [[0, "#6a2418"], [1, "#24161a"]]), { lw: 8, stroke: "#0a0608" });
+  ctx.save(); ctx.beginPath(); ctx.arc(cx, cy, R * 0.78, 0, Math.PI * 2); ctx.clip(); ctx.fillStyle = rad(cx, cy, 0, R * 0.8, [[0, "#ffe08a"], [0.5, "#ff8a1a"], [1, "#d8400e"]]); ctx.fillRect(cx - R, cy - R, R * 2, R * 2);
+  ctx.translate(cx, cy); ctx.rotate(t * 0.03); for (let i = -5; i <= 5; i++) for (let j = -5; j <= 5; j++) { const h = hash(i + 9, j + 9, 2); if (h < 0.12) continue; const x = i * 90 + (j % 2) * 45 + (h - 0.5) * 30, y = j * 80;
+    shape([[x - 44, y - 34], [x + 12, y - 42], [x + 46, y - 8], [x + 38, y + 36], [x - 14, y + 40], [x - 46, y + 8]], h > 0.85 ? "#5a1e10" : LAVA.crust, { lw: 3, stroke: "#ff8a2a", wob: 0.8 }); } ctx.restore();
+  ctx.save(); ctx.globalCompositeOperation = "lighter"; ctx.globalAlpha = 0.4; ctx.fillStyle = rad(cx, cy, 0, R, [[0, "rgba(255,170,50,0.8)"], [1, "rgba(255,80,10,0)"]]); ctx.fillRect(cx - R, cy - R, R * 2, R * 2); ctx.restore(); }
+// Kind von oben (für Luftaufnahme)
+function topKidV(x, y, s, t, o = {}) { ctx.save(); ctx.translate(x, y); ctx.scale(s, s); if (o.aura) ell(0, 20, 120, 160, "rgba(127,232,255,0.35)", { lw: 6, stroke: "#bff6ff" });
+  rrect(-55, -30, 110, 150, 30, "#3f86d8", { lw: 6 }); for (const d of [-1, 1]) { line([[d * 50, -10], [d * 110, o.arms ? -70 : 30]], { lw: 22, stroke: "#3f86d8" }); line([[d * 30, 110], [d * 50, 190]], { lw: 24, stroke: "#3a4a6a" }); }
+  ell(0, -60, 50, 50, CAST.ich.skin, { lw: 6 }); ell(0, -72, 46, 36, CAST.ich.hair, { lw: 5 }); ctx.restore(); }
 function aura(x, t, a = 1, y = -280) { if (a <= 0) return; ctx.save(); ctx.globalAlpha = a * (0.35 + 0.1 * Math.sin(t * 6)); ell(x, y, 250, 380, "#7fe8ff", { lw: 10, stroke: "#bff6ff" }); ctx.restore(); }
 function steam(x, y, t, a = 1) { ctx.save(); for (let k = 0; k < 5; k++) { const u = (t * 0.9 + k / 5) % 1; ctx.globalAlpha = a * 0.5 * (1 - u); ell(x + Math.sin(k * 3 + t) * 60, y - u * 260, 40 + u * 70, 30 + u * 50, "#d8d0cc", { lw: 0 }); } ctx.restore(); }
 // Giftgas (Bildschirmraum)
@@ -670,30 +738,29 @@ const scared = { brow: 0.8, browUp: 1, open: 1.5, mo: 0.8, smile: -0.6 };
 function onLava(t, x, sink, o = {}) { aura(x, t, o.aura || 0, -280 + sink); kid(t, x, sink, 1, o); lavaFront(t, x, sink); }
 
 // --- s0 Hook: Sturz in den Krater ---
-S(0, T.s1, (t) => { const u = ramp(t, 0.2, T.s1 - 0.4); view(0, lerp(-1500, -600, u), 0.62); craterScene(t); const y = lerp(-2300, 0, u * u);
+S(0, T.s1, (t) => { if (t < 1.6) { volcanoExt(t, { z: lerp(1, 3.2, eio(ramp(t, 0, 1.6))) }); embers(t); comic("🌋 1.150 °C", 540, 640, 96, -0.04, pop(t, 0.3), "#ffcf3a"); return; } const u = ramp(t, 1.6, T.s1 - 0.4); view(0, lerp(-1500, -600, u), 0.62); craterScene(t); const y = lerp(-2300, 0, u * u);
   kid(t, 0, y, 1, { ...scared, pose: armsUp(t), turn: 0 }); if (u >= 1) { lavaFront(t, 0, 20); SHAKE = flash(t, T.s1 - 0.4, 0.4, 0.6); }
-  screen(); comic("🌋 1.150 °C", 540, 640, 96, -0.04, pop(t, 0.4), "#ffcf3a"); });
+  embers(t); comic("🌋 1.150 °C", 540, 640, 96, -0.04, pop(t, 0.4), "#ffcf3a"); });
 // --- s1: am Kraterrand, unten brodelt Lava ---
-S(T.s1, T.s2, (t) => { head(t, [[T.s1, -200, -520, 1.0], [T.see - 0.3, -200, -520, 1.0], [T.s2, 350, -200, 0.75]]); rimScene(t); kid(t, -100, 0, 1, { look: [0.6, 0.5], smile: 0.1, turn: 0.5 });
-  steam(700, 600, t, 0.7); screen(); if (t > T.see) comic("LAVASEE 🔥", 540, 1500, 90, -0.03, pop(t, T.see), "#ffcf3a"); });
+S(T.s1, T.s2, (t) => { if (t < T.see - 0.4) { volcanoExt(t, { z: lerp(2.6, 5.5, eio(ramp(t, T.s1, T.see - 0.4))), kid: 1 }); embers(t); comic("AM KRATERRAND 😬", 540, 1500, 80, -0.03, pop(t, T.s1 + 0.2), "#ffcf3a"); return; } head(t, [[T.s1, -200, -520, 1.0], [T.see - 0.3, -200, -520, 1.0], [T.s2, 350, -200, 0.75]]); rimScene(t); kid(t, -100, 0, 1, { look: [0.6, 0.5], smile: 0.1, turn: 0.5 });
+  steam(700, 600, t, 0.7); embers(t); if (t > T.see) comic("LAVASEE 🔥", 540, 1500, 90, -0.03, pop(t, T.see), "#ffcf3a"); });
 // --- s2: über 1000 Grad, vorbeugen, abrutschen ---
 S(T.s2, T.s3, (t) => { const fall = ramp(t, T.slip, T.s3 - 0.1); view(-60, -520 + fall * 500, 1.05); rimScene(t);
   const lean = ramp(t, T.beug, T.beug + 0.8) * 0.35; kid(t, -100 + fall * 400, fall * fall * 1400, 1, t < T.slip ? { look: [0.6, 0.6], turn: 0.5, sweat: 1, pose: (c) => { c.lean += lean; } } : { ...scared, pose: armsUp(t), turn: 0 });
   thermo(860, 1000, "1.150 °C", ramp(t, T.s2, T.s2 + 1.2), 1 - ramp(t, T.beug - 0.2, T.beug + 0.2));
-  screen(); if (t > T.slip) { comic("AUSGERUTSCHT! 😱", 540, 680, 90, -0.05, pop(t, T.slip), "#ff5a5a"); SHAKE = flash(t, T.slip, 0.4, 0.4); } });
+  embers(t); if (t > T.slip) { comic("AUSGERUTSCHT! 😱", 540, 680, 90, -0.05, pop(t, T.slip), "#ff5a5a"); SHAKE = flash(t, T.slip, 0.4, 0.4); } });
 // --- s3: Film-Klischee vs. Realität ---
 S(T.s3, T.s4, (t) => { cinema(t, () => { ctx.save(); ctx.filter = "sepia(0.7)"; ctx.translate(540, 1180); ctx.scale(0.55, 0.55); const k = ramp(t, T.s3 + 0.3, T.stimmt);
     ctx.fillStyle = "#e8843a"; ctx.fillRect(-900, -1200, 1800, 1200); kid(t, 0, k * 520, 1, { ...scared, pose: armsUp(t), turn: 0 }); ctx.fillStyle = "#e8642a"; ctx.fillRect(-900, 0, 1800, 600); ctx.restore(); });
   comic("🎬 IM FILM", 540, 560, 70, -0.03, pop(t, T.s3 + 0.2), "#ffcf3a"); if (t > T.stimmt) { comic("❌", 540, 920, 380, 0, pop(t, T.stimmt), "#ff3a3a"); comic("STIMMT NICHT!", 540, 1560, 96, 0.03, pop(t, T.stimmt + 0.15), "#ffffff"); } });
 // --- s4: Lava = geschmolzener Stein, 3x schwerer als Wasser ---
-S(T.s4, T.s5, (t) => { if (t < T.dreimal - 0.2) { screen(); ctx.fillStyle = "#2a1414"; ctx.fillRect(0, 0, W, H); const m = ramp(t, T.stein - 0.2, T.stein + 0.8);
-    emoji("🪨", 540, 900, 300, 1 - m); emoji("🔥", 540, 900, 300, m); comic("GESCHMOLZENER STEIN", 540, 1400, 74, -0.03, pop(t, T.stein), "#ff8a2a"); }
-  else { screen(); ctx.fillStyle = "#2a1a20"; ctx.fillRect(0, 0, W, H); balance(t, -0.32 * back(clamp((t - T.dreimal) / 0.6)) * -1); comic("3× SCHWERER", 540, 620, 110, -0.04, pop(t, T.dreimal + 0.3), "#ffcf3a"); } });
+S(T.s4, T.s5, (t) => { if (t < T.dreimal - 0.2) { magmaCut(t, ramp(t, T.stein - 0.2, T.stein + 0.6)); comic("🪨 + 🔥 = LAVA", 540, 480, 80, -0.03, pop(t, T.s4 + 0.2), "#ffcf3a"); if (t > T.stein) comic("GESCHMOLZENER STEIN", 540, 1600, 70, 0.03, pop(t, T.stein), "#ffffff"); }
+  else { screen(); ctx.fillStyle = lin(0, 0, 0, H, [[0, "#1a0a12"], [1, "#6a1a10"]]); ctx.fillRect(0, 0, W, H); embers(t, 20); balance(t, -0.32 * back(clamp((t - T.dreimal) / 0.6)) * -1); comic("3× SCHWERER", 540, 620, 110, -0.04, pop(t, T.dreimal + 0.3), "#ffcf3a"); } });
 // --- s5: du landest obendrauf ---
 S(T.s5, T.s6, (t) => { head(t, [[T.s5, 0, -700, 0.8], [T.oben, 0, -450, 1.0], [T.s6, 0, -400, 1.15]]); craterScene(t); const land = T.oben - 0.4;
-  if (t < land) { kid(t, 0, lerp(-1600, 0, eio(ramp(t, T.s5, land))), 1, { ...scared, pose: armsUp(t), turn: 0 }); screen(); comic("VIEL LEICHTER 🪶", 540, 1500, 80, -0.03, pop(t, T.leichter), "#7fe8ff"); }
+  if (t < land) { const u = eio(ramp(t, T.s5, land)); aerialCrater(t); topKidV(540, 1050, lerp(3.2, 0.5, u), t, { arms: 1 }); embers(t); comic("VIEL LEICHTER 🪶", 540, 360, 80, -0.03, pop(t, T.leichter), "#7fe8ff"); }
   else { const b = 40 * Math.exp(-(t - land) * 3) * Math.abs(Math.sin((t - land) * 9)); onLava(t, 0, 25 - b, { open: 1.3, brow: 0.5, browUp: 1, turn: 0, pose: (c) => { c.armL = { a: -1.3, b: -0.2, h: "open" }; c.armR = { a: 1.3, b: 0.2, h: "open" }; } });
-    screen(); comic("PLUMPS!", 540, 680, 110, -0.05, pop(t, land), "#ffcf3a"); if (t > T.matratze) comic("🛏️ ZÄHE MATRATZE", 540, 1520, 80, 0.03, pop(t, T.matratze), "#ff8a2a"); } });
+    embers(t); comic("PLUMPS!", 540, 680, 110, -0.05, pop(t, land), "#ffcf3a"); if (t > T.matratze) comic("🛏️ ZÄHE MATRATZE", 540, 1520, 80, 0.03, pop(t, T.matratze), "#ff8a2a"); } });
 // --- s6: Abo-Pause ---
 S(T.s6, T.s7, (t) => { view(0, -420, 1.0); craterScene(t); onLava(t, 0, 25, { turn: 0, smile: 0.3 }); GRAY = 1 - ramp(t, T.weiter - 0.2, T.weiter + 0.1); aboCard(t, T.s6); WHITE = flash(t, T.s6, 0.3, 0.9) + flash(t, T.weiter, 0.3, 0.8); });
 // --- s7: Problem Hitze – keine Chance ---
@@ -703,50 +770,49 @@ S(T.s7, T.s8, (t) => { head(t, [[T.s7, 0, -480, 1.05], [T.s8, 0, -560, 1.35]]); 
 // --- s8: stell dir vor: feuerimmun ---
 S(T.s8, T.s9, (t) => { head(t, [[T.s8, 0, -480, 1.2], [T.s9, 0, -480, 1.0]]); craterScene(t); const a = ramp(t, T.feuer, T.feuer + 0.5);
   onLava(t, 0, 25, a > 0.5 ? { smile: 1, teeth: 1, turn: 0, pose: thumbs, aura: a } : { sweat: 1, smile: -0.5, turn: 0, aura: a }); WHITE = flash(t, T.feuer, 0.4, 0.7);
-  screen(); if (t > T.feuer) { comic("FEUERIMMUN 🛡️", 540, 660, 100, -0.04, pop(t, T.feuer), "#7fe8ff"); sparkles(540, 1000, 300, t, a); } });
+  embers(t); if (t > T.feuer) { comic("FEUERIMMUN 🛡️", 540, 660, 100, -0.04, pop(t, T.feuer), "#7fe8ff"); sparkles(540, 1000, 300, t, a); } });
 // --- s9: aufstehen, zäh wie Honig, Wasserbett ---
-S(T.s9, T.s10, (t) => { const w = ramp(t, T.stehst + 0.3, T.s10); head(t, [[T.s9, 0, -480, 1.0], [T.s10, w * 500 - 200, -480, 1.1]]); craterScene(t); const x = -200 + w * 500, ph = (t - T.s9) * 3.4;
+S(T.s9, T.s10, (t) => { const w = ramp(t, T.stehst + 0.3, T.s10); head(t, [[T.s9, -400, -260, 1.45], [T.s10, w * 500 - 100, -300, 1.25]]); craterScene(t); const x = -200 + w * 500, ph = (t - T.s9) * 3.4;
   onLava(t, x, 30 + 25 * Math.sin(ph), { aura: 1, smile: 0.8, turn: 0.35, pose: (c) => { if (w > 0) { c.armL = { a: -0.5 + 0.3 * Math.sin(ph), b: -0.3, h: "fist" }; c.armR = { a: 0.5 + 0.3 * Math.sin(ph), b: 0.3, h: "fist" }; c.lean = 0.08; } } });
-  screen(); if (t > T.honig) emoji("🍯", 860, 700, 150, pop(t, T.honig)); if (t > T.honig) comic("ZÄH WIE HONIG", 460, 700, 70, -0.03, pop(t, T.honig), "#ffcf3a"); if (t > T.wbett) comic("🌊 WASSERBETT", 540, 1540, 86, 0.03, pop(t, T.wbett), "#7fe8ff"); });
+  embers(t); if (t > T.honig) emoji("🍯", 860, 700, 150, pop(t, T.honig)); if (t > T.honig) comic("ZÄH WIE HONIG", 460, 700, 70, -0.03, pop(t, T.honig), "#ffcf3a"); if (t > T.wbett) comic("🌊 WASSERBETT", 540, 1540, 86, 0.03, pop(t, T.wbett), "#7fe8ff"); });
 // --- s10: abtauchen? wird hochgedrückt ---
 S(T.s10, T.s11, (t) => { head(t, [[T.s10, 0, -500, 1.0], [T.s11, 0, -360, 1.3]]); craterScene(t); const ph = clamp((t - T.abtauch) / 1.6) ; const cyc = (t - T.abtauch) % 1.4;
   const dive = t < T.abtauch ? 30 : 30 + 90 * Math.sin(Math.PI * clamp(cyc / 0.9));
   onLava(t, 0, dive, { aura: 1, turn: 0, brow: 0.6, mo: 0.4, smile: -0.2, pose: (c) => { c.armL = { a: -2.6, b: -0.1, h: "fist" }; c.armR = { a: 2.6, b: 0.1, h: "fist" }; } });
-  screen(); if (t < T.drueckt) comic("ABTAUCHEN! 🤿", 540, 660, 90, -0.04, pop(t, T.abtauch), "#7fe8ff"); else { comic("⬆️ DRÜCKT HOCH", 540, 660, 90, -0.04, pop(t, T.drueckt), "#ffcf3a"); } });
+  embers(t); if (t < T.drueckt) comic("ABTAUCHEN! 🤿", 540, 660, 90, -0.04, pop(t, T.abtauch), "#7fe8ff"); else { comic("⬆️ DRÜCKT HOCH", 540, 660, 90, -0.04, pop(t, T.drueckt), "#ffcf3a"); } });
 // --- s11: nur ein paar Zentimeter ---
 S(T.s11, T.s12, (t) => { view(0, -200, 1.6); craterScene(t); const p = 40 + 30 * Math.abs(Math.sin(t * 5)); onLava(t, 0, p, { aura: 1, turn: 0, brow: 1, mo: 0.6, smile: -0.4, sweat: 1, pose: (c) => { c.armL = { a: -0.3, b: -1.4, h: "fist" }; c.armR = { a: 0.3, b: 1.4, h: "fist" }; } });
   rect(300, -260, 40, 300, "#ffe14a", { lw: 5 }); for (let k = 0; k < 6; k++) line([[300, -230 + k * 50], [330, -230 + k * 50]], { lw: 4 });
-  screen(); comic("💪 VOLLE KRAFT", 540, 660, 80, -0.04, pop(t, T.s11 + 0.2), "#ffffff"); if (t > T.zenti) comic("📏 NUR PAAR ZENTIMETER", 540, 1540, 70, 0.03, pop(t, T.zenti), "#ffcf3a"); });
+  embers(t); comic("💪 VOLLE KRAFT", 540, 660, 80, -0.04, pop(t, T.s11 + 0.2), "#ffffff"); if (t > T.zenti) comic("📏 NUR PAAR ZENTIMETER", 540, 1540, 70, 0.03, pop(t, T.zenti), "#ffcf3a"); });
 // --- s12: schwindelig, giftige Gase ---
 S(T.s12, T.s13, (t) => { head(t, [[T.s12, 0, -480, 1.0], [T.s13, 0, -560, 1.25]]); craterScene(t, { dark: 0.3 }); const g = ramp(t, T.gift - 0.5, T.gift + 1);
   for (let k = 0; k < 5; k++) { const u = (t * 0.4 + k / 5) % 1; ctx.save(); ctx.globalAlpha = g * 0.5 * (1 - u); ell(-600 + k * 300, 100 - u * 900, 120 + u * 150, 70 + u * 80, "#c8d84a", { lw: 0 }); ctx.restore(); }
   onLava(t, 0, 30, { aura: 1, dizzy: ramp(t, T.schwind, T.schwind + 0.6), green: g, turn: 0, smile: -0.5 }); gas(t, g * 0.6);
-  screen(); if (t > T.schwind) comic("SCHWINDELIG 😵‍💫", 540, 660, 80, -0.04, pop(t, T.schwind), "#ffffff"); if (t > T.schwefel) comic("☠️ SCHWEFEL + CO₂", 540, 1540, 80, 0.03, pop(t, T.schwefel), "#c8d84a"); });
+  embers(t); if (t > T.schwind) comic("SCHWINDELIG 😵‍💫", 540, 660, 80, -0.04, pop(t, T.schwind), "#ffffff"); if (t > T.schwefel) comic("☠️ SCHWEFEL + CO₂", 540, 1540, 80, 0.03, pop(t, T.schwefel), "#c8d84a"); });
 // --- s13: feuerimmun ≠ giftimmun, Luft! ---
 S(T.s13, T.s14, (t) => { view(0, -560, 1.35); craterScene(t, { dark: 0.3 }); onLava(t, 0, 30, { aura: 1, dizzy: 1, green: 1, turn: 0, smile: -0.7, open: 1.3 }); gas(t, 0.7);
-  screen(); comic("FEUERIMMUN ≠ GIFTIMMUN", 540, 660, 62, -0.03, pop(t, T.giftimm - 0.3), "#ffcf3a"); if (t > T.luft) { comic("LUFT! 🫁", 540, 1540, 110, 0.04, pop(t, T.luft), "#ff5a5a"); SHAKE = 0.08; } });
+  embers(t); comic("FEUERIMMUN ≠ GIFTIMMUN", 540, 660, 62, -0.03, pop(t, T.giftimm - 0.3), "#ffcf3a"); if (t > T.luft) { comic("LUFT! 🫁", 540, 1540, 110, 0.04, pop(t, T.luft), "#ff5a5a"); SHAKE = 0.08; } });
 // --- s14: hüpfen wie Trampolin, Kraterwand hochklettern ---
 S(T.s14, T.s15, (t) => { const h = ramp(t, T.huepf, T.kletter); const cl = ramp(t, T.kletter, T.s15 - 0.1);
   head(t, [[T.s14, 300, -700, 0.75], [T.kletter, 600, -600, 0.75], [T.s15, 700, -1300, 0.75]]); craterScene(t, { dark: 0.2 });
   const x = lerp(0, 700, h), hop = Math.abs(Math.sin(h * Math.PI * 4)) * 320 * (h > 0 && h < 1 ? 1 : 0);
-  if (cl <= 0) onLava(t, x, hop > 0 ? -hop : 30, { aura: 1, turn: 0.4, smile: 0.4, pose: hop > 0 ? armsUp(t) : undefined });
+  if (cl <= 0 && t > T.wand) { aerialCrater(t); ctx.save(); ctx.setLineDash([18, 16]); line([[540, 1050], [700, 980], [820, 1020], [905, 1000]], { lw: 6, stroke: "#ffffff", alpha: 0.7 }); ctx.restore(); const q = Math.abs(Math.sin(h * Math.PI * 4)); topKidV(lerp(540, 900, h), lerp(1050, 1000, h), 0.55 + 0.35 * q, t, { aura: 1, arms: q > 0.5 }); }
+  else if (cl <= 0) onLava(t, x, hop > 0 ? -hop : 30, { aura: 1, turn: 0.4, smile: 0.4, pose: hop > 0 ? armsUp(t) : undefined });
   else { aura(780, t, 1, -280 - cl * 1600); kid(t, 780, -cl * 1600, 1, { turn: -0.8, smile: 0, brow: 0.6, pose: (c) => { const s = Math.sin(t * 8); c.armL = { a: -2.6 + s * 0.3, b: -0.4, h: "fist" }; c.armR = { a: 2.6 - s * 0.3, b: 0.4, h: "fist" }; } }); }
-  screen(); if (t < T.huepf) comic("DA! DIE WAND 👉", 540, 660, 80, -0.04, pop(t, T.wand), "#ffffff"); else if (t < T.kletter) comic("🦘 HOPP! HOPP!", 540, 660, 90, -0.04, pop(t, T.huepf), "#ffcf3a"); else comic("KLETTERN! 🧗", 540, 1540, 90, 0.03, pop(t, T.kletter), "#7fe8ff"); gas(t, 0.3); });
+  embers(t); if (t < T.huepf) comic("DA! DIE WAND 👉", 540, 660, 80, -0.04, pop(t, T.wand), "#ffffff"); else if (t < T.kletter) comic("🦘 HOPP! HOPP!", 540, 660, 90, -0.04, pop(t, T.huepf), "#ffcf3a"); else comic("KLETTERN! 🧗", 540, 1540, 90, 0.03, pop(t, T.kletter), "#7fe8ff"); gas(t, 0.3); });
 // --- s15: oben, frische Luft, Schuhe geschmolzen ---
 S(T.s15, T.s16, (t) => { if (t < T.schuhe - 0.15) { head(t, [[T.s15, -200, -520, 1.0], [T.schuhe, -150, -520, 1.1]]); rimScene(t); kid(t, -120, 0, 1, { smile: 1, teeth: 1, turn: 0.1, mo: 0.6 + 0.3 * Math.sin(t * 4), pose: (c) => { c.armL = { a: -1.3, b: -0.2, h: "open" }; c.armR = { a: 1.3, b: 0.2, h: "open" }; } });
-    screen(); comic("FRISCHE LUFT 😮‍💨", 540, 660, 86, -0.04, pop(t, T.frisch), "#4aff9a"); }
-  else { view(-120, -150, 2.2); rimScene(t); kid(t, -120, 0, 1, { turn: 0.1 }); melted(-120, t); screen(); comic("SCHUHE? 🫠", 540, 660, 110, -0.04, pop(t, T.schuhe), "#ff8a2a"); comic("GESCHMOLZEN", 540, 1540, 90, 0.03, pop(t, T.schuhe + 0.5), "#ffffff"); } });
+    embers(t); comic("FRISCHE LUFT 😮‍💨", 540, 660, 86, -0.04, pop(t, T.frisch), "#4aff9a"); }
+  else { view(-120, -150, 2.2); rimScene(t); kid(t, -120, 0, 1, { turn: 0.1 }); melted(-120, t); embers(t); comic("SCHUHE? 🫠", 540, 660, 110, -0.04, pop(t, T.schuhe), "#ff8a2a"); comic("GESCHMOLZEN", 540, 1540, 90, 0.03, pop(t, T.schuhe + 0.5), "#ffffff"); } });
 // --- s16: die meisten Vulkane: kein Lavasee ---
-S(T.s16, T.s17, (t) => { view(0, -700, 0.5); volcSky(t); for (let k = 0; k < 5; k++) { const x = -1600 + k * 800, h = 700 + hash(k, 9) * 600; shape([[x - 600, 0], [x - 120, -h], [x + 120, -h], [x + 600, 0]], k % 2 ? LAVA.rock : "#6a5048", { lw: 8 }); steam(x, -h, t + k, 0.8); }
-  ctx.fillStyle = "#5a4038"; ctx.fillRect(-4000, 0, 8000, 1200);
-  screen(); comic("DIE MEISTEN VULKANE…", 540, 660, 76, -0.03, pop(t, T.meisten), "#ffffff"); if (t > T.meisten + 1.2) comic("KEIN LAVASEE ❌", 540, 1540, 96, 0.03, pop(t, T.meisten + 1.2), "#ffcf3a"); });
+S(T.s16, T.s17, (t) => { volcanoExt(t, { calm: 1, z: lerp(1.0, 1.5, ramp(t, T.s16, T.s17)) }); comic("DIE MEISTEN VULKANE…", 540, 360, 76, -0.03, pop(t, T.meisten), "#ffffff"); if (t > T.meisten + 1.2) comic("KEIN LAVASEE ❌", 540, 1560, 96, 0.03, pop(t, T.meisten + 1.2), "#ffcf3a"); });
 // --- s17: nur wenige: Afrika, Antarktis ---
 S(T.s17, T.s18, (t) => { screen(); const g = ctx.createLinearGradient(0, 0, 0, H); g.addColorStop(0, "#1a1028"); g.addColorStop(1, "#3a1a1a"); ctx.fillStyle = g; ctx.fillRect(0, 0, W, H);
   emoji("🌍", 540, 760, 300, pop(t, T.s17)); comic("NUR SEHR WENIGE", 540, 520, 80, -0.03, pop(t, T.wenige), "#ffcf3a");
   ctx.save(); ctx.translate(540, 1150); ctx.scale(1.5, 1.5); ctx.translate(-540, -1150); lakeCard(540, 1080, "NYIRAGONGO", "Kongo, Afrika", pop(t, T.afrika)); lakeCard(540, 1330, "EREBUS", "Antarktis ❄️", pop(t, T.antarktis)); ctx.restore(); });
 // --- s18: nicht versinken – aber nicht überleben ---
 S(T.s18, T.s19, (t) => { view(0, -420, 0.9); craterScene(t); kid(t, 0, 25, 1, { turn: 0, smile: -0.2, pose: (c) => { c.armL = { a: -0.9, b: -1.6, h: "open" }; c.armR = { a: 0.9, b: 1.6, h: "open" }; } }); lavaFront(t, 0, 25);
-  screen(); if (t > T.versinken - 0.3) comic("VERSINKEN ❌", 540, 660, 90, -0.04, pop(t, T.versinken - 0.3), "#7fe8ff"); if (t > T.ueberleben - 0.3) comic("ÜBERLEBEN ❌", 540, 1540, 90, 0.03, pop(t, T.ueberleben - 0.3), "#ff5a5a"); });
+  embers(t); if (t > T.versinken - 0.3) comic("VERSINKEN ❌", 540, 660, 90, -0.04, pop(t, T.versinken - 0.3), "#7fe8ff"); if (t > T.ueberleben - 0.3) comic("ÜBERLEBEN ❌", 540, 1540, 90, 0.03, pop(t, T.ueberleben - 0.3), "#ff5a5a"); });
 // --- s19: Outro ---
 S(T.s19, T.ende + 1, (t) => { view(-60, -500, 1.0); rimScene(t); kid(t, -120, 0, 1, { smile: 1, teeth: 1, turn: 0, look: [0, 0.1], pose: (c) => { c.armR = { a: 2.6 + 0.3 * Math.sin(t * 10), b: 0.3, h: "open" }; } }); });
 const FOC = [[540, 900], [540, 900], [540, 900], [540, 1000], [540, 1000], [540, 900], [540, 900], [540, 900], [540, 900], [540, 900], [540, 900], [540, 900], [540, 900], [540, 900], [540, 900], [540, 900], [540, 1000], [540, 1000], [540, 900], [450, 900]];
@@ -760,8 +826,8 @@ function renderAt(t) {
   const lt = t - sh.a;
   // Bildwechsel alle ~1,8 s: neuer Ausschnitt (Zoom/Schwenk um den Fokus) + leichte Fahrt – als Vektor-Transform
   const BD = (sh.b - sh.a) / Math.max(1, Math.round((sh.b - sh.a) / 1.8)), bk = Math.floor(lt / BD), bu = (lt - bk * BD) / BD, [fx, fy] = sh.f || [540, 900];
-  const FR = [[1, 0], [1.22, -0.02], [1.08, 0.015], [1.32, 0]][bk % 4], bz = FR[0] * (1 + 0.05 * bu), ca = bz * Math.cos(FR[1]), sa = bz * Math.sin(FR[1]);
-  BASE = [ca, sa, -sa, ca, fx - ca * fx + sa * fy, fy - sa * fx - ca * fy];
+  const FR = [[1, 0, 0, 0], [1.24, -0.035, 70, 0], [1.1, 0.03, 0, -60], [1.34, 0, -70, 20], [1.16, -0.025, 0, 50]][(bk + SHOTS.indexOf(sh)) % 5], bz = FR[0] * (1 + 0.06 * bu), pnx = (bu - 0.5) * FR[2], pny = (bu - 0.5) * FR[3], ca = bz * Math.cos(FR[1]), sa = bz * Math.sin(FR[1]);
+  BASE = [ca, sa, -sa, ca, fx - ca * fx + sa * fy + pnx, fy - sa * fx - ca * fy + pny];
   ctx.save(); screen(); sh.fn(t, lt, sh.b - sh.a); ctx.restore(); BASE = [1, 0, 0, 1, 0, 0];
   screen();
   const g = ctx.createRadialGradient(W / 2, H / 2, 500, W / 2, H / 2, 1250); g.addColorStop(0, "rgba(10,10,14,0)"); g.addColorStop(1, "rgba(10,10,14,0.35)"); ctx.fillStyle = g; ctx.fillRect(0, 0, W, H);
@@ -771,7 +837,9 @@ function renderAt(t) {
   if (BLACK > 0) { ctx.fillStyle = `rgba(0,0,0,${BLACK})`; ctx.fillRect(0, 0, W, H); }
   main.setTransform(1, 0, 0, 1, 0, 0); main.fillStyle = "#000"; main.fillRect(0, 0, W, H); main.filter = GRAY > 0 ? `grayscale(${GRAY.toFixed(2)})` : HUE > 0 ? `hue-rotate(${Math.round(HUE * 160 * (0.6 + 0.4 * Math.sin(t * 2)))}deg) saturate(${1 + HUE * 0.6})` : WOB > 0 ? `blur(${(WOB * 2.5 * (0.5 + 0.5 * Math.sin(t * 3))).toFixed(1)}px)` : "none";
   if (WOB > 0) { const z = 1.06 + 0.03 * Math.sin(t * 1.7); main.translate(W / 2, H / 2); main.rotate(WOB * 0.05 * Math.sin(t * 1.3)); main.scale(z, z); main.translate(-W / 2, -H / 2); }
-  const dx = SHAKE * noise(t * 23, 31) * 26, dy = SHAKE * noise(t * 23, 37) * 26; main.drawImage(buf, dx - 30 * Math.min(1, SHAKE), dy - 30 * Math.min(1, SHAKE), W + 60 * Math.min(1, SHAKE), H + 60 * Math.min(1, SHAKE)); main.filter = "none"; main.setTransform(1, 0, 0, 1, 0, 0);
+    { const si = SHOTS.indexOf(sh), tu = clamp(lt / 0.34), te = 1 - Math.pow(1 - tu, 3), ty = si % 4; if (si > 0 && tu < 1) { const tz = ty === 1 ? 1.4 - 0.4 * te : ty === 2 ? 1.45 - 0.45 * te : 1.2 - 0.2 * te, tr = ty === 2 ? (1 - te) * 0.22 * (si % 8 < 4 ? 1 : -1) : 0; main.translate(W / 2, H / 2); main.rotate(tr); main.scale(tz, tz); main.translate(-W / 2, -H / 2); } }
+  const dx = SHAKE * noise(t * 23, 31) * 26, dy = SHAKE * noise(t * 23, 37) * 26; main.drawImage(buf, dx - 30 * Math.min(1, SHAKE), dy - 30 * Math.min(1, SHAKE), W + 60 * Math.min(1, SHAKE), H + 60 * Math.min(1, SHAKE)); // Übergang am Shot-Anfang: Wischer / Zoom-Stoß / Dreh / Kran – im Wechsel
+  { const si = SHOTS.indexOf(sh), tu = clamp(lt / 0.34), te = 1 - Math.pow(1 - tu, 3), ty = si % 4; if (si > 0 && tu < 1) { main.save(); main.globalAlpha = 0.3; for (const k of [-2, -1, 1, 2]) { if (ty === 0) main.drawImage(buf, k * 70 * (1 - te), 0); else if (ty === 3) main.drawImage(buf, 0, k * 90 * (1 - te)); else { const z = 1 + k * 0.05 * (1 - te); main.drawImage(buf, W / 2 - W * z / 2, H / 2 - H * z / 2, W * z, H * z); } } main.restore(); } } main.filter = "none"; main.setTransform(1, 0, 0, 1, 0, 0);
   ctx.setTransform(1, 0, 0, 1, 0, 0); ctx.clearRect(0, 0, W, H); hud(t); main.drawImage(buf, 0, 0);
   const blt = lt - bk * BD, cut = blt < 0.1 ? 1 - blt / 0.1 : 0;
   if (cut > 0) { main.globalAlpha = 0.35 * cut; main.fillStyle = "#fff"; main.fillRect(0, 0, W, H); main.globalAlpha = 1; }

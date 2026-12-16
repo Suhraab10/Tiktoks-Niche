@@ -685,7 +685,7 @@ S(T.s3, T.s4, (t) => { const u = ramp(t, T.s3 + 0.2, T.s4 - 0.2); if (u < 0.5) {
   else xray(t, { scan: (u - 0.5) * 2 }); screen(); comic("🩻 RÖNTGENBLICK", 540, 1500, 90, -0.04, pop(t, T.s3 + 0.4), "#7fe8ff"); });
 // --- s4: Speiseröhre – Muskelwelle ---
 S(T.s4, T.s5, (t) => { const u = eio(ramp(t, T.s4 + 0.3, T.s5)); const p = lerp(U.mund, U.magen * 0.92, u); const [x, y] = gumAt(p); xray(t, { hi: "roehre", wave: y - 40 }); gumOnPath(t, p, 1.2);
-  comic("SPEISERÖHRE", 820, 640, 60, 0.05, pop(t, T.s4 + 0.3), "#ffe14a"); if (t > T.s4 + 1.8) comic("〰️ MUSKELWELLE", 540, 1520, 70, -0.03, pop(t, T.s4 + 1.8), "#7fe8ff"); });
+  comic("SPEISERÖHRE", 540, 640, 60, 0.04, pop(t, T.s4 + 0.3), "#ffe14a"); if (t > T.s4 + 1.8) comic("〰️ MUSKELWELLE", 540, 1520, 70, -0.03, pop(t, T.s4 + 1.8), "#7fe8ff"); });
 // --- s5: Magen + Säure ---
 S(T.s5, T.s6, (t) => { xray(t, { hi: "magen", acid: t > T.s5 + 1 }); const d = clamp((t - T.s5) / 0.5); const [x, y] = gumAt(lerp(U.magen * 0.92, U.magen, d)); gum(x, y + (d >= 1 ? Math.sin(t * 4) * 10 : 0), 0.7, t, { glow: 1, scared: t > T.s5 + 1 });
   if (d >= 1 && t < T.s5 + 0.9) comic("PLATSCH!", 640, 760, 90, 0.08, pop(t, T.s5 + 0.5), "#7fe8ff"); if (t > T.s5 + 1) comic("🧪 MAGENSÄURE", 540, 1520, 80, -0.03, pop(t, T.s5 + 1), "#9aff7a");
@@ -704,7 +704,7 @@ S(T.s8, T.s9, (t) => { screen(); ctx.fillStyle = XR.bg; ctx.fillRect(0, 0, W, H)
 S(T.s9, T.s10, (t) => { if (t < T.nein) { screen(); ctx.fillStyle = "#1a2a3a"; ctx.fillRect(0, 0, W, H); const k = Math.floor((t - T.s9) * 6); ctx.save(); ctx.translate(540, 900); rrect(-240, -220, 480, 440, 30, "#ffffff", { lw: 8 }); rect(-240, -220, 480, 110, "#e3262b", { lw: 8 }); text(String(2026 + k), 0, 60, 120, { font: "Nunito", weight: "900", fill: "#1a0f10" }); ctx.restore(); comic("FÜR IMMER?", 540, 1460, 90, -0.03, pop(t, T.s9 + 0.2), "#ffffff"); }
   else { xray(t, { hi: "magen" }); gum(640, 990, 1.2, t, { glow: 1 }); comic("NEIN!", 540, 640, 160, -0.05, pop(t, T.nein), "#4aff9a"); SHAKE = flash(t, T.nein, 0.4, 0.5); } });
 // --- s10: Magen knetet + schiebt weiter ---
-S(T.s10, T.s11, (t) => { xray(t, { hi: "magen", knead: 1 }); const u = eio(ramp(t, T.s10 + 1.2, T.s11)); gumOnPath(t, lerp(U.magen, U.ausgang, u), 1.2); if (t > T.knetet) comic("KNET! KNET!", 820, 700, 70, 0.08, pop(t, T.knetet), "#ffe14a"); if (t > T.schiebt) comic("➡️ WEITER!", 540, 1520, 84, -0.03, pop(t, T.schiebt), "#7fe8ff"); });
+S(T.s10, T.s11, (t) => { xray(t, { hi: "magen", knead: 1 }); const u = eio(ramp(t, T.s10 + 1.2, T.s11)); gumOnPath(t, lerp(U.magen, U.ausgang, u), 1.2); if (t > T.knetet) comic("KNET! KNET!", 540, 680, 80, 0.05, pop(t, T.knetet), "#ffe14a"); if (t > T.schiebt) comic("➡️ WEITER!", 540, 1520, 84, -0.03, pop(t, T.schiebt), "#7fe8ff"); });
 // --- s11: Dünndarm – mehrere Meter, Wollknäuel ---
 S(T.s11, T.s12, (t) => { xray(t, { hi: "duenn" }); gumOnPath(t, lerp(U.ausgang, U.duenn, ramp(t, T.s11, T.s11 + 1)), 1.1);
   if (t > T.meter) { comic("📏 MEHRERE METER", 540, 640, 80, -0.03, pop(t, T.meter), "#ffe14a"); } if (t > T.woll) emoji("🧶", 860, 1500, 130, pop(t, T.woll)); });
@@ -726,7 +726,7 @@ S(T.s15, T.s16, (t) => { screen(); ctx.fillStyle = "#fff5e8"; ctx.fillRect(0, 0,
 S(T.s16, T.s17, (t) => { xray(t, { hi: "duenn" }); const n = t > T.viele ? 9 : 1; for (let k = 0; k < n; k++) { const [x, y] = gumAt(U.duenn + 0.04 + k * 0.015); gum(x, y, 0.5, t, { glow: 1, scared: t > T.stau }); }
   if (t > T.viele) comic("GANZ VIELE?", 540, 640, 84, -0.03, pop(t, T.viele), "#ff7ab8"); if (t > T.stau) { comic("🚧 STAU!", 540, 1560, 110, 0.04, pop(t, T.stau), "#ff5a5a"); SHAKE = 0.15; } });
 // --- s17: Ärzte – sehr selten ---
-S(T.s17, T.s18, (t) => { view(0, -520, 1.05); ctx.fillStyle = "#e4f2f0"; ctx.fillRect(-3000, -3000, 6000, 3200); ground("#c8d6d4", 0); rect(-700, -1350, 520, 360, "#ffffff", { lw: 6 }); text("➕", -440, -1170, 160, {});
+S(T.s17, T.s18, (t) => { view(0, -520, 1.05); ctx.fillStyle = "#e4f2f0"; ctx.fillRect(-3000, -3000, 6000, 3200); ground("#c8d6d4", 0); rect(-460, -1120, 260, 220, "#ffffff", { lw: 6 }); text("➕", -330, -1010, 120, {});
   const c = pose({ x: 120, y: 0, s: 1.05, turn: -0.3, blinkSeed: 11, look: [-0.4, 0], smile: 0.4 }); idle(c, t, 11); c.armL = { a: -0.6, b: -1.2, h: "point" }; drawChar(c, CAST.arzt);
   screen(); if (t > T.selten) comic("SEHR SELTEN", 540, 680, 96, -0.03, pop(t, T.selten), "#4ac87a"); });
 // --- s18: kein Problem – aber nicht angewöhnen ---
@@ -745,8 +745,8 @@ function renderAt(t) {
   const lt = t - sh.a;
   // Bildwechsel alle ~1,8 s: neuer Ausschnitt (Zoom/Schwenk um den Fokus) + leichte Fahrt – als Vektor-Transform
   const BD = (sh.b - sh.a) / Math.max(1, Math.round((sh.b - sh.a) / 1.8)), bk = Math.floor(lt / BD), bu = (lt - bk * BD) / BD, [fx, fy] = sh.f || [540, 900];
-  const FR = [[1, 0], [1.22, -0.02], [1.08, 0.015], [1.32, 0]][bk % 4], bz = FR[0] * (1 + 0.05 * bu), ca = bz * Math.cos(FR[1]), sa = bz * Math.sin(FR[1]);
-  BASE = [ca, sa, -sa, ca, fx - ca * fx + sa * fy, fy - sa * fx - ca * fy];
+  const FR = [[1, 0, 0, 0], [1.24, -0.035, 70, 0], [1.1, 0.03, 0, -60], [1.34, 0, -70, 20], [1.16, -0.025, 0, 50]][(bk + SHOTS.indexOf(sh)) % 5], bz = FR[0] * (1 + 0.06 * bu), pnx = (bu - 0.5) * FR[2], pny = (bu - 0.5) * FR[3], ca = bz * Math.cos(FR[1]), sa = bz * Math.sin(FR[1]);
+  BASE = [ca, sa, -sa, ca, fx - ca * fx + sa * fy + pnx, fy - sa * fx - ca * fy + pny];
   ctx.save(); screen(); sh.fn(t, lt, sh.b - sh.a); ctx.restore(); BASE = [1, 0, 0, 1, 0, 0];
   screen();
   const g = ctx.createRadialGradient(W / 2, H / 2, 500, W / 2, H / 2, 1250); g.addColorStop(0, "rgba(10,10,14,0)"); g.addColorStop(1, "rgba(10,10,14,0.35)"); ctx.fillStyle = g; ctx.fillRect(0, 0, W, H);
@@ -756,7 +756,9 @@ function renderAt(t) {
   if (BLACK > 0) { ctx.fillStyle = `rgba(0,0,0,${BLACK})`; ctx.fillRect(0, 0, W, H); }
   main.setTransform(1, 0, 0, 1, 0, 0); main.fillStyle = "#000"; main.fillRect(0, 0, W, H); main.filter = GRAY > 0 ? `grayscale(${GRAY.toFixed(2)})` : HUE > 0 ? `hue-rotate(${Math.round(HUE * 160 * (0.6 + 0.4 * Math.sin(t * 2)))}deg) saturate(${1 + HUE * 0.6})` : WOB > 0 ? `blur(${(WOB * 2.5 * (0.5 + 0.5 * Math.sin(t * 3))).toFixed(1)}px)` : "none";
   if (WOB > 0) { const z = 1.06 + 0.03 * Math.sin(t * 1.7); main.translate(W / 2, H / 2); main.rotate(WOB * 0.05 * Math.sin(t * 1.3)); main.scale(z, z); main.translate(-W / 2, -H / 2); }
-  const dx = SHAKE * noise(t * 23, 31) * 26, dy = SHAKE * noise(t * 23, 37) * 26; main.drawImage(buf, dx - 30 * Math.min(1, SHAKE), dy - 30 * Math.min(1, SHAKE), W + 60 * Math.min(1, SHAKE), H + 60 * Math.min(1, SHAKE)); main.filter = "none"; main.setTransform(1, 0, 0, 1, 0, 0);
+    { const si = SHOTS.indexOf(sh), tu = clamp(lt / 0.34), te = 1 - Math.pow(1 - tu, 3), ty = si % 4; if (si > 0 && tu < 1) { const tz = ty === 1 ? 1.4 - 0.4 * te : ty === 2 ? 1.45 - 0.45 * te : 1.2 - 0.2 * te, tr = ty === 2 ? (1 - te) * 0.22 * (si % 8 < 4 ? 1 : -1) : 0; main.translate(W / 2, H / 2); main.rotate(tr); main.scale(tz, tz); main.translate(-W / 2, -H / 2); } }
+  const dx = SHAKE * noise(t * 23, 31) * 26, dy = SHAKE * noise(t * 23, 37) * 26; main.drawImage(buf, dx - 30 * Math.min(1, SHAKE), dy - 30 * Math.min(1, SHAKE), W + 60 * Math.min(1, SHAKE), H + 60 * Math.min(1, SHAKE)); // Übergang am Shot-Anfang: Wischer / Zoom-Stoß / Dreh / Kran – im Wechsel
+  { const si = SHOTS.indexOf(sh), tu = clamp(lt / 0.34), te = 1 - Math.pow(1 - tu, 3), ty = si % 4; if (si > 0 && tu < 1) { main.save(); main.globalAlpha = 0.3; for (const k of [-2, -1, 1, 2]) { if (ty === 0) main.drawImage(buf, k * 70 * (1 - te), 0); else if (ty === 3) main.drawImage(buf, 0, k * 90 * (1 - te)); else { const z = 1 + k * 0.05 * (1 - te); main.drawImage(buf, W / 2 - W * z / 2, H / 2 - H * z / 2, W * z, H * z); } } main.restore(); } } main.filter = "none"; main.setTransform(1, 0, 0, 1, 0, 0);
   ctx.setTransform(1, 0, 0, 1, 0, 0); ctx.clearRect(0, 0, W, H); hud(t); main.drawImage(buf, 0, 0);
   const blt = lt - bk * BD, cut = blt < 0.1 ? 1 - blt / 0.1 : 0;
   if (cut > 0) { main.globalAlpha = 0.35 * cut; main.fillStyle = "#fff"; main.fillRect(0, 0, W, H); main.globalAlpha = 1; }
