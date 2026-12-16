@@ -2,7 +2,7 @@
 import re, subprocess, json
 E = json.load(open("tools/_timing.json"))["T"]["ende"]
 A = re.findall(r'<audio id="sfx-(\w+)" class="clip" src="([^"]+)" data-start="([\d.]+)" data-duration="([\d.]+)" data-track-index="\d+" data-volume="([\d.]+)"', open("index.html").read())
-BEDS = ("rt", "uw")
+BEDS = ("rt", "wa")
 keep, last = [], -9
 for i, f, s, d, v in sorted(A, key=lambda x: float(x[2])):
     s, d, v = float(s), float(d), float(v)

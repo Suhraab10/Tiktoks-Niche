@@ -125,15 +125,25 @@ function skinCut(t, up = 0, o = {}) { screen(); ctx.fillStyle = "#2a3a5a"; ctx.f
   text("HAUT", 120, 1000, 40, { font: "Nunito", weight: "900", fill: "#a8684a" });
   ell(560, 1280, 60, 150, "#e8a888", { lw: 6, rot: -0.4 + 0.4 * up }); const an = lerp(-0.45, 0, up) - Math.PI / 2, bx = 560, by = 1280;
   line([[bx, by + 100], [bx + Math.cos(an) * 500, by + Math.sin(an) * 500]], { lw: 12, stroke: "#5a3a22" });
-  const mc = up > 0.1 ? "#e3262b" : "#c8505a"; shape([[620, 1180], [820, 1040 + 30 * up], [850, 1080 + 30 * up], [650, 1230]], mc, { lw: 6 });
-  if (o.label) { comic("MINI-MUSKEL 💪", 830, 1300, 52, 0.06, o.label, "#ff7ab8"); } if (up > 0.2) comic("ZIEH!", 850, 960, 60, 0.1, up, "#ffe14a"); }
+  const mc = up > 0.1 ? "#e3262b" : "#c8505a"; shape([[588, 1225], [790, 1000 + 30 * up], [830, 1035 + 30 * up], [608, 1268]], mc, { lw: 6 });
+  if (o.label) { comic("MINI-MUSKEL 💪", 760, 1400, 52, 0.06, o.label, "#ff7ab8"); } if (up > 0.2) comic("ZIEH!", 850, 960, 60, 0.1, up, "#ffe14a"); }
 // Fell-Vorfahre (zotteliges Wesen); fluff 0..1 = Fell aufgestellt, fur = wie viel Fell noch da ist
-function ancestor(t, x, y, s, fluff = 0, fur = 1) { ctx.save(); ctx.translate(x, y); ctx.scale(s, s);
-  if (fur > 0) { ctx.save(); ctx.globalAlpha = fur; for (let k = 0; k < 90; k++) { const a = k / 90 * Math.PI * 2, r0 = 200, L = 60 + 80 * fluff + hash(k, 3) * 30, w = Math.sin(t * 3 + k) * 0.05;
-      line([[Math.cos(a) * r0 * 0.9, -330 + Math.sin(a) * r0 * 1.4], [Math.cos(a + w) * (r0 + L), -330 + Math.sin(a + w) * (r0 * 1.4 + L)]], { lw: 12, stroke: "#6a4022" }); }
-    ell(0, -330, 210 + 40 * fluff, 290 + 50 * fluff, "#7a4a2a", { lw: 8 }); ctx.restore(); }
-  ell(0, -560, 110, 100, "#c8946a", { lw: 7 }); for (const d of [-1, 1]) { ell(d * 40, -580, 20, 24, "#fff", { lw: 4 }); ell(d * 40, -575, 9, 12, "#1a0f10", { lw: 0 }); } ell(0, -520, 40, 20, "#a8744a", { lw: 5 }); line([[-30, -490], [0, -480], [30, -490]], { lw: 5 });
-  if (fur < 1) { ctx.save(); ctx.globalAlpha = 1 - fur; rect(-130, -460, 260, 300, "#3f86d8", { lw: 7 }); ctx.restore(); }
-  for (const d of [-1, 1]) { line([[d * 80, -120], [d * 90, 0]], { lw: 30, stroke: fur > 0.5 ? "#6a4022" : "#3a4a6a" }); } ctx.restore(); }
-function hud(t) { if (t < T.s7 || t >= T.s13 + 0.5 || (t >= T.s6 && t < T.s7)) return; hudBox("⏳ ZEITREISE", "VOR MILLIONEN JAHREN", "#ffd24a"); }
+function ancestor(t, x, y, s, fluff = 0) { ctx.save(); ctx.translate(x, y); ctx.scale(s, s); const fur = "#5a3418", f2 = "#7a4a2a", sk = "#c8946a";
+  const blob = (cx, cy, rx, ry, n, amp, seed) => { const P = []; for (let i = 0; i < n; i++) { const a = i / n * Math.PI * 2, r = 1 + amp * (i % 2 ? 1 : -0.4) * (0.6 + 0.4 * hash(i, seed)) + 0.02 * Math.sin(t * 4 + i); P.push([cx + Math.cos(a) * rx * r, cy + Math.sin(a) * ry * r]); } return P; };
+  for (const d of [-1, 1]) { line([[d * 70, -200], [d * 85, -30]], { lw: 74, stroke: fur }); ell(d * 100, -15, 62, 26, sk, { lw: 6 }); }
+  const g = 1 + 0.25 * fluff; shape(blob(0, -340, 160 * g, 200 * g, 72, 0.05 + 0.2 * fluff, 4), f2, { lw: 7 }); ell(0, -310, 85, 115, "#a87a52", { lw: 0 });
+  for (let k = 0; k < 36; k++) { const px = (hash(k, 8) - 0.5) * 260 * g, py = -340 + (hash(k, 9) - 0.5) * 340 * g, an = Math.atan2(py + 340, px) * fluff + Math.PI / 2 * (1 - fluff); line([[px, py], [px + Math.cos(an) * 26, py + Math.sin(an) * 26]], { lw: 5, stroke: fur }); }
+  for (const d of [-1, 1]) { line([[d * 130 * g, -450], [d * (200 + 40 * fluff), -300], [d * 175, -120]], { lw: 62, stroke: fur }); ell(d * 175, -105, 42, 34, sk, { lw: 5 }); }
+  shape(blob(0, -600, 125 * (1 + 0.15 * fluff), 120 * (1 + 0.15 * fluff), 40, 0.06 + 0.15 * fluff, 6), f2, { lw: 7 }); ell(0, -585, 82, 88, sk, { lw: 6 }); line([[-70, -630], [70, -630]], { lw: 16, stroke: "#4a2a12" });
+  for (const d of [-1, 1]) { ell(d * 32, -605, 16, 18, "#fff", { lw: 4 }); ell(d * 32, -602, 8, 10, "#1a0f10", { lw: 0 }); } ell(0, -560, 34, 18, "#a8744a", { lw: 5 }); line([[-30, -528], [0, -522], [30, -528]], { lw: 5 }); ctx.restore(); }
+function hud(t) { if (t < T.s7 || t >= T.s12) return; hudBox("⏳ ZEITREISE", "URZEIT 🦍", "#ffd24a"); }
 const thumbs = (c) => { c.armR = { a: 1.2, b: 1.7, h: "thumb" }; };
+// ===== Ego-Perspektive (Bildschirmkoordinaten): eigener Arm von unten ins Bild =====
+function egoArm(x0, y0, hx, hy, o = {}) { const sl = o.sleeve || "#3f86d8", sk = o.skin || "#f2c4a4", ang = Math.atan2(hy - y0, hx - x0), bare = o.bare || 0;
+  const mx = lerp(x0, hx, 1 - bare), my = lerp(y0, hy, 1 - bare), wx = hx - Math.cos(ang) * 90, wy = hy - Math.sin(ang) * 90;
+  if (bare > 0) { line([[x0, y0], [wx, wy]], { lw: 150, stroke: "#1a0f10" }); line([[x0, y0], [wx, wy]], { lw: 136, stroke: sk });
+    const n = 26, up = o.hair || 0; for (let k = 0; k < n; k++) { const u = (k + 0.5) / n, px = lerp(mx, wx, u) + (hash(k, 7) - 0.5) * 90 * Math.sin(ang), py = lerp(my, wy, u) - (hash(k, 7) - 0.5) * 90 * Math.cos(ang);
+      if (up > 0) ell(px, py, 13 * up, 11 * up, "#f8d8c0", { lw: 3, stroke: "#d89a7a" }); const ha = ang + Math.PI - lerp(0.15, 1.3, up), L = 26 + 8 * up; line([[px, py], [px + Math.cos(ha) * L, py + Math.sin(ha) * L]], { lw: 3, stroke: "#7a4a2a" }); } }
+  if (bare < 1) { line([[x0, y0], [mx, my]], { lw: 172, stroke: "#1a0f10" }); line([[x0, y0], [mx, my]], { lw: 158, stroke: sl }); }
+  ell(hx, hy, 95, 80, sk, { lw: 7, rot: ang }); for (let f = -1; f <= 1; f++) ell(hx + Math.cos(ang) * 80 + Math.sin(ang) * f * 40, hy + Math.sin(ang) * 80 - Math.cos(ang) * f * 40, 32, 22, sk, { lw: 5, rot: ang }); }
+const bob = (t, a = 1) => { ctx.translate(Math.sin(t * 2.1) * 8 * a, Math.sin(t * 3.3) * 6 * a); };

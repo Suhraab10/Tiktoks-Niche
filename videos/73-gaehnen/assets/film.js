@@ -682,6 +682,15 @@ function ultrasound(t, yawn = 0) { screen(); ctx.fillStyle = "#000"; ctx.fillRec
 function hud(t) { if (t < T.s1 || t >= T.s19 || (t >= T.s6 && t < T.s7)) return; const n = [T.s1 + 0.6, T.tag, T.trotzdem, T.mund, T.muede, T.sehen, T.familie, T.hunde, T.bauch].filter((x) => t > x).length;
   hudBox("🥱 GÄHNER IM VIDEO", n + "×", "#ffe14a"); }
 const thumbs = (c) => { c.armR = { a: 1.2, b: 1.7, h: "thumb" }; };
+// ===== Ego-Perspektive (Bildschirmkoordinaten): eigener Arm von unten ins Bild =====
+function egoArm(x0, y0, hx, hy, o = {}) { const sl = o.sleeve || "#3f86d8", sk = o.skin || "#f2c4a4", ang = Math.atan2(hy - y0, hx - x0), bare = o.bare || 0;
+  const mx = lerp(x0, hx, 1 - bare), my = lerp(y0, hy, 1 - bare), wx = hx - Math.cos(ang) * 90, wy = hy - Math.sin(ang) * 90;
+  if (bare > 0) { line([[x0, y0], [wx, wy]], { lw: 150, stroke: "#1a0f10" }); line([[x0, y0], [wx, wy]], { lw: 136, stroke: sk });
+    const n = 26, up = o.hair || 0; for (let k = 0; k < n; k++) { const u = (k + 0.5) / n, px = lerp(mx, wx, u) + (hash(k, 7) - 0.5) * 90 * Math.sin(ang), py = lerp(my, wy, u) - (hash(k, 7) - 0.5) * 90 * Math.cos(ang);
+      if (up > 0) ell(px, py, 13 * up, 11 * up, "#f8d8c0", { lw: 3, stroke: "#d89a7a" }); const ha = ang + Math.PI - lerp(0.15, 1.3, up), L = 26 + 8 * up; line([[px, py], [px + Math.cos(ha) * L, py + Math.sin(ha) * L]], { lw: 3, stroke: "#7a4a2a" }); } }
+  if (bare < 1) { line([[x0, y0], [mx, my]], { lw: 172, stroke: "#1a0f10" }); line([[x0, y0], [mx, my]], { lw: 158, stroke: sl }); }
+  ell(hx, hy, 95, 80, sk, { lw: 7, rot: ang }); for (let f = -1; f <= 1; f++) ell(hx + Math.cos(ang) * 80 + Math.sin(ang) * f * 40, hy + Math.sin(ang) * 80 - Math.cos(ang) * f * 40, 32, 22, sk, { lw: 5, rot: ang }); }
+const bob = (t, a = 1) => { ctx.translate(Math.sin(t * 2.1) * 8 * a, Math.sin(t * 3.3) * 6 * a); };
 // ===== Shots Video 73: Warum gähnen wir – und warum steckt es an? =====
 const SHOTS = [];
 const S = (a, b, fn) => SHOTS.push({ a, b, fn });
@@ -693,8 +702,10 @@ const ROW = [CAST.ich, CAST.tim, CAST.lisa, CAST.max, CAST.emma];
 function chain(t, t0, gap = 0.55, o = {}) { ROW.forEach((c, k) => person(t, -800 + k * 400, c, { seed: k + 2, turn: 0.1 * (2 - k), yawn: yawnU(t, t0 + k * gap, 1.5), look: [k < 2 ? 0.4 : -0.4, 0.1], s: 0.95 })); }
 
 // --- s0 Hook: Kind gähnt direkt in die Kamera ---
-S(0, T.s1, (t) => { head(t, [[0, -150, -560, 1.6], [T.s1, -150, -520, 1.9]]); bgPark(); kid(t, -150, 0, 1, { turn: 0, look: [0, 0.1], pose: yawnPose(yawnU(t, T.gaehnen0 - 0.3, 1.8)) });
-  screen(); comic("ACHTUNG ⚠️", 540, 640, 96, -0.04, pop(t, 0.2), "#ff5a5a"); if (t > T.wetten) comic("WETTEN? 😏", 540, 1500, 100, 0.04, pop(t, T.wetten), "#ffe14a"); });
+S(0, T.s1, (t) => { head(t, [[0, 0, -560, 1.25], [T.s1, 0, -540, 1.55]]); classroom(t); kid(t, 0, 0, 1, { turn: lerp(0.7, 0, ramp(t, 0.1, 0.6)), look: [0, 0.1], pose: yawnPose(yawnU(t, T.gaehnen0 - 0.3, 1.8)) });
+  screen(); ctx.save(); bob(t, 0.6); rect(-40, 1480, W + 80, 500, "#c89a6a", { lw: 9 }); rect(380, 1560, 300, 260, "#fff", { lw: 6, rot: -0.05 }); for (let k = 0; k < 5; k++) line([[410, 1610 + k * 40], [650, 1600 + k * 40]], { lw: 4, stroke: "#8aa0c8" });
+  egoArm(120, 2100, 300, 1640, { sleeve: "#ff8a3a" }); egoArm(980, 2100, 760, 1640, { sleeve: "#ff8a3a" }); line([[730, 1600], [640, 1700]], { lw: 16, stroke: "#ffcc2a" }); ctx.restore();
+  comic("ACHTUNG ⚠️", 540, 640, 96, -0.04, pop(t, 0.2), "#ff5a5a"); if (t > T.wetten) comic("WETTEN? 😏", 540, 1360, 100, 0.04, pop(t, T.wetten), "#ffe14a"); });
 // --- s1: jeder gähnt, 5–10× am Tag ---
 S(T.s1, T.s2, (t) => { head(t, [[T.s1, 0, -620, 0.62], [T.s2, 0, -560, 0.72]]); classroom(t); chain(t, T.s1 + 0.4, 0.35);
   screen(); comic("JEDER GÄHNT", 540, 640, 90, -0.04, pop(t, T.s1 + 0.2), "#ffffff"); if (t > T.tag) comic("5–10× AM TAG", 540, 1540, 96, 0.03, pop(t, T.tag), "#ffe14a"); });
@@ -738,7 +749,9 @@ S(T.s11, T.s12, (t) => { screen(); ctx.fillStyle = "#2a1a3a"; ctx.fillRect(0, 0,
 // --- s12: sehen, hören, sogar lesen ---
 S(T.s12, T.s13, (t) => { screen(); ctx.fillStyle = "#1e2a44"; ctx.fillRect(0, 0, W, H); const I = [["👀", "SEHEN", T.sehen], ["👂", "HÖREN", T.hoeren], ["📱", "LESEN", T.lesen]];
   I.forEach(([e, l, t0], k) => { const a = pop(t, t0), y = 660 + k * 360; emoji(e, 330, y, 170, a); comic(l, 700, y, 90, -0.03, a, "#ffe14a"); });
-  if (t > T.lesen) { rrect(560, 1480, 420, 120, 20, "#ffffff", { lw: 6 }); text("gähnen… gähnen…", 770, 1540, 42, { font: "Nunito", weight: "900", fill: "#1a0f10" }); comic("SO WIE JETZT 😏", 540, 1720, 70, 0.03, pop(t, T.lesen + 0.4), "#ff7ab8"); } });
+  if (t > T.lesen + 0.4) { ctx.fillStyle = "#2a2a3a"; ctx.fillRect(0, 0, W, H); ctx.save(); bob(t); const z = 1 + 0.15 * ramp(t, T.lesen + 0.4, T.s13); ctx.translate(540, 1000); ctx.scale(z, z); ctx.translate(-540, -1000);
+    rrect(300, 520, 480, 900, 50, "#111", { lw: 9 }); rect(330, 590, 420, 760, "#f4f4f8", { lw: 0 }); for (let k = 0; k < 6; k++) text(k % 2 ? "🥱 gähnen…" : "gähnen… gähnen…", 540, 680 + k * 110, 44, { font: "Nunito", weight: "900", fill: "#1a0f10" });
+    egoArm(60, 2000, 330, 1250, { sleeve: "#ff8a3a" }); egoArm(1020, 2000, 750, 1250, { sleeve: "#ff8a3a" }); ctx.restore(); comic("SO WIE JETZT 😏", 540, 1600, 84, 0.03, pop(t, T.lesen + 0.5), "#ff7ab8"); } });
 // --- s13: Mitgefühl – wir spiegeln andere ---
 S(T.s13, T.s14, (t) => { head(t, [[T.s13, 0, -560, 0.95], [T.s14, 0, -520, 1.1]]); bgPark(); const y1 = yawnU(t, T.mitgefuehl - 0.4, 1.6), y2 = yawnU(t, T.spiegeln - 0.2, 1.6);
   person(t, -300, CAST.tim, { seed: 4, turn: 0.35, look: [0.5, 0], yawn: y1 }); person(t, 300, CAST.ich, { seed: 3, turn: -0.35, look: [-0.5, 0], yawn: y2 }); emoji("💞", 0, -760, 120, pop(t, T.mitgefuehl));

@@ -24,7 +24,8 @@ function oldButton(cx, cy, press, t, lab = "ALTER KNOPF") { rrect(cx - 200, cy -
   for (let k = 0; k < 6; k++) emoji("🕸️", cx - 230 + k * 92, cy + 80 + 30 * hash(k, 9), 40, 0.6); }
 
 // --- s0 Hook: Makro Arm, Haare stellen sich auf ---
-S(0, T.s1, (t) => { skinMacro(t, ramp(t, 0.3, 1.4)); screen(); comic("GÄNSEHAUT?! 🐔", 540, 640, 110, -0.05, pop(t, 0.4), "#ffe14a"); if (t > T.millionen) comic("⏳ MILLIONEN JAHRE ALT", 540, 1560, 72, 0.04, pop(t, T.millionen), "#ffffff"); SHAKE = flash(t, 1.2, 0.4, 0.6); });
+S(0, T.s1, (t) => { if (t < 1.5) { screen(); ctx.fillStyle = "#8ab8e8"; ctx.fillRect(0, 0, W, H); rect(0, 1300, W, 620, "#f4f8ff", { lw: 0 }); ctx.save(); bob(t); const z = 1 + 0.4 * ramp(t, 0.2, 1.5); ctx.translate(540, 1300); ctx.scale(z, z); ctx.translate(-540, -1300);
+    egoArm(80, 2150, 760, 1000, { bare: 1, hair: ramp(t, 0.5, 1.3) }); ctx.restore(); snow(t, 0.6, 30); } else skinMacro(t, 1); screen(); comic("GÄNSEHAUT?! 🐔", 540, 640, 92, -0.05, pop(t, 0.4), "#ffe14a"); if (t > T.millionen) comic("⏳ MILLIONEN JAHRE ALT", 540, 1560, 60, 0.04, pop(t, T.millionen), "#ffffff"); SHAKE = flash(t, 1.2, 0.4, 0.6); });
 // --- s1: kalt / Lieblingslied ---
 S(T.s1, T.s2, (t) => { const m = t > T.lied - 0.2; if (!m) { head(t, [[T.s1, -100, -520, 1.0], [T.lied, -100, -460, 1.2]]); winter(t); kid(t, -100, 0, 1, { brow: 0.6, browUp: 1, mo: 0.4, teeth: 1, pose: shiver(t, 1) }); snow(t); screen(); comic("🥶 KALT", 540, 640, 100, -0.05, pop(t, T.s1 + 0.2), "#bfe8ff"); }
   else { head(t, [[T.lied, -100, -520, 1.15], [T.s2, -100, -560, 0.95]]); room(t); kid(t, -100, 0, 1, { smile: 0.9, open: 0.08, extra: phones, pose: (c) => { c.tilt = 0.1 * Math.sin(t * 6); } }); notes(t, 150, -600, 1); screen(); comic("🎧 LIEBLINGSLIED", 540, 640, 84, 0.04, pop(t, T.lied), "#ff9ad8"); }
@@ -47,7 +48,7 @@ S(T.s6, T.s7, (t) => { view(-100, -480, 1.0); winter(t); kid(t, -100, 0, 1, { sm
 S(T.s7, T.s8, (t) => { head(t, [[T.s7, 0, -700, 0.7], [T.s8, 0, -520, 1.0]]); jungle(t); ancestor(t, 0, 0, 1, 0); if (t > T.affen) emoji("🐒", 420, -900, 160, pop(t, T.affen)); screen(); comic("DICHTES FELL 🦍", 540, 640, 90, -0.04, pop(t, T.fell), "#ffe14a"); WHITE = flash(t, T.s7, 0.5, 1); });
 // --- s8: kalt → Muskeln ziehen → Fell flauschig ---
 S(T.s8, T.s9, (t) => { const f = ramp(t, T.zogen, T.flauschig); head(t, [[T.s8, 0, -560, 0.95], [T.s9, 0, -620, 0.8]]); winter(t, "#7aa0d0"); ancestor(t, 0, 0, 1, f); snow(t, 0.8);
-  screen(); comic("❄️ KALT", 540, 640, 96, -0.04, pop(t, T.s8 + 0.1), "#bfe8ff"); if (t > T.zogen) { ctx.save(); ctx.translate(820, 1500); ctx.scale(0.3, 0.3); ctx.translate(-540, -1300); skinCut(t, f); ctx.restore(); rrect(650, 1330, 340, 340, 20, "#0000", { lw: 8, stroke: "#fff" }); }
+  screen(); comic("❄️ KALT", 540, 640, 96, -0.04, pop(t, T.s8 + 0.1), "#bfe8ff"); if (t > T.zogen) comic("💪 MUSKELN ZIEHEN", 540, 1420, 70, -0.03, pop(t, T.zogen), "#ffe14a");
   if (t > T.flauschig) comic("FLAUSCHIG ☁️", 300, 1560, 80, 0.05, pop(t, T.flauschig), "#ffffff"); });
 // --- s9: warme Luft = Daunenjacke ---
 S(T.s9, T.s10, (t) => { if (t < T.daunen - 0.1) { head(t, [[T.s9, 0, -500, 1.6], [T.daunen, 0, -520, 2.0]]); winter(t, "#7aa0d0"); ancestor(t, 0, 0, 1, 1);
@@ -63,9 +64,11 @@ S(T.s11, T.s12, (t) => { const f = ramp(t, T.plustert - 0.1, T.plustert + 0.4); 
 // --- s12: Angst / Horrorfilm ---
 S(T.s12, T.s13, (t) => { head(t, [[T.s12, -100, -520, 1.0], [T.s13, -100, -560, 1.35]]); room(t, 1); rrect(250, -760, 600, 420, 20, "#111", { lw: 8 }); rect(280, -730, 540, 360, "#203020", { lw: 0 }); emoji("👻", 550 + Math.sin(t * 7) * 60, -550, 200, 0.5 + 0.5 * Math.sin(t * 13));
   kid(t, -150, 0, 1, { brow: 1, browUp: 1, open: 1.5, mo: 0.6, sweat: 1, turn: 0.4, look: [0.8, 0], pose: shiver(t, 0.5) }); DARK = 0.3 + 0.2 * (Math.sin(t * 17) > 0.7);
-  screen(); comic("😱 ANGST", 540, 640, 100, -0.04, pop(t, T.s12 + 0.1), "#ff5a5a"); if (t > T.horror) { ctx.save(); ctx.translate(240, 1460); ctx.scale(0.3, 0.3); ctx.translate(-540, -1200); skinMacro(t, 1); ctx.restore(); rrect(78, 1300, 324, 324, 20, "#0000", { lw: 8, stroke: "#fff" }); } });
+  screen(); comic("😱 ANGST", 540, 640, 100, -0.04, pop(t, T.s12 + 0.1), "#ff5a5a"); if (t > T.horror - 0.1) { ctx.fillStyle = "#14121e"; ctx.fillRect(0, 0, W, H); ctx.save(); bob(t, 1.5); rrect(190, 480, 700, 500, 24, "#111", { lw: 9 }); rect(225, 515, 630, 430, "#203020", { lw: 0 }); emoji("👻", 540 + Math.sin(t * 7) * 120, 730, 260, 0.6 + 0.4 * Math.sin(t * 13));
+    for (const x of [330, 750]) ell(x, 1820, 230, 170, "#3f4f78", { lw: 9 }); egoArm(-80, 1750, 620, 1500, { bare: 1, hair: ramp(t, T.horror + 0.2, T.horror + 0.8), skin: "#e8c0a0" }); ctx.restore();
+    comic("GÄNSEHAUT 🐔", 540, 1250, 90, 0.04, pop(t, T.horror + 0.5), "#ffe14a"); } });
 // --- s13: Körper denkt, er hätte Fell; Fell ist weg ---
-S(T.s13, T.s14, (t) => { const u = ramp(t, T.weg - 0.4, T.weg + 0.5); head(t, [[T.s13, 0, -560, 0.85], [T.s14, 0, -520, 1.0]]); jungle(t); ancestor(t, 0, 0, 1, 0.2, 1 - u);
+S(T.s13, T.s14, (t) => { const u = ramp(t, T.weg - 0.4, T.weg + 0.5); head(t, [[T.s13, 0, -560, 0.85], [T.s14, 0, -520, 1.0]]); jungle(t); if (t < T.weg) ancestor(t, 0, 0, 1, 0.2); else kid(t, 0, 0, 1, { smile: 0.6, turn: 0 });
   if (t < T.weg) thought(760, 640, 420, 180, "ICH HAB FELL 😎", 46, pop(t, T.s13 + 0.2), [-0.4, 1]); screen(); if (t > T.weg) comic("FELL: WEG 💨", 540, 640, 96, -0.04, pop(t, T.weg), "#ffe14a"); WHITE = flash(t, T.weg, 0.4, 0.6); });
 // --- s14: alter Knopf ohne Wirkung ---
 S(T.s14, T.s15, (t) => { if (t < T.knopf - 0.1) { skinCut(t, 0.5 + 0.5 * Math.sin(t * 6)); screen(); comic("MUSKEL: NOCH DA ✔", 540, 640, 76, -0.04, pop(t, T.s14 + 0.1), "#ffffff"); }
@@ -76,7 +79,7 @@ S(T.s15, T.s16, (t) => { head(t, [[T.s15, -100, -560, 1.0], [T.s16, -100, -500, 
   screen(); comic("🎵 UND MUSIK?", 540, 640, 90, -0.04, pop(t, T.musik), "#ff9ad8"); if (t > T.adrenalin) { emoji("💉", 820, 1420, 200, pop(t, T.adrenalin), 0.3); comic("ADRENALIN ⚡", 540, 1600, 90, 0.04, pop(t, T.adrenalin), "#ffe14a"); } });
 // --- s16: Adrenalin drückt denselben Knopf ---
 S(T.s16, T.s17, (t) => { if (t < T.schon - 0.1) { screen(); ctx.fillStyle = "#3a3048"; ctx.fillRect(0, 0, W, H); const pr = ramp(t, T.drueckt, T.drueckt + 0.2); oldButton(540, 1000, pr, t); emoji("⚡", 540, lerp(400, 870, pr), 200, 1); comic("ADRENALIN DRÜCKT", 540, 640, 76, -0.04, pop(t, T.s16 + 0.1), "#ffe14a"); WHITE = flash(t, T.drueckt + 0.2, 0.3, 0.6); }
-  else { skinMacro(t, ramp(t, T.schon, T.schon + 0.5)); screen(); comic("GÄNSEHAUT! 🐔", 540, 640, 110, -0.05, pop(t, T.schon), "#ffe14a"); } });
+  else { skinMacro(t, ramp(t, T.schon, T.schon + 0.5)); screen(); comic("GÄNSEHAUT! 🐔", 540, 640, 92, -0.05, pop(t, T.schon), "#ffe14a"); } });
 // --- s17: nicht jeder ---
 S(T.s17, T.s18, (t) => { head(t, [[T.s17, 0, -560, 0.75], [T.s18, 0, -520, 0.9]]); room(t); kid(t, -260, 0, 0.9, { smile: 1, open: 0.08, extra: phones }); person(t, 280, CAST.emma, { s: 0.9, smile: 0, look: [-0.3, 0], extra: phones });
   notes(t, -150, -650, 1); emoji("🐔", -260, -900, 120, pop(t, T.s17 + 0.3)); emoji("😐", 280, -900, 120, pop(t, T.s17 + 0.6));

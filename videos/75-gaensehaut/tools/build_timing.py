@@ -7,8 +7,6 @@ def word(k, txt, nth=0): return [w for w in seg[k] if w["w"].strip(".,?!…:—"
 st = lambda k: seg[k][0]["s"]; en = lambda k: seg[k][-1]["e"]
 T = {f"s{k}": max(0, st(k) - 0.08) for k in range(len(S))}
 M = {'millionen': (0, 'Millionen'), 'lied': (1, 'Lieblingslied'), 'haare': (1, 'Haare'), 'huegel': (2, 'Hügel'), 'gans': (2, 'Gans'), 'waermen': (3, 'wärmen'), 'vergangenheit': (4, 'Vergangenheit'), 'muskel': (5, 'Muskel'), 'aufgabe': (5, 'Aufgabe'), 'weiter': (6, 'Weiter'), 'fell': (7, 'Fell'), 'affen': (7, 'Affen'), 'zogen': (8, 'zogen'), 'flauschig': (8, 'flauschig'), 'luft': (9, 'Luft'), 'daunen': (9, 'Daunenjacke'), 'groesser': (10, 'größer'), 'katze': (11, 'Katze'), 'plustert': (11, 'plustert'), 'gefaehrlich': (11, 'gefährlich'), 'horror': (12, 'Horrorfilm'), 'weg': (13, 'weg'), 'knopf': (14, 'Knopf'), 'nichts': (14, 'nichts'), 'musik': (15, 'Musik'), 'adrenalin': (15, 'Adrenalin'), 'drueckt': (16, 'drückt'), 'schon': (16, 'Schon'), 'beruehrt': (17, 'berührt'), 'fell18': (18, 'Fell')}
-     "meter": (11, "Meter"), "woll": (11, "Wollknäuel"), "rutsche": (12, "Rutsche"), "wasser": (13, "Wasser"), "fester": (13, "fester"), "tage": (14, "Tagen"), "raus": (14, "rauskommt"),
-     "mittag": (15, "Mittagessen"), "viele": (16, "viele"), "stau": (16, "Stau"), "selten": (17, "selten"), "problem": (18, "Problem"), "gewoehn": (18, "gewöhn")}
 T.update({k: word(a, b) - 0.05 for k, (a, b) in M.items()})
 T["ende"] = en(len(S) - 1) + 3.0
 T = {k: round(v, 2) for k, v in T.items()}

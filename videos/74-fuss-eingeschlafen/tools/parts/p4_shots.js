@@ -13,15 +13,24 @@ const pad = (R, AL, AR) => { rrect((AL.w[0] + AR.w[0]) / 2 - 70, (AL.w[1] + AR.w
 function sitter(t, x, o = {}) { kid(t, x, 225, 1, { turn: 0.15, look: [0.5, -0.1], smile: 0.6, ...o, pose: (c) => { sitPose(c); if (o.pose) o.pose(c); } }); }
 const ants = (t, x, y, n, a, sp = 120) => { for (let k = 0; k < n; k++) emoji("🐜", x + (hash(k, 2) - 0.5) * sp + Math.sin(t * 9 + k) * 14, y + (hash(k, 3) - 0.5) * sp * 1.6 + Math.cos(t * 8 + k) * 12, 48, a, Math.sin(t * 6 + k)); };
 
+// Ego-Sicht nach unten: Schneidersitz mit Controller / stehend auf die Füße
+function povSit(t) { screen(); ctx.fillStyle = "#8a6a5a"; ctx.fillRect(0, 0, W, H); const g = Math.floor(t * 3) % 3; ctx.save(); ctx.globalAlpha = 0.35; rect(0, 0, W, 500, ["#3aa8ff", "#5ad85a", "#ff8a3a"][g], { lw: 0 }); ctx.restore(); ctx.save(); bob(t, 0.5);
+  for (const [a, b, c] of [[[380, 2000], [90, 1520], [640, 1420]], [[700, 2000], [990, 1520], [440, 1380]]]) { line([a, b, c], { lw: 210, stroke: "#1a0f10" }); line([a, b, c], { lw: 194, stroke: "#3f4f78" }); ell(c[0], c[1], 90, 60, "#f4f4f4", { lw: 7 }); }
+  egoArm(-60, 1500, 420, 1120); egoArm(1140, 1500, 660, 1120); rrect(400, 1060, 280, 130, 50, "#2a2a2e", { lw: 7 }); ell(470, 1110, 22, 22, "#ff3a3a", { lw: 0 }); ell(610, 1110, 22, 22, "#3a8aff", { lw: 0 }); ctx.restore(); }
+function povStand(t, fz = 0, rot = 0) { screen(); ctx.fillStyle = "#8a6a5a"; ctx.fillRect(0, 0, W, H); for (let k = 0; k < 8; k++) line([[0, 300 + k * 230], [W, 260 + k * 230]], { lw: 4, stroke: "#00000022" }); ctx.save(); bob(t, 1 + fz);
+  for (const [x0, x1] of [[330, 420], [750, 660]]) { line([[x0, 2100], [x1, 1250]], { lw: 230, stroke: "#1a0f10" }); line([[x0, 2100], [x1, 1250]], { lw: 214, stroke: "#3f4f78" }); ell(x1, 1180, 110, 80, "#f4f4f4", { lw: 7 }); } ctx.restore();
+  if (fz > 0) { tvStatic(t, fz, 520, 1000, 320, 420, {}); ants(t, 660, 1200, 8, fz, 200); } }
 // --- s0 Hook: Rauschen → Kind hält Bein, Ameisen ---
 S(0, T.s1, (t) => { head(t, [[0, -150, -480, 1.05], [T.s1, -150, -420, 1.3]]); gameRoom(t); kid(t, -150, 0, 1, { brow: 0.9, browUp: 1, open: 1.4, mo: 0.7, sweat: 1, pose: (c) => { c.lean = 0.15; c.legR = { a: 0.5, b: -0.3 }; c.armR = { a: 0.4, b: 0.6, h: "open" }; } });
   ants(t, -40, -160, 9, ramp(t, 0.6, 1.2)); tvStatic(t, 1 - ramp(t, 0.5, 0.9), 0, 0, W, H, { label: "KEIN SIGNAL" }); glitch(t, 1 - ramp(t, 0.6, 1.4));
   screen(); comic("🦶 KRIBBEL?!", 540, 640, 110, -0.05, pop(t, 0.9), "#ffe14a"); });
 // --- s1: Schneidersitz, eine Stunde zocken ---
-S(T.s1, T.s2, (t) => { head(t, [[T.s1, 100, -560, 0.85], [T.s2, -100, -420, 1.15]]); gameRoom(t); sitter(t, -150, { extra: pad });
+S(T.s1, T.s2, (t) => { if (t < T.stunde - 0.1) { head(t, [[T.s1, 100, -560, 0.85], [T.stunde, -100, -480, 1.05]]); gameRoom(t); sitter(t, -150, { extra: pad }); } else povSit(t);
   screen(); comic("🎮 ZOCKEN…", 540, 640, 90, -0.04, pop(t, T.s1 + 0.2), "#ffffff"); if (t > T.stunde) comic("⏰ 1 STUNDE SPÄTER", 540, 1540, 74, 0.03, pop(t, T.stunde), "#ffe14a"); });
 // --- s2: aufstehen, Bein weg, umknicken ---
-S(T.s2, T.s3, (t) => { head(t, [[T.s2, -150, -520, 1.0], [T.s3, -150, -360, 1.35]]); gameRoom(t); const k = ramp(t, T.knick - 0.2, T.knick + 0.3);
+S(T.s2, T.s3, (t) => { if (t < T.knick - 0.25) { const fz = ramp(t, T.spuerst - 0.2, T.spuerst + 0.3); povStand(t, fz, -0.08 * fz * Math.sin(t * 9));
+    screen(); if (t > T.spuerst) comic("BEIN? 😳", 540, 640, 100, -0.05, pop(t, T.spuerst), "#ffffff"); return; }
+  head(t, [[T.knick - 0.25, -150, -440, 1.15], [T.s3, -150, -360, 1.35]]); gameRoom(t); const k = ramp(t, T.knick - 0.2, T.knick + 0.3);
   if (t < T.spuerst - 0.4) sitter(t, -150, { smile: 0.2 }); else kid(t, -150, 0, 1, { brow: 0.8, browUp: 1, open: 1.4, mo: 0.6, pose: (c) => { c.lean = 0.25 * k; c.tilt = -0.15 * k; c.legR = { a: 0.3 * k, b: -0.9 * k }; c.armL = { a: -1.6, b: -0.3, h: "open" }; c.armR = { a: 1.6, b: 0.3, h: "open" }; } });
   ants(t, -60, -150, 10, ramp(t, T.ameisen - 0.1, T.ameisen + 0.4));
   screen(); if (t > T.spuerst) comic("BEIN? 😳", 540, 640, 100, -0.05, pop(t, T.spuerst), "#ffffff"); if (t > T.ameisen) comic("🐜 DIE AMEISEN!", 540, 1540, 84, 0.03, pop(t, T.ameisen), "#ff7ab8"); SHAKE = flash(t, T.knick, 0.4, 0.4); });

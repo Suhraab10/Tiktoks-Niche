@@ -1,4 +1,4 @@
-# Video 70: index.html (Film, Hook, Info, Untertitel, Stimme, SFX – keine Musik; SFX sehr leise)
+# Video 74: index.html (Film, Hook, Info, Untertitel, Stimme, SFX – keine Musik; SFX sehr leise)
 import json, subprocess, os
 T = json.load(open("tools/_timing.json"))["T"]
 dur = lambda p: float(subprocess.check_output(["ffprobe", "-v", "error", "-show_entries", "format=duration", "-of", "csv=p=0", p]))
@@ -13,15 +13,14 @@ def loop(i, f, s, e, v, fi="0.4", fo="0.6"):
 one = lambda i, f, s, v, d=3.0: (i, f, s, d, v, "")
 SCN = [T[f"s{i}"] for i in range(1, 20)]
 CUTS = [c for c in SCN if c not in (T["s6"], T["s7"])]
-SFX = loop("rt", "roomtone", 0, T["s3"], 0.05, "0.1", "0.3") + loop("uw", "underwater", T["s3"] + 0.4, T["s15"], 0.04, "0.3", "0.3") + loop("rt2", "roomtone", T["s15"], T["ende"], 0.04, "0.3", "0.8") + [
-  one("bl", "blob", 0.1, 0.05, 0.6), one("al", "alarm", 0.6, 0.03, 1.0), one("lg", "laugh", T["s1"] + 0.8, 0.05, 1.5), one("pp", "pop", T["s1"] + (T["s2"] - T["s1"]) * 0.62, 0.06, 0.5),
-  one("tk", "tick", T["s2"] + 0.4, 0.05, 1.2), one("gl", "glitch", T["s3"] + 0.3, 0.04, 0.8), one("ri", "riser", T["s3"] + 1.0, 0.04, 1.5), one("bl2", "blob", T["s4"] + 0.4, 0.05, 0.6),
-  one("sl", "splash", T["s5"] + 0.4, 0.06, 1.0), one("dr", "drip", T["s5"] + 1.1, 0.05, 1.0), one("sp", "sparkle", T["s6"] + 0.4, 0.05, 1.0), one("pp2", "pop", T["s6"] + 0.8, 0.05, 0.5),
-  one("sp2", "sparkle", T["s7"] + 0.6, 0.05, 1.0), one("st", "stamp", T["keine"], 0.05, 0.6), one("bl3", "blob", T["gummi"], 0.06, 0.8), one("tk2", "tick", T["s9"] + 0.1, 0.05, 1.2),
-  one("st2", "stamp", T["nein"], 0.06, 0.6), one("bl4", "blob", T["knetet"], 0.05, 0.6), one("bl5", "blob", T["knetet"] + 0.5, 0.05, 0.6), one("pp3", "pop", T["meter"], 0.05, 0.5),
-  one("ri2", "riser", T["rutsche"] - 0.3, 0.04, 1.2), one("dr2", "drip", T["wasser"], 0.05, 1.2), one("ch", "chime", T["tage"], 0.04, 1.0), one("sl2", "splash", T["raus"] + 0.3, 0.05, 1.0),
-  one("st3", "stamp", T["s15"] + 0.4, 0.05, 0.6), one("pp4", "pop", T["mittag"], 0.05, 0.5), one("al2", "alarm", T["stau"], 0.03, 1.0), one("ch2", "chime", T["selten"], 0.04, 1.0),
-  one("pp5", "pop", T["problem"], 0.05, 0.5), one("pp6", "pop", T["gewoehn"], 0.05, 0.5),
+SFX = loop("rt", "roomtone", 0, T["ende"], 0.04, "0.1", "0.8") + loop("sn", "static", T["bricht"], T["neu"], 0.025, "0.2", "0.4") + [
+  one("s0", "static", 0, 0.05, 1.0), one("gl", "glitch", 0.5, 0.04, 0.8), one("pp", "pop", 0.9, 0.05, 0.5), one("tk", "clock", T["stunde"], 0.04, 1.2),
+  one("th", "think", T["spuerst"], 0.04, 1.0), one("pu", "punch", T["knick"], 0.04, 0.6), one("gs", "gasp", T["knick"] + 0.2, 0.04, 1.0), one("fl", "flies", T["ameisen"], 0.03, 1.5),
+  one("wa", "water", T["brause"], 0.04, 1.2), one("dr", "drip", T["blut"], 0.05, 1.0), one("ch", "chime", T["teil"], 0.04, 1.0), one("gl2", "glitch", T["empfang"], 0.04, 0.8),
+  one("sp", "sparkle", T["signale"], 0.04, 1.0), one("pr", "pressure", T["drueckst"], 0.04, 1.2), one("pd", "powerdown", T["bricht"], 0.04, 1.2), one("s9", "static", T["rauschen"], 0.04, 1.5),
+  one("st", "stamp", T["blockiert"], 0.05, 0.6), one("ri", "riser", T["neu"] - 0.3, 0.04, 1.2), one("gl3", "glitch", T["wild"], 0.04, 0.8), one("fl2", "flies", T["chaos"], 0.03, 1.5),
+  one("pp2", "pop", T["kribbeln"], 0.05, 0.5), one("ch2", "chime", T["klar"], 0.04, 1.0), one("s15", "static", T["arm"], 0.03, 1.0), one("pu2", "punch", T["musik"], 0.05, 0.6),
+  one("ti", "tinnitus", T["finger"], 0.02, 1.0), one("jp", "jump", T["lauf"], 0.04, 0.8), one("s18", "static", T["s18"] + 0.1, 0.04, 1.0), one("sp2", "sparkle", T["empf18"], 0.05, 1.0),
   *[one(f"w{k}", "whoosh", c - 0.15, 0.04, 0.6) for k, c in enumerate(CUTS)]]
 SFX = [x for x in SFX if os.path.exists(f"assets/sfx/{x[1]}.mp3")]
 comp = lambda i, src, s, d, tr, z, kind="graphics": f'      <div id="{i}" data-composition-id="{i}" data-composition-src="compositions/{src}.html" data-start="{s:.2f}" data-duration="{d:.2f}" data-track-index="{tr}" data-track-kind="{kind}" data-width="1080" data-height="1920" style="z-index:{z}"></div>'
