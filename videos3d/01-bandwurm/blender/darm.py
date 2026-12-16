@@ -146,7 +146,7 @@ CAMS = {
     "glieder": lambda: (path(8.5) + Vector((0.42, -0.1, 0.22)), path(8.5), 35, 5.6),
     "eier": lambda: (path(L - 0.45) + Vector((0.2, -0.28, 0.22)), path(L - 0.35), 45, 5.6),
     "front": lambda: (hp + Vector((0.0, -0.18, 0.11)), hp + Vector((0, 0, -0.01)), 60, 4.0),
-    "eier2": lambda: (path(L - 0.6) + Vector((0.07, -0.09, 0.11)), path(L - 0.6), 60, 4.0),
+    "eier2": lambda: (path(L - 0.6) + Vector((0.12, -0.2, 0.2)), path(L - 0.6), 70, 5.6),
     "kriechen": lambda: (path(L + 0.16) + Vector((0.14, 0.1, 0.07)), path(L + 0.16), 50, 4.0),
     "abloesen": lambda: (path(L) + Vector((0.3, -0.35, 0.25)), path(L + 0.08), 40, 5.6),
 }
