@@ -708,7 +708,7 @@ S(T.s10, T.s11, (t) => { space(t); screen(); bhole(540, 600, 280 + 40 * ramp(t, 
 // --- s11: Ereignishorizont ---
 S(T.s11, T.s12, (t) => { const u = ramp(t, T.s11, T.zurueck); space(t); screen(); bhole(540, 900, lerp(330, 1400, eio(u)), t, { spin: 1.4 }); screen();
   astro(t, 540, 1700 + floaty(t), 0.9, { turn: 0, look: [0, -0.8], brow: 0.5, jet: t > T.trieb ? 1 : 0, pose: panic });
-  if (t > T.horiz) comic("EREIGNISHORIZONT", 540, 420, 82, -0.03, pop(t, T.horiz), "#ffd24a"); if (t > T.zurueck) comic("⛔ KEIN ZURÜCK", 540, 560, 92, 0.03, pop(t, T.zurueck), "#ff4a5a");
+  if (t > T.horiz) comic("EREIGNISHORIZONT", 540, 640, 82, -0.03, pop(t, T.horiz), "#ffd24a"); if (t > T.zurueck) comic("⛔ KEIN ZURÜCK", 540, 790, 92, 0.03, pop(t, T.zurueck), "#ff4a5a");
   if (t > T.trieb) comic("…nützt nix", 800, 1420, 66, -0.05, pop(t, T.trieb + 0.4), "#c8ccd6"); });
 // --- s12: drinnen – du spürst fast nichts ---
 S(T.s12, T.s13, (t) => { screen(); const g = ctx.createRadialGradient(540, 900, 50, 540, 900, 1300); g.addColorStop(0, "#1a0e2a"); g.addColorStop(1, "#000000"); ctx.fillStyle = g; ctx.fillRect(0, 0, W, H);
