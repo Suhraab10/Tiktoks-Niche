@@ -27,3 +27,4 @@ description: Gesammeltes Feedback des Creators zu den 3D-Story-Videos (Zack-D.-F
 |---|---|---|---|
 | 15.12.2026 | – (Start) | Neue Nische 3D-Stories im Stil von Zack D. Films, Stickman-Kanal beendet. Regeln: Frage als erster Satz ohne Twist, jeder Halbsatz ein Bild, alle 1–2 s neues Bild, nur echte Fälle mit Quellen, Blender + HyperFrames, wenige leise SFX, kein fremdes Material, erst Skript + Standbilder, dann nach OK das Video. | Skill `3d-story` angelegt |
 | 15.12.2026 | – | „Vergiss nicht die Shader, High Quality, Personen sollen die Sachen richtig halten. Unter 1 Minute → Stufen: Tag 1, nach drei Tagen, nach einer Woche/einem Monat.“ | Regeln 11–13 in `3d-story` |
+| 16.12.2026 | Video 01 | „Ich meine die Idee: So setzt sich ein Bandwurm in deinen Körper.“ – Ideen-Nummern beziehen sich auf die 20er-Themenliste; Erklär-Themen (Körper, Natur) sind erlaubt, wenn die Fakten belegt sind. | Violet Jessop als Entwurf beiseite, Video 01 = Bandwurm |

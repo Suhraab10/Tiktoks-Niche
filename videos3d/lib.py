@@ -1,0 +1,145 @@
+# Gemeinsame Bausteine für die Blender-Shots (Violet Jessop): Render-Setup, MPFB-Figuren, PBR-Materialien, Greifen.
+# Aufruf aus einem Shot-Skript: /root/blender-venv/bin/python shot_xx.py
+import bpy, addon_utils, math, os
+from mathutils import Vector, Euler
+
+D = os.path.dirname(os.path.abspath(__file__))
+U = os.path.expanduser("~/.config/blender/5.3/extensions/.user/user_default/mpfb/data")
+
+
+def setup(w=1080, h=1920, samples=64):
+    bpy.ops.wm.read_factory_settings(use_empty=True)
+    addon_utils.enable("bl_ext.user_default.mpfb", default_set=True)
+    s = bpy.context.scene
+    s.render.engine = "BLENDER_EEVEE"
+    s.render.resolution_x, s.render.resolution_y = w, h
+    e = s.eevee
+    e.taa_render_samples = samples
+    for k, v in (("use_raytracing", True), ("use_shadows", True), ("shadow_ray_count", 2), ("shadow_step_count", 8),
+                 ("use_volumetric_shadows", True), ("fast_gi_method", "GLOBAL_ILLUMINATION"), ("use_fast_gi", True)):
+        if hasattr(e, k): setattr(e, k, v)
+    if hasattr(e, "ray_tracing_options"): e.ray_tracing_options.resolution_scale = "1"
+    s.view_settings.view_transform = "AgX"; s.view_settings.look = "AgX - Medium High Contrast"
+    s.render.film_transparent = False
+    return s
+
+
+def world(color=(0.05, 0.07, 0.1), strength=1.0, sky=None):
+    w = bpy.data.worlds.new("W"); bpy.context.scene.world = w; w.use_nodes = True
+    nt = w.node_tree; bg = nt.nodes["Background"]
+    if sky:  # Physikalischer Himmel (Sonnenstand)
+        sk = nt.nodes.new("ShaderNodeTexSky"); sk.sky_type = "NISHITA" if "NISHITA" in [i.identifier for i in sk.bl_rna.properties["sky_type"].enum_items] else sk.sky_type
+        for k, v in sky.items():
+            if hasattr(sk, k): setattr(sk, k, v)
+        nt.links.new(sk.outputs[0], bg.inputs[0])
+    else:
+        bg.inputs[0].default_value = (*color, 1)
+    bg.inputs[1].default_value = strength
+    return w
+
+
+def mat(name, base, rough=0.5, metal=0.0, bump=0.0, scale=40.0, sss=0.0, trans=0.0, ior=1.45, emit=None, alpha=1.0):
+    """PBR-Material (Principled BSDF) mit optionaler Rauschstruktur als Bump – nie graues Standardmaterial."""
+    m = bpy.data.materials.new(name); m.use_nodes = True
+    nt = m.node_tree; p = nt.nodes["Principled BSDF"]
+    p.inputs["Base Color"].default_value = (*base, 1)
+    p.inputs["Roughness"].default_value = rough; p.inputs["Metallic"].default_value = metal
+    p.inputs["IOR"].default_value = ior
+    if sss: p.inputs["Subsurface Weight"].default_value = sss
+    if trans: p.inputs["Transmission Weight"].default_value = trans
+    if emit: p.inputs["Emission Color"].default_value = (*emit[0], 1); p.inputs["Emission Strength"].default_value = emit[1]
+    if alpha < 1: p.inputs["Alpha"].default_value = alpha
+    if bump:
+        tc = nt.nodes.new("ShaderNodeTexCoord"); n = nt.nodes.new("ShaderNodeTexNoise"); n.inputs["Scale"].default_value = scale
+        n.inputs["Detail"].default_value = 8; b = nt.nodes.new("ShaderNodeBump"); b.inputs["Strength"].default_value = bump
+        nt.links.new(tc.outputs["Object"], n.inputs["Vector"]); nt.links.new(n.outputs["Fac"], b.inputs["Height"]); nt.links.new(b.outputs["Normal"], p.inputs["Normal"])
+        r = nt.nodes.new("ShaderNodeMapRange"); r.inputs[3].default_value = max(0, rough - .12); r.inputs[4].default_value = min(1, rough + .12)
+        nt.links.new(n.outputs["Fac"], r.inputs[0]); nt.links.new(r.outputs[0], p.inputs["Roughness"])
+    return m
+
+
+def put(obj, m):
+    obj.data.materials.clear(); obj.data.materials.append(m); return obj
+
+
+def cam(loc, look, lens=50, fstop=2.8, focus=None):
+    c = bpy.data.objects.new("Cam", bpy.data.cameras.new("Cam")); bpy.context.scene.collection.objects.link(c)
+    c.location = loc; d = Vector(look) - Vector(loc); c.rotation_euler = d.to_track_quat("-Z", "Y").to_euler()
+    c.data.lens = lens; c.data.dof.use_dof = True; c.data.dof.aperture_fstop = fstop
+    c.data.dof.focus_distance = focus or d.length; bpy.context.scene.camera = c
+    return c
+
+
+def light(kind, loc, energy, color=(1, 1, 1), size=1.0, look=None, spot=None):
+    l = bpy.data.lights.new(kind, kind); l.energy = energy; l.color = color
+    if hasattr(l, "shadow_soft_size"): l.shadow_soft_size = size
+    if kind == "AREA": l.size = size
+    if spot: l.spot_size = spot
+    o = bpy.data.objects.new(kind, l); bpy.context.scene.collection.objects.link(o); o.location = loc
+    if look: o.rotation_euler = (Vector(look) - Vector(loc)).to_track_quat("-Z", "Y").to_euler()
+    return o
+
+
+def human(gender=0.0, age=0.5, muscle=0.5, weight=0.5, skin="young_caucasian_female", hair="ponytail01", eyes="brown",
+          brow="eyebrow010", lashes="eyelashes02", clothes=(), rig="default", hair_color=None):
+    """MPFB-Figur mit Enhanced-SSS-Haut, Augen, Brauen, Wimpern, Haaren, Kleidung und Skelett inkl. Fingerknochen."""
+    from bl_ext.user_default.mpfb.services.humanservice import HumanService
+    macro = {"gender": gender, "age": age, "muscle": muscle, "weight": weight, "height": 0.5, "proportions": 0.5,
+             "cupsize": 0.5, "firmness": 0.5, "race": {"african": 0.0, "asian": 0.0, "caucasian": 1.0}}
+    b = HumanService.create_human(macro_detail_dict=macro)
+    HumanService.set_character_skin(f"{U}/skins/{skin}/{skin}.mhmat", b, skin_type="ENHANCED_SSS")
+    HumanService.add_builtin_rig(b, rig)
+    for kind, name, t in (("eyes", "high-poly", "Eyes"), ("eyebrows", brow, "Eyebrows"), ("eyelashes", lashes, "Eyelashes"),
+                          ("hair", hair, "Hair"), ("teeth", "teeth_base", "Teeth")):
+        f = f"{U}/{kind}/{name}/{name}.mhclo"
+        if os.path.exists(f): HumanService.add_mhclo_asset(f, b, asset_type=t, subdiv_levels=1)
+    for c in clothes:
+        HumanService.add_mhclo_asset(f"{U}/clothes/{c}/{c}.mhclo", b, asset_type="Clothes", subdiv_levels=1)
+    arm = b.parent if b.parent and b.parent.type == "ARMATURE" else next((o for o in bpy.data.objects if o.type == "ARMATURE"), None)
+    if eyes:  # Augenfarbe
+        for o in bpy.data.objects:
+            if "eye" in o.name.lower() and o.type == "MESH" and o.active_material:
+                nt = o.active_material.node_tree
+                for n in nt.nodes:
+                    if n.type == "TEX_IMAGE" and n.image and "eye" in n.image.name.lower():
+                        p = f"{U}/eyes/materials/{eyes}_eye.png"
+                        if os.path.exists(p): n.image = bpy.data.images.load(p)
+    if hair_color:
+        for o in bpy.data.objects:
+            if o.type == "MESH" and hair in o.name.lower() and o.active_material:
+                for n in o.active_material.node_tree.nodes:
+                    if n.type == "BSDF_PRINCIPLED": n.inputs["Base Color"].default_value = (*hair_color, 1)
+                    if n.type == "BSDF_HAIR_PRINCIPLED" and "Color" in n.inputs: n.inputs["Color"].default_value = (*hair_color, 1)
+    for o in bpy.data.objects:  # glatte, unterteilte Haut
+        if o.type == "MESH" and o.parent == arm and not any(m.type == "SUBSURF" for m in o.modifiers):
+            o.modifiers.new("sub", "SUBSURF").levels = 1; o.modifiers["sub"].render_levels = 2 if o == b else 1
+    return b, arm
+
+
+def pose(arm, bone, x=0, y=0, z=0):
+    pb = arm.pose.bones[bone]; pb.rotation_mode = "XYZ"; pb.rotation_euler = Euler((math.radians(x), math.radians(y), math.radians(z)))
+
+
+def grip(arm, side="R", curl=60, thumb=35, spread=0):
+    """Faust/Griff: jedes Fingerglied beugen (Grundglied etwas weniger), Daumen gegenüberstellen."""
+    for f in (2, 3, 4, 5):
+        for j, k in ((1, .8), (2, 1.0), (3, .8)):
+            pose(arm, f"finger{f}-{j}.{side}", x=curl * k, z=(f - 3.5) * spread if j == 1 else 0)
+    for j in (1, 2, 3):
+        pose(arm, f"finger1-{j}.{side}", x=thumb * (0.6 if j == 1 else 1.0), z=(-20 if side == "R" else 20) if j == 1 else 0)
+
+
+def attach(obj, arm, bone, loc=(0, 0, 0), rot=(0, 0, 0)):
+    """Objekt fest an einen Knochen hängen (bewegt sich mit der Hand, kein Schweben)."""
+    obj.parent = arm; obj.parent_type = "BONE"; obj.parent_bone = bone
+    obj.location = loc; obj.rotation_euler = [math.radians(a) for a in rot]
+
+
+def bone_world(arm, bone, tail=False):
+    pb = arm.pose.bones[bone]; return arm.matrix_world @ (pb.tail if tail else pb.head)
+
+
+def render(path):
+    bpy.context.view_layer.update()
+    bpy.context.scene.render.filepath = path
+    bpy.ops.render.render(write_still=True)
