@@ -50,7 +50,7 @@ for shot in shots:
         light("AREA", (-0.5, -0.4, 0.8), 14, (1, 0.85, 0.7), 0.8, look=(0, 0, 0)); light("AREA", (0.6, 0.5, 0.4), 5, (0.6, 0.75, 1), 0.6, look=(0, 0, 0))
         go("teller")
     elif shot in ("larve", "nadel"):
-        world((0.03, 0.03, 0.035), 0.5)
+        world((0.42, 0.66, 0.92), 0.7)  # hellblauer Hintergrund (Wunsch des Creators)
         if shot == "larve":  # Fleischstück aufgeschnitten, Finne steckt im Muskel (×10 Maßstab)
             put(blob("Fleisch", 0.22, (0, 0, 0), (1.3, 1, 0.8), 0.06, 8, 6), meat_mat())
             put(blob("Finne", 0.035, (0.05, -0.205, 0.06), (1.15, 1, 0.9), 0.03, 2, 4), cyst_mat())
@@ -58,7 +58,7 @@ for shot in shots:
             cam((0.2, -0.75, 0.22), (0.05, -0.2, 0.06), 90, 5.6)
             light("AREA", (-0.4, -0.6, 0.6), 30, (1, 0.9, 0.8), 0.6, look=(0, 0, 0)); light("AREA", (0.6, 0.2, 0.3), 12, (0.6, 0.7, 1), 0.5, look=(0, 0, 0))
         else:  # Larve neben einem Stecknadelkopf auf weißer Fläche
-            bpy.ops.mesh.primitive_plane_add(size=4); put(bpy.context.object, mat("Labor", (0.85, 0.87, 0.9), rough=0.35, bump=0.05, scale=8))
+            bpy.ops.mesh.primitive_plane_add(size=4); put(bpy.context.object, mat("Labor", (0.5, 0.72, 0.95), rough=0.35, bump=0.05, scale=8))
             put(blob("Finne", 0.032, (0.05, 0, 0.03), (1.15, 1, 0.9), 0.03, 2, 4), cyst_mat())
             bpy.ops.mesh.primitive_uv_sphere_add(radius=0.008, location=(0.05, -0.01, 0.035)); put(bpy.context.object, mat("Kopfanlage", (1, 1, 0.97), rough=0.3, sss=0.3))
             bpy.ops.mesh.primitive_uv_sphere_add(segments=48, ring_count=32, radius=0.03, location=(-0.06, 0, 0.03)); bpy.ops.object.shade_smooth(); put(bpy.context.object, mat("Nadelkopf", (0.7, 0.03, 0.03), rough=0.05, ior=1.5))
@@ -89,7 +89,7 @@ for shot in shots:
         c.location = (0.05, -0.1, -0.36); c.rotation_euler = (Vector((0.02, 0.05, -0.41)) - c.location).to_track_quat("-Z", "Y").to_euler(); c.data.lens = 60
         c.data.dof.focus_distance = (Vector((0.02, 0.05, -0.41)) - c.location).length; go("magen2")
     elif shot == "pfanne":  # Fleisch brät, Thermometer zeigt 70 °C
-        world((0.03, 0.03, 0.03), 0.5)
+        world((0.42, 0.66, 0.92), 0.5)
         bpy.ops.mesh.primitive_plane_add(size=4); put(bpy.context.object, mat("Herd", (0.02, 0.02, 0.022), rough=0.15))
         bpy.ops.mesh.primitive_cylinder_add(vertices=96, radius=0.15, depth=0.04, location=(0, 0, 0.02)); pan = bpy.context.object
         sol = pan.modifiers.new("s", "SOLIDIFY"); sol.thickness = 0.004; bpy.ops.object.shade_smooth(); put(pan, mat("Pfanne", (0.05, 0.05, 0.055), rough=0.3, metal=0.8, bump=0.05, scale=50))
@@ -169,7 +169,7 @@ for shot in shots:
     elif shot == "wc":  # Badezimmertür mit WC-Schild im Flur
         world((0.06, 0.05, 0.04), 0.5)
         bpy.ops.mesh.primitive_plane_add(size=1, location=(0, 0, 1.3), rotation=(math.radians(90), 0, 0)); w_ = bpy.context.object; w_.scale = (5, 3, 1)
-        put(w_, mat("Wand", (0.82, 0.78, 0.7), rough=0.9, bump=0.05, scale=15))
+        put(w_, mat("Wand", (0.5, 0.72, 0.95), rough=0.9, bump=0.05, scale=15))
         bpy.ops.mesh.primitive_plane_add(size=6, location=(0, -2.5, 0)); put(bpy.context.object, mat("Parkett", (0.35, 0.2, 0.1), rough=0.35, bump=0.2, scale=12))
         bpy.ops.mesh.primitive_cube_add(size=1, location=(0, -0.03, 1.02)); d_ = bpy.context.object; d_.scale = (0.86, 0.05, 2.04)
         bv = d_.modifiers.new("b", "BEVEL"); bv.width = 0.01; bv.segments = 3; put(d_, mat("Tuer", (0.92, 0.92, 0.9), rough=0.3, bump=0.02, scale=10))
@@ -184,7 +184,7 @@ for shot in shots:
         light("AREA", (1.2, -1.8, 2.6), 120, (1, 0.85, 0.65), 1.5, look=(0, 0, 1.2)); light("AREA", (-1.5, -1.5, 1.5), 30, (0.7, 0.8, 1), 1, look=(0, 0, 1.2))
         go("wc")
     elif shot == "mass":  # über 20 m: Wurm ausgelegt in einem langen weißen Labor-Flur, Mensch als Maßstab
-        world((0.75, 0.8, 0.85), 0.6)
+        world((0.42, 0.66, 0.92), 0.6)
         bpy.ops.mesh.primitive_plane_add(size=1, location=(0, 10, 0)); fl = bpy.context.object; fl.scale = (6, 30, 1); put(fl, mat("Boden", (0.82, 0.84, 0.86), rough=0.2, bump=0.03, scale=3))
         pts = [Vector((0.3 * math.sin(k * 0.3), -1 + k * 0.1, 0.006)) for k in range(221)]
         put(tube("Wurm", pts, lambda v: 0.01 + 0.03 * min(1, v * 6), 12, flat=0.25), mat("Wurm", (0.93, 0.84, 0.66), rough=0.35, sss=0.5))

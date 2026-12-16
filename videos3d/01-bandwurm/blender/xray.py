@@ -4,7 +4,7 @@ import sys, os, math, time; sys.path.insert(0, os.path.join(os.path.dirname(os.p
 from lib import *
 from mathutils import noise
 W, H, S = (int(a) for a in (sys.argv[1:4] or (1080, 1920, 64)))
-setup(W, H, S); world((0.012, 0.02, 0.035), 1.0)
+setup(W, H, S); world((0.3, 0.52, 0.8), 0.8)
 
 b, arm = human(gender=1.0, age=0.45, muscle=0.55, weight=0.45, skin="young_caucasian_male", hair="short02", brow="eyebrow001", clothes=())
 bpy.context.view_layer.update()

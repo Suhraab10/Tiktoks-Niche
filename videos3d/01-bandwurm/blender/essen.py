@@ -5,7 +5,7 @@ from lib import *
 import bmesh
 from mathutils import Matrix, noise
 W, H, S = (int(a) for a in (sys.argv[1:4] or (1080, 1920, 64)))
-setup(W, H, S); world((0.05, 0.04, 0.035), 0.5)
+setup(W, H, S); world((0.42, 0.66, 0.92), 0.5)
 b, arm = human(gender=1.0, age=float(os.environ.get("AGE", "0.45")), muscle=0.55, weight=0.5, skin="young_caucasian_male", hair="short02", eyes="brown",
                brow="eyebrow001", lashes="eyelashes01", clothes=("male_casualsuit03",))
 for o in bpy.data.objects:  # Brauen/Wimpern: Alpha sauber ausblenden
@@ -77,7 +77,7 @@ if os.environ.get("ROOM"):  # Esszimmer: Holztisch, Teller mit Tatar, warme Wand
     bpy.ops.mesh.primitive_uv_sphere_add(radius=0.06, location=(mouth.x + 0.12, mouth.y - 0.42, tz + 0.02)); tt = bpy.context.object; tt.scale = (1, 1, 0.35)
     bpy.ops.object.shade_smooth(); put(tt, meat)
     bpy.ops.mesh.primitive_plane_add(size=1, location=(mouth.x, mouth.y + 1.4, mouth.z), rotation=(math.radians(90), 0, 0)); wl = bpy.context.object; wl.scale = (6, 4, 1)
-    put(wl, mat("Wand", (0.75, 0.55, 0.38), rough=0.9, bump=0.05, scale=20))
+    put(wl, mat("Wand", (0.5, 0.72, 0.95), rough=0.9, bump=0.05, scale=20))
     bpy.ops.mesh.primitive_plane_add(size=1, location=(mouth.x - 0.7, mouth.y + 1.38, mouth.z + 0.2), rotation=(math.radians(90), 0, 0)); wi = bpy.context.object; wi.scale = (0.9, 1.3, 1)
     put(wi, mat("Fenster", (0.8, 0.9, 1.0), emit=((0.85, 0.92, 1.0), 1.2)))
     light("AREA", Vector((mouth.x - 0.7, mouth.y + 1.2, mouth.z + 0.2)), 30, (0.85, 0.92, 1.0), 1.2, look=mouth)
@@ -86,13 +86,13 @@ if os.environ.get("ROOM"):  # Esszimmer: Holztisch, Teller mit Tatar, warme Wand
 CAM = os.environ.get("CAM", "nah")
 if NOFORK and POSE != "essen":  # Büro, halbnah: Oberkörper + Gesicht
     bpy.ops.mesh.primitive_plane_add(size=1, location=(0.2, 1.6, 1.4), rotation=(math.radians(90), 0, 0)); bg = bpy.context.object; bg.scale = (3, 2, 1)
-    put(bg, mat("Fenster", (0.6, 0.75, 0.9), emit=((0.7, 0.85, 1.0), 2.5)))
+    put(bg, mat("Hintergrund", (0.42, 0.66, 0.92), emit=((0.42, 0.66, 0.95), 0.9)))
     for k in range(5):
         bpy.ops.mesh.primitive_cube_add(size=1, location=(-1 + k * 0.5, 1.5, 1.4)); m_ = bpy.context.object; m_.scale = (0.06, 0.06, 2); put(m_, mat("Rahmen", (0.1, 0.1, 0.1), rough=0.5))
     c = cam(mouth + Vector((0.12, -1.25, -0.22)), mouth + Vector((0, 0, -0.3)), 50, 2.8)
 elif NOFORK:  # Alltag: Büro-Hintergrund (Fensterlicht unscharf), Gesicht frontal
     bpy.ops.mesh.primitive_plane_add(size=1, location=(0.2, 1.6, 1.4), rotation=(math.radians(90), 0, 0)); bg = bpy.context.object; bg.scale = (3, 2, 1)
-    put(bg, mat("Fenster", (0.6, 0.75, 0.9), emit=((0.7, 0.85, 1.0), 2.5)))
+    put(bg, mat("Hintergrund", (0.42, 0.66, 0.92), emit=((0.42, 0.66, 0.95), 0.9)))
     for k in range(5):
         bpy.ops.mesh.primitive_cube_add(size=1, location=(-1 + k * 0.5, 1.5, 1.4)); m_ = bpy.context.object; m_.scale = (0.06, 0.06, 2); put(m_, mat("Rahmen", (0.1, 0.1, 0.1), rough=0.5))
     c = cam(mouth + Vector((0.08, -0.55, 0.04)), mouth + Vector((0, 0, 0.04)), 70, 1.8)
