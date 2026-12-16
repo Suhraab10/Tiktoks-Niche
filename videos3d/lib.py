@@ -98,7 +98,7 @@ def human(gender=0.0, age=0.5, muscle=0.5, weight=0.5, skin="young_caucasian_fem
     arm = b.parent if b.parent and b.parent.type == "ARMATURE" else next((o for o in bpy.data.objects if o.type == "ARMATURE"), None)
     if eyes:  # Augenfarbe
         for o in bpy.data.objects:
-            if "eye" in o.name.lower() and o.type == "MESH" and o.active_material:
+            if o.type == "MESH" and o.parent == arm and ("high-poly" in o.name or "low-poly" in o.name) and o.active_material:
                 nt = o.active_material.node_tree
                 for n in nt.nodes:
                     if n.type == "TEX_IMAGE" and n.image and "eye" in n.image.name.lower():
@@ -143,3 +143,29 @@ def render(path):
     bpy.context.view_layer.update()
     bpy.context.scene.render.filepath = path
     bpy.ops.render.render(write_still=True)
+
+
+def grid_mesh(name, nu, nv, fn, smooth=True, flip=False, closed=True):
+    """Mesh aus Gitter (u rund, v längs); fn(u,v)->Vector."""
+    import bmesh
+    me = bpy.data.meshes.new(name); bm = bmesh.new()
+    vs = [[bm.verts.new(fn(i / nu, j / (nv - 1))) for i in range(nu)] for j in range(nv)]
+    for j in range(nv - 1):
+        for i in range(nu if closed else nu - 1):
+            q = (vs[j][i], vs[j][(i + 1) % nu], vs[j + 1][(i + 1) % nu], vs[j + 1][i])
+            bm.faces.new(q[::-1] if flip else q)
+    bm.to_mesh(me); bm.free()
+    if smooth: [setattr(p, "use_smooth", True) for p in me.polygons]
+    o = bpy.data.objects.new(name, me); bpy.context.scene.collection.objects.link(o); return o
+
+
+def tube(name, pts, radius, nu=16, flat=1.0):
+    """Schlauch entlang einer Punktliste (Parallel-Transport-Rahmen, kein Verdrehen); radius = Zahl oder fn(t); flat < 1 = Band."""
+    n = len(pts); T = [(pts[min(k + 1, n - 1)] - pts[max(k - 1, 0)]).normalized() for k in range(n)]
+    ref = Vector((0, 0, 1)) if abs(T[0].z) < 0.9 else Vector((1, 0, 0)); A = [T[0].cross(ref).normalized()]
+    for k in range(1, n):
+        a = A[-1] - T[k] * A[-1].dot(T[k]); A.append(a.normalized() if a.length > 1e-9 else A[-1])
+    def fn(u, v):
+        k = min(n - 1, round(v * (n - 1))); a = A[k]; b = a.cross(T[k]); r = radius(v) if callable(radius) else radius
+        ang = u * 2 * math.pi; return pts[k] + a * (math.cos(ang) * r) + b * (math.sin(ang) * r * flat)
+    return grid_mesh(name, nu, n, fn)

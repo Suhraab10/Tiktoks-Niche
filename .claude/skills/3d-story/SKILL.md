@@ -112,3 +112,12 @@ Spannung hält die Referenz durch: Verbindungswörter am Satzanfang („Aber“,
 
 - **Rechenzeit:** EEVEE läuft hier ohne GPU. 65 s × 30 fps ≈ 1.950 Bilder dauern auf der CPU viele Stunden. Abhilfe: GPU-Umgebung oder Rendern auf dem Rechner des Creators.
 - **Realistische Figuren:** Blender bringt keine fertigen Menschen mit. Möglich: selbst gebaute stilisierte Figuren, oder der Creator richtet freie Assets ein (z. B. MPFB/MakeHuman-Add-on, Mixamo-Animationen mit eigenem Login).
+
+## Blender-Learnings (Video 01 Bandwurm)
+
+- Gemeinsame Helfer: `videos3d/lib.py` (`setup`, `mat` = PBR mit Bump, `cam`, `light`, `human` = MPFB-Figur mit SSS-Haut/Augen/Brauen/Kleidung/Rig, `grip`/`attach` fürs Halten, `grid_mesh`/`tube` für organische Formen).
+- **Halten:** Arm per IK (`lowerarm02.R`, chain 4, Pol nach unten außen), Ziel relativ zum Kopfknochen; Objekt-Weltlage aus Handfläche → Zielpunkt berechnen, ans Knochen-Parent hängen, Griffpunkt auf dem Stiel (nicht an der Spitze). Kamera von der Gegenseite, damit die Hand nicht das Gesicht verdeckt.
+- **Organisch statt Primitive:** Darm/Wurm/Kopf als parametrische Meshes (Ringfalten, Saugnapf-Mulden mit Wulst), Zotten als numpy-Mesh (Partikel-Instanzen zeigten in die Wand). Parallel-Transport-Rahmen bei Schläuchen, sonst verdreht.
+- **Röntgen-Look (Zack-Stil):** Körper = Transparent/Emission-Mix über Fresnel (bläulich), BLENDED; Organe halbtransparent mit SSS; Wurm leicht leuchtend; ohne Tiefenschärfe.
+- MPFB-Falle: Augenfarbe nur auf `high-poly`/`low-poly`-Mesh setzen (sonst überschreibt man Brauen-/Wimperntexturen).
+- Zeiten (CPU): Vorschau 540×960/16 Samples ≈ 40–70 s; Endbild 1080×1920/64 ≈ 4–5 min.
