@@ -130,7 +130,7 @@ vs.inputs["Color"].default_value = (1, 0.75, 0.65, 1); wn.links.new(vs.outputs[0
 if "blase" in shots:  # Larve: Blase, aus der der Kopf herausgestülpt ist
     bpy.ops.mesh.primitive_uv_sphere_add(segments=64, ring_count=48, radius=0.075, location=hp + Vector((0, 0.085, 0.015))); bl = bpy.context.object
     bl.scale = (1, 1.15, 0.85); bpy.ops.object.shade_smooth()
-    put(bl, mat("Blase", (0.97, 0.95, 0.9), rough=0.12, sss=0.4, trans=0.7, bump=0.05, scale=20))
+    put(bl, mat("Blase", (0.97, 0.95, 0.9), rough=0.12, sss=0.5, trans=0.0, bump=0.05, scale=20))
 if "nahrung" in shots:  # Nährstoffe wandern in die Haut
     m_ = mat("Nahrung", (1, 0.85, 0.3), emit=((1, 0.8, 0.3), 6)); rr = random.Random(4); p0 = path(2.5)
     for k in range(220):
