@@ -176,6 +176,14 @@ function bull(x, y, s, t, o = {}) { ctx.save(); ctx.translate(x, y); ctx.scale(s
   if (run) dust(220, 140, 1, 0.6); ctx.restore(); }
 function cloth(x, y, col, t, wave = 0) { line([[x, y - 260], [x, y + 260]], { lw: 12, stroke: "#8a6a4a" }); const p = []; for (let k = 0; k <= 8; k++) p.push([x + k * 26, y - 240 + Math.sin(t * 6 + k) * 6 * (1 + wave * 4)]); for (let k = 8; k >= 0; k--) p.push([x + k * 26, y - 20 + Math.sin(t * 6 + k + 1) * 6 * (1 + wave * 4)]); shape(p, col, { lw: 6 }); }
 function cone(x, y, r, col, a = 1) { if (a <= 0) return; ctx.save(); ctx.globalAlpha *= a; shape([[x - r * 0.5, y + r], [x + r * 0.5, y + r], [x + r * 0.3, y - r], [x - r * 0.3, y - r]], col, { lw: 6 }); ell(x, y - r, r * 0.3, r * 0.3, col, { lw: 6 }); ctx.restore(); }
+// Kolosseum-Arena mit Fans (Bildschirm)
+function arena(t, hype = 1) { screen(); const g = ctx.createLinearGradient(0, 0, 0, 400); g.addColorStop(0, "#6ab0e8"); g.addColorStop(1, "#c8e4f8"); ctx.fillStyle = g; ctx.fillRect(0, 0, W, H);
+  rect(-10, 120, W + 20, 860, "#d8b888", { lw: 6 });
+  for (let r = 0; r < 3; r++) { const y0 = 150 + r * 240; rect(-10, y0 + 200, W + 20, 30, "#c8a070", { lw: 5 }); for (let k = 0; k < 7; k++) { const x = 20 + k * 160; ctx.save(); ctx.beginPath(); ctx.moveTo(x, y0 + 200); ctx.lineTo(x, y0 + 70); ctx.arc(x + 60, y0 + 70, 60, Math.PI, 0); ctx.lineTo(x + 120, y0 + 200); ctx.closePath(); ctx.fillStyle = "#5a3a2a"; ctx.fill(); ctx.lineWidth = 5; ctx.strokeStyle = "#1a0f10"; ctx.stroke(); ctx.clip();
+    for (let f = 0; f < 6; f++) { const fx = x + 12 + (f % 3) * 40, fy = y0 + 110 + Math.floor(f / 3) * 55, j = Math.abs(Math.sin(t * 8 + k * 1.7 + f * 2.3 + r)) * 14 * hype, c = ["#e8303a", "#3a8ae8", "#ffd22a", "#3ac06a", "#ff8ab8", "#ffffff"][(k + f + r) % 6];
+      rect(fx - 16, fy - j + 22, 32, 50, c, { lw: 3 }); ell(fx, fy - j, 16, 16, ["#f2c4a4", "#c98f68", "#a8714a", "#f6d2b8"][(k * 3 + f + r) % 4], { lw: 3 }); if ((k + f + r) % 4 === 0) line([[fx + 12, fy - j + 26], [fx + 26, fy - j - 18 - 10 * Math.sin(t * 9 + f)]], { lw: 6, stroke: c }); } ctx.restore(); } }
+  for (let k = 0; k < 4; k++) { const x = 90 + k * 290; rect(x, 30, 8, 120, "#6a4a2a", { lw: 3 }); shape([[x + 8, 34], [x + 90, 54 + Math.sin(t * 4 + k) * 6], [x + 8, 80]], ["#e8303a", "#ffd22a", "#3a8ae8", "#e8303a"][k], { lw: 4 }); }
+  rect(-10, 960, W + 20, 70, "#b8885a", { lw: 6 }); rect(0, 1030, W, H - 1030, "#e8c890", { lw: 0 }); for (let k = 0; k < 40; k++) line([[hash(k, 1) * W, 1060 + hash(k, 2) * 860], [hash(k, 1) * W + 40, 1060 + hash(k, 2) * 860]], { lw: 4, stroke: "#d0b078" }); }
 
 const thumbs = (c) => { c.armR = { a: 1.2, b: 1.7, h: "thumb" }; };
 // ===== Ego-Perspektive (Bildschirmkoordinaten): eigener Arm von unten ins Bild =====

@@ -725,6 +725,14 @@ function bull(x, y, s, t, o = {}) { ctx.save(); ctx.translate(x, y); ctx.scale(s
   if (run) dust(220, 140, 1, 0.6); ctx.restore(); }
 function cloth(x, y, col, t, wave = 0) { line([[x, y - 260], [x, y + 260]], { lw: 12, stroke: "#8a6a4a" }); const p = []; for (let k = 0; k <= 8; k++) p.push([x + k * 26, y - 240 + Math.sin(t * 6 + k) * 6 * (1 + wave * 4)]); for (let k = 8; k >= 0; k--) p.push([x + k * 26, y - 20 + Math.sin(t * 6 + k + 1) * 6 * (1 + wave * 4)]); shape(p, col, { lw: 6 }); }
 function cone(x, y, r, col, a = 1) { if (a <= 0) return; ctx.save(); ctx.globalAlpha *= a; shape([[x - r * 0.5, y + r], [x + r * 0.5, y + r], [x + r * 0.3, y - r], [x - r * 0.3, y - r]], col, { lw: 6 }); ell(x, y - r, r * 0.3, r * 0.3, col, { lw: 6 }); ctx.restore(); }
+// Kolosseum-Arena mit Fans (Bildschirm)
+function arena(t, hype = 1) { screen(); const g = ctx.createLinearGradient(0, 0, 0, 400); g.addColorStop(0, "#6ab0e8"); g.addColorStop(1, "#c8e4f8"); ctx.fillStyle = g; ctx.fillRect(0, 0, W, H);
+  rect(-10, 120, W + 20, 860, "#d8b888", { lw: 6 });
+  for (let r = 0; r < 3; r++) { const y0 = 150 + r * 240; rect(-10, y0 + 200, W + 20, 30, "#c8a070", { lw: 5 }); for (let k = 0; k < 7; k++) { const x = 20 + k * 160; ctx.save(); ctx.beginPath(); ctx.moveTo(x, y0 + 200); ctx.lineTo(x, y0 + 70); ctx.arc(x + 60, y0 + 70, 60, Math.PI, 0); ctx.lineTo(x + 120, y0 + 200); ctx.closePath(); ctx.fillStyle = "#5a3a2a"; ctx.fill(); ctx.lineWidth = 5; ctx.strokeStyle = "#1a0f10"; ctx.stroke(); ctx.clip();
+    for (let f = 0; f < 6; f++) { const fx = x + 12 + (f % 3) * 40, fy = y0 + 110 + Math.floor(f / 3) * 55, j = Math.abs(Math.sin(t * 8 + k * 1.7 + f * 2.3 + r)) * 14 * hype, c = ["#e8303a", "#3a8ae8", "#ffd22a", "#3ac06a", "#ff8ab8", "#ffffff"][(k + f + r) % 6];
+      rect(fx - 16, fy - j + 22, 32, 50, c, { lw: 3 }); ell(fx, fy - j, 16, 16, ["#f2c4a4", "#c98f68", "#a8714a", "#f6d2b8"][(k * 3 + f + r) % 4], { lw: 3 }); if ((k + f + r) % 4 === 0) line([[fx + 12, fy - j + 26], [fx + 26, fy - j - 18 - 10 * Math.sin(t * 9 + f)]], { lw: 6, stroke: c }); } ctx.restore(); } }
+  for (let k = 0; k < 4; k++) { const x = 90 + k * 290; rect(x, 30, 8, 120, "#6a4a2a", { lw: 3 }); shape([[x + 8, 34], [x + 90, 54 + Math.sin(t * 4 + k) * 6], [x + 8, 80]], ["#e8303a", "#ffd22a", "#3a8ae8", "#e8303a"][k], { lw: 4 }); }
+  rect(-10, 960, W + 20, 70, "#b8885a", { lw: 6 }); rect(0, 1030, W, H - 1030, "#e8c890", { lw: 0 }); for (let k = 0; k < 40; k++) line([[hash(k, 1) * W, 1060 + hash(k, 2) * 860], [hash(k, 1) * W + 40, 1060 + hash(k, 2) * 860]], { lw: 4, stroke: "#d0b078" }); }
 
 const thumbs = (c) => { c.armR = { a: 1.2, b: 1.7, h: "thumb" }; };
 // ===== Ego-Perspektive (Bildschirmkoordinaten): eigener Arm von unten ins Bild =====
@@ -743,10 +751,10 @@ let BLACK = 0, WHITE = 0, DARK = 0, SHAKE = 0, WOB = 0, HUE = 0, TUN = 0, GRAY =
 function head(t, K) { let i = 0; while (i < K.length - 1 && t > K[i + 1][0]) i++; const A = K[i], B = K[Math.min(i + 1, K.length - 1)]; const u = B[0] > A[0] ? eio(clamp((t - A[0]) / (B[0] - A[0]))) : 0; view(lerp(A[1], B[1], u), lerp(A[2], B[2], u), lerp(A[3], B[3], u)); }
 const flash = (t, t0, d = 0.5, a = 1) => (t >= t0 ? a * (1 - clamp((t - t0) / d)) : 0);
 // --- s0 Hook: Weide, roter Pulli (Ego) ---
-S(0, T.s1, (t) => { WHITE = flash(t, 0, 0.2, 0.5); meadow(t); bull(760, 1020, 0.7, t, { down: 1, ring: 1 }); const b = Math.sin(t * 6) * 20; egoArm(-80, 2200, 200, 1780 + b, { sleeve: "#e8303a" }); egoArm(1160, 2200, 880, 1780 - b, { sleeve: "#e8303a" });
-  comic("🐮 BAUERNHOF", 540, 1560, 72, -0.04, pop(t, 0.3), "#ffffff"); if (t > T.pulli) comic("ROTER PULLI 🔴", 540, 1690, 68, 0.04, pop(t, T.pulli), "#ff5a5a"); });
+S(0, T.s1, (t) => { WHITE = flash(t, 0, 0.2, 0.5); arena(t); bull(760, 1250, 0.8, t, { angry: 1, ring: 1 }); const b = Math.sin(t * 6) * 20; shape([[220, 1760 + b], [860, 1760 - b], [820 + Math.sin(t * 5) * 20, 2000], [260 + Math.sin(t * 5 + 1) * 20, 2000]], "#e8303a", { lw: 7 }); egoArm(-80, 2200, 200, 1780 + b, { sleeve: "#3a3a44" }); egoArm(1160, 2200, 880, 1780 - b, { sleeve: "#3a3a44" });
+  comic("🏟️ TAUSENDE FANS", 540, 1560, 70, -0.04, pop(t, T.fans), "#ffffff"); if (t > T.tuch0) comic("ROTES TUCH 🔴", 540, 1690, 68, 0.04, pop(t, T.tuch0), "#ff5a5a"); });
 // --- s1: Kumpel schreit ---
-S(T.s1, T.s2, (t) => { meadow(t); bull(820, 1020, 0.7, t, { ring: 1, flip: 0 }); view(0, -560, 1.0); person(t, -150, KUMPEL, { turn: 0.3, look: [0.6, 0], smile: -0.6, seed: 8, pose: (c) => { c.mo = t > T.schreit ? 0.5 + 0.5 * Math.abs(Math.sin(t * 12)) : 0.1; c.browUp = 1; c.armR = { a: 2.4, b: 0.4, h: "open" }; c.armL = { a: -2.4, b: -0.4, h: "open" }; } });
+S(T.s1, T.s2, (t) => { arena(t); bull(760, 1300, 0.8, t, { ring: 1, flip: 0 }); view(0, -560, 1.0); person(t, -250, KUMPEL, { y: -520, s: 0.7, turn: 0.3, look: [0.6, 0], smile: -0.6, seed: 8, pose: (c) => { c.mo = t > T.schreit ? 0.5 + 0.5 * Math.abs(Math.sin(t * 12)) : 0.1; c.browUp = 1; c.armR = { a: 2.4, b: 0.4, h: "open" }; c.armL = { a: -2.4, b: -0.4, h: "open" }; } });
   screen(); if (t > T.rot1) comic("BULLEN HASSEN ROT!", 540, 1700, 72, 0.04, pop(t, T.rot1), "#e8303a"); });
 // --- s2: Frage ---
 S(T.s2, T.s3, (t) => { softBg(t, "#fff0d8", "#ffc890"); bull(560, 900, 1.6, t, { ring: 1 }); emoji("❓", 820, 520, 180, pop(t, T.stimmt), Math.sin(t * 3) * 0.1); comic("STIMMT DAS? 🤔", 540, 300, 78, -0.04, pop(t, T.stimmt), "#2a2228"); if (t > T.wuetend) comic("ODER WAS ANDERES?", 540, 1560, 70, 0.04, pop(t, T.wuetend), "#e8303a"); });
@@ -762,16 +770,16 @@ S(T.s5, T.s6, (t) => { softBg(t, "#f4f4f4", "#dcdcdc"); rrect(120, 640, 400, 520
 // --- s6: Teaser ---
 S(T.s6, T.s7, (t) => { softBg(t, "#ffe0d0", "#ff9a7a"); bull(540, 900, 1.5, t, { angry: 1, ring: 1 }); comic("WAS MACHT IHN WÜTEND? 😤", 540, 320, 62, -0.04, pop(t, T.s6), "#2a2228"); comic("GLEICH 👀", 540, 1500, 72, 0.04, pop(t, T.palme), "#ffffff"); });
 // --- s7: Test mit drei Tüchern ---
-S(T.s7, T.s8, (t) => { meadow(t); cloth(150, 1250, "#e8303a", t); cloth(450, 1250, "#3a6ae8", t); cloth(750, 1250, "#ffffff", t); comic("DER TEST 🧪", 540, 380, 80, -0.04, pop(t, T.getestet), "#2a2228"); });
+S(T.s7, T.s8, (t) => { arena(t); cloth(150, 1350, "#e8303a", t); cloth(450, 1350, "#3a6ae8", t); cloth(750, 1350, "#ffffff", t); comic("DER TEST 🧪", 540, 380, 80, -0.04, pop(t, T.getestet), "#2a2228"); });
 // --- s8: auf alle gleich los ---
-S(T.s8, T.s9, (t) => { meadow(t); cloth(150, 1250, "#e8303a", t); cloth(450, 1250, "#3a6ae8", t); cloth(750, 1250, "#ffffff", t); const u = ((t - T.s8) * 0.45) % 1; bull(lerp(1300, -300, u), 1350, 0.8, t, { run: 1, down: 1, angry: 1 });
+S(T.s8, T.s9, (t) => { arena(t); cloth(150, 1350, "#e8303a", t); cloth(450, 1350, "#3a6ae8", t); cloth(750, 1350, "#ffffff", t); const u = ((t - T.s8) * 0.45) % 1; bull(lerp(1300, -300, u), 1500, 0.8, t, { run: 1, down: 1, angry: 1 });
   comic("AUF ALLE GLEICH LOS", 540, 380, 66, -0.04, pop(t, T.s8 + 0.3), "#2a2228"); if (t > T.egal) comic("FARBE EGAL 🤷", 540, 1720, 72, 0.04, pop(t, T.egal), "#e8303a"); });
 // --- s9: rote Puppe steht, Mensch bewegt sich ---
-S(T.s9, T.s10, (t) => { meadow(t); view(0, -560, 1.0); person(t, -260, { ...CAST["kalle"], top: "#e8303a", pants: "#e8303a", skin: "#d8c8b8" }, { turn: 0, look: [0, 0], smile: 0, seed: 1, pose: (c) => { c.blink = 0; } });
+S(T.s9, T.s10, (t) => { arena(t); view(0, -560, 1.0); person(t, -260, { ...CAST["kalle"], top: "#e8303a", pants: "#e8303a", skin: "#d8c8b8" }, { turn: 0, look: [0, 0], smile: 0, seed: 1, pose: (c) => { c.blink = 0; } });
   if (t > T.mensch9) person(t, 260 + Math.sin(t * 5) * 40, CAST["bernd"], { turn: -0.2, smile: 0.5, seed: 3, pose: (c) => { c.armR = { a: 2.2 + 0.5 * Math.sin(t * 9), b: 0.6, h: "open" }; c.armL = { a: -2.2 - 0.5 * Math.sin(t * 9), b: -0.6, h: "open" }; } });
   screen(); comic("ROTE PUPPE 🔴", 270, 1700, 58, -0.04, pop(t, T.puppe), "#e8303a"); if (t > T.mensch9) comic("MENSCH 🏃", 810, 1700, 58, 0.04, pop(t, T.mensch9), "#3a8ae8"); });
 // --- s10: Bulle auf den Menschen ---
-S(T.s10, T.s11, (t) => { meadow(t); view(0, -560, 1.0); person(t, -260, { ...CAST["kalle"], top: "#e8303a", pants: "#e8303a", skin: "#d8c8b8" }, { turn: 0, look: [0, 0], smile: 0, seed: 1 }); const u = ramp(t, T.sofort, T.sofort + 2.5);
+S(T.s10, T.s11, (t) => { arena(t); view(0, -560, 1.0); person(t, -260, { ...CAST["kalle"], top: "#e8303a", pants: "#e8303a", skin: "#d8c8b8" }, { turn: 0, look: [0, 0], smile: 0, seed: 1 }); const u = ramp(t, T.sofort, T.sofort + 2.5);
   person(t, lerp(260, 900, u), CAST["bernd"], { turn: -0.6, smile: -0.8, seed: 3, pose: (c) => { if (u > 0) runPose(c, t, 1.5); c.browUp = 1; } }); screen(); if (u > 0) bull(lerp(-300, 1400, u), 1450, 0.9, t, { run: 1, down: 1, angry: 1, flip: 1 });
   if (t > T.ignoriert) comic("PUPPE IGNORIERT", 540, 380, 66, -0.04, pop(t, T.ignoriert), "#2a2228"); });
 // --- s11: Bewegung, nicht Rot ---
@@ -781,21 +789,21 @@ S(T.s12, T.s13, (t) => { softBg(t, "#ffe8c0", "#e8b878"); cloth(250, 900, "#e830
 // --- s13: Herdentier, Revier ---
 S(T.s13, T.s14, (t) => { meadow(t); bull(330, 1300, 0.7, t, { col: "#f4eedc", horns: 0, down: 1 }); bull(560, 1420, 0.6, t, { col: "#2a2228", horns: 0, down: 1, flip: 1 }); bull(800, 1260, 0.9, t, { ring: 1, flip: 1 }); comic("HERDENTIERE 🐄", 540, 380, 74, -0.04, pop(t, T.herden), "#2a2228"); if (t > T.revier) comic("VERTEIDIGEN IHR REVIER", 540, 1730, 60, 0.04, pop(t, T.revier), "#e8303a"); });
 // --- s14: Rumfuchteln = Bedrohung ---
-S(T.s14, T.s15, (t) => { meadow(t); bull(800, 1080, 0.8, t, { angry: t > T.bedrohung ? 1 : 0, ring: 1 }); view(0, -560, 1.0); kid(t, -250 + 60 * ramp(t, T.rennst, T.rennst + 1.5), 0, 1, { turn: 0.4, smile: 0.6, teeth: 1, pose: (c) => { runPose(c, t, 1.2); c.armR = { a: 2.4 + 0.6 * Math.sin(t * 12), b: 0.5, h: "open" }; } });
+S(T.s14, T.s15, (t) => { arena(t); bull(800, 1300, 0.8, t, { angry: t > T.bedrohung ? 1 : 0, ring: 1 }); view(0, -560, 1.0); kid(t, -250 + 60 * ramp(t, T.rennst, T.rennst + 1.5), 0, 1, { turn: 0.4, smile: 0.6, teeth: 1, pose: (c) => { runPose(c, t, 1.2); c.armR = { a: 2.4 + 0.6 * Math.sin(t * 12), b: 0.5, h: "open" }; } });
   screen(); if (t > T.bedrohung) comic("BEDROHUNG ⚠️", 540, 380, 78, -0.04, pop(t, T.bedrohung), "#e8303a"); });
 // --- s15: ruhig, langsam, Abstand ---
 S(T.s15, T.s16, (t) => { softBg(t, "#e8f4ff", "#c0dcf0"); comic("😌 RUHIG BLEIBEN", 540, 620, 72, -0.03, pop(t, T.ruhig), "#2a2228"); comic("🐢 LANGSAM GEHEN", 540, 920, 72, 0.03, pop(t, T.langsam), "#2a2228"); comic("↔️ ABSTAND HALTEN", 540, 1220, 72, -0.03, pop(t, T.abstand), "#2a2228"); });
 // --- s16: nie zwischen Kuh und Kalb ---
 S(T.s16, T.s17, (t) => { meadow(t); bull(260, 1300, 0.8, t, { col: "#f4eedc", horns: 0, angry: t > T.gefaehrlicher ? 1 : 0, flip: 1 }); bull(860, 1380, 0.45, t, { col: "#f4eedc", horns: 0, down: 1 }); emoji("🚶", 560, 1300, 160); if (t > T.kalb) emoji("❌", 560, 1300, 230, pop(t, T.kalb));
   comic("KUH 🐄 + KALB", 540, 380, 74, -0.04, pop(t, T.s16 + 0.3), "#2a2228"); if (t > T.gefaehrlicher) comic("NIEMALS DAZWISCHEN", 540, 1720, 66, 0.04, pop(t, T.gefaehrlicher), "#e8303a"); });
-// --- s17: Pulli egal ---
-S(T.s17, T.s18, (t) => { softBg(t, "#ffe8e8", "#ffc0c0"); ctx.save(); ctx.translate(540, 860); ctx.rotate(Math.sin(t * 2) * 0.05); shape([[-150, -180], [150, -180], [300, -40], [230, 40], [150, -40], [150, 220], [-150, 220], [-150, -40], [-230, 40], [-300, -40]], "#e8303a", { lw: 8 }); ell(0, -180, 60, 30, "#c8202a", { lw: 6 }); ctx.restore(); comic("DEIN ROTER PULLI?", 540, 320, 70, -0.04, pop(t, T.s17), "#2a2228"); if (t > T.egal17) comic("KOMPLETT EGAL ✅", 540, 1480, 74, 0.04, pop(t, T.egal17), "#1a8a3a"); });
+// --- s17: Tuch egal ---
+S(T.s17, T.s18, (t) => { softBg(t, "#ffe8e8", "#ffc0c0"); cloth(380, 1000, "#e8303a", t, 1); comic("DEIN ROTES TUCH?", 540, 320, 72, -0.04, pop(t, T.s17), "#2a2228"); if (t > T.egal17) comic("KOMPLETT EGAL ✅", 540, 1480, 74, 0.04, pop(t, T.egal17), "#1a8a3a"); });
 // --- s18: Kumpel wedelt – Bulle kommt ---
-S(T.s18, T.s19, (t) => { meadow(t); const u = ramp(t, T.wedelt, T.wedelt + 1.8); bull(lerp(1100, 820, u), 1150, 0.8, t, { run: u > 0 && u < 1 ? 1 : 0, angry: 1, ring: 1, down: u > 0 ? 1 : 0 }); view(0, -560, 1.0);
-  person(t, -150, KUMPEL, { turn: 0.3, look: [0.6, 0], smile: u > 0.5 ? -0.9 : 0.6, seed: 8, pose: (c) => { c.armR = { a: 2.4 + 0.7 * Math.sin(t * 14), b: 0.6, h: "open" }; c.armL = { a: -2.4 - 0.7 * Math.sin(t * 14), b: -0.6, h: "open" }; if (u > 0.5) c.browUp = 1; c.mo = 0.5; } });
-  screen(); comic("GEFÄHRLICH IST…", 540, 340, 72, -0.04, pop(t, T.kumpel), "#2a2228"); if (t > T.wedelt) comic("DER PIÇ, DER WEDELT 🙆", 540, 1700, 64, 0.04, pop(t, T.wedelt), "#e8303a"); });
+S(T.s18, T.s19, (t) => { arena(t); const u = ramp(t, T.wedelt, T.wedelt + 1.8); bull(lerp(1100, 760, u), 1400, 0.8, t, { run: u > 0 && u < 1 ? 1 : 0, angry: 1, ring: 1, down: u > 0 ? 1 : 0 }); view(0, -560, 1.0);
+  const jp = ramp(t, T.springt - 0.2, T.springt + 0.6); person(t, -150, KUMPEL, { y: lerp(-520, 0, jp) - 200 * Math.sin(jp * Math.PI), s: lerp(0.7, 1, jp), turn: 0.3, look: [0.6, 0], smile: u > 0.5 ? -0.9 : 0.6, seed: 8, pose: (c) => { c.armR = { a: 2.4 + 0.7 * Math.sin(t * 14), b: 0.6, h: "open" }; c.armL = { a: -2.4 - 0.7 * Math.sin(t * 14), b: -0.6, h: "open" }; if (u > 0.5) c.browUp = 1; c.mo = 0.5; } });
+  screen(); comic("GEFÄHRLICH IST…", 540, 340, 72, -0.04, pop(t, T.kumpel), "#2a2228"); if (t > T.wedelt) comic("DER PIÇ, DER WEDELT 🙆", 540, 1700, 64, 0.04, pop(t, T.wedelt), "#e8303a"); if (t > T.springt && t < T.wedelt) comic("ER SPRINGT REIN 😱", 540, 1700, 64, 0.04, pop(t, T.springt), "#ffe14a"); });
 // --- s19: Outro ---
-S(T.s19, T.ende + 1, (t) => { meadow(t); bull(840, 1020, 0.6, t, { down: 1, ring: 1 }); view(0, -560, 1.0); kid(t, -100, 0, 1, { smile: 1, teeth: 1, turn: 0, look: [0, 0.1], pose: (c) => { c.armR = { a: 2.6 + 0.3 * Math.sin(t * 10), b: 0.3, h: "open" }; } }); });
+S(T.s19, T.ende + 1, (t) => { arena(t); bull(840, 1300, 0.6, t, { down: 1, ring: 1 }); view(0, -560, 1.0); kid(t, -100, 0, 1, { smile: 1, teeth: 1, turn: 0, look: [0, 0.1], pose: (c) => { c.armR = { a: 2.6 + 0.3 * Math.sin(t * 10), b: 0.3, h: "open" }; } }); });
 
 const FOC = [[540, 1000], [540, 1000], [540, 1000], [540, 1000], [540, 1000], [540, 1000], [540, 1000], [540, 1000], [540, 1000], [540, 1000], [540, 1000], [540, 1000], [540, 1000], [540, 1000], [540, 1000], [540, 1000], [540, 1000], [540, 1000], [540, 1000], [540, 1000]];
 SHOTS.forEach((sh, i) => (sh.f = FOC[i]));

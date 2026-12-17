@@ -1,14 +1,14 @@
 [
  {
   "who": "N",
-  "text": "Ferien auf dem Bauernhof, und du läufst mit deinem roten Pulli über die Weide.",
-  "tts": "Ferien auf dem Bauernhof, und du läufst mit deinem roten Pulli über die Weide.",
+  "text": "Du stehst mitten in einer riesigen Arena, tausende Fans jubeln, und du hältst ein rotes Tuch in der Hand.",
+  "tts": "Du stehst mitten in einer riesigen Arena, tausende Fans jubeln, und du hältst ein rotes Tuch in der Hand.",
   "pause_after": 0.05
  },
  {
   "who": "N",
-  "text": "Und dein Kumpel, dieser Piç, schreit: Bist du verrückt, Bullen hassen Rot!",
-  "tts": "Und dein Kumpel, dieser Pietsch, schreit: Bist du verrückt, Bullen hassen Rot!",
+  "text": "Und dein Kumpel, dieser Piç, schreit von der Tribüne: Bist du verrückt, Bullen hassen Rot!",
+  "tts": "Und dein Kumpel, dieser Pietsch, schreit von der Tribüne: Bist du verrückt, Bullen hassen Rot!",
   "pause_after": 0.3
  },
  {
@@ -91,8 +91,8 @@
  },
  {
   "who": "N",
-  "text": "Darum gilt auf der Weide, ruhig bleiben, langsam gehen und Abstand halten.",
-  "tts": "Darum gilt auf der Weide, ruhig bleiben, langsam gehen und Abstand halten.",
+  "text": "Darum gilt, falls du mal auf einer Weide stehst, ruhig bleiben, langsam gehen und Abstand halten.",
+  "tts": "Darum gilt, falls du mal auf einer Weide stehst, ruhig bleiben, langsam gehen und Abstand halten.",
   "pause_after": 0.05
  },
  {
@@ -103,14 +103,14 @@
  },
  {
   "who": "N",
-  "text": "Dein roter Pulli ist also komplett egal.",
-  "tts": "Dein roter Pulli ist also komplett egal.",
+  "text": "Dein rotes Tuch ist also komplett egal.",
+  "tts": "Dein rotes Tuch ist also komplett egal.",
   "pause_after": 0.05
  },
  {
   "who": "N",
-  "text": "Gefährlich ist eher dein Kumpel, der Piç, der gerade wild mit den Armen rumwedelt.",
-  "tts": "Gefährlich ist eher dein Kumpel, der Pietsch, der gerade wild mit den Armen rumwedelt.",
+  "text": "Gefährlich ist eher dein Kumpel, der Piç, der gerade in die Arena springt und wild mit den Armen rumwedelt.",
+  "tts": "Gefährlich ist eher dein Kumpel, der Pietsch, der gerade in die Arena springt und wild mit den Armen rumwedelt.",
   "pause_after": 0.05
  },
  {

@@ -13,8 +13,8 @@ def loop(i, f, s, e, v, fi="0.4", fo="0.6"):
 one = lambda i, f, s, v, d=3.0: (i, f, s, d, v, "")
 SCN = [T[k] for k in sorted((k for k in T if k[1:].isdigit() and k[0] == "s" and k != "s0"), key=lambda k: int(k[1:]))]
 CUTS = SCN
-SFX = loop("rt", "nature", 0, T["s2"], 0.03, "0.1", "0.5") + loop("rt2", "roomtone", T["s2"], T["ende"], 0.03, "0.1", "0.5") + [
-  one("st", "steps", 0.2, 0.03, 2.0), one("mo", "groan", 1.2, 0.03, 1.0), one("sc", "scream", T["schreit"], 0.03, 1.0), one("th", "think", T["stimmt"], 0.04, 1.2), one("pd", "powerdown", T["rot3"] + 0.3, 0.04, 0.8),
+SFX = loop("rt", "crowd", 0, T["s2"], 0.04, "0.1", "0.5") + loop("rt2", "roomtone", T["s2"], T["ende"], 0.03, "0.1", "0.5") + [
+  one("st", "steps", 0.2, 0.03, 2.0), one("ch0", "cheer", 0.3, 0.04, 2.0), one("sc", "scream", T["schreit"], 0.03, 1.0), one("th", "think", T["stimmt"], 0.04, 1.2), one("pd", "powerdown", T["rot3"] + 0.3, 0.04, 0.8),
   one("pi", "pop", T["zwei"], 0.05, 0.5), one("pi2", "pop", T["drei"], 0.05, 0.5), one("ds", "huh", T["grau"], 0.04, 1.0), one("al", "growl", T["palme"], 0.04, 1.0), one("fl", "flap", T["getestet"], 0.04, 1.0),
   one("ru", "stampede", T["s8"] + 0.3, 0.03, 2.5), one("ru2", "stampede", T["sofort"], 0.03, 2.5), one("ru3", "run", T["sofort"], 0.04, 1.5), one("di", "ding", T["bewegung"], 0.05, 0.6), one("bz", "buzzer", T["rot11"], 0.04, 0.6),
   one("gr", "growl", T["gestresst"], 0.04, 1.0), one("al2", "alert", T["bedrohung"], 0.04, 0.8), one("ch", "chime", T["ruhig"], 0.04, 1.0), one("bz2", "buzzer", T["kalb"], 0.04, 0.6), one("wi", "win", T["egal17"], 0.04, 1.0),
