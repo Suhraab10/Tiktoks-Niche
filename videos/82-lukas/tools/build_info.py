@@ -1,7 +1,7 @@
 # Abspann: (1) „Mach das ➕ weg & abonnier!“ während s16, (2) Account-Karte bis zum Ende
 import json
 D = json.load(open("tools/_timing.json")); T = D["T"]
-s = T["s19"] + 0.1; e2 = D["seg"][-1][-1][2] + 0.15; d1 = e2 - s; d2 = T["ende"] - e2
+s = T[f"s{len(D['seg']) - 1}"] + 0.1; e2 = D["seg"][-1][-1][2] + 0.15; d1 = e2 - s; d2 = T["ende"] - e2
 open("compositions/info.html", "w").write(f'''<template>
   <style>
     @font-face {{ font-family: "Nunito"; font-weight: 900; src: url("assets/fonts/Nunito900.woff2") format("woff2"); }}

@@ -11,7 +11,7 @@ def loop(i, f, s, e, v, fi="0.4", fo="0.6"):
         x += d - 0.25; k += 1
     return out
 one = lambda i, f, s, v, d=3.0: (i, f, s, d, v, "")
-SCN = [T[f"s{i}"] for i in range(1, 20)]
+SCN = [T[k] for k in sorted((k for k in T if k[1:].isdigit() and k[0] == "s" and k != "s0"), key=lambda k: int(k[1:]))]
 CUTS = SCN
 SFX = loop("rt", "roomtone", 0, T["ende"], 0.03, "0.1", "0.5") + loop("ci", "city", T["s5"], T["s6"], 0.03, "0.3", "0.4") + [
   one("n0", "notif", T["abgest"], 0.05, 0.6), one("n1", "notif", T["abgest"] + 0.25, 0.05, 0.6), one("n2", "notif", T["abgest"] + 0.5, 0.05, 0.6), one("hu", "huh", T["lukas1"], 0.05, 1.0),
