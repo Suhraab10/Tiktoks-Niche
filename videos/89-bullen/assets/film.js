@@ -770,10 +770,10 @@ S(T.s5, T.s6, (t) => { softBg(t, "#f4f4f4", "#dcdcdc"); rrect(120, 640, 400, 520
 // --- s6: Teaser ---
 S(T.s6, T.s7, (t) => { softBg(t, "#ffe0d0", "#ff9a7a"); bull(540, 900, 1.5, t, { angry: 1, ring: 1 }); comic("WAS MACHT IHN WÜTEND? 😤", 540, 320, 62, -0.04, pop(t, T.s6), "#2a2228"); comic("GLEICH 👀", 540, 1500, 72, 0.04, pop(t, T.palme), "#ffffff"); });
 // --- s7: Test mit drei Tüchern ---
-S(T.s7, T.s8, (t) => { arena(t); cloth(150, 1350, "#e8303a", t); cloth(450, 1350, "#3a6ae8", t); cloth(750, 1350, "#ffffff", t); comic("DER TEST 🧪", 540, 380, 80, -0.04, pop(t, T.getestet), "#2a2228"); });
+S(T.s7, T.s8, (t) => { arena(t); cloth(150, 1350, "#e8303a", t); cloth(450, 1350, "#3a6ae8", t); cloth(750, 1350, "#ffffff", t); comic("DER TEST 🧪", 540, 380, 80, -0.04, pop(t, T.getestet), "#ffffff"); });
 // --- s8: auf alle gleich los ---
 S(T.s8, T.s9, (t) => { arena(t); cloth(150, 1350, "#e8303a", t); cloth(450, 1350, "#3a6ae8", t); cloth(750, 1350, "#ffffff", t); const u = ((t - T.s8) * 0.45) % 1; bull(lerp(1300, -300, u), 1500, 0.8, t, { run: 1, down: 1, angry: 1 });
-  comic("AUF ALLE GLEICH LOS", 540, 380, 66, -0.04, pop(t, T.s8 + 0.3), "#2a2228"); if (t > T.egal) comic("FARBE EGAL 🤷", 540, 1720, 72, 0.04, pop(t, T.egal), "#e8303a"); });
+  comic("AUF ALLE GLEICH LOS", 540, 380, 66, -0.04, pop(t, T.s8 + 0.3), "#ffffff"); if (t > T.egal) comic("FARBE EGAL 🤷", 540, 1720, 72, 0.04, pop(t, T.egal), "#e8303a"); });
 // --- s9: rote Puppe steht, Mensch bewegt sich ---
 S(T.s9, T.s10, (t) => { arena(t); view(0, -560, 1.0); person(t, -260, { ...CAST["kalle"], top: "#e8303a", pants: "#e8303a", skin: "#d8c8b8" }, { turn: 0, look: [0, 0], smile: 0, seed: 1, pose: (c) => { c.blink = 0; } });
   if (t > T.mensch9) person(t, 260 + Math.sin(t * 5) * 40, CAST["bernd"], { turn: -0.2, smile: 0.5, seed: 3, pose: (c) => { c.armR = { a: 2.2 + 0.5 * Math.sin(t * 9), b: 0.6, h: "open" }; c.armL = { a: -2.2 - 0.5 * Math.sin(t * 9), b: -0.6, h: "open" }; } });
@@ -781,7 +781,7 @@ S(T.s9, T.s10, (t) => { arena(t); view(0, -560, 1.0); person(t, -260, { ...CAST[
 // --- s10: Bulle auf den Menschen ---
 S(T.s10, T.s11, (t) => { arena(t); view(0, -560, 1.0); person(t, -260, { ...CAST["kalle"], top: "#e8303a", pants: "#e8303a", skin: "#d8c8b8" }, { turn: 0, look: [0, 0], smile: 0, seed: 1 }); const u = ramp(t, T.sofort, T.sofort + 2.5);
   person(t, lerp(260, 900, u), CAST["bernd"], { turn: -0.6, smile: -0.8, seed: 3, pose: (c) => { if (u > 0) runPose(c, t, 1.5); c.browUp = 1; } }); screen(); if (u > 0) bull(lerp(-300, 1400, u), 1450, 0.9, t, { run: 1, down: 1, angry: 1, flip: 1 });
-  if (t > T.ignoriert) comic("PUPPE IGNORIERT", 540, 380, 66, -0.04, pop(t, T.ignoriert), "#2a2228"); });
+  if (t > T.ignoriert) comic("PUPPE IGNORIERT", 540, 380, 66, -0.04, pop(t, T.ignoriert), "#ffffff"); });
 // --- s11: Bewegung, nicht Rot ---
 S(T.s11, T.s12, (t) => { softBg(t, "#e8ffe8", "#b8f0b8"); comic("BEWEGUNG ✅", 540, 760, 86, -0.04, pop(t, T.bewegung), "#1a8a3a"); if (t > T.rot11) comic("ROT ❌", 540, 1180, 86, 0.04, pop(t, T.rot11), "#e8303a"); });
 // --- s12: Stierkampf: Tradition, gestresst ---
@@ -801,7 +801,7 @@ S(T.s17, T.s18, (t) => { softBg(t, "#ffe8e8", "#ffc0c0"); cloth(380, 1000, "#e83
 // --- s18: Kumpel wedelt – Bulle kommt ---
 S(T.s18, T.s19, (t) => { arena(t); const u = ramp(t, T.wedelt, T.wedelt + 1.8); bull(lerp(1100, 760, u), 1400, 0.8, t, { run: u > 0 && u < 1 ? 1 : 0, angry: 1, ring: 1, down: u > 0 ? 1 : 0 }); view(0, -560, 1.0);
   const jp = ramp(t, T.springt - 0.2, T.springt + 0.6); person(t, -150, KUMPEL, { y: lerp(-520, 0, jp) - 200 * Math.sin(jp * Math.PI), s: lerp(0.7, 1, jp), turn: 0.3, look: [0.6, 0], smile: u > 0.5 ? -0.9 : 0.6, seed: 8, pose: (c) => { c.armR = { a: 2.4 + 0.7 * Math.sin(t * 14), b: 0.6, h: "open" }; c.armL = { a: -2.4 - 0.7 * Math.sin(t * 14), b: -0.6, h: "open" }; if (u > 0.5) c.browUp = 1; c.mo = 0.5; } });
-  screen(); comic("GEFÄHRLICH IST…", 540, 340, 72, -0.04, pop(t, T.kumpel), "#2a2228"); if (t > T.wedelt) comic("DER PIÇ, DER WEDELT 🙆", 540, 1700, 64, 0.04, pop(t, T.wedelt), "#e8303a"); if (t > T.springt && t < T.wedelt) comic("ER SPRINGT REIN 😱", 540, 1700, 64, 0.04, pop(t, T.springt), "#ffe14a"); });
+  screen(); comic("GEFÄHRLICH IST…", 540, 340, 72, -0.04, pop(t, T.kumpel), "#ffffff"); if (t > T.wedelt) comic("DER PIÇ, DER WEDELT 🙆", 540, 1700, 64, 0.04, pop(t, T.wedelt), "#e8303a"); if (t > T.springt && t < T.wedelt) comic("ER SPRINGT REIN 😱", 540, 1700, 64, 0.04, pop(t, T.springt), "#ffe14a"); });
 // --- s19: Outro ---
 S(T.s19, T.ende + 1, (t) => { arena(t); bull(840, 1300, 0.6, t, { down: 1, ring: 1 }); view(0, -560, 1.0); kid(t, -100, 0, 1, { smile: 1, teeth: 1, turn: 0, look: [0, 0.1], pose: (c) => { c.armR = { a: 2.6 + 0.3 * Math.sin(t * 10), b: 0.3, h: "open" }; } }); });
 
