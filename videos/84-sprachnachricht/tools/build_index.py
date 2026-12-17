@@ -15,9 +15,9 @@ SCN = [T[k] for k in sorted((k for k in T if k[1:].isdigit() and k[0] == "s" and
 CUTS = SCN
 SFX = loop("rt", "roomtone", 0, T["ende"], 0.03, "0.1", "0.5") + [
   one("tp", "tap", 0.3, 0.05, 0.5), one("n1", "notif", T["sprach1"], 0.05, 0.6), one("hu", "huh", T["sieben"], 0.04, 1.0), one("th", "think", T["warum"], 0.04, 1.2),
-  one("di", "ding", T["sechs"] + 0.4, 0.05, 0.6), one("p0", "pop", T["unwahr"], 0.05, 0.5), one("p1", "pop", T["unwahr"] + 0.3, 0.05, 0.5), one("p2", "pop", T["logisch4"], 0.05, 0.5),
-  one("ap", "applause", T["show"], 0.03, 1.5), one("co", "coins", T["minute"], 0.04, 1.2), one("rs", "recordscratch", T["logisch7"] - 0.2, 0.04, 1.0), one("kb", "keyboard", T["tippen"], 0.03, 1.5),
-  one("ti", "tick", T["laut"], 0.03, 1.2), one("rw", "rewind", T["eich"], 0.04, 1.0), one("n2", "notif", T["acht"], 0.05, 0.6), one("n3", "notif", T["neun"] - 0.3, 0.05, 0.6), one("tr", "trombone", T["zeit18"] + 0.3, 0.04, 1.5),
+  one("di", "ding", T["sechs"] + 0.4, 0.05, 0.6), one("sk", "sparkle", T["crush"], 0.04, 1.2), one("hb", "heartbeat", T["aufmerk"], 0.04, 1.5), one("rs", "recordscratch", T["s6"] - 0.1, 0.05, 1.0),
+  one("hx", "heartbreak", T["hoff"] + 0.2, 0.04, 1.2), one("bo", "bonk", T["bruder"], 0.05, 0.6), one("kb", "keyboard", T["tippen"], 0.03, 1.5), one("ti", "tick", T["anhoeren"], 0.03, 1.2),
+  one("rw", "rewind", T["eich"], 0.04, 1.0), one("n3", "notif", T["neun"] - 0.3, 0.05, 0.6), one("gs", "gasp", T["kumpel"] + 0.2, 0.04, 1.0), one("st", "stamp", T["offiziell"], 0.06, 0.6), one("tr", "trombone", T["offiziell"] + 0.3, 0.04, 1.5),
   *[one(f"w{k}", "whoosh", c - 0.15, 0.04, 0.6) for k, c in enumerate(CUTS)]]
 SFX = [x for x in SFX if os.path.exists(f"assets/sfx/{x[1]}.mp3")]
 comp = lambda i, src, s, d, tr, z, kind="graphics": f'      <div id="{i}" data-composition-id="{i}" data-composition-src="compositions/{src}.html" data-start="{s:.2f}" data-duration="{d:.2f}" data-track-index="{tr}" data-track-kind="{kind}" data-width="1080" data-height="1920" style="z-index:{z}"></div>'

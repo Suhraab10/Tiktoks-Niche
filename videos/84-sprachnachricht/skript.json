@@ -1,20 +1,20 @@
 [
   {
     "who": "N",
-    "text": "Du fragst deinen Kumpel Marvin nur, ob er heute Abend mitkommt.",
-    "tts": "Du fragst deinen Kumpel Marvin nur, ob er heute Abend mitkommt.",
+    "text": "Du fragst Lena nur, ob sie heute Abend mitkommt.",
+    "tts": "Du fragst Lena nur, ob sie heute Abend mitkommt.",
     "pause_after": 0.05
   },
   {
     "who": "N",
-    "text": "Und Marvin schickt dir eine Sprachnachricht, sieben Minuten und zwölf Sekunden lang.",
-    "tts": "Und Marvin schickt dir eine Sprachnachricht, sieben Minuten und zwölf Sekunden lang.",
+    "text": "Und Lena schickt dir eine Sprachnachricht, sieben Minuten und zwölf Sekunden lang.",
+    "tts": "Und Lena schickt dir eine Sprachnachricht, sieben Minuten und zwölf Sekunden lang.",
     "pause_after": 0.05
   },
   {
     "who": "N",
-    "text": "Warum redet dieser eine Piç eigentlich immer so lange?",
-    "tts": "Warum redet dieser eine Pietsch eigentlich immer so lange?",
+    "text": "Warum redet sie eigentlich immer so lange?",
+    "tts": "Warum redet sie eigentlich immer so lange?",
     "pause_after": 0.05
   },
   {
@@ -25,32 +25,38 @@
   },
   {
     "who": "N",
-    "text": "Dafür gibt es drei Erklärungen, zwei ziemlich unwahrscheinliche und eine logische.",
-    "tts": "Dafür gibt es drei Erklärungen, zwei ziemlich unwahrscheinliche und eine logische.",
+    "text": "Vielleicht denkst du jetzt, Lena hat einen Crush auf dich.",
+    "tts": "Vielleicht denkst du jetzt, Lena hat einen Crush auf dich.",
     "pause_after": 0.05
   },
   {
     "who": "N",
-    "text": "Erstens, Marvin ist heimlich Podcaster und übt jeden Tag für seine eigene Show.",
-    "tts": "Erstens, Marvin ist heimlich Podcaster und übt jeden Tag für seine eigene Show.",
+    "text": "Sie will deine Aufmerksamkeit und liebt es einfach, mit dir zu reden, darum werden die Audios so lang.",
+    "tts": "Sie will deine Aufmerksamkeit und liebt es einfach, mit dir zu reden, darum werden die Audios so lang.",
+    "pause_after": 0.4
+  },
+  {
+    "who": "N",
+    "text": "Hoff nicht, du Piç, denn hier kommt die Wahrheit.",
+    "tts": "Hoff nicht, du Pietsch, denn hier kommt die Wahrheit.",
     "pause_after": 0.05
   },
   {
     "who": "N",
-    "text": "Zweitens, Marvin wird pro Minute bezahlt, von einer geheimen Sprachnachrichten-Firma.",
-    "tts": "Zweitens, Marvin wird pro Minute bezahlt, von einer geheimen Sprachnachrichten-Firma.",
+    "text": "Lena gibt sich bei dir einfach keine Mühe, weil sie dich sowieso wie einen Bruder sieht.",
+    "tts": "Lena gibt sich bei dir einfach keine Mühe, weil sie dich sowieso wie einen Bruder sieht.",
     "pause_after": 0.05
   },
   {
     "who": "N",
-    "text": "Okay, jetzt die logische Erklärung, und die erklärt eine Menge.",
-    "tts": "Okay, jetzt die logische Erklärung, und die erklärt eine Menge.",
+    "text": "Sie denkt nicht vorher nach, was sie sagen will, sondern redet einfach drauflos.",
+    "tts": "Sie denkt nicht vorher nach, was sie sagen will, sondern redet einfach drauflos.",
     "pause_after": 0.05
   },
   {
     "who": "N",
-    "text": "Sprechen ist für dein Gehirn viel einfacher als Schreiben.",
-    "tts": "Sprechen ist für dein Gehirn viel einfacher als Schreiben.",
+    "text": "Und Sprechen ist für dein Gehirn viel einfacher als Schreiben.",
+    "tts": "Und Sprechen ist für dein Gehirn viel einfacher als Schreiben.",
     "pause_after": 0.05
   },
   {
@@ -61,14 +67,14 @@
   },
   {
     "who": "N",
-    "text": "Beim Sprechen plapperst du einfach drauflos, und nichts wird vorher aussortiert.",
-    "tts": "Beim Sprechen plapperst du einfach drauflos, und nichts wird vorher aussortiert.",
+    "text": "Beim Sprechen wird nichts aussortiert, alles kommt ungefiltert raus.",
+    "tts": "Beim Sprechen wird nichts aussortiert, alles kommt ungefiltert raus.",
     "pause_after": 0.05
   },
   {
     "who": "N",
-    "text": "Für Marvin ist das bequem, aber für dich ist es Arbeit.",
-    "tts": "Für Marvin ist das bequem, aber für dich ist es Arbeit.",
+    "text": "Für Lena ist das bequem, aber für dich ist es Arbeit.",
+    "tts": "Für Lena ist das bequem, aber für dich ist es Arbeit.",
     "pause_after": 0.05
   },
   {
@@ -85,33 +91,27 @@
   },
   {
     "who": "N",
-    "text": "Und viele denken beim Reden laut, sie merken gar nicht, wie lange sie schon sprechen.",
-    "tts": "Und viele denken beim Reden laut, sie merken gar nicht, wie lange sie schon sprechen.",
+    "text": "Der Trick ist die doppelte Geschwindigkeit, dann klingt Lena zwar wie ein Eichhörnchen, aber du bist doppelt so schnell fertig.",
+    "tts": "Der Trick ist die doppelte Geschwindigkeit, dann klingt Lena zwar wie ein Eichhörnchen, aber du bist doppelt so schnell fertig.",
     "pause_after": 0.05
   },
   {
     "who": "N",
-    "text": "Der Trick ist die doppelte Geschwindigkeit, dann klingt Marvin zwar wie ein Eichhörnchen, aber du bist doppelt so schnell fertig.",
-    "tts": "Der Trick ist die doppelte Geschwindigkeit, dann klingt Marvin zwar wie ein Eichhörnchen, aber du bist doppelt so schnell fertig.",
+    "text": "Am Abend kommt dann noch eine Nachricht von Lena, diesmal neun Minuten lang.",
+    "tts": "Am Abend kommt dann noch eine Nachricht von Lena, diesmal neun Minuten lang.",
     "pause_after": 0.05
   },
   {
     "who": "N",
-    "text": "Oder du antwortest einfach mit einer Sprachnachricht von acht Minuten.",
-    "tts": "Oder du antwortest einfach mit einer Sprachnachricht von acht Minuten.",
-    "pause_after": 0.05
-  },
-  {
-    "who": "N",
-    "text": "Am Abend kommt dann noch eine Nachricht von Marvin, diesmal neun Minuten lang.",
-    "tts": "Am Abend kommt dann noch eine Nachricht von Marvin, diesmal neun Minuten lang.",
-    "pause_after": 0.05
-  },
-  {
-    "who": "N",
-    "text": "Und ganz am Ende sagt er nur, dass er doch nicht kommt, weil er keine Zeit hat.",
-    "tts": "Und ganz am Ende sagt er nur, dass er doch nicht kommt, weil er keine Zeit hat.",
+    "text": "Und ganz am Ende fragt sie nur, ob du ihr die Nummer von deinem Kumpel geben kannst.",
+    "tts": "Und ganz am Ende fragt sie nur, ob du ihr die Nummer von deinem Kumpel geben kannst.",
     "pause_after": 0.3
+  },
+  {
+    "who": "N",
+    "text": "Damit ist die Bruder-Zone jetzt offiziell bestätigt.",
+    "tts": "Damit ist die Bruder-Zone jetzt offiziell bestätigt.",
+    "pause_after": 0.05
   },
   {
     "who": "N",
