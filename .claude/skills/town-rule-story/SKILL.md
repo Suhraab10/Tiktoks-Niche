@@ -380,3 +380,8 @@ Vorlage: `videos/12-superkraefte/` – eigene Canvas-2D-Engine statt Three.js (`
 - **Einblendungen (comic) müssen ins Bild passen:** max. 80 px, automatisch auf ≤ 880 px Breite verkleinert (`comic()` in `p5_world.js` von Video 79–81 ist die Vorlage). Lieber kurze Wörter.
 - **Stimme auf Lücken prüfen:** VoiceStudio verschluckt manchmal kurze Satzfetzen nach Punkt/Doppelpunkt. Kurze Fragmente zu ganzen Sätzen verbinden; nach jeder TTS Whisper-Abgleich mit dem Skript (`vcheck.py`-Prinzip), bei Lücken neuer Seed (`VS_SEED`).
 - Untertitel-Kontur (Wunsch des Creators, ab Upgrade 72–78): dünner – `-webkit-text-stroke: 16px` (statt 30px), Schatten `0 5px 0`, Sprecher-Label 6px.
+
+## Running Gag „Piç“ (Wunsch des Creators, ab Video 82 – in JEDEM neuen Video)
+- Mindestens einmal pro Video das Wort **„Piç“** einbauen, passend im Satz (z. B. „Warum antwortet dieser eine Piç eigentlich nie?“, „Und dieser Piç von Mücke …“).
+- In `skript.json`: `text` mit „Piç“ (Untertitel), `tts` mit **„Pietsch“** → die Stimme spricht es wie „Peach“ (mit Whisper geprüft).
+- Nicht als Beleidigung gegen echte Personen oder Gruppen, nur liebevoll-frech gegen Figuren/Dinge im Video.
