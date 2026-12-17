@@ -373,3 +373,9 @@ Vorlage: `videos/12-superkraefte/` – eigene Canvas-2D-Engine statt Three.js (`
 - **Alles visuell erklären** (Zahlen als Bild: z. B. Sonnen, die ins Loch gesaugt werden; Pfeile für Kräfte; Zeitlupe/Einfrieren).
 - **Alle 1,5–2 s ein neues Bild oder eine sichtbare Veränderung.** Technik in `p4_shots.js` (Video 66): Beat-Kamera im Compositing – jeder Shot wird in Beats à ~1,8 s geteilt, jeder Beat bekommt einen neuen Ausschnitt (Zoom 1 / 1,32 / 1,12 / 1,5 um den Fokuspunkt `FOC[i]`, leichte Drehung, langsame Fahrt) plus kurzen Schnitt-Blitz; dazu echte Unterszenen an Wort-Markern.
 - Vorlage: `videos/66-schwarzes-loch/` (Weltraum-Welt `p5_world.js`, `tools/sfx_mix.py` für leise, seltene SFX, `tools/finish.sh` Render + Mix).
+
+## Ruhe im Bild (Kritik des Creators, ab Video 79)
+
+- **Kamera nicht übertreiben:** kein automatischer Neu-Ausschnitt alle 1,8 s. Ein Ausschnitt pro Szene, höchstens 2–4 % langsame Fahrt; Übergänge dezent (Zoom-Stoß ≤ 5 %, kein Drehen, Blitz ≤ 0,15). Neues Bild nur, wenn der Inhalt es verlangt.
+- **Einblendungen (comic) müssen ins Bild passen:** max. 80 px, automatisch auf ≤ 880 px Breite verkleinert (`comic()` in `p5_world.js` von Video 79–81 ist die Vorlage). Lieber kurze Wörter.
+- **Stimme auf Lücken prüfen:** VoiceStudio verschluckt manchmal kurze Satzfetzen nach Punkt/Doppelpunkt. Kurze Fragmente zu ganzen Sätzen verbinden; nach jeder TTS Whisper-Abgleich mit dem Skript (`vcheck.py`-Prinzip), bei Lücken neuer Seed (`VS_SEED`).
