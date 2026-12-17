@@ -675,7 +675,7 @@ S(T.s4, T.s5, (t) => { nightBg(t, "#1a1430", "#3a2a5a"); const E = ["👁️", "
   E.forEach((e, k) => { const t0 = lerp(T.sehen, T.fuehlen, k / 4), a = pop(t, t0); const x = 540 + (k - 2) * 170; emoji(e, x, 1000, 130, a); if (a > 0) text(L[k], x, 1110, 30, { font: "Nunito", weight: "900", fill: "#ffffff" }); });
   comic("EIN GEHEIMER SINN 🤫", 540, 640, 64, -0.03, pop(t, T.sinn), "#ffe14a"); if (t > T.fuehlen + 0.6) comic("+ NR. 6 ❓", 540, 1420, 120, 0.04, pop(t, T.fuehlen + 0.6), "#3ae8ff"); });
 // --- s5: Propriozeption – Körper weiß, wo er ist ---
-S(T.s5, T.s6, (t) => { if (t < T.weiss - 0.2) { nightBg(t, "#1a1430", "#3a2a5a"); comic("PROPRIO-", 540, 820, 140, -0.03, pop(t, T.proprio), "#3ae8ff"); comic("ZEPTION", 540, 980, 140, -0.03, pop(t, T.proprio + 0.25), "#3ae8ff"); }
+S(T.s5, T.s6, (t) => { if (t < T.weiss - 0.2) { nightBg(t, "#1a1430", "#3a2a5a"); comic("KÖRPER-", 540, 820, 140, -0.03, pop(t, T.proprio), "#3ae8ff"); comic("SINN 🧠", 540, 980, 140, -0.03, pop(t, T.proprio + 0.25), "#3ae8ff"); }
   else { view(-150, -560, 1.25); room(t, { day: 1 }); const k = ramp(t, T.weiss, T.weiss + 1.0); kid(t, -150, 0, 1, { open: 0.08, smile: 0.6, turn: 0, pose: (c) => { c.armR = { a: lerp(0.15, 0.9, k), b: lerp(0.1, 2.6, k), h: "point" }; } });
     screen(); comic("AUGEN ZU – FINGER AUF DIE NASE 👃", 540, 660, 44, -0.03, pop(t, T.weiss), "#ffe14a"); if (t > T.weiss + 1.2) comic("TRIFFT! ✔", 540, 1540, 100, 0.03, pop(t, T.weiss + 1.2), "#3a8a3a"); } });
 // --- s6: Abo-Pause ---
