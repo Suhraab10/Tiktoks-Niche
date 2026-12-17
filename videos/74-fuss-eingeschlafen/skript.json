@@ -61,8 +61,8 @@
  },
  {
   "who": "N",
-  "text": "Darum fühlt sich der Fuß taub an. Die Leitung ist blockiert.",
-  "tts": "Darum fühlt sich der Fuß taub an. Die Leitung ist blockiert.",
+  "text": "Darum fühlt sich der Fuß taub an, weil die Leitung blockiert ist.",
+  "tts": "Darum fühlt sich der Fuß taub an, weil die Leitung blockiert ist.",
   "pause_after": 0.05
  },
  {

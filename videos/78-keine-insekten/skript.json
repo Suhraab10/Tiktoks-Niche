@@ -109,8 +109,8 @@
  },
  {
   "who": "N",
-  "text": "Okay, ich wünsch mir die Insekten zurück! Die Mücke sticht. Na gut, du darfst bleiben.",
-  "tts": "Okay, ich wünsch mir die Insekten zurück! Die Mücke sticht. Na gut, du darfst bleiben.",
+  "text": "Okay, ich wünsch mir die Insekten zurück! Autsch, die Mücke sticht mich. Na gut, du darfst bleiben.",
+  "tts": "Okay, ich wünsch mir die Insekten zurück! Autsch, die Mücke sticht mich. Na gut, du darfst bleiben.",
   "pause_after": 0.05
  },
  {

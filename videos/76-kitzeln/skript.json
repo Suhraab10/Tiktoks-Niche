@@ -31,8 +31,8 @@
  },
  {
   "who": "N",
-  "text": "Dein Gehirn hat einen Spoiler-Alarm. Er verrät dir alles im Voraus.",
-  "tts": "Dein Gehirn hat einen Spoiler-Alarm. Er verrät dir alles im Voraus.",
+  "text": "Dein Gehirn hat einen Spoiler-Alarm, der dir alles im Voraus verrät.",
+  "tts": "Dein Gehirn hat einen Spoiler-Alarm, der dir alles im Voraus verrät.",
   "pause_after": 0.05
  },
  {
@@ -67,8 +67,8 @@
  },
  {
   "who": "N",
-  "text": "Kitzeln braucht aber Überraschung. Ohne Überraschung: kein Kitzeln.",
-  "tts": "Kitzeln braucht aber Überraschung. Ohne Überraschung: kein Kitzeln.",
+  "text": "Kitzeln braucht aber Überraschung, und ohne Überraschung gibt es kein Kitzeln.",
+  "tts": "Kitzeln braucht aber Überraschung, und ohne Überraschung gibt es kein Kitzeln.",
   "pause_after": 0.05
  },
  {

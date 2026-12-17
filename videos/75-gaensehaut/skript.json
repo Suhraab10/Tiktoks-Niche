@@ -7,8 +7,8 @@
  },
  {
   "who": "N",
-  "text": "Dir ist kalt. Oder dein Lieblingslied läuft. Plötzlich stellen sich die Haare auf.",
-  "tts": "Dir ist kalt. Oder dein Lieblingslied läuft. Plötzlich stellen sich die Haare auf.",
+  "text": "Dir ist kalt, oder dein Lieblingslied läuft, und plötzlich stellen sich die Haare auf.",
+  "tts": "Dir ist kalt, oder dein Lieblingslied läuft, und plötzlich stellen sich die Haare auf.",
   "pause_after": 0.05
  },
  {
@@ -73,8 +73,8 @@
  },
  {
   "who": "N",
-  "text": "Darum bekommst du auch bei Angst Gänsehaut. Zum Beispiel beim Horrorfilm.",
-  "tts": "Darum bekommst du auch bei Angst Gänsehaut. Zum Beispiel beim Horrorfilm.",
+  "text": "Darum bekommst du auch bei Angst Gänsehaut, zum Beispiel beim Horrorfilm.",
+  "tts": "Darum bekommst du auch bei Angst Gänsehaut, zum Beispiel beim Horrorfilm.",
   "pause_after": 0.05
  },
  {

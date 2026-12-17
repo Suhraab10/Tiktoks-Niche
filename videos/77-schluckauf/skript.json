@@ -85,14 +85,14 @@
  },
  {
   "who": "N",
-  "text": "Unsere Vorfahren lebten im Wasser. Das alte Programm läuft noch in dir.",
-  "tts": "Unsere Vorfahren lebten im Wasser. Das alte Programm läuft noch in dir.",
+  "text": "Unsere Vorfahren lebten im Wasser, und das alte Programm läuft noch in dir.",
+  "tts": "Unsere Vorfahren lebten im Wasser, und das alte Programm läuft noch in dir.",
   "pause_after": 0.05
  },
  {
   "who": "N",
-  "text": "Sogar Babys im Bauch haben Schluckauf. Vielleicht trainieren sie so das Atmen.",
-  "tts": "Sogar Babys im Bauch haben Schluckauf. Vielleicht trainieren sie so das Atmen.",
+  "text": "Sogar Babys im Bauch haben Schluckauf, vielleicht trainieren sie so das Atmen.",
+  "tts": "Sogar Babys im Bauch haben Schluckauf, vielleicht trainieren sie so das Atmen.",
   "pause_after": 0.05
  },
  {
