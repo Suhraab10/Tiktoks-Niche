@@ -379,3 +379,4 @@ Vorlage: `videos/12-superkraefte/` – eigene Canvas-2D-Engine statt Three.js (`
 - **Kamera nicht übertreiben:** kein automatischer Neu-Ausschnitt alle 1,8 s. Ein Ausschnitt pro Szene, höchstens 2–4 % langsame Fahrt; Übergänge dezent (Zoom-Stoß ≤ 5 %, kein Drehen, Blitz ≤ 0,15). Neues Bild nur, wenn der Inhalt es verlangt.
 - **Einblendungen (comic) müssen ins Bild passen:** max. 80 px, automatisch auf ≤ 880 px Breite verkleinert (`comic()` in `p5_world.js` von Video 79–81 ist die Vorlage). Lieber kurze Wörter.
 - **Stimme auf Lücken prüfen:** VoiceStudio verschluckt manchmal kurze Satzfetzen nach Punkt/Doppelpunkt. Kurze Fragmente zu ganzen Sätzen verbinden; nach jeder TTS Whisper-Abgleich mit dem Skript (`vcheck.py`-Prinzip), bei Lücken neuer Seed (`VS_SEED`).
+- Untertitel-Kontur (Wunsch des Creators, ab Upgrade 72–78): dünner – `-webkit-text-stroke: 16px` (statt 30px), Schatten `0 5px 0`, Sprecher-Label 6px.
