@@ -723,7 +723,7 @@ const flash = (t, t0, d = 0.5, a = 1) => (t >= t0 ? a * (1 - clamp((t - t0) / d)
 // --- s0 Hook: Ego – Gruppenchat, Stimmen trudeln ein ---
 S(0, T.s1, (t) => { WHITE = flash(t, 0, 0.25, 0.6); softBg(t); const n = Math.min(7, Math.floor(ramp(t, 0.3, T.sieben + 0.2) * 7.99));
   egoPhone(t, () => { bub("Mia", FR8[0][1], "Wochenende was machen? 🥳", -380, pop(t, 0.1)); poll(-200, n, t, pop(t, 0.3)); for (let k = 0; k < 3; k++) bub(FR8[k + 1][0], FR8[k + 1][1], ["Bin dabei!! 🙌", "Safe 💯", "Jaaa 🔥"][k], 160 + k * 110, pop(t, T.abgest + 0.25 * k), false, 30); }, { title: "Wochenende 🎉", sub: "8 Mitglieder" });
-  comic("7 VON 8 ✅", 540, 200, 80, -0.04, pop(t, T.sieben), "#ffffff"); });
+  comic("7 VON 8 ✅", 540, 1700, 80, -0.04, pop(t, T.sieben), "#ffffff"); });
 // --- s1: Nur einer nicht – Lukas ---
 S(T.s1, T.s2, (t) => { softBg(t, "#ffe0b0", "#ffb0a0"); egoPhone(t, () => { poll(-380, 7, t, 1); bub("", "", "@Lukas ??? 👀", 30, pop(t, T.einer), true); bub("", "", "LUKAS!!! 😤", 140, pop(t, T.lukas1 + 0.3), true); }, { title: "Wochenende 🎉", sub: "Lukas hat nicht abgestimmt" });
   comic("SCHON WIEDER LUKAS 🙄", 540, 200, 74, 0.04, pop(t, T.lukas1), "#ffe14a"); });
