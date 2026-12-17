@@ -1,122 +1,122 @@
 [
- {
-  "who": "N",
-  "text": "Hick! Dein Schluckauf ist ein Überbleibsel von Kaulquappen. Kein Witz.",
-  "tts": "Hick! Dein Schluckauf ist ein Überbleibsel von Kaulquappen. Kein Witz.",
-  "pause_after": 0.05
- },
- {
-  "who": "N",
-  "text": "Zu schnell gegessen, Cola getrunken, zu viel gelacht. Und plötzlich: Hick!",
-  "tts": "Zu schnell gegessen, Cola getrunken, zu viel gelacht. Und plötzlich: Hick!",
-  "pause_after": 0.05
- },
- {
-  "who": "N",
-  "text": "Immer wieder. Du kannst es nicht steuern und nicht stoppen.",
-  "tts": "Immer wieder. Du kannst es nicht steuern und nicht stoppen.",
-  "pause_after": 0.05
- },
- {
-  "who": "N",
-  "text": "Was passiert da eigentlich? Und wozu dieser Reflex?",
-  "tts": "Was passiert da eigentlich? Und wozu dieser Reflex?",
-  "pause_after": 0.05
- },
- {
-  "who": "N",
-  "text": "Schluckauf wirkt völlig nutzlos. Genau das ist das Rätsel.",
-  "tts": "Schluckauf wirkt völlig nutzlos. Genau das ist das Rätsel.",
-  "pause_after": 0.05
- },
- {
-  "who": "N",
-  "text": "Die Spur führt Millionen Jahre zurück.",
-  "tts": "Die Spur führt Millionen Jahre zurück.",
-  "pause_after": 0.05
- },
- {
-  "who": "N",
-  "text": "Und am Ende kommt ein unglaublicher Rekord.",
-  "tts": "Und am Ende kommt ein unglaublicher Rekord.",
-  "pause_after": 0.05
- },
- {
-  "who": "N",
-  "text": "Unter deiner Lunge liegt ein Muskel: das Zwerchfell. Damit atmest du.",
-  "tts": "Unter deiner Lunge liegt ein Muskel: das Zwerchfell. Damit atmest du.",
-  "pause_after": 0.05
- },
- {
-  "who": "N",
-  "text": "Beim Schluckauf zuckt es plötzlich. Du saugst blitzschnell Luft ein.",
-  "tts": "Beim Schluckauf zuckt es plötzlich. Du saugst blitzschnell Luft ein.",
-  "pause_after": 0.05
- },
- {
-  "who": "N",
-  "text": "Doch im Hals schnappt sofort eine Klappe zu. Die Luft knallt dagegen. Hick!",
-  "tts": "Doch im Hals schnappt sofort eine Klappe zu. Die Luft knallt dagegen. Hick!",
-  "pause_after": 0.05
- },
- {
-  "who": "N",
-  "text": "Auslöser: ein gereizter Nerv, etwa durch einen vollen Magen.",
-  "tts": "Auslöser: ein gereizter Nerv, etwa durch einen vollen Magen.",
-  "pause_after": 0.05
- },
- {
-  "who": "N",
-  "text": "Und jetzt wird's verrückt: Genau dieses Muster haben Forscher bei Kaulquappen gefunden.",
-  "tts": "Und jetzt wird's verrückt: Genau dieses Muster haben Forscher bei Kaulquappen gefunden.",
-  "pause_after": 0.05
- },
- {
-  "who": "N",
-  "text": "Kaulquappen atmen mit Kiemen. Sie pumpen Wasser durch den Mund, eine Klappe schützt die Lunge.",
-  "tts": "Kaulquappen atmen mit Kiemen. Sie pumpen Wasser durch den Mund, eine Klappe schützt die Lunge.",
-  "pause_after": 0.05
- },
- {
-  "who": "N",
-  "text": "Einatmen, Klappe zu. Genau wie dein Schluckauf.",
-  "tts": "Einatmen, Klappe zu. Genau wie dein Schluckauf.",
-  "pause_after": 0.05
- },
- {
-  "who": "N",
-  "text": "Unsere Vorfahren lebten im Wasser, und das alte Programm läuft noch in dir.",
-  "tts": "Unsere Vorfahren lebten im Wasser, und das alte Programm läuft noch in dir.",
-  "pause_after": 0.05
- },
- {
-  "who": "N",
-  "text": "Sogar Babys im Bauch haben Schluckauf, vielleicht trainieren sie so das Atmen.",
-  "tts": "Sogar Babys im Bauch haben Schluckauf, vielleicht trainieren sie so das Atmen.",
-  "pause_after": 0.05
- },
- {
-  "who": "N",
-  "text": "Und der Rekord: Ein Mann hatte achtundsechzig Jahre Schluckauf. Fast sein ganzes Leben.",
-  "tts": "Und der Rekord: Ein Mann hatte achtundsechzig Jahre Schluckauf. Fast sein ganzes Leben.",
-  "pause_after": 0.05
- },
- {
-  "who": "N",
-  "text": "Was hilft: Luft anhalten oder langsam Wasser trinken. Das beruhigt den Nerv.",
-  "tts": "Was hilft: Luft anhalten oder langsam Wasser trinken. Das beruhigt den Nerv.",
-  "pause_after": 0.05
- },
- {
-  "who": "N",
-  "text": "Dein Schluckauf: ein Überbleibsel aus der Zeit, als wir im Wasser lebten.",
-  "tts": "Dein Schluckauf: ein Überbleibsel aus der Zeit, als wir im Wasser lebten.",
-  "pause_after": 0.05
- },
- {
-  "who": "N",
-  "text": "Folg mir, sonst verpasst du das nächste Rätsel!",
-  "tts": "Folg mir, sonst verpasst du das nächste Rätsel!",
-  "pause_after": 0.05
- }
+  {
+    "who": "N",
+    "text": "Hick! Warum hat man eigentlich Schluckauf? Die Antwort hat mit Kaulquappen zu tun.",
+    "tts": "Hick! Warum hat man eigentlich Schluckauf? Die Antwort hat mit Kaulquappen zu tun.",
+    "pause_after": 0.05
+  },
+  {
+    "who": "N",
+    "text": "Zu schnell gegessen, Cola getrunken, zu viel gelacht. Und plötzlich: Hick!",
+    "tts": "Zu schnell gegessen, Cola getrunken, zu viel gelacht. Und plötzlich: Hick!",
+    "pause_after": 0.05
+  },
+  {
+    "who": "N",
+    "text": "Immer wieder. Du kannst es nicht steuern und nicht stoppen.",
+    "tts": "Immer wieder. Du kannst es nicht steuern und nicht stoppen.",
+    "pause_after": 0.05
+  },
+  {
+    "who": "N",
+    "text": "Was passiert da eigentlich? Und wozu dieser Reflex?",
+    "tts": "Was passiert da eigentlich? Und wozu dieser Reflex?",
+    "pause_after": 0.05
+  },
+  {
+    "who": "N",
+    "text": "Schluckauf wirkt völlig nutzlos. Genau das ist das Rätsel.",
+    "tts": "Schluckauf wirkt völlig nutzlos. Genau das ist das Rätsel.",
+    "pause_after": 0.05
+  },
+  {
+    "who": "N",
+    "text": "Die Spur führt Millionen Jahre zurück.",
+    "tts": "Die Spur führt Millionen Jahre zurück.",
+    "pause_after": 0.05
+  },
+  {
+    "who": "N",
+    "text": "Und am Ende kommt ein unglaublicher Rekord.",
+    "tts": "Und am Ende kommt ein unglaublicher Rekord.",
+    "pause_after": 0.05
+  },
+  {
+    "who": "N",
+    "text": "Unter deiner Lunge liegt ein Muskel: das Zwerchfell. Damit atmest du.",
+    "tts": "Unter deiner Lunge liegt ein Muskel: das Zwerchfell. Damit atmest du.",
+    "pause_after": 0.05
+  },
+  {
+    "who": "N",
+    "text": "Beim Schluckauf zuckt es plötzlich. Du saugst blitzschnell Luft ein.",
+    "tts": "Beim Schluckauf zuckt es plötzlich. Du saugst blitzschnell Luft ein.",
+    "pause_after": 0.05
+  },
+  {
+    "who": "N",
+    "text": "Doch im Hals schnappt sofort eine Klappe zu. Die Luft knallt dagegen. Hick!",
+    "tts": "Doch im Hals schnappt sofort eine Klappe zu. Die Luft knallt dagegen. Hick!",
+    "pause_after": 0.05
+  },
+  {
+    "who": "N",
+    "text": "Auslöser: ein gereizter Nerv, etwa durch einen vollen Magen.",
+    "tts": "Auslöser: ein gereizter Nerv, etwa durch einen vollen Magen.",
+    "pause_after": 0.05
+  },
+  {
+    "who": "N",
+    "text": "Und jetzt wird's verrückt: Genau dieses Muster haben Forscher bei Kaulquappen gefunden.",
+    "tts": "Und jetzt wird's verrückt: Genau dieses Muster haben Forscher bei Kaulquappen gefunden.",
+    "pause_after": 0.05
+  },
+  {
+    "who": "N",
+    "text": "Kaulquappen atmen mit Kiemen. Sie pumpen Wasser durch den Mund, eine Klappe schützt die Lunge.",
+    "tts": "Kaulquappen atmen mit Kiemen. Sie pumpen Wasser durch den Mund, eine Klappe schützt die Lunge.",
+    "pause_after": 0.05
+  },
+  {
+    "who": "N",
+    "text": "Einatmen, Klappe zu. Genau wie dein Schluckauf.",
+    "tts": "Einatmen, Klappe zu. Genau wie dein Schluckauf.",
+    "pause_after": 0.05
+  },
+  {
+    "who": "N",
+    "text": "Unsere Vorfahren lebten im Wasser, und das alte Programm läuft noch in dir.",
+    "tts": "Unsere Vorfahren lebten im Wasser, und das alte Programm läuft noch in dir.",
+    "pause_after": 0.05
+  },
+  {
+    "who": "N",
+    "text": "Sogar Babys im Bauch haben Schluckauf, vielleicht trainieren sie so das Atmen.",
+    "tts": "Sogar Babys im Bauch haben Schluckauf, vielleicht trainieren sie so das Atmen.",
+    "pause_after": 0.05
+  },
+  {
+    "who": "N",
+    "text": "Und der Rekord: Ein Mann hatte achtundsechzig Jahre Schluckauf. Fast sein ganzes Leben.",
+    "tts": "Und der Rekord: Ein Mann hatte achtundsechzig Jahre Schluckauf. Fast sein ganzes Leben.",
+    "pause_after": 0.05
+  },
+  {
+    "who": "N",
+    "text": "Was hilft: Luft anhalten oder langsam Wasser trinken. Das beruhigt den Nerv.",
+    "tts": "Was hilft: Luft anhalten oder langsam Wasser trinken. Das beruhigt den Nerv.",
+    "pause_after": 0.05
+  },
+  {
+    "who": "N",
+    "text": "Dein Schluckauf: ein Überbleibsel aus der Zeit, als wir im Wasser lebten.",
+    "tts": "Dein Schluckauf: ein Überbleibsel aus der Zeit, als wir im Wasser lebten.",
+    "pause_after": 0.05
+  },
+  {
+    "who": "N",
+    "text": "Folg mir, sonst verpasst du das nächste Rätsel!",
+    "tts": "Folg mir, sonst verpasst du das nächste Rätsel!",
+    "pause_after": 0.05
+  }
 ]
