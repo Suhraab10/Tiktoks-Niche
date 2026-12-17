@@ -13,13 +13,13 @@ def loop(i, f, s, e, v, fi="0.4", fo="0.6"):
 one = lambda i, f, s, v, d=3.0: (i, f, s, d, v, "")
 SCN = [T[f"s{i}"] for i in range(1, 20)]
 CUTS = SCN
-SFX = loop("rt", "roomtone", 0, T["ende"], 0.03, "0.1", "0.5") + loop("ci", "city", T["s7"], T["s8"], 0.03, "0.3", "0.4") + [
+SFX = loop("rt", "roomtone", 0, T["ende"], 0.03, "0.1", "0.5") + loop("ci", "city", T["s5"], T["s6"], 0.03, "0.3", "0.4") + [
   one("n0", "notif", T["abgest"], 0.05, 0.6), one("n1", "notif", T["abgest"] + 0.25, 0.05, 0.6), one("n2", "notif", T["abgest"] + 0.5, 0.05, 0.6), one("hu", "huh", T["lukas1"], 0.05, 1.0),
-  one("th", "think", T["warum"], 0.04, 1.2), one("pi", "ping", T["sofort3"], 0.05, 0.6), one("rg", "ring", T["rufst"], 0.04, 1.2), one("pu", "pickup", T["klingeln"] + 0.25, 0.05, 0.6),
-  one("cr", "quiet", T["weg5"], 0.03, 1.5), one("sp", "sparkle", T["trick6"], 0.05, 1.0), one("sw", "swell", T["batman"] - 0.4, 0.04, 1.5), one("wh3", "whoosh3", T["zeit"], 0.04, 1.0),
-  one("rw", "rewind", T["jahr"], 0.04, 1.0), one("ti", "tap", T["findet"], 0.05, 0.5), one("rs", "recordscratch", T["echt"] - 0.2, 0.04, 1.0), one("la", "laugh", T["lustig"] + 0.3, 0.03, 1.2),
+  one("th", "think", T["warum"], 0.04, 1.2), one("pi", "ping", T["sofort3"], 0.05, 0.6), 
+  one("pp0", "pop", T["logisch"], 0.05, 0.5), one("pp1", "pop", T["unwahr4"], 0.05, 0.5), one("sw", "swell", T["batman"] - 0.4, 0.04, 1.5), 
+  one("rs", "recordscratch", T["echt"] - 0.2, 0.04, 1.0), one("la", "laugh", T["lustig"] + 0.3, 0.03, 1.2),
   one("pp", "pop", T["anderer"], 0.05, 0.5), one("ch", "chime", T["effekt"], 0.04, 1.0), one("di", "ding", T["klar"], 0.05, 0.6), one("bz", "buzz", T["zweih"], 0.04, 1.0),
-  one("sl", "slide", T["unten"] - 0.3, 0.04, 0.8), one("tr", "trombone", T["s17"] - 0.8, 0.03, 1.2), one("pi2", "ping", T["sofort17"], 0.05, 0.6), one("wi", "win", T["sofort17"] + 0.2, 0.04, 1.0),
+  one("sl", "slide", T["unten"] - 0.3, 0.04, 0.8), one("tr", "trombone", T["s13"] - 0.8, 0.03, 1.2), one("pi2", "ping", T["sofort17"], 0.05, 0.6), one("wi", "win", T["sofort17"] + 0.2, 0.04, 1.0),
   one("cl", "clock", T["wochen"], 0.04, 1.0), one("n3", "notif", T["dabei"], 0.05, 0.6), one("tr2", "trombone", T["letzte"] + 0.4, 0.04, 1.5),
   *[one(f"w{k}", "whoosh", c - 0.15, 0.04, 0.6) for k, c in enumerate(CUTS)]]
 SFX = [x for x in SFX if os.path.exists(f"assets/sfx/{x[1]}.mp3")]

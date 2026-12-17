@@ -17,61 +17,46 @@ S(T.s2, T.s3, (t) => { softBg(t, "#2a3a6a", "#5a4a8a"); lukas(t, 540, { s: 1.15,
 // --- s3: privat um 3 Uhr nachts – sofort ---
 S(T.s3, T.s4, (t) => { bedroomN(t, 0.65); screen(); egoPhone(t, () => { bub("", "", "Bist du wach? 😅", -360, pop(t, T.privat), true); if (t > T.sofort3) bub("Lukas", LUK, "Klar, was los? 😄", -230, pop(t, T.sofort3)); }, { title: "Lukas", sub: t > T.sofort3 ? "online" : "zuletzt online 03:00", barAva: LUK, barCh: "L", bar: "#3a3f5a" });
   comic("03:00 🌙", 540, 200, 80, -0.04, pop(t, T.drei3), "#bcd0ff"); if (t > T.sofort3) comic("SOFORT ⚡", 540, 1700, 80, 0.04, pop(t, T.sofort3), "#ffe14a"); });
-// --- s4: Anruf – erstes Klingeln ---
-S(T.s4, T.s5, (t) => { softBg(t, "#1e2a4a", "#3a4a7a"); const up = t > T.klingeln + 0.25;
-  egoPhone(t, () => { ctx.fillStyle = "#24304e"; ctx.fillRect(-272, -548, 544, 1100); ava(0, -200, 110, LUK, "L"); text("Lukas", 0, -30, 56, { font: "Nunito", weight: 900, fill: "#ffffff" }); text(up ? "00:01 📞" : "Ruft an …", 0, 40, 36, { font: "Nunito", weight: 800, fill: up ? "#7aff9a" : "#c8d0e8" });
-    ell(0, 330, 60, 60, up ? "#3ac06a" : "#ff4a4a", { lw: 5 }); emoji("📞", 0, 330, 60, 1); }, { scr: "#24304e" });
-  if (up) comic("ERSTES KLINGELN 🔔", 540, 200, 74, -0.04, pop(t, T.klingeln + 0.25), "#7aff9a"); });
-// --- s5: in der Gruppe verschluckt ---
-S(T.s5, T.s6, (t) => { softBg(t, "#c8d0d8", "#8a9aa8"); egoPhone(t, () => { for (let k = 0; k < 6; k++) bub(FR8[k][0], FR8[k][1], ["Hallo??", "Lukas lebst du?", "Erde an Lukas 🌍", "👀👀👀", "Vermisstenanzeige?", "😭"][k], -400 + k * 150, pop(t, T.s5 + 0.3 * k), false, 30); }, { title: "Wochenende 🎉", sub: "Lukas: zuletzt online vor 3 Wochen" });
-  if (t > T.weg5) { comic("SPURLOS WEG", 540, 200, 80, 0.04, pop(t, T.weg5), "#ffffff"); } });
-// --- s6: Teaser ---
-S(T.s6, T.s7, (t) => { softBg(t, "#ffe14a", "#ffb43a"); emoji("🔑", 540, 860, 280, pop(t, T.s6 + 0.15), Math.sin(t * 3) * 0.15); comic("DER TRICK", 540, 400, 80, -0.04, pop(t, T.trick6), "#ffffff"); comic("AM ENDE 👀", 540, 1450, 80, 0.04, pop(t, T.trick6 + 0.4), "#2a2228"); WHITE = flash(t, T.s6, 0.3, 0.5); });
+// --- s4: zwei Möglichkeiten ---
+S(T.s4, T.s5, (t) => { softBg(t, "#e8f0ff", "#c8d8f5"); comic("2 MÖGLICHKEITEN", 540, 330, 80, -0.03, pop(t, T.zwei4), "#2a2228");
+  for (const [x, e, lab, col, tt, rot] of [[300, "🧠", "LOGISCH", "#3a8ae8", T.logisch, -0.05], [780, "🦇", "NAJA …", "#9a6aef", T.unwahr4, 0.05]]) { const a = pop(t, tt); if (a <= 0) continue; screen(); ctx.save(); ctx.translate(x, 950); ctx.rotate(rot); ctx.scale(a, a); rrect(-200, -260, 400, 520, 40, "#ffffff", { lw: 8 }); emoji(e, 0, -60, 190, 1); text(lab, 0, 160, 58, { font: "Nunito", weight: 900, fill: col }); ctx.restore(); } });
 // --- s7: Theorie 1 – Batman ---
-S(T.s7, T.s8, (t) => { city(t, ramp(t, T.batman - 0.2, T.batman + 0.3)); screen(); ctx.save(); ctx.translate(0, Math.sin(t * 2) * 10);
+S(T.s5, T.s6, (t) => { city(t, ramp(t, T.batman - 0.2, T.batman + 0.3)); screen(); ctx.save(); ctx.translate(0, Math.sin(t * 2) * 10);
   lukas(t, 540, { s: 1.0, y: 1950, smile: 0.7, cast: { ...LUKAS, top: "#2a2a3a", cape: "#1a1a2a" }, look: [0.2, -0.3], pose: (c) => { lukasMask(c); c.armR = { a: 2.7, b: 0.2, h: "fist" }; } }); ctx.restore(); screen();
-  comic("THEORIE 1️⃣", 540, 200, 76, -0.04, pop(t, T.eins), "#ffffff"); if (t > T.batman) comic("ER IST BATMAN 🦇", 540, 1720, 80, 0.04, pop(t, T.batman), "#ffe14a"); });
-// --- s8: Theorie 2 – Zeitreisender ---
-S(T.s8, T.s9, (t) => { softBg(t, "#1a0a3a", "#3a1a6a"); spiral(540, 900, 420, t); ctx.save(); ctx.translate(540, 900); ctx.rotate(Math.sin(t * 1.5) * 0.15); ctx.translate(-540, -900);
-  lukas(t, 540, { s: 0.85, y: 1400, smile: 0.5, look: [0, -0.2], pose: (c) => { c.armL = { a: 2.4, b: 0.6, h: "open" }; c.armR = { a: 2.4, b: 0.6, h: "open" }; } }); ctx.restore(); screen();
-  comic("THEORIE 2️⃣", 540, 200, 76, -0.04, pop(t, T.zwei), "#ffffff"); if (t > T.zeit) comic("ZEITREISENDER ⏳", 540, 1600, 76, 0.04, pop(t, T.zeit), "#7affea"); if (t > T.jahr) comic("LIEST ES 2027", 540, 1740, 70, -0.03, pop(t, T.jahr), "#ffe14a"); });
-// --- s9: Theorie 3 – Omas Handy ---
-S(T.s9, T.s10, (t) => { bgRoom({}); view(0, -620, 0.95); person(t, 0, CAST.oma, { s: 1.15, smile: -0.1, look: [0, 0.5], seed: 4, pose: (c) => { c.armR = { a: 0.9, b: 1.8, h: "fist" }; c.armL = { a: 0.9, b: 1.8, h: "fist" }; c.brow = 0.4; } }); screen();
-  emoji("📱", 540, 1020, 140, 1, Math.sin(t * 2) * 0.1); thought(780, 520, 340, 200, "Wo ist\ndie Gruppe?", 46, pop(t, T.findet));
-  comic("THEORIE 3️⃣", 540, 200, 76, -0.04, pop(t, T.drei9), "#ffffff"); if (t > T.oma) comic("OMAS HANDY 👵", 540, 1720, 80, 0.04, pop(t, T.oma), "#ffe14a"); });
+  comic("UNWAHRSCHEINLICH 🤨", 540, 200, 70, -0.04, pop(t, T.eins), "#ffffff"); if (t > T.batman) comic("ER IST BATMAN 🦇", 540, 1720, 80, 0.04, pop(t, T.batman), "#ffe14a"); });
 // --- s10: echte Antwort ---
-S(T.s10, T.s11, (t) => { softBg(t, "#ffffff", "#e0ecff"); emoji("🔬", 540, 900, 300, pop(t, T.s10 + 0.1)); comic("DIE ECHTE ANTWORT", 540, 380, 78, -0.04, pop(t, T.echt), "#3a8ae8"); comic("NOCH LUSTIGER 😂", 540, 1500, 76, 0.04, pop(t, T.lustig), "#2a2228"); });
+S(T.s6, T.s7, (t) => { softBg(t, "#ffffff", "#e0ecff"); emoji("🔬", 540, 900, 300, pop(t, T.s6 + 0.1)); comic("DIE LOGISCHE ANTWORT", 540, 380, 78, -0.04, pop(t, T.echt), "#3a8ae8"); comic("NOCH LUSTIGER 😂", 540, 1500, 76, 0.04, pop(t, T.lustig), "#2a2228"); });
 // --- s11: jeder denkt, ein anderer antwortet ---
-S(T.s11, T.s12, (t) => { softBg(t, "#dff3ff", "#b8e0f5"); emoji("📱", 540, 560, 160, 1, Math.sin(t * 8) * 0.12 * (Math.sin(t * 3) > 0)); comic("„Wer bringt Snacks?“", 540, 380, 60, 0, 1, "#2a2228");
+S(T.s7, T.s8, (t) => { softBg(t, "#dff3ff", "#b8e0f5"); emoji("📱", 540, 560, 160, 1, Math.sin(t * 8) * 0.12 * (Math.sin(t * 3) > 0)); comic("„Wer bringt Snacks?“", 540, 380, 60, 0, 1, "#2a2228");
   for (let k = 0; k < 7; k++) { const x = 140 + k * 133, y = 1050 + (k % 2) * 120; ava(x, y, 58, FR8[k][1], FR8[k][0][0]); if (t > T.anderer) emoji("👉", x + 20, y - 90, 60, pop(t, T.anderer + 0.08 * k), k % 2 ? 0.4 : -0.4 + Math.PI * 0); }
   if (t > T.anderer) comic("„MACHT SCHON WER ANDERS“", 540, 1580, 56, 0.03, pop(t, T.anderer + 0.3), "#ff5a5a"); });
 // --- s12: Zuschauer-Effekt ---
-S(T.s12, T.s13, (t) => { softBg(t, "#fff4d8", "#ffd8a8"); const n = 1 + Math.floor(ramp(t, T.s12 + 0.3, T.weniger) * 30); for (let k = 0; k < n; k++) { const x = 140 + (k % 6) * 160, y = 700 + Math.floor(k / 6) * 140; emoji("👀", x, y, 90, 1); }
+S(T.s8, T.s9, (t) => { softBg(t, "#fff4d8", "#ffd8a8"); const n = 1 + Math.floor(ramp(t, T.s8 + 0.3, T.weniger) * 30); for (let k = 0; k < n; k++) { const x = 140 + (k % 6) * 160, y = 700 + Math.floor(k / 6) * 140; emoji("👀", x, y, 90, 1); }
   comic("ZUSCHAUER-EFFEKT", 540, 380, 78, -0.04, pop(t, T.effekt), "#e8603a"); if (t > T.weniger) comic("JE MEHR LEUTE, DESTO WENIGER", 540, 1560, 54, 0.03, pop(t, T.weniger), "#2a2228"); });
 // --- s13: privat – nur du und er ---
-S(T.s13, T.s14, (t) => { softBg(t, "#d8ffe0", "#a8e8b8"); ava(330, 900, 140, "#3f86d8", "🙂"); ava(750, 900, 140, LUK, "L"); line([[480, 900], [600, 900]], { lw: 12, stroke: "#2a2228" }); emoji("💬", 540, 760, 110, pop(t, T.privat13 + 0.2));
+S(T.s9, T.s10, (t) => { softBg(t, "#d8ffe0", "#a8e8b8"); ava(330, 900, 140, "#3f86d8", "🙂"); ava(750, 900, 140, LUK, "L"); line([[480, 900], [600, 900]], { lw: 12, stroke: "#2a2228" }); emoji("💬", 540, 760, 110, pop(t, T.privat13 + 0.2));
   comic("NUR DU & ER", 540, 400, 80, -0.04, pop(t, T.privat13), "#2a2228"); if (t > T.klar) comic("SONNENKLAR ☀️", 540, 1450, 80, 0.04, pop(t, T.klar), "#e89a1a"); });
 // --- s14: 200 ungelesene ---
-S(T.s14, T.s15, (t) => { softBg(t, "#ffe0e0", "#ffb0b0"); const n = Math.floor(lerp(3, 200, eio(ramp(t, T.s14 + 0.2, T.zweih + 0.6))));
+S(T.s10, T.s11, (t) => { softBg(t, "#ffe0e0", "#ffb0b0"); const n = Math.floor(lerp(3, 200, eio(ramp(t, T.s10 + 0.2, T.zweih + 0.6))));
   egoPhone(t, () => { for (let k = 0; k < 9; k++) bub(FR8[k % 7][0], FR8[k % 7][1], ["😂😂😂", "Wer kommt?", "Ich nicht", "Doch!", "🍕?", "Lol", "Sticker", "🔥🔥", "Hä?"][k], -420 + k * 105 - ((t * 400) % 105), 1, false, 26); }, { title: "Wochenende 🎉", sub: "tippt …" });
   screen(); badge(870, 330, n, 1.3); if (t > T.zweih) comic("200 UNGELESEN 😵", 540, 1740, 78, 0.04, pop(t, T.zweih + 0.4), "#ff3a4a"); });
 // --- s15: stumm schalten, rutscht nach unten ---
-S(T.s15, T.s16, (t) => { softBg(t, "#e8eef5", "#c8d4e0"); const u = eio(ramp(t, T.unten - 0.4, T.unten + 0.3));
+S(T.s11, T.s12, (t) => { softBg(t, "#e8eef5", "#c8d4e0"); const u = eio(ramp(t, T.unten - 0.4, T.unten + 0.3));
   egoPhone(t, () => { const L = [["Mama ❤️", "#ff7a9a"], ["Lukas & Du", LUK], ["Fußball", "#3aa85a"], ["Oma", "#9a6aef"], ["Schule", "#e8603a"]]; for (let k = 0; k < 5; k++) { const y = -380 + k * 150; rrect(-250, y, 500, 130, 20, "#ffffff", { lw: 3 }); ava(-180, y + 65, 45, L[k][1], L[k][0][0]); text(L[k][0], -110, y + 65, 34, { font: "Nunito", weight: 800, fill: "#2a2228", align: "left" }); }
     const gy = lerp(-530, 380, u); rrect(-250, gy, 500, 130, 20, "#fff4d8", { lw: 4 }); ava(-180, gy + 65, 45, "#ffb43a", "🎉"); text("Wochenende-Crew", -110, gy + 45, 32, { font: "Nunito", weight: 900, fill: "#2a2228", align: "left" }); text("🔕 stumm", -110, gy + 90, 26, { font: "Nunito", weight: 800, fill: "#9a9aa8", align: "left" }); }, { title: "Chats", sub: "Lukas' Handy", barAva: LUK, barCh: "L", bar: "#3a3f5a" });
   comic("STUMM 🔕", 540, 200, 80, -0.04, pop(t, T.stumm), "#2a2228"); });
 // --- s16: Sticker und Sprachnachrichten ---
-S(T.s16, T.s17, (t) => { softBg(t, "#f0e0ff", "#d0b8f0"); egoPhone(t, () => { for (let k = 0; k < 4; k++) emoji(["🐸", "🤡", "🦆", "💅"][k], k % 2 ? 120 : -120, -330 + k * 140, 110, pop(t, T.sticker + 0.15 * k)); for (let k = 0; k < 3; k++) voiceMsg(240 + k * 95, pop(t, T.sprach + 0.2 * k), ["4:37", "7:12", "12:58"][k]); }, { title: "Wochenende 🎉", sub: "Jonas nimmt Audio auf …" });
-  comic("NÖ. 🙅", 540, 200, 80, -0.04, pop(t, T.s17 - 0.6), "#2a2228"); });
+S(T.s12, T.s13, (t) => { softBg(t, "#f0e0ff", "#d0b8f0"); egoPhone(t, () => { for (let k = 0; k < 4; k++) emoji(["🐸", "🤡", "🦆", "💅"][k], k % 2 ? 120 : -120, -330 + k * 140, 110, pop(t, T.sticker + 0.15 * k)); for (let k = 0; k < 3; k++) voiceMsg(240 + k * 95, pop(t, T.sprach + 0.2 * k), ["4:37", "7:12", "12:58"][k]); }, { title: "Wochenende 🎉", sub: "Jonas nimmt Audio auf …" });
+  comic("NÖ. 🙅", 540, 200, 80, -0.04, pop(t, T.s13 - 0.6), "#2a2228"); });
 // --- s17: Trick – mit Namen ---
-S(T.s17, T.s18, (t) => { softBg(t, "#fff8c0", "#ffe080"); egoPhone(t, () => { poll(-400, 7, t, 1); bub("", "", "Lukas, bist du Samstag dabei? 🎳", 0, pop(t, T.samstag), true, 30); if (t > T.sofort17) bub("Lukas", LUK, "Klar!! Bin dabei 👍", 130, pop(t, T.sofort17)); }, { title: "Wochenende 🎉", sub: "8 Mitglieder" });
+S(T.s13, T.s14, (t) => { softBg(t, "#fff8c0", "#ffe080"); egoPhone(t, () => { poll(-400, 7, t, 1); bub("", "", "Lukas, bist du Samstag dabei? 🎳", 0, pop(t, T.samstag), true, 30); if (t > T.sofort17) bub("Lukas", LUK, "Klar!! Bin dabei 👍", 130, pop(t, T.sofort17)); }, { title: "Wochenende 🎉", sub: "8 Mitglieder" });
   comic("MIT NAMEN 📛", 540, 200, 80, -0.04, pop(t, T.namen), "#2a2228"); if (t > T.sofort17) comic("ES KLAPPT! ✅", 540, 1740, 80, 0.04, pop(t, T.sofort17), "#3ac06a"); });
 // --- s18: Twist – drei Wochen später ---
-S(T.s18, T.s19, (t) => { const late = t > T.dabei - 0.2; softBg(t, "#c8d0d8", "#8a9aa8");
+S(T.s14, T.s15, (t) => { const late = t > T.dabei - 0.2; softBg(t, "#c8d0d8", "#8a9aa8");
   egoPhone(t, () => { text("— 3 Wochen später —", 0, -380, 30, { font: "Nunito", weight: 900, fill: "#7a7a8a" }); if (late) bub("Lukas", LUK, "Bin dabei, Leute! 🙌", -300, pop(t, T.dabei)); if (t > T.bloed) { bub("Mia", FR8[0][1], "Das war letzte Woche 💀", -150, pop(t, T.bloed)); bub("Ben", FR8[1][1], "LUKAS 😭😭😭", 0, pop(t, T.letzte + 0.2)); } }, { title: "Wochenende 🎉", sub: "8 Mitglieder" });
   comic("3 WOCHEN SPÄTER ⏳", 540, 200, 74, -0.04, pop(t, T.wochen), "#ffffff"); });
 // --- s19: Outro ---
-S(T.s19, T.ende + 1, (t) => { softBg(t, "#bfe6ff", "#ffe0b0"); screen(); kid(t, 540, 1850, 1.35, { smile: 1, teeth: 1, turn: 0, look: [0, 0.1], pose: (c) => { c.armR = { a: 2.6 + 0.3 * Math.sin(t * 10), b: 0.3, h: "open" }; } }); });
+S(T.s15, T.ende + 1, (t) => { softBg(t, "#bfe6ff", "#ffe0b0"); screen(); kid(t, 540, 1850, 1.35, { smile: 1, teeth: 1, turn: 0, look: [0, 0.1], pose: (c) => { c.armR = { a: 2.6 + 0.3 * Math.sin(t * 10), b: 0.3, h: "open" }; } }); });
 
 const FOC = [[540, 1000], [540, 1000], [540, 1000], [540, 1000], [540, 1000], [540, 1000], [540, 1000], [540, 1000], [540, 1000], [540, 1000], [540, 1000], [540, 1000], [540, 1000], [540, 1000], [540, 1000], [540, 1000], [540, 1000], [540, 1000], [540, 1000], [540, 1000]];
 SHOTS.forEach((sh, i) => (sh.f = FOC[i]));

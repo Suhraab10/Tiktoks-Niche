@@ -13,8 +13,8 @@
   },
   {
     "who": "N",
-    "text": "Warum antwortet dieser eine Freund in der Gruppe eigentlich nie?",
-    "tts": "Warum antwortet dieser eine Freund in der Gruppe eigentlich nie?",
+    "text": "Warum antwortet dieser eine Piç eigentlich nie?",
+    "tts": "Warum antwortet dieser eine Pietsch eigentlich nie?",
     "pause_after": 0.05
   },
   {
@@ -25,44 +25,20 @@
   },
   {
     "who": "N",
-    "text": "Und rufst du an, geht er nach dem ersten Klingeln ran.",
-    "tts": "Und rufst du an, geht er nach dem ersten Klingeln ran.",
+    "text": "Dafür gibt es zwei Möglichkeiten, eine logische und eine, naja, eher unwahrscheinliche.",
+    "tts": "Dafür gibt es zwei Möglichkeiten, eine logische und eine, naja, eher unwahrscheinliche.",
     "pause_after": 0.05
   },
   {
     "who": "N",
-    "text": "Aber in der Gruppe ist er seit Wochen wie vom Erdboden verschluckt.",
-    "tts": "Aber in der Gruppe ist er seit Wochen wie vom Erdboden verschluckt.",
+    "text": "Die unwahrscheinliche ist, dass Lukas heimlich Batman ist und jede Nacht die Stadt retten muss. Für Gruppen-Chats hat er da einfach keine Zeit.",
+    "tts": "Die unwahrscheinliche ist, dass Lukas heimlich Batman ist und jede Nacht die Stadt retten muss. Für Gruppen-Chats hat er da einfach keine Zeit.",
     "pause_after": 0.05
   },
   {
     "who": "N",
-    "text": "Am Ende verrate ich dir den Trick, mit dem Lukas sofort antwortet.",
-    "tts": "Am Ende verrate ich dir den Trick, mit dem Lukas sofort antwortet.",
-    "pause_after": 0.05
-  },
-  {
-    "who": "N",
-    "text": "Theorie Nummer eins: Lukas ist heimlich Batman und muss jede Nacht die Stadt retten.",
-    "tts": "Theorie Nummer eins: Lukas ist heimlich Batman und muss jede Nacht die Stadt retten.",
-    "pause_after": 0.05
-  },
-  {
-    "who": "N",
-    "text": "Theorie Nummer zwei: Lukas ist ein Zeitreisender und liest die Nachrichten erst nächstes Jahr.",
-    "tts": "Theorie Nummer zwei: Lukas ist ein Zeitreisender und liest die Nachrichten erst nächstes Jahr.",
-    "pause_after": 0.05
-  },
-  {
-    "who": "N",
-    "text": "Theorie Nummer drei: Sein Handy gehört eigentlich seiner Oma, und die findet die Gruppe nicht.",
-    "tts": "Theorie Nummer drei: Sein Handy gehört eigentlich seiner Oma, und die findet die Gruppe nicht.",
-    "pause_after": 0.05
-  },
-  {
-    "who": "N",
-    "text": "Okay, jetzt die echte Antwort, und die ist fast noch lustiger.",
-    "tts": "Okay, jetzt die echte Antwort, und die ist fast noch lustiger.",
+    "text": "Okay, jetzt die logische Antwort, und die ist fast noch lustiger.",
+    "tts": "Okay, jetzt die logische Antwort, und die ist fast noch lustiger.",
     "pause_after": 0.3
   },
   {
