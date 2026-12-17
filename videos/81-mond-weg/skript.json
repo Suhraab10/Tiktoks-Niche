@@ -43,8 +43,8 @@
  },
  {
   "who": "N",
-  "text": "Zweite Folge: das Meer. Der Mond zieht nämlich ständig am Wasser.",
-  "tts": "Zweite Folge: das Meer. Der Mond zieht nämlich ständig am Wasser.",
+  "text": "Die zweite Folge betrifft das Meer, denn der Mond zieht ständig am Wasser.",
+  "tts": "Die zweite Folge betrifft das Meer, denn der Mond zieht ständig am Wasser.",
   "pause_after": 0.05
  },
  {
@@ -79,8 +79,8 @@
  },
  {
   "who": "N",
-  "text": "Und jetzt das Gefährliche: Der Mond hält die Erde stabil. Wie ein Gewicht an einem Kreisel.",
-  "tts": "Und jetzt das Gefährliche: Der Mond hält die Erde stabil. Wie ein Gewicht an einem Kreisel.",
+  "text": "Und jetzt das Gefährliche: Der Mond hält die Erde stabil, wie ein Gewicht an einem Kreisel.",
+  "tts": "Und jetzt das Gefährliche: Der Mond hält die Erde stabil, wie ein Gewicht an einem Kreisel.",
   "pause_after": 0.05
  },
  {
@@ -103,8 +103,8 @@
  },
  {
   "who": "N",
-  "text": "Übrigens: Der Mond haut wirklich ab. Jedes Jahr fast vier Zentimeter.",
-  "tts": "Übrigens: Der Mond haut wirklich ab. Jedes Jahr fast vier Zentimeter.",
+  "text": "Übrigens haut der Mond wirklich ab, jedes Jahr fast vier Zentimeter.",
+  "tts": "Übrigens haut der Mond wirklich ab, jedes Jahr fast vier Zentimeter.",
   "pause_after": 0.05
  },
  {

@@ -31,8 +31,8 @@
  },
  {
   "who": "N",
-  "text": "Luft besteht aus winzigen Teilchen. Viel zu klein zum Sehen.",
-  "tts": "Luft besteht aus winzigen Teilchen. Viel zu klein zum Sehen.",
+  "text": "Luft besteht aus winzigen Teilchen, viel zu klein zum Sehen.",
+  "tts": "Luft besteht aus winzigen Teilchen, viel zu klein zum Sehen.",
   "pause_after": 0.05
  },
  {

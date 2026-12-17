@@ -697,7 +697,7 @@ const flash = (t, t0, d = 0.5, a = 1) => (t >= t0 ? a * (1 - clamp((t - t0) / d)
 // --- s0 Hook: blauer Himmel → schwarzes All ---
 S(0, T.s1, (t) => { WHITE = flash(t, 0, 0.25, 0.7); SHAKE = flash(t, 0.05, 0.4, 0.6);
   if (t < T.weltall0 - 0.1) { head(t, [[0, -150, -600, 1.0], [T.weltall0, -150, -640, 1.3]]); bgPark(); kid(t, -150, 0, 1, { turn: 0, look: [0.1, -1], smile: 0, browUp: 1, open: 1.2, pose: (c) => { c.armR = { a: 2.8, b: 0.2, h: "open" }; } }); screen(); comic("WARUM BLAU? 🤔", 540, 640, 100, -0.05, pop(t, 0.2), "#3ac8ff"); }
-  else { spaceBg(t); sunG(780, 520, 90, t); earthArc(); screen(); comic("…UND HIER SCHWARZ?! 🌌", 540, 640, 76, 0.04, pop(t, T.weltall0), "#ffffff"); WHITE = Math.max(WHITE, flash(t, T.weltall0, 0.3, 0.6)); } });
+  else { spaceBg(t); sunG(780, 520, 90, t); earthArc(); screen(); comic("HIER SCHWARZ?! 🌌", 540, 640, 84, 0.04, pop(t, T.weltall0), "#ffffff"); WHITE = Math.max(WHITE, flash(t, T.weltall0, 0.3, 0.6)); } });
 // --- s1: weißes Licht = versteckter Regenbogen ---
 S(T.s1, T.s2, (t) => { screen(); ctx.fillStyle = "#0b1030"; ctx.fillRect(0, 0, W, H); stars(t, 60); sunG(220, 420, 110, t); const u = eio(ramp(t, T.s1, T.s1 + 0.6)); beam(220, 420, lerp(220, 560, u), lerp(420, 900, u), "#ffffff", 46);
   if (t > T.regen1) { const v = eio(ramp(t, T.regen1, T.regen1 + 0.5)); RB.forEach((c, k) => beam(560, 900, lerp(560, 1080, v), lerp(900, 960 + (k - 2.5) * 110, v), c, 34)); }
@@ -715,7 +715,7 @@ S(T.s4, T.s5, (t) => { spaceBg(t); sunG(160, 300, 80, t); const u = eio(ramp(t, 
 S(T.s5, T.s6, (t) => { airBg(); const n = Math.floor(lerp(4, 26, ramp(t, T.s5, T.winzig + 0.6))); for (let i = 0; i < n; i++) mol(80 + hash(i, 1) * 920, 300 + hash(i, 2) * 1300, 1.1, t, i); emoji("🔍", 820, 380, 200, 1, -0.2); comic("WINZIGE TEILCHEN", 540, 1600, 84, 0.03, pop(t, T.winzig), "#3a8aff"); });
 // --- s6: Teaser Mars ---
 S(T.s6, T.s7, (t) => { spaceBg(t); const s = lerp(0.85, 1.1, ramp(t, T.s6, T.s7)); ell(540, 950, 300 * s, 300 * s, "#c8643a", { lw: 7 }); ell(450, 860, 60 * s, 40 * s, "#a84a2a", { lw: 0 }); ell(640, 1050, 80 * s, 50 * s, "#a84a2a", { lw: 0 });
-  emoji("❓", 540, 480, 160, pop(t, T.planet6), Math.sin(t * 4) * 0.2); comic("HIMMEL ANDERSRUM?!", 540, 1500, 76, -0.04, pop(t, T.anders6), "#ffe14a"); comic("AM ENDE 👀", 540, 1650, 80, 0.04, pop(t, T.anders6 + 0.5), "#ffffff"); WHITE = flash(t, T.s6, 0.3, 0.6); });
+  emoji("❓", 540, 480, 160, pop(t, T.planet6), Math.sin(t * 4) * 0.2); comic("HIMMEL ANDERSRUM?!", 540, 1500, 68, -0.04, pop(t, T.anders6), "#ffe14a"); comic("AM ENDE 👀", 540, 1650, 80, 0.04, pop(t, T.anders6 + 0.5), "#ffffff"); WHITE = flash(t, T.s6, 0.3, 0.6); });
 // --- s7: Flipper ---
 S(T.s7, T.s8, (t) => { airBg(); mol(540, 1000, 3, t, 1); const h = T.prallt, u = clamp((t - T.s7) / Math.max(0.1, h - T.s7)); let x, y; if (t < h) { x = lerp(0, 420, u); y = lerp(450, 960, u); } else { const v = (t - h) * 900; x = 420 + v * 0.8; y = 960 - v * 0.9; } photon(x, y, "#ffffff", 28);
   if (t > h) { comic("PLING! 💥", 540, 560, 110, -0.05, pop(t, h), "#ffe14a"); SHAKE = flash(t, h, 0.3, 0.4); } if (t > T.flipper) emoji("🕹️", 820, 1550, 150, pop(t, T.flipper)); });
@@ -723,12 +723,12 @@ S(T.s7, T.s8, (t) => { airBg(); mol(540, 1000, 3, t, 1); const h = T.prallt, u =
 S(T.s8, T.s9, (t) => { airBg(); for (let i = 0; i < 10; i++) mol(150 + hash(i, 5) * 780, 500 + hash(i, 6) * 900, 1.3, t, i); for (let k = 0; k < 5; k++) { const x = ((t - T.s8) * 700 + k * 260) % 1300 - 100, y = 600 + k * 180; beam(x - 160, y, x, y, "#ff4a4a", 14, 0.8); photon(x, y, "#ff4a4a", 18); } comic("ROT: EINFACH DURCH ➡️", 540, 380, 74, -0.04, pop(t, T.rot8), "#ff5a5a"); });
 // --- s9: Blau wird überallhin geschleudert ---
 S(T.s9, T.s10, (t) => { airBg(); for (let i = 0; i < 8; i++) { const mx = 150 + hash(i, 5) * 780, my = 500 + hash(i, 6) * 900; mol(mx, my, 1.3, t, i); for (let k = 0; k < 6; k++) { const ph = ((t - T.s9) * 1.5 + hash(i, k)) % 1, an = k * 1.05 + i, r = ph * 260; photon(mx + Math.cos(an) * r, my + Math.sin(an) * r, "#3a8aff", 12); } }
-  comic("BLAU: ÜBERALL! 💥", 540, 380, 90, -0.04, pop(t, T.blau9), "#3a8aff"); SHAKE = flash(t, T.blau9, 0.3, 0.3); });
+  comic("BLAU: ÜBERALL! 💥", 540, 380, 78, -0.04, pop(t, T.blau9), "#3a8aff"); SHAKE = flash(t, T.blau9, 0.3, 0.3); });
 // --- s10: deshalb blau ---
 S(T.s10, T.s11, (t) => { head(t, [[T.s10, -150, -650, 1.0], [T.s11, -150, -620, 1.2]]); bgPark(); for (let k = 0; k < 14; k++) { const an = -0.3 - k * 0.2, ph = (t * 0.8 + hash(k, 3)) % 1, r = lerp(1400, 300, ph); photon(-150 + Math.cos(an) * r, -650 + Math.sin(an) * r, "#3a8aff", 14); }
-  kid(t, -150, 0, 1, { turn: 0, look: [0, -1], smile: 0.8, open: 1.1 }); screen(); if (t > T.deshalb) comic("DESHALB BLAU ✔", 540, 640, 100, -0.04, pop(t, T.deshalb), "#3a8aff"); });
+  kid(t, -150, 0, 1, { turn: 0, look: [0, -1], smile: 0.8, open: 1.1 }); screen(); if (t > T.deshalb) comic("DESHALB BLAU ✔", 540, 640, 90, -0.04, pop(t, T.deshalb), "#3a8aff"); });
 // --- s11: abends ---
-S(T.s11, T.s12, (t) => { head(t, [[T.s11, 0, -500, 0.8], [T.s12, 0, -480, 1.0]]); bgPark({ evening: true }); kid(t, -250, 0, 1, { turn: 0.4, look: [0.6, -0.3], smile: 0.6 }); screen(); comic("UND ABENDS? 🌇", 540, 640, 100, -0.04, pop(t, T.s11 + 0.2), "#ff8a4a"); if (t > T.flach) comic("FLACHES LICHT ↘️", 540, 1560, 80, 0.04, pop(t, T.flach), "#ffe14a"); });
+S(T.s11, T.s12, (t) => { head(t, [[T.s11, 0, -500, 0.8], [T.s12, 0, -480, 1.0]]); bgPark({ evening: true }); kid(t, -250, 0, 1, { turn: 0.4, look: [0.6, -0.3], smile: 0.6 }); screen(); comic("ABENDS? 🌇", 540, 640, 100, -0.04, pop(t, T.s11 + 0.2), "#ff8a4a"); if (t > T.flach) comic("FLACHES LICHT ↘️", 540, 1560, 80, 0.04, pop(t, T.flach), "#ffe14a"); });
 // --- s12: langer Weg durch die Luft ---
 S(T.s12, T.s13, (t) => { spaceBg(t); const cx = 540, cy = 2300, R = 1100, oy = cy - R; ctx.save(); ctx.globalAlpha = 0.45; ell(cx, cy, R + 260, R + 260, "#6ab8ff", { lw: 0 }); ctx.restore(); ell(cx, cy, R, R, "#2a6ad8", { lw: 6 }); emoji("🧍", 540, oy - 45, 90, 1);
   beam(540, 300, 540, oy - 100, "#ffffff", 18, 0.5); text("MITTAGS", 690, 420, 52, { font: "Nunito", weight: "900", fill: "#ffffff" });
@@ -743,9 +743,9 @@ S(T.s15, T.s16, (t) => { spaceBg(t); sunG(880, 620, 90, t); beam(880, 620, 260, 
   comic("NUR GERADEAUS ➡️", 540, 380, 84, -0.04, pop(t, T.s15 + 0.2), "#ffffff"); if (t > T.direkt) { WHITE = 0.35 * (1 - clamp((t - T.direkt) / 0.8)); comic("NUR DIREKT ☀️", 540, 1700, 80, 0.04, pop(t, T.direkt), "#ffe14a"); } });
 // --- s16: Astronaut, schwarzer Himmel ---
 S(T.s16, T.s17, (t) => { spaceBg(t); head(t, [[T.s16, -100, -560, 1.0], [T.s17, -100, -530, 1.2]]); sunG(450, -1150, 110, t); ground("#8a8a90", 0); for (let k = -5; k <= 5; k++) ell(k * 420 + 100, 70 + hash(k, 2) * 80, 90, 24, "#6a6a70", { lw: 4 });
-  kid(t, -150, 0, 1, { turn: 0.2, look: [0.5, -0.6], smile: 0.6, extra: helmet }); screen(); comic("SCHWARZ + GRELL ☀️", 540, 640, 90, -0.04, pop(t, T.astro), "#ffffff"); });
+  kid(t, -150, 0, 1, { turn: 0.2, look: [0.5, -0.6], smile: 0.6, extra: helmet }); screen(); comic("PECHSCHWARZ! 🌑", 540, 640, 86, -0.04, pop(t, T.astro), "#ffffff"); });
 // --- s17: Mars ---
-S(T.s17, T.s18, (t) => { const d = eio(ramp(t, T.blau17 - 0.7, T.blau17)); marsScene(t, d); comic(d < 0.5 ? "MARS: ORANGE 🟠" : "UNTERGANG: BLAU 🔵", 540, 520, 90, -0.04, pop(t, d < 0.5 ? T.mars : T.blau17 - 0.3), d < 0.5 ? "#ff9a4a" : "#7ac8ff"); });
+S(T.s17, T.s18, (t) => { const d = eio(ramp(t, T.blau17 - 0.7, T.blau17)); marsScene(t, d); comic(d < 0.5 ? "MARS: ORANGE 🟠" : "ABENDS: BLAU 🔵", 540, 520, 80, -0.04, pop(t, d < 0.5 ? T.mars : T.blau17 - 0.3), d < 0.5 ? "#ff9a4a" : "#7ac8ff"); });
 // --- s18: Staub ---
 S(T.s18, T.s19, (t) => { marsScene(t, 0.25); screen(); ctx.save(); for (let k = 0; k < 90; k++) { const x = (hash(k, 1) * 1300 + t * (80 + 120 * hash(k, 2))) % 1300 - 100, y = 200 + hash(k, 3) * 1100 + Math.sin(t * 2 + k) * 30; ctx.globalAlpha = 0.6; ell(x, y, 6 + 8 * hash(k, 4), 6 + 8 * hash(k, 4), "#d88a5a", { lw: 0 }); } ctx.restore(); comic("FEINER STAUB 🌪️", 540, 520, 96, -0.04, pop(t, T.staub), "#ffcf9a"); });
 // --- s19: Outro ---
