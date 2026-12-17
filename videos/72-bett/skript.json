@@ -31,8 +31,8 @@
  },
  {
   "who": "N",
-  "text": "Der Sinn heißt Propriozeption, und damit weiß dein Körper immer, wo er ist.",
-  "tts": "Der Sinn heißt Propriozeption, und damit weiß dein Körper immer, wo er ist.",
+  "text": "Der Sinn heißt Propriozeption. Dein Körper weiß damit immer, wo er ist.",
+  "tts": "Der Sinn heißt Proprio-Zeption. Dein Körper weiß damit immer, wo er ist.",
   "pause_after": 0.05
  },
  {
