@@ -9,12 +9,12 @@ S(0, T.s1, (t) => { WHITE = flash(t, 0, 0.2, 0.5); view(0, -560, 1.0); yard(t); 
   kid(t, -230, 0, 1, { turn: 0.45, look: [0.8, 0], smile: -0.5, brow: 0.5, mo: 0.3 * Math.abs(Math.sin(t * 9)) * (t < T.aus ? 1 : 0) });
   person(t, 230, BULLY, { turn: -0.45, look: [-0.8, 0], smile: -0.7, seed: 7, pose: (c) => { c.brow = 0.8; c.mo = 0.35 * Math.abs(Math.sin(t * 8 + 1)); c.armR = { a: lerp(0.3, -0.6, wind), b: lerp(0.4, 1.8, wind), h: "fist" }; c.lean = 0.08 * wind; } });
   screen(); comic("😤 STREIT", 540, 1600, 72, -0.04, pop(t, 0.3), "#ffffff"); if (t > T.aus) comic("ER HOLT AUS 😨", 540, 1730, 66, 0.04, pop(t, T.aus), "#ff5a5a"); });
-// --- s1: Zack – Zahn fliegt ---
-S(T.s1, T.s2, (t) => { const Z = T.zack, hit = t > Z, u = ramp(t, Z, T.boden + 0.1); view(0, -560, 1.0); yard(t);
-  kid(t, hit ? -260 : -230, 0, 1, { turn: 0.45, look: hit ? [0.2, -0.6] : [0.8, 0], smile: -0.8, open: hit ? 0.3 : 1.2, mo: hit ? 0.9 : 0.2, browUp: hit ? 1 : 0, pose: (c) => { if (hit) { c.tilt = -0.35 * (1 - ramp(t, Z + 0.4, Z + 1.2)); c.lean = -0.15; } } });
-  person(t, hit ? 120 : 230, BULLY, { turn: -0.45, look: [-0.8, 0], smile: -0.7, seed: 7, pose: (c) => { c.brow = 0.8; c.armR = hit ? { a: -1.45, b: 0.05, h: "fist" } : { a: -0.6, b: 1.8, h: "fist" }; c.lean = hit ? -0.12 : 0.08; } });
-  if (hit && u < 1) tooth(lerp(-180, -620, u), lerp(-700, -60, u) - 420 * Math.sin(u * Math.PI), 0.45, u * 9); if (u >= 1) tooth(-620, -60, 0.45, 1.4);
-  screen(); WHITE = flash(t, Z, 0.15, 0.8); SHAKE = flash(t, Z, 0.4, 0.8); if (hit) { pow(360, 640, 1.0, pop(t, Z)); comic("ZACK! 💥", 540, 300, 80, -0.04, pop(t, Z), "#ffffff"); } });
+// --- s1: Zack – Schlag, Zahn fliegt ---
+S(T.s1, T.s2, (t) => { const Z = T.zack, hit = t > Z, L = ramp(t, Z - 0.25, Z), k = ramp(t, Z, Z + 0.35), u = ramp(t, Z + 0.05, Z + 1.3); view(0, -560, 1.0); yard(t);
+  kid(t, lerp(-230, -330, k), 0, 1, { turn: 0.45, look: hit ? [0.2, -0.6] : [0.8, 0], smile: -0.8, open: hit ? 0.3 : 1.2, mo: hit ? 0.9 : 0.2, browUp: hit ? 1 : 0, pose: (c) => { if (hit) { c.tilt = -0.4 * (1 - ramp(t, Z + 0.6, Z + 1.6)); c.lean = -0.2; } } });
+  person(t, lerp(230, 10, L), BULLY, { turn: -0.45, look: [-0.8, 0], smile: -0.7, seed: 7, pose: (c) => { c.brow = 0.8; c.armR = L > 0 ? { a: lerp(-0.6, -1.5, L), b: lerp(1.8, 0.0, L), h: "fist" } : { a: -0.6, b: 1.8, h: "fist" }; c.lean = lerp(0.08, -0.15, L); } });
+  screen(); if (hit) { if (u < 1) tooth(lerp(300, 170, u), lerp(980, 1640, u) - 650 * Math.sin(u * Math.PI), 0.9, u * 11); else tooth(170, 1640, 0.9, 1.4); }
+  WHITE = flash(t, Z, 0.15, 0.8); SHAKE = flash(t, Z, 0.4, 0.9); if (hit) { pow(330, 900, 0.8, pop(t, Z)); comic("ZACK! 💥", 540, 300, 80, -0.04, pop(t, Z), "#ffffff"); speedLines(t, 330, 900, 18, "#ffffff", 0.6 * (1 - ramp(t, Z, Z + 0.6))); } });
 // --- s2: Zahn auf dem Boden – für immer weg? ---
 S(T.s2, T.s3, (t) => { screen(); ctx.fillStyle = "#a8a8ae"; ctx.fillRect(0, 0, W, H); for (let k = 0; k < 60; k++) ell(hash(k, 1) * W, hash(k, 2) * H, 6, 6, "#9090a0", { lw: 0 }); tooth(540, 900, 2.2, 1.35 + Math.sin(t) * 0.02);
   comic("FÜR IMMER WEG? 😰", 540, 360, 78, -0.04, pop(t, T.immer), "#ffffff"); if (t > T.retten) comic("ODER RETTEN? 🛟", 540, 1500, 78, 0.04, pop(t, T.retten), "#ffe14a"); });
