@@ -727,7 +727,7 @@ function head(t, K) { let i = 0; while (i < K.length - 1 && t > K[i + 1][0]) i++
 const flash = (t, t0, d = 0.5, a = 1) => (t >= t0 ? a * (1 - clamp((t - t0) / d)) : 0);
 // --- s0 Hook: Ego – du fragst Marvin ---
 S(0, T.s1, (t) => { WHITE = flash(t, 0, 0.25, 0.6); softBg(t, "#d8f0ff", "#a8d0f0"); egoPhone(t, () => { bub("", "", "Kommst du heute Abend mit? 🍕", -380, pop(t, 0.15), true); }, MCH("online"));
-  comic("NUR EINE FRAGE 🙂", 540, 200, 74, -0.04, pop(t, T.lena0), "#2a2228"); });
+  comic("NUR EINE FRAGE 🙂", 540, 1700, 74, -0.04, pop(t, T.lena0), "#2a2228"); });
 // --- s1: 7:12 Sprachnachricht ---
 S(T.s1, T.s2, (t) => { softBg(t, "#ffe0e0", "#ffb0b0"); egoPhone(t, () => { bub("", "", "Kommst du heute Abend mit? 🍕", -380, 1, true); if (t < T.sprach1) text("🎤 Lena nimmt Audio auf …", 0, -200, 30, { font: "Nunito", weight: 800, fill: "#7a7a8a" }); else voiceMsg(-230, pop(t, T.sprach1), "7:12"); }, MCH(t < T.sprach1 ? "nimmt Audio auf …" : "online"));
   if (t > T.sieben) comic("7 MINUTEN 12 😐", 540, 1720, 76, 0.04, pop(t, T.sieben), "#ff3a4a"); });
