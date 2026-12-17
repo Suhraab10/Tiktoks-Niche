@@ -1,122 +1,122 @@
 [
- {
-  "who": "N",
-  "text": "Versuch mal, dich selbst zu kitzeln. Klappt nicht. Aber warum?",
-  "tts": "Versuch mal, dich selbst zu kitzeln. Klappt nicht. Aber warum?",
-  "pause_after": 0.05
- },
- {
-  "who": "N",
-  "text": "Kitzelt dich jemand anderes, zappelst du und lachst dich kaputt.",
-  "tts": "Kitzelt dich jemand anderes, zappelst du und lachst dich kaputt.",
-  "pause_after": 0.05
- },
- {
-  "who": "N",
-  "text": "Machst du es selbst: nichts.",
-  "tts": "Machst du es selbst: nichts.",
-  "pause_after": 0.05
- },
- {
-  "who": "N",
-  "text": "Gleiche Haut, gleiche Finger. Was ist anders?",
-  "tts": "Gleiche Haut, gleiche Finger. Was ist anders?",
-  "pause_after": 0.05
- },
- {
-  "who": "N",
-  "text": "Die Antwort sitzt in deinem Kopf. Und sie ist genial.",
-  "tts": "Die Antwort sitzt in deinem Kopf. Und sie ist genial.",
-  "pause_after": 0.05
- },
- {
-  "who": "N",
-  "text": "Dein Gehirn hat einen Spoiler-Alarm, der dir alles im Voraus verrät.",
-  "tts": "Dein Gehirn hat einen Spoiler-Alarm, der dir alles im Voraus verrät.",
-  "pause_after": 0.05
- },
- {
-  "who": "N",
-  "text": "Forscher haben ihn sogar mit einem Roboter ausgetrickst. Dazu gleich mehr.",
-  "tts": "Forscher haben ihn sogar mit einem Roboter ausgetrickst. Dazu gleich mehr.",
-  "pause_after": 0.05
- },
- {
-  "who": "N",
-  "text": "Hinten im Kopf sitzt das Kleinhirn. Es plant jede Bewegung.",
-  "tts": "Hinten im Kopf sitzt das Kleinhirn. Es plant jede Bewegung.",
-  "pause_after": 0.05
- },
- {
-  "who": "N",
-  "text": "Bevor sich deine Hand bewegt, schickt es eine Kopie des Plans weiter.",
-  "tts": "Bevor sich deine Hand bewegt, schickt es eine Kopie des Plans weiter.",
-  "pause_after": 0.05
- },
- {
-  "who": "N",
-  "text": "Darin steht: Hand an den Bauch. Genau hier. Genau so stark.",
-  "tts": "Darin steht: Hand an den Bauch. Genau hier. Genau so stark.",
-  "pause_after": 0.05
- },
- {
-  "who": "N",
-  "text": "Kommt die Berührung, weiß dein Gehirn schon Bescheid. Und dreht das Gefühl leiser.",
-  "tts": "Kommt die Berührung, weiß dein Gehirn schon Bescheid. Und dreht das Gefühl leiser.",
-  "pause_after": 0.05
- },
- {
-  "who": "N",
-  "text": "Kitzeln braucht aber Überraschung, und ohne Überraschung gibt es kein Kitzeln.",
-  "tts": "Kitzeln braucht aber Überraschung, und ohne Überraschung gibt es kein Kitzeln.",
-  "pause_after": 0.05
- },
- {
-  "who": "N",
-  "text": "Bei einer fremden Hand weiß dein Gehirn nicht, wann und wo. Also: Alarm!",
-  "tts": "Bei einer fremden Hand weiß dein Gehirn nicht, wann und wo. Also: Alarm!",
-  "pause_after": 0.05
- },
- {
-  "who": "N",
-  "text": "Jetzt der Roboter: Du steuerst ihn selbst, er kitzelt dich.",
-  "tts": "Jetzt der Roboter: Du steuerst ihn selbst, er kitzelt dich.",
-  "pause_after": 0.05
- },
- {
-  "who": "N",
-  "text": "Bewegt er sich genau mit, spürst du kaum was. Mit winziger Verzögerung wird es plötzlich kitzelig!",
-  "tts": "Bewegt er sich genau mit, spürst du kaum was. Mit winziger Verzögerung wird es plötzlich kitzelig!",
-  "pause_after": 0.05
- },
- {
-  "who": "N",
-  "text": "Die Vorhersage lag daneben. Der Spoiler hat nicht gepasst.",
-  "tts": "Die Vorhersage lag daneben. Der Spoiler hat nicht gepasst.",
-  "pause_after": 0.05
- },
- {
-  "who": "N",
-  "text": "Übrigens: Ratten lachen auch beim Kitzeln. Nur zu hoch für unsere Ohren.",
-  "tts": "Übrigens: Ratten lachen auch beim Kitzeln. Nur zu hoch für unsere Ohren.",
-  "pause_after": 0.05
- },
- {
-  "who": "N",
-  "text": "Der Alarm schützt dich: So merkst du sofort, wenn dich etwas Fremdes berührt. Eine Spinne zum Beispiel.",
-  "tts": "Der Alarm schützt dich: So merkst du sofort, wenn dich etwas Fremdes berührt. Eine Spinne zum Beispiel.",
-  "pause_after": 0.05
- },
- {
-  "who": "N",
-  "text": "Also: Dein Gehirn kann sich einfach nicht selbst überraschen.",
-  "tts": "Also: Dein Gehirn kann sich einfach nicht selbst überraschen.",
-  "pause_after": 0.05
- },
- {
-  "who": "N",
-  "text": "Folg mir, sonst verpasst du das nächste Rätsel!",
-  "tts": "Folg mir, sonst verpasst du das nächste Rätsel!",
-  "pause_after": 0.05
- }
+  {
+    "who": "N",
+    "text": "Versuch mal, dich selbst zu kitzeln. Klappt nicht. Aber warum?",
+    "tts": "Versuch mal, dich selbst zu kitzeln. Klappt nicht. Aber warum?",
+    "pause_after": 0.05
+  },
+  {
+    "who": "N",
+    "text": "Kitzelt dich jemand anderes, zappelst du und lachst dich kaputt.",
+    "tts": "Kitzelt dich jemand anderes, zappelst du und lachst dich kaputt.",
+    "pause_after": 0.05
+  },
+  {
+    "who": "N",
+    "text": "Aber machst du es selbst, passiert gar nichts.",
+    "tts": "Aber machst du es selbst, passiert gar nichts.",
+    "pause_after": 0.05
+  },
+  {
+    "who": "N",
+    "text": "Gleiche Haut, gleiche Finger. Was ist anders?",
+    "tts": "Gleiche Haut, gleiche Finger. Was ist anders?",
+    "pause_after": 0.05
+  },
+  {
+    "who": "N",
+    "text": "Die Antwort sitzt in deinem Kopf. Und sie ist genial.",
+    "tts": "Die Antwort sitzt in deinem Kopf. Und sie ist genial.",
+    "pause_after": 0.05
+  },
+  {
+    "who": "N",
+    "text": "Dein Gehirn hat einen Spoiler-Alarm, der dir alles im Voraus verrät.",
+    "tts": "Dein Gehirn hat einen Spoiler-Alarm, der dir alles im Voraus verrät.",
+    "pause_after": 0.05
+  },
+  {
+    "who": "N",
+    "text": "Forscher haben ihn sogar mit einem Roboter ausgetrickst, dazu gleich mehr.",
+    "tts": "Forscher haben ihn sogar mit einem Roboter ausgetrickst, dazu gleich mehr.",
+    "pause_after": 0.05
+  },
+  {
+    "who": "N",
+    "text": "Hinten im Kopf sitzt das Kleinhirn. Es plant jede Bewegung.",
+    "tts": "Hinten im Kopf sitzt das Kleinhirn. Es plant jede Bewegung.",
+    "pause_after": 0.05
+  },
+  {
+    "who": "N",
+    "text": "Bevor sich deine Hand bewegt, schickt es eine Kopie des Plans weiter.",
+    "tts": "Bevor sich deine Hand bewegt, schickt es eine Kopie des Plans weiter.",
+    "pause_after": 0.05
+  },
+  {
+    "who": "N",
+    "text": "Darin steht: Hand an den Bauch. Genau hier. Genau so stark.",
+    "tts": "Darin steht: Hand an den Bauch. Genau hier. Genau so stark.",
+    "pause_after": 0.05
+  },
+  {
+    "who": "N",
+    "text": "Kommt die Berührung, weiß dein Gehirn schon Bescheid. Und dreht das Gefühl leiser.",
+    "tts": "Kommt die Berührung, weiß dein Gehirn schon Bescheid. Und dreht das Gefühl leiser.",
+    "pause_after": 0.05
+  },
+  {
+    "who": "N",
+    "text": "Kitzeln braucht aber Überraschung, und ohne Überraschung gibt es kein Kitzeln.",
+    "tts": "Kitzeln braucht aber Überraschung, und ohne Überraschung gibt es kein Kitzeln.",
+    "pause_after": 0.05
+  },
+  {
+    "who": "N",
+    "text": "Bei einer fremden Hand weiß dein Gehirn nicht, wann und wo. Also: Alarm!",
+    "tts": "Bei einer fremden Hand weiß dein Gehirn nicht, wann und wo. Also: Alarm!",
+    "pause_after": 0.05
+  },
+  {
+    "who": "N",
+    "text": "Jetzt der Roboter: Du steuerst ihn selbst, er kitzelt dich.",
+    "tts": "Jetzt der Roboter: Du steuerst ihn selbst, er kitzelt dich.",
+    "pause_after": 0.05
+  },
+  {
+    "who": "N",
+    "text": "Bewegt er sich genau mit, spürst du kaum was. Mit winziger Verzögerung wird es plötzlich kitzelig!",
+    "tts": "Bewegt er sich genau mit, spürst du kaum was. Mit winziger Verzögerung wird es plötzlich kitzelig!",
+    "pause_after": 0.05
+  },
+  {
+    "who": "N",
+    "text": "Die Vorhersage lag daneben, und der Spoiler hat nicht gepasst.",
+    "tts": "Die Vorhersage lag daneben, und der Spoiler hat nicht gepasst.",
+    "pause_after": 0.05
+  },
+  {
+    "who": "N",
+    "text": "Übrigens: Ratten lachen auch beim Kitzeln. Nur zu hoch für unsere Ohren.",
+    "tts": "Übrigens: Ratten lachen auch beim Kitzeln. Nur zu hoch für unsere Ohren.",
+    "pause_after": 0.05
+  },
+  {
+    "who": "N",
+    "text": "Der Alarm schützt dich: So merkst du sofort, wenn dich etwas Fremdes berührt. Eine Spinne zum Beispiel.",
+    "tts": "Der Alarm schützt dich: So merkst du sofort, wenn dich etwas Fremdes berührt. Eine Spinne zum Beispiel.",
+    "pause_after": 0.05
+  },
+  {
+    "who": "N",
+    "text": "Also: Dein Gehirn kann sich einfach nicht selbst überraschen.",
+    "tts": "Also: Dein Gehirn kann sich einfach nicht selbst überraschen.",
+    "pause_after": 0.05
+  },
+  {
+    "who": "N",
+    "text": "Folg mir, sonst verpasst du das nächste Rätsel!",
+    "tts": "Folg mir, sonst verpasst du das nächste Rätsel!",
+    "pause_after": 0.05
+  }
 ]
