@@ -9,7 +9,7 @@ S(0, T.s1, (t) => { WHITE = flash(t, 0, 0.2, 0.5); const u = eio(ramp(t, 0.25, T
   view(220, -470, 1.15); kitchenT(t);
   kid(t, -150, 0, 1, { turn: 0.35, look: [0.7, 0.5], smile: -0.6, mo: sl ? 1.25 : 0.3, open: sl ? 1.35 : 1, browUp: sl ? 1 : 0, teeth: 0, pose: (c) => { c.armR = { a: lerp(0.4, 1.5, clamp(u * 3)), b: 0.2, h: "open" }; c.armL = { a: -0.3, b: 0.6, h: "open" }; c.lean = 0.12 * clamp(u * 3); } });
   toast(lerp(470, 530, u), lerp(-380, -90, u * u), 0.75, Math.PI * 0.95 * u);
-  screen(); if (sl) { ctx.save(); ctx.globalAlpha = 0.12; ctx.fillStyle = "#3a6ad8"; ctx.fillRect(0, 0, W, H); ctx.restore(); comic("NEEEEIN! 😱", 540, 300, 80, -0.04, pop(t, T.nein), "#ffffff"); comic("⏱ ZEITLUPE", 540, 1720, 56, 0.03, pop(t, 0.6), "#bcd0ff"); } });
+  screen(); if (sl) { ctx.save(); ctx.globalAlpha = 0.12; ctx.fillStyle = "#3a6ad8"; ctx.fillRect(0, 0, W, H); ctx.restore(); comic("NEEEEIN! 😱", 540, 1560, 80, -0.04, pop(t, T.nein), "#ffffff"); comic("⏱ ZEITLUPE", 540, 1700, 56, 0.03, pop(t, 0.6), "#bcd0ff"); } });
 // --- s1: Landung – war ja klar ---
 S(T.s1, T.s2, (t) => { const L = T.landet + 0.15, down = t > L; view(220, -470, 1.15); kitchenT(t);
   kid(t, -150, 0, 1, { turn: 0.35, look: [0.7, 0.6], smile: down ? -0.5 : -0.6, mo: down ? 0.1 : 1.0, open: down ? 0.55 : 1.3, brow: down ? 0.6 : 0, pose: (c) => { c.armR = { a: down ? 0.2 : 1.5, b: 0.2, h: "open" }; } });
