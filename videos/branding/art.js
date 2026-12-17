@@ -17,6 +17,10 @@ function draw() {
   kid(1.0, 0, 0, 1, { turn: 0, smile: 1, teeth: 1, look: [0, 0], blush: 0.6, pose: (c) => { c.armR = { a: 1.25, b: 2.5 }; } });
   sparkles(-380, -880, 140, 1.0, 1); sparkles(400, -780, 120, 2.3, 1);
   if (!pb) { sparkles(-1200, -700, 160, 3.1, 1); sparkles(1250, -760, 160, 4.2, 1); }
+  if (!pb) { screen();
+    for (const [x, e, str, col, rot] of [[815, "🔔", "ABONNIEREN", "#ff4a5a", -0.05], [1745, "👍", "LIKEN", "#4ac8ff", 0.05]]) {
+      emoji(e, x, 625, 120, 1, rot); comic(str, x, 790, str.length > 6 ? 82 : 120, rot, 1, col); }
+  }
   main.drawImage(buf, 0, 0);
 }
-export const ready$ = (async () => { await document.fonts.load('40px "Noto Color Emoji"'); draw(); })();
+export const ready$ = (async () => { await document.fonts.load('40px "Noto Color Emoji"'); await document.fonts.load("900 40px Nunito"); draw(); })();
