@@ -180,6 +180,9 @@ function ebub(x, y, w, h, a, tx, ty, draw) { if (a <= 0) return; ctx.save(); ctx
 function room2(t) { view(0, -560, 1.0); bgRoom({}); }
 function meter(x, y, r, v, t) { ctx.save(); ctx.translate(x, y); for (let k = 0; k < 10; k++) { const a = Math.PI + k / 10 * Math.PI; ctx.beginPath(); ctx.moveTo(0, 0); ctx.arc(0, 0, r, a, a + Math.PI / 10); ctx.closePath(); ctx.fillStyle = `hsl(${120 - k * 12},75%,55%)`; ctx.fill(); ctx.lineWidth = 4; ctx.strokeStyle = "#1a0f10"; ctx.stroke(); text(String(k + 1), Math.cos(a + 0.16) * r * 0.8, Math.sin(a + 0.16) * r * 0.8 + 10, 34, { font: "Nunito", weight: 900, fill: "#1a0f10" }); }
   const na = Math.PI + v * Math.PI; line([[0, 0], [Math.cos(na) * r * 0.9, Math.sin(na) * r * 0.9]], { lw: 12, stroke: "#1a0f10" }); ell(0, 0, 26, 26, "#1a0f10", { lw: 0 }); ctx.restore(); }
+// Zimmer mit Tafel: Diagramm auf der Tafel, beide schauen zu (Szene nie leer)
+function board(t, draw, o = {}) { room2(t); person(t, -390, PIC, { s: 0.85, turn: 0.5, look: [0.4, -0.5], smile: o.pic ?? 0, seed: 3, pose: o.pPose }); person(t, 390, MAMA, { s: 0.85, turn: -0.5, look: [-0.4, -0.5], smile: o.mama ?? 0.3, seed: 5, pose: o.mPose });
+  screen(); rrect(110, 180, 860, 880, 26, "#2f4a3a", { lw: 12, stroke: "#8a5a3a" }); ctx.save(); ctx.beginPath(); ctx.rect(122, 192, 836, 856); ctx.clip(); ctx.fillStyle = o.bg || "#fdfbf4"; ctx.fillRect(122, 192, 836, 856); ctx.translate(540, 620); ctx.scale(0.62, 0.62); ctx.translate(-540, -900); draw(); ctx.restore(); }
 
 const thumbs = (c) => { c.armR = { a: 1.2, b: 1.7, h: "thumb" }; };
 // ===== Ego-Perspektive (Bildschirmkoordinaten): eigener Arm von unten ins Bild =====

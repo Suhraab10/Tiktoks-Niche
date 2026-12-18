@@ -390,3 +390,4 @@ Vorlage: `videos/12-superkraefte/` – eigene Canvas-2D-Engine statt Three.js (`
 
 - **Keine bunten Comic-Sätze, die das Gesprochene doppelt hinschreiben.** Die Untertitel reichen. Stattdessen echte Visuals: Figuren mit Mimik und Pose, Diagramme (Kurven, Skalen, Balken), Uhren und Timer, Emojis als Bild, kleine Animationen.
 - Text im Bild nur, wenn er Teil der Szene ist (Handy-Display, Schild, Zahl auf einer Anzeige).
+- **Trotzdem nie leere Bilder:** Jede Szene braucht Hintergrund und Leben (Raum, Figuren, die zuschauen/reagieren). Diagramme z. B. auf einer Tafel im Raum zeigen, nicht auf leerem Farbverlauf.
