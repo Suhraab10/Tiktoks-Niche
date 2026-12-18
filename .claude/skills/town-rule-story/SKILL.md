@@ -394,6 +394,6 @@ Vorlage: `videos/12-superkraefte/` – eigene Canvas-2D-Engine statt Three.js (`
 
 ## Frage auch als Text (Vorgabe des Creators, ab Video 90)
 
-- Die Leitfrage der Folge steht **während sie gesprochen wird** groß im Bild: gelbes Banner oben (y ≈ 230), Nunito 900, dunkle Schrift (`frageBanner`/`fq()` in `tools/gen/fq.js`).
+- Die Leitfrage der Folge steht **während sie gesprochen wird** groß im Bild: **kein Kasten**, sondern bunte Schrift oben (y ≈ 270): Lilita One 84 px (volle Schrift `assets/fonts/LilitaFull.woff2` – die alte `LilitaOne.ttf` ist nur ein Teil-Schnitt ohne Kleinbuchstaben!), dicke dunkle Kontur, Farbverlauf je Zeile (gelb/orange, hellblau/blau, …), Wörter poppen nacheinander rein (`frageBanner`/`fq()` in `tools/gen/fq.js`; Schrift in `film.html`, `preview.html` und `ready$` laden).
 - Für Mythen-Folgen steht der Mythos selbst als Frage da (z. B. „Verschluckst du im Schlaf 8 Spinnen im Jahr?“).
 - Schnell zur Sache: keine Umwege (z. B. Meme-Zahlen widerlegen) vor dem eigentlichen Vergleich. Bei Schmerz-/Vergleichsfolgen die Aktion (z. B. den Tritt) direkt als Intro zeigen.

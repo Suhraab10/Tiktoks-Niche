@@ -733,11 +733,14 @@ function haarQ(x, y, h, o = {}) { const w = o.w || 34, top = o.cut != null ? o.c
 function hautQ(t, o = {}) { rect(120, 1000, 840, 400, "#ffc8a8", { lw: 6 }); rect(120, 1000, 840, 60, "#f4a888", { lw: 4 }); for (let k = 0; k < 6; k++) ell(180 + k * 140, 1250 + (k % 2) * 40, 40, 30, "#ffb090", { lw: 3 }); if (o.root !== false) { ell(540, 1300, 50, 60, "#a8604a", { lw: 5 }); ell(540, 1320, 24, 26, "#e8303a", { lw: 3 }); } }
 function laborAlt(t) { screen(); ctx.fillStyle = "#e8dcc0"; ctx.fillRect(0, 0, W, H); rect(0, 1300, W, H - 1300, "#a8906a", { lw: 0 }); rect(80, 1000, 920, 40, "#7a5a3a", { lw: 6 }); for (let k = 0; k < 4; k++) { rect(120 + k * 220, 300, 160, 260, "#c8b890", { lw: 5 }); } for (let k = 0; k < 5; k++) ell(180 + k * 170, 960, 30, 40, ["#5ac86a", "#e8a03a", "#8a6ae8", "#5ac8e8", "#e85a5a"][k], { lw: 4 }); }
 function sepia() { screen(); ctx.save(); ctx.globalCompositeOperation = "multiply"; ctx.fillStyle = "#d8b888"; ctx.fillRect(0, 0, W, H); ctx.restore(); const v = ctx.createRadialGradient(540, 900, 400, 540, 900, 1150); v.addColorStop(0, "rgba(40,20,0,0)"); v.addColorStop(1, "rgba(40,20,0,0.6)"); ctx.fillStyle = v; ctx.fillRect(0, 0, W, H); }
-// Frage der Folge als Text oben im Bild (Vorgabe: Frage steht da, während sie gesprochen wird)
-function frageBanner(t, txt, t0) { const a = ramp(t, t0, t0 + 0.35), s = 0.85 + 0.15 * a; if (a <= 0) return; ctx.save(); ctx.font = "900 70px Nunito"; const words = txt.split(" "), lines = []; let cur = "";
-  for (const w of words) { const n = cur ? cur + " " + w : w; if (ctx.measureText(n).width > 860 && cur) { lines.push(cur); cur = w; } else cur = n; } lines.push(cur);
-  const h = lines.length * 88 + 60, y0 = 230; ctx.globalAlpha = a; ctx.translate(540, y0 + h / 2); ctx.scale(s, s); ctx.rotate(-0.02); rrect(-500, -h / 2, 1000, h, 36, "#ffe14a", { lw: 10, stroke: "#2a2228" });
-  lines.forEach((l, i) => text(l, 0, -h / 2 + 30 + 44 + i * 88, 70, { font: "Nunito", weight: 900, fill: "#2a2228" })); ctx.restore(); }
+// Frage der Folge als bunte Schrift oben im Bild (Vorgabe: Frage steht da, während sie gesprochen wird)
+function frageBanner(t, txt, t0) { if (t < t0) return; ctx.save(); const F = "84px 'Lilita One'"; ctx.font = F; const words = txt.split(" "), lines = []; let cur = [];
+  for (const w of words) { const n = [...cur, w].join(" "); if (ctx.measureText(n).width > 940 && cur.length) { lines.push(cur); cur = [w]; } else cur.push(w); } lines.push(cur);
+  const COLS = [["#fff36a", "#ffb31a"], ["#7ae8ff", "#2a9aff"], ["#ff9ad0", "#ff4a8a"], ["#9aff7a", "#2ac85a"]]; let wi = 0; ctx.textAlign = "left"; ctx.textBaseline = "middle"; ctx.lineJoin = "round";
+  lines.forEach((ln, li) => { const y = 270 + li * 100, lw = ctx.measureText(ln.join(" ")).width; let x = 540 - lw / 2; const [c1, c2] = COLS[li % COLS.length];
+    ln.forEach((w) => { const ww = ctx.measureText(w).width, a = ramp(t, t0 + wi * 0.06, t0 + wi * 0.06 + 0.25), s = a < 1 ? 0.6 + 0.4 * a + 0.12 * Math.sin(a * Math.PI) : 1; if (a > 0) { ctx.save(); ctx.globalAlpha = Math.min(1, a * 2); ctx.translate(x + ww / 2, y); ctx.rotate(-0.04 + 0.02 * Math.sin(wi * 1.7)); ctx.scale(s, s); ctx.font = F;
+      ctx.fillStyle = "rgba(0,0,0,0.35)"; ctx.fillText(w, -ww / 2 + 6, 8); ctx.lineWidth = 16; ctx.strokeStyle = "#1a0f10"; ctx.strokeText(w, -ww / 2, 0); const g = ctx.createLinearGradient(0, -40, 0, 40); g.addColorStop(0, c1); g.addColorStop(1, c2); ctx.fillStyle = g; ctx.fillText(w, -ww / 2, 0); ctx.restore(); }
+      x += ww + ctx.measureText(" ").width; wi++; }); }); ctx.restore(); }
 const fq = (txt, fn) => (t) => { fn(t); screen(); frageBanner(t, txt, T.s2 + 0.1); };
 
 const thumbs = (c) => { c.armR = { a: 1.2, b: 1.7, h: "thumb" }; };
@@ -830,4 +833,4 @@ function renderAt(t) {
 }
 window.renderAt = renderAt;
 window.addEventListener("hf-seek", (e) => { pending = e.detail.time; if (ready) renderAt(e.detail.time); });
-export const ready$ = (async () => { await document.fonts.load("40px PatrickHand"); await document.fonts.load("900 40px Nunito"); await document.fonts.load('40px "Noto Color Emoji"'); await document.fonts.ready; ready = true; renderAt(pending); })();
+export const ready$ = (async () => { await document.fonts.load("40px PatrickHand"); await document.fonts.load("900 40px Nunito"); await document.fonts.load('40px "Noto Color Emoji"'); await document.fonts.load("40px 'Lilita One'"); await document.fonts.ready; ready = true; renderAt(pending); })();
