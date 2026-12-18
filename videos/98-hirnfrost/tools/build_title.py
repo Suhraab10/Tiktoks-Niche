@@ -13,8 +13,8 @@ open("compositions/title.html", "w").write(f'''<template>
   </style>
   <div id="root" data-composition-id="title" data-width="1080" data-height="1920">
     <div id="box" class="clip" data-start="{s:.2f}" data-duration="{d:.2f}" data-track-index="0">
-      <div id="a">Warum ist das Meer salzig? –</div>
-      <div id="b">FISCHPIPI ODER NICHT? 🌊</div>
+      <div id="a">Eis mit einem Biss –</div>
+      <div id="b">WAS IST HIRNFROST? 🧠❄️</div>
     </div>
   </div>
   <script>
