@@ -836,7 +836,7 @@ S(T.s14, T.s15, (t) => { zoo(t, { noFl: 1, noZaun: 1 }); flamingo(t, 540, 1780, 
 // --- s15: schlafen auf einem Bein ---
 S(T.s15, T.s16, (t) => { zoo(t, { sleep: 1, noZaun: 1 }); flamingo(t, 540, 1700, 1.6, { sleep: 1 }); screen(); if (t > T.schlafen) for (let k = 0; k < 3; k++) text("Z", 700 + k * 60, 900 - k * 70 - ((t * 30) % 40), 60 + k * 15, { font: "Lilita One", fill: "#ffffff" }); });
 // --- s16: pink wegen Krebsen und Algen ---
-S(T.s16, T.s17, (t) => zooTaf(t, () => { flamingo(t, 640, 1550, 1.8, { col: t > T.krebse ? undefined : "#f4f0f0" }); if (t > T.krebse) { for (let k = 0; k < 4; k++) emoji(k % 2 ? "🦐" : "🌿", 220, 600 + k * 200, 140, pop(t, T.krebse + k * 0.15)); } }));
+S(T.s16, T.s17, (t) => zooTaf(t, () => { flamingo(t, 640, 1550, 1.8, {}); if (t > T.krebse) { for (let k = 0; k < 4; k++) emoji(k % 2 ? "🦐" : "🌿", 220, 600 + k * 200, 140, pop(t, T.krebse + k * 0.15)); } }));
 // --- s17: ohne Futter fast weiß ---
 S(T.s17, T.s18, (t) => zooTaf(t, () => { flamingo(t, 540, 1550, 1.8, { col: "#f4f0f0" }); if (t > T.weiss) text("FAST WEISS", 540, 400, 90, { font: "Lilita One", fill: "#8a8a8a" }); }));
 // --- s18: Piç isst Garnelen, nicht pink ---
