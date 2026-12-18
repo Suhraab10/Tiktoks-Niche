@@ -768,7 +768,7 @@ function kopf(t, o = {}) { const sk = "#ffd2b0";
 const HITLER = { skin: "#f0c8a8", hair: "#1a1410", style: "short", top: "#8a7a4a", topStyle: "jacket", pants: "#4a4232", shoes: "#1a1a1a", bw: 0.95, hw: 70 };
 const OPA = { ...CAST["guenther"], hair: "#dcd8d4", top: "#6a7a5a" };
 // Seitenscheitel + Zahnbürstenbart (Bildschirm-Koordinaten des Kopfes)
-function hitlerGesicht(x, y, s = 1) { ctx.save(); ctx.translate(x, y); ctx.scale(s, s); shape([[-78, -40], [52, -36], [20, -14], [-30, 0], [-66, 14]], "#1a1410", { lw: 0 }); rect(-17, 70, 34, 20, "#1a1410", { lw: 0 }); ctx.restore(); }
+function hitlerGesicht(x, y, s = 1) { ctx.save(); ctx.translate(x, y); ctx.scale(s, s); shape([[-78, -40], [52, -36], [20, -14], [-30, 0], [-66, 14]], "#1a1410", { lw: 0 }); rect(-17, 64, 34, 20, "#1a1410", { lw: 0 }); ctx.restore(); }
 function hitler(t, x, o = {}) { person(t, x, HITLER, { seed: 11, ...o }); }
 function land(t, o = {}) { screen(); const g = ctx.createLinearGradient(0, 0, 0, 900); g.addColorStop(0, o.grau ? "#9aa8b8" : "#5aaaf0"); g.addColorStop(1, o.grau ? "#d8dce0" : "#d8f0ff"); ctx.fillStyle = g; ctx.fillRect(0, 0, W, H); wolke(260 + Math.sin(t * 0.2) * 20, 240, 1); wolke(800, 160, 0.7);
   for (let k = 0; k < 7; k++) ell(k * 180, 860, 160, 90, k % 2 ? "#7ac85a" : "#6ab84a", { lw: 4 }); rect(0, 860, W, H - 860, "#8ad06a", { lw: 0 });
@@ -780,7 +780,7 @@ function karte(t, draw) { rrect(140, 260, 800, 1240, 20, "#e8dcb8", { lw: 10, st
 function ort(x, y, name, a = 1) { if (a <= 0) return; ctx.save(); ctx.globalAlpha = a; ell(x, y, 22, 22, "#e8303a", { lw: 5 }); text(name, x + 30 * (x > 540 ? -1 : 1), y - 34, 52, { font: "Lilita One", fill: "#2a2a2a" }); ctx.restore(); }
 function plakat(x, y, s, str, col = "#c8102e") { ctx.save(); ctx.translate(x, y); ctx.scale(s, s); rect(-200, -280, 400, 560, "#f4ecd8", { lw: 8 }); rect(-200, -280, 400, 140, col, { lw: 0 }); text(str, 0, -195, 60, { font: "Lilita One", fill: "#ffffff" }); ctx.restore(); }
 function fuehrerschein(x, y, s = 1, a = 1) { if (a <= 0) return; ctx.save(); ctx.globalAlpha = a; ctx.translate(x, y); ctx.scale(s, s); rrect(-240, -150, 480, 300, 24, "#f0a8b8", { lw: 8 }); text("FÜHRERSCHEIN", 0, -90, 54, { font: "Lilita One", fill: "#5a2a3a" }); rect(-200, -40, 140, 160, "#ffffff", { lw: 5 }); text("?", -130, 70, 110, { font: "Lilita One", fill: "#8a8a8a" }); for (let k = 0; k < 3; k++) line([[-30, -10 + k * 50], [200, -10 + k * 50]], { lw: 6, stroke: "#c88898" }); ctx.restore(); }
-function hitlerKopfPlakat(x, y) { ell(x, y, 90, 100, "#f0c8a8", { lw: 6 }); hitlerGesicht(x, y - 60, 1.1); ell(x - 30, y, 8, 8, "#1a1a1a", { lw: 0 }); ell(x + 30, y, 8, 8, "#1a1a1a", { lw: 0 }); }
+function hitlerKopfPlakat(x, y) { ell(x, y, 90, 100, "#f0c8a8", { lw: 6 }); hitlerGesicht(x, y - 35, 1.1); ell(x - 30, y, 8, 8, "#1a1a1a", { lw: 0 }); ell(x + 30, y, 8, 8, "#1a1a1a", { lw: 0 }); }
 
 const thumbs = (c) => { c.armR = { a: 1.2, b: 1.7, h: "thumb" }; };
 // ===== Ego-Perspektive (Bildschirmkoordinaten): eigener Arm von unten ins Bild =====
