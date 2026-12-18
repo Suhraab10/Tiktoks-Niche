@@ -1,0 +1,3 @@
+export const T = {"s0": 0.0, "s1": 4.5, "s2": 9.0, "s3": 13.5, "s4": 18.0, "s5": 22.5, "s6": 27.0, "s7": 31.5, "s8": 36.0, "s9": 40.5, "s10": 45.0, "s11": 49.5, "s12": 54.0, "s13": 58.5, "s14": 63.0, "s15": 67.5, "s16": 72.0, "s17": 76.5, "s18": 81.0, "s19": 85.5, "drei": 0.7, "dicker": 5.2, "dunkler": 6.4, "mythos": 9.7, "nein": 14.2, "getestet": 15.399999999999999, "gemessen": 18.7, "gleich": 23.2, "dicker6": 27.7, "wurzel": 32.2, "klinge": 36.7, "bleibt": 37.900000000000006, "form": 41.2, "nadel": 45.7, "mitten": 50.2, "stumpf": 54.7, "kratzig": 55.900000000000006, "dunkler13": 59.2, "sonne": 63.7, "spitzen": 64.9, "nie": 68.2, "gerade": 72.7, "gar": 77.2, "drei18": 81.7, "ende": 93.0};
+export const TALK = [];
+export const MOUTH = [];
