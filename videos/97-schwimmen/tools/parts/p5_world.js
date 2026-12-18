@@ -203,6 +203,22 @@ function frageBanner(t, txt, t0) { if (t < t0) return; ctx.save(); const F = "84
       ctx.fillStyle = "rgba(0,0,0,0.35)"; ctx.fillText(w, -ww / 2 + 6, 8); ctx.lineWidth = 16; ctx.strokeStyle = "#1a0f10"; ctx.strokeText(w, -ww / 2, 0); const g = ctx.createLinearGradient(0, -40, 0, 40); g.addColorStop(0, c1); g.addColorStop(1, c2); ctx.fillStyle = g; ctx.fillText(w, -ww / 2, 0); ctx.restore(); }
       x += ww + ctx.measureText(" ").width; wi++; }); }); ctx.restore(); }
 const fq = (txt, fn) => (t) => { fn(t); screen(); frageBanner(t, txt, T.s2 + 0.1); };
+const MAMA = { ...CAST["frau2"], top: "#e8508a" };
+const ICH97 = { ...CAST["tim"], top: "#ff5a3a" };
+// Freibad: Himmel, Hecke, Kiosk, Becken mit Bahnen, Fliesen-Rand, Bademeister-Stuhl
+function freibad(t, o = {}) { screen(); const g = ctx.createLinearGradient(0, 0, 0, 900); g.addColorStop(0, "#3a9ef0"); g.addColorStop(1, "#c8ecff"); ctx.fillStyle = g; ctx.fillRect(0, 0, W, H);
+  ell(880, 220, 90, 90, "#fff3a0", { lw: 0 }); for (const [x, y, s] of [[200, 260, 1], [620, 180, 0.8]]) wolke(x + Math.sin(t * 0.2) * 20, y, s);
+  for (let k = 0; k < 9; k++) { ell(k * 140 - 20, 860, 110, 140, k % 2 ? "#3a9a4a" : "#2e8a3e", { lw: 5 }); } rect(0, 860, W, 160, "#2e8a3e", { lw: 0 });
+  if (!o.noKiosk) { rect(40, 640, 360, 380, "#f0e2c8", { lw: 6 }); shape([[20, 650], [420, 650], [380, 580], [60, 580]], "#e8403a", { lw: 6 }); for (let k = 0; k < 6; k++) rect(40 + k * 60, 650, 30, 40, "#ffffff", { lw: 0 }); rrect(70, 520, 300, 80, 12, "#ffe14a", { lw: 6 }); text("POMMES", 220, 562, 50, { font: "Lilita One", fill: "#e8403a" }); rect(80, 740, 280, 160, "#5a3a20", { lw: 5 }); emoji("🍟", 160, 820, 70); emoji("🍦", 280, 820, 60); }
+  if (!o.noChair) { const x = 860; line([[x - 60, 1020], [x - 30, 700]], { lw: 12, stroke: "#ffffff" }); line([[x + 60, 1020], [x + 30, 700]], { lw: 12, stroke: "#ffffff" }); rect(x - 70, 680, 140, 24, "#e8403a", { lw: 5 }); for (let k = 0; k < 4; k++) line([[x - 55 + k * 7, 960 - k * 70], [x + 55 - k * 7, 960 - k * 70]], { lw: 8, stroke: "#ffffff" }); }
+  rect(0, 1010, W, 40, "#e8e8e0", { lw: 4 }); const wy = 1050, wh = o.poolH || 230; ctx.fillStyle = "#3ab8e8"; ctx.fillRect(0, wy, W, wh); for (let k = 0; k < 8; k++) { const y = wy + 20 + k * 28; ctx.save(); ctx.globalAlpha = 0.25; line(Array.from({ length: 19 }, (_, i) => [i * 60, y + Math.sin(i * 0.9 + t * 2 + k) * 5]), { lw: 4, stroke: "#ffffff" }); ctx.restore(); }
+  for (const y of [wy + wh * 0.35, wy + wh * 0.7]) for (let x = 0; x < W; x += 36) ell(x + 18, y, 15, 9, (x / 36) % 2 ? "#e8403a" : "#ffffff", { lw: 2 });
+  const fy = wy + wh; rect(0, fy, W, H - fy, "#d8d4c8", { lw: 0 }); for (let y = fy; y < H; y += 70) line([[0, y], [W, y]], { lw: 3, stroke: "#b8b4a8" }); for (let x = 0; x < W; x += 90) line([[x, fy], [x, H]], { lw: 3, stroke: "#b8b4a8" }); rect(0, fy, W, 18, "#ffffff", { lw: 3 });
+  if (!o.noTowel) { rrect(640, 1700, 380, 130, 14, "#2a8ad8", { lw: 5 }); for (let k = 0; k < 4; k++) rect(660 + k * 90, 1700, 40, 130, "#ffffff", { lw: 0 }); } }
+function pommesTuete(x, y, s = 1, n = 9) { ctx.save(); ctx.translate(x, y); ctx.scale(s, s); for (let k = 0; k < n; k++) rect(-45 + k * 11, -70 - (k % 3) * 18, 14, 90, "#ffd23a", { lw: 3 }); shape([[-60, -20], [60, -20], [45, 80], [-45, 80]], "#e8403a", { lw: 5 }); ell(0, 25, 22, 22, "#ffe14a", { lw: 0 }); ctx.restore(); }
+function koerper(t, o = {}) { const sk = "#ffd2b0"; ell(540, 380, 110, 120, sk, { lw: 8 }); rrect(420, 500, 240, 520, 60, sk, { lw: 8 }); for (const sd of [-1, 1]) { rrect(540 + sd * 170 - 40, 520, 80, 440, 40, o.pale ? "#e8f0f8" : sk, { lw: 8 }); rrect(540 + sd * 70 - 45, 1000, 90, 520, 40, o.pale ? "#e8f0f8" : sk, { lw: 8 }); }
+  ell(540, 820, 85, 65, o.full ? "#ffb06a" : "#ffc8a8", { lw: 6 }); if (o.full) for (let k = 0; k < 5; k++) rect(500 + k * 16, 790, 10, 50, "#ffd23a", { lw: 2 }); ell(560, 600, 45, 40, "#e8304a", { lw: 6 }); }
+function blutFluss(t, a, to) { if (a <= 0) return; const tg = { magen: [[540, 820]], beide: [[540, 820], [370, 880], [710, 880], [470, 1400], [610, 1400]], arme: [[370, 880], [710, 880], [470, 1400], [610, 1400]] }[to]; for (const [x, y] of tg) for (let k = 0; k < 6; k++) { const f = (t * 0.8 + k / 6) % 1; ctx.save(); ctx.globalAlpha = a; ell(lerp(560, x, f), lerp(600, y, f), 16, 16, "#e8304a", { lw: 3 }); ctx.restore(); } }
 
 const thumbs = (c) => { c.armR = { a: 1.2, b: 1.7, h: "thumb" }; };
 // ===== Ego-Perspektive (Bildschirmkoordinaten): eigener Arm von unten ins Bild =====
