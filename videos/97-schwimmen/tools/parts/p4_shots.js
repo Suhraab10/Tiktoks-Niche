@@ -39,7 +39,7 @@ S(T.s12, T.s13, (t) => buch(t, () => { for (let k = 0; k < 9; k++) line([[-350, 
 // --- s13: über hundert Jahre weitererzählt ---
 S(T.s13, T.s14, (t) => { freibad(t); view(0, -560, 0.82); const L = [[-380, CAST["oma"], "1950"], [0, MAMA, "1990"], [380, ICH97, "HEUTE"]]; L.forEach(([x, c, y], i) => P(t, x, c, { seed: 4 + i, turn: i < 2 ? 0.5 : -0.2, look: [0.6, 0], smile: i < 2 ? -0.5 : -0.3, pose: (q) => { if (i < 2) { q.open = 0.8 + 0.4 * Math.sin(t * 9 + i); q.armL = { a: -1.6, b: -0.5, h: "point" }; } } })); screen(); L.forEach(([x, c, y], i) => { const a = pop(t, T.eltern + i * 0.5); if (a > 0) { rrect(540 + x * 0.82 - 90, 1600, 180, 70, 12, "#ffffff", { lw: 5 }); text(y, 540 + x * 0.82, 1648, 44, { font: "Lilita One", fill: "#2a2a2a" }); } }); if (t > T.hundert) stamp("100+ JAHRE", 540, 560, pop(t, T.hundert)); });
 // --- s14: Alkohol ---
-S(T.s14, T.s15, (t) => tafel(t, freiBg, () => { emoji("🍺", 540, 880, 420, pop(t, T.alkohol - 0.2)); if (t > T.alkohol) emoji("⚠️", 800, 560, 220, pop(t, T.alkohol + 0.2)); }));
+S(T.s14, T.s15, (t) => tafel(t, freiBg, () => { emoji("🍺", 540, 880, 420, pop(t, T.s14 + 0.2)); if (t > T.alkohol) emoji("⚠️", 800, 560, 220, pop(t, T.alkohol + 0.2)); }));
 // --- s15: Badeunfälle mit Alkohol, nicht Pommes ---
 S(T.s15, T.s16, (t) => { freibad(t); view(0, -560, 1); P(t, -150, CAST["bernd"], { seed: 9, turn: 0.4, look: [0.5, 0.2], smile: 0.6, pose: (c) => { c.armR = { a: 1.0, b: 1.6, h: "open" }; c.tilt = 0.12 * Math.sin(t * 2); c.eyeS = 0.4; c.blush = 1; } }); screen(); emoji("🍺", 520, 1180, 100, 1); if (t > T.badeunfaellen) emoji("⚠️", 800, 600, 120, pop(t, T.badeunfaellen)); if (t > T.pommes15) { emoji("🍟", 820, 1000, 110, 1); emoji("✅", 900, 920, 70, pop(t, T.pommes15)); } });
 // --- s16: kurz chillen ---
