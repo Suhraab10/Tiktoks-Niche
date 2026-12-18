@@ -1,8 +1,8 @@
 [
  {
   "who": "N",
-  "text": "Dieser Piç behauptet, ein Tritt in die Eier ist der schlimmste Schmerz, den es gibt.",
-  "tts": "Dieser Pietsch behauptet, ein Tritt in die Eier ist der schlimmste Schmerz, den es gibt.",
+  "text": "Dieser Piç kriegt einen Tritt in die Eier und schreit: Das ist der schlimmste Schmerz, den es gibt!",
+  "tts": "Dieser Pietsch kriegt einen Tritt in die Eier und schreit: Das ist der schlimmste Schmerz, den es gibt!",
   "pause_after": 0.05
  },
  {
@@ -13,33 +13,9 @@
  },
  {
   "who": "N",
-  "text": "Er hält ihr sein Handy hin: Da steht, ein Tritt sind 9000 Einheiten Schmerz, eine Geburt nur 57.",
-  "tts": "Er hält ihr sein Handy hin: Da steht, ein Tritt sind 9000 Einheiten Schmerz, eine Geburt nur 57.",
-  "pause_after": 0.3
- },
- {
-  "who": "N",
   "text": "Aber was tut jetzt wirklich mehr weh, eine Geburt oder ein Tritt in die Eier?",
   "tts": "Aber was tut jetzt wirklich mehr weh, eine Geburt oder ein Tritt in die Eier?",
-  "pause_after": 0.05
- },
- {
-  "who": "N",
-  "text": "Erstmal, diese Zahlen aus dem Internet sind komplett erfunden.",
-  "tts": "Erstmal, diese Zahlen aus dem Internet sind komplett erfunden.",
-  "pause_after": 0.05
- },
- {
-  "who": "N",
-  "text": "Schmerz kann man nicht in Einheiten messen, das hat sich jemand für ein Meme ausgedacht.",
-  "tts": "Schmerz kann man nicht in Einheiten messen, das hat sich jemand für ein Meme ausgedacht.",
-  "pause_after": 0.05
- },
- {
-  "who": "N",
-  "text": "Wer am Ende trotzdem gewinnt, verrate ich dir gleich.",
-  "tts": "Wer am Ende trotzdem gewinnt, verrate ich dir gleich.",
-  "pause_after": 0.05
+  "pause_after": 0.3
  },
  {
   "who": "N",
@@ -67,8 +43,14 @@
  },
  {
   "who": "N",
-  "text": "Aber der schlimmste Schmerz ist nach ein paar Minuten vorbei.",
-  "tts": "Aber der schlimmste Schmerz ist nach ein paar Minuten vorbei.",
+  "text": "Wer am Ende gewinnt, verrate ich dir gleich.",
+  "tts": "Wer am Ende gewinnt, verrate ich dir gleich.",
+  "pause_after": 0.05
+ },
+ {
+  "who": "N",
+  "text": "Denn der schlimmste Schmerz ist nach ein paar Minuten vorbei.",
+  "tts": "Denn der schlimmste Schmerz ist nach ein paar Minuten vorbei.",
   "pause_after": 0.05
  },
  {
@@ -87,6 +69,12 @@
   "who": "N",
   "text": "Auf einer Skala von eins bis zehn geben viele Frauen acht bis zehn an.",
   "tts": "Auf einer Skala von eins bis zehn geben viele Frauen acht bis zehn an.",
+  "pause_after": 0.05
+ },
+ {
+  "who": "N",
+  "text": "Manche Forscher zählen die Geburt sogar zu den stärksten Schmerzen, die ein Mensch erleben kann.",
+  "tts": "Manche Forscher zählen die Geburt sogar zu den stärksten Schmerzen, die ein Mensch erleben kann.",
   "pause_after": 0.05
  },
  {

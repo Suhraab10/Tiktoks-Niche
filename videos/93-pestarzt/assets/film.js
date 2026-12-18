@@ -752,6 +752,12 @@ function floh(x, y, s = 1) { ell(x, y, 9 * s, 7 * s, "#c86a3a", { lw: 3 }); line
 function miasma(t, a) { if (a <= 0) return; for (let i = 0; i < 9; i++) { const x = ((hash(i, 5) * 1400 + t * 40) % 1500) - 200, y = 700 + hash(i, 6) * 1000; ctx.save(); ctx.globalAlpha = 0.28 * a; ell(x, y, 160, 90, "#7ab83a", { lw: 0 }); ell(x + 90, y - 30, 110, 70, "#6aa82a", { lw: 0 }); ctx.restore(); } }
 function kraut(x, y, kind, s = 1) { ctx.save(); ctx.translate(x, y); ctx.scale(s, s); line([[0, 40], [0, -40]], { lw: 5, stroke: "#3a8a3a" }); if (kind === 0) for (let k = 0; k < 6; k++) ell(0, -40 + k * 10, 9, 7, "#9a6ae8", { lw: 2 }); else if (kind === 1) for (const d of [-1, 1]) ell(d * 18, -10, 20, 11, "#4ac86a", { lw: 3 }); else { ell(0, -40, 24, 22, "#e8304a", { lw: 3 }); ell(0, -40, 10, 10, "#a81a2a", { lw: 0 }); } ctx.restore(); }
 function pestMaske(t) { ell(0, 0, 80, 84, "#e8dcc8", { lw: 6 }); shape([[-50, -10], [-230, 60], [-50, 50]], "#d8c8a8", { lw: 6 }); for (const ex of [-28, 26]) { ell(ex, -20, 22, 22, "#2a2a30", { lw: 5 }); ell(ex, -20, 14, 14, "#6a7a8a", { lw: 0 }); } }
+// Frage der Folge als Text oben im Bild (Vorgabe: Frage steht da, während sie gesprochen wird)
+function frageBanner(t, txt, t0) { const a = ramp(t, t0, t0 + 0.35), s = 0.85 + 0.15 * a; if (a <= 0) return; ctx.save(); ctx.font = "900 70px Nunito"; const words = txt.split(" "), lines = []; let cur = "";
+  for (const w of words) { const n = cur ? cur + " " + w : w; if (ctx.measureText(n).width > 860 && cur) { lines.push(cur); cur = w; } else cur = n; } lines.push(cur);
+  const h = lines.length * 88 + 60, y0 = 230; ctx.globalAlpha = a; ctx.translate(540, y0 + h / 2); ctx.scale(s, s); ctx.rotate(-0.02); rrect(-500, -h / 2, 1000, h, 36, "#ffe14a", { lw: 10, stroke: "#2a2228" });
+  lines.forEach((l, i) => text(l, 0, -h / 2 + 30 + 44 + i * 88, 70, { font: "Nunito", weight: 900, fill: "#2a2228" })); ctx.restore(); }
+const fq = (txt, fn) => (t) => { fn(t); screen(); frageBanner(t, txt, T.s2 + 0.1); };
 
 const thumbs = (c) => { c.armR = { a: 1.2, b: 1.7, h: "thumb" }; };
 // ===== Ego-Perspektive (Bildschirmkoordinaten): eigener Arm von unten ins Bild =====
@@ -779,7 +785,7 @@ S(T.s1, T.s2, (t) => { altstadt(t, { year: "1656" }); view(0, -560, 1.0); pestar
   const ring = (x, y, r, a) => { if (a > 0) ell(x, y, r * a, r * a, "rgba(0,0,0,0)", { lw: 8, stroke: "#ffe14a" }); };
   ring(540, 1300, 200, pop(t, T.mantel) * (t < T.hut ? 1 : 0)); ring(540, 860, 140, pop(t, T.hut) * (t < T.glas ? 1 : 0)); ring(545, 1000, 90, pop(t, T.glas) * (t < T.stock ? 1 : 0)); ring(700, 1420, 120, pop(t, T.stock) * (t < T.pestarzt ? 1 : 0)); });
 // --- s2: Frage – warum Schnabelmaske ---
-S(T.s2, T.s3, (t) => { altstadt(t, { year: "1656" }); view(70, -540, 2.0); pestarzt(t, 0, 0, 1.0, { stick: false }); grusel(t, [[960, 880]]); screen(); emoji("❓", 860, 420, 150, pop(t, T.maske)); });
+S(T.s2, T.s3, fq("Warum trugen Pestärzte Schnabelmasken?", (t) => { altstadt(t, { year: "1656" }); view(70, -540, 2.0); pestarzt(t, 0, 0, 1.0, { stick: false }); grusel(t, [[960, 880]]); screen(); emoji("❓", 860, 420, 150, pop(t, T.maske)); }));
 // --- s3: Pest – Kranke ---
 S(T.s3, T.s4, (t) => { room2(t); screen(); ctx.save(); ctx.globalAlpha = 0.5; ctx.fillStyle = "#2a2a3a"; ctx.fillRect(0, 0, W, H); ctx.restore(); kranker(t, 540, 1350, 1.5); view(0, -560, 1.0); pestarzt(t, 330, 0, 0.9, { flip: 1 }); grusel(t, [[300, 900, 500]], { tint: "#8a8aa0" }); screen(); if (t > T.pest3) emoji("💀", 300, 560, 120, pop(t, T.pest3)); });
 // --- s4: ein Drittel Europas ---

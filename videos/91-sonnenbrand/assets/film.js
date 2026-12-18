@@ -733,6 +733,12 @@ function uvRays(t, x0, y0, x1, y1, a = 1) { if (a <= 0) return; ctx.save(); ctx.
 function dna(x, y, s, t, broken = 0) { ctx.save(); ctx.translate(x, y); ctx.scale(s, s); for (let k = 0; k < 14; k++) { const yy = -300 + k * 46, a = Math.sin(k * 0.6 + t), b = Math.sin(k * 0.6 + t + Math.PI); const brk = broken && hash(k, 7) < broken * 0.5;
   if (!brk) line([[a * 110, yy], [b * 110, yy]], { lw: 8, stroke: k % 2 ? "#3a8ae8" : "#ffb81a" }); ell(a * 110, yy, 16, 16, "#e8303a", { lw: 4 }); ell(b * 110 + (brk ? 30 : 0), yy + (brk ? 20 : 0), 16, 16, "#3ac06a", { lw: 4 }); } ctx.restore(); }
 function flasche(x, y, s, label, col = "#ff8a1a", rot = 0) { ctx.save(); ctx.translate(x, y); ctx.rotate(rot); ctx.scale(s, s); rrect(-60, -140, 120, 260, 30, col, { lw: 6 }); rect(-30, -190, 60, 55, "#ffffff", { lw: 5 }); rrect(-48, -40, 96, 90, 12, "#ffffff", { lw: 4 }); text(label, 0, 12, 34, { font: "Nunito", weight: 900, fill: "#2a2228" }); ctx.restore(); }
+// Frage der Folge als Text oben im Bild (Vorgabe: Frage steht da, während sie gesprochen wird)
+function frageBanner(t, txt, t0) { const a = ramp(t, t0, t0 + 0.35), s = 0.85 + 0.15 * a; if (a <= 0) return; ctx.save(); ctx.font = "900 70px Nunito"; const words = txt.split(" "), lines = []; let cur = "";
+  for (const w of words) { const n = cur ? cur + " " + w : w; if (ctx.measureText(n).width > 860 && cur) { lines.push(cur); cur = w; } else cur = n; } lines.push(cur);
+  const h = lines.length * 88 + 60, y0 = 230; ctx.globalAlpha = a; ctx.translate(540, y0 + h / 2); ctx.scale(s, s); ctx.rotate(-0.02); rrect(-500, -h / 2, 1000, h, 36, "#ffe14a", { lw: 10, stroke: "#2a2228" });
+  lines.forEach((l, i) => text(l, 0, -h / 2 + 30 + 44 + i * 88, 70, { font: "Nunito", weight: 900, fill: "#2a2228" })); ctx.restore(); }
+const fq = (txt, fn) => (t) => { fn(t); screen(); frageBanner(t, txt, T.s2 + 0.1); };
 
 const thumbs = (c) => { c.armR = { a: 1.2, b: 1.7, h: "thumb" }; };
 // ===== Ego-Perspektive (Bildschirmkoordinaten): eigener Arm von unten ins Bild =====
@@ -758,8 +764,8 @@ S(0, T.s1, (t) => { WHITE = flash(t, 0, 0.2, 0.5); beach(t); const th = ramp(t, 
 S(T.s1, T.s2, (t) => { const r = ramp(t, T.s1, T.hummer); beach(t); screen(); ctx.save(); ctx.globalAlpha = 0.25 * r; ctx.fillStyle = "#ff7a2a"; ctx.fillRect(0, 0, W, H); ctx.restore(); view(0, -560, 1.0); person(t, -60, picSkin(r), { turn: 0, smile: r > 0.6 ? -0.9 : 0.6, seed: 3, pose: (c) => { if (t > T.brennt) { c.browUp = 1; c.open = 1.4; } } });
   screen(); text(`+${Math.floor(1 + r * 4)} h`, 860, 520, 80, { font: "Nunito", weight: 900, fill: "#ffffff" }); if (t > T.hummer) emoji("🦞", 860, 700, 150, pop(t, T.hummer)); if (t > T.brennt) { emoji("👉", 330, 1150, 100, pop(t, T.brennt)); emoji("💥", 450, 1120, 110, pop(t, T.brennt + 0.15)); } });
 // --- s2: Frage – was passiert in der Haut ---
-S(T.s2, T.s3, (t) => { beach(t); view(0, -560, 1.0); person(t, -60, picSkin(1), { turn: 0, smile: -0.8, seed: 3 }); screen(); ctx.save(); ctx.beginPath(); ctx.arc(760, 760, 210, 0, 7); ctx.clip(); ctx.fillStyle = "#ffd8c8"; ctx.fillRect(500, 500, 520, 520); for (let k = 0; k < 7; k++) { ell(650 + (k % 3) * 110, 690 + Math.floor(k / 3) * 100, 46, 40, "#ff9a8a", { lw: 4 }); ell(650 + (k % 3) * 110, 690 + Math.floor(k / 3) * 100, 14, 14, "#a8506a", { lw: 0 }); } ctx.restore();
-  ell(760, 760, 210, 210, "rgba(0,0,0,0)", { lw: 16, stroke: "#2a2228" }); line([[610, 910], [470, 1060]], { lw: 30, stroke: "#2a2228" }); emoji("❓", 860, 520, 120, pop(t, T.haut)); });
+S(T.s2, T.s3, fq("Was passiert bei Sonnenbrand in deiner Haut?", (t) => { beach(t); view(0, -560, 1.0); person(t, -60, picSkin(1), { turn: 0, smile: -0.8, seed: 3 }); screen(); ctx.save(); ctx.beginPath(); ctx.arc(760, 760, 210, 0, 7); ctx.clip(); ctx.fillStyle = "#ffd8c8"; ctx.fillRect(500, 500, 520, 520); for (let k = 0; k < 7; k++) { ell(650 + (k % 3) * 110, 690 + Math.floor(k / 3) * 100, 46, 40, "#ff9a8a", { lw: 4 }); ell(650 + (k % 3) * 110, 690 + Math.floor(k / 3) * 100, 14, 14, "#a8506a", { lw: 0 }); } ctx.restore();
+  ell(760, 760, 210, 210, "rgba(0,0,0,0)", { lw: 16, stroke: "#2a2228" }); line([[610, 910], [470, 1060]], { lw: 30, stroke: "#2a2228" }); emoji("❓", 860, 520, 120, pop(t, T.haut)); }));
 // --- s3: UV-Licht ---
 S(T.s3, T.s4, (t) => { beach(t); uvRays(t, 700, 300, 300, 1300, pop(t, T.uv)); view(0, -560, 1.0); person(t, -60, picSkin(0.6), { turn: 0, smile: 0.3, seed: 3 }); screen(); emoji("👁️", 900, 560, 90, 1); emoji("🚫", 900, 560, 130, pop(t, T.unsichtbar)); });
 // --- s4: trifft die DNA ---

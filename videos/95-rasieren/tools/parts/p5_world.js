@@ -184,6 +184,12 @@ function haarQ(x, y, h, o = {}) { const w = o.w || 34, top = o.cut != null ? o.c
 function hautQ(t, o = {}) { rect(120, 1000, 840, 400, "#ffc8a8", { lw: 6 }); rect(120, 1000, 840, 60, "#f4a888", { lw: 4 }); for (let k = 0; k < 6; k++) ell(180 + k * 140, 1250 + (k % 2) * 40, 40, 30, "#ffb090", { lw: 3 }); if (o.root !== false) { ell(540, 1300, 50, 60, "#a8604a", { lw: 5 }); ell(540, 1320, 24, 26, "#e8303a", { lw: 3 }); } }
 function laborAlt(t) { screen(); ctx.fillStyle = "#e8dcc0"; ctx.fillRect(0, 0, W, H); rect(0, 1300, W, H - 1300, "#a8906a", { lw: 0 }); rect(80, 1000, 920, 40, "#7a5a3a", { lw: 6 }); for (let k = 0; k < 4; k++) { rect(120 + k * 220, 300, 160, 260, "#c8b890", { lw: 5 }); } for (let k = 0; k < 5; k++) ell(180 + k * 170, 960, 30, 40, ["#5ac86a", "#e8a03a", "#8a6ae8", "#5ac8e8", "#e85a5a"][k], { lw: 4 }); }
 function sepia() { screen(); ctx.save(); ctx.globalCompositeOperation = "multiply"; ctx.fillStyle = "#d8b888"; ctx.fillRect(0, 0, W, H); ctx.restore(); const v = ctx.createRadialGradient(540, 900, 400, 540, 900, 1150); v.addColorStop(0, "rgba(40,20,0,0)"); v.addColorStop(1, "rgba(40,20,0,0.6)"); ctx.fillStyle = v; ctx.fillRect(0, 0, W, H); }
+// Frage der Folge als Text oben im Bild (Vorgabe: Frage steht da, während sie gesprochen wird)
+function frageBanner(t, txt, t0) { const a = ramp(t, t0, t0 + 0.35), s = 0.85 + 0.15 * a; if (a <= 0) return; ctx.save(); ctx.font = "900 70px Nunito"; const words = txt.split(" "), lines = []; let cur = "";
+  for (const w of words) { const n = cur ? cur + " " + w : w; if (ctx.measureText(n).width > 860 && cur) { lines.push(cur); cur = w; } else cur = n; } lines.push(cur);
+  const h = lines.length * 88 + 60, y0 = 230; ctx.globalAlpha = a; ctx.translate(540, y0 + h / 2); ctx.scale(s, s); ctx.rotate(-0.02); rrect(-500, -h / 2, 1000, h, 36, "#ffe14a", { lw: 10, stroke: "#2a2228" });
+  lines.forEach((l, i) => text(l, 0, -h / 2 + 30 + 44 + i * 88, 70, { font: "Nunito", weight: 900, fill: "#2a2228" })); ctx.restore(); }
+const fq = (txt, fn) => (t) => { fn(t); screen(); frageBanner(t, txt, T.s2 + 0.1); };
 
 const thumbs = (c) => { c.armR = { a: 1.2, b: 1.7, h: "thumb" }; };
 // ===== Ego-Perspektive (Bildschirmkoordinaten): eigener Arm von unten ins Bild =====

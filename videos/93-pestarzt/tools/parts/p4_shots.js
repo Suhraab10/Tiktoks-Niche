@@ -14,7 +14,7 @@ S(T.s1, T.s2, (t) => { altstadt(t, { year: "1656" }); view(0, -560, 1.0); pestar
   const ring = (x, y, r, a) => { if (a > 0) ell(x, y, r * a, r * a, "rgba(0,0,0,0)", { lw: 8, stroke: "#ffe14a" }); };
   ring(540, 1300, 200, pop(t, T.mantel) * (t < T.hut ? 1 : 0)); ring(540, 860, 140, pop(t, T.hut) * (t < T.glas ? 1 : 0)); ring(545, 1000, 90, pop(t, T.glas) * (t < T.stock ? 1 : 0)); ring(700, 1420, 120, pop(t, T.stock) * (t < T.pestarzt ? 1 : 0)); });
 // --- s2: Frage – warum Schnabelmaske ---
-S(T.s2, T.s3, (t) => { altstadt(t, { year: "1656" }); view(70, -540, 2.0); pestarzt(t, 0, 0, 1.0, { stick: false }); grusel(t, [[960, 880]]); screen(); emoji("❓", 860, 420, 150, pop(t, T.maske)); });
+S(T.s2, T.s3, fq("Warum trugen Pestärzte Schnabelmasken?", (t) => { altstadt(t, { year: "1656" }); view(70, -540, 2.0); pestarzt(t, 0, 0, 1.0, { stick: false }); grusel(t, [[960, 880]]); screen(); emoji("❓", 860, 420, 150, pop(t, T.maske)); }));
 // --- s3: Pest – Kranke ---
 S(T.s3, T.s4, (t) => { room2(t); screen(); ctx.save(); ctx.globalAlpha = 0.5; ctx.fillStyle = "#2a2a3a"; ctx.fillRect(0, 0, W, H); ctx.restore(); kranker(t, 540, 1350, 1.5); view(0, -560, 1.0); pestarzt(t, 330, 0, 0.9, { flip: 1 }); grusel(t, [[300, 900, 500]], { tint: "#8a8aa0" }); screen(); if (t > T.pest3) emoji("💀", 300, 560, 120, pop(t, T.pest3)); });
 // --- s4: ein Drittel Europas ---

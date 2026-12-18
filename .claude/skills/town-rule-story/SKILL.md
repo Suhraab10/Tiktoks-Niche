@@ -391,3 +391,9 @@ Vorlage: `videos/12-superkraefte/` – eigene Canvas-2D-Engine statt Three.js (`
 - **Keine bunten Comic-Sätze, die das Gesprochene doppelt hinschreiben.** Die Untertitel reichen. Stattdessen echte Visuals: Figuren mit Mimik und Pose, Diagramme (Kurven, Skalen, Balken), Uhren und Timer, Emojis als Bild, kleine Animationen.
 - Text im Bild nur, wenn er Teil der Szene ist (Handy-Display, Schild, Zahl auf einer Anzeige).
 - **Trotzdem nie leere Bilder:** Jede Szene braucht Hintergrund und Leben (Raum, Figuren, die zuschauen/reagieren). Diagramme z. B. auf einer Tafel im Raum zeigen, nicht auf leerem Farbverlauf.
+
+## Frage auch als Text (Vorgabe des Creators, ab Video 90)
+
+- Die Leitfrage der Folge steht **während sie gesprochen wird** groß im Bild: gelbes Banner oben (y ≈ 230), Nunito 900, dunkle Schrift (`frageBanner`/`fq()` in `tools/gen/fq.js`).
+- Für Mythen-Folgen steht der Mythos selbst als Frage da (z. B. „Verschluckst du im Schlaf 8 Spinnen im Jahr?“).
+- Schnell zur Sache: keine Umwege (z. B. Meme-Zahlen widerlegen) vor dem eigentlichen Vergleich. Bei Schmerz-/Vergleichsfolgen die Aktion (z. B. den Tritt) direkt als Intro zeigen.

@@ -5,7 +5,7 @@ S(0, T.s1, (t) => { meerBg(t); const sp = ramp(t, T.welle - 0.4, T.welle); schwi
 S(T.s1, T.s2, (t) => { meerBg(t); schwimmer(t, -230, ICH, { turn: 0.4, look: [0.6, 0], smile: -0.6 }); schwimmer(t, 230, PIC, { turn: -0.4, look: [-0.6, 0], smile: 1, teeth: 1, seed: 4 }); wasser(t, 1200); screen(); fisch(t, 300 + Math.sin(t) * 60, 1560, 0.9, "#ffb81a");
   ebub(720, 560, 340, 220, pop(t, T.fische - 0.3), 100, 160, () => { fisch(t, -60, 0, 0.7, "#ff8a1a"); if (t > T.fische) { ctx.save(); ctx.globalAlpha = 0.9; for (let k = 0; k < 4; k++) ell(-130 - k * 22, 20 + k * 10, 8, 10, "#ffe14a", { lw: 0 }); ctx.restore(); } }); });
 // --- s2: Frage – warum Meer salzig, Flüsse nicht ---
-S(T.s2, T.s3, (t) => { landschaft(t); screen(); emoji("🧂", 540, 1640, 150, pop(t, T.s2 + 0.3)); if (t > T.fluesse) { emoji("🧂", 600, 1100, 90, pop(t, T.fluesse)); emoji("🚫", 600, 1100, 130, pop(t, T.fluesse + 0.2)); } emoji("❓", 820, 560, 150, pop(t, T.fluesse + 0.5)); });
+S(T.s2, T.s3, fq("Warum ist das Meer salzig, aber Flüsse nicht?", (t) => { landschaft(t); screen(); emoji("🧂", 540, 1640, 150, pop(t, T.s2 + 0.3)); if (t > T.fluesse) { emoji("🧂", 600, 1100, 90, pop(t, T.fluesse)); emoji("🚫", 600, 1100, 130, pop(t, T.fluesse + 0.2)); } emoji("❓", 820, 560, 150, pop(t, T.fluesse + 0.5)); }));
 // --- s3: fängt beim Regen an ---
 S(T.s3, T.s4, (t) => { landschaft(t); screen(); const a = ramp(t, T.regen - 0.3, T.regen + 0.4); for (let k = 0; k < 3; k++) wolke(200 + k * 260, 260 + (k % 2) * 40, 1.0, "#c8d0d8"); regen(t, 100, 900, 320, 900, a); });
 // --- s4: Regen ist leicht sauer, löst Steine auf ---

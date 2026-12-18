@@ -183,6 +183,12 @@ function meter(x, y, r, v, t) { ctx.save(); ctx.translate(x, y); for (let k = 0;
 // Zimmer mit Tafel: Diagramm auf der Tafel, beide schauen zu (Szene nie leer)
 function board(t, draw, o = {}) { room2(t); person(t, -390, PIC, { s: 0.85, turn: 0.5, look: [0.4, -0.5], smile: o.pic ?? 0, seed: 3, pose: o.pPose }); person(t, 390, MAMA, { s: 0.85, turn: -0.5, look: [-0.4, -0.5], smile: o.mama ?? 0.3, seed: 5, pose: o.mPose });
   screen(); rrect(110, 180, 860, 880, 26, "#2f4a3a", { lw: 12, stroke: "#8a5a3a" }); ctx.save(); ctx.beginPath(); ctx.rect(122, 192, 836, 856); ctx.clip(); ctx.fillStyle = o.bg || "#fdfbf4"; ctx.fillRect(122, 192, 836, 856); ctx.translate(540, 620); ctx.scale(0.62, 0.62); ctx.translate(-540, -900); draw(); ctx.restore(); }
+// Frage der Folge als Text oben im Bild (Vorgabe: Frage steht da, während sie gesprochen wird)
+function frageBanner(t, txt, t0) { const a = ramp(t, t0, t0 + 0.35), s = 0.85 + 0.15 * a; if (a <= 0) return; ctx.save(); ctx.font = "900 70px Nunito"; const words = txt.split(" "), lines = []; let cur = "";
+  for (const w of words) { const n = cur ? cur + " " + w : w; if (ctx.measureText(n).width > 860 && cur) { lines.push(cur); cur = w; } else cur = n; } lines.push(cur);
+  const h = lines.length * 88 + 60, y0 = 230; ctx.globalAlpha = a; ctx.translate(540, y0 + h / 2); ctx.scale(s, s); ctx.rotate(-0.02); rrect(-500, -h / 2, 1000, h, 36, "#ffe14a", { lw: 10, stroke: "#2a2228" });
+  lines.forEach((l, i) => text(l, 0, -h / 2 + 30 + 44 + i * 88, 70, { font: "Nunito", weight: 900, fill: "#2a2228" })); ctx.restore(); }
+const fq = (txt, fn) => (t) => { fn(t); screen(); frageBanner(t, txt, T.s2 + 0.1); };
 
 const thumbs = (c) => { c.armR = { a: 1.2, b: 1.7, h: "thumb" }; };
 // ===== Ego-Perspektive (Bildschirmkoordinaten): eigener Arm von unten ins Bild =====

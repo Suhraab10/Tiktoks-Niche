@@ -743,6 +743,12 @@ function fisch(t, x, y, s = 1, col = "#ff8a1a", flip = 1) { ctx.save(); ctx.tran
 function unterwasser(t) { screen(); const g = ctx.createLinearGradient(0, 0, 0, H); g.addColorStop(0, "#3a9ae8"); g.addColorStop(1, "#0a2a5a"); ctx.fillStyle = g; ctx.fillRect(0, 0, W, H); for (let k = 0; k < 6; k++) { ctx.save(); ctx.globalAlpha = 0.12; shape([[k * 200, 0], [k * 200 + 80, 0], [k * 200 + 300, H], [k * 200 + 150, H]], "#ffffff", { lw: 0 }); ctx.restore(); } rect(0, 1650, W, 270, "#c8a870", { lw: 0 }); for (let i = 0; i < 12; i++) { const f = (t * 0.3 + hash(i, 81)) % 1; ell(hash(i, 82) * W, H - f * H, 8, 8, "rgba(255,255,255,0.4)", { lw: 2, stroke: "#ffffff" }); } }
 function schwimmer(t, x, cast, o = {}) { view(0, -560, 1.0); person(t, x, cast, { y: o.y ?? 120, turn: o.turn ?? 0, look: o.look, smile: o.smile ?? 0.4, teeth: o.teeth, seed: o.seed || 3, pose: (c) => { c.armL = { a: -1.6 + 0.3 * Math.sin(t * 3), b: -0.6, h: "open" }; c.armR = { a: 1.6 - 0.3 * Math.sin(t * 3), b: 0.6, h: "open" }; if (o.pose) o.pose(c); } }); }
 function lying(t, x, y, cast, o = {}) { ctx.save(); ctx.translate(x + 130, y + 70); ctx.rotate(-Math.PI / 2); ctx.scale(0.72, 0.72); ctx.translate(-x, 0); person(t, x, cast, { turn: 0, look: o.look || [0, -0.3], smile: o.smile ?? 0, seed: o.seed || 2, pose: o.pose }); ctx.restore(); }
+// Frage der Folge als Text oben im Bild (Vorgabe: Frage steht da, während sie gesprochen wird)
+function frageBanner(t, txt, t0) { const a = ramp(t, t0, t0 + 0.35), s = 0.85 + 0.15 * a; if (a <= 0) return; ctx.save(); ctx.font = "900 70px Nunito"; const words = txt.split(" "), lines = []; let cur = "";
+  for (const w of words) { const n = cur ? cur + " " + w : w; if (ctx.measureText(n).width > 860 && cur) { lines.push(cur); cur = w; } else cur = n; } lines.push(cur);
+  const h = lines.length * 88 + 60, y0 = 230; ctx.globalAlpha = a; ctx.translate(540, y0 + h / 2); ctx.scale(s, s); ctx.rotate(-0.02); rrect(-500, -h / 2, 1000, h, 36, "#ffe14a", { lw: 10, stroke: "#2a2228" });
+  lines.forEach((l, i) => text(l, 0, -h / 2 + 30 + 44 + i * 88, 70, { font: "Nunito", weight: 900, fill: "#2a2228" })); ctx.restore(); }
+const fq = (txt, fn) => (t) => { fn(t); screen(); frageBanner(t, txt, T.s2 + 0.1); };
 
 const thumbs = (c) => { c.armR = { a: 1.2, b: 1.7, h: "thumb" }; };
 // ===== Ego-Perspektive (Bildschirmkoordinaten): eigener Arm von unten ins Bild =====
@@ -767,7 +773,7 @@ S(0, T.s1, (t) => { meerBg(t); const sp = ramp(t, T.welle - 0.4, T.welle); schwi
 S(T.s1, T.s2, (t) => { meerBg(t); schwimmer(t, -230, ICH, { turn: 0.4, look: [0.6, 0], smile: -0.6 }); schwimmer(t, 230, PIC, { turn: -0.4, look: [-0.6, 0], smile: 1, teeth: 1, seed: 4 }); wasser(t, 1200); screen(); fisch(t, 300 + Math.sin(t) * 60, 1560, 0.9, "#ffb81a");
   ebub(720, 560, 340, 220, pop(t, T.fische - 0.3), 100, 160, () => { fisch(t, -60, 0, 0.7, "#ff8a1a"); if (t > T.fische) { ctx.save(); ctx.globalAlpha = 0.9; for (let k = 0; k < 4; k++) ell(-130 - k * 22, 20 + k * 10, 8, 10, "#ffe14a", { lw: 0 }); ctx.restore(); } }); });
 // --- s2: Frage – warum Meer salzig, Flüsse nicht ---
-S(T.s2, T.s3, (t) => { landschaft(t); screen(); emoji("🧂", 540, 1640, 150, pop(t, T.s2 + 0.3)); if (t > T.fluesse) { emoji("🧂", 600, 1100, 90, pop(t, T.fluesse)); emoji("🚫", 600, 1100, 130, pop(t, T.fluesse + 0.2)); } emoji("❓", 820, 560, 150, pop(t, T.fluesse + 0.5)); });
+S(T.s2, T.s3, fq("Warum ist das Meer salzig, aber Flüsse nicht?", (t) => { landschaft(t); screen(); emoji("🧂", 540, 1640, 150, pop(t, T.s2 + 0.3)); if (t > T.fluesse) { emoji("🧂", 600, 1100, 90, pop(t, T.fluesse)); emoji("🚫", 600, 1100, 130, pop(t, T.fluesse + 0.2)); } emoji("❓", 820, 560, 150, pop(t, T.fluesse + 0.5)); }));
 // --- s3: fängt beim Regen an ---
 S(T.s3, T.s4, (t) => { landschaft(t); screen(); const a = ramp(t, T.regen - 0.3, T.regen + 0.4); for (let k = 0; k < 3; k++) wolke(200 + k * 260, 260 + (k % 2) * 40, 1.0, "#c8d0d8"); regen(t, 100, 900, 320, 900, a); });
 // --- s4: Regen ist leicht sauer, löst Steine auf ---

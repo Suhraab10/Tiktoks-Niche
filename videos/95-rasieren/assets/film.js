@@ -733,6 +733,12 @@ function haarQ(x, y, h, o = {}) { const w = o.w || 34, top = o.cut != null ? o.c
 function hautQ(t, o = {}) { rect(120, 1000, 840, 400, "#ffc8a8", { lw: 6 }); rect(120, 1000, 840, 60, "#f4a888", { lw: 4 }); for (let k = 0; k < 6; k++) ell(180 + k * 140, 1250 + (k % 2) * 40, 40, 30, "#ffb090", { lw: 3 }); if (o.root !== false) { ell(540, 1300, 50, 60, "#a8604a", { lw: 5 }); ell(540, 1320, 24, 26, "#e8303a", { lw: 3 }); } }
 function laborAlt(t) { screen(); ctx.fillStyle = "#e8dcc0"; ctx.fillRect(0, 0, W, H); rect(0, 1300, W, H - 1300, "#a8906a", { lw: 0 }); rect(80, 1000, 920, 40, "#7a5a3a", { lw: 6 }); for (let k = 0; k < 4; k++) { rect(120 + k * 220, 300, 160, 260, "#c8b890", { lw: 5 }); } for (let k = 0; k < 5; k++) ell(180 + k * 170, 960, 30, 40, ["#5ac86a", "#e8a03a", "#8a6ae8", "#5ac8e8", "#e85a5a"][k], { lw: 4 }); }
 function sepia() { screen(); ctx.save(); ctx.globalCompositeOperation = "multiply"; ctx.fillStyle = "#d8b888"; ctx.fillRect(0, 0, W, H); ctx.restore(); const v = ctx.createRadialGradient(540, 900, 400, 540, 900, 1150); v.addColorStop(0, "rgba(40,20,0,0)"); v.addColorStop(1, "rgba(40,20,0,0.6)"); ctx.fillStyle = v; ctx.fillRect(0, 0, W, H); }
+// Frage der Folge als Text oben im Bild (Vorgabe: Frage steht da, während sie gesprochen wird)
+function frageBanner(t, txt, t0) { const a = ramp(t, t0, t0 + 0.35), s = 0.85 + 0.15 * a; if (a <= 0) return; ctx.save(); ctx.font = "900 70px Nunito"; const words = txt.split(" "), lines = []; let cur = "";
+  for (const w of words) { const n = cur ? cur + " " + w : w; if (ctx.measureText(n).width > 860 && cur) { lines.push(cur); cur = w; } else cur = n; } lines.push(cur);
+  const h = lines.length * 88 + 60, y0 = 230; ctx.globalAlpha = a; ctx.translate(540, y0 + h / 2); ctx.scale(s, s); ctx.rotate(-0.02); rrect(-500, -h / 2, 1000, h, 36, "#ffe14a", { lw: 10, stroke: "#2a2228" });
+  lines.forEach((l, i) => text(l, 0, -h / 2 + 30 + 44 + i * 88, 70, { font: "Nunito", weight: 900, fill: "#2a2228" })); ctx.restore(); }
+const fq = (txt, fn) => (t) => { fn(t); screen(); frageBanner(t, txt, T.s2 + 0.1); };
 
 const thumbs = (c) => { c.armR = { a: 1.2, b: 1.7, h: "thumb" }; };
 // ===== Ego-Perspektive (Bildschirmkoordinaten): eigener Arm von unten ins Bild =====
@@ -756,7 +762,7 @@ S(0, T.s1, (t) => { bad(t); view(0, -560, 1.0); const k = Math.sin(t * 6); perso
 S(T.s1, T.s2, (t) => { bad(t); view(0, -560, 1.0); person(t, -120, PIC, { s: 0.85, turn: 0.2, look: [0.3, -0.5], smile: 1, teeth: 1, seed: 3, pose: (c) => { c.armR = { a: 1.2, b: 1.8, h: "fist" }; } }); screen();
   ebub(620, 560, 360, 300, pop(t, T.dicker - 0.3), 60, 200, () => { ell(0, 0, 90, 100, "#ffd0b0", { lw: 5 }); const d = t > T.dunkler ? "#1a0a06" : "#6a4a30"; ctx.save(); ctx.beginPath(); ctx.ellipse(0, 40, 100, 90, 0, 0, Math.PI); ctx.fillStyle = d; ctx.fill(); ctx.restore(); ell(-30, -10, 10, 10, "#1a0f10", { lw: 0 }); ell(30, -10, 10, 10, "#1a0f10", { lw: 0 }); if (t > T.dicker) emoji("💪", 110, -80, 70, pop(t, T.dicker)); }); });
 // --- s2: Mythos? ---
-S(T.s2, T.s3, (t) => { bad(t); view(0, -560, 1.0); person(t, -230, ICH, { turn: 0.4, look: [0.6, 0], smile: 0.2, seed: 4, pose: (c) => { c.armR = { a: 1.2, b: 1.0, h: "open" }; } }); person(t, 220, PIC, { s: 0.85, turn: -0.3, look: [-0.5, 0], smile: 0.8, seed: 3 }); screen(); rasierer(800, 1060, 1.0, 0.4); emoji("❓", 540, 520, 150, pop(t, T.mythos)); });
+S(T.s2, T.s3, fq("Wachsen Haare nach dem Rasieren dicker nach?", (t) => { bad(t); view(0, -560, 1.0); person(t, -230, ICH, { turn: 0.4, look: [0.6, 0], smile: 0.2, seed: 4, pose: (c) => { c.armR = { a: 1.2, b: 1.0, h: "open" }; } }); person(t, 220, PIC, { s: 0.85, turn: -0.3, look: [-0.5, 0], smile: 0.8, seed: 3 }); screen(); rasierer(800, 1060, 1.0, 0.4); emoji("❓", 540, 520, 150, pop(t, T.mythos)); }));
 // --- s3: Nein, wissenschaftlich getestet ---
 S(T.s3, T.s4, (t) => { tafel(t, bad, () => { rasierer(380, 820, 2.2, -0.3); emoji("🔬", 720, 860, 240, pop(t, T.getestet)); emoji("❌", 380, 860, 220, pop(t, T.nein)); }, (t) => { view(0, -560, 1.0); person(t, -380, ICH, { s: 0.85, turn: 0.5, look: [0.4, -0.5], smile: 0.4, seed: 3 }); person(t, 380, PIC, { s: 0.75, turn: -0.5, look: [-0.4, -0.5], smile: -0.4, seed: 4 }); }); });
 // --- s4: vor fast 100 Jahren, gemessen ---

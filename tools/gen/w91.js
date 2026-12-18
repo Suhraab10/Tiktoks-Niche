@@ -70,3 +70,9 @@ function uvRays(t, x0, y0, x1, y1, a = 1) { if (a <= 0) return; ctx.save(); ctx.
 function dna(x, y, s, t, broken = 0) { ctx.save(); ctx.translate(x, y); ctx.scale(s, s); for (let k = 0; k < 14; k++) { const yy = -300 + k * 46, a = Math.sin(k * 0.6 + t), b = Math.sin(k * 0.6 + t + Math.PI); const brk = broken && hash(k, 7) < broken * 0.5;
   if (!brk) line([[a * 110, yy], [b * 110, yy]], { lw: 8, stroke: k % 2 ? "#3a8ae8" : "#ffb81a" }); ell(a * 110, yy, 16, 16, "#e8303a", { lw: 4 }); ell(b * 110 + (brk ? 30 : 0), yy + (brk ? 20 : 0), 16, 16, "#3ac06a", { lw: 4 }); } ctx.restore(); }
 function flasche(x, y, s, label, col = "#ff8a1a", rot = 0) { ctx.save(); ctx.translate(x, y); ctx.rotate(rot); ctx.scale(s, s); rrect(-60, -140, 120, 260, 30, col, { lw: 6 }); rect(-30, -190, 60, 55, "#ffffff", { lw: 5 }); rrect(-48, -40, 96, 90, 12, "#ffffff", { lw: 4 }); text(label, 0, 12, 34, { font: "Nunito", weight: 900, fill: "#2a2228" }); ctx.restore(); }
+// Frage der Folge als Text oben im Bild (Vorgabe: Frage steht da, während sie gesprochen wird)
+function frageBanner(t, txt, t0) { const a = ramp(t, t0, t0 + 0.35), s = 0.85 + 0.15 * a; if (a <= 0) return; ctx.save(); ctx.font = "900 70px Nunito"; const words = txt.split(" "), lines = []; let cur = "";
+  for (const w of words) { const n = cur ? cur + " " + w : w; if (ctx.measureText(n).width > 860 && cur) { lines.push(cur); cur = w; } else cur = n; } lines.push(cur);
+  const h = lines.length * 88 + 60, y0 = 230; ctx.globalAlpha = a; ctx.translate(540, y0 + h / 2); ctx.scale(s, s); ctx.rotate(-0.02); rrect(-500, -h / 2, 1000, h, 36, "#ffe14a", { lw: 10, stroke: "#2a2228" });
+  lines.forEach((l, i) => text(l, 0, -h / 2 + 30 + 44 + i * 88, 70, { font: "Nunito", weight: 900, fill: "#2a2228" })); ctx.restore(); }
+const fq = (txt, fn) => (t) => { fn(t); screen(); frageBanner(t, txt, T.s2 + 0.1); };

@@ -10,7 +10,7 @@ S(0, T.s1, (t) => { zimmer(t); schlaefer(t, ICH, { awake: 1, smile: -0.2, pose: 
 S(T.s1, T.s2, (t) => { zimmer(t); view(0, -560, 1.0); person(t, -230, ICH, { turn: 0.4, look: [0.6, 0], smile: -0.5, seed: 3, pose: (c) => { c.browUp = 1; } }); person(t, 240, PIC, { turn: -0.4, look: [-0.6, 0], smile: 0.9, teeth: 1, seed: 4, pose: (c) => { c.armR = { a: 2.3, b: 0.5, h: "open" }; } }); screen(); spinne(t, 400, 160, 0.9, { rot: Math.PI }); nacht(t, [[880, 420, 520], [540, 1100, 500]]);
   ebub(720, 560, 360, 260, pop(t, T.acht - 0.2), 100, 160, () => { for (let k = 0; k < 8; k++) if (t > T.acht + k * 0.08) text("🕷️", -120 + (k % 4) * 80, -40 + Math.floor(k / 4) * 80, 60, { font: "Noto Color Emoji" }); }); if (t > T.verschluckt) emoji("😱", 310, 640, 110, pop(t, T.verschluckt)); });
 // --- s2: Mythos? Spinne seilt sich ab ---
-S(T.s2, T.s3, (t) => { zimmer(t); schlaefer(t, ICH, { mo: 0.6 }); screen(); const y = lerp(160, 900, ramp(t, T.s2, T.wirklich + 0.3)); faden(560, 0, y); spinne(t, 560, y, 1.1); nacht(t); screen(); emoji("❓", 860, 640, 140, pop(t, T.wirklich)); });
+S(T.s2, T.s3, fq("Verschluckst du im Schlaf 8 Spinnen im Jahr?", (t) => { zimmer(t); schlaefer(t, ICH, { mo: 0.6 }); screen(); const y = lerp(160, 900, ramp(t, T.s2, T.wirklich + 0.3)); faden(560, 0, y); spinne(t, 560, y, 1.1); nacht(t); screen(); emoji("❓", 860, 640, 140, pop(t, T.wirklich)); }));
 // --- s3: Nein – Spinne krabbelt zurück ---
 S(T.s3, T.s4, (t) => { zimmer(t); schlaefer(t, ICH, { mo: 0.6 }); screen(); const y = lerp(900, 160, ramp(t, T.nein, T.nein + 1.5)); faden(560, 0, y); spinne(t, 560, y, 1.1, { scared: 1 }); nacht(t); screen(); emoji("❌", 860, 640, 150, pop(t, T.nein)); });
 // --- s4: für die Spinne bist du ein Monster ---

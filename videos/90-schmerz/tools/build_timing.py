@@ -6,7 +6,7 @@ seg = [[w for w in W if w["seg"] == k] for k in range(len(S))]
 def word(k, txt, nth=0): return [w for w in seg[k] if w["w"].strip(".,?!…:—").lower().startswith(txt.lower())][nth]["s"]
 st = lambda k: seg[k][0]["s"]; en = lambda k: seg[k][-1]["e"]
 T = {f"s{k}": max(0, st(k) - 0.08) for k in range(len(S))}
-M = {'eier0': (0, 'Eier'), 'lacht': (1, 'lacht'), 'kind1': (1, 'Kind'), 'n9000': (2, '9000'), 'n57': (2, '57'), 'geburt3': (3, 'Geburt'), 'erfunden': (4, 'erfunden'), 'einheiten': (5, 'Einheiten'), 'meme': (5, 'Meme'), 'gewinnt6': (6, 'gewinnt'), 'nerven': (8, 'Nerven'), 'schutz': (8, 'Schutz'), 'nieren': (9, 'Nieren'), 'unten': (9, 'unten'), 'uebel': (10, 'übel'), 'minuten': (11, 'Minuten'), 'stunden': (13, 'Stunden'), 'acht': (14, 'acht'), 'betaeubung': (15, 'Betäubung'), 'blitz': (16, 'Blitz'), 'marathon': (16, 'Marathon'), 'gewinnt17': (17, 'gewinnt'), 'verloren': (18, 'verloren')}
+M = {'eier0': (0, 'Eier'), 'schreit': (0, 'schreit'), 'lacht': (1, 'lacht'), 'kind1': (1, 'Kind'), 'geburt3': (2, 'Geburt'), 'nerven': (4, 'Nerven'), 'schutz': (4, 'Schutz'), 'nieren': (5, 'Nieren'), 'unten': (5, 'unten'), 'uebel': (6, 'übel'), 'gewinnt6': (7, 'gewinnt'), 'minuten': (8, 'Minuten'), 'stunden': (10, 'Stunden'), 'acht': (11, 'acht'), 'staerksten': (12, 'stärksten'), 'betaeubung': (13, 'Betäubung'), 'blitz': (14, 'Blitz'), 'marathon': (14, 'Marathon'), 'gewinnt17': (15, 'gewinnt'), 'verloren': (16, 'verloren')}
 T.update({k: word(a, b) - 0.05 for k, (a, b) in M.items()})
 T["ende"] = en(len(S) - 1) + 3.0
 T = {k: round(v, 2) for k, v in T.items()}

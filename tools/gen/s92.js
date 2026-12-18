@@ -4,8 +4,8 @@ S(0, T.s1, (t) => { altstadt(t); fachTuer(t); view(0, -560, 1.0); const on = t >
 // --- s1: Tag, Nacht, Morgen ---
 S(T.s1, T.s2, (t) => { const k = t < T.nacht ? 0.9 : t < T.morgen ? 0 : ramp(t, T.morgen, T.morgen + 1.2) * 0.8; altstadt(t, { k, sign: false }); view(0, -560, 1.0); taenzer(t, 0, MA[0], { seed: 2 }); grusel(t, [[120, 860], [960, 880]], { tint: k > 0.5 ? "#c8c0b8" : "#6a74a8" }); screen(); emoji("🕐", 860, 440, 100, 1, t * 4); });
 // --- s2: Frage, Gesichter in den Fenstern ---
-S(T.s2, T.s3, (t) => { altstadt(t, { sign: false }); screen(); for (const [x, y] of [[50, 830], [430, 870], [620, 830], [810, 870]]) { ell(x, y + 10, 26, 30, "#1a1418", { lw: 0 }); ell(x - 8, y + 4, 4, 4, "#ffe14a", { lw: 0 }); ell(x + 8, y + 4, 4, 4, "#ffe14a", { lw: 0 }); }
-  view(0, -560, 1.0); taenzer(t, 0, MA[0], { seed: 2, cry: 1 }); grusel(t); screen(); emoji("❓", 540, 520, 150, pop(t, T.aufhoeren)); });
+S(T.s2, T.s3, fq("Warum konnten sie nicht aufhören zu tanzen?", (t) => { altstadt(t, { sign: false }); screen(); for (const [x, y] of [[50, 830], [430, 870], [620, 830], [810, 870]]) { ell(x, y + 10, 26, 30, "#1a1418", { lw: 0 }); ell(x - 8, y + 4, 4, 4, "#ffe14a", { lw: 0 }); ell(x + 8, y + 4, 4, 4, "#ffe14a", { lw: 0 }); }
+  view(0, -560, 1.0); taenzer(t, 0, MA[0], { seed: 2, cry: 1 }); grusel(t); screen(); emoji("❓", 540, 520, 150, pop(t, T.aufhoeren)); }));
 // --- s3: Dutzende tanzen mit ---
 S(T.s3, T.s4, (t) => { altstadt(t, { sign: false }); view(0, -560, 1.0); const n = Math.floor(ramp(t, T.s3, T.dutzende + 0.4) * 14); menge(t, n, { s0: 0.45, ds: 0.35 }); taenzer(t, 0, MA[0], { seed: 2, s: 0.95 }); grusel(t); });
 // --- s4: blutige Füße, Schreie ---

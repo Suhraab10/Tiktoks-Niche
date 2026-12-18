@@ -70,3 +70,9 @@ function faden(x, y0, y1) { line([[x, y0], [x, y1]], { lw: 2, stroke: "#e8e8f0" 
 function wellen(t, x, y, n = 3, col = "#ffe14a", r0 = 60) { for (let k = 0; k < n; k++) { const f = (t * 1.3 + k / n) % 1; ctx.save(); ctx.globalAlpha = 1 - f; ell(x, y, r0 + f * 220, r0 + f * 220, "rgba(0,0,0,0)", { lw: 6, stroke: col }); ctx.restore(); } }
 function netz(x, y, r) { for (let k = 0; k < 8; k++) line([[x, y], [x + Math.cos(k * 0.785) * r, y + Math.sin(k * 0.785) * r]], { lw: 2, stroke: "#e8e8f0" }); for (let q = 1; q < 5; q++) { const p = []; for (let k = 0; k <= 8; k++) p.push([x + Math.cos(k * 0.785) * r * q / 5, y + Math.sin(k * 0.785) * r * q / 5]); line(p, { lw: 2, stroke: "#e8e8f0" }); } }
 function muecke(x, y, s = 1) { ell(x, y, 14 * s, 6 * s, "#4a4448", { lw: 2 }); ell(x - 6 * s, y - 10 * s, 10 * s, 6 * s, "rgba(200,220,255,0.7)", { lw: 2 }); ell(x + 6 * s, y - 10 * s, 10 * s, 6 * s, "rgba(200,220,255,0.7)", { lw: 2 }); }
+// Frage der Folge als Text oben im Bild (Vorgabe: Frage steht da, während sie gesprochen wird)
+function frageBanner(t, txt, t0) { const a = ramp(t, t0, t0 + 0.35), s = 0.85 + 0.15 * a; if (a <= 0) return; ctx.save(); ctx.font = "900 70px Nunito"; const words = txt.split(" "), lines = []; let cur = "";
+  for (const w of words) { const n = cur ? cur + " " + w : w; if (ctx.measureText(n).width > 860 && cur) { lines.push(cur); cur = w; } else cur = n; } lines.push(cur);
+  const h = lines.length * 88 + 60, y0 = 230; ctx.globalAlpha = a; ctx.translate(540, y0 + h / 2); ctx.scale(s, s); ctx.rotate(-0.02); rrect(-500, -h / 2, 1000, h, 36, "#ffe14a", { lw: 10, stroke: "#2a2228" });
+  lines.forEach((l, i) => text(l, 0, -h / 2 + 30 + 44 + i * 88, 70, { font: "Nunito", weight: 900, fill: "#2a2228" })); ctx.restore(); }
+const fq = (txt, fn) => (t) => { fn(t); screen(); frageBanner(t, txt, T.s2 + 0.1); };

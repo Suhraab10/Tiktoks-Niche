@@ -200,6 +200,12 @@ function berge(t, k) { himmel(t, k); screen(); shape([[-100, 1200], [200, 620], 
   rect(650, 760, 160, 140, "#8a8a90", { lw: 5 }); shape([[630, 760], [730, 670], [830, 760]], "#4a3a3a", { lw: 5 }); rect(705, 610, 50, 80, "#8a8a90", { lw: 4 }); line([[730, 560], [730, 610]], { lw: 6 }); line([[712, 580], [748, 580]], { lw: 6 }); ell(730, 820, 22, 32, "#ffd84a", { lw: 4 }); }
 function fachTuer(t) { screen(); const o = ramp(t, 0, 0.6); rect(780, 1060, 150, 0, "#000", { lw: 0 }); rect(800, 900, 130, 170, "#ffb84a", { lw: 5, stroke: "#0a080a" }); ctx.save(); ctx.translate(800, 900); ctx.scale(1 - 0.8 * o, 1); rect(0, 0, 130, 170, "#4a2a1a", { lw: 5 }); ctx.restore(); }
 function lying(t, x, y, cast, o = {}) { ctx.save(); ctx.translate(x + 130, y + 70); ctx.rotate(-Math.PI / 2); ctx.scale(0.72, 0.72); ctx.translate(-x, 0); person(t, x, cast, { turn: 0, look: o.look || [0, -0.3], smile: o.smile ?? 0, seed: o.seed || 2, pose: o.pose }); ctx.restore(); }
+// Frage der Folge als Text oben im Bild (Vorgabe: Frage steht da, während sie gesprochen wird)
+function frageBanner(t, txt, t0) { const a = ramp(t, t0, t0 + 0.35), s = 0.85 + 0.15 * a; if (a <= 0) return; ctx.save(); ctx.font = "900 70px Nunito"; const words = txt.split(" "), lines = []; let cur = "";
+  for (const w of words) { const n = cur ? cur + " " + w : w; if (ctx.measureText(n).width > 860 && cur) { lines.push(cur); cur = w; } else cur = n; } lines.push(cur);
+  const h = lines.length * 88 + 60, y0 = 230; ctx.globalAlpha = a; ctx.translate(540, y0 + h / 2); ctx.scale(s, s); ctx.rotate(-0.02); rrect(-500, -h / 2, 1000, h, 36, "#ffe14a", { lw: 10, stroke: "#2a2228" });
+  lines.forEach((l, i) => text(l, 0, -h / 2 + 30 + 44 + i * 88, 70, { font: "Nunito", weight: 900, fill: "#2a2228" })); ctx.restore(); }
+const fq = (txt, fn) => (t) => { fn(t); screen(); frageBanner(t, txt, T.s2 + 0.1); };
 
 const thumbs = (c) => { c.armR = { a: 1.2, b: 1.7, h: "thumb" }; };
 // ===== Ego-Perspektive (Bildschirmkoordinaten): eigener Arm von unten ins Bild =====
