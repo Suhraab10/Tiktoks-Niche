@@ -14,11 +14,11 @@ one = lambda i, f, s, v, d=3.0: (i, f, s, d, v, "")
 SCN = [T[k] for k in sorted((k for k in T if k[1:].isdigit() and k[0] == "s" and k != "s0"), key=lambda k: int(k[1:]))]
 CUTS = SCN
 SFX = loop("rt", "roomtone", 0, T["ende"], 0.03, "0.1", "0.5") + [
-  one("gr", "groan", 0.3, 0.04, 1.2), one("pa", "paper", T["testament"], 0.05, 0.8), one("hb", "heartbeat", T["s1"], 0.03, 2.0), one("th", "think", T["staerker"], 0.04, 1.2), one("ic", "clink", T["eiswasser"], 0.05, 0.6),
-  one("fi", "fire", T["hitze"], 0.03, 1.0), one("ri", "riser", T["ergebnis"], 0.04, 1.2), one("di", "ding", T["maenner5"], 0.05, 0.6), one("al", "alert", T["geburt6"], 0.04, 0.8), one("sp", "sparkle", T["endorphin"], 0.04, 1.2),
-  one("ch", "chime", T["oxytocin"], 0.04, 1.0), one("wi", "win", T["extremfall"], 0.04, 1.0), one("sn", "gag", T["maennergrippe"], 0.03, 0.8), one("st", "stamp", T["dran"], 0.06, 0.6), one("pp", "pop", T["viren"], 0.05, 0.6),
-  one("bz", "buzzer", T["bremst"], 0.04, 0.6), one("ti", "tick", T["laenger"], 0.04, 1.5), one("sc", "score", T["labor16"], 0.04, 0.8), one("sc2", "score", T["viren16"], 0.04, 0.8), one("ap", "applause", T["geburt17"], 0.03, 2.0),
-  one("st2", "stamp", T["testament18"] + 0.3, 0.06, 0.6), one("tr", "trombone", T["pic18"], 0.04, 1.5),
+  one("hu", "huh", T["eier0"], 0.04, 1.0), one("la", "laugh", T["lacht"], 0.04, 1.2), one("nt", "notif", T["s2"], 0.05, 0.6), one("pp", "pop", T["n9000"], 0.05, 0.5), one("pp2", "pop", T["n57"], 0.05, 0.5),
+  one("th", "think", T["geburt3"], 0.04, 1.2), one("bz", "buzzer", T["erfunden"], 0.04, 0.6), one("bo", "bonk", T["meme"], 0.05, 0.6), one("ri", "riser", T["gewinnt6"], 0.04, 1.2), one("pu", "punch", T["s7"], 0.05, 0.6),
+  one("gr", "groan", T["s7"] + 0.3, 0.04, 1.2), one("sp", "spark", T["nerven"], 0.04, 0.8), one("sl", "slide", T["unten"], 0.04, 0.8), one("gg", "gag", T["uebel"], 0.04, 0.8), one("ti", "tick", T["s11"], 0.04, 2.0),
+  one("hb", "heartbeat", T["s12"], 0.03, 2.0), one("cl", "clock", T["stunden"], 0.04, 1.5), one("bz2", "beep", T["acht"], 0.04, 0.8), one("sp2", "sparkle", T["betaeubung"] - 1.5, 0.04, 1.2), one("th2", "thunder", T["blitz"], 0.03, 1.0),
+  one("ap", "applause", T["gewinnt17"], 0.03, 2.0), one("tr", "trombone", T["verloren"], 0.04, 1.5),
   *[one(f"w{k}", "whoosh", c - 0.15, 0.04, 0.6) for k, c in enumerate(CUTS)]]
 SFX = [x for x in SFX if os.path.exists(f"assets/sfx/{x[1]}.mp3")]
 comp = lambda i, src, s, d, tr, z, kind="graphics": f'      <div id="{i}" data-composition-id="{i}" data-composition-src="compositions/{src}.html" data-start="{s:.2f}" data-duration="{d:.2f}" data-track-index="{tr}" data-track-kind="{kind}" data-width="1080" data-height="1920" style="z-index:{z}"></div>'

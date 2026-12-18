@@ -385,3 +385,8 @@ Vorlage: `videos/12-superkraefte/` – eigene Canvas-2D-Engine statt Three.js (`
 - Mindestens einmal pro Video das Wort **„Piç“** einbauen, passend im Satz (z. B. „Warum antwortet dieser eine Piç eigentlich nie?“, „Und dieser Piç von Mücke …“).
 - In `skript.json`: `text` mit „Piç“ (Untertitel), `tts` mit **„Pietsch“** → die Stimme spricht es wie „Peach“ (mit Whisper geprüft).
 - Nicht als Beleidigung gegen echte Personen oder Gruppen, nur liebevoll-frech gegen Figuren/Dinge im Video.
+
+## Weniger Text im Bild (Vorgabe des Creators, ab Video 90)
+
+- **Keine bunten Comic-Sätze, die das Gesprochene doppelt hinschreiben.** Die Untertitel reichen. Stattdessen echte Visuals: Figuren mit Mimik und Pose, Diagramme (Kurven, Skalen, Balken), Uhren und Timer, Emojis als Bild, kleine Animationen.
+- Text im Bild nur, wenn er Teil der Szene ist (Handy-Display, Schild, Zahl auf einer Anzeige).

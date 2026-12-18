@@ -175,6 +175,11 @@ function split(t, hiL = 1, hiR = 1, o = {}) { screen(); ctx.fillStyle = "#e2cfa8
   ctx.save(); screen(); ctx.beginPath(); ctx.rect(540, 0, 540, H); ctx.clip(); view(0, -560, 1.0); hbed(320, -100); lying(t, 380, -290, MAMA, { smile: 0.2, seed: 5, pose: (c) => { c.brow = 0.6; c.mo = o.push ? 0.6 : 0.15; } }); ctx.restore(); screen(); ecg(780, 300, 160, t);
   emoji("🤒", 120, 560, 110); text("37,8°", 300, 570, 80, { font: "Nunito", weight: 900, fill: "#e8303a" }); emoji("🕐", 640, 560, 100); text("14 h", 800, 570, 80, { font: "Nunito", weight: 900, fill: "#2a8ae8" });
   ctx.save(); ctx.globalAlpha = 1 - hiL; ctx.fillStyle = "#000"; ctx.globalAlpha = 0.55 * (1 - hiL); ctx.fillRect(0, 0, 540, H); ctx.globalAlpha = 0.55 * (1 - hiR); ctx.fillRect(540, 0, 540, H); ctx.restore(); rect(536, 0, 8, H, "#1a0f10", { lw: 0 }); }
+// Sprechblase mit Emoji-Inhalt (Bildschirm), tail = Richtung zum Sprecher
+function ebub(x, y, w, h, a, tx, ty, draw) { if (a <= 0) return; ctx.save(); ctx.globalAlpha *= clamp(a); ctx.translate(x, y); ctx.scale(0.6 + 0.4 * clamp(a), 0.6 + 0.4 * clamp(a)); shape([[-30, h / 2 - 10], [30, h / 2 - 10], [tx, ty]], "#ffffff", { lw: 6 }); rrect(-w / 2, -h / 2, w, h, 40, "#ffffff", { lw: 6 }); draw(); ctx.restore(); }
+function room2(t) { view(0, -560, 1.0); bgRoom({}); }
+function meter(x, y, r, v, t) { ctx.save(); ctx.translate(x, y); for (let k = 0; k < 10; k++) { const a = Math.PI + k / 10 * Math.PI; ctx.beginPath(); ctx.moveTo(0, 0); ctx.arc(0, 0, r, a, a + Math.PI / 10); ctx.closePath(); ctx.fillStyle = `hsl(${120 - k * 12},75%,55%)`; ctx.fill(); ctx.lineWidth = 4; ctx.strokeStyle = "#1a0f10"; ctx.stroke(); text(String(k + 1), Math.cos(a + 0.16) * r * 0.8, Math.sin(a + 0.16) * r * 0.8 + 10, 34, { font: "Nunito", weight: 900, fill: "#1a0f10" }); }
+  const na = Math.PI + v * Math.PI; line([[0, 0], [Math.cos(na) * r * 0.9, Math.sin(na) * r * 0.9]], { lw: 12, stroke: "#1a0f10" }); ell(0, 0, 26, 26, "#1a0f10", { lw: 0 }); ctx.restore(); }
 
 const thumbs = (c) => { c.armR = { a: 1.2, b: 1.7, h: "thumb" }; };
 // ===== Ego-Perspektive (Bildschirmkoordinaten): eigener Arm von unten ins Bild =====
