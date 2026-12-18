@@ -56,13 +56,13 @@ S(T.s16, T.s17, (t) => { board(t, () => { line([[80, 1300], [1000, 1300]], { lw:
 // --- s17: Geburt gewinnt ---
 S(T.s17, T.s18, (t) => { room2(t); person(t, 0, MAMA, { turn: 0, smile: 1, seed: 5, pose: (c) => { c.armR = { a: 2.6, b: 0.3, h: "open" }; } }); screen(); emoji("🏆", 760, 560, 170, pop(t, T.gewinnt17), Math.sin(t * 4) * 0.1); sparkles(760, 560, 180, t, pop(t, T.gewinnt17)); });
 // --- s18: verloren – und nochmal ein Tritt ---
-S(T.s18, T.s19, (t) => { const K = T.verloren + 0.5, k = ramp(t, K - 0.25, K), hit = t > K; room2(t);
+S(T.s18, T.s19 + 1.6, (t) => { const K = T.verloren + 0.35, k = ramp(t, K - 0.25, K), hit = t > K; room2(t);
   person(t, hit ? -200 : -230, PIC, { turn: 0.45, look: hit ? [0.2, 0.7] : [0.4, 0.6], smile: -0.9, seed: 3, pose: (c) => { c.lean = hit ? 0.4 * ramp(t, K, K + 0.3) : 0.12; if (hit) { c.browUp = 1; c.open = 1.4; c.sweat = 1; c.armR = { a: -0.2, b: 0.6, h: "fist" }; c.armL = { a: 0.2, b: -0.6, h: "fist" }; } } });
   person(t, lerp(230, 120, k), MAMA, { turn: -0.45, look: [-0.8, 0], smile: 1, teeth: 1, seed: 5, pose: (c) => { c.armR = { a: 2.4, b: 0.5, h: "open" }; if (k > 0 && t < K + 0.5) c.legR = { a: -1.3 * k, b: 0.1 }; } });
   screen(); WHITE = flash(t, K, 0.15, 0.6); SHAKE = flash(t, K, 0.4, 0.8); if (hit) { emoji("💥", 470, 1340, 150, pop(t, K)); for (let j = 0; j < 4; j++) emoji("💫", 400 + Math.cos(t * 4 + j * 1.6) * 110, 860 + Math.sin(t * 4 + j * 1.6) * 35, 60); }
   if (t > T.verloren) emoji("🏳️", 220, 600, 120, pop(t, T.verloren), Math.sin(t * 5) * 0.1); if (hit) emoji("😎", 800, 560, 110, pop(t, K + 0.4)); });
 // --- s19: Outro ---
-S(T.s19, T.ende + 1, (t) => { room2(t); kid(t, 0, 0, 1, { smile: 1, teeth: 1, turn: 0, look: [0, 0.1], pose: (c) => { c.armR = { a: 2.6 + 0.3 * Math.sin(t * 10), b: 0.3, h: "open" }; } }); });
+S(T.s19 + 1.6, T.ende + 1, (t) => { room2(t); kid(t, 0, 0, 1, { smile: 1, teeth: 1, turn: 0, look: [0, 0.1], pose: (c) => { c.armR = { a: 2.6 + 0.3 * Math.sin(t * 10), b: 0.3, h: "open" }; } }); });
 
 const FOC = [[540, 1000], [540, 1000], [540, 1000], [540, 1000], [540, 1000], [540, 1000], [540, 1000], [540, 1000], [540, 1000], [540, 1000], [540, 1000], [540, 1000], [540, 1000], [540, 1000], [540, 1000], [540, 1000], [540, 1000], [540, 1000], [540, 1000], [540, 1000]];
 SHOTS.forEach((sh, i) => (sh.f = FOC[i]));
