@@ -13,12 +13,13 @@ def loop(i, f, s, e, v, fi="0.4", fo="0.6"):
 one = lambda i, f, s, v, d=3.0: (i, f, s, d, v, "")
 SCN = [T[k] for k in sorted((k for k in T if k[1:].isdigit() and k[0] == "s" and k != "s0"), key=lambda k: int(k[1:]))]
 CUTS = SCN
-SFX = loop("rt", "birds", 0, T["ende"], 0.025, "0.1", "0.5") + loop("kd", "kids", 0, T["ende"], 0.012, "0.1", "0.5") + [
-  one("pp", "pop", T["eier"], 0.05, 0.5), one("cr", "crunch", T["biss1"], 0.06, 0.6), one("st", "stamp", T["weg"], 0.05, 0.5), one("ti", "tick", T["s2"] + 0.1, 0.04, 1.5), one("sh", "shiver", T["stirn2"], 0.05, 1.2),
-  one("gs", "gasp", T["gehirn"], 0.04, 0.8), one("tk", "think", T["s3"] + 0.2, 0.04, 1.2), one("bz", "buzzer", T["friert"], 0.04, 0.6), one("bz2", "buzzer", T["sensoren"], 0.04, 0.6), one("ri", "riser", T["gleich"], 0.04, 1.2),
-  one("sh2", "shiver", T["gaumen"], 0.04, 1.0), one("hb", "heartbeat", T["blutgefaesse"], 0.04, 1.5), one("im", "implode", T["zusammen"], 0.04, 0.8), one("bo", "boom", T["weit"], 0.04, 0.8), one("zp", "spark", T["weh"], 0.04, 0.6),
-  one("sk", "sparkle", T["ganzen"], 0.04, 1.0), one("hu", "huh", T["mund"], 0.04, 0.8), one("dg", "ding", T["fachbegriff"], 0.04, 0.6), one("ck", "clock", T["halben"] - 0.8, 0.04, 1.0), one("ch", "chime", T["warm"], 0.04, 1.0),
-  one("sl", "slowmo", T["langsamer"], 0.04, 1.0), one("sw", "swell", T["angeleckt"], 0.03, 1.2),
+SFX = loop("rt", "roomtone", 0, T["ende"], 0.02, "0.1", "0.5") + loop("md", "musicdark", T["s2"], T["ende"], 0.013, "0.5", "0.8") + [
+  one("dr", "drip", 0.1, 0.04, 1.0), one("hu", "huh", T["ecken"], 0.04, 0.8), one("gs", "gasp", T["gr"], 0.05, 0.8), one("rg", "ding", T["mama"] - 0.3, 0.03, 0.6), one("al", "alert", T["glatze1"], 0.04, 0.8),
+  one("sw", "swell", T["s2"] + 0.5, 0.03, 1.5), one("stp", "stamp", T["bisschen"], 0.05, 0.6), one("sk", "sparkle", T["gen"], 0.04, 1.0), one("pp", "pop", T["jungs"], 0.05, 0.5), one("ch", "chime", T["opa5"], 0.04, 1.0),
+  one("rs", "recordscratch", T["halbe"], 0.04, 0.6), one("ri", "riser", T["halbe"] + 0.4, 0.04, 1.2), one("sk2", "sparkle", T["zweihundert"], 0.04, 1.2), one("tk", "think", T["meisten"], 0.04, 1.0), one("pp2", "pop", T["papa9"], 0.05, 0.5),
+  one("sp", "sparkle", T["glatze10"], 0.04, 0.8), one("dg", "ding", T["risiko"], 0.04, 0.6), one("pp3", "pop", T["onkel"], 0.05, 0.5), one("fz", "fizz", T["dht"], 0.04, 1.2), one("im", "implode", T["schrumpfen"], 0.04, 0.8),
+  one("bz", "buzzer", T["wachsen"], 0.04, 0.6), one("ch2", "chime", T["haarkranz"], 0.04, 1.0), one("hb", "heartbeat", T["schlaefen"], 0.04, 1.5), one("ch3", "chime", T["normal"], 0.04, 1.0), one("ck", "click", T["hautarzt"], 0.05, 0.4),
+  one("gs2", "gasp", T["opa18"], 0.04, 0.8), one("bo", "bonk", T["papa18"], 0.04, 0.6), one("sl", "swoosh", T["peruecke"], 0.05, 0.6), one("lg", "laugh", T["peruecke"] + 0.4, 0.03, 1.2),
   *[one(f"w{k}", "whoosh", c - 0.15, 0.035, 0.6) for k, c in enumerate(CUTS)]]
 SFX = [x for x in SFX if os.path.exists(f"assets/sfx/{x[1]}.mp3")]
 comp = lambda i, src, s, d, tr, z, kind="graphics": f'      <div id="{i}" data-composition-id="{i}" data-composition-src="compositions/{src}.html" data-start="{s:.2f}" data-duration="{d:.2f}" data-track-index="{tr}" data-track-kind="{kind}" data-width="1080" data-height="1920" style="z-index:{z}"></div>'
