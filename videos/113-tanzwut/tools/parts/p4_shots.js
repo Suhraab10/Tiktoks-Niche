@@ -8,7 +8,7 @@ const flash = (t, t0, d = 0.5, a = 1) => (t >= t0 ? a * (1 - clamp((t - t0) / d)
 const P = (t, x, cast, o = {}) => person(t, x, cast, { seed: 3, ...o });
 const PICp = (t, x, o = {}) => P(t, x, PIC, { seed: 4, ...o });
 const trof = (t, x = 0, o = {}) => P(t, x, TROF, { seed: 6, y: -Math.abs(Math.sin(t * 7.6)) * 24, smile: o.smile ?? 0.3, look: [Math.sin(t * 2) * 0.4, -0.1], pose: (c) => { tanz(c, t); if (o.muede) { c.sweat = 1; c.eyeS = 0.6; } } });
-S(0, T.s1, (t) => { strasse(t); view(0, -560, 1); trof(t); screen(); if (t > T.wahre) stamp("WAHR!", 540, 330, pop(t, T.wahre), "#e8303a", -0.15); if (t > T.strassburg) LBL("Straßburg 1518", 540, 520, 96, "#ffe14a"); if (t > T.jahre) LBL("vor 500 Jahren", 540, 1700, 80, "#ffffff"); });
+S(0, T.s1, (t) => { strasse(t); view(0, -560, 1); trof(t); screen(); if (t > T.wahre) stamp("WAHR!", 540, 1480, pop(t, T.wahre), "#e8303a", -0.15); if (t > T.strassburg) LBL("Straßburg 1518", 540, 660, 90, "#ffe14a"); if (t > T.jahre) LBL("vor 500 Jahren", 540, 1700, 80, "#ffffff"); });
 // --- s1: tagelang ---
 S(T.s1, T.s2, (t) => { const n = t > T.tagelang ? Math.floor((t - T.tagelang) * 2) % 2 : 0; strasse(t, { nacht: n }); view(0, -560, 1.15); trof(t, 0, { muede: t > T.tagelang }); screen(); const tag = t > T.tagelang ? 1 + Math.floor((t - T.tagelang) * 2) : 1; LBL("Tag " + tag, 540, 420, 110, "#ffe14a"); });
 // --- s2: Frage ---
