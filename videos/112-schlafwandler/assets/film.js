@@ -335,7 +335,7 @@ function drawHair(sp, c, hw, hh, tr) {
     for (const sd of [-1, 1]) for (let k = 0; k < 3; k++) ell(o + sd * (hw + 6 - k * 4), -6 + k * 16 - 30, 14, 12, H, { lw: 4 });
     const fr = [[-0.42, 1], [-0.1, -1], [0.2, 1], [0.48, -1]];
     ctx.save(); ctx.strokeStyle = H; ctx.lineCap = "round";
-    for (const [fx, d] of fr) { const x0 = o + fx * hw; ctx.lineWidth = 11; ctx.beginPath(); ctx.moveTo(x0, -58); ctx.bezierCurveTo(x0 + d * 16, -44, x0 - d * 14, -34 + wv, x0 + d * 4, -22 + wv); ctx.stroke(); ctx.lineWidth = 6; ctx.beginPath(); ctx.arc(x0 + d * 10, -22 + wv, 7, 0, Math.PI * 1.6); ctx.stroke(); }
+    for (const [fx, d] of fr) { const x0 = o + fx * hw; ctx.lineWidth = 8; ctx.beginPath(); ctx.moveTo(x0, -64); ctx.bezierCurveTo(x0 + d * 14, -56, x0 - d * 10, -50 + wv, x0 + d * 6, -44 + wv); ctx.stroke(); ctx.lineWidth = 5; ctx.beginPath(); ctx.arc(x0 + d * 11, -46 + wv, 5, 0.3, Math.PI * 1.4); ctx.stroke(); }
     ctx.restore();
     flatEll(o - hw * 0.3, -hh + 2, 22, 7, "#ffffff", 0.25); flatEll(o + hw * 0.25, -hh + 8, 14, 5, "#ffffff", 0.2);
   } else if (sp.style === "cap") {
@@ -747,7 +747,7 @@ function beach(t, sun = 1) { screen(); const g = ctx.createLinearGradient(0, 0, 
   line([[140, 1350], [230, 820]], { lw: 12, stroke: "#8a6a4a" }); shape([[40, 900], [230, 780], [420, 900]], "#e8303a", { lw: 6 }); shape([[130, 845], [230, 780], [330, 845]], "#ffffff", { lw: 0 });
   ctx.save(); ctx.translate(820, 1480); ctx.rotate(-0.08); rrect(-200, -60, 400, 120, 10, "#3a8ae8", { lw: 5 }); for (let k = 0; k < 4; k++) rect(-200 + k * 100, -60, 50, 120, "#ffffff", { lw: 0 }); ctx.restore(); }
 // ===== Meer =====
-const PIC = { ...CAST["kalle"], skin: "#ecbf9c", hair: "#141010", style: "wet", top: "#ff8a1a", iris: "#6b4428", thickBrow: true, goatee: true, chain: true };
+const PIC = { ...CAST["kalle"], top: "#ff8a1a" };
 const ICH = CAST["tim"];
 function wasser(t, y = 1250, col = "#2a8ad8") { screen(); ctx.save(); ctx.globalAlpha = 0.88; ctx.fillStyle = col; ctx.beginPath(); ctx.moveTo(0, H); for (let x = 0; x <= W; x += 30) ctx.lineTo(x, y + Math.sin(x * 0.02 + t * 3) * 14); ctx.lineTo(W, H); ctx.closePath(); ctx.fill(); ctx.restore(); line(Array.from({ length: 37 }, (_, i) => [i * 30, y + Math.sin(i * 30 * 0.02 + t * 3) * 14]), { lw: 6, stroke: "#bfe6ff" }); }
 function meerBg(t) { screen(); const g = ctx.createLinearGradient(0, 0, 0, 960); g.addColorStop(0, "#4aa8f0"); g.addColorStop(1, "#bfe6ff"); ctx.fillStyle = g; ctx.fillRect(0, 0, W, H); ell(860, 260, 90, 90, "#ffe14a", { lw: 6 }); cloud(200, 230, 0.6, "#ffffff"); cloud(640, 420, 0.4, "#ffffff"); line([[0, 960], [W, 960]], { lw: 1 }); rect(0, 960, W, H - 960, "#3a9ae8", { lw: 0 }); for (let k = 0; k < 10; k++) line([[((k * 130 + t * 30) % 1200) - 60, 1000 + k * 70], [((k * 130 + t * 30) % 1200) + 40, 1000 + k * 70]], { lw: 5, stroke: "#bfe6ff" }); }

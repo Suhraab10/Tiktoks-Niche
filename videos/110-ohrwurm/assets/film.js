@@ -747,7 +747,7 @@ function beach(t, sun = 1) { screen(); const g = ctx.createLinearGradient(0, 0, 
   line([[140, 1350], [230, 820]], { lw: 12, stroke: "#8a6a4a" }); shape([[40, 900], [230, 780], [420, 900]], "#e8303a", { lw: 6 }); shape([[130, 845], [230, 780], [330, 845]], "#ffffff", { lw: 0 });
   ctx.save(); ctx.translate(820, 1480); ctx.rotate(-0.08); rrect(-200, -60, 400, 120, 10, "#3a8ae8", { lw: 5 }); for (let k = 0; k < 4; k++) rect(-200 + k * 100, -60, 50, 120, "#ffffff", { lw: 0 }); ctx.restore(); }
 // ===== Meer =====
-const PIC = { ...CAST["kalle"], skin: "#ecbf9c", hair: "#141010", style: "wet", top: "#ff8a1a", iris: "#6b4428", thickBrow: true, goatee: true, chain: true };
+const PIC = { ...CAST["kalle"], top: "#ff8a1a" };
 const ICH = CAST["tim"];
 function wasser(t, y = 1250, col = "#2a8ad8") { screen(); ctx.save(); ctx.globalAlpha = 0.88; ctx.fillStyle = col; ctx.beginPath(); ctx.moveTo(0, H); for (let x = 0; x <= W; x += 30) ctx.lineTo(x, y + Math.sin(x * 0.02 + t * 3) * 14); ctx.lineTo(W, H); ctx.closePath(); ctx.fill(); ctx.restore(); line(Array.from({ length: 37 }, (_, i) => [i * 30, y + Math.sin(i * 30 * 0.02 + t * 3) * 14]), { lw: 6, stroke: "#bfe6ff" }); }
 function meerBg(t) { screen(); const g = ctx.createLinearGradient(0, 0, 0, 960); g.addColorStop(0, "#4aa8f0"); g.addColorStop(1, "#bfe6ff"); ctx.fillStyle = g; ctx.fillRect(0, 0, W, H); ell(860, 260, 90, 90, "#ffe14a", { lw: 6 }); cloud(200, 230, 0.6, "#ffffff"); cloud(640, 420, 0.4, "#ffffff"); line([[0, 960], [W, 960]], { lw: 1 }); rect(0, 960, W, H - 960, "#3a9ae8", { lw: 0 }); for (let k = 0; k < 10; k++) line([[((k * 130 + t * 30) % 1200) - 60, 1000 + k * 70], [((k * 130 + t * 30) % 1200) + 40, 1000 + k * 70]], { lw: 5, stroke: "#bfe6ff" }); }
@@ -852,7 +852,7 @@ function head(t, K) { let i = 0; while (i < K.length - 1 && t > K[i + 1][0]) i++
 const flash = (t, t0, d = 0.5, a = 1) => (t >= t0 ? a * (1 - clamp((t - t0) / d)) : 0);
 // --- s0 Hook: Intro – Piç tanzt zum Song (vor der Stimme) ---
 const P = (t, x, cast, o = {}) => person(t, x, cast, { seed: 3, ...o });
-const PIC_MJ = { ...PIC, top: "#16161c", topStyle: "jacket", glitter: true, glove: true, pants: "#141418", socks: true, shoes: "#0c0c0e" };
+const PIC_MJ = { ...PIC, skin: "#ecbf9c", hair: "#141010", style: "wet", iris: "#6b4428", thickBrow: true, goatee: true, chain: true, top: "#16161c", topStyle: "jacket", glitter: true, glove: true, pants: "#141418", socks: true, shoes: "#0c0c0e" };
 const PICp = (t, x, o = {}) => P(t, x, PIC_MJ, { seed: 4, ...o });
 const tanzSzene = (t) => { disco(t); view(0, -560, 1); PICp(t, 0, { y: -Math.abs(Math.sin(t * 7.6)) * 30, smile: 1, teeth: 1, look: [Math.sin(t * 3) * 0.4, -0.1], pose: (c) => tanz(c, t) }); screen(); noten(t, 540, 760, 360, 6); };
 S(0, T.s0, tanzSzene);
