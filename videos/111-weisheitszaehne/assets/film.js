@@ -203,7 +203,9 @@ function drawChar(c, sp) {
       if (sp.topStyle === "jacket") line([A.j, A.e, [lerp(A.e[0], A.w[0], 0.85), lerp(A.e[1], A.w[1], 0.85)]], { lw: 4, stroke: "#f4f0e6" });
       if (cuffDark) flatEll(A.w[0], A.w[1], 15, 15, "#24120e", 1 - c.vis);
     }
-    hand(A.w[0], A.w[1], A.ang, h || "open", sp.skin, -side, c.vis);
+    const gl = sp.glove && side < 0; hand(A.w[0], A.w[1], A.ang, h || "open", gl ? "#f4f4f8" : sp.skin, -side, gl ? 1 : c.vis);
+    if (gl) glitter(A.w[0], A.w[1] + 14, 22, 6, 3);
+    if (sp.glitter && sp.topStyle !== "tee") for (let k = 1; k < 4; k++) glitter(lerp(A.j[0], A.e[0], k / 3), lerp(A.j[1], A.e[1], k / 3), 22, 3, k);
   };
   // Haare hinten (lang / Zopf)
   const head = R(c.turn * 10, -526), tilt = c.tilt + c.lean * 0.6;
@@ -216,6 +218,7 @@ function drawChar(c, sp) {
   for (const [L, side] of [[LL, -1], [LR, 1]]) {
     tube([L.j, L.k, L.f], 58, 48, sp.pants, { lw: 5.5 });
     const fd = at > 0.35 ? sd : side * 0.5;
+    if (sp.socks) tube([[lerp(L.k[0], L.f[0], 0.72), lerp(L.k[1], L.f[1], 0.72)], L.f], 44, 40, "#fbfbfb", { lw: 5 });
     ell(L.f[0] + fd * 16, L.f[1] + 8, 31, 15, sp.shoes, { lw: 5, rot: fd * 0.1 });
   }
   if (sp.topStyle === "coat" || sp.skirt) shape([R(-hw - 14, -262), R(hw + 14, -262), [hw + 34, -150], [-hw - 34, -150]], sp.top, { lw: 5.5 });
@@ -226,6 +229,8 @@ function drawChar(c, sp) {
     if (sp.pattern) pattern(sp.pattern, 0, -330);
     flat([R(-hw - 30, -300), R(hw + 30, -300), R(hw + 30, -220), R(-hw - 30, -220)], "#000", 0.08);
   } });
+  if (sp.glitter) { shape([R(-16 + c.turn * 8, -440), R(16 + c.turn * 8, -440), R(10, -300), R(-10, -300)], "#f4f2ee", { lw: 4 }); for (let k = 0; k < 18; k++) { const p = R((hash(k, 3, 9) - 0.5) * 2 * (hw + 6), -250 - hash(k, 4, 9) * 180); glitter(p[0], p[1], 10, 1, k); } }
+  if (sp.chain) { const n = R(c.turn * 8, -436); ctx.save(); ctx.strokeStyle = "#d9dde3"; ctx.lineWidth = 3.5; ctx.beginPath(); ctx.ellipse(n[0], n[1] - 6, 34 * bw, 46, 0, 0.15, Math.PI - 0.15); ctx.stroke(); ctx.restore(); ell(n[0], n[1] + 42, 7, 8, "#c9ced6", { lw: 3 }); ell(n[0], n[1] + 34, 5, 3, "#c9ced6", { lw: 2.5 }); }
   if (sp.topStyle === "hoodie") { rrect(...R(-hw * 0.9, -318), hw * 1.8, 52, 14, shade(sp.top, 0.9), { lw: 4.5 }); }
   if (sp.topStyle === "jacket") line([R(c.turn * 8, -438), R(c.turn * 6, -236)], { lw: 4.5 });
   // Hals + Kopfloch
@@ -275,13 +280,13 @@ function drawHead(sp, c, hx, hy, tilt) {
     ell(x, ey, 21 * es * sq, 23 * es * op, "#fbf8f2", { lw: 5.5 });
     const ix = x + lk[0] * 9, iy = ey + lk[1] * 9 * op;
     ctx.save(); ctx.beginPath(); ctx.ellipse(x, ey, 21 * es * sq, 23 * es * op, 0, 0, 7); ctx.clip();
-    ctx.fillStyle = IRIS; ctx.beginPath(); ctx.arc(ix, iy, 10.5 * c.pupil, 0, 7); ctx.fill();
+    ctx.fillStyle = sp.iris || IRIS; ctx.beginPath(); ctx.arc(ix, iy, 10.5 * c.pupil, 0, 7); ctx.fill();
     ctx.fillStyle = "#1c1210"; ctx.beginPath(); ctx.arc(ix, iy, 5.2 * c.pupil, 0, 7); ctx.fill();
     ctx.fillStyle = "#fff"; ctx.beginPath(); ctx.arc(ix + 3, iy - 4, 2.6, 0, 7); ctx.fill(); ctx.restore();
     if (sp.lash) line([[x + sd * 14, ey - 18 * es * op], [x + sd * 24, ey - 26 * es * op]], { lw: 4.5 });
     // Brauen: brow > 0 wütend (innen runter), < 0 traurig/besorgt
     const by = ey - 30 * es - c.browUp * 10;
-    line([[x - sd * 17, by + c.brow * 9 * 1], [x + sd * 17, by - c.brow * 7 - Math.abs(c.brow) * 0]].map((p) => p), { lw: 8, stroke: shade(sp.hair, 0.8) });
+    line([[x - sd * 17, by + c.brow * 9 * 1], [x + sd * 17, by - c.brow * 7 - Math.abs(c.brow) * 0]].map((p) => p), { lw: sp.thickBrow ? 13 : 8, stroke: shade(sp.hair, 0.8) });
   }
   if (sp.glasses) { for (const sd of [-1, 1]) ell(sd * ex + tr * 20, ey, 27, 25, null, { lw: 4.5, closed: true }); line([[-6 + tr * 20, ey - 4], [6 + tr * 20, ey - 4]], { lw: 4 }); }
   // Nase
@@ -297,6 +302,7 @@ function drawHead(sp, c, hx, hy, tilt) {
   }
   if (sp.brush) rect(mx - 13, my - 25, 26, 15, shade(sp.hair, 0.8), { lw: 3.5 });
   if (sp.stache) shape([[mx - 26, my - 14], [mx, my - 20], [mx + 26, my - 14], [mx + 18, my - 6], [mx, my - 10], [mx - 18, my - 6]], shade(sp.hair, 0.85), { lw: 4.5 });
+  if (sp.goatee) { line([[mx - 24, my - 15], [mx, my - 19], [mx + 24, my - 15]], { lw: 6, stroke: shade(sp.hair, 1.2) }); flatEll(mx, my + 30 + mo * 26, 13, 7, shade(sp.hair, 1.3), 0.8); }
   if (sp.lips && mo < 0.07) line([[mx - 14 * mw, my - smv * 7], [mx, my + smv * 6], [mx + 14 * mw, my - smv * 7]], { lw: 4, stroke: "#b8484f" });
   if (c.blue > 0) { flatEll(tr * 6, 10, hw * 0.95, hh * 0.95, "#9fb6d0", c.blue * 0.28); flatEll(mx, my + 2, 26 * mw, 11, "#4f6fc4", c.blue * 0.9); }
   // Schweißtropfen
@@ -323,6 +329,15 @@ function drawHair(sp, c, hw, hh, tr) {
     ell(o, -hh + 10, hw * 0.8, 36, H, { lw: 0 });
   } else if (sp.style === "bun") {
     shape([[o - hw - 6, -6], [o - hw - 8, -50], [o - hw * 0.6, -hh - 6], [o + hw * 0.6, -hh - 6], [o + hw + 8, -50], [o + hw + 6, -6], [o + hw - 14, -46], [o, -58], [o - hw + 14, -46]], H, { lw: 6 });
+  } else if (sp.style === "wet") {
+    const wv = Math.sin(TNOW * 3) * 2;
+    shape([[o - hw - 10, 6], [o - hw - 14, -50], [o - hw * 0.6, -hh - 14], [o + hw * 0.5, -hh - 16], [o + hw + 14, -50], [o + hw + 10, 6], [o + hw - 4, -30], [o + hw * 0.4, -54], [o, -50], [o - hw * 0.45, -56], [o - hw + 4, -30]], H, { lw: 6 });
+    for (const sd of [-1, 1]) for (let k = 0; k < 3; k++) ell(o + sd * (hw + 6 - k * 4), -6 + k * 16 - 30, 14, 12, H, { lw: 4 });
+    const fr = [[-0.42, 1], [-0.1, -1], [0.2, 1], [0.48, -1]];
+    ctx.save(); ctx.strokeStyle = H; ctx.lineCap = "round";
+    for (const [fx, d] of fr) { const x0 = o + fx * hw; ctx.lineWidth = 11; ctx.beginPath(); ctx.moveTo(x0, -58); ctx.bezierCurveTo(x0 + d * 16, -44, x0 - d * 14, -34 + wv, x0 + d * 4, -22 + wv); ctx.stroke(); ctx.lineWidth = 6; ctx.beginPath(); ctx.arc(x0 + d * 10, -22 + wv, 7, 0, Math.PI * 1.6); ctx.stroke(); }
+    ctx.restore();
+    flatEll(o - hw * 0.3, -hh + 2, 22, 7, "#ffffff", 0.25); flatEll(o + hw * 0.25, -hh + 8, 14, 5, "#ffffff", 0.2);
   } else if (sp.style === "cap") {
     shape([[o - hw - 8, -26], [o - hw * 0.8, -hh - 8], [o + hw * 0.8, -hh - 8], [o + hw + 8, -26]], sp.cap, { lw: 6 });
     shape([[o - hw - 6, -30], [o + hw + 30 + tr * 30, -30], [o + hw + 40 + tr * 30, -14], [o - hw - 6, -18]], shade(sp.cap, 0.85), { lw: 5.5 });
@@ -354,6 +369,14 @@ function povHands(t, o) {
   if (!o.onlyR) povArm(-1, L[0], L[1], o.poseL || pose, o);
   povArm(1, R[0], R[1], o.poseR || pose, o);
   return { L, R };
+}
+
+// Glitzer: funkelnde Sternchen (n Stück im Radius r)
+function glitter(x, y, r, n, seed) {
+  for (let k = 0; k < n; k++) { const ph = (TNOW * 2.2 + hash(seed, k, 5)) % 1, a = Math.sin(ph * Math.PI); if (a < 0.15) continue;
+    const px = x + (hash(seed, k, 6) - 0.5) * 2 * r, py = y + (hash(seed, k, 7) - 0.5) * 2 * r, z = 3 + a * 6;
+    ctx.save(); ctx.globalAlpha *= a; ctx.fillStyle = "#fff"; ctx.beginPath(); ctx.moveTo(px, py - z); ctx.lineTo(px + z * 0.3, py); ctx.lineTo(px, py + z); ctx.lineTo(px - z * 0.3, py); ctx.closePath(); ctx.fill();
+    ctx.beginPath(); ctx.moveTo(px - z, py); ctx.lineTo(px, py + z * 0.3); ctx.lineTo(px + z, py); ctx.lineTo(px, py - z * 0.3); ctx.closePath(); ctx.fill(); ctx.restore(); }
 }
 // ===== Hintergründe (Weltkoordinaten: Boden-/Wandkante bei y = 0, Figuren stehen bei y 0…700) =====
 function sky(top, bot, y0 = -3200, y1 = 0) {
@@ -724,7 +747,7 @@ function beach(t, sun = 1) { screen(); const g = ctx.createLinearGradient(0, 0, 
   line([[140, 1350], [230, 820]], { lw: 12, stroke: "#8a6a4a" }); shape([[40, 900], [230, 780], [420, 900]], "#e8303a", { lw: 6 }); shape([[130, 845], [230, 780], [330, 845]], "#ffffff", { lw: 0 });
   ctx.save(); ctx.translate(820, 1480); ctx.rotate(-0.08); rrect(-200, -60, 400, 120, 10, "#3a8ae8", { lw: 5 }); for (let k = 0; k < 4; k++) rect(-200 + k * 100, -60, 50, 120, "#ffffff", { lw: 0 }); ctx.restore(); }
 // ===== Meer =====
-const PIC = { ...CAST["kalle"], top: "#ff8a1a" };
+const PIC = { ...CAST["kalle"], skin: "#ecbf9c", hair: "#141010", style: "wet", top: "#ff8a1a", iris: "#6b4428", thickBrow: true, goatee: true, chain: true };
 const ICH = CAST["tim"];
 function wasser(t, y = 1250, col = "#2a8ad8") { screen(); ctx.save(); ctx.globalAlpha = 0.88; ctx.fillStyle = col; ctx.beginPath(); ctx.moveTo(0, H); for (let x = 0; x <= W; x += 30) ctx.lineTo(x, y + Math.sin(x * 0.02 + t * 3) * 14); ctx.lineTo(W, H); ctx.closePath(); ctx.fill(); ctx.restore(); line(Array.from({ length: 37 }, (_, i) => [i * 30, y + Math.sin(i * 30 * 0.02 + t * 3) * 14]), { lw: 6, stroke: "#bfe6ff" }); }
 function meerBg(t) { screen(); const g = ctx.createLinearGradient(0, 0, 0, 960); g.addColorStop(0, "#4aa8f0"); g.addColorStop(1, "#bfe6ff"); ctx.fillStyle = g; ctx.fillRect(0, 0, W, H); ell(860, 260, 90, 90, "#ffe14a", { lw: 6 }); cloud(200, 230, 0.6, "#ffffff"); cloud(640, 420, 0.4, "#ffffff"); line([[0, 960], [W, 960]], { lw: 1 }); rect(0, 960, W, H - 960, "#3a9ae8", { lw: 0 }); for (let k = 0; k < 10; k++) line([[((k * 130 + t * 30) % 1200) - 60, 1000 + k * 70], [((k * 130 + t * 30) % 1200) + 40, 1000 + k * 70]], { lw: 5, stroke: "#bfe6ff" }); }

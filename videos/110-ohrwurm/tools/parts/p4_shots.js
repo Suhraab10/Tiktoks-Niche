@@ -6,7 +6,8 @@ function head(t, K) { let i = 0; while (i < K.length - 1 && t > K[i + 1][0]) i++
 const flash = (t, t0, d = 0.5, a = 1) => (t >= t0 ? a * (1 - clamp((t - t0) / d)) : 0);
 // --- s0 Hook: Intro – Piç tanzt zum Song (vor der Stimme) ---
 const P = (t, x, cast, o = {}) => person(t, x, cast, { seed: 3, ...o });
-const PICp = (t, x, o = {}) => P(t, x, PIC, { seed: 4, ...o });
+const PIC_MJ = { ...PIC, top: "#16161c", topStyle: "jacket", glitter: true, glove: true, pants: "#141418", socks: true, shoes: "#0c0c0e" };
+const PICp = (t, x, o = {}) => P(t, x, PIC_MJ, { seed: 4, ...o });
 const tanzSzene = (t) => { disco(t); view(0, -560, 1); PICp(t, 0, { y: -Math.abs(Math.sin(t * 7.6)) * 30, smile: 1, teeth: 1, look: [Math.sin(t * 3) * 0.4, -0.1], pose: (c) => tanz(c, t) }); screen(); noten(t, 540, 760, 360, 6); };
 S(0, T.s0, tanzSzene);
 S(T.s0, T.s1, (t) => { klasse(t); view(0, -560, 1); PICp(t, -40, { look: [0.2, -0.4], smile: -0.3, pose: (c) => { c.eyeS = 0.4; c.armL = { a: -0.3, b: -0.2, h: "open" }; } }); screen(); noten(t, 500, 900, 220, 5, 0.9); if (t > T.tagen) { rrect(760, 380, 220, 220, 20, "#ffffff", { lw: 7 }); rect(760, 380, 220, 60, "#e8303a", { lw: 7 }); text("3 Tage", 870, 520, 56, { font: "Lilita One", fill: "#2a2a2a" }); } });
