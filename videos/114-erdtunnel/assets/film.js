@@ -863,7 +863,7 @@ const PICp = (t, x, o = {}) => P(t, x, PIC, { seed: 4, ...o });
 const GX = 540, GY = 700, GR = 360;
 const inset = (t, d, hl) => { screen(); rrect(700, 160, 340, 340, 30, "rgba(10,14,40,0.8)", { lw: 6 }); quer(t, 870, 330, 140, { d, hl }); };
 const graber = (t, x, o = {}) => PICp(t, x, { turn: 0.4, look: [0.5, 0.4], smile: o.smile ?? 0.2, pose: (c) => { grabPose(c, t); if (o.sweat) c.sweat = 1; } });
-S(0, T.s1, (t) => { garten(t); screen(); loch(780, 1560, 120 + 40 * ramp(t, T.buddeln, T.s1)); view(0, -560, 1); graber(t, -140); screen(); if (t > T.neuseeland) { emoji("🇳🇿", 880, 560, 130, pop(t, T.neuseeland)); LBL("Neuseeland", 540, 380, 96, "#ffe14a"); } });
+S(0, T.s1, (t) => { garten(t); screen(); loch(780, 1560, 120 + 40 * ramp(t, T.buddeln, T.s1)); view(0, -560, 1); graber(t, -140); screen(); if (t > T.neuseeland) { emoji("🇳🇿", 880, 820, 120, pop(t, T.neuseeland)); LBL("Neuseeland", 540, 700, 90, "#ffe14a"); } });
 // --- s1: Plan – quer durch ---
 S(T.s1, T.s2, (t) => { weltall(t); quer(t, GX, GY, GR, { tunnel: ramp(t, T.quer1, T.seite), d: 0, top: "Deutschland" }); if (t > T.seite) emoji("🇳🇿", 900, 1000, 110, pop(t, T.seite)); kmBox("Plan: einmal durch!"); });
 // --- s2: Frage ---
