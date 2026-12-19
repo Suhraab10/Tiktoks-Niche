@@ -13,8 +13,8 @@ open("compositions/title.html", "w").write(f'''<template>
   </style>
   <div id="root" data-composition-id="title" data-width="1080" data-height="1920">
     <div id="box" class="clip" data-start="{s:.2f}" data-duration="{d:.2f}" data-track-index="0">
-      <div id="a">Eis mit einem Biss –</div>
-      <div id="b">WAS IST HIRNFROST? 🧠❄️</div>
+      <div id="a">Warum haben wir</div>
+      <div id="b">Weisheitszähne?</div>
     </div>
   </div>
   <script>
