@@ -4,50 +4,41 @@ const S = (a, b, fn) => SHOTS.push({ a, b, fn });
 let BLACK = 0, WHITE = 0, DARK = 0, SHAKE = 0, WOB = 0, HUE = 0, TUN = 0, GRAY = 0;
 function head(t, K) { let i = 0; while (i < K.length - 1 && t > K[i + 1][0]) i++; const A = K[i], B = K[Math.min(i + 1, K.length - 1)]; const u = B[0] > A[0] ? eio(clamp((t - A[0]) / (B[0] - A[0]))) : 0; view(lerp(A[1], B[1], u), lerp(A[2], B[2], u), lerp(A[3], B[3], u)); }
 const flash = (t, t0, d = 0.5, a = 1) => (t >= t0 ? a * (1 - clamp((t - t0) / d)) : 0);
-// --- s0 Hook: Piç fordert Kumpel heraus ---
+// --- s0 Hook: Mama und die Mütze ---
 const P = (t, x, cast, o = {}) => person(t, x, cast, { seed: 3, ...o });
-const kopfT = (t, o, extra) => tafel(t, park, () => { kopf(t, o); if (extra) extra(); });
-S(0, T.s1, (t) => { park(t); view(0, -560, 1); P(t, 230, PIC, { seed: 4, turn: -0.5, look: [-0.8, 0], smile: 0.8, teeth: 1, pose: (c) => { c.open = 0.5 + 0.5 * Math.sin(t * 9); c.armL = { a: -1.8, b: -0.4, h: "point" }; } }); P(t, -230, KUMPEL, { seed: 7, turn: 0.5, look: [0.8, 0], smile: 0, pose: (c) => { c.armR = { a: 0.9, b: 1.7, h: "open" }; } }); screen(); eis(410, 1120, 1.1, 3, 0); eis(820, 1120, 0.9, 2, 0.1);
-  ebub(700, 560, 380, 220, pop(t, T.eier - 0.3), -60, 260, () => { emoji("🥚", -90, 0, 100); emoji("🥚", 0, 0, 100); if (t > T.biss0) emoji("👄", 100, 0, 100, pop(t, T.biss0)); }); });
-// --- s1: ein Biss, Eis weg ---
-S(T.s1, T.s2, (t) => { park(t); view(0, -560, 1); const b = t > T.biss1; P(t, -120, KUMPEL, { seed: 7, turn: 0.2, look: [0.3, 0], smile: b ? -0.2 : 0.3, pose: (c) => { c.armR = { a: b ? 1.0 : 2.2, b: b ? 1.7 : 1.4, h: "open" }; if (b) { c.blush = 1; c.mo = 0.2; } } }); P(t, 300, PIC, { seed: 4, turn: -0.5, look: [-0.8, 0], smile: 0.6, pose: (c) => { c.browUp = 1; c.open = 0.8; } }); screen(); if (!b) eis(520, 960, 1.2, 3, -0.3); else { eis(520, 1120, 1.1, 0, 0); emoji("😳", 860, 600, 110, pop(t, T.biss1)); } if (t > T.weg) stamp("WEG!", 300, 600, pop(t, T.weg)); });
-// --- s2: Hirnfrost ---
-S(T.s2, T.s3, (t) => { park(t); view(0, -560, 1.25); P(t, 0, KUMPEL, { seed: 7, smile: -1, pose: (c) => { const f = t > T.stirn2 - 0.3; if (f) { c.armL = { a: -2.6, b: -1.4, h: "open" }; c.armR = { a: 2.6, b: 1.4, h: "open" }; c.browUp = 1; c.open = 1.3; c.eyeS = 0.3; } } }); screen(); if (t < T.stirn2 - 0.3) { const n = 3 - Math.min(2, Math.floor((t - T.s2) / 0.6)); text(String(n), 860, 640, 140, { font: "Lilita One", fill: "#ffffff" }); }
-  if (t > T.stirn2) for (let k = 0; k < 6; k++) emoji("❄️", 540 + Math.cos(k + t * 2) * 300, 640 + Math.sin(k * 1.7 + t * 2) * 120, 70, pop(t, T.stirn2 + k * 0.08)); if (t > T.gehirn) emoji("🧠", 540, 420, 130, pop(t, T.gehirn)); });
-// --- s3: Frage ---
-S(T.s3, T.s4, fq("Was passiert bei einem Hirnfrost im Kopf?", (t) => kopfT(t, { kalt: 1, eis: 1 }, () => { if (t > T.s3 + 0.6) emoji("❓", 520, 600, 160, pop(t, T.s3 + 0.6)); }), 3));
-// --- s4: friert nicht ein ---
-S(T.s4, T.s5, (t) => kopfT(t, {}, () => { emoji("❄️", 500, 600, 150); if (t > T.friert) emoji("❌", 500, 600, 220, pop(t, T.friert)); }));
-// --- s5: Gehirn hat keine Schmerzsensoren ---
-S(T.s5, T.s6, (t) => kopfT(t, {}, () => { if (t > T.schmerzen) emoji("⚡", 500, 600, 130, pop(t, T.schmerzen)); if (t > T.sensoren) { emoji("❌", 500, 600, 200, pop(t, T.sensoren)); stamp("0 SENSOREN", 540, 1350, pop(t, T.sensoren)); } }));
-// --- s6: Teaser – warum Stirn ---
-S(T.s6, T.s7, (t) => { park(t); view(0, -560, 1.25); P(t, 0, KUMPEL, { seed: 7, smile: -0.6, look: [0, 0.2], pose: (c) => { c.armR = { a: 2.9, b: 1.6, h: "point" }; c.browUp = 1; } }); screen(); if (t > T.stirn6) { ctx.save(); ctx.globalAlpha = 0.6 + 0.3 * Math.sin(t * 10); ell(540, 945, 80, 32, "rgba(255,40,40,0.5)", { lw: 0 }); ctx.restore(); } emoji("👀", 860, 560, 120, pop(t, T.gleich)); });
-// --- s7: Gaumen kühlt ab ---
-S(T.s7, T.s8, (t) => kopfT(t, { kalt: ramp(t, T.gaumen - 0.4, T.gaumen + 0.6), eis: 1, gef: 1 }, () => { if (t > T.gaumen) emoji("🥶", 900, 1250, 110, pop(t, T.gaumen)); }));
-// --- s8: Blutgefäße ---
-S(T.s8, T.s9, (t) => kopfT(t, { kalt: 1, gef: 1, flow: 0.6 }, () => { if (t > T.blutgefaesse) emoji("🩸", 300, 1250, 110, pop(t, T.blutgefaesse)); }));
-// --- s9: ziehen sich zusammen ---
-S(T.s9, T.s10, (t) => kopfT(t, { kalt: 1, eis: 1, gef: 1 - 0.8 * ramp(t, T.zusammen - 0.3, T.zusammen + 0.4), flow: 0.2 }, () => { if (t > T.zusammen) { emoji("➡️", 600, 820, 70, 1); emoji("⬅️", 820, 820, 70, 1); } }));
-// --- s10: weit aufreißen ---
-S(T.s10, T.s11, (t) => kopfT(t, { kalt: 0.6, gef: 0.2 + 1.6 * ramp(t, T.weit - 0.3, T.weit + 0.3), flow: 1.4 }, () => { if (t > T.weit) emoji("💥", 560, 820, 110, pop(t, T.weit)); }));
-// --- s11: Nerven spüren das ---
-S(T.s11, T.s12, (t) => kopfT(t, { kalt: 0.6, gef: 1 + 0.7 * Math.sin(t * 8), flow: 1, nerv: ramp(t, T.nerven - 0.3, T.nerven + 0.3) }, () => { if (t > T.weh) emoji("⚡", 700 + Math.sin(t * 30) * 6, 760, 110, pop(t, T.weh)); }));
-// --- s12: Nerv fürs ganze Gesicht ---
-S(T.s12, T.s13, (t) => kopfT(t, { gef: 1, nerv: 1, ast: t > T.ganzen - 0.3 }, () => { if (t > T.ganzen) emoji("🙂", 980, 640, 100, pop(t, T.ganzen)); }));
-// --- s13: Schmerz in der Stirn statt im Mund ---
-S(T.s13, T.s14, (t) => kopfT(t, { gef: 1.4, nerv: 1, ast: 1, kalt: 1, stirn: ramp(t, T.stirn13 - 0.3, T.stirn13 + 0.3) }, () => { if (t > T.mund) { ctx.save(); ctx.globalAlpha = 0.8; ell(760, 1000, 120, 70, "rgba(0,0,0,0)", { lw: 10, stroke: "#2ac85a" }); ctx.restore(); emoji("👄", 980, 1000, 90, pop(t, T.mund)); } if (t > T.stirn13) emoji("🤕", 980, 500, 110, pop(t, T.stirn13)); }));
-// --- s14: Fachbegriff ---
-S(T.s14, T.s15, (t) => tafel(t, park, () => { emoji("🤓", 540, 400, 220, pop(t, T.fachbegriff)); if (t > T.fachbegriff + 0.6) { text("Spheno-", 540, 800, 120, { font: "Lilita One", fill: "#2a6ad8" }); text("palatine", 540, 940, 120, { font: "Lilita One", fill: "#2a6ad8" }); text("Ganglio-", 540, 1120, 120, { font: "Lilita One", fill: "#e8304a" }); text("neuralgie", 540, 1260, 120, { font: "Lilita One", fill: "#e8304a" }); } }));
-// --- s15: nach einer halben Minute vorbei ---
-S(T.s15, T.s16, (t) => { park(t); view(0, -560, 1); P(t, -150, KUMPEL, { seed: 7, smile: lerp(-0.6, 0.8, ramp(t, T.halben, T.halben + 1)), turn: 0.2, pose: (c) => { c.armR = { a: 0.8, b: 0.6, h: "open" }; } }); screen(); const f = ramp(t, T.s15 + 0.3, T.halben + 0.4); rrect(640, 460, 340, 340, 170, "#ffffff", { lw: 10 }); ctx.save(); ctx.beginPath(); ctx.moveTo(810, 630); ctx.arc(810, 630, 140, -Math.PI / 2, -Math.PI / 2 + f * Math.PI); ctx.closePath(); ctx.fillStyle = "#ffc83a"; ctx.fill(); ctx.restore(); text("30 s", 810, 650, 70, { font: "Lilita One", fill: "#2a2a2a" }); if (t > T.halben + 0.5) emoji("😮‍💨", 300, 600, 110, pop(t, T.halben + 0.5)); });
-// --- s16: Zunge an den Gaumen ---
-S(T.s16, T.s17, (t) => kopfT(t, { kalt: 1 - ramp(t, T.warm - 0.5, T.warm + 0.5), zunge: ramp(t, T.zunge - 0.3, T.zunge + 0.3), gef: 1 }, () => { if (t > T.zunge) emoji("👅", 980, 1080, 100, pop(t, T.zunge)); if (t > T.warm) emoji("🔥", 980, 900, 90, pop(t, T.warm)); }));
-// --- s17: langsamer essen ---
-S(T.s17, T.s18, (t) => { park(t); view(0, -560, 1); P(t, -100, KUMPEL, { seed: 7, smile: 0.6, turn: 0.2, look: [0.3, 0.3], pose: (c) => { c.armR = { a: 1.6, b: 1.6, h: "open" }; } }); screen(); eis(560, 1000, 1.0, 2, -0.2); if (t > T.langsamer) emoji("🐢", 860, 600, 120, pop(t, T.langsamer)); });
-// --- s18: Piç leckt nur vorsichtig ---
-S(T.s18, T.s19, (t) => { park(t); view(0, -560, 1); P(t, 200, PIC, { seed: 4, turn: -0.3, look: [-0.4, 0.3], smile: 0.4, pose: (c) => { c.armL = { a: -1.6, b: -1.6, h: "open" }; c.eyeS = 0.5; } }); P(t, -260, KUMPEL, { seed: 7, turn: 0.5, look: [0.8, 0], smile: -0.6, pose: (c) => { c.browUp = 1; } }); screen(); eis(670, 960, 1.1, 3, 0.2); if (t > T.angeleckt) { emoji("👅", 640, 860 + Math.sin(t * 6) * 10, 60, 1); emoji("😇", 860, 560, 110, pop(t, T.angeleckt)); } });
-// --- s19: Outro ---
-S(T.s19, T.ende + 1, (t) => { park(t); view(0, -560, 1); P(t, 0, PIC, { seed: 4, smile: 1, teeth: 1, turn: 0, look: [0, 0.1], pose: (c) => { c.armR = { a: 2.6 + 0.3 * Math.sin(t * 10), b: 0.3, h: "open" }; } }); screen(); eis(380, 1150, 0.9, 3, -0.1); });
+const ER = (t, x, o = {}) => P(t, x, PIC, { seed: 4, ...o });
+const NASS = { ...PIC, style: "short", hair: "#2f2a26" };
+S(0, T.s1, (t) => { view(0, -560, 1); bgRoom({}); P(t, 220, MAMA, { seed: 8, turn: -0.3, look: [-0.6, 0], smile: -0.6, pose: (c) => { c.brow = 1; c.armL = { a: -1.5, b: -0.15, h: "point" }; c.armR = { a: 0.6, b: 1.9, h: "fist" }; c.mo = 0.3 + 0.3 * Math.abs(Math.sin(t * 9)); } }); P(t, -220, NASS, { seed: 4, turn: 0.3, look: [0.6, 0], smile: -0.3, pose: (c) => { c.eyeS = 0.85; } }); screen(); tropfen(t, 320, 900); if (t > T.muetze) emoji("🧢", 760, 520, 120, pop(t, T.muetze)); if (t > T.krank0) emoji("🤧", 300, 520, 120, pop(t, T.krank0)); });
+// --- s1: minus zwei Grad, nasse Haare ---
+S(T.s1, T.s2, (t) => { winter(t); view(0, -560, 1); P(t, lerp(-500, 0, ramp(t, T.s1, T.s1 + 1.5)), NASS, { seed: 4, turn: 0.6, look: [0.3, 0], smile: 0.6, pose: (c) => walkPose(c, t) }); screen(); tropfen(t, 540 + lerp(-500, 0, ramp(t, T.s1, T.s1 + 1.5)), 900); if (t > T.grad) thermo2(820, 420, "−2 °C"); if (t > T.nassen) LBL("klatschnass 💦", 300, 420, 70, "#3a8ae8"); });
+// --- s2: Frage ---
+S(T.s2, T.s3, fq("Machen nasse Haare im Winter wirklich krank?", (t) => { winter(t); view(0, -560, 1); P(t, 0, NASS, { seed: 4, look: [0, -0.3], smile: -0.2, pose: (c) => { c.sweat = 0; } }); screen(); tropfen(t, 540, 900); }));
+// --- s3: Viren statt Kälte ---
+S(T.s3, T.s4, (t) => { softBg(t, "#e8f8e8", "#b8e8c8"); screen(); if (t > T.kaelte) { emoji("🥶", 280, 760, 180, pop(t, T.kaelte)); emoji("❌", 280, 760, 240, pop(t, T.kaelte + 0.3)); } if (t > T.viren) { virus(t, 800, 760, 1.6 * pop(t, T.viren)); emoji("✅", 800, 1000, 110, pop(t, T.viren + 0.2)); } LBL("Erkältung = Viren", 540, 400, 90, "#2a6a1a"); });
+// --- s4: ohne Virus kein Schnupfen ---
+S(T.s4, T.s5, (t) => { winter(t); view(0, -560, 1); P(t, lerp(-300, 300, ramp(t, T.s4, T.s5)), NASS, { seed: 4, turn: 0.6, look: [0.3, 0], smile: 1, teeth: 1, pose: (c) => walkPose(c, t) }); screen(); if (t > T.kein) { virus(t, 860, 420, 0.8, "#6ac84a"); emoji("🚫", 860, 420, 170, pop(t, T.kein)); } if (t > T.trotzdem) LBL("gesund ✅", 300, 420, 90, "#2a9a4a"); });
+// --- s5: Teaser ---
+S(T.s5, T.s6, (t) => { softBg(t, "#2a1a4a", "#5a2a6a"); screen(); emoji("🔬", 540, 760, 220, pop(t, T.s5 + 0.2)); if (t > T.ueberraschendes) emoji("😳", 820, 500, 130, pop(t, T.ueberraschendes)); LBL("Nicht ganz …", 540, 420, 96, "#ffe14a"); });
+// --- s6: Versuch in Wales ---
+S(T.s6, T.s7, (t) => { view(0, -560, 1); bgRoom({}); P(t, 0, CAST["tim"], { seed: 11, look: [0, 0.4], smile: -0.6, pose: (c) => { c.sweat = 0; c.browUp = 1; } }); screen(); eimer(t, 540, 1480); if (t > T.wales) LBL("Versuch in Wales 🏴󠁧󠁢󠁷󠁬󠁳󠁿", 540, 380, 80, "#ffffff"); if (t > T.zwanzig) zahl("20 Minuten 🧊"); });
+// --- s7: fast dreimal so viele ---
+S(T.s7, T.s8, (t) => { softBg(t, "#fff2d8", "#ffd8a8"); screen(); const k = ramp(t, T.s7, T.s7 + 0.6); rect(220, 1250 - 200 * k, 240, 200 * k, "#3a8ae8", { lw: 6 }); text("9 %", 340, 1320, 70, { font: "Lilita One", fill: "#2a2a2a" }); text("ohne", 340, 1400, 50, { font: "Lilita One", fill: "#2a2a2a" }); if (t > T.dreimal) { const k2 = ramp(t, T.dreimal, T.dreimal + 0.5); rect(620, 1250 - 640 * k2, 240, 640 * k2, "#e8303a", { lw: 6 }); text("29 %", 740, 1320, 70, { font: "Lilita One", fill: "#2a2a2a" }); text("kaltes Fußbad", 740, 1400, 46, { font: "Lilita One", fill: "#2a2a2a" }); emoji("🤧", 740, 500, 110, pop(t, T.dreimal + 0.3)); } LBL("Erkältet danach", 540, 330, 80, "#2a2a2a"); });
+// --- s8: Blutgefäße ziehen sich zusammen ---
+S(T.s8, T.s9, (t) => { softBg(t, "#ffe8e0", "#ffc8c0"); screen(); kopf(t, { gef: 1 - 0.7 * ramp(t, T.blutgefaesse, T.zusammen + 0.5), flow: 1 }); if (t > T.auskuehlst) emoji("🥶", 900, 380, 110, pop(t, T.auskuehlst)); if (t > T.zusammen) LBL("eng!", 240, 400, 100, "#e8303a"); });
+// --- s9: weniger Abwehrzellen ---
+S(T.s9, T.s10, (t) => { softBg(t, "#ffe8e0", "#ffc8c0"); screen(); kopf(t, { gef: 0.3, flow: 0.6 }); const n = t > T.abwehrzellen ? 1 : 3; for (let k = 0; k < n; k++) ell(560 + k * 70, 900, 26, 26, "#ffffff", { lw: 5 }); if (t > T.viren9) for (let k = 0; k < 4; k++) virus(t, 720 + (k % 2) * 90, 820 + Math.floor(k / 2) * 110, 0.45 * pop(t, T.viren9 + k * 0.1), "#6ac84a", k); if (t > T.spiel) LBL("leichtes Spiel 😈", 540, 300, 80, "#2a6a1a"); });
+// --- s10: viele tragen Viren mit sich ---
+S(T.s10, T.s11, (t) => { winter(t); for (let k = 0; k < 4; k++) { view(0, -560, 0.6); P(t, -750 + k * 500, [CAST["tim"], CAST["lisa"], CAST["bernd"], CAST["emma"]][k], { seed: 20 + k, turn: 0.5, look: [0.3, 0], smile: 0.4, pose: (c) => walkPose(c, t + k) }); } screen(); if (t > T.herum) for (let k = 0; k < 4; k++) virus(t, 90 + k * 300, 760, 0.35, "#6ac84a", k); if (t > T.merken) LBL("unbemerkt 👀", 540, 400, 90, "#ffffff"); });
+// --- s11: Winter drinnen, Heizungsluft ---
+S(T.s11, T.s12, (t) => { view(0, -560, 0.6); bgRoom({}); for (let k = 0; k < 5; k++) P(t, -720 + k * 360, [CAST["tim"], CAST["lisa"], CAST["bernd"], CAST["emma"], CAST["oma"]][k], { seed: 30 + k, look: [0, 0], smile: 0.3 }); screen(); if (t > T.drinnen) LBL("alle drinnen", 540, 360, 90, "#2a2a2a"); if (t > T.heizungsluft) { rrect(760, 1380, 260, 200, 16, "#f2f2f2", { lw: 6 }); for (let k = 0; k < 6; k++) line([[790 + k * 38, 1400], [790 + k * 38, 1560]], { lw: 6, stroke: "#c8c8c8" }); emoji("🏜️", 890, 1260, 90); virus(t, 220, 1300, 0.5, "#6ac84a", 2); } });
+// --- s12: Urteil ---
+S(T.s12, T.s13, (t) => { winter(t); view(0, -560, 1); P(t, 0, NASS, { seed: 4, look: [0, -0.1], smile: 0.2 }); screen(); stamp("HALB WAHR", 540, 420, pop(t, T.urteil), "#e8903a"); if (t > T.auskuehlst12) emoji("🥶", 220, 700, 110, pop(t, T.auskuehlst12)); if (t > T.wartet) virus(t, 860, 700, 0.7, "#6ac84a"); });
+// --- s13: Mama hatte recht ---
+S(T.s13, T.s14, (t) => { view(0, -560, 1.15); bgRoom({}); P(t, 0, MAMA, { seed: 8, look: [0, 0], smile: 1, teeth: 1, pose: (c) => { c.armR = { a: 1.0, b: 1.8, h: "thumb" }; } }); screen(); if (t > T.recht) { emoji("😌", 220, 520, 120, pop(t, T.recht)); LBL("ein bisschen recht", 540, 380, 80, "#2a9a4a"); } });
+// --- s14: Kumpel mit gefrorenen Haaren ---
+S(T.s14, T.s15, (t) => { winter(t); view(0, -560, 1.1); P(t, 0, { ...KUMPEL, style: "short" }, { seed: 7, look: [0, -0.4], smile: -0.5, pose: (c) => { c.blue = 0.6; if (t > T.gefroren) c.extra = eisHaar; c.browUp = 1; } }); screen(); if (t > T.minus) thermo2(820, 420, "−10 °C"); if (t > T.besen) emoji("🧹", 240, 520, 120, pop(t, T.besen)); if (t > T.pic) emoji("🤦", 860, 640, 110, pop(t, T.pic)); });
+// --- s15: Outro ---
+S(T.s15, T.ende + 1, (t) => { winter(t); view(0, -560, 1); P(t, 0, { ...PIC }, { seed: 4, look: [0, 0], smile: 0.6 }); });
 
 const FOC = [[540, 1000], [540, 1000], [540, 1000], [540, 1000], [540, 1000], [540, 1000], [540, 1000], [540, 1000], [540, 1000], [540, 1000], [540, 1000], [540, 1000], [540, 1000], [540, 1000], [540, 1000], [540, 1000], [540, 1000], [540, 1000], [540, 1000], [540, 1000]];
 SHOTS.forEach((sh, i) => (sh.f = FOC[i]));
