@@ -301,7 +301,7 @@ const G_FROND = new THREE.SphereGeometry(1, 8, 4), G_BLADE = new THREE.ConeGeome
 const mTrunk = new THREE.MeshStandardMaterial({ map: barkTex, roughness: 1 }), mLeaf = new THREE.MeshStandardMaterial({ color: "#ffffff", roughness: 0.75 }), mBamboo = new THREE.MeshStandardMaterial({ map: bambooTex, roughness: 0.6 });
 const mBig = new THREE.MeshStandardMaterial({ color: "#ffffff", roughness: 0.6, side: THREE.DoubleSide }), mVine = M("#4a5a22", { roughness: 1 });
 const GREENS = ["#2f6a22", "#3a7a2a", "#24561c", "#4a8a30", "#2a6a3a", "#5a8a2a", "#1e4a18"];
-const free = (x, z) => Math.abs(x - pathX(z)) > 3.2 && Math.hypot(x - 40, z - 10) > 9 && !(Math.abs(x - 5) < 2.5 && Math.abs(z + 19) < 2.5);
+const free = (x, z) => Math.abs(x - pathX(z)) > 3.2 && Math.hypot(x - 40, z - 10) > 9 && !(x > 2 && x < 10.5 && z > -22 && z < -13);
 const q3 = (x, y, z) => new THREE.Quaternion().setFromEuler(new THREE.Euler(x, y, z));
 { const r = mulberry32(120);
   // Urwaldriesen
@@ -532,9 +532,9 @@ shot(T.s5, T.s6, (lt, t, d) => camSpline(lt, d, [V(PIT.x + 0.7, -0.7, PIT.z + 0.
 // 6) Getragen – Kamera fährt rückwärts vor ihnen
 shot(T.s6, T.s7, (lt, t, d) => { const h = headW(G3); camSpline(lt, d, [h.clone().add(V(0.8, 0.2, -4.4)), h.clone().add(V(0.4, 0.1, -3.4))], [h.clone().add(V(0, -0.4, 0))], ease.sine, 48, 44); hand(t, 0.012); }, { sun: [0, 0, -4], fill: 1.4, r: 10 });
 // 7) Draht entlang zur Granate
-shot(T.s7, T.s8, (lt, t, d) => camSpline(lt, d, [V(WX - 1.9, 0.22, WZ + 0.9), V(WX + 0.2, 0.2, WZ + 0.55), V(WX + 1.45, 0.3, WZ + 0.55)], [V(WX - 0.6, 0.16, WZ), V(WX + 1.0, 0.17, WZ), V(WX + 1.65, 0.22, WZ + 0.06)], ease.sine, 44, 36), { sun: [WX, 0, WZ], fill: 1.2, r: 6 });
+shot(T.s7, T.s8, (lt, t, d) => camSpline(lt, d, [V(WX - 0.9, 0.26, WZ + 1.3), V(WX + 0.1, 0.24, WZ + 1.15), V(WX + 0.85, 0.3, WZ + 1.0)], [V(WX - 0.6, 0.16, WZ), V(WX + 1.0, 0.17, WZ), V(WX + 1.65, 0.22, WZ + 0.06)], ease.sine, 44, 36), { sun: [WX, 0, WZ], fill: 1.2, r: 6 });
 // 8) Froschperspektive: Kugel schwingt herab
-shot(T.s8, T.s9, (lt, t, d) => camSpline(lt, d, [P3(MZ - 3.5, 1.8, 0.45), P3(MZ - 3.0, 1.6, 0.5)], [V(MX, 6.5, MZ + 0.5), V(MX, 2.4, MZ + 1)], ease.sine, 62, 58), { sun: [MX, 0, MZ], fill: 1.2, r: 14 });
+shot(T.s8, T.s9, (lt, t, d) => { camSpline(lt, d, [P3(MZ - 3.5, 1.8, 0.45), P3(MZ - 3.0, 1.6, 0.5)], [V(MX, 6.5, MZ + 0.5), V(MX, 2.4, MZ + 1)], ease.sine, 62, 58); camera.lookAt(MACE.position.clone().lerp(V(MX, 2.2, MZ), 0.35)); }, { sun: [MX, 0, MZ], fill: 1.2, r: 14 });
 // 9) Makro Patrone
 shot(T.s9, T.s10, (lt, t, d) => { camSpline(lt, d, [V(CX + 0.42, 0.14, CZ - 0.35), V(CX + 0.3, 0.1, CZ - 0.26)], [V(CX, 0.07, CZ)], ease.sine, 40, 34); if (t > T.feuert) shakeCam(t, 0.02 * Math.exp(-(t - T.feuert) * 5)); }, { sun: [CX, 0, CZ], fill: 1.5, r: 5 });
 // 10) Erdschnitt: Rückfahrt über das ganze Diorama
@@ -553,7 +553,7 @@ shot(T.s15, T.s16, (lt, t, d) => camSpline(lt, d, [V(CLR.x - 2.6, 1.6, CLR.z + 7
 // 16) Kommentarfrage: Push-in auf dich am Eingang
 shot(T.s16, T.s17, (lt, t, d) => { const h = headW(PL); camSpline(lt, d, [h.clone().add(V(0.6, -0.1, 3.2)), h.clone().add(V(0.35, -0.12, 2.0))], [h.clone().add(V(0, -0.1, 0))], ease.out, 46, 40); }, { sun: [DOOR.x, 0, DOOR.z], fill: 2, r: 8 });
 // 17) Heute: Touristin, Schild, dann runter auf den Pfad (Loop)
-shot(T.s17, T.s18, (lt, t, d) => { if (t < T.pass) camSpline(t - T.s17, T.pass - T.s17, [V(DOOR.x + 3.6, 1.7, DOOR.z + 4.2), V(DOOR.x + 3.0, 1.5, DOOR.z + 3.4)], [V(DOOR.x + 0.6, 0.6, DOOR.z + 0.2)], ease.sine, 50, 48);
+shot(T.s17, T.s18, (lt, t, d) => { if (t < T.pass) camSpline(t - T.s17, T.pass - T.s17, [V(DOOR.x + 3.6, 1.7, DOOR.z + 4.2), V(DOOR.x + 3.0, 1.5, DOOR.z + 3.4)], [V(DOOR.x - 0.1, 0.8, DOOR.z + 0.2)], ease.sine, 52, 50);
   else camSpline(t - T.pass, T.s18 - T.pass, [P3(PIT.z + 4, 0.4, 1.4), P3(PIT.z + 2.4, 0.3, 0.9)], [P3(PIT.z, 0, 0)], ease.out, 48, 44); }, { sun: [DOOR.x, 0, DOOR.z], fill: 0.6, r: 12 });
 // 18) Outro: Steigflug übers Blätterdach
 shot(T.s18, T.ende + 1, (lt, t, d) => camSpline(lt, d, [P3(10, 0, 4), V(pathX(24) + 2, 72, 40)], [P3(-10, 0, 2), V(pathX(-40), 6, -40)], ease.sine, 50, 52), { sun: [0, 0, 0], r: 40 });

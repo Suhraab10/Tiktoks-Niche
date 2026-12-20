@@ -50,7 +50,7 @@ const G_FROND = new THREE.SphereGeometry(1, 8, 4), G_BLADE = new THREE.ConeGeome
 const mTrunk = new THREE.MeshStandardMaterial({ map: barkTex, roughness: 1 }), mLeaf = new THREE.MeshStandardMaterial({ color: "#ffffff", roughness: 0.75 }), mBamboo = new THREE.MeshStandardMaterial({ map: bambooTex, roughness: 0.6 });
 const mBig = new THREE.MeshStandardMaterial({ color: "#ffffff", roughness: 0.6, side: THREE.DoubleSide }), mVine = M("#4a5a22", { roughness: 1 });
 const GREENS = ["#2f6a22", "#3a7a2a", "#24561c", "#4a8a30", "#2a6a3a", "#5a8a2a", "#1e4a18"];
-const free = (x, z) => Math.abs(x - pathX(z)) > 3.2 && Math.hypot(x - 40, z - 10) > 9 && !(Math.abs(x - 5) < 2.5 && Math.abs(z + 19) < 2.5);
+const free = (x, z) => Math.abs(x - pathX(z)) > 3.2 && Math.hypot(x - 40, z - 10) > 9 && !(x > 2 && x < 10.5 && z > -22 && z < -13);
 const q3 = (x, y, z) => new THREE.Quaternion().setFromEuler(new THREE.Euler(x, y, z));
 { const r = mulberry32(120);
   // Urwaldriesen
