@@ -382,7 +382,8 @@ Vorlage: `videos/12-superkraefte/` – eigene Canvas-2D-Engine statt Three.js (`
 - Untertitel-Kontur (Wunsch des Creators, ab Upgrade 72–78): dünner – `-webkit-text-stroke: 16px` (statt 30px), Schatten `0 5px 0`, Sprecher-Label 6px.
 
 ## Running Gag „Piç“ (Wunsch des Creators, ab Video 82 – in JEDEM neuen Video)
-- Mindestens einmal pro Video das Wort **„Piç“** einbauen, passend im Satz (z. B. „Warum antwortet dieser eine Piç eigentlich nie?“, „Und dieser Piç von Mücke …“).
+- **Ab Video 119:** „Piç“ ist eine **Beleidigung, kein Name** der Figur („dieser Piç von Nachbar“, „Was für ein Piç“). Nicht übertreiben: **genau einmal pro Video**, und zwar **am Anfang als Catcher** (in den ersten Sätzen), nicht erst am Ende. Die Hauptfigur heißt nicht Piç.
+- (Früher:) Mindestens einmal pro Video das Wort **„Piç“** einbauen, passend im Satz (z. B. „Warum antwortet dieser eine Piç eigentlich nie?“, „Und dieser Piç von Mücke …“).
 - In `skript.json`: `text` mit „Piç“ (Untertitel), `tts` mit **„Pietsch“** → die Stimme spricht es wie „Peach“ (mit Whisper geprüft).
 - Nicht als Beleidigung gegen echte Personen oder Gruppen, nur liebevoll-frech gegen Figuren/Dinge im Video.
 
