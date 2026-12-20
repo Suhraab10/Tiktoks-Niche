@@ -1,158 +1,148 @@
-// =====================================================================
-// Video 120 „Die Fallen im Vietnamkrieg“ – Figuren, Effekte, Kamera (reine Funktion von t)
-// =====================================================================
-const ALL = [PL, SARGE, G2, G3, BIG, RAT, ...VC, TOUR];
-function show(c) { c.root.visible = true; resetPose(c); c.root.rotation.order = "YXZ"; c.root.scale.setScalar(c.sc); c.closed = 0; }
+// Video 122 „Area 51“ – Figuren, Effekte, Kamera (reine Funktion von t)
+function show(c) { c.root.visible = true; resetPose(c); c.root.rotation.order = "YXZ"; c.root.scale.setScalar(c.sc); c.closed = 0; c.talk = 0; c.expr = "neutral"; }
 function at(c, x, y, z, yaw) { show(c); c.root.position.set(x, y, z); c.root.rotation.y = yaw; return c; }
-function walkTo(c, a, b, t0, t1, t, sp = 7) { const u = clamp((t - t0) / (t1 - t0)); const p = a.clone().lerp(b, u); const d = b.clone().sub(a); at(c, p.x, p.y, p.z, Math.atan2(d.x, d.z)); if (u > 0 && u < 1) walkPose(c, t * sp + c.o.seed, 0.9, 0.9); return u; }
 const headW = (c) => { c.root.updateMatrixWorld(true); return c.neck.localToWorld(V(0, HC, 0)); };
 const handW = (c, i = 1) => { c.root.updateMatrixWorld(true); return c.arms[i].localToWorld(V(0, -1.0, 0.05)); };
 const IN = (a, b, t) => t >= a && t < b;
 function camSpline(lt, d, pts, tgts, e = ease.sine, fov0 = 50, fov1 = fov0) { const u = e(clamp(lt / d)); const P = new THREE.CatmullRomCurve3(pts, false, "centripetal"); const Tt = tgts.length > 1 ? new THREE.CatmullRomCurve3(tgts, false, "centripetal") : null; camera.position.copy(P.getPoint(u)); camera.up.set(0, 1, 0); camera.lookAt(Tt ? Tt.getPoint(u) : tgts[0]); camera.fov = lerp(fov0, fov1, u); camera.updateProjectionMatrix(); }
 function hand(t, amp, seed = 1) { camera.position.x += (Math.sin(t * 1.7 + seed) * 0.6 + Math.sin(t * 3.1 + seed) * 0.4) * amp; camera.position.y += (Math.sin(t * 2.3 + seed * 2) * 0.6 + Math.sin(t * 4.7) * 0.4) * amp; }
-function shakeCam(t, amp) { camera.position.x += (Math.sin(t * 41) + Math.sin(t * 67)) * amp; camera.position.y += (Math.sin(t * 53) + Math.sin(t * 29)) * amp; }
-const P3 = (z, dx = 0, y = 0) => V(pathX(z) + dx, y, z);
-const UG = (t) => IN(T.s2 + 0.001, T.s3, t) && t >= T.unter || IN(T.s10, T.s12, t) || IN(T.s13, T.s15, t);
-const rifle = (c) => { c.arms[0].rotation.set(-1.1, 0, 0.45); c.arms[1].rotation.set(-0.9, 0, -0.25); };
-const crawl = (c, t) => { c.root.rotation.x = 1.42; c.arms.forEach((a, i) => a.rotation.set(-2.9 + Math.sin(t * 6 + i * 3.1) * 0.35, 0, i ? -0.15 : 0.15)); c.legs.forEach((l, i) => (l.rotation.x = Math.sin(t * 6 + i * 3.1) * 0.3)); c.neck.rotation.x = -0.9; };
-// Trupp: läuft den Pfad entlang (−z), Abstand 2,6 m
-function squad(t, z0, sp = 0.9, list = [SARGE, PL, G2, G3]) { list.forEach((c, i) => { const z = z0 - sp * t + i * 2.6, a = P3(z + 0.4, (i % 2 ? 0.25 : -0.25)), b = P3(z, (i % 2 ? 0.25 : -0.25)); at(c, b.x, 0, b.z, Math.atan2(b.x - a.x, b.z - a.z)); walkPose(c, t * 5.5 + i, 0.7, 0.5); rifle(c); c.expr = "squint"; c.neck.rotation.y = Math.sin(t * 0.9 + i * 2) * 0.5; }); }
+function orbit(lt, d, c, R, y, a0, a1, fov = 50) { const a = lerp(a0, a1, ease.sine(clamp(lt / d))); camera.position.set(c.x + Math.sin(a) * R, y, c.z + Math.cos(a) * R); camera.up.set(0, 1, 0); camera.lookAt(c); camera.fov = fov; camera.updateProjectionMatrix(); }
+// Schild vor der Kamera: ndc-Position, Anteil der Bildbreite; nie über dem Titel (ndcY ≤ 0.3) oder auf den Untertiteln (ndcY ≥ 0.02)
+function camSign(s, nx, ny, frac, pop = 1) { camera.updateMatrixWorld(true); const d = 6; const p = V(nx, ny, 0.5).unproject(camera).sub(camera.position).normalize();
+  const fwd = V(0, 0, -1).applyQuaternion(camera.quaternion); const dist = d / p.dot(fwd); s.position.copy(camera.position).addScaledVector(p, dist); s.quaternion.copy(camera.quaternion);
+  const visW = 2 * d * Math.tan(camera.fov * Math.PI / 360) * camera.aspect; const w = s.geometry.parameters.width; const k = 1 + 0.25 * Math.sin(Math.PI * clamp(pop)) * (pop < 1 ? 1 : 0); s.scale.setScalar(frac * visW / w * Math.min(1, pop * 1.4) * k); s.visible = pop > 0; }
+// ---------- Orte ----------
+const CP = V(0, 600, 0); // Cockpit (Pilotenauge) hoch über der Wüste, Flug Richtung −z
+const seatPL = CP.clone().add(V(-0.55, 0, 0.3)), seatCOP = CP.clone().add(V(0.75, 0, 0.3));
+function worldSign(s, p, w) { s.position.copy(p); s.quaternion.copy(camera.quaternion); s.scale.setScalar(w / s.geometry.parameters.width); s.visible = true; }
+function cockpit(t) { COCK.visible = true; COCK.position.copy(CP); COCK.rotation.set(0, 0, Math.sin(t * 0.6) * 0.02);
+  const p = at(PL, seatPL.x, seatPL.y - 1.62, seatPL.z, Math.PI); p.arms.forEach((a, k) => a.rotation.set(-1.25, 0, k ? -0.15 : 0.15)); p.legs.forEach((l) => (l.rotation.x = -1.4)); p.root.position.y += 0.45;
+  const c = at(COP, seatCOP.x, seatCOP.y - 1.62, seatCOP.z, Math.PI); c.arms.forEach((a, k) => a.rotation.set(-1.2, 0, k ? -0.15 : 0.15)); c.legs.forEach((l) => (l.rotation.x = -1.4)); c.root.position.y += 0.45; }
+// ---------- Figuren pro Szene ----------
 function cast(t) {
-  ALL.forEach((c) => (c.root.visible = false)); FLASH.visible = PISTOL.visible = false; spot.intensity = 0; flashP.intensity = 0;
-  // 0–3) Trupp im Dschungel
-  if (t < T.s4) { squad(t, 9.5); if (t < T.s1) { const p = SARGE; p.arms[1].rotation.set(-1.55 + (t > T.pic ? Math.sin(t * 8) * 0.12 : 0), 0, -0.1); p.expr = t > T.pic ? "angry" : "squint"; p.neck.rotation.y = 0; if (t > T.sergeant) { p.talk = 0.2 + Math.abs(Math.sin(t * 13)) * 0.3; p.root.rotation.y += Math.PI * smooth(T.sergeant, T.sergeant + 0.4, t); } } }
-  if (IN(T.s2, T.s3, t) && t >= T.unter) { const R = ROOM.l1a; const v = at(VC[1], R.cx + 2, UGY + R.y0, -0.5, 0.6); v.legs.forEach((l) => (l.rotation.x = -1.4)); v.root.position.y += 0.0; v.neck.rotation.x = -0.6; v.expr = "squint"; v.arms[1].rotation.set(-2.8, 0, -0.2);
-    walkTo(G3, V(R.cx - 3, UGY, -0.8), V(R.cx + 6, UGY, -0.8), T.unter, T.s3 + 2, t, 5.5); rifle(G3); }
-  // 4) Punji-Grube
-  if (IN(T.s4, T.s5, t)) { const u = walkTo(PL, P3(PIT.z + 4.5, 0.6), P3(PIT.z + 1.15, 0.6), T.s4, T.boden, t, 6); rifle(PL); PL.expr = "squint"; if (t > T.boden) { const k = smooth(T.boden, T.boden + 0.3, t); PL.expr = "shock"; PL.root.rotation.x = -0.25 * k; PL.legs[1].rotation.x = -1.1 * k; PL.arms.forEach((a, i) => a.rotation.set(-2.2 * k, 0, (i ? -0.6 : 0.6) * k)); PL.root.position.z += 0.25 * k; }
-    const g = at(G2, P3(PIT.z + 4).x, 0, PIT.z + 4, Math.PI); rifle(g); g.expr = t > T.boden ? "shock" : "squint"; }
-  // 6) Verletzter wird getragen
-  if (IN(T.s6, T.s7, t)) { const z0 = -2 - (t - T.s6) * 0.7; const c0 = P3(z0); [[SARGE, -0.62], [G2, 0.62]].forEach(([c, dx], i) => { at(c, c0.x + dx, 0, z0, Math.PI); walkPose(c, t * 5 + i * 3, 0.5, 0.2); c.arms[i ? 0 : 1].rotation.set(-2.5, 0, i ? 0.35 : -0.35); c.arms[i ? 1 : 0].rotation.set(-0.8, 0, 0); c.expr = "fear"; });
-    const w = at(G3, c0.x, 0.12, z0 + 0.05, Math.PI); w.arms.forEach((a, i) => a.rotation.set(-2.9, 0, i ? -0.9 : 0.9)); w.legs[0].rotation.x = 0.5; w.legs[1].rotation.x = -0.2; w.neck.rotation.x = 0.4; w.expr = "fear"; w.closed = 0.6; }
-  // 7) Stolperdraht
-  if (IN(T.s7, T.s8, t)) { walkTo(PL, P3(WZ + 4.5, 0.2), P3(WZ + 0.35, 0.2), T.s7, T.beruehrt + 0.15, t, 6); rifle(PL); PL.expr = t > T.beruehrt + 0.2 ? "shock" : "squint"; }
-  // 8) Stachelkugel
-  if (IN(T.s8, T.s9, t)) { const p = walkTo(PL, P3(MZ + 5), P3(MZ + 2.2), T.s8, T.kugel, t, 6); rifle(PL); if (t > T.kugel) { const k = smooth(T.kugel, T.kugel + 0.4, t); PL.expr = "shock"; PL.root.position.y -= 0.55 * k; PL.legs.forEach((l) => (l.rotation.x = -1.2 * k)); PL.arms.forEach((a, i) => a.rotation.set(-2.6 * k, 0, (i ? -0.5 : 0.5) * k)); PL.neck.rotation.x = -0.5 * k; } }
-  // 9) Patronenfalle – nur der Stiefel
-  if (IN(T.s9, T.s10, t)) { const k = smooth(T.drauftritt - 0.5, T.drauftritt, t); const p = at(PL, CX + 0.05, 0, CZ + lerp(1.4, 0.18, k), Math.PI); walkPose(p, t * 5, 0.8 * (1 - k), 0.3); p.legs[0].rotation.x = lerp(-0.6, 0, k); rifle(p); }
-  // 11) Diorama bewohnt
-  if (IN(T.s10, T.s12, t)) { const Rs = ROOM.sleep, Rk = ROOM.kitchen, Rh = ROOM.hosp;
-    const a = at(VC[1], Rs.cx, Rs.cy - 0.55, -1.2, Math.PI / 2); a.root.rotation.z = Math.PI / 2; a.root.rotation.x = 0; a.closed = 1; a.root.position.y += Math.sin(t * 1.2) * 0.03;
-    const b = at(VC[0], Rk.cx - 1.2, UGY + Rk.y0, -1.3, 0.9); b.arms[1].rotation.set(-1.2 + Math.sin(t * 5) * 0.3, 0, -0.3); b.neck.rotation.x = 0.4;
-    const c = at(VC[2], Rh.cx - 0.6, Rh.cy - 0.15, -1.4, Math.PI / 2); c.root.rotation.z = Math.PI / 2; c.closed = 0.7; c.expr = "fear";
-    const r = walkTo(RAT, V(ROOM.l2.x0 + 1, UGY + ROOM.l2.y0, -0.5), V(ROOM.l2.x0 + 5, UGY + ROOM.l2.y0, -0.5), T.s10, T.s12, t, 4); if (t > T.s10) { RAT.root.position.y += 0.12; RAT.root.rotation.y = Math.PI / 2; crawl(RAT, t); } }
-  // 12) Falltür
-  if (IN(T.s12, T.s13, t)) { const k = smooth(T.s12 + 0.2, T.falltueren + 0.3, t); const v = at(VC[0], DOOR.x, -2.0 * k, DOOR.z, 0.4); v.arms[1].rotation.set(-2.9, 0, -0.1); v.expr = "squint";
-    if (t > T.eng - 0.6) { const b = walkTo(BIG, V(DOOR.x - 3, 0, DOOR.z + 3), V(DOOR.x - 0.75, 0, DOOR.z + 0.75), T.eng - 0.6, T.amerikaner, t, 6); rifle(BIG); BIG.expr = t > T.amerikaner ? "shock" : "squint"; if (t > T.amerikaner) { BIG.neck.rotation.x = 0.6; BIG.arms.forEach((a, i) => a.rotation.set(-0.4, 0, i ? -0.9 : 0.9)); } } }
-  // 13–14) Tunnelratte in Ebene 3
-  if (IN(T.s13, T.s15, t)) { const R = ROOM.l3, x = lerp(-9.5, -5.6, smooth(T.s13, T.skorpione, t)); const r = at(RAT, x, UGY + R.y0 + 0.12, -0.5, Math.PI / 2); crawl(RAT, t < T.schlangen ? t : T.schlangen); r.expr = t > T.schlangen ? "fear" : "squint";
-    if (t > T.schlangen) { r.arms[1].rotation.set(-2.2, 0, -0.1); r.neck.rotation.x = -1.0; }
-    FLASH.visible = true; const h = handW(r, 1); FLASH.position.copy(h); FLASH.rotation.set(0, Math.PI / 2, 0); spot.intensity = 30; flashP.intensity = 2.5; flashP.position.set(h.x + 0.35, UGY + R.y0 + 0.5, -0.5); spot.position.set(h.x, UGY + R.y0 + 0.45, -0.5); spot.target.position.set(h.x + 4, h.y - 0.1, h.z); PISTOL.visible = true; PISTOL.position.copy(handW(r, 0)); PISTOL.rotation.set(0, Math.PI / 2, 0); }
-  // 16) Kommentarfrage: du am offenen Eingang
-  if (IN(T.s16, T.s17, t)) { const p = at(PL, DOOR.x + 0.2, 0, DOOR.z + 1.4, 0.15); rifle(p); p.expr = "squint"; p.neck.rotation.x = -0.1; }
-  // 17) Heute: Touristin kriecht hinein
-  if (IN(T.s17, T.ende + 1, t) && t < T.s18) { const k = smooth(T.tourist, T.tourist + 2.4, t); const v = at(TOUR, DOOR.x, -1.6 * k, DOOR.z + 0.1, Math.PI); v.arms.forEach((a, i) => a.rotation.set(-2.7, 0, i ? -0.2 : 0.2)); v.expr = "laugh"; }
+  ALL.forEach((c) => (c.root.visible = false)); COCK.visible = false; MIC.visible = false; FANSIGN.visible = false; TRUCKS.forEach((v) => (v.visible = false)); DUSTP.forEach((d) => (d.visible = false));
+  if (t < T.s2 || IN(T.s15, T.s17, t)) { cockpit(t);
+    if (IN(T.s1, T.s2, t) || IN(T.s15, T.s16, t)) { // PL dreht sich, Funkgerät am Mund
+      PL.neck.rotation.y = IN(T.s15, T.s16, t) ? 0.5 : 0.25; PL.arms[1].rotation.set(-2.4, 0, -0.5); MIC.visible = true; MIC.position.copy(handW(PL, 1)).add(V(0, 0.08, -0.05)); PL.talk = IN(T.s1, T.s2, t) ? 0.15 + Math.abs(Math.sin(t * 12)) * 0.3 : 0; PL.expr = IN(T.s15, T.s16, t) ? "smile" : "shock";
+      COP.neck.rotation.y = -0.6; COP.expr = "laugh"; }
+    else { PL.root.visible = false; PL.expr = t > T.silbernes || t > T.glaenzt && t > T.s16 ? "shock" : "neutral"; COP.expr = "smile"; } }
+  // 2) Alien im Strahl (Nacht)
+  if (IN(T.s2, T.s3, t)) { const k = smooth(T.aliens, T.aliens + 1.4, t); const a = at(ALIEN, HX - 8, lerp(5, 0, k), 30, -Math.PI / 2); a.arms.forEach((q, i) => q.rotation.set(-0.5, 0, i ? -0.9 : 0.9)); a.expr = "smile"; a.root.rotation.y = -Math.PI / 2 + Math.sin(t) * 0.2; }
+  // 6) Wachen + Pick-ups
+  if (IN(T.s6, T.s7, t)) { const v = TRUCKS[0]; v.visible = true; const k = smooth(T.pickups - 1.5, T.pickups + 1.5, t); v.position.set(lerp(-30, 14, k), 0, GZ + 46); v.rotation.y = Math.PI / 2;
+    DUSTP.forEach((d, i) => { const u = (t * 0.7 + i / DUSTP.length) % 1; d.visible = true; d.position.set(v.position.x - 2.5 - u * 6, 0.4 + u * 1.5, GZ + 46 + Math.sin(i * 3.3) * 1.2); d.scale.setScalar(1 + u * 3); d.material.opacity = 0.4 * (1 - u) * (k < 1 ? 1 : 0.3); });
+    const g = at(GUARD[0], 12, 0, GZ + 43.6, Math.PI * 0.95); g.expr = "squint"; g.arms.forEach((a, i) => a.rotation.set(-0.3, 0, i ? -0.3 : 0.3)); TRUCKS[1].visible = true; TRUCKS[1].position.set(18, 0, GZ - 6); TRUCKS[1].rotation.y = 0.4; }
+  // 7) Janet: Arbeiter steigen aus
+  if (IN(T.s7, T.s8, t)) { [GUARD[1], COP, AGENT].forEach((c, i) => { const u = clamp((t - T.janet - i * 0.4) / 3); const w = at(c, RWX - 10 + u * 6, 0, -40 + i * 1.6, Math.PI / 2); if (u > 0 && u < 1) walkPose(w, t * 6 + i, 0.8, 0.8); }); }
+  // 11) Agent: psst + Schublade
+  if (IN(T.s11, T.s12, t)) { const a = at(AGENT, 3.0, UGY, -1.6, -0.5); a.expr = "squint"; const k = smooth(T.s11 + 0.4, T.s11 + 1.0, t); a.arms[1].rotation.set(-2.6 * k, 0, 0.35 * k); a.neck.rotation.x = 0.05; a.closed = 0.2; }
+  // 14) Storm Area 51: kleine Gruppe am Tor
+  if (IN(T.s14, T.s15, t)) { FANS.forEach((c, i) => { const naruto = i % 3 === 0; const x = -6 + i * 2.2, z = GZ + 7 + (i % 2) * 1.5 - (naruto ? smooth(T.gekommen, T.s15, t) * 2 : 0); const f = at(c, x, 0, z, Math.PI + Math.sin(i) * 0.3); f.expr = i % 2 ? "laugh" : "smile";
+      if (naruto) { f.root.rotation.x = 0.5; f.arms.forEach((a) => a.rotation.set(1.2, 0, 0)); walkPose(f, t * 9 + i, 0.9, 0); f.arms.forEach((a) => a.rotation.set(1.2, 0, 0)); } else f.arms[1].rotation.set(-2.6 + Math.sin(t * 5 + i) * 0.3, 0, -0.2); });
+    FANSIGN.visible = true; FANSIGN.position.copy(handW(FANS[1], 1)).add(V(0, 0.45, 0)); FANSIGN.rotation.set(0, Math.PI, 0);
+    const g = at(GUARD[1], 9, 0, GZ - 4, 0); g.expr = "squint"; g.arms.forEach((a, i) => a.rotation.set(-0.2, 0, i ? -0.25 : 0.25)); }
   ALL.forEach((c) => { if (c.root.visible) faceUpdate(c, t); });
 }
+const ALL = [PL, COP, AGENT, ...GUARD, ALIEN, ...FANS];
 function fx(t) {
-  MIST.forEach((s, i) => { const u = s.userData; s.position.set(u.x + Math.sin(t * 0.12 + u.ph) * 3, u.y + Math.sin(t * 0.3 + u.ph) * 0.3, u.z + Math.cos(t * 0.1 + u.ph) * 2); s.scale.setScalar(u.s); });
-  BUGS.forEach((g) => { const u = g.userData; g.position.set(u.x + Math.sin(t * 1.3 + u.ph) * 1.2, u.y + Math.sin(t * 2.1 + u.ph) * 0.4, u.z + Math.cos(t * 1.1 + u.ph) * 1.2); });
-  RAYS.forEach((r, i) => (r.material.opacity = 0.06 + Math.sin(t * 0.5 + i) * 0.015));
-  // Grube: Laubdecke fällt
-  const kc = smooth(T.boden, T.boden + 0.55, t); COVER.visible = t < T.boden + 0.9 || t > T.s15; if (t <= T.s15) { COVER.position.y = 0.01 - 1.9 * kc * kc; COVER.rotation.set(0.5 * kc, 0, 0.35 * kc); } else { COVER.position.y = 0.01; COVER.rotation.set(0, 0, 0); }
-  FLIES.forEach((f, i) => f.position.set(PIT.x + Math.sin(t * (3 + i) + i) * 0.5, -1.0 + Math.sin(t * (4 + i * 0.7)) * 0.35, PIT.z + Math.cos(t * (2.5 + i) + i * 2) * 0.5));
-  // Granate: Stift raus
-  const kr = smooth(T.beruehrt + 0.1, T.beruehrt + 0.4, t); GREN.userData.ring.position.set(0.06 - 0.25 * kr, 0.1 - 0.06 * kr, 0.02 + 0.1 * kr); WIRE.position.z = WZ - 0.12 * smooth(T.beruehrt, T.beruehrt + 0.2, t);
-  // Stachelkugel: hängt oben, schwingt ab T.kugel
-  const ks = t - T.kugel, th = ks < 0 ? -1.05 : -1.05 * Math.cos(Math.min(ks, 6) * 2.2) * Math.exp(-ks * 0.25); const L = 7.6;
-  MACE.position.set(MPIV.x + Math.sin(th) * L, MPIV.y - Math.cos(th) * L, MPIV.z); MACE.rotation.set(0, t * 0.6, th); ROPE.position.copy(MPIV); ROPE.scale.set(1, L - 0.55, 1); ROPE.rotation.set(0, 0, th);
-  SPARK.visible = IN(T.feuert, T.feuert + 0.35, t); SPARK.position.set(CX, 0.12, CZ); SPARK.scale.setScalar(0.4 + 2.4 * (1 - (t - T.feuert) / 0.35));
-  // Falltür: offen bis VC unten
-  const kl = smooth(T.falltueren - 0.1, T.falltueren + 0.5, t); LID.rotation.x = (t < T.s12 ? 0 : -1.9 * (1 - kl)) + (IN(T.s16, T.s18, t) ? -1.9 : 0);
-  // Diorama
-  const fl = 0.85 + Math.sin(t * 9) * 0.1 + Math.sin(t * 23) * 0.05; FIRE.material.opacity = fl; LAMPS.forEach((g, i) => (g.material.opacity = 0.75 + Math.sin(t * 7 + i * 2) * 0.12));
-  USMOKE.forEach((s, i) => { const u = ((t * 0.18 + i / USMOKE.length) % 1); const n = 8, k = Math.min(n - 1, Math.floor(u * n)), f = u * n - k; const R = ROOM[`smoke${k}`], R2 = ROOM[`smoke${Math.min(n - 1, k + 1)}`];
-    const x = lerp(R.cx, R2.cx, f), y = lerp(R.cy, R2.cy, f); if (u > 0.94) { s.position.set(ROOM.smoke7.x1 + (u - 0.94) * 12, UGY + 0.4 + (u - 0.94) * 14, -0.3); s.material.opacity = 0.35 * (1 - (u - 0.94) / 0.06); s.scale.setScalar(0.6 + (u - 0.94) * 20); } else { s.position.set(x, y, -0.3); s.material.opacity = 0.32; s.scale.setScalar(0.45); } });
-  SIGN200.visible = t > T.km && t < T.s12; LVL.forEach((s, i) => (s.visible = t > T.ebenen + i * 0.2 && t < T.s12)); LID2.rotation.z = 0;
-  // Schlange + Skorpione
-  SNAKE.children.forEach((s, i) => { const x = -3.2 + i * 0.07, w = Math.sin(t * 4 - i * 0.5) * 0.08; s.position.set(x + (t > T.schlangen ? 0.15 * Math.sin(t * 2) : 0), UGY + ROOM.l3.y0 + 0.07, -0.5 + w); }); SNAKE.children[SNAKE.children.length - 1].position.x = -3.28 + (t > T.schlangen ? 0.15 * Math.sin(t * 2) : 0);
-  SCORP.forEach((g, i) => { g.position.set(-3.6 + i * 0.3, UGY + ROOM.l3.y0 + 0.25 + i * 0.2, -0.98); g.rotation.set(Math.PI / 2, 0, 1.2 + i + Math.sin(t * 3 + i) * 0.2); });
-  // Lichtung
-  const k10 = smooth(T.zehnte, T.zehnte + 0.6, t); HELMS[6].material.emissiveIntensity = 1.6 * k10; RED.material.opacity = k10 * (0.8 + Math.sin(t * 5) * 0.15); ONE10.visible = t > T.zehnte;
-  CCSIGN.visible = t > T.s17;
+  Object.values(SIGNS).forEach((s) => (s.visible = false)); XS.visible = false; UFO.visible = false; STAMP1.visible = STAMP2.visible = false;
+  // U-2 hoch oben (Himmelsszenen) / am Boden
+  U2.visible = false; U2.userData.glint.material.opacity = 0; AIRLINER.visible = false; JANET.visible = false; STEALTH.visible = false;
+  if (t < T.s2 || IN(T.s16, T.s17, t)) { U2.visible = true; U2.position.set(CP.x - 60 + (t % 40) * 2.5, CP.y + 380, CP.z - 1400); U2.rotation.set(0, Math.PI / 2 - 0.3, 0); const g = 0.65 + 0.35 * Math.sin(t * 2.3); U2.userData.glint.material.opacity = g; U2.userData.glint.scale.setScalar(70 + 30 * Math.sin(t * 3.1)); }
+  SENSOR.userData.l.material.opacity = 0.4 + 0.6 * (Math.sin(t * 6) > 0 ? 1 : 0);
+  RLIGHTS.forEach((g, i) => (g.material.opacity = NIGHT(t) ? 0.9 : 0));
+  // Papiere
+  PAPERS.forEach((p, i) => { p.visible = IN(T.s10, T.s11, t); if (!p.visible) return; const u = clamp((t - T.s10) * 0.35 + (i % 7) * 0.06); const a = i * 2.4 + t * 1.5; p.position.set(Math.sin(a) * (1.8 - u * 1.2) + (i % 3) * 0.2 - 0.3, UGY + 4 - u * 2.9 + (i % 5) * 0.12, Math.cos(a) * (1.2 - u * 0.8)); p.rotation.set(-Math.PI / 2 * u + Math.sin(a) * 0.6 * (1 - u), a * (1 - u), Math.cos(a) * 0.5 * (1 - u)); });
+  // Schublade + Stempel
+  DRAWER.position.z = -3.0 + 0.6 * (IN(T.s11, T.s12, t) ? smooth(T.schwieg, T.schwieg + 0.5, t) - smooth(T.mythos2, T.mythos2 + 0.5, t) : 0);
+  if (IN(T.s5, T.s6, t)) { STAMP1.visible = true; STAMP1.position.copy(FILE.position).add(V(0.05, 0.012, -0.25)); STAMP1.rotation.set(0, 0.15 - 0.2, 0); STAMP1.scale.setScalar(1 + 2 * (1 - smooth(T.s5, T.s5 + 0.25, t)));
+    if (t > T.zugegeben) { STAMP2.visible = true; STAMP2.position.copy(FILE.position).add(V(0.05, 0.014, 0.25)); STAMP2.rotation.set(0, 0.15 + 0.1, 0); STAMP2.scale.setScalar(1 + 2 * (1 - smooth(T.zugegeben, T.zugegeben + 0.25, t))); } }
+  // Hangar-Tor 1 geht auf (U-2)
+  HANG.forEach((h, i) => (h.userData.door.position.y = 5.5 + (i === 1 && IN(T.s8, T.s9, t) ? 10.5 * smooth(T.s8, T.s8 + 1.4, t) : 0)));
+  if (IN(T.s8, T.s9, t)) { U2.visible = true; const k = smooth(T.s8 + 0.8, T.s9, t); U2.position.set(HANG[1].position.x + 2 - k * 30, 1.2, HANG[1].position.z); U2.rotation.set(0, -Math.PI / 2, 0); }
+  // 9) Höhenvergleich: Diagramm-Maßstab
+  if (IN(T.s9, T.s10, t)) { AIRLINER.visible = true; AIRLINER.scale.setScalar(30); AIRLINER.position.set(-200 + (t - T.s9) * 30, 600, 0); AIRLINER.rotation.set(0, -Math.PI / 2, 0); U2.visible = true; U2.scale.setScalar(36); U2.position.set(200 - (t - T.s9) * 40, 2000, 0); U2.rotation.set(0, Math.PI / 2, 0);
+    U2.userData.glint.material.opacity = t > T.glaenzte ? 0.9 : 0.2; U2.userData.glint.scale.setScalar(t > T.glaenzte ? 26 + Math.sin(t * 4) * 6 : 10); } else { U2.scale.setScalar(1); AIRLINER.scale.setScalar(1); }
+  // 7) Janet landet
+  if (IN(T.s7, T.s8, t)) { JANET.visible = true; const k = smooth(T.s7, T.janet + 0.3, t); JANET.position.set(RWX, lerp(30, 2.3, k), lerp(200, -20, ease.out(clamp((t - T.s7) / (T.s8 - T.s7))))); JANET.rotation.set(-0.06 * (1 - k), 0, 0); }
+  // 12) Tarnkappenjet
+  if (IN(T.s12, T.s13, t)) { STEALTH.visible = true; const u = (t - T.s12) / (T.s13 - T.s12); STEALTH.position.set(HX - 30 + u * 10, 26 - u * 6, 120 - u * 180); STEALTH.rotation.set(0.05, 0, Math.sin(t) * 0.05); }
+  // 2) Ufo über der Basis + 17) Outro-Licht
+  if (IN(T.s2, T.s3, t)) { UFO.visible = true; const k = smooth(T.s2, T.aliens + 0.6, t); UFO.position.set(HX - 8, lerp(120, 34, k) + Math.sin(t * 2) * 0.6, 30); UFO.rotation.y = t * 1.4; UFO.userData.beam.material.opacity = 0.18 * smooth(T.aliens - 0.3, T.aliens + 0.3, t); UFO.userData.l.intensity = 900 * k;
+    if (t > T.mythos + 1.4) UFO.position.y += Math.pow(t - T.mythos - 1.4, 2) * 60; }
 }
+const NIGHT = (t) => IN(T.s2, T.s3, t) || IN(T.s12, T.s13, t) || t >= T.s17;
+const DUSK = (t) => t < T.s2 || IN(T.s9, T.s10, t) || IN(T.s15, T.s17, t);
+const OFFICE = (t) => IN(T.s5, T.s6, t) || IN(T.s10, T.s12, t) || IN(T.s13, T.s14, t);
 // =====================================================================
 // Shots
 // =====================================================================
 const S = []; const shot = (s, e, f, o = {}) => S.push({ s, e, f, sunP: o.sun || [0, 0, 0], fill: o.fill ?? 0, r: o.r || 30 });
-const SQ = (t, i = 1) => [SARGE, PL, G2, G3][i].root.position.clone();
-// 0) Drohne übers Blätterdach → Sturz auf den Trupp
-shot(0, T.s1, (lt, t, d) => { const p = SQ(t, 1); camSpline(lt, d, [V(pathX(50) + 8, 72, 52), V(pathX(22), 34, 20), V(p.x + 1.6, 2.4, p.z + 6.5)], [V(pathX(-10), 4, -10), V(pathX(0), 3, 0), V(p.x - 0.2, 1.5, p.z - 2)], ease.io, 48, 44); }, { sun: [0, 0, 2], r: 24 });
-// 1) Bodenkamera zwischen Farnen
-shot(T.s1, T.s2, (lt, t, d) => { const h = headW(PL); camSpline(lt, d, [h.clone().add(V(-2.0, -0.8, -2.8)), h.clone().add(V(-1.4, -0.7, -2.1))], [h.clone().add(V(0, -0.15, 0))], ease.sine, 46, 40); hand(t, 0.01); }, { sun: [0, 0, 2], fill: 1.5, r: 14 });
-// 2) „Weil sie unter dir sind“ – Stiefel, dann Erdschnitt
-shot(T.s2, T.s3, (lt, t, d) => { if (t < T.unter) { const p = PL.root.position; camSpline(t - T.s2, T.unter - T.s2, [V(p.x + 1.3, 0.25, p.z + 1.4), V(p.x + 0.9, 0.12, p.z + 0.9)], [V(p.x, 0.25, p.z)], ease.out, 46, 40); }
-  else { const R = ROOM.l1a; camSpline(t - T.unter, T.s3 - T.unter, [V(R.cx + 2.9, UGY - 1.6, 3.6), V(R.cx + 2.5, UGY - 2.0, 2.4)], [V(R.cx + 2.0, UGY - 2.3, -0.5), V(R.cx + 2.0, UGY - 2.2, -0.5)], ease.sine, 46, 40); } }, { sun: [0, 0, 0], fill: 2, r: 14 });
-// 3) Frage: hohe Schräge über den Pfad
-shot(T.s3, T.s4, (lt, t, d) => { const p = SQ(t, 0); camSpline(lt, d, [P3(p.z - 10, 0, 6.5), P3(p.z - 8.5, 0, 5.5)], [V(p.x, 1, p.z + 2)], ease.sine, 46, 44); }, { sun: [0, 0, -2], r: 20 });
-// 4) Grube: hinter den Stiefeln, dann aus der Grube nach oben
-shot(T.s4, T.s5, (lt, t, d) => { if (t < T.boden) camSpline(t - T.s4, T.boden - T.s4, [P3(PIT.z + 6.5, -1.2, 1.1), P3(PIT.z + 4.2, -0.9, 0.8)], [P3(PIT.z, 0.2, 0.2)], ease.sine, 48, 44);
-  else if (t < T.punji) { camSpline(t - T.boden, T.punji - T.boden, [V(PIT.x - 0.5, -1.75, PIT.z - 0.55), V(PIT.x - 0.4, -1.85, PIT.z - 0.5)], [V(PIT.x + 0.3, 1.2, PIT.z + 0.9)], ease.out, 62, 58); shakeCam(t, 0.01 * Math.exp(-(t - T.boden) * 3)); }
-  else camSpline(t - T.punji, T.s5 - T.punji, [V(PIT.x + 1.6, 2.2, PIT.z + 1.7), V(PIT.x + 1.2, 2.0, PIT.z + 1.3)], [V(PIT.x, -1.6, PIT.z)], ease.sine, 50, 46); }, { sun: [PIT.x, 0, PIT.z], fill: 1.5, r: 8 });
-// 5) Makro auf die Spitzen
-shot(T.s5, T.s6, (lt, t, d) => camSpline(lt, d, [V(PIT.x + 0.7, -0.7, PIT.z + 0.6), V(PIT.x + 0.45, -0.85, PIT.z + 0.35)], [V(PIT.x - 0.1, -1.1, PIT.z - 0.1)], ease.sine, 44, 36), { sun: [PIT.x, 0, PIT.z], fill: 2.2, r: 6 });
-// 6) Getragen – Kamera fährt rückwärts vor ihnen
-shot(T.s6, T.s7, (lt, t, d) => { const h = headW(G3); camSpline(lt, d, [h.clone().add(V(0.8, 0.2, -4.4)), h.clone().add(V(0.4, 0.1, -3.4))], [h.clone().add(V(0, -0.4, 0))], ease.sine, 48, 44); hand(t, 0.012); }, { sun: [0, 0, -4], fill: 1.4, r: 10 });
-// 7) Draht entlang zur Granate
-shot(T.s7, T.s8, (lt, t, d) => camSpline(lt, d, [V(WX - 0.9, 0.26, WZ + 1.3), V(WX + 0.1, 0.24, WZ + 1.15), V(WX + 0.85, 0.3, WZ + 1.0)], [V(WX - 0.6, 0.16, WZ), V(WX + 1.0, 0.17, WZ), V(WX + 1.65, 0.22, WZ + 0.06)], ease.sine, 44, 36), { sun: [WX, 0, WZ], fill: 1.2, r: 6 });
-// 8) Froschperspektive: Kugel schwingt herab
-shot(T.s8, T.s9, (lt, t, d) => { camSpline(lt, d, [P3(MZ - 3.5, 1.8, 0.45), P3(MZ - 3.0, 1.6, 0.5)], [V(MX, 6.5, MZ + 0.5), V(MX, 2.4, MZ + 1)], ease.sine, 62, 58); camera.lookAt(MACE.position.clone().lerp(V(MX, 2.2, MZ), 0.35)); }, { sun: [MX, 0, MZ], fill: 1.2, r: 14 });
-// 9) Makro Patrone
-shot(T.s9, T.s10, (lt, t, d) => { camSpline(lt, d, [V(CX + 0.42, 0.14, CZ - 0.35), V(CX + 0.3, 0.1, CZ - 0.26)], [V(CX, 0.07, CZ)], ease.sine, 40, 34); if (t > T.feuert) shakeCam(t, 0.02 * Math.exp(-(t - T.feuert) * 5)); }, { sun: [CX, 0, CZ], fill: 1.5, r: 5 });
-// 10) Erdschnitt: Rückfahrt über das ganze Diorama
-shot(T.s10, T.s11, (lt, t, d) => camSpline(lt, d, [V(-14, UGY + 1.0, 4), V(-6, UGY - 2, 18), V(0, UGY - 4.5, 30)], [V(-15, UGY - 2, 0), V(-6, UGY - 4, 0), V(0, UGY - 5.5, 0)], ease.io, 44, 46), { sun: [0, UGY, 0], r: 30 });
-// 11) Fahrt durch die Räume → Rauch tritt weit weg aus
-shot(T.s11, T.s12, (lt, t, d) => { const k = (t < T.lazarett ? 0 : t < T.kuechen ? 1 : t < T.rauch ? 2 : 3); const X = [ROOM.sleep.cx, ROOM.hosp.cx, ROOM.kitchen.cx, 14][k], Y = [ROOM.sleep.cy, ROOM.hosp.cy, ROOM.kitchen.cy, UGY - 1.2][k];
-  const s0 = [T.s11, T.lazarett, T.kuechen, T.rauch][k], s1 = [T.lazarett, T.kuechen, T.rauch, T.s12][k]; camSpline(t - s0, s1 - s0, [V(X - 1.2, Y + 0.8, k === 3 ? 12 : 5.2), V(X + 0.6, Y + 0.5, k === 3 ? 10 : 4.2)], [V(X, Y - 0.2, -1.2), V(X + 1, Y - 0.1, -1.2)], ease.sine, 44, 40); }, { sun: [4, UGY, 0], fill: 1.5, r: 16 });
-// 12) Falltür
-shot(T.s12, T.s13, (lt, t, d) => camSpline(lt, d, [V(DOOR.x + 2.4, 1.2, DOOR.z + 2.2), V(DOOR.x + 1.8, 1.4, DOOR.z + 2.4)], [V(DOOR.x, 0.2, DOOR.z), V(DOOR.x - 0.4, 0.9, DOOR.z + 0.3)], ease.sine, 50, 50), { sun: [DOOR.x, 0, DOOR.z], fill: 1.2, r: 8 });
-// 13) Tunnelratte kriecht auf uns zu
-shot(T.s13, T.s14, (lt, t, d) => { const R = ROOM.l3, p = RAT.root.position; camSpline(lt, d, [V(p.x + 3.2, UGY + R.y0 + 0.6, -0.5), V(p.x + 2.4, UGY + R.y0 + 0.55, -0.5)], [V(p.x, UGY + R.y0 + 0.3, -0.5)], ease.sine, 60, 54); hand(t, 0.006); }, { sun: [0, UGY, 0], fill: 0.8, r: 10 });
-// 14) Über die Schulter: Lichtkegel erfasst Schlange + Skorpione
-shot(T.s14, T.s15, (lt, t, d) => { const R = ROOM.l3, p = RAT.root.position; camSpline(lt, d, [V(-0.7, UGY + R.y0 + 0.55, -0.45), V(-1.1, UGY + R.y0 + 0.5, -0.5)], [V(-4.6, UGY + R.y0 + 0.25, -0.55)], ease.sine, 56, 48); hand(t, 0.008); }, { sun: [0, UGY, 0], fill: 0, r: 10 });
-// 15) Lichtung im Abendlicht: 10 Helme
-shot(T.s15, T.s16, (lt, t, d) => camSpline(lt, d, [V(CLR.x - 2.6, 1.6, CLR.z + 7.8), V(CLR.x - 1.2, 1.7, CLR.z + 6.8)], [V(CLR.x, 1.3, CLR.z), V(CLR.x + 0.6, 1.5, CLR.z)], ease.sine, 46, 42), { sun: [CLR.x, 0, CLR.z], fill: 1, r: 10 });
-// 16) Kommentarfrage: Push-in auf dich am Eingang
-shot(T.s16, T.s17, (lt, t, d) => { const h = headW(PL); camSpline(lt, d, [h.clone().add(V(0.6, -0.1, 3.2)), h.clone().add(V(0.35, -0.12, 2.0))], [h.clone().add(V(0, -0.1, 0))], ease.out, 46, 40); }, { sun: [DOOR.x, 0, DOOR.z], fill: 2, r: 8 });
-// 17) Heute: Touristin, Schild, dann runter auf den Pfad (Loop)
-shot(T.s17, T.s18, (lt, t, d) => { if (t < T.pass) camSpline(t - T.s17, T.pass - T.s17, [V(DOOR.x + 3.6, 1.7, DOOR.z + 4.2), V(DOOR.x + 3.0, 1.5, DOOR.z + 3.4)], [V(DOOR.x - 0.1, 0.8, DOOR.z + 0.2)], ease.sine, 52, 50);
-  else camSpline(t - T.pass, T.s18 - T.pass, [P3(PIT.z + 4, 0.4, 1.4), P3(PIT.z + 2.4, 0.3, 0.9)], [P3(PIT.z, 0, 0)], ease.out, 48, 44); }, { sun: [DOOR.x, 0, DOOR.z], fill: 0.6, r: 12 });
-// 18) Outro: Steigflug übers Blätterdach
-shot(T.s18, T.ende + 1, (lt, t, d) => camSpline(lt, d, [P3(10, 0, 4), V(pathX(24) + 2, 72, 40)], [P3(-10, 0, 2), V(pathX(-40), 6, -40)], ease.sine, 50, 52), { sun: [0, 0, 0], r: 40 });
+const eye = (dx = 0, dy = 0, dz = 0) => seatPL.clone().add(V(dx, dy, dz));
+// 0) Cockpit-POV: Blick nach vorn, Zoom auf das Glänzen
+shot(0, T.s1, (lt, t, d) => { const g = U2.position; const k = smooth(T.silbernes - 0.4, T.s1, t); camSpline(lt, d, [eye(0.05, 0.05, 0.35), eye(0, 0.02, 0.1)], [eye(0.3, -0.25, -5), g.clone()], ease.sine, 62, 62);
+  camera.lookAt(eye(0.3, -0.25, -5).lerp(g, ease.io(k))); camera.fov = lerp(62, 18, ease.io(k)); camera.updateProjectionMatrix(); hand(t, 0.006); }, { sun: [0, 600, 0], fill: 0.6, r: 10 });
+// 1) Pilot funkt: Gegenschuss vom Armaturenbrett
+shot(T.s1, T.s2, (lt, t, d) => { const h = headW(PL); camSpline(lt, d, [h.clone().add(V(1.3, -0.2, -2.4)), h.clone().add(V(0.5, -0.1, -1.6))], [h.clone().add(V(0.15, -0.1, 0)), h.clone().add(V(0.3, -0.1, 0))], ease.out, 54, 44); if (t > T.ufo) camSign(SIGNS.ufo, 0.2, 0.22, 0.45, (t - T.ufo) / 0.3); hand(t, 0.01); }, { sun: [0, 600, 0], fill: 1.4, r: 8 });
+// 2) Nacht: Ufo über der Basis, Alien im Strahl
+shot(T.s2, T.s3, (lt, t, d) => { camSpline(lt, d, [V(HX - 26, 1.2, 62), V(HX - 22, 2.4, 50)], [V(HX - 8, 10, 30), V(HX - 8, 24, 30)], ease.sine, 58, 52); if (t > T.aliens) camSign(SIGNS.ali, 0, 0.24, 0.5, (t - T.aliens) / 0.3); if (t > T.mythos + 0.9) camSign(XS, 0, 0.12, 0.42, (t - T.mythos - 0.9) / 0.3); }, { sun: [HX, 0, 30], fill: 0, r: 40 });
+// 3) Totale: Drohne um die Basis
+shot(T.s3, T.s4, (lt, t, d) => orbit(lt, d, V(HX, 0, 0), 170, 70, -0.6, 0.4, 50), { sun: [HX, 0, 0], r: 120 });
+// 4) Tiefflug über den Salzsee zur Startbahn
+shot(T.s4, T.s5, (lt, t, d) => { camSpline(lt, d, [V(-260, 18, -140), V(-120, 6, -50), V(RWX - 10, 8, 10), V(HX - 4, 14, 30)], [V(-80, 0, -20), V(RWX, 2, 0), V(HX + 20, 6, 0), V(HX + 22, 6, -10)], ease.io, 54, 48); if (t > T.cia) camSign(SIGNS.y55, 0, 0.24, 0.4, (t - T.cia) / 0.3); }, { sun: [0, 0, 0], r: 120 });
+// 5) Akte: GEHEIM → 2013 freigegeben
+shot(T.s5, T.s6, (lt, t, d) => { const f = FILE.position; camSpline(lt, d, [f.clone().add(V(0.6, 1.9, 1.4)), f.clone().add(V(0.1, 1.35, 0.55))], [f.clone(), f.clone()], ease.out, 50, 44); }, { sun: [0, UGY, 0], fill: 1.4, r: 6 });
+// 6) Tor: Warnschild → Sensor → Pick-up
+shot(T.s6, T.s7, (lt, t, d) => { if (t < T.sensoren - 0.2) camSpline(t - T.s6, T.sensoren - 0.2 - T.s6, [V(-1, 2.2, GZ + 17), V(-3.8, 2.3, GZ + 11.8)], [V(-4.5, 2.3, GZ + 8)], ease.out, 52, 44);
+  else camSpline(t - T.sensoren + 0.2, T.s7 - T.sensoren + 0.2, [V(1.5, 0.9, GZ + 22.5), V(5, 2.2, GZ + 28), V(4, 3.2, GZ + 33)], [V(3.5, 0.3, GZ + 18), V(8, 0.8, GZ + 30), V(12, 1.4, GZ + 46)], ease.io, 50, 46); }, { sun: [5, 0, GZ + 25], fill: 0.4, r: 30 });
+// 7) Janet landet
+shot(T.s7, T.s8, (lt, t, d) => { const j = JANET.position; camSpline(lt, d, [V(RWX - 22, 3, 150), V(RWX - 18, 2.2, 10)], [j.clone(), j.clone()], ease.sine, 46, 44); camera.lookAt(j); if (t > T.janet) camSign(SIGNS.janet, 0, 0.24, 0.4, (t - T.janet) / 0.3); }, { sun: [RWX, 0, 40], r: 60 });
+// 8) U-2 rollt aus dem Hangar
+shot(T.s8, T.s9, (lt, t, d) => { const h = HANG[1].position; camSpline(lt, d, [V(h.x - 62, 3, h.z + 3), V(h.x - 44, 2.2, h.z + 1)], [V(h.x - 5, 5, h.z), U2.position.clone()], ease.sine, 54, 46); if (t > T.spion) camSign(SIGNS.u2, 0, 0.24, 0.82, (t - T.spion) / 0.3); }, { sun: [HX, 0, 0], fill: 0, r: 40 });
+// 9) Höhenvergleich im Abendlicht
+shot(T.s9, T.s10, (lt, t, d) => { camSpline(lt, d, [V(0, 1000, 1900), V(0, 1200, 1700)], [V(0, 1250, 0), V(0, 1350, 0)], ease.sine, 60, 56); if (t > T.sechs) worldSign(SIGNS.k6, AIRLINER.position.clone().add(V(0, -180, 0)), 520); if (t > T.glaenzte - 0.6) worldSign(SIGNS.k20, U2.position.clone().add(V(0, 200, 0)), 520); }, { sun: [0, 1200, 0], r: 400 });
+// 10) Ufo-Meldungen regnen auf den Schreibtisch
+shot(T.s10, T.s11, (lt, t, d) => { camSpline(lt, d, [V(1.8, UGY + 2.6, 3.4), V(1.0, UGY + 2.0, 2.4)], [V(0, UGY + 1.5, 0), V(0, UGY + 1.1, 0)], ease.out, 54, 48); if (t > T.haelfte) camSign(SIGNS.half, 0, 0.24, 0.9, (t - T.haelfte) / 0.3); }, { sun: [0, UGY, 0], fill: 1.2, r: 8 });
+// 11) Agent: psst
+shot(T.s11, T.s12, (lt, t, d) => { const h = headW(AGENT); camSpline(lt, d, [h.clone().add(V(-2.2, -0.2, 2.6)), h.clone().add(V(-0.7, -0.1, 1.2))], [h.clone().add(V(0, -0.3, 0)), h.clone().add(V(0, -0.15, 0))], ease.io, 50, 44); }, { sun: [0, UGY, 0], fill: 1.2, r: 8 });
+// 12) Tarnkappenjet zieht über die Kamera
+shot(T.s12, T.s13, (lt, t, d) => { const s = STEALTH.position; camera.position.set(HX - 26, 1.4, 20 - lt * 3); camera.up.set(0, 1, 0); camera.lookAt(s); camera.fov = 52; camera.updateProjectionMatrix(); }, { sun: [HX, 0, 0], r: 60 });
+// 13) Fernseher 1989
+shot(T.s13, T.s14, (lt, t, d) => { const p = TV.position; camSpline(lt, d, [p.clone().add(V(1.6, 0.3, 3.4)), p.clone().add(V(0.5, 0.05, 1.9))], [p.clone(), p.clone()], ease.out, 46, 40); if (t > T.beweise) camSign(SIGNS.lazar, 0, 0.24, 0.62, (t - T.beweise) / 0.3); }, { sun: [0, UGY, 0], fill: 0.6, r: 8 });
+// 14) Storm Area 51: Kran von hoch oben auf das Häufchen am Tor
+shot(T.s14, T.s15, (lt, t, d) => { camSpline(lt, d, [V(-30, 60, GZ + 90), V(-8, 12, GZ + 30), V(-1, 2.2, GZ + 14)], [V(0, 0, GZ + 10), V(0, 1, GZ + 8), V(-0.5, 1.4, GZ + 7)], ease.io, 54, 46); if (t > T.millionen && t < T.gekommen) camSign(SIGNS.mio, 0, 0.24, 0.8, (t - T.millionen) / 0.3); if (t > T.gekommen) camSign(SIGNS.real, 0, 0.24, 0.86, (t - T.gekommen) / 0.3); }, { sun: [0, 0, GZ + 8], fill: 0.4, r: 24 });
+// 15) Kommentarfrage: Pilot schaut in die Kamera
+shot(T.s15, T.s16, (lt, t, d) => { const h = headW(PL); camSpline(lt, d, [h.clone().add(V(1.2, 0, -2.3)), h.clone().add(V(0.7, -0.05, -1.7))], [h.clone().add(V(0, -0.1, 0))], ease.sine, 46, 40); hand(t, 0.008); }, { sun: [0, 600, 0], fill: 1.4, r: 8 });
+// 16) Loop: zurück im Cockpit, das Glänzen
+shot(T.s16, T.s17, (lt, t, d) => { const g = U2.position; const k = smooth(T.glaenzt - 0.6, T.s17, t); camera.position.copy(eye(0, 0.03, 0.2)); camera.up.set(0, 1, 0); camera.lookAt(eye(0.3, -0.25, -5).lerp(g, ease.io(k))); camera.fov = lerp(62, 22, ease.io(k)); camera.updateProjectionMatrix(); hand(t, 0.006); }, { sun: [0, 600, 0], fill: 0.6, r: 10 });
+// 17) Outro: Nachtflug über die Basis
+shot(T.s17, T.ende + 1, (lt, t, d) => camSpline(lt, d, [V(HX - 60, 10, 120), V(HX - 100, 70, 220)], [V(HX + 10, 4, 0), V(HX, 0, -40)], ease.sine, 50, 54), { sun: [HX, 0, 0], r: 120 });
 // =====================================================================
 // Rendern
 // =====================================================================
 function renderAt(t) {
   t = clamp(t, 0, DURATION - 1e-3);
   const s = S.find((q) => t >= q.s && t < q.e) || S[S.length - 1]; const lt = t - s.s, d = s.e - s.s;
-  const g = grade.uniforms; g.rgb.value = 0; g.tear.value = 0; g.time.value = t; g.flash.value = 0; g.sat.value = 1.12; g.warm.value = 0.08; g.dark.value = 0; g.heat.value = 0; g.vig.value = 0.42;
+  const g = grade.uniforms; g.rgb.value = 0; g.tear.value = 0; g.time.value = t; g.flash.value = 0; g.sat.value = 1.14; g.warm.value = 0.08; g.dark.value = 0; g.heat.value = 0; g.vig.value = 0.42;
+  const night = NIGHT(t), dusk = DUSK(t), off = OFFICE(t);
+  SUNDIR = night ? V(-40, 60, 30) : dusk ? V(-200, 16, -60) : V(-55, 62, 48);
   cast(t); fx(t);
-  const ug = UG(t), dusk = IN(T.s15, T.s16, t), today = IN(T.s17, T.s18, t);
-  skyU.warm.value = dusk ? 1 : 0; ZONE.fog.color.set(dusk ? "#c89a78" : ug ? "#2a2018" : "#9fb59a"); ZONE.fog.density = ug ? 0.004 : dusk ? 0.014 : 0.009;
+  skyU.warm.value = dusk ? 1 : 0; skyU.night.value = night ? 1 : 0; skyU.t.value = t;
+  ZONE.fog.color.set(night ? "#0c1222" : dusk ? "#c87a52" : "#e2c9a4"); ZONE.fog.density = dusk ? 0.0007 : night ? 0.002 : 0.0016;
   sunAt(s.sunP[0], s.sunP[1], s.sunP[2], s.r);
-  const tun = IN(T.s13, T.s15, t);
-  sun.intensity = tun ? 0 : dusk ? 1.4 : today ? 2.6 : 2.2; sun.color.set(dusk ? "#ff9a5a" : "#fff0d0"); hemi.intensity = tun ? 0.18 : ug ? 0.7 : 0.9; ZONE.environmentIntensity = tun ? 0.02 : 0.3;
-  ugL.forEach((l, i) => (l.intensity = ug ? (i === 3 ? (tun ? 0 : 4) : 7) * (0.9 + Math.sin(t * 8 + i) * 0.1) : 0));
+  sun.intensity = off ? 0 : night ? 0.35 : dusk ? 2.4 : 2.6; sun.color.set(night ? "#8aa4ff" : dusk ? "#ff9a5a" : "#ffe6bc");
+  hemi.intensity = off ? 0.35 : night ? 0.28 : dusk ? 0.55 : 0.95; hemi.color.set(night ? "#4a5a8a" : "#fff1d6"); hemi.groundColor.set(night ? "#10141e" : dusk ? "#4a2a22" : "#b08a5a"); ZONE.environmentIntensity = night || off ? 0.06 : 0.35;
+  offL.intensity = off ? (IN(T.s13, T.s14, t) ? 18 : 40) : 0;
   ZONE.updateMatrixWorld(true);
   s.f(lt, t, d);
+  { const w = 1 - ease.out(clamp(lt / 0.5)); camera.fov += w * 12; camera.rotateZ(Math.sin(t * 0.7) * 0.012 + w * 0.03 * (S.indexOf(s) % 2 ? 1 : -1)); camera.updateProjectionMatrix(); } // Schnitt-Punch + Schwebe-Roll
   camFill.intensity = s.fill; camFill.position.copy(camera.position).add(V(0, 0.4, 0));
   if (IN(T.s5, T.s6, t) && t > T.gleich) g.dark.value = 0.35 * smooth(T.gleich, T.gleich + 0.5, t);
-  if (IN(T.feuert, T.feuert + 0.25, t)) { g.flash.value = 0.6 * (1 - (t - T.feuert) / 0.25); g.flashCol.value.set("#fff0c0"); }
-  if (dusk) { g.warm.value = 0.45; g.vig.value = 0.55; }
-  if (tun) g.vig.value = 0.7;
-  if (today) { g.sat.value = 1.2; g.warm.value = 0; }
-  camera.near = 0.02; camera.far = 6000; camera.updateProjectionMatrix();
-  bloom.strength = ug ? 0.5 : 0.22; bloom.threshold = 0.9;
+  if (dusk) { g.warm.value = 0.35; g.vig.value = 0.5; } if (night) { g.sat.value = 1.2; g.vig.value = 0.55; }
+  if (IN(T.s2, T.s3, t) && t > T.aliens) { g.flash.value = 0.3 * (1 - smooth(T.aliens, T.aliens + 0.4, t)); g.flashCol.value.set("#9fffd8"); }
+  if (IN(T.s5, T.s6, t) && t > T.zugegeben && t < T.zugegeben + 0.2) { g.flash.value = 0.25; g.flashCol.value.set("#ffffff"); }
+  camera.near = 0.05; camera.far = 9000; camera.updateProjectionMatrix();
+  bloom.strength = night ? 0.45 : 0.22; bloom.threshold = 0.85;
   rpass.scene = ZONE; camera.updateMatrixWorld(true);
   composer.render();
 }
