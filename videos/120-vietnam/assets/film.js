@@ -453,10 +453,10 @@ function cast(t) {
     walkTo(G3, V(R.cx - 3, UGY, -0.8), V(R.cx + 6, UGY, -0.8), T.unter, T.s3 + 2, t, 5.5); rifle(G3); }
   // 4) Punji-Grube
   if (IN(T.s4, T.s5, t)) { const u = walkTo(PL, P3(PIT.z + 4.5, 0.6), P3(PIT.z + 1.15, 0.6), T.s4, T.boden, t, 6); rifle(PL); PL.expr = "squint"; if (t > T.boden) { const k = smooth(T.boden, T.boden + 0.3, t); PL.expr = "shock"; PL.root.rotation.x = -0.25 * k; PL.legs[1].rotation.x = -1.1 * k; PL.arms.forEach((a, i) => a.rotation.set(-2.2 * k, 0, (i ? -0.6 : 0.6) * k)); PL.root.position.z += 0.25 * k; }
-    const g = at(G2, P3(PIT.z + 4).x, 0, PIT.z + 4, Math.PI); rifle(g); g.expr = t > T.boden ? "shock" : "squint"; }
+    const g = at(G2, P3(PIT.z + 6.2).x + 1.1, 0, PIT.z + 6.2, Math.PI); rifle(g); g.expr = t > T.boden ? "shock" : "squint"; }
   // 6) Verletzter wird getragen
-  if (IN(T.s6, T.s7, t)) { const z0 = -2 - (t - T.s6) * 0.7; const c0 = P3(z0); [[SARGE, -0.62], [G2, 0.62]].forEach(([c, dx], i) => { at(c, c0.x + dx, 0, z0, Math.PI); walkPose(c, t * 5 + i * 3, 0.5, 0.2); c.arms[i ? 0 : 1].rotation.set(-2.5, 0, i ? 0.35 : -0.35); c.arms[i ? 1 : 0].rotation.set(-0.8, 0, 0); c.expr = "fear"; });
-    const w = at(G3, c0.x, 0.12, z0 + 0.05, Math.PI); w.arms.forEach((a, i) => a.rotation.set(-2.9, 0, i ? -0.9 : 0.9)); w.legs[0].rotation.x = 0.5; w.legs[1].rotation.x = -0.2; w.neck.rotation.x = 0.4; w.expr = "fear"; w.closed = 0.6; }
+  if (IN(T.s6, T.s7, t)) { const z0 = -2 - (t - T.s6) * 0.7; const c0 = P3(z0); [[SARGE, -0.95], [G2, 0.95]].forEach(([c, dx], i) => { at(c, c0.x + dx, 0, z0, Math.PI); walkPose(c, t * 5 + i * 3, 0.5, 0.2); c.arms[i ? 0 : 1].rotation.set(-2.5, 0, i ? 0.35 : -0.35); c.arms[i ? 1 : 0].rotation.set(-0.8, 0, 0); c.expr = "fear"; });
+    const w = at(G3, c0.x, 0.2, z0 + 0.45, Math.PI); w.arms.forEach((a, i) => a.rotation.set(-0.2, 0, i ? 1.4 : -1.4)); w.legs[0].rotation.x = 0.5; w.legs[1].rotation.x = -0.2; w.neck.rotation.x = 0.4; w.expr = "fear"; w.closed = 0.6; }
   // 7) Stolperdraht
   if (IN(T.s7, T.s8, t)) { walkTo(PL, P3(WZ + 4.5, 0.2), P3(WZ + 0.35, 0.2), T.s7, T.beruehrt + 0.15, t, 6); rifle(PL); PL.expr = t > T.beruehrt + 0.2 ? "shock" : "squint"; }
   // 8) Stachelkugel
@@ -475,7 +475,7 @@ function cast(t) {
   // 13–14) Tunnelratte in Ebene 3
   if (IN(T.s13, T.s15, t)) { const R = ROOM.l3, x = lerp(-9.5, -5.6, smooth(T.s13, T.skorpione, t)); const r = at(RAT, x, UGY + R.y0 + 0.12, -0.5, Math.PI / 2); crawl(RAT, t < T.schlangen ? t : T.schlangen); r.expr = t > T.schlangen ? "fear" : "squint";
     if (t > T.schlangen) { r.arms[1].rotation.set(-2.2, 0, -0.1); r.neck.rotation.x = -1.0; }
-    FLASH.visible = true; const h = handW(r, 1); FLASH.position.copy(h); FLASH.rotation.set(0, Math.PI / 2, 0); spot.intensity = 30; flashP.intensity = 2.5; flashP.position.set(h.x + 0.35, UGY + R.y0 + 0.5, -0.5); spot.position.set(h.x, UGY + R.y0 + 0.45, -0.5); spot.target.position.set(h.x + 4, h.y - 0.1, h.z); PISTOL.visible = true; PISTOL.position.copy(handW(r, 0)); PISTOL.rotation.set(0, Math.PI / 2, 0); }
+    FLASH.visible = true; const h = handW(r, 1); FLASH.position.copy(h); FLASH.rotation.set(0, Math.PI / 2, 0); spot.intensity = 30; flashP.intensity = 0.7; flashP.position.set(h.x + 0.35, UGY + R.y0 + 0.5, -0.5); spot.position.set(h.x, UGY + R.y0 + 0.45, -0.5); spot.target.position.set(h.x + 4, h.y - 0.1, h.z); PISTOL.visible = true; PISTOL.position.copy(handW(r, 0)); PISTOL.rotation.set(0, Math.PI / 2, 0); }
   // 16) Kommentarfrage: du am offenen Eingang
   if (IN(T.s16, T.s17, t)) { const p = at(PL, DOOR.x + 0.2, 0, DOOR.z + 1.4, 0.15); rifle(p); p.expr = "squint"; p.neck.rotation.x = -0.1; }
   // 17) Heute: Touristin kriecht hinein
@@ -487,7 +487,7 @@ function fx(t) {
   BUGS.forEach((g) => { const u = g.userData; g.position.set(u.x + Math.sin(t * 1.3 + u.ph) * 1.2, u.y + Math.sin(t * 2.1 + u.ph) * 0.4, u.z + Math.cos(t * 1.1 + u.ph) * 1.2); });
   RAYS.forEach((r, i) => (r.material.opacity = 0.06 + Math.sin(t * 0.5 + i) * 0.015));
   // Grube: Laubdecke fällt
-  const kc = smooth(T.boden, T.boden + 0.55, t); COVER.visible = t < T.boden + 0.9 || t > T.s15; if (t <= T.s15) { COVER.position.y = 0.01 - 1.9 * kc * kc; COVER.rotation.set(0.5 * kc, 0, 0.35 * kc); } else { COVER.position.y = 0.01; COVER.rotation.set(0, 0, 0); }
+  const kc = t < T.s1 ? smooth(0.15, 0.7, t) : smooth(T.boden, T.boden + 0.55, t); COVER.visible = t < 1.2 || IN(T.s1, T.boden + 0.9, t) || t > T.s15; if (t <= T.s15) { COVER.position.y = 0.01 - 1.9 * kc * kc; COVER.rotation.set(0.5 * kc, 0, 0.35 * kc); } else { COVER.position.y = 0.01; COVER.rotation.set(0, 0, 0); }
   FLIES.forEach((f, i) => f.position.set(PIT.x + Math.sin(t * (3 + i) + i) * 0.5, -1.0 + Math.sin(t * (4 + i * 0.7)) * 0.35, PIT.z + Math.cos(t * (2.5 + i) + i * 2) * 0.5));
   // Granate: Stift raus
   const kr = smooth(T.beruehrt + 0.1, T.beruehrt + 0.4, t); GREN.userData.ring.position.set(0.06 - 0.25 * kr, 0.1 - 0.06 * kr, 0.02 + 0.1 * kr); WIRE.position.z = WZ - 0.12 * smooth(T.beruehrt, T.beruehrt + 0.2, t);
@@ -515,28 +515,30 @@ function fx(t) {
 const S = []; const shot = (s, e, f, o = {}) => S.push({ s, e, f, sunP: o.sun || [0, 0, 0], fill: o.fill ?? 0, r: o.r || 30 });
 const SQ = (t, i = 1) => [SARGE, PL, G2, G3][i].root.position.clone();
 // 0) Drohne übers Blätterdach → Sturz auf den Trupp
-shot(0, T.s1, (lt, t, d) => { const p = SQ(t, 1); camSpline(lt, d, [V(pathX(50) + 8, 72, 52), V(pathX(22), 34, 20), V(p.x + 1.6, 2.4, p.z + 6.5)], [V(pathX(-10), 4, -10), V(pathX(0), 3, 0), V(p.x - 0.2, 1.5, p.z - 2)], ease.io, 48, 44); }, { sun: [0, 0, 2], r: 24 });
+shot(0, T.s1, (lt, t, d) => { if (t < T.jahr) { camSpline(t, T.jahr, [V(PIT.x + 0.2, 1.9, PIT.z + 0.4), V(PIT.x + 0.1, 0.4, PIT.z + 0.15), V(PIT.x, -0.75, PIT.z)], [V(PIT.x, -1.9, PIT.z - 0.05)], ease.in, 72, 52); shakeCam(t, 0.012 + 0.03 * smooth(T.jahr - 0.8, T.jahr, t)); camera.rotateZ(Math.sin(t * 2.4) * 0.12); return; }
+  const p = SQ(t, 1); camSpline(t - T.jahr, T.s1 - T.jahr, [P3(p.z + 26, 0.8, 4.2), P3(p.z + 13, -0.6, 2.8), V(p.x + 1.6, 2.4, p.z + 6.5)], [P3(p.z + 14, 0, 1.6), P3(p.z, 0, 1.6), V(p.x - 0.2, 1.5, p.z - 2)], ease.out, 58, 44); }, { sun: [0, 0, 2], r: 24 });
 // 1) Bodenkamera zwischen Farnen
-shot(T.s1, T.s2, (lt, t, d) => { const h = headW(PL); camSpline(lt, d, [h.clone().add(V(-2.0, -0.8, -2.8)), h.clone().add(V(-1.4, -0.7, -2.1))], [h.clone().add(V(0, -0.15, 0))], ease.sine, 46, 40); hand(t, 0.01); }, { sun: [0, 0, 2], fill: 1.5, r: 14 });
+shot(T.s1, T.s2, (lt, t, d) => { const h = headW(PL); if (t < T.tausende) { camSpline(lt, T.tausende - T.s1, [h.clone().add(V(-2.6, -0.8, -3.4)), h.clone().add(V(-1.2, -0.7, -1.9))], [h.clone().add(V(0, -0.15, 0))], ease.out, 50, 40); hand(t, 0.01); return; }
+  const u = smooth(T.tausende, T.s2, t), a = -0.6 + u * 1.9; camera.position.set(h.x + Math.sin(a) * 4.2, 0.35, h.z - Math.cos(a) * 4.2); camera.lookAt(h.x, 2.2, h.z + 1.5); camera.fov = 66; camera.updateProjectionMatrix(); }, { sun: [0, 0, 2], fill: 1.5, r: 14 });
 // 2) „Weil sie unter dir sind“ – Stiefel, dann Erdschnitt
 shot(T.s2, T.s3, (lt, t, d) => { if (t < T.unter) { const p = PL.root.position; camSpline(t - T.s2, T.unter - T.s2, [V(p.x + 1.3, 0.25, p.z + 1.4), V(p.x + 0.9, 0.12, p.z + 0.9)], [V(p.x, 0.25, p.z)], ease.out, 46, 40); }
   else { const R = ROOM.l1a; camSpline(t - T.unter, T.s3 - T.unter, [V(R.cx + 2.9, UGY - 1.6, 3.6), V(R.cx + 2.5, UGY - 2.0, 2.4)], [V(R.cx + 2.0, UGY - 2.3, -0.5), V(R.cx + 2.0, UGY - 2.2, -0.5)], ease.sine, 46, 40); } }, { sun: [0, 0, 0], fill: 2, r: 14 });
 // 3) Frage: hohe Schräge über den Pfad
 shot(T.s3, T.s4, (lt, t, d) => { const p = SQ(t, 0); camSpline(lt, d, [P3(p.z - 10, 0, 6.5), P3(p.z - 8.5, 0, 5.5)], [V(p.x, 1, p.z + 2)], ease.sine, 46, 44); }, { sun: [0, 0, -2], r: 20 });
 // 4) Grube: hinter den Stiefeln, dann aus der Grube nach oben
-shot(T.s4, T.s5, (lt, t, d) => { if (t < T.boden) camSpline(t - T.s4, T.boden - T.s4, [P3(PIT.z + 6.5, -1.2, 1.1), P3(PIT.z + 4.2, -0.9, 0.8)], [P3(PIT.z, 0.2, 0.2)], ease.sine, 48, 44);
+shot(T.s4, T.s5, (lt, t, d) => { if (t < T.boden) camSpline(t - T.s4, T.boden - T.s4, [P3(PIT.z + 7.5, -1.0, 1.1), P3(PIT.z + 4.8, -0.8, 0.8)], [PL.root.position.clone().add(V(0, 0.7, -1.2))], ease.out, 58, 46);
   else if (t < T.punji) { camSpline(t - T.boden, T.punji - T.boden, [V(PIT.x - 0.5, -1.75, PIT.z - 0.55), V(PIT.x - 0.4, -1.85, PIT.z - 0.5)], [V(PIT.x + 0.3, 1.2, PIT.z + 0.9)], ease.out, 62, 58); shakeCam(t, 0.01 * Math.exp(-(t - T.boden) * 3)); }
   else camSpline(t - T.punji, T.s5 - T.punji, [V(PIT.x + 1.6, 2.2, PIT.z + 1.7), V(PIT.x + 1.2, 2.0, PIT.z + 1.3)], [V(PIT.x, -1.6, PIT.z)], ease.sine, 50, 46); }, { sun: [PIT.x, 0, PIT.z], fill: 1.5, r: 8 });
 // 5) Makro auf die Spitzen
-shot(T.s5, T.s6, (lt, t, d) => camSpline(lt, d, [V(PIT.x + 0.7, -0.7, PIT.z + 0.6), V(PIT.x + 0.45, -0.85, PIT.z + 0.35)], [V(PIT.x - 0.1, -1.1, PIT.z - 0.1)], ease.sine, 44, 36), { sun: [PIT.x, 0, PIT.z], fill: 2.2, r: 6 });
+shot(T.s5, T.s6, (lt, t, d) => { const a = 0.4 + ease.io(clamp(lt / d)) * 2.4, r = lerp(0.85, 0.5, lt / d); camera.position.set(PIT.x + Math.sin(a) * r, lerp(-0.6, -1.05, lt / d), PIT.z + Math.cos(a) * r); camera.lookAt(PIT.x, -1.25, PIT.z); camera.fov = lerp(52, 40, lt / d); camera.updateProjectionMatrix(); }, { sun: [PIT.x, 0, PIT.z], fill: 2.2, r: 6 });
 // 6) Getragen – Kamera fährt rückwärts vor ihnen
-shot(T.s6, T.s7, (lt, t, d) => { const h = headW(G3); camSpline(lt, d, [h.clone().add(V(0.8, 0.2, -4.4)), h.clone().add(V(0.4, 0.1, -3.4))], [h.clone().add(V(0, -0.4, 0))], ease.sine, 48, 44); hand(t, 0.012); }, { sun: [0, 0, -4], fill: 1.4, r: 10 });
+shot(T.s6, T.s7, (lt, t, d) => { const h = headW(G3); camSpline(lt, d, [h.clone().add(V(2.4, 1.0, -6.2)), h.clone().add(V(-1.2, 0.6, -4.9))], [h.clone().add(V(0, -0.5, 0))], ease.io, 50, 44); hand(t, 0.012); }, { sun: [0, 0, -4], fill: 1.4, r: 10 });
 // 7) Draht entlang zur Granate
-shot(T.s7, T.s8, (lt, t, d) => camSpline(lt, d, [V(WX - 0.9, 0.26, WZ + 1.3), V(WX + 0.1, 0.24, WZ + 1.15), V(WX + 0.85, 0.3, WZ + 1.0)], [V(WX - 0.6, 0.16, WZ), V(WX + 1.0, 0.17, WZ), V(WX + 1.65, 0.22, WZ + 0.06)], ease.sine, 44, 36), { sun: [WX, 0, WZ], fill: 1.2, r: 6 });
+shot(T.s7, T.s8, (lt, t, d) => camSpline(lt, d, [V(WX - 0.9, 0.26, WZ - 1.3), V(WX + 0.1, 0.24, WZ - 1.15), V(WX + 0.85, 0.3, WZ - 1.0)], [V(WX - 0.6, 0.16, WZ), V(WX + 1.0, 0.17, WZ), V(WX + 1.65, 0.22, WZ + 0.06)], ease.sine, 44, 36), { sun: [WX, 0, WZ], fill: 1.2, r: 6 });
 // 8) Froschperspektive: Kugel schwingt herab
 shot(T.s8, T.s9, (lt, t, d) => { camSpline(lt, d, [P3(MZ - 3.5, 1.8, 0.45), P3(MZ - 3.0, 1.6, 0.5)], [V(MX, 6.5, MZ + 0.5), V(MX, 2.4, MZ + 1)], ease.sine, 62, 58); camera.lookAt(MACE.position.clone().lerp(V(MX, 2.2, MZ), 0.35)); }, { sun: [MX, 0, MZ], fill: 1.2, r: 14 });
 // 9) Makro Patrone
-shot(T.s9, T.s10, (lt, t, d) => { camSpline(lt, d, [V(CX + 0.42, 0.14, CZ - 0.35), V(CX + 0.3, 0.1, CZ - 0.26)], [V(CX, 0.07, CZ)], ease.sine, 40, 34); if (t > T.feuert) shakeCam(t, 0.02 * Math.exp(-(t - T.feuert) * 5)); }, { sun: [CX, 0, CZ], fill: 1.5, r: 5 });
+shot(T.s9, T.s10, (lt, t, d) => { camSpline(lt, d, [V(CX + 0.55, 0.32, CZ - 1.15), V(CX + 0.35, 0.2, CZ - 0.8)], [V(CX, 0.1, CZ)], ease.out, 42, 34); if (t > T.feuert) shakeCam(t, 0.02 * Math.exp(-(t - T.feuert) * 5)); }, { sun: [CX, 0, CZ], fill: 1.5, r: 5 });
 // 10) Erdschnitt: Rückfahrt über das ganze Diorama
 shot(T.s10, T.s11, (lt, t, d) => camSpline(lt, d, [V(-14, UGY + 1.0, 4), V(-6, UGY - 2, 18), V(0, UGY - 4.5, 30)], [V(-15, UGY - 2, 0), V(-6, UGY - 4, 0), V(0, UGY - 5.5, 0)], ease.io, 44, 46), { sun: [0, UGY, 0], r: 30 });
 // 11) Fahrt durch die Räume → Rauch tritt weit weg aus
@@ -545,7 +547,7 @@ shot(T.s11, T.s12, (lt, t, d) => { const k = (t < T.lazarett ? 0 : t < T.kuechen
 // 12) Falltür
 shot(T.s12, T.s13, (lt, t, d) => camSpline(lt, d, [V(DOOR.x + 2.4, 1.2, DOOR.z + 2.2), V(DOOR.x + 1.8, 1.4, DOOR.z + 2.4)], [V(DOOR.x, 0.2, DOOR.z), V(DOOR.x - 0.4, 0.9, DOOR.z + 0.3)], ease.sine, 50, 50), { sun: [DOOR.x, 0, DOOR.z], fill: 1.2, r: 8 });
 // 13) Tunnelratte kriecht auf uns zu
-shot(T.s13, T.s14, (lt, t, d) => { const R = ROOM.l3, p = RAT.root.position; camSpline(lt, d, [V(p.x + 3.2, UGY + R.y0 + 0.6, -0.5), V(p.x + 2.4, UGY + R.y0 + 0.55, -0.5)], [V(p.x, UGY + R.y0 + 0.3, -0.5)], ease.sine, 60, 54); hand(t, 0.006); }, { sun: [0, UGY, 0], fill: 0.8, r: 10 });
+shot(T.s13, T.s14, (lt, t, d) => { const R = ROOM.l3, p = RAT.root.position; camSpline(lt, d, [V(p.x + 4.4, UGY + R.y0 + 0.5, -0.5), V(p.x + 2.5, UGY + R.y0 + 0.55, -0.5)], [V(p.x, UGY + R.y0 + 0.3, -0.5)], ease.out, 64, 52); hand(t, 0.006); }, { sun: [0, UGY, 0], fill: 0.8, r: 10 });
 // 14) Über die Schulter: Lichtkegel erfasst Schlange + Skorpione
 shot(T.s14, T.s15, (lt, t, d) => { const R = ROOM.l3, p = RAT.root.position; camSpline(lt, d, [V(-0.7, UGY + R.y0 + 0.55, -0.45), V(-1.1, UGY + R.y0 + 0.5, -0.5)], [V(-4.6, UGY + R.y0 + 0.25, -0.55)], ease.sine, 56, 48); hand(t, 0.008); }, { sun: [0, UGY, 0], fill: 0, r: 10 });
 // 15) Lichtung im Abendlicht: 10 Helme
@@ -553,7 +555,7 @@ shot(T.s15, T.s16, (lt, t, d) => camSpline(lt, d, [V(CLR.x - 2.6, 1.6, CLR.z + 7
 // 16) Kommentarfrage: Push-in auf dich am Eingang
 shot(T.s16, T.s17, (lt, t, d) => { const h = headW(PL); camSpline(lt, d, [h.clone().add(V(0.6, -0.1, 3.2)), h.clone().add(V(0.35, -0.12, 2.0))], [h.clone().add(V(0, -0.1, 0))], ease.out, 46, 40); }, { sun: [DOOR.x, 0, DOOR.z], fill: 2, r: 8 });
 // 17) Heute: Touristin, Schild, dann runter auf den Pfad (Loop)
-shot(T.s17, T.s18, (lt, t, d) => { if (t < T.pass) camSpline(t - T.s17, T.pass - T.s17, [V(DOOR.x + 3.6, 1.7, DOOR.z + 4.2), V(DOOR.x + 3.0, 1.5, DOOR.z + 3.4)], [V(DOOR.x - 0.1, 0.8, DOOR.z + 0.2)], ease.sine, 52, 50);
+shot(T.s17, T.s18, (lt, t, d) => { if (t < T.pass) camSpline(t - T.s17, T.pass - T.s17, [V(DOOR.x + 1.5, 3.4, DOOR.z + 3.8), V(DOOR.x + 1.0, 2.5, DOOR.z + 2.7)], [V(DOOR.x - 0.1, 0.8, DOOR.z + 0.2)], ease.sine, 52, 50);
   else camSpline(t - T.pass, T.s18 - T.pass, [P3(PIT.z + 4, 0.4, 1.4), P3(PIT.z + 2.4, 0.3, 0.9)], [P3(PIT.z, 0, 0)], ease.out, 48, 44); }, { sun: [DOOR.x, 0, DOOR.z], fill: 0.6, r: 12 });
 // 18) Outro: Steigflug übers Blätterdach
 shot(T.s18, T.ende + 1, (lt, t, d) => camSpline(lt, d, [P3(10, 0, 4), V(pathX(24) + 2, 72, 40)], [P3(-10, 0, 2), V(pathX(-40), 6, -40)], ease.sine, 50, 52), { sun: [0, 0, 0], r: 40 });
@@ -573,6 +575,7 @@ function renderAt(t) {
   ugL.forEach((l, i) => (l.intensity = ug ? (i === 3 ? (tun ? 0 : 4) : 7) * (0.9 + Math.sin(t * 8 + i) * 0.1) : 0));
   ZONE.updateMatrixWorld(true);
   s.f(lt, t, d);
+  { const w = 1 - ease.out(clamp(lt / 0.5)); camera.fov += w * 12; camera.rotateZ(Math.sin(t * 0.7) * 0.012 + w * 0.03 * (S.indexOf(s) % 2 ? 1 : -1)); camera.updateProjectionMatrix(); }
   camFill.intensity = s.fill; camFill.position.copy(camera.position).add(V(0, 0.4, 0));
   if (IN(T.s5, T.s6, t) && t > T.gleich) g.dark.value = 0.35 * smooth(T.gleich, T.gleich + 0.5, t);
   if (IN(T.feuert, T.feuert + 0.25, t)) { g.flash.value = 0.6 * (1 - (t - T.feuert) / 0.25); g.flashCol.value.set("#fff0c0"); }
@@ -580,7 +583,7 @@ function renderAt(t) {
   if (tun) g.vig.value = 0.7;
   if (today) { g.sat.value = 1.2; g.warm.value = 0; }
   camera.near = 0.02; camera.far = 6000; camera.updateProjectionMatrix();
-  bloom.strength = ug ? 0.5 : 0.22; bloom.threshold = 0.9;
+  bloom.strength = tun ? 0.28 : ug ? 0.5 : 0.22; bloom.threshold = 0.9;
   rpass.scene = ZONE; camera.updateMatrixWorld(true);
   composer.render();
 }

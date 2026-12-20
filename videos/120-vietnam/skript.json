@@ -1,8 +1,8 @@
 [
  {
   "who": "N",
-  "text": "Vietnamkrieg, 1967. Du bist US-Soldat mitten im Dschungel, und dieser Sergeant schickt dich als Ersten nach vorne.",
-  "tts": "Vietnamkrieg, neunzehnhundertsiebenundsechzig. Du bist US-Soldat mitten im Dschungel, und dieser Sergeant schickt dich als Ersten nach vorne.",
+  "text": "Ein falscher Schritt im Vietnamkrieg, und du fällst auf zwanzig Bambusspitzen. 1967: Du bist US-Soldat, und dein Kommandant schickt dich als Ersten nach vorne.",
+  "tts": "Ein falscher Schritt im Vietnamkrieg, und du fällst auf zwanzig Bambusspitzen. Neunzehnhundertsiebenundsechzig: Du bist US-Soldat, und dein Kommandant schickt dich als Ersten nach vorne.",
   "pause_after": 0.05
  },
  {
@@ -25,8 +25,8 @@
  },
  {
   "who": "N",
-  "text": "Ein Schritt, und der Boden gibt nach. Unter den Blättern: eine Grube voller angespitzter Bambusstäbe. Punji-Fallen.",
-  "tts": "Ein Schritt, und der Boden gibt nach. Unter den Blättern: eine Grube voller angespitzter Bambusstäbe. Pundschi-Fallen.",
+  "text": "Ein Schritt, und der Boden gibt nach. Darunter: eine Grube voller angespitzter Bambusstäbe.",
+  "tts": "Ein Schritt, und der Boden gibt nach. Darunter: eine Grube voller angespitzter Bambusstäbe.",
   "pause_after": 0.05
  },
  {
@@ -67,8 +67,8 @@
  },
  {
   "who": "N",
-  "text": "Dort unten gab es Schlafräume, Lazarette und Küchen. Den Rauch leiteten lange Kanäle weit weg, damit ihn niemand entdeckt.",
-  "tts": "Dort unten gab es Schlafräume, Lazarette und Küchen. Den Rauch leiteten lange Kanäle weit weg, damit ihn niemand entdeckt.",
+  "text": "Dort unten gab es Schlafräume, Krankenstationen und Küchen. Den Rauch leiteten lange Kanäle weit weg, damit ihn niemand entdeckt.",
+  "tts": "Dort unten gab es Schlafräume, Krankenstationen und Küchen. Den Rauch leiteten lange Kanäle weit weg, damit ihn niemand entdeckt.",
   "pause_after": 0.05
  },
  {
@@ -91,8 +91,8 @@
  },
  {
   "who": "N",
-  "text": "Schätzungen zufolge ging rund jeder zehnte tote US-Soldat auf Fallen und Minen zurück.",
-  "tts": "Schätzungen zufolge ging rund jeder zehnte tote US-Soldat auf Fallen und Minen zurück.",
+  "text": "Man schätzt: Rund jeder zehnte tote US-Soldat starb durch Fallen und Minen.",
+  "tts": "Man schätzt: Rund jeder zehnte tote US-Soldat starb durch Fallen und Minen.",
   "pause_after": 0.05
  },
  {
