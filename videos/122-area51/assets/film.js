@@ -396,7 +396,7 @@ addSign("y55", "1955", 3, 1, "#ffe14a", 220);
 addSign("janet", "„Janet“", 3, 1, "#ff6a6a", 200);
 addSign("u2", "U-2 · 20 km hoch", 6, 1.1, "#ffe14a", 130);
 addSign("k6", "6 km", 2.4, 0.8, "#ffffff", 180); addSign("k20", "20 km", 2.4, 0.8, "#ffe14a", 180);
-addSign("half", "über 50 % der Ufo-Meldungen", 8, 1.1, "#7ef0ff", 80);
+addSign("half", "50 % der Ufos", 5, 1.1, "#7ef0ff", 140);
 addSign("mio", "2.000.000 Zusagen", 6, 1.1, "#ffe14a", 120); addSign("real", "gekommen: ein paar Tausend", 7, 1.1, "#ffffff", 84);
 addSign("lazar", "Beweise: keine", 5, 1.1, "#ff6a6a", 150);
 const XS = (() => { const t = canvasTex(512, 512, (c) => { c.lineCap = "round"; for (const [col, lw] of [["#1a0808", 90], ["#ff3344", 62]]) { c.strokeStyle = col; c.lineWidth = lw; for (let k = 0; k < 2; k++) { c.beginPath(); c.moveTo(80, 80 + k * 352); c.lineTo(432, 432 - k * 352); c.stroke(); } } });
