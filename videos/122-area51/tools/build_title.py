@@ -16,10 +16,10 @@ open("compositions/title.html", "w").write(f'''<template>
   </style>
   <div id="root" data-composition-id="title" data-width="1080" data-height="1920">
     <div id="box" class="clip" data-start="{s:.2f}" data-duration="{d:.2f}" data-track-index="0">
-      <div id="a">Die Fallen im</div>
-      <div id="b">Vietnamkrieg</div>
+      <div id="a">Was ist wirklich in</div>
+      <div id="b">Area 51?</div>
     </div>
-    <div id="q" class="clip" data-start="{qs:.2f}" data-duration="{qd:.2f}" data-track-index="1">Welche Fallen warteten im <span>Vietnamkrieg?</span></div>
+    <div id="q" class="clip" data-start="{qs:.2f}" data-duration="{qd:.2f}" data-track-index="1">Was steckt wirklich hinter <span>Area 51?</span></div>
   </div>
   <script>
     const tl = gsap.timeline({{ paused: true }});

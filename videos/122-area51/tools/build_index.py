@@ -13,14 +13,14 @@ def loop(i, f, s, e, v, fi="0.4", fo="0.6"):
 one = lambda i, f, s, v, d=3.0: (i, f, s, d, v, "")
 SCN = [T[k] for k in sorted((k for k in T if k[1:].isdigit() and k[0] == "s" and k != "s0"), key=lambda k: int(k[1:]))]
 CUTS = SCN
-SFX = loop("jg", "jungle", T["s0"], T["s10"], 0.03, "0.3", "0.5") + loop("jg2", "jungle", T["s15"], T["ende"], 0.025, "0.5", "0.8") + loop("md", "musicdark", T["s3"], T["ende"], 0.013, "0.5", "0.8") + loop("dp", "drip", T["s13"], T["s15"], 0.02, "0.2", "0.3") + [
-  one("he", "heli", T["s0"], 0.02, 6.0), one("bi", "birds", T["s1"], 0.02, 3.0), one("hu", "huh", T["unter"], 0.03, 0.8), one("sw", "swell", T["s3"] + 0.2, 0.03, 1.5),
-  one("cr", "crack", T["boden"], 0.05, 0.6), one("cb", "crumble", T["boden"] + 0.1, 0.04, 1.2), one("fl", "flies", T["s5"], 0.03, 3.5), one("ri", "riser", T["gleich"], 0.04, 1.2),
-  one("hb", "heartbeat", T["s7"], 0.03, 3.0), one("ck", "click", T["beruehrt"] + 0.1, 0.05, 0.4), one("lv", "lever", T["beruehrt"] + 0.35, 0.04, 0.6),
-  one("br", "branch", T["kugel"] - 0.2, 0.04, 0.8), one("sg", "swing", T["kugel"] + 0.2, 0.05, 1.0), one("wh", "whoosh2", T["kugel"] + 0.6, 0.04, 0.8),
-  one("ck2", "click", T["drauftritt"], 0.05, 0.4), one("sp", "spark", T["feuert"], 0.05, 0.6), one("rm", "rumble", T["erde"], 0.03, 2.0), one("pp", "pop", T["km"], 0.05, 0.5), one("pp2", "pop", T["ebenen"], 0.05, 0.5),
-  one("fi", "fire", T["kuechen"], 0.03, 2.5), one("cre", "creak", T["falltueren"], 0.04, 1.0), one("dc", "doorclose", T["falltueren"] + 0.5, 0.04, 0.6), one("bt", "breath", T["s13"], 0.03, 3.0),
-  one("spd", "spider", T["skorpione"], 0.04, 1.5), one("bl", "bell", T["zehnte"], 0.03, 2.0), one("bi2", "birds", T["s17"], 0.03, 3.0),
+SFX = loop("cb", "cabin", T["s0"], T["s2"], 0.03, "0.3", "0.3") + loop("ds", "desert", T["s3"], T["s9"], 0.025, "0.3", "0.5") + loop("mu", "musicdark", T["s2"], T["ende"], 0.014, "0.5", "0.8") + loop("cb2", "cabin", T["s15"], T["s17"], 0.03, "0.3", "0.3") + loop("ni", "night", T["s17"], T["ende"], 0.03, "0.3", "0.8") + [
+  one("sp", "sparkle", T["silbernes"], 0.04, 1.2), one("ra", "radio", T["s1"], 0.04, 1.5), one("pp", "pop", T["ufo"], 0.05, 0.5), one("uf", "ufo", T["s2"], 0.04, 3.0), one("pp2", "pop", T["aliens"], 0.05, 0.5), one("bz", "buzzer", T["mythos"] + 0.9, 0.04, 0.6),
+  one("sw", "swell", T["s3"] + 0.2, 0.03, 1.5), one("je", "plane", T["s4"], 0.03, 2.5), one("pp3", "pop", T["cia"], 0.05, 0.5), one("st", "stamp", T["s5"] + 0.05, 0.06, 0.6), one("st2", "stamp", T["zugegeben"], 0.06, 0.6), one("ri", "riser", T["gleich"], 0.04, 1.2),
+  one("be", "beep", T["sensoren"], 0.04, 0.6), one("tr", "truck", T["pickups"] - 1.0, 0.04, 2.5), one("la", "land", T["s7"], 0.04, 3.0), one("pp4", "pop", T["janet"], 0.05, 0.5),
+  one("hg", "door2", T["s8"], 0.04, 1.5), one("to", "takeoff", T["spion"], 0.03, 3.0), one("sp2", "sparkle", T["glaenzte"], 0.04, 1.2), one("pa", "paper", T["s10"], 0.05, 2.0), one("pp5", "pop", T["haelfte"], 0.05, 0.5),
+  one("sh", "whispers", T["schwieg"], 0.03, 1.5), one("dr", "doorclose", T["mythos2"] + 0.3, 0.04, 0.6), one("jt", "drone", T["s12"], 0.04, 3.0),
+  one("tv", "static", T["s13"], 0.03, 1.2), one("bz2", "buzzer", T["beweise"], 0.04, 0.6), one("cw", "crowd", T["millionen"], 0.03, 2.0), one("cr", "trombone", T["gekommen"] + 0.4, 0.04, 1.5),
+  one("sp3", "sparkle", T["glaenzt"], 0.04, 1.2),
   *[one(f"w{k}", "whoosh", c - 0.15, 0.035, 0.6) for k, c in enumerate(CUTS)]]
 SFX = [x for x in SFX if os.path.exists(f"assets/sfx/{x[1]}.mp3")]
 comp = lambda i, src, s, d, tr, z, kind="graphics": f'      <div id="{i}" data-composition-id="{i}" data-composition-src="compositions/{src}.html" data-start="{s:.2f}" data-duration="{d:.2f}" data-track-index="{tr}" data-track-kind="{kind}" data-width="1080" data-height="1920" style="z-index:{z}"></div>'
