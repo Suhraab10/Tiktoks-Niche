@@ -6,7 +6,7 @@ S = json.load(open("skript.json"))
 NAMES = {"K": "KUMPEL"}
 NCOL = {"K": "#ffd21a"}
 for k, ws in enumerate(SEG):
-    disp = [x for x in S[k]["text"].split() if x != "…"]; SEG[k] = [(disp[j], a, b) for (_, a, b, j) in ws if disp[j] not in ("–", "—")]
+    disp = [x for x in S[k]["text"].split() if x != "…"]; SEG[k] = [(disp[j], a, b) for (_, a, b, j) in ws if j < len(disp) and disp[j] not in ("–", "—")]
 # Ab Video 35: immer genau EIN Wort, Pop-Animation, dicke schwarze Kontur
 flat = [(S[k]["who"], w, a, b) for k in range(len(SEG)) for (w, a, b) in SEG[k]]
 subs, tl = [], []
