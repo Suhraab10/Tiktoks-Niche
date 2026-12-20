@@ -18,7 +18,7 @@ const crawl = (c, t) => { c.root.rotation.x = 1.42; c.arms.forEach((a, i) => a.r
 // Trupp: läuft den Pfad entlang (−z), Abstand 2,6 m
 function squad(t, z0, sp = 0.9, list = [SARGE, PL, G2, G3]) { list.forEach((c, i) => { const z = z0 - sp * t + i * 2.6, a = P3(z + 0.4, (i % 2 ? 0.25 : -0.25)), b = P3(z, (i % 2 ? 0.25 : -0.25)); at(c, b.x, 0, b.z, Math.atan2(b.x - a.x, b.z - a.z)); walkPose(c, t * 5.5 + i, 0.7, 0.5); rifle(c); c.expr = "squint"; c.neck.rotation.y = Math.sin(t * 0.9 + i * 2) * 0.5; }); }
 function cast(t) {
-  ALL.forEach((c) => (c.root.visible = false)); FLASH.visible = PISTOL.visible = false; spot.intensity = 0;
+  ALL.forEach((c) => (c.root.visible = false)); FLASH.visible = PISTOL.visible = false; spot.intensity = 0; flashP.intensity = 0;
   // 0–3) Trupp im Dschungel
   if (t < T.s4) { squad(t, 9.5); if (t < T.s1) { const p = SARGE; p.arms[1].rotation.set(-1.55 + (t > T.pic ? Math.sin(t * 8) * 0.12 : 0), 0, -0.1); p.expr = t > T.pic ? "angry" : "squint"; p.neck.rotation.y = 0; if (t > T.sergeant) { p.talk = 0.2 + Math.abs(Math.sin(t * 13)) * 0.3; p.root.rotation.y += Math.PI * smooth(T.sergeant, T.sergeant + 0.4, t); } } }
   if (IN(T.s2, T.s3, t) && t >= T.unter) { const R = ROOM.l1a; const v = at(VC[1], R.cx + 2, UGY + R.y0, -0.5, 0.6); v.legs.forEach((l) => (l.rotation.x = -1.4)); v.root.position.y += 0.0; v.neck.rotation.x = -0.6; v.expr = "squint"; v.arms[1].rotation.set(-2.8, 0, -0.2);
@@ -47,7 +47,7 @@ function cast(t) {
   // 13–14) Tunnelratte in Ebene 3
   if (IN(T.s13, T.s15, t)) { const R = ROOM.l3, x = lerp(-9.5, -5.6, smooth(T.s13, T.skorpione, t)); const r = at(RAT, x, UGY + R.y0 + 0.12, -0.5, Math.PI / 2); crawl(RAT, t < T.schlangen ? t : T.schlangen); r.expr = t > T.schlangen ? "fear" : "squint";
     if (t > T.schlangen) { r.arms[1].rotation.set(-2.2, 0, -0.1); r.neck.rotation.x = -1.0; }
-    FLASH.visible = true; const h = handW(r, 1); FLASH.position.copy(h); FLASH.rotation.set(0, Math.PI / 2, 0); spot.intensity = 16; spot.position.copy(h); spot.target.position.set(h.x + 4, h.y - 0.1, h.z); PISTOL.visible = true; PISTOL.position.copy(handW(r, 0)); PISTOL.rotation.set(0, Math.PI / 2, 0); }
+    FLASH.visible = true; const h = handW(r, 1); FLASH.position.copy(h); FLASH.rotation.set(0, Math.PI / 2, 0); spot.intensity = 30; flashP.intensity = 2.5; flashP.position.set(h.x + 0.35, UGY + R.y0 + 0.5, -0.5); spot.position.set(h.x, UGY + R.y0 + 0.45, -0.5); spot.target.position.set(h.x + 4, h.y - 0.1, h.z); PISTOL.visible = true; PISTOL.position.copy(handW(r, 0)); PISTOL.rotation.set(0, Math.PI / 2, 0); }
   // 16) Kommentarfrage: du am offenen Eingang
   if (IN(T.s16, T.s17, t)) { const p = at(PL, DOOR.x + 0.2, 0, DOOR.z + 1.4, 0.15); rifle(p); p.expr = "squint"; p.neck.rotation.x = -0.1; }
   // 17) Heute: Touristin kriecht hinein
@@ -87,7 +87,7 @@ function fx(t) {
 const S = []; const shot = (s, e, f, o = {}) => S.push({ s, e, f, sunP: o.sun || [0, 0, 0], fill: o.fill ?? 0, r: o.r || 30 });
 const SQ = (t, i = 1) => [SARGE, PL, G2, G3][i].root.position.clone();
 // 0) Drohne übers Blätterdach → Sturz auf den Trupp
-shot(0, T.s1, (lt, t, d) => { const p = SQ(t, 1); camSpline(lt, d, [V(pathX(40) + 6, 52, 40), V(pathX(22) + 1, 24, 22), V(p.x + 1.6, 2.4, p.z + 6.5)], [V(pathX(-10), 4, -10), V(pathX(0), 3, 0), V(p.x - 0.2, 1.5, p.z - 2)], ease.io, 48, 44); }, { sun: [0, 0, 2], r: 24 });
+shot(0, T.s1, (lt, t, d) => { const p = SQ(t, 1); camSpline(lt, d, [V(pathX(50) + 8, 72, 52), V(pathX(22) + 1, 30, 20), V(p.x + 1.6, 2.4, p.z + 6.5)], [V(pathX(-10), 4, -10), V(pathX(0), 3, 0), V(p.x - 0.2, 1.5, p.z - 2)], ease.io, 48, 44); }, { sun: [0, 0, 2], r: 24 });
 // 1) Bodenkamera zwischen Farnen
 shot(T.s1, T.s2, (lt, t, d) => { const h = headW(PL); camSpline(lt, d, [h.clone().add(V(-2.6, -1.2, 1.2)), h.clone().add(V(-2.0, -1.1, -0.4))], [h.clone().add(V(0, -0.15, 0))], ease.sine, 46, 40); hand(t, 0.01); }, { sun: [0, 0, 2], fill: 1.5, r: 14 });
 // 2) „Weil sie unter dir sind“ – Stiefel, dann Erdschnitt
@@ -119,7 +119,7 @@ shot(T.s12, T.s13, (lt, t, d) => camSpline(lt, d, [V(DOOR.x + 2.4, 1.2, DOOR.z +
 // 13) Tunnelratte kriecht auf uns zu
 shot(T.s13, T.s14, (lt, t, d) => { const R = ROOM.l3, p = RAT.root.position; camSpline(lt, d, [V(p.x + 3.2, UGY + R.y0 + 0.6, -0.5), V(p.x + 2.4, UGY + R.y0 + 0.55, -0.5)], [V(p.x, UGY + R.y0 + 0.3, -0.5)], ease.sine, 60, 54); hand(t, 0.006); }, { sun: [0, UGY, 0], fill: 0.8, r: 10 });
 // 14) Über die Schulter: Lichtkegel erfasst Schlange + Skorpione
-shot(T.s14, T.s15, (lt, t, d) => { const R = ROOM.l3, p = RAT.root.position; camSpline(lt, d, [V(p.x - 0.5, UGY + R.y0 + 0.78, -0.16), V(p.x - 0.2, UGY + R.y0 + 0.76, -0.18)], [V(-3.3, UGY + R.y0 + 0.2, -0.6), V(-3.4, UGY + R.y0 + 0.28, -0.7)], ease.sine, 56, 48); hand(t, 0.008); }, { sun: [0, UGY, 0], fill: 0, r: 10 });
+shot(T.s14, T.s15, (lt, t, d) => { const R = ROOM.l3, p = RAT.root.position; camSpline(lt, d, [V(p.x + 0.3, UGY + R.y0 + 0.72, -0.88), V(p.x + 0.6, UGY + R.y0 + 0.7, -0.88)], [V(-3.3, UGY + R.y0 + 0.2, -0.6), V(-3.4, UGY + R.y0 + 0.28, -0.7)], ease.sine, 56, 48); hand(t, 0.008); }, { sun: [0, UGY, 0], fill: 0, r: 10 });
 // 15) Lichtung im Abendlicht: 10 Helme
 shot(T.s15, T.s16, (lt, t, d) => camSpline(lt, d, [V(CLR.x - 5.5, 1.6, CLR.z + 7.5), V(CLR.x - 3.2, 1.7, CLR.z + 6.6)], [V(CLR.x, 1.3, CLR.z), V(CLR.x + 0.6, 1.5, CLR.z)], ease.sine, 46, 42), { sun: [CLR.x, 0, CLR.z], fill: 1, r: 10 });
 // 16) Kommentarfrage: Push-in auf dich am Eingang
@@ -138,7 +138,7 @@ function renderAt(t) {
   const g = grade.uniforms; g.rgb.value = 0; g.tear.value = 0; g.time.value = t; g.flash.value = 0; g.sat.value = 1.12; g.warm.value = 0.08; g.dark.value = 0; g.heat.value = 0; g.vig.value = 0.42;
   cast(t); fx(t);
   const ug = UG(t), dusk = IN(T.s15, T.s16, t), today = IN(T.s17, T.s18, t);
-  skyU.warm.value = dusk ? 1 : 0; ZONE.fog.color.set(dusk ? "#c89a78" : ug ? "#2a2018" : "#9fb59a"); ZONE.fog.density = ug ? 0.004 : dusk ? 0.02 : 0.016;
+  skyU.warm.value = dusk ? 1 : 0; ZONE.fog.color.set(dusk ? "#c89a78" : ug ? "#2a2018" : "#9fb59a"); ZONE.fog.density = ug ? 0.004 : dusk ? 0.014 : 0.009;
   sunAt(s.sunP[0], s.sunP[1], s.sunP[2], s.r);
   const tun = IN(T.s13, T.s15, t);
   sun.intensity = tun ? 0 : dusk ? 1.4 : today ? 2.6 : 2.2; sun.color.set(dusk ? "#ff9a5a" : "#fff0d0"); hemi.intensity = tun ? 0.18 : ug ? 0.7 : 0.9; ZONE.environmentIntensity = tun ? 0.02 : 0.3;

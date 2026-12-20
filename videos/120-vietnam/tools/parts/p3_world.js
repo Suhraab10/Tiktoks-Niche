@@ -4,7 +4,7 @@
 // =====================================================================
 const ZONE = new THREE.Scene(); ZONE.environment = ENV; ZONE.environmentIntensity = 0.3;
 const FOG_J = new THREE.Color("#9fb59a");
-ZONE.fog = new THREE.FogExp2(FOG_J.clone(), 0.012);
+ZONE.fog = new THREE.FogExp2(FOG_J.clone(), 0.009);
 renderer.shadowMap.enabled = true; renderer.shadowMap.type = THREE.PCFSoftShadowMap;
 const UGY = -200;
 const pathX = (z) => 1.2 * Math.sin(z * 0.06);
@@ -78,7 +78,7 @@ const JIM = JI.flush(); Object.entries(JIM).forEach(([k, m]) => { m.castShadow =
 const RAYS = []; { const r = mulberry32(31); const rm = new THREE.MeshBasicMaterial({ color: "#fff4c8", transparent: true, opacity: 0.07, depthWrite: false, blending: THREE.AdditiveBlending, fog: false });
   for (let i = 0; i < 26; i++) { const z = -60 + r() * 90, x = pathX(z) + (r() - 0.5) * 20; const c = mesh(new THREE.CylinderGeometry(0.4 + r() * 0.8, 1.4 + r() * 1.5, 26, 10, 1, true), rm, x, 12, z); c.rotation.set(0.32, 0, -0.38); ZONE.add(c); RAYS.push(c); } }
 const smokeTex = canvasTex(128, 128, (c) => { const g = c.createRadialGradient(64, 64, 0, 64, 64, 64); g.addColorStop(0, "rgba(255,255,255,.9)"); g.addColorStop(0.5, "rgba(255,255,255,.35)"); g.addColorStop(1, "rgba(255,255,255,0)"); c.fillStyle = g; c.fillRect(0, 0, 128, 128); });
-const MIST = []; { const r = mulberry32(32); for (let i = 0; i < 70; i++) { const s = new THREE.Sprite(new THREE.SpriteMaterial({ map: smokeTex, color: "#eef4e8", transparent: true, opacity: 0.14, depthWrite: false })); const z = -70 + r() * 100; s.userData = { x: pathX(z) + (r() - 0.5) * 30, z, y: 0.6 + r() * 2.2, s: 6 + r() * 8, ph: r() * 6 }; ZONE.add(s); MIST.push(s); } }
+const MIST = []; { const r = mulberry32(32); for (let i = 0; i < 70; i++) { const s = new THREE.Sprite(new THREE.SpriteMaterial({ map: smokeTex, color: "#eef4e8", transparent: true, opacity: 0.09, depthWrite: false })); const z = -70 + r() * 100; s.userData = { x: pathX(z) + (r() - 0.5) * 30, z, y: 0.6 + r() * 2.2, s: 6 + r() * 8, ph: r() * 6 }; ZONE.add(s); MIST.push(s); } }
 const BUGS = []; { const r = mulberry32(33); for (let i = 0; i < 30; i++) { const g = glow(["#ffd84a", "#7ad8ff", "#ff9ad8", "#ffffff"][i % 4], 0.16, 0.9); const z = -50 + r() * 70; g.userData = { x: pathX(z) + (r() - 0.5) * 8, z, y: 0.6 + r() * 2, ph: r() * 6 }; ZONE.add(g); BUGS.push(g); } }
 // ---------- Figuren ----------
 const OLIVE = "#4f5a30";
@@ -94,7 +94,7 @@ const VC = [130, 131, 132].map((s, i) => tagShadow(makeBlock({ seed: s, ...VCO, 
 const TOUR = tagShadow(makeBlock({ seed: 140, top: "#ff6fa8", pants: "#e8d8b0", shoe: "#f4f2ee", skin: "#f6d2b0", hair: "#d8b060", hairStyle: "bun", backpack: "#2e86c1", scale: 0.58 }, ZONE));
 // Requisiten
 const FLASH = new THREE.Group(); { FLASH.add(cyl(0.05, 0.06, 0.28, M("#2a3a2a", { metalness: 0.4 }), 12)); FLASH.children[0].rotation.x = Math.PI / 2; const g = glow("#fff6d0", 0.5, 1); g.position.z = 0.16; FLASH.add(g); ZONE.add(FLASH); }
-const spot = new THREE.SpotLight("#fff4d8", 0, 14, 0.42, 0.5, 1.2); spot.castShadow = false; ZONE.add(spot, spot.target);
+const spot = new THREE.SpotLight("#fff4d8", 0, 14, 0.42, 0.5, 1.2); spot.castShadow = false; ZONE.add(spot, spot.target); const flashP = new THREE.PointLight("#fff0d0", 0, 5, 1.5); ZONE.add(flashP);
 const PISTOL = box(0.06, 0.1, 0.24, M("#1a1a1c", { metalness: 0.6, roughness: 0.4 })); ZONE.add(PISTOL);
 // ---------- Falle 1: Punji-Grube ----------
 const pitM = inside("#6a4a2e"); { const b = mesh(new THREE.BoxGeometry(2, 2.2, 2), new THREE.MeshStandardMaterial({ map: earthTex, roughness: 1, side: THREE.BackSide }), PIT.x, -1.1, PIT.z); b.receiveShadow = true; ZONE.add(b); }
