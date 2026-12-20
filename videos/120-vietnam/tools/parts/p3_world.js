@@ -56,7 +56,7 @@ const q3 = (x, y, z) => new THREE.Quaternion().setFromEuler(new THREE.Euler(x, y
   // Urwaldriesen
   for (let i = 0; i < 520; i++) { const x = (r() - 0.5) * 220, z = -100 + r() * 170; if (!free(x, z) || Math.abs(x - pathX(z)) < 7.5) continue; const h = 14 + r() * 16, rr = 0.35 + r() * 0.5;
     JI.add("trunk", G_TRUNK, mTrunk, V(x, 0, z), q3((r() - 0.5) * 0.08, r() * 6, (r() - 0.5) * 0.08), V(rr, h, rr));
-    for (let k = 0; k < 5; k++) { const s = 2.5 + r() * 3; JI.add("blob", G_BLOB, mLeaf, V(x + (r() - 0.5) * 5, h - 1 + r() * 3, z + (r() - 0.5) * 5), q3(r(), r(), r()), V(s, s * 0.55, s), GREENS[Math.floor(r() * GREENS.length)]); }
+    for (let k = 0; k < 5; k++) { const s = 2.5 + r() * 3, bx = x + (r() - 0.5) * 5, by = h - 1 + r() * 3, bz = z + (r() - 0.5) * 5; if (Math.abs(bx - pathX(bz)) - s < 3) continue; JI.add("blob", G_BLOB, mLeaf, V(bx, by, bz), q3(r(), r(), r()), V(s, s * 0.55, s), GREENS[Math.floor(r() * GREENS.length)]); }
     if (r() > 0.5) for (let k = 0; k < 3; k++) JI.add("vine", G_CYL, mVine, V(x + (r() - 0.5) * 4, 2 + r() * 4, z + (r() - 0.5) * 4), null, V(0.04, h - 4, 0.04)); }
   // Palmen
   for (let i = 0; i < 90; i++) { const x = (r() - 0.5) * 120, z = -80 + r() * 120; if (!free(x, z)) continue; const h = 6 + r() * 6, lean = (r() - 0.5) * 0.4, ry = r() * 6;
@@ -131,7 +131,7 @@ const CLR = V(40, 0, 10);
 { const lg = cyl(0.3, 0.3, 7, mTrunk, 12); lg.rotation.z = Math.PI / 2; lg.position.set(CLR.x, 0.3, CLR.z); lg.castShadow = true; ZONE.add(lg); }
 const HELMS = Array.from({ length: 10 }, (_, i) => { const h = mesh(new THREE.SphereGeometry(0.26, 20, 10, 0, 6.29, 0, Math.PI / 2), M(i === 6 ? "#5a2a1a" : "#4a5a2c", { roughness: 0.8, emissive: i === 6 ? "#ff2a10" : "#000000", emissiveIntensity: 0 }), CLR.x - 3.1 + i * 0.68, 0.6, CLR.z); h.castShadow = true; ZONE.add(h); return h; });
 const RED = glow("#ff3a1a", 1.6, 0); RED.position.set(CLR.x - 3.1 + 6 * 0.68, 0.8, CLR.z); ZONE.add(RED);
-const ONE10 = signMesh("1 von 10", 2.6, 0.9, "rgba(0,0,0,0)", "#ffffff", 150, { transparent: true, stroke: "#1a0f10" }); ONE10.position.set(CLR.x, 2.6, CLR.z); ZONE.add(ONE10);
+const ONE10 = signMesh("1 von 10", 2.0, 0.7, "rgba(0,0,0,0)", "#ffffff", 150, { transparent: true, stroke: "#1a0f10" }); ONE10.position.set(CLR.x, 2.3, CLR.z); ONE10.rotation.y = -0.2; ZONE.add(ONE10);
 // =====================================================================
 // Tunnel-Diorama (Erdschnitt) bei y = UGY, Front z = 0, x -22…22, Oberfläche y = UGY
 // =====================================================================
@@ -149,7 +149,7 @@ const ROOM = {};
     c.strokeStyle = "#3a2a14"; for (let i = 0; i < 40; i++) { c.lineWidth = 1 + r() * 3; c.beginPath(); let x = r() * w, y = 20; c.moveTo(x, y); for (let k = 0; k < 6; k++) { x += (r() - 0.5) * 30; y += 8 + r() * 14; c.lineTo(x, y); } c.stroke(); }
     c.fillStyle = "#3e6a22"; c.fillRect(0, 0, w, 22);
     c.globalCompositeOperation = "destination-out"; for (const [, x0, x1, y0, y1] of ROOMS) { c.beginPath(); c.roundRect(x2p(x0), y2p(y1), (x1 - x0) * S, (y1 - y0) * S, 14); c.fill(); } c.globalCompositeOperation = "source-over"; });
-  const front = mesh(new THREE.PlaneGeometry(DX1 - DX0, -DY0 + 0.5), new THREE.MeshStandardMaterial({ map: tex, roughness: 1, alphaTest: 0.5, side: THREE.DoubleSide }), 0, UGY + (DY0 + 0.5) / 2, 0); ZONE.add(front);
+  const front = mesh(new THREE.PlaneGeometry(DX1 - DX0, -DY0 + 0.5), new THREE.MeshStandardMaterial({ map: tex, roughness: 1, alphaTest: 0.5, side: THREE.DoubleSide }), 0, UGY + (DY0 + 0.5) / 2, 0); ZONE.add(front); ZONE.add(mesh(new THREE.PlaneGeometry(DX1 - DX0, 30), new THREE.MeshStandardMaterial({ color: "#4a2414", roughness: 1 }), 0, UGY + DY0 - 15, 0)); // Erde unter dem Schnitt, sonst grauer Nebel unten
   const em = new THREE.MeshStandardMaterial({ map: earthTex, roughness: 1 }); plain(0.6, -DY0, 6, em, DX0 - 0.3, UGY + DY0 / 2, -3); plain(0.6, -DY0, 6, em, DX1 + 0.3, UGY + DY0 / 2, -3); plain(DX1 - DX0 + 1.2, 0.6, 6, em, 0, UGY + DY0 - 0.3, -3);
   for (const [n, x0, x1, y0, y1, d] of ROOMS) { const b = mesh(new THREE.BoxGeometry(x1 - x0, y1 - y0, d), new THREE.MeshStandardMaterial({ map: earthTex, roughness: 1, side: THREE.BackSide, color: n.startsWith("smoke") ? "#6a6060" : "#ffffff" }), (x0 + x1) / 2, UGY + (y0 + y1) / 2, -d / 2 - 0.01); b.receiveShadow = true; ZONE.add(b); ROOM[n] = { x0, x1, y0, y1, d, cx: (x0 + x1) / 2, cy: UGY + (y0 + y1) / 2 }; }
   const top = mesh(new THREE.PlaneGeometry(DX1 - DX0, 8).rotateX(-Math.PI / 2), new THREE.MeshStandardMaterial({ map: leafTex, roughness: 1 }), 0, UGY + 0.02, -4); top.receiveShadow = true; ZONE.add(top); }
@@ -168,7 +168,7 @@ const FIRE = glow("#ff8a30", 1.4, 1); FIRE.position.set(ROOM.kitchen.cx, ROOM.ki
 const LAMPS = [[ROOM.sleep, 0.7], [ROOM.kitchen, 0.7], [ROOM.hosp, 0.7], [ROOM.well, 0.6], [ROOM.l2, 0.3], [ROOM.l1a, 0.3]].map(([R, dy], i) => { const g = glow("#ffb050", 0.5, 0.9); g.position.set(R.cx + (i > 3 ? -3 : 0), R.cy + dy - 0.2, -0.6); ZONE.add(g); return g; });
 const ugL = [ROOM.sleep, ROOM.kitchen, ROOM.hosp, ROOM.l3].map((R) => { const l = new THREE.PointLight("#ffb060", 0, 9, 1.4); l.position.set(R.cx, R.cy + 0.3, -0.8); ZONE.add(l); return l; });
 const USMOKE = []; for (let i = 0; i < 16; i++) { const s = new THREE.Sprite(new THREE.SpriteMaterial({ map: smokeTex, color: "#cfcac0", transparent: true, opacity: 0.4, depthWrite: false })); ZONE.add(s); USMOKE.push(s); }
-const SIGN200 = signMesh("über 200 km", 7, 1.8, "rgba(0,0,0,0)", "#ffe14a", 140, { transparent: true, stroke: "#1a0f10", glow: 0.6 }); SIGN200.position.set(0, UGY + 3.2, 0.3); ZONE.add(SIGN200);
+const SIGN200 = signMesh("über 200 km", 5, 1.3, "rgba(0,0,0,0)", "#ffe14a", 84, { transparent: true, stroke: "#1a0f10", glow: 0.6 }); SIGN200.position.set(-4, UGY + 1.2, 0.3); ZONE.add(SIGN200);
 const LVL = [1, 2, 3].map((n, i) => { const s = signMesh(`Ebene ${n}`, 3.2, 0.9, "rgba(0,0,0,0)", "#ffffff", 120, { transparent: true, stroke: "#1a0f10", glow: 0.5 }); s.position.set(DX0 + 2.6, UGY + [-2.5, -6.1, -10.15][i] + 0.1, 0.25); ZONE.add(s); return s; });
 const LID2 = box(0.9, 0.08, 0.9, M("#6a5030")); LID2.position.set(-15, UGY + 0.05, -0.45); ZONE.add(LID2);
 // Tiere im Tunnel L3

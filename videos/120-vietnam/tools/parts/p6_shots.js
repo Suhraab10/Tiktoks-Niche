@@ -64,7 +64,7 @@ function fx(t) {
   // Granate: Stift raus
   const kr = smooth(T.beruehrt + 0.1, T.beruehrt + 0.4, t); GREN.userData.ring.position.set(0.06 - 0.25 * kr, 0.1 - 0.06 * kr, 0.02 + 0.1 * kr); WIRE.position.z = WZ - 0.12 * smooth(T.beruehrt, T.beruehrt + 0.2, t);
   // Stachelkugel: hängt oben, schwingt ab T.kugel
-  const ks = t - T.kugel, th = ks < 0 ? -1.45 : -1.45 * Math.cos(Math.min(ks, 6) * 2.2) * Math.exp(-ks * 0.25); const L = 7.6;
+  const ks = t - T.kugel, th = ks < 0 ? -1.05 : -1.05 * Math.cos(Math.min(ks, 6) * 2.2) * Math.exp(-ks * 0.25); const L = 7.6;
   MACE.position.set(MPIV.x + Math.sin(th) * L, MPIV.y - Math.cos(th) * L, MPIV.z); MACE.rotation.set(0, t * 0.6, th); ROPE.position.copy(MPIV); ROPE.scale.set(1, L - 0.55, 1); ROPE.rotation.set(0, 0, th);
   SPARK.visible = IN(T.feuert, T.feuert + 0.35, t); SPARK.position.set(CX, 0.12, CZ); SPARK.scale.setScalar(0.4 + 2.4 * (1 - (t - T.feuert) / 0.35));
   // Falltür: offen bis VC unten
@@ -87,12 +87,12 @@ function fx(t) {
 const S = []; const shot = (s, e, f, o = {}) => S.push({ s, e, f, sunP: o.sun || [0, 0, 0], fill: o.fill ?? 0, r: o.r || 30 });
 const SQ = (t, i = 1) => [SARGE, PL, G2, G3][i].root.position.clone();
 // 0) Drohne übers Blätterdach → Sturz auf den Trupp
-shot(0, T.s1, (lt, t, d) => { const p = SQ(t, 1); camSpline(lt, d, [V(pathX(50) + 8, 72, 52), V(pathX(22) + 1, 30, 20), V(p.x + 1.6, 2.4, p.z + 6.5)], [V(pathX(-10), 4, -10), V(pathX(0), 3, 0), V(p.x - 0.2, 1.5, p.z - 2)], ease.io, 48, 44); }, { sun: [0, 0, 2], r: 24 });
+shot(0, T.s1, (lt, t, d) => { const p = SQ(t, 1); camSpline(lt, d, [V(pathX(50) + 8, 72, 52), V(pathX(22), 34, 20), V(p.x + 1.6, 2.4, p.z + 6.5)], [V(pathX(-10), 4, -10), V(pathX(0), 3, 0), V(p.x - 0.2, 1.5, p.z - 2)], ease.io, 48, 44); }, { sun: [0, 0, 2], r: 24 });
 // 1) Bodenkamera zwischen Farnen
-shot(T.s1, T.s2, (lt, t, d) => { const h = headW(PL); camSpline(lt, d, [h.clone().add(V(-2.6, -1.2, 1.2)), h.clone().add(V(-2.0, -1.1, -0.4))], [h.clone().add(V(0, -0.15, 0))], ease.sine, 46, 40); hand(t, 0.01); }, { sun: [0, 0, 2], fill: 1.5, r: 14 });
+shot(T.s1, T.s2, (lt, t, d) => { const h = headW(PL); camSpline(lt, d, [h.clone().add(V(-2.0, -0.8, -2.8)), h.clone().add(V(-1.4, -0.7, -2.1))], [h.clone().add(V(0, -0.15, 0))], ease.sine, 46, 40); hand(t, 0.01); }, { sun: [0, 0, 2], fill: 1.5, r: 14 });
 // 2) „Weil sie unter dir sind“ – Stiefel, dann Erdschnitt
 shot(T.s2, T.s3, (lt, t, d) => { if (t < T.unter) { const p = PL.root.position; camSpline(t - T.s2, T.unter - T.s2, [V(p.x + 1.3, 0.25, p.z + 1.4), V(p.x + 0.9, 0.12, p.z + 0.9)], [V(p.x, 0.25, p.z)], ease.out, 46, 40); }
-  else { const R = ROOM.l1a; camSpline(t - T.unter, T.s3 - T.unter, [V(R.cx + 2.5, UGY - 0.4, 6.5), V(R.cx + 2.2, UGY - 1.0, 4.6)], [V(R.cx + 1.5, UGY - 1.6, -0.5), V(R.cx + 1.8, UGY - 1.4, -0.5)], ease.sine, 46, 40); } }, { sun: [0, 0, 0], fill: 2, r: 14 });
+  else { const R = ROOM.l1a; camSpline(t - T.unter, T.s3 - T.unter, [V(R.cx + 2.9, UGY - 1.6, 3.6), V(R.cx + 2.5, UGY - 2.0, 2.4)], [V(R.cx + 2.0, UGY - 2.3, -0.5), V(R.cx + 2.0, UGY - 2.2, -0.5)], ease.sine, 46, 40); } }, { sun: [0, 0, 0], fill: 2, r: 14 });
 // 3) Frage: hohe Schräge über den Pfad
 shot(T.s3, T.s4, (lt, t, d) => { const p = SQ(t, 0); camSpline(lt, d, [P3(p.z - 10, 0, 6.5), P3(p.z - 8.5, 0, 5.5)], [V(p.x, 1, p.z + 2)], ease.sine, 46, 44); }, { sun: [0, 0, -2], r: 20 });
 // 4) Grube: hinter den Stiefeln, dann aus der Grube nach oben
@@ -119,16 +119,16 @@ shot(T.s12, T.s13, (lt, t, d) => camSpline(lt, d, [V(DOOR.x + 2.4, 1.2, DOOR.z +
 // 13) Tunnelratte kriecht auf uns zu
 shot(T.s13, T.s14, (lt, t, d) => { const R = ROOM.l3, p = RAT.root.position; camSpline(lt, d, [V(p.x + 3.2, UGY + R.y0 + 0.6, -0.5), V(p.x + 2.4, UGY + R.y0 + 0.55, -0.5)], [V(p.x, UGY + R.y0 + 0.3, -0.5)], ease.sine, 60, 54); hand(t, 0.006); }, { sun: [0, UGY, 0], fill: 0.8, r: 10 });
 // 14) Über die Schulter: Lichtkegel erfasst Schlange + Skorpione
-shot(T.s14, T.s15, (lt, t, d) => { const R = ROOM.l3, p = RAT.root.position; camSpline(lt, d, [V(p.x + 0.3, UGY + R.y0 + 0.72, -0.88), V(p.x + 0.6, UGY + R.y0 + 0.7, -0.88)], [V(-3.3, UGY + R.y0 + 0.2, -0.6), V(-3.4, UGY + R.y0 + 0.28, -0.7)], ease.sine, 56, 48); hand(t, 0.008); }, { sun: [0, UGY, 0], fill: 0, r: 10 });
+shot(T.s14, T.s15, (lt, t, d) => { const R = ROOM.l3, p = RAT.root.position; camSpline(lt, d, [V(-0.7, UGY + R.y0 + 0.55, -0.45), V(-1.1, UGY + R.y0 + 0.5, -0.5)], [V(-4.6, UGY + R.y0 + 0.25, -0.55)], ease.sine, 56, 48); hand(t, 0.008); }, { sun: [0, UGY, 0], fill: 0, r: 10 });
 // 15) Lichtung im Abendlicht: 10 Helme
-shot(T.s15, T.s16, (lt, t, d) => camSpline(lt, d, [V(CLR.x - 5.5, 1.6, CLR.z + 7.5), V(CLR.x - 3.2, 1.7, CLR.z + 6.6)], [V(CLR.x, 1.3, CLR.z), V(CLR.x + 0.6, 1.5, CLR.z)], ease.sine, 46, 42), { sun: [CLR.x, 0, CLR.z], fill: 1, r: 10 });
+shot(T.s15, T.s16, (lt, t, d) => camSpline(lt, d, [V(CLR.x - 2.6, 1.6, CLR.z + 7.8), V(CLR.x - 1.2, 1.7, CLR.z + 6.8)], [V(CLR.x, 1.3, CLR.z), V(CLR.x + 0.6, 1.5, CLR.z)], ease.sine, 46, 42), { sun: [CLR.x, 0, CLR.z], fill: 1, r: 10 });
 // 16) Kommentarfrage: Push-in auf dich am Eingang
 shot(T.s16, T.s17, (lt, t, d) => { const h = headW(PL); camSpline(lt, d, [h.clone().add(V(0.6, -0.1, 3.2)), h.clone().add(V(0.35, -0.12, 2.0))], [h.clone().add(V(0, -0.1, 0))], ease.out, 46, 40); }, { sun: [DOOR.x, 0, DOOR.z], fill: 2, r: 8 });
 // 17) Heute: Touristin, Schild, dann runter auf den Pfad (Loop)
 shot(T.s17, T.s18, (lt, t, d) => { if (t < T.pass) camSpline(t - T.s17, T.pass - T.s17, [V(DOOR.x + 3.6, 1.7, DOOR.z + 4.2), V(DOOR.x + 3.0, 1.5, DOOR.z + 3.4)], [V(DOOR.x + 0.6, 0.6, DOOR.z + 0.2)], ease.sine, 50, 48);
   else camSpline(t - T.pass, T.s18 - T.pass, [P3(PIT.z + 4, 0.4, 1.4), P3(PIT.z + 2.4, 0.3, 0.9)], [P3(PIT.z, 0, 0)], ease.out, 48, 44); }, { sun: [DOOR.x, 0, DOOR.z], fill: 0.6, r: 12 });
 // 18) Outro: Steigflug übers Blätterdach
-shot(T.s18, T.ende + 1, (lt, t, d) => camSpline(lt, d, [P3(10, 0, 4), V(pathX(20) + 2, 50, 30)], [P3(-10, 0, 2), V(pathX(-40), 6, -40)], ease.sine, 50, 52), { sun: [0, 0, 0], r: 40 });
+shot(T.s18, T.ende + 1, (lt, t, d) => camSpline(lt, d, [P3(10, 0, 4), V(pathX(24) + 2, 72, 40)], [P3(-10, 0, 2), V(pathX(-40), 6, -40)], ease.sine, 50, 52), { sun: [0, 0, 0], r: 40 });
 // =====================================================================
 // Rendern
 // =====================================================================
