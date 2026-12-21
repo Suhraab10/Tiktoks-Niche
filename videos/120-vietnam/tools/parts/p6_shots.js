@@ -88,7 +88,7 @@ const S = []; const shot = (s, e, f, o = {}) => S.push({ s, e, f, sunP: o.sun ||
 const SQ = (t, i = 1) => [SARGE, PL, G2, G3][i].root.position.clone();
 // 0) Drohne übers Blätterdach → Sturz auf den Trupp
 shot(0, T.s1, (lt, t, d) => { if (t < T.jahr) { camSpline(t, T.jahr, [V(PIT.x + 0.2, 1.9, PIT.z + 0.4), V(PIT.x + 0.1, 0.4, PIT.z + 0.15), V(PIT.x, -0.75, PIT.z)], [V(PIT.x, -1.9, PIT.z - 0.05)], ease.in, 72, 52); shakeCam(t, 0.012 + 0.03 * smooth(T.jahr - 0.8, T.jahr, t)); camera.rotateZ(Math.sin(t * 2.4) * 0.12); return; }
-  const p = SQ(t, 1); camSpline(t - T.jahr, T.s1 - T.jahr, [P3(p.z + 26, 0.8, 4.2), P3(p.z + 13, -0.6, 2.8), V(p.x + 1.6, 2.4, p.z + 6.5)], [P3(p.z + 14, 0, 1.6), P3(p.z, 0, 1.6), V(p.x - 0.2, 1.5, p.z - 2)], ease.out, 58, 44); }, { sun: [0, 0, 2], r: 24 });
+  const p = SQ(t, 1); camSpline(t - T.jahr, T.s1 - T.jahr, [P3(p.z + 26, 0.8, 4.2), P3(p.z + 11, 1.2, 4.2), V(p.x + 2.6, 2.9, p.z + 3.0)], [P3(p.z + 14, 0, 1.6), P3(p.z, 0, 1.6), V(p.x - 0.2, 1.5, p.z - 2)], ease.out, 58, 44); }, { sun: [0, 0, 2], r: 24 });
 // 1) Bodenkamera zwischen Farnen
 shot(T.s1, T.s2, (lt, t, d) => { const h = headW(PL); if (t < T.tausende) { camSpline(lt, T.tausende - T.s1, [h.clone().add(V(-2.6, -0.8, -3.4)), h.clone().add(V(-1.2, -0.7, -1.9))], [h.clone().add(V(0, -0.15, 0))], ease.out, 50, 40); hand(t, 0.01); return; }
   const u = smooth(T.tausende, T.s2, t), a = -0.6 + u * 1.9; camera.position.set(h.x + Math.sin(a) * 4.2, 0.35, h.z - Math.cos(a) * 4.2); camera.lookAt(h.x, 2.2, h.z + 1.5); camera.fov = 66; camera.updateProjectionMatrix(); }, { sun: [0, 0, 2], fill: 1.5, r: 14 });
