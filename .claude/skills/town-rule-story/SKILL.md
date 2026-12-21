@@ -398,3 +398,10 @@ Vorlage: `videos/12-superkraefte/` – eigene Canvas-2D-Engine statt Three.js (`
 - Die Leitfrage der Folge steht **während sie gesprochen wird** groß im Bild: **kein Kasten**, sondern bunte Schrift oben (y ≈ 270): Lilita One 84 px (volle Schrift `assets/fonts/LilitaFull.woff2` – die alte `LilitaOne.ttf` ist nur ein Teil-Schnitt ohne Kleinbuchstaben!), dicke dunkle Kontur, Farbverlauf je Zeile (gelb/orange, hellblau/blau, …), Wörter poppen nacheinander rein (`frageBanner`/`fq()` in `tools/gen/fq.js`; Schrift in `film.html`, `preview.html` und `ready$` laden).
 - Für Mythen-Folgen steht der Mythos selbst als Frage da (z. B. „Verschluckst du im Schlaf 8 Spinnen im Jahr?“).
 - Schnell zur Sache: keine Umwege (z. B. Meme-Zahlen widerlegen) vor dem eigentlichen Vergleich. Bei Schmerz-/Vergleichsfolgen die Aktion (z. B. den Tritt) direkt als Intro zeigen.
+
+## Knete-Cartoon-Look für 3D-Figuren (Wunsch des Creators, ab Video 120 v3)
+
+- Referenz: Vinyl-/Knete-Spielzeugfiguren („Dieter“-Videos): **großer Kopf** (`neck.scale` 1.32, per `o.headScale`), **riesige glänzende Kulleraugen** (weiße Augäpfel, fast ganz schwarze Pupille, 2 weiße Glanzpunkte), **dicke buschige Brauen**, **Knubbelnase**, **Bartstoppeln** (flache braune Punkte, `o.stubble`), **blaue Schweißtropfen** bei Angst/Schock, glatte leicht glänzende Materialien (Haut roughness 0.42, Kleidung 0.55–0.6).
+- Animation: ständiges leichtes **Squash & Stretch** (Atmen), Kopf wackelt beim Sprechen, Zittern bei Angst – alles in `faceUpdate()` (`videos/120-vietnam/tools/parts/p2_people.js`).
+- Achtung: größere Köpfe → Kamerawege und enge Räume neu prüfen (Kopf ragt in Kamera/Decke). Liegende Figuren mit `neck.scale = 1`, `show()` setzt die Kopfgröße jedes Frame zurück.
+- **Piç wieder erlaubt (ab 120 v3):** einmal am Anfang als Catcher, dazu sparsam **Jugendsprache** („Digga“, „Bro“, „komplett krank“, „einfach wild“).
