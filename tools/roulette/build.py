@@ -6,16 +6,28 @@ import json, math, os, random, subprocess, sys, urllib.request
 R = os.path.dirname(os.path.abspath(__file__)); ROOT = os.path.abspath(os.path.join(R, "../.."))
 WORK = os.environ.get("RW", os.path.expanduser("~/.roulette_work")); os.makedirs(WORK, exist_ok=True)
 V = sys.argv[1]; PREVIEW = sys.argv[2:] == ["preview"]
-POOL = [("VIETNAM", "🪖"), ("PYRAMIDEN", "🔺"), ("AREA 51", "👽"), ("TATTOO", "💉"), ("TITANIC", "🚢"), ("PEST", "🐀"),
-        ("MONDLANDUNG", "🌕"), ("BERMUDA", "🌀"), ("WIKINGER", "🪓"), ("TSCHERNOBYL", "☢️"), ("ATLANTIS", "🔱"),
-        ("KOLOSSEUM", "🏛️"), ("VULKANE", "🌋"), ("HAIE", "🦈"), ("BLITZE", "⚡")]
-CFG = {  # name im POOL, gesprochener Name, Punchline, Orts-/Zeitkarte
+# Pro Video: Titel (weiß, rot), gesprochener Roulette-Satz, passende Optionen (Ähnliches zum Thema) mit Symbol
+POOLS = {
+    "120-vietnam": (("KRIEGS", "ROULETTE"), "Kriegs-Roulette! Wo landest du heute?",
+        [("VIETNAM", "🪖"), ("1. WELTKRIEG", "💣"), ("2. WELTKRIEG", "✈️"), ("KOREAKRIEG", "🎖️"), ("NAPOLEON", "🎩"), ("KREUZZÜGE", "⚔️"),
+         ("KALTER KRIEG", "☢️"), ("RÖMER", "🛡️"), ("SAMURAI", "🏯"), ("WIKINGER", "🪓"), ("STALINGRAD", "❄️"), ("TROJA", "🐴")]),
+    "121-pyramiden": (("WELTWUNDER", "ROULETTE"), "Weltwunder-Roulette! Wo landest du heute?",
+        [("PYRAMIDEN", "🔺"), ("CHINESISCHE MAUER", "🧱"), ("STONEHENGE", "🪨"), ("KOLOSSEUM", "🏛️"), ("EIFFELTURM", "🗼"), ("MACHU PICCHU", "⛰️"),
+         ("TAJ MAHAL", "🕌"), ("FREIHEITSSTATUE", "🗽"), ("PETRA", "🏜️"), ("ANGKOR WAT", "🛕"), ("OSTERINSEL", "🗿"), ("BURJ KHALIFA", "🏙️")]),
+    "122-area51": (("GEHEIMAKTEN", "ROULETTE"), "Geheimakten-Roulette! Wo landest du heute?",
+        [("AREA 51", "👽"), ("BERMUDA", "🌀"), ("ROSWELL", "🛸"), ("ATLANTIS", "🔱"), ("ILLUMINATI", "👁️"), ("MONDLANDUNG", "🌕"),
+         ("LOCH NESS", "🦕"), ("BIGFOOT", "🦶"), ("MEN IN BLACK", "🕶️"), ("KORNKREISE", "🌾"), ("MK ULTRA", "💊"), ("BLACK KNIGHT", "🛰️")]),
+    "123-tattoo": (("KÖRPER", "ROULETTE"), "Körper-Roulette! Was trifft dich heute?",
+        [("TATTOO", "💉"), ("PIERCING", "💍"), ("ZAHNSPANGE", "🦷"), ("HAARE FÄRBEN", "💇"), ("BOTOX", "💋"), ("SONNENBRAND", "☀️"),
+         ("AUGENLASERN", "👁️"), ("BLUTSPENDE", "🩸"), ("NARBEN", "🩹"), ("MUTTERMAL", "🔍"), ("IMPFUNG", "🩺"), ("LIPPEN-FILLER", "👄")]),
+}
+CFG = {  # name im Pool, gesprochener Name, Punchline, Orts-/Zeitkarte
     "120-vietnam":   ("VIETNAM", "Vietnam!", "Bro, du bist so cooked.", "Củ Chi · 1967"),
     "121-pyramiden": ("PYRAMIDEN", "Pyramiden!", "Bro, das wird richtig schwer.", "Gizeh · 2560 v. Chr."),
     "122-area51":    ("AREA 51", "Area einundfünfzig!", "Bro, du weißt zu viel.", "Nevada · 1955"),
     "123-tattoo":    ("TATTOO", "Tattoo!", "Bro, das geht unter die Haut.", "Unter deiner Haut"),
 }
-LINE_A = "Rätsel-Roulette! Wo landest du heute?"
+TITLE, LINE_A, POOL = POOLS[V]
 name, say, punch, ort = CFG[V]
 P = 340
 
@@ -32,14 +44,17 @@ def tts(text, f):  # VoiceStudio, Profil des Creators, Stille vorn/hinten weg
     subprocess.run(["ffmpeg", "-v", "error", "-y", "-i", f + ".raw.wav", "-af", f"{tr},areverse,{tr},areverse", "-ar", "44100", "-ac", "2", f], check=True)
     return f
 
-fa = tts(LINE_A, f"{WORK}/lineA.wav"); fn = tts(say, f"{WORK}/name_{V}.wav"); fp = tts(punch, f"{WORK}/punch_{V}.wav")
+FAKE = os.environ.get("FAKE")  # nur Vorschau ohne Stimme
+if FAKE: dur = lambda f: 1.0
+else: fa = tts(LINE_A, f"{WORK}/lineA_{V}.wav"); fn = tts(say, f"{WORK}/name_{V}.wav"); fp = tts(punch, f"{WORK}/punch_{V}.wav")
+if FAKE: fa = fn = fp = ""
 dA, dN, dP = dur(fa), dur(fn), dur(fp)
 tA = 0.1; ts = max(4.3, tA + dA + 0.6); tb = ts + 0.55; tName = tb + 0.1
 tPunch = tName + dN + 0.12; tOrt = tPunch + dP + 0.05; D = tOrt + 0.85
 pool = POOL[:]; random.Random(V).shuffle(pool); idx = [n for n, _ in pool].index(name)
 K = 2 * len(pool) + idx; strip = [{"n": n, "e": e} for n, e in (pool * 4)[:K + 5]]
 cfg = dict(strip=strip, K=K, ts=ts, tName=tName, tPunch=tPunch, tPunchE=tPunch + dP * 0.8, tOrt=tOrt, dur=D,
-           name=name + "!", punch=punch, ort=ort, stamp="GEZOGEN!")
+           title=TITLE, name=name + "!", punch=punch, ort=ort, stamp="GEZOGEN!")
 json.dump(cfg, open(f"{WORK}/cfg_{V}.json", "w"), ensure_ascii=False)
 
 def off(t):  # = off() in intro.html
