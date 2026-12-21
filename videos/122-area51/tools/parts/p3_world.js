@@ -57,7 +57,7 @@ const HANG = [];
 { const wm = M("#d8d4cc", { roughness: 0.6, metalness: 0.2 }), dm = M("#8a8c90", { roughness: 0.5, metalness: 0.4 });
   for (let i = 0; i < 4; i++) { const z = -60 + i * 34, g = new THREE.Group(); g.position.set(HX + 22, 0, z);
     const back = box(22, 12, 26, wm); back.position.set(6, 6, 0); g.add(back); const roof = mesh(new THREE.CylinderGeometry(13, 13, 22, 28, 1, false, 0, Math.PI), wm); roof.rotation.z = Math.PI / 2; roof.rotation.y = 0; roof.position.set(6, 12, 0); roof.scale.set(1, 1, 0.42); g.add(roof);
-    const door = box(0.4, 11, 24, dm); door.position.set(-5.2, 5.5, 0); g.add(door); g.userData.door = door; const inn = box(0.2, 11, 24, M("#1a1a1e")); inn.position.set(-4.8, 5.5, 0); g.add(inn);
+    const door = box(0.4, 11, 24, dm); door.position.set(-5.2, 5.5, 0); g.add(door); g.userData.door = door; const inn = box(0.2, 11, 24, M("#1a1a1e")); inn.position.set(-5.12, 5.5, 0); g.add(inn);
     g.traverse((o) => { if (o.isMesh) o.castShadow = o.receiveShadow = true; }); ZONE.add(g); HANG.push(g); }
   plain(4, 14, 4, wm, HX + 8, 7, 90); plain(6.5, 3, 6.5, M("#2a3a4a", { metalness: 0.6, roughness: 0.2 }), HX + 8, 15.5, 90); plain(7, 0.4, 7, wm, HX + 8, 17.2, 90);
   const tank = cyl(4, 4, 6, M("#c8c4bc", { metalness: 0.3 }), 24); tank.position.set(HX + 40, 14, 110); tank.castShadow = true; ZONE.add(tank); for (const [dx, dz] of [[-3, -3], [3, -3], [-3, 3], [3, 3]]) { const l = cyl(0.25, 0.25, 11, M("#8a8c90"), 6); l.position.set(HX + 40 + dx, 5.5, 110 + dz); ZONE.add(l); } }
