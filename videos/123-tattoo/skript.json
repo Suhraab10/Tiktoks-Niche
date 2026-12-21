@@ -25,26 +25,26 @@
   },
   {
     "who": "N",
-    "text": "Wir zoomen rein. Ganz nah. Die Nadel sticht bis zu 3000 Mal pro Minute in die Haut.",
-    "tts": "Wir zoomen rein. Ganz nah. Die Nadel sticht bis zu dreitausend Mal pro Minute in die Haut.",
+    "text": "Wir zoomen rein. Ganz nah. Die Nadel sticht bis zu 3000 Mal pro Minute in deine Haut.",
+    "tts": "Wir zoomen rein. Ganz nah. Die Nadel sticht bis zu dreitausend Mal pro Minute in deine Haut.",
     "pause_after": 0.05
   },
   {
     "who": "N",
-    "text": "Aber nicht in die oberste Schicht. Die erneuert sich ständig, das Tattoo wäre nach ein paar Wochen weg.",
-    "tts": "Aber nicht in die oberste Schicht. Die erneuert sich ständig, das Tattoo wäre nach ein paar Wochen weg.",
+    "text": "Aber nicht in die oberste Schicht. Die erneuert sich ständig. Nach ein paar Wochen wäre dein Tattoo weg.",
+    "tts": "Aber nicht in die oberste Schicht. Die erneuert sich ständig. Nach ein paar Wochen wäre dein Tattoo weg.",
     "pause_after": 0.05
   },
   {
     "who": "N",
-    "text": "Die Farbe muss tiefer, in die Lederhaut, ein bis zwei Millimeter unter die Oberfläche. Und gleich kommt der krasseste Teil.",
-    "tts": "Die Farbe muss tiefer, in die Lederhaut, ein bis zwei Millimeter unter die Oberfläche. Und gleich kommt der krasseste Teil.",
+    "text": "Die Farbe muss tiefer. In die Lederhaut. Ein bis zwei Millimeter unter die Oberfläche. Und gleich kommt der krasseste Teil.",
+    "tts": "Die Farbe muss tiefer. In die Lederhaut. Ein bis zwei Millimeter unter die Oberfläche. Und gleich kommt der krasseste Teil.",
     "pause_after": 0.05
   },
   {
     "who": "N",
-    "text": "Für deinen Körper ist jeder Stich eine Wunde. Sofort kommen Fresszellen und wollen die Farbe auffressen.",
-    "tts": "Für deinen Körper ist jeder Stich eine Wunde. Sofort kommen Fresszellen und wollen die Farbe auffressen.",
+    "text": "Für deinen Körper ist jeder Stich eine Wunde. Sofort kommen Fresszellen. Sie wollen die Farbe auffressen.",
+    "tts": "Für deinen Körper ist jeder Stich eine Wunde. Sofort kommen Fresszellen. Sie wollen die Farbe auffressen.",
     "pause_after": 0.05
   },
   {
@@ -61,8 +61,8 @@
   },
   {
     "who": "N",
-    "text": "Ein Teil der Farbe wandert aber weiter, bis in deine Lymphknoten. Die können sich davon färben.",
-    "tts": "Ein Teil der Farbe wandert aber weiter, bis in deine Lymphknoten. Die können sich davon färben.",
+    "text": "Ein Teil der Farbe wandert weiter. Bis in deine Lymphknoten. Die können sich davon färben.",
+    "tts": "Ein Teil der Farbe wandert weiter. Bis in deine Lymphknoten. Die können sich davon färben.",
     "pause_after": 0.05
   },
   {
@@ -79,8 +79,8 @@
   },
   {
     "who": "N",
-    "text": "Weitere Nachteile: Entzündungen, wenn nicht sauber gearbeitet wird. Und Weglasern tut richtig weh und braucht oft viele Sitzungen.",
-    "tts": "Weitere Nachteile: Entzündungen, wenn nicht sauber gearbeitet wird. Und Weglasern tut richtig weh und braucht oft viele Sitzungen.",
+    "text": "Noch mehr Nachteile: Entzündungen, wenn nicht sauber gearbeitet wird. Und Weglasern tut richtig weh. Und braucht oft viele Sitzungen.",
+    "tts": "Noch mehr Nachteile: Entzündungen, wenn nicht sauber gearbeitet wird. Und Weglasern tut richtig weh. Und braucht oft viele Sitzungen.",
     "pause_after": 0.05
   },
   {
@@ -109,8 +109,8 @@
   },
   {
     "who": "N",
-    "text": "Und Konygebony? Der sitzt schon wieder im Stuhl. Diesmal zum Weglasern.",
-    "tts": "Und Kohni-Gebohni? Der sitzt schon wieder im Stuhl. Diesmal zum Weglasern.",
+    "text": "Und Konygebony? Sitzt schon wieder im Stuhl. Diesmal zum Weglasern.",
+    "tts": "Und Kohni-Gebohni? Sitzt schon wieder im Stuhl. Diesmal zum Weglasern.",
     "pause_after": 0.05
   },
   {

@@ -110,10 +110,12 @@ function fx(t) {
 const S = []; const shot = (s, e, f, o = {}) => S.push({ s, e, f, sunP: o.sun || [0, 0, 0], fill: o.fill ?? 0, r: o.r || 30 });
 const tz = (z) => V(LANE, 1.5, z);
 // 0) Drohne über Nil + Wüste → Sturz auf das Schlitten-Team, Aufseher brüllt
+// Kamera vom Gruppen-Mittelpunkt weiter weg schieben (Figuren komplett im Bild)
+const far = (c, b, h) => { const tg = b.clone().lerp(h, 0.5); return c.clone().sub(tg).multiplyScalar(2.0).add(tg); };
 shot(0, T.s1, (lt, t, d) => { const z = SZ; if (t < T.aufseher - 0.3) camSpline(t, T.aufseher - 0.3, [V(-230, 95, 260), V(-120, 70, 200), V(-30, 34, 150), V(LANE + 6, 6, z - 12), V(LANE - 0.6, 2.8, z - 9.6)], [V(-40, 15, 40), V(0, 18, 40), V(LANE, 4, z), V(LANE, 1.4, z - 4), V(LANE - 1.6, 1.8, z - 4)], ease.io, 52, 44);
-  else { const b = headW(BOSS), h = headW(PL); camSpline(t - T.aufseher + 0.3, T.s1 - T.aufseher + 0.3, [V(LANE - 0.6, 2.8, z - 9.6), V(LANE - 1.3, 2.4, z - 8.2)], [b.clone().lerp(h, 0.3).add(V(0, -0.2, 0))], ease.out, 58, 50); hand(t, 0.015); } }, { sun: [LANE, 0, 100], fill: 0.8, r: 22 });
+  else { const b = headW(BOSS), h = headW(PL); camSpline(t - T.aufseher + 0.3, T.s1 - T.aufseher + 0.3, [far(V(LANE - 0.6, 2.8, z - 9.6), b, h), far(V(LANE - 1.3, 2.4, z - 8.2), b, h)], [b.clone().lerp(h, 0.5).add(V(0, -0.5, 0))], ease.out, 54, 50); hand(t, 0.015); } }, { sun: [LANE, 0, 100], fill: 0.8, r: 22 });
 // 1) Bodenkamera am Block, 2,3 Mio. Blöcke
-shot(T.s1, T.s2, (lt, t, d) => { const z = SZ; camSpline(lt, d, [V(LANE - 3.4, 0.3, z + 4.0), V(LANE - 2.0, 0.6, z - 0.4)], [V(LANE, 0.9, z), V(LANE, 1.1, z - 1)], ease.sine, 50, 44); if (t > T.millionen) camSign(SIGNS.mio, 0, 0.2, 0.86, (t - T.millionen) / 0.35); }, { sun: [LANE, 0, 100], fill: 1.0, r: 14 });
+shot(T.s1, T.s2, (lt, t, d) => { const z = SZ; camSpline(lt, d, [V(LANE - 5.5, 0.8, z + 6.5), V(LANE - 4.2, 1.0, z + 3.5)], [V(LANE, 1.4, z), V(LANE, 1.4, z - 1)], ease.sine, 50, 44); if (t > T.millionen) camSign(SIGNS.mio, 0, 0.2, 0.86, (t - T.millionen) / 0.35); }, { sun: [LANE, 0, 100], fill: 1.0, r: 14 });
 // 2) Mythos: Froschperspektive auf die Pyramide, Ketten, Ufo
 shot(T.s2, T.s3, (lt, t, d) => { camSpline(lt, d, [V(LANE - 14, 2.4, 76), V(LANE - 18, 3.2, 70)], [V(0, 24, 10), V(0, 30, 10)], ease.sine, 56, 54);
   CHAIN.position.copy(camera.position).add(V(0, 0, 0)); { const f = V(0, 0, -1).applyQuaternion(camera.quaternion); CHAIN.position.addScaledVector(f, 2.6).add(V(0, -0.9 + Math.sin(t * 2) * 0.05, 0)); CHAIN.rotation.set(0.2, camera.rotation.y + 0.9, Math.sin(t * 1.5) * 0.1); CHAIN.visible = t > T.sklaven && t < T.aliens + 0.6; }
@@ -125,17 +127,17 @@ shot(T.s3, T.s4, (lt, t, d) => orbit(lt, d, V(0, 10, 40), 105, 38, -0.1, 0.75, 5
 shot(T.s4, T.s5, (lt, t, d) => camSpline(lt, d, [V(VX + 34, 30, VZ + 42), V(VX + 14, 13, VZ + 20), V(VX + 3, 5.5, VZ + 9)], [V(VX - 6, 0, VZ - 6), V(VX - 4, 1, VZ - 4), V(VX - 3, 1.2, VZ - 2)], ease.io, 50, 46), { sun: [VX, 0, VZ], fill: 0.6, r: 30 });
 // 5) Brot, Bier, Arzt
 shot(T.s5, T.s6, (lt, t, d) => { if (t < T.knochen - 0.2) camSpline(t - T.s5, T.knochen - 0.2 - T.s5, [V(VX - 5.5, 2.2, VZ + 6.5), V(VX - 1.4, 1.9, VZ + 5.0)], [V(VX - 2.2, 1.5, VZ + 0.6), V(VX - 0.6, 1.5, VZ + 0.6)], ease.sine, 44, 40);
-  else camSpline(t - T.knochen + 0.2, T.s6 - T.knochen + 0.2, [V(VX + 3.8, 1.9, VZ + 4.6), V(VX + 3.6, 1.8, VZ + 3.8)], [V(VX + 3.4, 1.3, VZ + 1.2)], ease.sine, 42, 38); }, { sun: [VX, 0, VZ], fill: 1.2, r: 10 });
+  else camSpline(t - T.knochen + 0.2, T.s6 - T.knochen + 0.2, [V(VX + 4.2, 2.2, VZ + 7.6), V(VX + 3.9, 2.1, VZ + 6.6)], [V(VX + 3.4, 1.2, VZ + 1.2)], ease.sine, 44, 42); }, { sun: [VX, 0, VZ], fill: 1.2, r: 10 });
 // 6) Steinbruch
-shot(T.s6, T.s7, (lt, t, d) => camSpline(lt, d, [V(QX - 4, 6, QZ + 8), V(QX - 7, 2.2, QZ - 1.0)], [V(QX - 7, 0.6, QZ - 8), V(QX - 7, 1.1, QZ - 7)], ease.io, 48, 44), { sun: [QX, 0, QZ], fill: 0.6, r: 22 });
+shot(T.s6, T.s7, (lt, t, d) => camSpline(lt, d, [V(QX - 4, 6, QZ + 8), V(QX - 8, 3.2, QZ + 2.5)], [V(QX - 7, 0.6, QZ - 8), V(QX - 7, 1.1, QZ - 7)], ease.io, 48, 44), { sun: [QX, 0, QZ], fill: 0.6, r: 22 });
 // 7) Boot mit rotem Granit auf dem Nil
 shot(T.s7, T.s8, (lt, t, d) => { const b = BOAT.position; camSpline(lt, d, [V(b.x + 16, 4, b.z - 14), V(b.x + 9, 2.2, b.z - 4)], [V(b.x, 1.5, b.z), V(b.x, 1.3, b.z + 1)], ease.sine, 46, 44); if (t > T.assuan) camSign(SIGNS.km, 0, 0.22, 0.9, (t - T.assuan) / 0.35); }, { sun: [NILE_X, 0, 60], fill: 0, r: 24 });
 // 8) Merer und sein Papyrus
-shot(T.s8, T.s9, (lt, t, d) => { const p = PAPY.position; camSpline(lt, d, [p.clone().add(V(0.05, 0.3, -1.1)), p.clone().add(V(2.6, 1.4, -5.6))], [p.clone(), p.clone().add(V(0, 0.5, 0.3))], ease.io, 40, 46); }, { sun: [NILE_X, 0, 40], fill: 1.2, r: 14 });
+shot(T.s8, T.s9, (lt, t, d) => { const p = PAPY.position; camSpline(lt, d, [p.clone().add(V(0.6, 0.6, -3.2)), p.clone().add(V(2.6, 1.4, -6.2))], [p.clone(), p.clone().add(V(0, 0.5, 0.3))], ease.io, 40, 46); }, { sun: [NILE_X, 0, 40], fill: 1.2, r: 14 });
 // 9) Schlitten + Wasser (Seite)
-shot(T.s9, T.s10, (lt, t, d) => { const z = SZ; camSpline(lt, d, [V(LANE - 8.5, 3.2, z + 4.5), V(LANE - 4.6, 1.6, z - 4.5)], [V(LANE, 1.0, z - 2.5), V(LANE, 0.8, z - 2.2)], ease.sine, 46, 42); }, { sun: [LANE, 0, 100], fill: 0.8, r: 14 });
+shot(T.s9, T.s10, (lt, t, d) => { const z = SZ; camSpline(lt, d, [V(LANE - 8.5, 3.2, z + 4.5), V(LANE - 6.5, 2.6, z - 5.5)], [V(LANE, 1.0, z - 2.5), V(LANE, 0.8, z - 2.2)], ease.sine, 46, 42); }, { sun: [LANE, 0, 100], fill: 0.8, r: 14 });
 // 10) Bodenkamera an den Kufen: nasser Sand
-shot(T.s10, T.s11, (lt, t, d) => { const z = SZ; camSpline(lt, d, [V(LANE - 1.6, 0.22, z - 3.0), V(LANE - 1.3, 0.3, z - 2.6)], [V(LANE - 0.6, 0.15, z - 1.4), V(LANE - 0.6, 0.2, z - 1.0)], ease.sine, 50, 46); if (t > T.halb) camSign(SIGNS.kraft, 0, 0.22, 0.62, (t - T.halb) / 0.35); }, { sun: [LANE, 0, 100], fill: 1.0, r: 8 });
+shot(T.s10, T.s11, (lt, t, d) => { const z = SZ; camSpline(lt, d, [V(LANE - 3.2, 0.9, z - 4.2), V(LANE - 2.6, 0.8, z - 3.4)], [V(LANE - 0.6, 0.3, z - 1.2), V(LANE - 0.6, 0.3, z - 1.0)], ease.sine, 50, 46); if (t > T.halb) camSign(SIGNS.kraft, 0, 0.22, 0.62, (t - T.halb) / 0.35); }, { sun: [LANE, 0, 100], fill: 1.0, r: 8 });
 // 11) Orbit um Pyramide + Rampe, Theorien
 shot(T.s11, T.s12, (lt, t, d) => { orbit(lt, d, V(0, 14, 16), 112, 44, 0.2, 1.5, 48);
   if (t > T.gerade && t < T.zickzack) camSign(SIGNS.ger, 0, 0.22, 0.4, (t - T.gerade) / 0.3);
@@ -148,10 +150,10 @@ shot(T.s13, T.s14, (lt, t, d) => camSpline(lt, d, [V(120, 22, 80), V(95, 34, 105
 // 14) Fertig: Froschperspektive, 146 m
 shot(T.s14, T.s15, (lt, t, d) => { camSpline(lt, d, [V(34, 1.5, PB + 46), V(22, 1.2, PB + 34)], [V(0, 30, 0), V(0, 40, 0)], ease.sine, 60, 62); if (t > T.meter) camSign(SIGNS.h146, 0, 0.24, 0.5, (t - T.meter) / 0.35); }, { sun: [0, 0, PB], r: 60 });
 // 15) Kommentarfrage: Arbeiter schaut in die Kamera
-shot(T.s15, T.s16, (lt, t, d) => { const h = headW(PL); camSpline(lt, d, [h.clone().add(V(0.6, 0.05, 2.4)), h.clone().add(V(0.45, 0.0, 1.8))], [h.clone().add(V(0, -0.15, 0))], ease.sine, 44, 40); hand(t, 0.01); }, { sun: [LANE, 0, 70], fill: 1.2, r: 10 });
+shot(T.s15, T.s16, (lt, t, d) => { const h = headW(PL); camSpline(lt, d, [h.clone().add(V(1.0, 0.1, 5.2)), h.clone().add(V(0.7, 0.05, 4.4))], [h.clone().add(V(0, -0.6, 0))], ease.sine, 46, 44); hand(t, 0.01); }, { sun: [LANE, 0, 70], fill: 1.2, r: 10 });
 // 16) Loop: Kran-Fahrt runter zum Aufseher
 shot(T.s16, T.s17, (lt, t, d) => { const z = SZ; if (t < T.aufseher2 - 0.3) camSpline(t - T.s16, T.aufseher2 - 0.3 - T.s16, [V(LANE - 40, 40, z + 40), V(LANE + 10, 10, z - 14), V(LANE - 0.6, 2.8, z - 9.6)], [V(0, 12, 20), V(LANE, 2, z - 3), V(LANE - 1.6, 1.8, z - 4)], ease.io, 52, 44);
-  else { const b = headW(BOSS), h = headW(PL); camSpline(t - T.aufseher2 + 0.3, T.s17 - T.aufseher2 + 0.3, [V(LANE - 0.6, 2.8, z - 9.6), V(LANE - 1.3, 2.4, z - 8.2)], [b.clone().lerp(h, 0.3).add(V(0, -0.2, 0))], ease.out, 58, 50); hand(t, 0.015); } }, { sun: [LANE, 0, 100], fill: 0.8, r: 22 });
+  else { const b = headW(BOSS), h = headW(PL); camSpline(t - T.aufseher2 + 0.3, T.s17 - T.aufseher2 + 0.3, [far(V(LANE - 0.6, 2.8, z - 9.6), b, h), far(V(LANE - 1.3, 2.4, z - 8.2), b, h)], [b.clone().lerp(h, 0.5).add(V(0, -0.5, 0))], ease.out, 54, 50); hand(t, 0.015); } }, { sun: [LANE, 0, 100], fill: 0.8, r: 22 });
 // 17) Outro: Steigflug, fertige Pyramide im Abendlicht
 shot(T.s17, T.ende + 1, (lt, t, d) => camSpline(lt, d, [V(60, 8, 140), V(40, 60, 200)], [V(0, 20, 0), V(0, 25, 0)], ease.sine, 50, 52), { sun: [0, 0, 0], r: 80 });
 // =====================================================================
