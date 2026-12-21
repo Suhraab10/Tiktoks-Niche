@@ -6,7 +6,7 @@ import json, re, subprocess, sys, os, difflib, urllib.request
 import numpy as np
 S = json.load(open("skript.json"))
 VOICE = os.environ.get("VS_VOICE", "cab3806c")  # „Junge-Standard“ (VoiceStudio male teenager; Referenz aus dem alten 58-Audio) – Wahl des Creators
-FULL, MAXGAP, FADE = "assets/voice/full.mp3", 0.28, 0.012
+FULL, MAXGAP, FADE = "assets/voice/full.mp3", float(os.environ.get("VS_MAXGAP", "0.28")), 0.012
 TEMPO = float(open("tools/voice_tempo.txt").read()) if os.path.exists("tools/voice_tempo.txt") else 1.0  # kein atempo: Tempo kommt nativ aus VoiceStudio (speed), sonst klingt es robotisch
 segs = [(i, s) for i, s in enumerate(S) if not s.get("drop")]
 clean = lambda t: re.sub(r"\[[^\]]*\]\s*", "", t).strip()

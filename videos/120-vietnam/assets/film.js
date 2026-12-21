@@ -521,22 +521,22 @@ function fx(t) {
 const S = []; const shot = (s, e, f, o = {}) => S.push({ s, e, f, sunP: o.sun || [0, 0, 0], fill: o.fill ?? 0, r: o.r || 30 });
 const SQ = (t, i = 1) => [SARGE, PL, G2, G3][i].root.position.clone();
 // 0) Drohne übers Blätterdach → Sturz auf den Trupp
-shot(0, T.s1, (lt, t, d) => { if (t < T.jahr) { camSpline(t, T.jahr, [V(PIT.x + 0.2, 1.9, PIT.z + 0.4), V(PIT.x + 0.1, 0.4, PIT.z + 0.15), V(PIT.x, -0.75, PIT.z)], [V(PIT.x, -1.9, PIT.z - 0.05)], ease.in, 72, 52); shakeCam(t, 0.012 + 0.03 * smooth(T.jahr - 0.8, T.jahr, t)); camera.rotateZ(Math.sin(t * 2.4) * 0.12); return; }
+shot(0, T.s1, (lt, t, d) => { if (t < T.jahr) { camSpline(t, T.jahr, [V(PIT.x + 0.2, 1.9, PIT.z + 0.4), V(PIT.x + 0.1, 0.9, PIT.z + 0.15), V(PIT.x, 0.25, PIT.z)], [V(PIT.x, -1.9, PIT.z - 0.05)], ease.in, 72, 44); shakeCam(t, 0.012 + 0.03 * smooth(T.jahr - 0.8, T.jahr, t)); camera.rotateZ(Math.sin(t * 2.4) * 0.12); return; }
   const p = SQ(t, 1); camSpline(t - T.jahr, T.s1 - T.jahr, [P3(p.z + 26, 0.8, 4.2), P3(p.z + 11, 1.2, 4.2), V(p.x + 2.6, 2.9, p.z + 3.0)], [P3(p.z + 14, 0, 1.6), P3(p.z, 0, 1.6), V(p.x - 0.2, 1.5, p.z - 2)], ease.out, 58, 44); }, { sun: [0, 0, 2], r: 24 });
 // 1) Bodenkamera zwischen Farnen
 shot(T.s1, T.s2, (lt, t, d) => { const h = headW(PL); if (t < T.tausende) { camSpline(lt, T.tausende - T.s1, [h.clone().add(V(-2.6, -0.8, -3.4)), h.clone().add(V(-1.2, -0.7, -1.9))], [h.clone().add(V(0, -0.15, 0))], ease.out, 50, 40); hand(t, 0.01); return; }
-  const u = smooth(T.tausende, T.s2, t), a = -0.6 + u * 1.9; camera.position.set(h.x + Math.sin(a) * 4.2, 0.35, h.z - Math.cos(a) * 4.2); camera.lookAt(h.x, 2.2, h.z + 1.5); camera.fov = 66; camera.updateProjectionMatrix(); }, { sun: [0, 0, 2], fill: 1.5, r: 14 });
+  const u = smooth(T.tausende, T.s2, t), a = -0.6 + u * 1.9; camera.position.set(h.x + Math.sin(a) * 3.0, h.y + 0.4, h.z - Math.cos(a) * 3.0); camera.lookAt(h.x, h.y - 0.2, h.z); camera.fov = 52; camera.updateProjectionMatrix(); }, { sun: [0, 0, 2], fill: 1.5, r: 14 });
 // 2) „Weil sie unter dir sind“ – Stiefel, dann Erdschnitt
-shot(T.s2, T.s3, (lt, t, d) => { if (t < T.unter) { const p = PL.root.position; camSpline(t - T.s2, T.unter - T.s2, [V(p.x + 1.3, 0.25, p.z + 1.4), V(p.x + 0.9, 0.12, p.z + 0.9)], [V(p.x, 0.25, p.z)], ease.out, 46, 40); }
-  else { const R = ROOM.l1a; camSpline(t - T.unter, T.s3 - T.unter, [V(R.cx + 2.9, UGY - 1.6, 3.6), V(R.cx + 2.5, UGY - 2.0, 2.4)], [V(R.cx + 2.0, UGY - 2.3, -0.5), V(R.cx + 2.0, UGY - 2.2, -0.5)], ease.sine, 46, 40); } }, { sun: [0, 0, 0], fill: 2, r: 14 });
+shot(T.s2, T.s3, (lt, t, d) => { if (t < T.unter) { const p = PL.root.position; camSpline(t - T.s2, T.unter - T.s2, [V(p.x + 1.8, 1.9, p.z + 2.4), V(p.x + 1.1, 1.2, p.z + 1.5)], [V(p.x, 0.1, p.z - 0.6)], ease.out, 50, 44); }
+  else { const R = ROOM.l1a; camSpline(t - T.unter, T.s3 - T.unter, [V(R.cx + 3.5, UGY - 0.6, 9.0), V(R.cx + 2.6, UGY - 1.2, 6.8)], [V(R.cx + 2.0, UGY - 1.4, -0.5), V(R.cx + 2.0, UGY - 1.8, -0.5)], ease.sine, 50, 46); } }, { sun: [0, 0, 0], fill: 2, r: 14 });
 // 3) Frage: hohe Schräge über den Pfad
 shot(T.s3, T.s4, (lt, t, d) => { const p = SQ(t, 0); camSpline(lt, d, [P3(p.z - 10, 0, 6.5), P3(p.z - 8.5, 0, 5.5)], [V(p.x, 1, p.z + 2)], ease.sine, 46, 44); }, { sun: [0, 0, -2], r: 20 });
 // 4) Grube: hinter den Stiefeln, dann aus der Grube nach oben
 shot(T.s4, T.s5, (lt, t, d) => { if (t < T.boden) camSpline(t - T.s4, T.boden - T.s4, [P3(PIT.z + 7.5, -1.0, 1.1), P3(PIT.z + 4.8, -0.8, 0.8)], [PL.root.position.clone().add(V(0, 0.7, -1.2))], ease.out, 58, 46);
-  else if (t < T.punji) { camSpline(t - T.boden, T.punji - T.boden, [V(PIT.x - 0.5, -1.75, PIT.z - 0.55), V(PIT.x - 0.4, -1.85, PIT.z - 0.5)], [V(PIT.x + 0.3, 1.2, PIT.z + 0.9)], ease.out, 62, 58); shakeCam(t, 0.01 * Math.exp(-(t - T.boden) * 3)); }
+  else if (t < T.punji) { camSpline(t - T.boden, T.punji - T.boden, [V(PIT.x + 0.7, 2.6, PIT.z + 1.5), V(PIT.x + 0.3, 1.3, PIT.z + 0.6)], [V(PIT.x, -1.5, PIT.z)], ease.out, 56, 48); shakeCam(t, 0.01 * Math.exp(-(t - T.boden) * 3)); }
   else camSpline(t - T.punji, T.s5 - T.punji, [V(PIT.x + 1.6, 2.2, PIT.z + 1.7), V(PIT.x + 1.2, 2.0, PIT.z + 1.3)], [V(PIT.x, -1.6, PIT.z)], ease.sine, 50, 46); }, { sun: [PIT.x, 0, PIT.z], fill: 1.5, r: 8 });
 // 5) Makro auf die Spitzen
-shot(T.s5, T.s6, (lt, t, d) => { const a = 0.4 + ease.io(clamp(lt / d)) * 2.4, r = lerp(0.85, 0.5, lt / d); camera.position.set(PIT.x + Math.sin(a) * r, lerp(-0.6, -1.05, lt / d), PIT.z + Math.cos(a) * r); camera.lookAt(PIT.x, -1.25, PIT.z); camera.fov = lerp(52, 40, lt / d); camera.updateProjectionMatrix(); }, { sun: [PIT.x, 0, PIT.z], fill: 2.2, r: 6 });
+shot(T.s5, T.s6, (lt, t, d) => { const a = 0.4 + ease.io(clamp(lt / d)) * 2.4, r = lerp(0.6, 0.4, lt / d); camera.position.set(PIT.x + Math.sin(a) * r, lerp(1.3, 0.45, ease.io(clamp(lt / d))), PIT.z + Math.cos(a) * r); camera.lookAt(PIT.x, -1.5, PIT.z); camera.fov = lerp(52, 40, lt / d); camera.updateProjectionMatrix(); }, { sun: [PIT.x, 0, PIT.z], fill: 2.2, r: 6 });
 // 6) Getragen – Kamera fährt rückwärts vor ihnen
 shot(T.s6, T.s7, (lt, t, d) => { const h = headW(G3); camSpline(lt, d, [h.clone().add(V(2.4, 1.0, -6.2)), h.clone().add(V(-1.2, 0.6, -4.9))], [h.clone().add(V(0, -0.5, 0))], ease.io, 50, 44); hand(t, 0.012); }, { sun: [0, 0, -4], fill: 1.4, r: 10 });
 // 7) Draht entlang zur Granate
@@ -544,7 +544,7 @@ shot(T.s7, T.s8, (lt, t, d) => camSpline(lt, d, [V(WX - 0.9, 0.26, WZ - 1.3), V(
 // 8) Froschperspektive: Kugel schwingt herab
 shot(T.s8, T.s9, (lt, t, d) => { camSpline(lt, d, [P3(MZ - 3.5, 1.8, 0.45), P3(MZ - 3.0, 1.6, 0.5)], [V(MX, 6.5, MZ + 0.5), V(MX, 2.4, MZ + 1)], ease.sine, 62, 58); camera.lookAt(MACE.position.clone().lerp(V(MX, 2.2, MZ), 0.35)); }, { sun: [MX, 0, MZ], fill: 1.2, r: 14 });
 // 9) Makro Patrone
-shot(T.s9, T.s10, (lt, t, d) => { camSpline(lt, d, [V(CX + 0.9, 0.45, CZ - 2.0), V(CX + 0.6, 0.3, CZ - 1.5)], [V(CX, 0.2, CZ)], ease.out, 50, 42); if (t > T.feuert) shakeCam(t, 0.02 * Math.exp(-(t - T.feuert) * 5)); }, { sun: [CX, 0, CZ], fill: 1.5, r: 5 });
+shot(T.s9, T.s10, (lt, t, d) => { camSpline(lt, d, [V(CX + 1.4, 1.4, CZ - 1.9), V(CX + 0.8, 0.85, CZ - 1.1)], [V(CX, 0.1, CZ)], ease.out, 50, 42); if (t > T.feuert) shakeCam(t, 0.02 * Math.exp(-(t - T.feuert) * 5)); }, { sun: [CX, 0, CZ], fill: 1.5, r: 5 });
 // 10) Erdschnitt: Rückfahrt über das ganze Diorama
 shot(T.s10, T.s11, (lt, t, d) => camSpline(lt, d, [V(-14, UGY + 1.0, 4), V(-6, UGY - 2, 18), V(0, UGY - 4.5, 30)], [V(-15, UGY - 2, 0), V(-6, UGY - 4, 0), V(0, UGY - 5.5, 0)], ease.io, 44, 46), { sun: [0, UGY, 0], r: 30 });
 // 11) Fahrt durch die Räume → Rauch tritt weit weg aus
