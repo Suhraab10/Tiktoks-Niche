@@ -2,7 +2,7 @@
 // Video 120 „Die Fallen im Vietnamkrieg“ – Figuren, Effekte, Kamera (reine Funktion von t)
 // =====================================================================
 const ALL = [PL, SARGE, G2, G3, BIG, RAT, ...VC, TOUR];
-function show(c) { c.root.visible = true; resetPose(c); c.root.rotation.order = "YXZ"; c.root.scale.setScalar(c.sc); c.closed = 0; }
+function show(c) { c.root.visible = true; resetPose(c); c.neck.scale.setScalar(c.o.headScale || 1.32); c.root.rotation.order = "YXZ"; c.root.scale.setScalar(c.sc); c.closed = 0; }
 function at(c, x, y, z, yaw) { show(c); c.root.position.set(x, y, z); c.root.rotation.y = yaw; return c; }
 function walkTo(c, a, b, t0, t1, t, sp = 7) { const u = clamp((t - t0) / (t1 - t0)); const p = a.clone().lerp(b, u); const d = b.clone().sub(a); at(c, p.x, p.y, p.z, Math.atan2(d.x, d.z)); if (u > 0 && u < 1) walkPose(c, t * sp + c.o.seed, 0.9, 0.9); return u; }
 const headW = (c) => { c.root.updateMatrixWorld(true); return c.neck.localToWorld(V(0, HC, 0)); };
@@ -37,13 +37,13 @@ function cast(t) {
   if (IN(T.s9, T.s10, t)) { const k = smooth(T.drauftritt - 0.5, T.drauftritt, t); const p = at(PL, CX + 0.05, 0, CZ + lerp(1.4, 0.18, k), Math.PI); walkPose(p, t * 5, 0.8 * (1 - k), 0.3); p.legs[0].rotation.x = lerp(-0.6, 0, k); rifle(p); }
   // 11) Diorama bewohnt
   if (IN(T.s10, T.s12, t)) { const Rs = ROOM.sleep, Rk = ROOM.kitchen, Rh = ROOM.hosp;
-    const a = at(VC[1], Rs.cx, Rs.cy - 0.55, -1.2, Math.PI / 2); a.root.rotation.z = Math.PI / 2; a.root.rotation.x = 0; a.closed = 1; a.root.position.y += Math.sin(t * 1.2) * 0.03;
+    const a = at(VC[1], Rs.cx + 1.2, Rs.cy - 0.55, -1.2, 0); a.neck.scale.setScalar(1); a.root.rotation.z = Math.PI / 2; a.root.rotation.x = 0; a.closed = 1; a.root.position.y += Math.sin(t * 1.2) * 0.03;
     const b = at(VC[0], Rk.cx - 1.2, UGY + Rk.y0, -1.3, 0.9); b.arms[1].rotation.set(-1.2 + Math.sin(t * 5) * 0.3, 0, -0.3); b.neck.rotation.x = 0.4;
-    const c = at(VC[2], Rh.cx - 0.6, Rh.cy - 0.15, -1.4, Math.PI / 2); c.root.rotation.z = Math.PI / 2; c.closed = 0.7; c.expr = "fear";
+    const c = at(VC[2], Rh.cx + 1.3, Rh.cy - 0.1, -1.4, 0); c.root.rotation.z = Math.PI / 2; c.closed = 0.7; c.neck.scale.setScalar(1); c.expr = "fear";
     const r = walkTo(RAT, V(ROOM.l2.x0 + 1, UGY + ROOM.l2.y0, -0.5), V(ROOM.l2.x0 + 5, UGY + ROOM.l2.y0, -0.5), T.s10, T.s12, t, 4); if (t > T.s10) { RAT.root.position.y += 0.12; RAT.root.rotation.y = Math.PI / 2; crawl(RAT, t); } }
   // 12) Falltür
   if (IN(T.s12, T.s13, t)) { const k = smooth(T.s12 + 0.2, T.falltueren + 0.3, t); const v = at(VC[0], DOOR.x, -2.0 * k, DOOR.z, 0.4); v.arms[1].rotation.set(-2.9, 0, -0.1); v.expr = "squint";
-    if (t > T.eng - 0.6) { const b = walkTo(BIG, V(DOOR.x - 3, 0, DOOR.z + 3), V(DOOR.x - 0.75, 0, DOOR.z + 0.75), T.eng - 0.6, T.amerikaner, t, 6); rifle(BIG); BIG.expr = t > T.amerikaner ? "shock" : "squint"; if (t > T.amerikaner) { BIG.neck.rotation.x = 0.6; BIG.arms.forEach((a, i) => a.rotation.set(-0.4, 0, i ? -0.9 : 0.9)); } } }
+    if (t > T.eng - 0.6) { const b = walkTo(BIG, V(DOOR.x - 3.5, 0, DOOR.z - 2.5), V(DOOR.x - 1.0, 0, DOOR.z - 0.9), T.eng - 0.6, T.amerikaner, t, 6); rifle(BIG); BIG.expr = t > T.amerikaner ? "shock" : "squint"; if (t > T.amerikaner) { BIG.neck.rotation.x = 0.6; BIG.arms.forEach((a, i) => a.rotation.set(-0.4, 0, i ? -0.9 : 0.9)); } } }
   // 13–14) Tunnelratte in Ebene 3
   if (IN(T.s13, T.s15, t)) { const R = ROOM.l3, x = lerp(-9.5, -5.6, smooth(T.s13, T.skorpione, t)); const r = at(RAT, x, UGY + R.y0 + 0.12, -0.5, Math.PI / 2); crawl(RAT, t < T.schlangen ? t : T.schlangen); r.expr = t > T.schlangen ? "fear" : "squint";
     if (t > T.schlangen) { r.arms[1].rotation.set(-2.2, 0, -0.1); r.neck.rotation.x = -1.0; }
@@ -110,14 +110,14 @@ shot(T.s7, T.s8, (lt, t, d) => camSpline(lt, d, [V(WX - 0.9, 0.26, WZ - 1.3), V(
 // 8) Froschperspektive: Kugel schwingt herab
 shot(T.s8, T.s9, (lt, t, d) => { camSpline(lt, d, [P3(MZ - 3.5, 1.8, 0.45), P3(MZ - 3.0, 1.6, 0.5)], [V(MX, 6.5, MZ + 0.5), V(MX, 2.4, MZ + 1)], ease.sine, 62, 58); camera.lookAt(MACE.position.clone().lerp(V(MX, 2.2, MZ), 0.35)); }, { sun: [MX, 0, MZ], fill: 1.2, r: 14 });
 // 9) Makro Patrone
-shot(T.s9, T.s10, (lt, t, d) => { camSpline(lt, d, [V(CX + 0.55, 0.32, CZ - 1.15), V(CX + 0.35, 0.2, CZ - 0.8)], [V(CX, 0.1, CZ)], ease.out, 42, 34); if (t > T.feuert) shakeCam(t, 0.02 * Math.exp(-(t - T.feuert) * 5)); }, { sun: [CX, 0, CZ], fill: 1.5, r: 5 });
+shot(T.s9, T.s10, (lt, t, d) => { camSpline(lt, d, [V(CX + 0.9, 0.45, CZ - 2.0), V(CX + 0.6, 0.3, CZ - 1.5)], [V(CX, 0.2, CZ)], ease.out, 50, 42); if (t > T.feuert) shakeCam(t, 0.02 * Math.exp(-(t - T.feuert) * 5)); }, { sun: [CX, 0, CZ], fill: 1.5, r: 5 });
 // 10) Erdschnitt: Rückfahrt über das ganze Diorama
 shot(T.s10, T.s11, (lt, t, d) => camSpline(lt, d, [V(-14, UGY + 1.0, 4), V(-6, UGY - 2, 18), V(0, UGY - 4.5, 30)], [V(-15, UGY - 2, 0), V(-6, UGY - 4, 0), V(0, UGY - 5.5, 0)], ease.io, 44, 46), { sun: [0, UGY, 0], r: 30 });
 // 11) Fahrt durch die Räume → Rauch tritt weit weg aus
 shot(T.s11, T.s12, (lt, t, d) => { const k = (t < T.lazarett ? 0 : t < T.kuechen ? 1 : t < T.rauch ? 2 : 3); const X = [ROOM.sleep.cx, ROOM.hosp.cx, ROOM.kitchen.cx, 14][k], Y = [ROOM.sleep.cy, ROOM.hosp.cy, ROOM.kitchen.cy, UGY - 1.2][k];
   const s0 = [T.s11, T.lazarett, T.kuechen, T.rauch][k], s1 = [T.lazarett, T.kuechen, T.rauch, T.s12][k]; camSpline(t - s0, s1 - s0, [V(X - 1.2, Y + 0.8, k === 3 ? 12 : 5.2), V(X + 0.6, Y + 0.5, k === 3 ? 10 : 4.2)], [V(X, Y - 0.2, -1.2), V(X + 1, Y - 0.1, -1.2)], ease.sine, 44, 40); }, { sun: [4, UGY, 0], fill: 1.5, r: 16 });
 // 12) Falltür
-shot(T.s12, T.s13, (lt, t, d) => camSpline(lt, d, [V(DOOR.x + 2.4, 1.2, DOOR.z + 2.2), V(DOOR.x + 1.8, 1.4, DOOR.z + 2.4)], [V(DOOR.x, 0.2, DOOR.z), V(DOOR.x - 0.4, 0.9, DOOR.z + 0.3)], ease.sine, 50, 50), { sun: [DOOR.x, 0, DOOR.z], fill: 1.2, r: 8 });
+shot(T.s12, T.s13, (lt, t, d) => camSpline(lt, d, [V(DOOR.x + 3.4, 2.6, DOOR.z + 3.0), V(DOOR.x + 2.8, 2.8, DOOR.z + 3.6)], [V(DOOR.x, 0.2, DOOR.z), V(DOOR.x - 0.4, 1.2, DOOR.z + 0.3)], ease.sine, 56, 54), { sun: [DOOR.x, 0, DOOR.z], fill: 1.2, r: 8 });
 // 13) Tunnelratte kriecht auf uns zu
 shot(T.s13, T.s14, (lt, t, d) => { const R = ROOM.l3, p = RAT.root.position; camSpline(lt, d, [V(p.x + 4.4, UGY + R.y0 + 0.5, -0.5), V(p.x + 2.5, UGY + R.y0 + 0.55, -0.5)], [V(p.x, UGY + R.y0 + 0.3, -0.5)], ease.out, 64, 52); hand(t, 0.006); }, { sun: [0, UGY, 0], fill: 0.8, r: 10 });
 // 14) Über die Schulter: Lichtkegel erfasst Schlange + Skorpione

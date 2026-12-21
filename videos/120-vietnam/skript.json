@@ -1,14 +1,14 @@
 [
  {
   "who": "N",
-  "text": "Ein falscher Schritt im Vietnamkrieg, und du fällst auf zwanzig Bambusspitzen. 1967: Du bist US-Soldat, und dein Kommandant schickt dich als Ersten nach vorne.",
-  "tts": "Ein falscher Schritt im Vietnamkrieg, und du fällst auf zwanzig Bambusspitzen. Neunzehnhundertsiebenundsechzig: Du bist US-Soldat, und dein Kommandant schickt dich als Ersten nach vorne.",
+  "text": "Ein falscher Schritt im Vietnamkrieg, und du fällst auf zwanzig Bambusspitzen. 1967: Du bist US-Soldat, und dieser Piç von Kommandant schickt dich als Ersten nach vorne.",
+  "tts": "Ein falscher Schritt im Vietnamkrieg, und du fällst auf zwanzig Bambusspitzen. Neunzehnhundertsiebenundsechzig: Du bist US-Soldat, und dieser Pietsch von Kommandant schickt dich als Ersten nach vorne.",
   "pause_after": 0.05
  },
  {
   "who": "N",
-  "text": "Es ist heiß, alles ist grün, und irgendwo hier verstecken sich Tausende Kämpfer. Aber du siehst keinen einzigen.",
-  "tts": "Es ist heiß, alles ist grün, und irgendwo hier verstecken sich Tausende Kämpfer. Aber du siehst keinen einzigen.",
+  "text": "Es ist heiß, alles ist grün, und irgendwo hier verstecken sich Tausende Kämpfer. Aber du siehst keinen einzigen, Digga.",
+  "tts": "Es ist heiß, alles ist grün, und irgendwo hier verstecken sich Tausende Kämpfer. Aber du siehst keinen einzigen, Digga.",
   "pause_after": 0.05
  },
  {
@@ -31,8 +31,8 @@
  },
  {
   "who": "N",
-  "text": "Die Spitzen waren oft mit Dreck beschmiert, damit sich die Wunde entzündet. Und das Gemeine: Sie sollten oft gar nicht töten. Gleich mehr.",
-  "tts": "Die Spitzen waren oft mit Dreck beschmiert, damit sich die Wunde entzündet. Und das Gemeine: Sie sollten oft gar nicht töten. Gleich mehr.",
+  "text": "Die Spitzen waren oft mit Dreck beschmiert, damit sich die Wunde entzündet. Komplett krank. Und das Gemeine: Sie sollten oft gar nicht töten. Gleich mehr.",
+  "tts": "Die Spitzen waren oft mit Dreck beschmiert, damit sich die Wunde entzündet. Komplett krank. Und das Gemeine: Sie sollten oft gar nicht töten. Gleich mehr.",
   "pause_after": 0.05
  },
  {
@@ -55,8 +55,8 @@
  },
  {
   "who": "N",
-  "text": "Oder eine einzelne Patrone in einem Bambusrohr. Wer drauftritt, drückt sie auf einen Nagel, und sie feuert.",
-  "tts": "Oder eine einzelne Patrone in einem Bambusrohr. Wer drauftritt, drückt sie auf einen Nagel, und sie feuert.",
+  "text": "Oder eine einzelne Patrone in einem Bambusrohr. Wer drauftritt, drückt sie auf einen Nagel, und sie feuert. Einfach wild.",
+  "tts": "Oder eine einzelne Patrone in einem Bambusrohr. Wer drauftritt, drückt sie auf einen Nagel, und sie feuert. Einfach wild.",
   "pause_after": 0.05
  },
  {
@@ -97,8 +97,8 @@
  },
  {
   "who": "N",
-  "text": "Hättest du dich in die Tunnel getraut? Schreib's in die Kommentare.",
-  "tts": "Hättest du dich in die Tunnel getraut? Schreib's in die Kommentare.",
+  "text": "Hättest du dich in die Tunnel getraut, oder wärst du direkt raus, Bro? Schreib's in die Kommentare.",
+  "tts": "Hättest du dich in die Tunnel getraut, oder wärst du direkt raus, Bro? Schreib's in die Kommentare.",
   "pause_after": 0.05
  },
  {
