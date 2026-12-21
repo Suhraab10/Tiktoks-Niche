@@ -477,7 +477,7 @@ function cast(t) {
       EXPL.userData.smoke.forEach((m, i) => { const a = i * 0.7; m.position.set(Math.cos(a) * e * 1.1, 0.3 + e * (0.9 + (i % 3) * 0.3), Math.sin(a) * e * 1.1); m.scale.setScalar(0.4 + e * 1.4); m.material.opacity = 0.85 * (1 - clamp(e / 3.5)); });
       EXPL.userData.dirt.forEach((m, i) => { const a = i * 2.39, v = 2.5 + (i % 4); m.position.set(Math.cos(a) * v * 0.35 * e, Math.max(-0.2, v * e - 4.9 * e * e), Math.sin(a) * v * 0.35 * e); m.rotation.set(e * 9 + i, e * 7, 0); }); } }
   // 8) Stachelkugel
-  if (IN(T.s8, T.s9, t)) { const p = walkTo(PL, P3(MZ + 4.5), P3(MZ + 0.1), T.s8, T.kugel, t, 6); rifle(PL); const hit = T.kugel + 0.71; if (t > hit) { const k = smooth(hit, hit + 0.3, t); PL.root.position.x += 1.6 * k; thrown(PL, k); PL.root.rotation.z = -0.4 * k; } else if (t > T.kugel) { const k = smooth(T.kugel, T.kugel + 0.4, t); PL.expr = "shock"; PL.root.position.y -= 0.55 * k; PL.legs.forEach((l) => (l.rotation.x = -1.2 * k)); PL.arms.forEach((a, i) => a.rotation.set(-2.6 * k, 0, (i ? -0.5 : 0.5) * k)); PL.neck.rotation.x = -0.5 * k; } }
+  if (IN(T.s8, T.s9, t)) { const p = walkTo(PL, P3(MZ + 4.5), P3(MZ + 0.1), T.s8, T.kugel, t, 6); rifle(PL); const hit = T.brust; if (t > hit) { const k = smooth(hit, hit + 0.3, t); PL.root.position.x += 1.6 * k; thrown(PL, k); PL.root.rotation.z = -0.4 * k; } else if (t > T.brust - 0.45) { const k = smooth(T.brust - 0.45, T.brust, t) * 0.4; PL.expr = "shock"; PL.root.position.y -= 0.55 * k; PL.legs.forEach((l) => (l.rotation.x = -1.2 * k)); PL.arms.forEach((a, i) => a.rotation.set(-2.6 * k, 0, (i ? -0.5 : 0.5) * k)); PL.neck.rotation.x = -0.5 * k; } }
   // 9) Patronenfalle – nur der Stiefel
   if (IN(T.s9, T.s10, t)) { const k = smooth(T.drauftritt - 0.5, T.drauftritt, t); const p = at(PL, CX + 0.05, 0, CZ + lerp(1.4, 0.18, k), Math.PI); walkPose(p, t * 5, 0.8 * (1 - k), 0.3); p.legs[0].rotation.x = lerp(-0.6, 0, k); rifle(p); if (t > T.feuert) { const k2 = smooth(T.feuert, T.feuert + 0.2, t); p.legs[0].rotation.x = -1.4 * k2; p.arms[0].rotation.set(-0.6 * k2, 0, 0.2); p.arms[1].rotation.set(-0.5, 0, -0.2); p.root.rotation.x = 0.35 * k2; p.root.position.y += Math.abs(Math.sin(t * 9)) * 0.14 * k2; p.expr = "fear"; p.talk = 0.6 * k2; } }
   // 11) Diorama bewohnt
@@ -509,7 +509,7 @@ function fx(t) {
   // Granate: Stift raus
   const kr = smooth(T.beruehrt + 0.1, T.beruehrt + 0.4, t); GREN.userData.ring.position.set(0.06 - 0.25 * kr, 0.1 - 0.06 * kr, 0.02 + 0.1 * kr); WIRE.position.z = WZ - 0.12 * smooth(T.beruehrt, T.beruehrt + 0.2, t);
   // Stachelkugel: hängt oben, schwingt ab T.kugel
-  const ks = t - T.kugel, th = ks < 0 ? -1.05 : -1.05 * Math.cos(Math.min(ks, 6) * 2.2) * Math.exp(-ks * 0.25); const L = 7.6;
+  const ks = t - (T.brust - 0.71), th = ks < 0 ? -1.05 : -1.05 * Math.cos(Math.min(ks, 6) * 2.2) * Math.exp(-ks * 0.25); const L = 7.6;
   MACE.position.set(MPIV.x + Math.sin(th) * L, MPIV.y - Math.cos(th) * L, MPIV.z); MACE.rotation.set(0, t * 0.6, th); ROPE.position.copy(MPIV); ROPE.scale.set(1, L - 0.55, 1); ROPE.rotation.set(0, 0, th);
   SPARK.visible = IN(T.feuert, T.feuert + 0.35, t); SPARK.position.set(CX, 0.12, CZ); SPARK.scale.setScalar(0.4 + 2.4 * (1 - (t - T.feuert) / 0.35));
   // Falltür: offen bis VC unten
@@ -545,7 +545,7 @@ shot(T.s2, T.s3, (lt, t, d) => { if (t < T.unter) { const p = PL.root.position; 
 shot(T.s3, T.s4, (lt, t, d) => { const p = SQ(t, 0); camSpline(lt, d, [P3(p.z - 10, 0, 6.5), P3(p.z - 8.5, 0, 5.5)], [V(p.x, 1, p.z + 2)], ease.sine, 46, 44); }, { sun: [0, 0, -2], r: 20 });
 // 4) Grube: hinter den Stiefeln, dann aus der Grube nach oben
 shot(T.s4, T.s5, (lt, t, d) => { if (t < T.boden) camSpline(t - T.s4, T.boden - T.s4, [P3(PIT.z + 7.5, -1.0, 1.1), P3(PIT.z + 4.8, -0.8, 0.8)], [PL.root.position.clone().add(V(0, 0.7, -1.2))], ease.out, 58, 46);
-  else if (t < T.punji) { camSpline(t - T.boden, T.punji - T.boden, [V(PIT.x + 1.2, 2.6, PIT.z - 4.4), V(PIT.x + 0.8, 2.2, PIT.z - 3.8)], [V(PIT.x, 0.0, PIT.z)], ease.out, 52, 50); shakeCam(t, 0.01 * Math.exp(-(t - T.boden) * 3)); }
+  else if (t < T.punji) { camSpline(t - T.boden, T.punji - T.boden, [V(PIT.x + 1.2, 2.6, PIT.z - 4.6), V(PIT.x + 0.8, 2.4, PIT.z - 4.3)], [V(PIT.x, 0.6, PIT.z)], ease.out, 52, 50); shakeCam(t, 0.01 * Math.exp(-(t - T.boden) * 3)); }
   else camSpline(t - T.punji, T.s5 - T.punji, [V(PIT.x + 2.8, 3.0, PIT.z - 2.8), V(PIT.x + 2.4, 2.8, PIT.z - 2.4)], [V(PIT.x, -0.1, PIT.z)], ease.sine, 50, 48); }, { sun: [PIT.x, 0, PIT.z], fill: 1.5, r: 8 });
 // 5) Makro auf die Spitzen
 shot(T.s5, T.s6, (lt, t, d) => { const a = 0.4 + ease.io(clamp(lt / d)) * 2.4, r = lerp(0.6, 0.4, lt / d); camera.position.set(PIT.x + Math.sin(a) * r, lerp(1.3, 0.45, ease.io(clamp(lt / d))), PIT.z + Math.cos(a) * r); camera.lookAt(PIT.x, -1.5, PIT.z); camera.fov = lerp(52, 40, lt / d); camera.updateProjectionMatrix(); }, { sun: [PIT.x, 0, PIT.z], fill: 2.2, r: 6 });
@@ -598,8 +598,8 @@ function renderAt(t) { TUL.intensity = 0;
   if (IN(T.s5, T.s6, t) && t > T.gleich) g.dark.value = 0.35 * smooth(T.gleich, T.gleich + 0.5, t);
   if (IN(T.feuert, T.feuert + 0.3, t)) { g.flash.value = 0.55 * (1 - (t - T.feuert) / 0.3); g.flashCol.value.set("#ff3a2a"); }
   const hitF = (t0, a, col, dur = 0.35) => { if (IN(t0, t0 + dur, t)) { g.flash.value = a * (1 - (t - t0) / dur); g.flashCol.value.set(col); } };
-  hitF(T.stuerzt + 0.3, 0.5, "#ff3a2a"); hitF(T.stiefel, 0.35, "#ff3a2a"); hitF(T.boom, 0.95, "#ffb050", 0.5); hitF(T.kugel + 0.71, 0.6, "#ff3a2a");
-  if (IN(T.boom, T.boom + 1.2, t)) shakeCam(t, 0.05 * Math.exp(-(t - T.boom) * 3)); if (IN(T.kugel + 0.71, T.kugel + 1.3, t)) shakeCam(t, 0.03 * Math.exp(-(t - T.kugel - 0.71) * 4));
+  hitF(T.stuerzt + 0.3, 0.5, "#ff3a2a"); hitF(T.stiefel, 0.35, "#ff3a2a"); hitF(T.boom, 0.95, "#ffb050", 0.5); hitF(T.brust, 0.6, "#ff3a2a");
+  if (IN(T.boom, T.boom + 1.2, t)) shakeCam(t, 0.05 * Math.exp(-(t - T.boom) * 3)); if (IN(T.brust, T.brust + 0.6, t)) shakeCam(t, 0.03 * Math.exp(-(t - T.brust) * 4));
   if (dusk) { g.warm.value = 0.45; g.vig.value = 0.55; }
   if (tun) g.vig.value = 0.7;
   if (today) { g.sat.value = 1.2; g.warm.value = 0; }
