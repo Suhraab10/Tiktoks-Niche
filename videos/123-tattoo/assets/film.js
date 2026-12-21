@@ -341,10 +341,10 @@ const DERM = M("#e98a8c", { roughness: 0.55 }); const FAT = M("#f2cf72", { rough
   // Hintergrund-Wand (rosa) + Glanz
   const bg = mesh(new THREE.PlaneGeometry(80, 40), M("#4a1622", { roughness: 1 }), 0, -2, -12); SK.add(bg); }
 // Blutgefäß + Blutkörperchen, Lymphgefäß + Lymphknoten
-const VESS = cyl(0.26, 0.26, 12, M("#c22a3a", { roughness: 0.3, transparent: true, opacity: 0.75 }), 20); VESS.rotation.z = Math.PI / 2; VESS.position.set(0, -2.5, -0.35); SK.add(VESS);
+const VESS = cyl(0.26, 0.26, 12, M("#c22a3a", { roughness: 0.3, transparent: true, opacity: 0.75 }), 20); VESS.rotation.z = Math.PI / 2; VESS.position.set(0, -2.5, 0.02); SK.add(VESS);
 const RBC = Array.from({ length: 16 }, () => { const d = cyl(0.12, 0.12, 0.05, M("#e0303e", { roughness: 0.35 }), 14); d.rotation.set(0.3, 0, Math.PI / 2); SK.add(d); return d; });
-const LYMV = cyl(0.17, 0.17, 7, M("#d8ec90", { roughness: 0.25, transparent: true, opacity: 0.7 }), 18); LYMV.rotation.z = Math.PI / 2; LYMV.position.set(1.2, -3.55, -0.3); SK.add(LYMV);
-const NODE = sph(0.75, M("#b8dc6a", { roughness: 0.35 }), 28); NODE.scale.set(1.35, 0.85, 0.8); NODE.position.set(5.1, -3.55, -0.3); SK.add(NODE);
+const LYMV = cyl(0.17, 0.17, 7, M("#d8ec90", { roughness: 0.25, transparent: true, opacity: 0.7 }), 18); LYMV.rotation.z = Math.PI / 2; LYMV.position.set(1.2, -3.55, 0.02); SK.add(LYMV);
+const NODE = sph(0.75, M("#b8dc6a", { roughness: 0.35 }), 28); NODE.scale.set(1.35, 0.85, 0.8); NODE.position.set(5.1, -3.55, 0.0); SK.add(NODE);
 const LYMINK = Array.from({ length: 10 }, () => { const s = sph(0.05, M("#1a1c34", { roughness: 0.3 }), 10); SK.add(s); return s; });
 // Farbkörner (in der Lederhaut, erscheinen mit den Stichen) + rote Körner + Laser-Staub
 const INKN = 170; const INK = new THREE.InstancedMesh(new THREE.SphereGeometry(1, 12, 9), new THREE.MeshStandardMaterial({ color: "#ffffff", roughness: 0.25 }), INKN); INK.frustumCulled = false; SK.add(INK);
@@ -437,7 +437,7 @@ function fx(t) {
   { const r = mulberry32(9); for (let i = 0; i < 400; i++) { const k = INKP[i % INKN]; const p = k.p.clone().add(V((r() - 0.5) * 0.4 * lasered, (r() - 0.5) * 0.4 * lasered, (r() - 0.5) * 0.2 * lasered)); const s = lasered > 0.05 ? 0.014 + r() * 0.012 : 0; m4.compose(p, q, V(s, s, s)); DUST.setMatrixAt(i, m4); } DUST.instanceMatrix.needsUpdate = true; }
   // Oberhaut erneuert sich: Hornschicht wandert nach oben, Schuppen lösen sich (nur Effekt in Szene 5)
   // Blut fließt
-  RBC.forEach((d, i) => { const x = ((t * 0.9 + i * 0.75) % 12) - 6; d.position.set(x, -2.5 + Math.sin(i * 2.1) * 0.12, -0.32 + Math.cos(i * 1.7) * 0.1); d.rotation.x = t * 1.5 + i; });
+  RBC.forEach((d, i) => { const x = ((t * 0.9 + i * 0.75) % 12) - 6; d.position.set(x, -2.5 + Math.sin(i * 2.1) * 0.12, 0.02 + Math.cos(i * 1.7) * 0.08); d.rotation.x = t * 1.5 + i; });
   // Alarm (rotes Glühen) bei Wunde, Entzündung
   const alarm = IN(T.wunde, T.s8, t) ? 0.35 + Math.sin(t * 8) * 0.15 : IN(T.entz, T.laser, t) ? 0.6 + Math.sin(t * 6) * 0.2 : red && IN(T.allergie, T.s12, t) ? 0.5 + Math.sin(t * 7) * 0.2 : 0; SKGLOW.forEach((g) => (g.material.opacity = alarm));
   // Fresszellen
@@ -447,7 +447,7 @@ function fx(t) {
     g.userData.eyes.forEach((e) => { e.scale.y = stuck ? 0.55 : 1; e.rotation.z = stuck ? (e.position.x > 0 ? -0.25 : 0.25) : 0; }); g.userData.mouth.scale.set(t > T.schlucken && t < T.stecken ? 1.6 : 1.2, t > T.schlucken && t < T.stecken ? 1.6 + Math.abs(Math.sin(t * 10)) : 0.5, 0.4);
     if (IN(T.aufgegeben, T.s11, t)) { g.rotation.z = Math.sin(t * 1.5 + i) * 0.08; g.position.y -= 0.05; } else g.rotation.z = 0; });
   // Lymphe → Knoten färbt sich
-  const ly = IN(T.s10, T.s11, t); LYMINK.forEach((s, i) => { s.visible = ly; const u = ((t - T.s10) * 0.35 + i / LYMINK.length) % 1; s.position.set(lerp(-2.0, 4.6, u), -3.55 + Math.sin(u * 20 + i) * 0.06, -0.3 + Math.cos(i) * 0.08); });
+  const ly = IN(T.s10, T.s11, t); LYMINK.forEach((s, i) => { s.visible = ly; const u = ((t - T.s10) * 0.35 + i / LYMINK.length) % 1; s.position.set(lerp(-2.0, 4.6, u), -3.55 + Math.sin(u * 20 + i) * 0.06, 0.04 + Math.cos(i) * 0.06); });
   NODE.material.color.set("#b8dc6a").lerp(new THREE.Color("#3a3d5a"), t >= T.s10 ? smooth(T.faerben - 0.8, T.faerben + 0.6, t) : 0);
   BOTTLES.forEach((b, i) => { b.rotation.z = IN(T.s12, T.s13, t) && t > T.verboten && [0, 3, 6, 9].includes(i) ? 0.0 : 0; b.visible = !(IN(T.s12, T.s13, t) && t > T.verboten + 0.4 && [0, 6, 9].includes(i)); });
 }
@@ -481,7 +481,7 @@ shot(T.s8, T.s9, (lt, t, d) => { const m = MACS[1].position.clone().add(SK.posit
 // 9) Aufgegeben: Orbit um die vollgefressenen Zellen
 shot(T.s9, T.s10, (lt, t, d) => { const c = SV(0, -1.6, 0.35); const a = -0.6 + ease.io(clamp(lt / d)) * 1.0; camera.position.set(c.x + Math.sin(a) * 3.0, c.y + 0.6, c.z + Math.cos(a) * 3.0); camera.lookAt(c); camera.fov = 48; camera.updateProjectionMatrix(); if (t > T.lost) camSign(SIGNS.lost, 0, 0.3, 0.42, (t - T.lost) / 0.3); }, SKO);
 // 10) Lymphe: Fahrt das Gefäß entlang zum Knoten
-shot(T.s10, T.s11, (lt, t, d) => { camSpline(lt, d, [SV(-1.5, -2.6, 2.6), SV(2.2, -3.0, 2.8), SV(4.2, -3.2, 3.0)], [SV(-0.5, -3.5, 0), SV(3, -3.5, 0), SV(5.1, -3.55, -0.3)], ease.io, 52, 46); if (t > T.lymph) camSign(SIGNS.lymph, 0, 0.3, 0.62, (t - T.lymph) / 0.3); }, SKO);
+shot(T.s10, T.s11, (lt, t, d) => { camSpline(lt, d, [SV(-1.5, -2.6, 2.6), SV(2.2, -3.0, 2.8), SV(4.2, -3.2, 3.0)], [SV(-0.5, -3.5, 0), SV(3, -3.5, 0), SV(5.1, -3.55, 0)], ease.io, 52, 46); if (t > T.lymph) camSign(SIGNS.lymph, 0, 0.3, 0.62, (t - T.lymph) / 0.3); }, SKO);
 // 11) Was ist drin: Farbkörner in Farbe, Rot glüht
 shot(T.s11, T.s12, (lt, t, d) => { camSpline(lt, d, [SV(-1.2, -0.9, 2.6), SV(0.6, -1.2, 1.9)], [SV(0, -1.5, 0.1)], ease.sine, 46, 40); if (t > T.allergie) camSign(SIGNS.rot, 0, 0.3, 0.86, (t - T.allergie) / 0.3); }, SKO);
 // 12) EU: Regal mit Farben, Flaschen verschwinden
