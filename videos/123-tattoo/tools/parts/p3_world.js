@@ -29,7 +29,7 @@ const wallTex = canvasTex(256, 256, (c, w, h) => { c.fillStyle = "#24363e"; c.fi
   const fac = M("#3a2a36", { roughness: 0.9 }); plain(9, 4.2, 0.1, fac, -5.2, 2.1, 4.26); plain(9, 4.2, 0.1, fac, 5.2, 2.1, 4.26); plain(1.4, 1.9, 0.1, fac, 0, 3.25, 4.26);
   const st = mesh(new THREE.PlaneGeometry(40, 30).rotateX(-Math.PI / 2), M("#2a2a30", { roughness: 0.4, metalness: 0.2 }), 0, -0.01, 19); st.receiveShadow = true; ZONE.add(st);
   const sg = signMesh("INK STUDIO", 3.2, 0.8, "#00000000", "#ff2bd6", 300, { transparent: true, glow: 2.4 }); sg.position.set(0, 3.0, 4.34); ZONE.add(sg); }
-const neonIn = signMesh("TATTOO", 2.6, 0.7, "#00000000", "#00e5ff", 330, { transparent: true, glow: 2.6 }); neonIn.position.set(0, 2.55, -3.98); ZONE.add(neonIn);
+const neonIn = signMesh("TATTOO", 2.6, 0.7, "#00000000", "#00e5ff", 250, { transparent: true, glow: 2.6 }); neonIn.position.set(0, 2.55, -3.98); ZONE.add(neonIn);
 const pinkL = new THREE.PointLight("#ff4fd8", 6, 9, 1.4); pinkL.position.set(-2.8, 2.6, -2.5); ZONE.add(pinkL);
 const cyanL = new THREE.PointLight("#3ae0ff", 6, 9, 1.4); cyanL.position.set(2.6, 2.6, -3.0); ZONE.add(cyanL);
 const ringL = new THREE.PointLight("#fff4e6", 10, 6, 1.2); ringL.position.set(0.8, 2.7, -1.2); ZONE.add(ringL);
@@ -116,9 +116,38 @@ mk("fress", "Fresszellen", "#9ad8ff", 4.4, 160); mk("lymph", "Lymphknoten", "#c8
 mk("lost", "💀 lost", "#ffffff", 3.4, 180);
 // Stirn-Tattoo (Schrift wächst mit dem Stechen)
 const tatC = document.createElement("canvas"); tatC.width = 512; tatC.height = 160; const tatT = new THREE.CanvasTexture(tatC); tatT.colorSpace = THREE.SRGBColorSpace; let tatLast = -1;
-function tatDraw(u) { const q = Math.round(u * 60) / 60; if (q === tatLast) return; tatLast = q; const c = tatC.getContext("2d"); c.clearRect(0, 0, 512, 160); c.save(); c.beginPath(); c.rect(0, 0, 512 * q, 160); c.clip(); c.font = "128px 'Lilita One'"; c.textAlign = "center"; c.textBaseline = "middle"; c.fillStyle = "#16182e"; c.fillText("SUCUK", 256, 88); c.restore(); tatT.needsUpdate = true; }
+// Stirn-Tattoo: Kony selbst, liegend im Stuhl, Tinte mit Schraffur-Schattierung
+const tatFull = document.createElement("canvas"); tatFull.width = 512; tatFull.height = 160;
+{ const c = tatFull.getContext("2d"), ink = "#16182e"; c.strokeStyle = ink; c.fillStyle = ink; c.lineCap = c.lineJoin = "round";
+  const hatch = (clip, step, ang) => { c.save(); clip(); c.clip(); c.lineWidth = 2.2; c.beginPath(); for (let k = -300; k < 800; k += step) { c.moveTo(k, 0); c.lineTo(k + Math.tan(ang) * 160, 160); } c.stroke(); c.restore(); };
+  // Liegestuhl
+  c.lineWidth = 7; c.beginPath(); c.moveTo(70, 70); c.lineTo(150, 112); c.lineTo(330, 112); c.lineTo(440, 96); c.stroke(); c.lineWidth = 5; c.beginPath(); c.moveTo(200, 112); c.lineTo(185, 150); c.moveTo(310, 112); c.lineTo(325, 150); c.moveTo(160, 150); c.lineTo(350, 150); c.stroke();
+  // Beine
+  const legs = () => { c.beginPath(); c.moveTo(300, 84); c.lineTo(430, 72); c.lineTo(432, 94); c.lineTo(300, 106); c.closePath(); };
+  legs(); c.lineWidth = 5; c.stroke(); hatch(() => { c.beginPath(); c.rect(300, 90, 140, 20); }, 7, 0.5);
+  c.beginPath(); c.ellipse(445, 78, 12, 16, 0.2, 0, 7); c.fill();
+  // Oberkörper
+  const body = () => { c.beginPath(); c.moveTo(150, 60); c.quadraticCurveTo(230, 52, 305, 80); c.lineTo(305, 108); c.quadraticCurveTo(220, 106, 140, 100); c.closePath(); };
+  body(); c.lineWidth = 5; c.stroke(); hatch(() => { c.beginPath(); c.rect(140, 88, 170, 22); }, 6, 0.6);
+  // Arm + Kette
+  c.lineWidth = 9; c.beginPath(); c.moveTo(185, 74); c.quadraticCurveTo(225, 96, 262, 86); c.stroke();
+  c.lineWidth = 3; c.setLineDash([4, 4]); c.beginPath(); c.arc(150, 72, 26, 0.4, 1.6); c.stroke(); c.setLineDash([]);
+  // Kopf (Glatze) mit Schattenseite
+  const head = () => { c.beginPath(); c.arc(112, 52, 40, 0, Math.PI * 2); };
+  head(); c.lineWidth = 5; c.stroke(); hatch(() => { c.beginPath(); c.arc(112, 52, 40, Math.PI * 0.15, Math.PI * 1.05); c.closePath(); }, 6, -0.5);
+  c.lineWidth = 2; c.beginPath(); c.arc(98, 36, 9, 3.6, 5.2); c.stroke(); // Glanz
+  // Gesicht: zu, entspannt, leichtes Grinsen
+  c.lineWidth = 4; c.beginPath(); c.arc(95, 46, 6, 0.2, Math.PI - 0.2); c.moveTo(121, 40); c.arc(115, 40, 6, 0.2, Math.PI - 0.2); c.stroke();
+  c.beginPath(); c.arc(100, 64, 12, 0.1, 1.4); c.stroke();
+  c.lineWidth = 3; c.setLineDash([2, 5]); c.beginPath(); c.arc(105, 68, 18, 0.2, 2.2); c.stroke(); c.setLineDash([]); // Stoppeln
+  // Zzz
+  c.font = "bold 30px 'Lilita One'"; c.fillText("z", 158, 30); c.font = "bold 22px 'Lilita One'"; c.fillText("z", 180, 14); }
+const lupC = document.createElement("canvas"); lupC.width = 600; lupC.height = 240; const lupT = new THREE.CanvasTexture(lupC); lupT.colorSpace = THREE.SRGBColorSpace;
+{ const s = new THREE.Mesh(new THREE.PlaneGeometry(4, 1.6), new THREE.MeshBasicMaterial({ map: lupT, transparent: true, depthTest: false, toneMapped: false })); s.renderOrder = 11; s.visible = false; ZONE.add(s); SIGNS.tat = s; }
+function lupDraw() { const c = lupC.getContext("2d"); c.clearRect(0, 0, 600, 240); c.fillStyle = "#14080c"; c.beginPath(); c.roundRect(4, 4, 592, 232, 40); c.fill(); c.fillStyle = "#c99772"; c.beginPath(); c.roundRect(14, 14, 572, 212, 32); c.fill(); c.drawImage(tatC, 44, 40, 512, 160); lupT.needsUpdate = true; }
+function tatDraw(u) { const q = Math.round(u * 60) / 60; if (q === tatLast) return; tatLast = q; const c = tatC.getContext("2d"); c.clearRect(0, 0, 512, 160); c.save(); c.beginPath(); c.rect(0, 0, 512 * q, 160); c.clip(); c.drawImage(tatFull, 0, 0); c.restore(); tatT.needsUpdate = true; lupDraw(); }
 // ---------- Figuren ----------
 const KONY = tagShadow(makeBlock({ seed: 123, top: "#f1c40f", pants: "#2c3446", shoe: "#f4f2ee", skin: "#c99772", hair: "#1a1410", hairStyle: "bald", chain: "#d8c070", scale: 0.6 }, ZONE));
-const AMINA = tagShadow(makeBlock({ seed: 124, female: true, top: "#111114", sleeve: false, pants: "#1c1c22", shoe: "#111", skin: "#e2b08c", hair: "#1a1410", hairStyle: "bun", brow: "#1a1410", scale: 0.62 }, ZONE));
+const AMINA = tagShadow(makeBlock({ seed: 124, top: "#111114", sleeve: false, pants: "#1c1c22", shoe: "#111", skin: "#d9a582", hair: "#1a1410", hairStyle: "short", beard: true, brow: "#1a1410", scale: 0.62 }, ZONE));
 { const HRF = 0.7 / 1.35, y0 = 0.33, th0 = Math.acos(Math.min(1, (y0 + 0.12) / HRF)); const g = new THREE.SphereGeometry(HRF + 0.004, 32, 12, Math.PI / 2 - 0.62, 1.24, th0 - 0.12, 0.34);
   const TAT = new THREE.Mesh(g, new THREE.MeshStandardMaterial({ map: tatT, transparent: true, roughness: 0.5, depthWrite: false, polygonOffset: true, polygonOffsetFactor: -2 })); KONY.neck.children.find((o) => o.isGroup && o.scale.x > 1.2 && o.position.y > 0.5)?.add(TAT); KONY.tat = TAT; }

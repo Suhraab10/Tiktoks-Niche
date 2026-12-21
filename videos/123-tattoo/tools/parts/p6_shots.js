@@ -75,17 +75,22 @@ function fx(t) {
 // =====================================================================
 const S = []; const shot = (s, e, f, o = {}) => S.push({ s, e, f, sunP: o.sun || [0, 0, 0], fill: o.fill ?? 0, r: o.r || 10 });
 const STU = { sun: [0, 0, -1], fill: 1.2, r: 6 }, SKO = { sun: [SKX, -1.5, 0], fill: 0.8, r: 8 };
-// 0) Hook: Flug durch die Studiotür auf Kony, dann Nah aufs Stechen
-shot(0, T.s1, (lt, t, d) => { const h = headW(KONY), F = FORE(), n = FOREN(); if (t < T.pic) camSpline(t, T.pic, [V(0.3, 1.9, 9.5), V(0, 1.8, 4.6), V(-0.7, 2.1, 0.9)], [V(0, 1.5, -1), h.clone()], ease.io, 56, 46);
-  else if (t < T.name + 0.6) camSpline(t - T.pic, T.name + 0.6 - T.pic, [h.clone().add(V(-1.7, 2.4, 2.7)), h.clone().add(V(-1.3, 2.1, 2.2))], [h.clone().add(V(0, 0.2, 0))], ease.out, 46, 42);
-  else camSpline(t - T.name - 0.6, T.s1 - T.name - 0.6, [F.clone().addScaledVector(n, 1.7).add(V(-0.7, 0, 0.4)), F.clone().addScaledVector(n, 1.2).add(V(-0.45, 0, 0.3))], [F], ease.out, 44, 40);
-  if (IN(T.name - 0.1, T.stirn0, t)) camSign(SIGNS.name, 0, 0.3, 0.62, (t - T.name + 0.1) / 0.3); if (t > T.pic) hand(t, 0.006); }, STU);
-// 1) Kony fragt (Untersicht neben dem Stuhl)
-shot(T.s1, T.s2, (lt, t, d) => { const h = headW(KONY); camSpline(lt, d, [h.clone().add(V(-2.32, 1.59, 2.75)), h.clone().add(V(-1.59, 1.38, 2.10))], [h.clone().add(V(0.14, 0.36, 0.00))], ease.out, 46, 42); hand(t, 0.008); }, STU);
-// 2) Amina: Nah, über Konys Kopf
-shot(T.s2, T.s3, (lt, t, d) => { const h = headW(AMINA); camSpline(lt, d, [h.clone().add(V(-2.4, 0.5, -1.7)), h.clone().add(V(-2.0, 0.4, -1.4))], [h.clone().add(V(0, -0.15, 0))], ease.out, 48, 44); }, STU);
-// 3) Frage: Sturz in die Stirn hinein
-shot(T.s3, T.s4, (lt, t, d) => { const F = FORE(), n = FOREN(); const u = ease.in(clamp(lt / d)); camera.position.copy(F.clone().addScaledVector(n, lerp(1.4, 0.03, u)).add(V(lerp(0.5, 0, u), 0, lerp(0.4, 0, u)))); camera.up.set(0, 1, 0); camera.lookAt(F); camera.fov = lerp(48, 70, u); camera.updateProjectionMatrix(); }, STU);
+// Totale auf Stuhl-Gruppe: Kony + Tätowierer immer komplett im Bild
+const GC = V(0.4, 1.25, -1.15);
+function wide(lt, d, az0, az1, D0, D1, el = 0.35, fov = 58) { const u = ease.io(clamp(lt / d)), a = lerp(az0, az1, u), D = 1.15 * lerp(D0, D1, ease.out(clamp(lt / d)));
+  camera.position.set(GC.x + Math.sin(a) * D * Math.cos(el), Math.min(3.0, GC.y + Math.sin(el) * D), GC.z + Math.cos(a) * D * Math.cos(el)); camera.up.set(0, 1, 0); camera.lookAt(GC); camera.fov = fov; camera.updateProjectionMatrix(); }
+const lupe = (t, t0) => camSign(SIGNS.tat, 0, 0.58, 0.62, (t - t0) / 0.3);
+// 0) Hook: Flug durch die Studiotür, dann Totale auf Kony im Stuhl
+shot(0, T.s1, (lt, t, d) => { if (t < T.pic) camSpline(t, T.pic, [V(0.3, 1.9, 9.5), V(0, 1.9, 5.6), V(-1.6, 2.4, 2.6)], [V(0, 1.4, -1), GC.clone()], ease.io, 56, 46);
+  else if (t < T.name + 0.6) wide(t - T.pic, T.name + 0.6 - T.pic, -0.55, -0.3, 4.6, 4.2, 0.32);
+  else wide(t - T.name - 0.6, T.s1 - T.name - 0.6, -0.15, 0.05, 4.4, 4.1, 0.3);
+  if (IN(T.name - 0.1, T.stirn0, t)) camSign(SIGNS.name, 0, 0.62, 0.62, (t - T.name + 0.1) / 0.3); if (t > T.pic) hand(t, 0.006); }, STU);
+// 1) Kony: „Amena Sucuk!“ (Untersicht, Totale)
+shot(T.s1, T.s2, (lt, t, d) => { wide(lt, d, -0.95, -0.7, 4.5, 4.1, 0.12); hand(t, 0.008); }, STU);
+// 2) Tätowierer antwortet (Gegenseite)
+shot(T.s2, T.s3, (lt, t, d) => wide(lt, d, -1.3, -1.1, 4.4, 4.1, 0.3), STU);
+// 3) Frage: Push auf die Gruppe, Flash in die Haut
+shot(T.s3, T.s4, (lt, t, d) => wide(lt, d, -0.45, -0.25, 4.6, 3.9, 0.45), STU);
 // 4) Haut: Kamera taucht von oben auf die Schnittfläche, Nadel hämmert
 shot(T.s4, T.s5, (lt, t, d) => { if (t < T.nah) camSpline(t - T.s4, T.nah - T.s4, [SV(0.2, 5, 2.5), SV(0.4, 1.6, 4.8)], [SV(0, 0, 0), SV(0, -0.8, 0)], ease.out, 60, 52); else camSpline(t - T.nah, T.s5 - T.nah, [SV(1.9, 0.4, 4.4), SV(1.1, -0.3, 3.6)], [SV(0, -0.6, 0), SV(0, -0.9, 0)], ease.sine, 52, 46);
   if (t > T.k3000) camSign(SIGNS.k3000, 0, 0.3, 0.7, (t - T.k3000) / 0.3); hand(t, 0.01); }, SKO);
@@ -96,9 +101,9 @@ shot(T.s6, T.s7, (lt, t, d) => { camSpline(lt, d, [SV(1.8, -0.2, 3.6), SV(0.8, -
 // 7) Wunde: rotes Pulsieren, Fresszellen rollen an (Totale)
 shot(T.s7, T.s8, (lt, t, d) => { camSpline(lt, d, [SV(0, -0.6, 7.2), SV(0.4, -1.0, 5.6)], [SV(0, -1.4, 0)], ease.sine, 52, 48); if (t > T.fress) camSign(SIGNS.fress, 0, 0.3, 0.6, (t - T.fress) / 0.3); }, SKO);
 // 8) Schlucken: Nah an einer Fresszelle
-shot(T.s8, T.s9, (lt, t, d) => { const m = MACS[1].position.clone().add(SK.position); camSpline(lt, d, [m.clone().add(V(1.4, 0.4, 2.0)), m.clone().add(V(0.6, 0.2, 1.4))], [m.clone().add(V(-0.2, 0, 0))], ease.out, 48, 42); }, SKO);
+shot(T.s8, T.s9, (lt, t, d) => { const m = MACS[1].position.clone().add(SK.position); camSpline(lt, d, [m.clone().add(V(1.6, 0.8, 5.4)), m.clone().add(V(0.9, 0.6, 4.8))], [m.clone().add(V(0.6, 0, 0))], ease.out, 54, 52); }, SKO);
 // 9) Aufgegeben: Orbit um die vollgefressenen Zellen
-shot(T.s9, T.s10, (lt, t, d) => { const c = SV(0, -1.6, 0.35); const a = -0.6 + ease.io(clamp(lt / d)) * 1.0; camera.position.set(c.x + Math.sin(a) * 3.0, c.y + 0.6, c.z + Math.cos(a) * 3.0); camera.lookAt(c); camera.fov = 48; camera.updateProjectionMatrix(); if (t > T.lost) camSign(SIGNS.lost, 0, 0.3, 0.42, (t - T.lost) / 0.3); }, SKO);
+shot(T.s9, T.s10, (lt, t, d) => { const c = SV(0, -1.6, 0.35); const a = -0.6 + ease.io(clamp(lt / d)) * 1.0; camera.position.set(c.x + Math.sin(a) * 5.2, c.y + 0.9, c.z + Math.cos(a) * 5.2); camera.lookAt(c); camera.fov = 48; camera.updateProjectionMatrix(); if (t > T.lost) camSign(SIGNS.lost, 0, 0.3, 0.42, (t - T.lost) / 0.3); }, SKO);
 // 10) Lymphe: Fahrt das Gefäß entlang zum Knoten
 shot(T.s10, T.s11, (lt, t, d) => { camSpline(lt, d, [SV(-1.5, -2.6, 2.6), SV(2.2, -3.0, 2.8), SV(4.2, -3.2, 3.0)], [SV(-0.5, -3.5, 0), SV(3, -3.5, 0), SV(5.1, -3.55, 0)], ease.io, 52, 46); if (t > T.lymph) camSign(SIGNS.lymph, 0, 0.3, 0.62, (t - T.lymph) / 0.3); }, SKO);
 // 11) Was ist drin: Farbkörner in Farbe, Rot glüht
@@ -107,17 +112,16 @@ shot(T.s11, T.s12, (lt, t, d) => { camSpline(lt, d, [SV(-1.2, -0.9, 2.6), SV(0.6
 shot(T.s12, T.s13, (lt, t, d) => { camSpline(lt, d, [V(1.6, 1.7, -1.6), V(2.2, 1.6, -2.4)], [V(2.6, 1.5, -3.7)], ease.out, 50, 44); if (t > T.eu) camSign(SIGNS.eu, 0, 0.3, 0.9, (t - T.eu) / 0.3); }, STU);
 // 13) Nachteile: Entzündung, dann Laser zerschießt Farbe
 shot(T.s13, T.s14, (lt, t, d) => { camSpline(lt, d, [SV(-1.4, 0.4, 3.6), SV(0.9, -0.6, 3.0)], [SV(0, -1.4, 0)], ease.sine, 50, 46); if (t > T.laser) { LASERB.visible = true; LASERB.position.copy(SV(0, -1.5, 0.2)); LASERB.quaternion.identity(); LASERB.scale.set(14, 5, 14); camSign(SIGNS.laser, 0, 0.3, 0.86, (t - T.laser) / 0.3); shakeCam(t, 0.006); } }, SKO);
-// 14) Kony: „Was steht auf meiner Stirn?“
-shot(T.s14, T.s15, (lt, t, d) => { const h = headW(KONY); camSpline(lt, d, [h.clone().add(V(-2.61, 2.03, 2.03)), h.clone().add(V(-1.89, 1.74, 1.59))], [h.clone().add(V(0.00, 0.36, 0.00))], ease.out, 46, 42); }, STU);
-// 15) Amina lacht, Push-in auf die Stirn: SUCUK
-shot(T.s15, T.s16, (lt, t, d) => { if (t < T.sucuk) { const h = headW(AMINA); camSpline(t - T.s15, T.sucuk - T.s15, [h.clone().add(V(-2.4, 0.5, -1.4)), h.clone().add(V(-2.0, 0.4, -1.1))], [h.clone().add(V(0, -0.15, 0))], ease.out, 48, 44); }
-  else { const F = FORE(), n = FOREN(); camSpline(t - T.sucuk, T.s16 - T.sucuk, [F.clone().addScaledVector(n, 1.9).add(V(0.15, 0, 0)), F.clone().addScaledVector(n, 1.3)], [F], ease.out, 40, 36); } }, STU);
+// 14) Kony: „Was ist auf meiner Stirn?“
+shot(T.s14, T.s15, (lt, t, d) => wide(lt, d, -0.6, -0.4, 4.5, 4.1, 0.25), STU);
+// 15) „Du selbst“: Tattoo-Insert
+shot(T.s15, T.s16, (lt, t, d) => { wide(lt, d, -0.35, -0.15, 4.3, 4.0, 0.4); if (t > T.sucuk) lupe(t, T.sucuk); }, STU);
 // 16) Kony flippt aus: Froschperspektive
-shot(T.s16, T.s17, (lt, t, d) => { const h = headW(KONY); camSpline(lt, d, [h.clone().add(V(-2.75, 0.51, 1.45)), h.clone().add(V(-2.17, 0.43, 1.16))], [h.clone().add(V(0.00, 0.36, 0.00))], ease.out, 54, 50); shakeCam(t, 0.008); }, STU);
-// 17) Kommentarfrage: Push-in Gesicht (Tattoo sichtbar)
-shot(T.s17, T.s18, (lt, t, d) => { const h = headW(KONY); camSpline(lt, d, [h.clone().add(V(-0.9, 1.75, 1.9)), h.clone().add(V(-0.6, 1.45, 1.45))], [h.clone().add(V(0, 0.25, 0))], ease.out, 44, 40); }, STU);
-// 18) Loop: Weglasern – zurück zur Hook-Einstellung
-shot(T.s18, T.s19, (lt, t, d) => { const F = FORE(); camSpline(lt, d, [F.clone().add(V(-1.2, 1.3, 1.6)), F.clone().add(V(-0.8, 1.0, 1.1))], [F], ease.sine, 46, 40); }, STU);
+shot(T.s16, T.s17, (lt, t, d) => { wide(lt, d, -0.85, -0.65, 4.2, 3.9, 0.04, 60); shakeCam(t, 0.008); }, STU);
+// 17) Kommentarfrage: Totale, Tattoo-Insert
+shot(T.s17, T.s18, (lt, t, d) => { wide(lt, d, 0.0, -0.25, 4.4, 4.1, 0.4); lupe(t, T.s17); }, STU);
+// 18) Loop: Weglasern
+shot(T.s18, T.s19, (lt, t, d) => wide(lt, d, -0.5, -0.75, 4.4, 4.1, 0.45), STU);
 // 19) Outro: raus durch die Tür
 shot(T.s19, T.ende + 1, (lt, t, d) => camSpline(lt, d, [V(0.3, 1.8, 1.4), V(0, 1.9, 4.4), V(0, 2.6, 10)], [V(0, 1.4, -1.2), V(0, 1.6, -1), V(0, 2.4, 0)], ease.io, 48, 54), STU);
 // =====================================================================
@@ -147,7 +151,7 @@ function renderAt(t) {
   composer.render();
 }
 window.DBG = () => ({ shots: S.length });
-window.DBGPOS = () => { const r = (v) => [v.x, v.y, v.z].map((x) => +x.toFixed(2)); return { kh: r(headW(KONY)), ah: r(headW(AMINA)), fore: r(FORE()), n: r(FOREN()), mach: r(MACH.position), hand: r(AMINA.arms[0].localToWorld(V(0, -1.0, 0.05))) }; };
+window.DBGPOS = () => { const r = (v) => [v.x, v.y, v.z].map((x) => +x.toFixed(2)); return { kh: r(headW(KONY)), ah: r(headW(AMINA)), fore: r(FORE()), n: r(FOREN()), mach: r(MACH.position), hand: r(AMINA.arms[0].localToWorld(V(0, -1.0, 0.05))), feet: r(KONY.legs[0].localToWorld(V(0, -1.0, 0))), ahead: r(headW(AMINA)), afeet: r(AMINA.legs[0].localToWorld(V(0, -1.0, 0))) }; };
 let ready = false, pending = 0;
 window.addEventListener("hf-seek", (e) => { pending = e.detail.time; if (ready) renderAt(e.detail.time); });
 export const ready$ = (async () => { await document.fonts.ready; renderer.compile(ZONE, camera); ready = true; renderAt(pending); window.renderAt = renderAt; window.ready = true; })();

@@ -286,7 +286,7 @@ const wallTex = canvasTex(256, 256, (c, w, h) => { c.fillStyle = "#24363e"; c.fi
   const fac = M("#3a2a36", { roughness: 0.9 }); plain(9, 4.2, 0.1, fac, -5.2, 2.1, 4.26); plain(9, 4.2, 0.1, fac, 5.2, 2.1, 4.26); plain(1.4, 1.9, 0.1, fac, 0, 3.25, 4.26);
   const st = mesh(new THREE.PlaneGeometry(40, 30).rotateX(-Math.PI / 2), M("#2a2a30", { roughness: 0.4, metalness: 0.2 }), 0, -0.01, 19); st.receiveShadow = true; ZONE.add(st);
   const sg = signMesh("INK STUDIO", 3.2, 0.8, "#00000000", "#ff2bd6", 300, { transparent: true, glow: 2.4 }); sg.position.set(0, 3.0, 4.34); ZONE.add(sg); }
-const neonIn = signMesh("TATTOO", 2.6, 0.7, "#00000000", "#00e5ff", 330, { transparent: true, glow: 2.6 }); neonIn.position.set(0, 2.55, -3.98); ZONE.add(neonIn);
+const neonIn = signMesh("TATTOO", 2.6, 0.7, "#00000000", "#00e5ff", 250, { transparent: true, glow: 2.6 }); neonIn.position.set(0, 2.55, -3.98); ZONE.add(neonIn);
 const pinkL = new THREE.PointLight("#ff4fd8", 6, 9, 1.4); pinkL.position.set(-2.8, 2.6, -2.5); ZONE.add(pinkL);
 const cyanL = new THREE.PointLight("#3ae0ff", 6, 9, 1.4); cyanL.position.set(2.6, 2.6, -3.0); ZONE.add(cyanL);
 const ringL = new THREE.PointLight("#fff4e6", 10, 6, 1.2); ringL.position.set(0.8, 2.7, -1.2); ZONE.add(ringL);
@@ -373,10 +373,39 @@ mk("fress", "Fresszellen", "#9ad8ff", 4.4, 160); mk("lymph", "Lymphknoten", "#c8
 mk("lost", "💀 lost", "#ffffff", 3.4, 180);
 // Stirn-Tattoo (Schrift wächst mit dem Stechen)
 const tatC = document.createElement("canvas"); tatC.width = 512; tatC.height = 160; const tatT = new THREE.CanvasTexture(tatC); tatT.colorSpace = THREE.SRGBColorSpace; let tatLast = -1;
-function tatDraw(u) { const q = Math.round(u * 60) / 60; if (q === tatLast) return; tatLast = q; const c = tatC.getContext("2d"); c.clearRect(0, 0, 512, 160); c.save(); c.beginPath(); c.rect(0, 0, 512 * q, 160); c.clip(); c.font = "128px 'Lilita One'"; c.textAlign = "center"; c.textBaseline = "middle"; c.fillStyle = "#16182e"; c.fillText("SUCUK", 256, 88); c.restore(); tatT.needsUpdate = true; }
+// Stirn-Tattoo: Kony selbst, liegend im Stuhl, Tinte mit Schraffur-Schattierung
+const tatFull = document.createElement("canvas"); tatFull.width = 512; tatFull.height = 160;
+{ const c = tatFull.getContext("2d"), ink = "#16182e"; c.strokeStyle = ink; c.fillStyle = ink; c.lineCap = c.lineJoin = "round";
+  const hatch = (clip, step, ang) => { c.save(); clip(); c.clip(); c.lineWidth = 2.2; c.beginPath(); for (let k = -300; k < 800; k += step) { c.moveTo(k, 0); c.lineTo(k + Math.tan(ang) * 160, 160); } c.stroke(); c.restore(); };
+  // Liegestuhl
+  c.lineWidth = 7; c.beginPath(); c.moveTo(70, 70); c.lineTo(150, 112); c.lineTo(330, 112); c.lineTo(440, 96); c.stroke(); c.lineWidth = 5; c.beginPath(); c.moveTo(200, 112); c.lineTo(185, 150); c.moveTo(310, 112); c.lineTo(325, 150); c.moveTo(160, 150); c.lineTo(350, 150); c.stroke();
+  // Beine
+  const legs = () => { c.beginPath(); c.moveTo(300, 84); c.lineTo(430, 72); c.lineTo(432, 94); c.lineTo(300, 106); c.closePath(); };
+  legs(); c.lineWidth = 5; c.stroke(); hatch(() => { c.beginPath(); c.rect(300, 90, 140, 20); }, 7, 0.5);
+  c.beginPath(); c.ellipse(445, 78, 12, 16, 0.2, 0, 7); c.fill();
+  // Oberkörper
+  const body = () => { c.beginPath(); c.moveTo(150, 60); c.quadraticCurveTo(230, 52, 305, 80); c.lineTo(305, 108); c.quadraticCurveTo(220, 106, 140, 100); c.closePath(); };
+  body(); c.lineWidth = 5; c.stroke(); hatch(() => { c.beginPath(); c.rect(140, 88, 170, 22); }, 6, 0.6);
+  // Arm + Kette
+  c.lineWidth = 9; c.beginPath(); c.moveTo(185, 74); c.quadraticCurveTo(225, 96, 262, 86); c.stroke();
+  c.lineWidth = 3; c.setLineDash([4, 4]); c.beginPath(); c.arc(150, 72, 26, 0.4, 1.6); c.stroke(); c.setLineDash([]);
+  // Kopf (Glatze) mit Schattenseite
+  const head = () => { c.beginPath(); c.arc(112, 52, 40, 0, Math.PI * 2); };
+  head(); c.lineWidth = 5; c.stroke(); hatch(() => { c.beginPath(); c.arc(112, 52, 40, Math.PI * 0.15, Math.PI * 1.05); c.closePath(); }, 6, -0.5);
+  c.lineWidth = 2; c.beginPath(); c.arc(98, 36, 9, 3.6, 5.2); c.stroke(); // Glanz
+  // Gesicht: zu, entspannt, leichtes Grinsen
+  c.lineWidth = 4; c.beginPath(); c.arc(95, 46, 6, 0.2, Math.PI - 0.2); c.moveTo(121, 40); c.arc(115, 40, 6, 0.2, Math.PI - 0.2); c.stroke();
+  c.beginPath(); c.arc(100, 64, 12, 0.1, 1.4); c.stroke();
+  c.lineWidth = 3; c.setLineDash([2, 5]); c.beginPath(); c.arc(105, 68, 18, 0.2, 2.2); c.stroke(); c.setLineDash([]); // Stoppeln
+  // Zzz
+  c.font = "bold 30px 'Lilita One'"; c.fillText("z", 158, 30); c.font = "bold 22px 'Lilita One'"; c.fillText("z", 180, 14); }
+const lupC = document.createElement("canvas"); lupC.width = 600; lupC.height = 240; const lupT = new THREE.CanvasTexture(lupC); lupT.colorSpace = THREE.SRGBColorSpace;
+{ const s = new THREE.Mesh(new THREE.PlaneGeometry(4, 1.6), new THREE.MeshBasicMaterial({ map: lupT, transparent: true, depthTest: false, toneMapped: false })); s.renderOrder = 11; s.visible = false; ZONE.add(s); SIGNS.tat = s; }
+function lupDraw() { const c = lupC.getContext("2d"); c.clearRect(0, 0, 600, 240); c.fillStyle = "#14080c"; c.beginPath(); c.roundRect(4, 4, 592, 232, 40); c.fill(); c.fillStyle = "#c99772"; c.beginPath(); c.roundRect(14, 14, 572, 212, 32); c.fill(); c.drawImage(tatC, 44, 40, 512, 160); lupT.needsUpdate = true; }
+function tatDraw(u) { const q = Math.round(u * 60) / 60; if (q === tatLast) return; tatLast = q; const c = tatC.getContext("2d"); c.clearRect(0, 0, 512, 160); c.save(); c.beginPath(); c.rect(0, 0, 512 * q, 160); c.clip(); c.drawImage(tatFull, 0, 0); c.restore(); tatT.needsUpdate = true; lupDraw(); }
 // ---------- Figuren ----------
 const KONY = tagShadow(makeBlock({ seed: 123, top: "#f1c40f", pants: "#2c3446", shoe: "#f4f2ee", skin: "#c99772", hair: "#1a1410", hairStyle: "bald", chain: "#d8c070", scale: 0.6 }, ZONE));
-const AMINA = tagShadow(makeBlock({ seed: 124, female: true, top: "#111114", sleeve: false, pants: "#1c1c22", shoe: "#111", skin: "#e2b08c", hair: "#1a1410", hairStyle: "bun", brow: "#1a1410", scale: 0.62 }, ZONE));
+const AMINA = tagShadow(makeBlock({ seed: 124, top: "#111114", sleeve: false, pants: "#1c1c22", shoe: "#111", skin: "#d9a582", hair: "#1a1410", hairStyle: "short", beard: true, brow: "#1a1410", scale: 0.62 }, ZONE));
 { const HRF = 0.7 / 1.35, y0 = 0.33, th0 = Math.acos(Math.min(1, (y0 + 0.12) / HRF)); const g = new THREE.SphereGeometry(HRF + 0.004, 32, 12, Math.PI / 2 - 0.62, 1.24, th0 - 0.12, 0.34);
   const TAT = new THREE.Mesh(g, new THREE.MeshStandardMaterial({ map: tatT, transparent: true, roughness: 0.5, depthWrite: false, polygonOffset: true, polygonOffsetFactor: -2 })); KONY.neck.children.find((o) => o.isGroup && o.scale.x > 1.2 && o.position.y > 0.5)?.add(TAT); KONY.tat = TAT; }
 // =====================================================================
@@ -456,17 +485,22 @@ function fx(t) {
 // =====================================================================
 const S = []; const shot = (s, e, f, o = {}) => S.push({ s, e, f, sunP: o.sun || [0, 0, 0], fill: o.fill ?? 0, r: o.r || 10 });
 const STU = { sun: [0, 0, -1], fill: 1.2, r: 6 }, SKO = { sun: [SKX, -1.5, 0], fill: 0.8, r: 8 };
-// 0) Hook: Flug durch die Studiotür auf Kony, dann Nah aufs Stechen
-shot(0, T.s1, (lt, t, d) => { const h = headW(KONY), F = FORE(), n = FOREN(); if (t < T.pic) camSpline(t, T.pic, [V(0.3, 1.9, 9.5), V(0, 1.8, 4.6), V(-0.7, 2.1, 0.9)], [V(0, 1.5, -1), h.clone()], ease.io, 56, 46);
-  else if (t < T.name + 0.6) camSpline(t - T.pic, T.name + 0.6 - T.pic, [h.clone().add(V(-1.7, 2.4, 2.7)), h.clone().add(V(-1.3, 2.1, 2.2))], [h.clone().add(V(0, 0.2, 0))], ease.out, 46, 42);
-  else camSpline(t - T.name - 0.6, T.s1 - T.name - 0.6, [F.clone().addScaledVector(n, 1.7).add(V(-0.7, 0, 0.4)), F.clone().addScaledVector(n, 1.2).add(V(-0.45, 0, 0.3))], [F], ease.out, 44, 40);
-  if (IN(T.name - 0.1, T.stirn0, t)) camSign(SIGNS.name, 0, 0.3, 0.62, (t - T.name + 0.1) / 0.3); if (t > T.pic) hand(t, 0.006); }, STU);
-// 1) Kony fragt (Untersicht neben dem Stuhl)
-shot(T.s1, T.s2, (lt, t, d) => { const h = headW(KONY); camSpline(lt, d, [h.clone().add(V(-2.32, 1.59, 2.75)), h.clone().add(V(-1.59, 1.38, 2.10))], [h.clone().add(V(0.14, 0.36, 0.00))], ease.out, 46, 42); hand(t, 0.008); }, STU);
-// 2) Amina: Nah, über Konys Kopf
-shot(T.s2, T.s3, (lt, t, d) => { const h = headW(AMINA); camSpline(lt, d, [h.clone().add(V(-2.4, 0.5, -1.7)), h.clone().add(V(-2.0, 0.4, -1.4))], [h.clone().add(V(0, -0.15, 0))], ease.out, 48, 44); }, STU);
-// 3) Frage: Sturz in die Stirn hinein
-shot(T.s3, T.s4, (lt, t, d) => { const F = FORE(), n = FOREN(); const u = ease.in(clamp(lt / d)); camera.position.copy(F.clone().addScaledVector(n, lerp(1.4, 0.03, u)).add(V(lerp(0.5, 0, u), 0, lerp(0.4, 0, u)))); camera.up.set(0, 1, 0); camera.lookAt(F); camera.fov = lerp(48, 70, u); camera.updateProjectionMatrix(); }, STU);
+// Totale auf Stuhl-Gruppe: Kony + Tätowierer immer komplett im Bild
+const GC = V(0.4, 1.25, -1.15);
+function wide(lt, d, az0, az1, D0, D1, el = 0.35, fov = 58) { const u = ease.io(clamp(lt / d)), a = lerp(az0, az1, u), D = 1.15 * lerp(D0, D1, ease.out(clamp(lt / d)));
+  camera.position.set(GC.x + Math.sin(a) * D * Math.cos(el), Math.min(3.0, GC.y + Math.sin(el) * D), GC.z + Math.cos(a) * D * Math.cos(el)); camera.up.set(0, 1, 0); camera.lookAt(GC); camera.fov = fov; camera.updateProjectionMatrix(); }
+const lupe = (t, t0) => camSign(SIGNS.tat, 0, 0.58, 0.62, (t - t0) / 0.3);
+// 0) Hook: Flug durch die Studiotür, dann Totale auf Kony im Stuhl
+shot(0, T.s1, (lt, t, d) => { if (t < T.pic) camSpline(t, T.pic, [V(0.3, 1.9, 9.5), V(0, 1.9, 5.6), V(-1.6, 2.4, 2.6)], [V(0, 1.4, -1), GC.clone()], ease.io, 56, 46);
+  else if (t < T.name + 0.6) wide(t - T.pic, T.name + 0.6 - T.pic, -0.55, -0.3, 4.6, 4.2, 0.32);
+  else wide(t - T.name - 0.6, T.s1 - T.name - 0.6, -0.15, 0.05, 4.4, 4.1, 0.3);
+  if (IN(T.name - 0.1, T.stirn0, t)) camSign(SIGNS.name, 0, 0.62, 0.62, (t - T.name + 0.1) / 0.3); if (t > T.pic) hand(t, 0.006); }, STU);
+// 1) Kony: „Amena Sucuk!“ (Untersicht, Totale)
+shot(T.s1, T.s2, (lt, t, d) => { wide(lt, d, -0.95, -0.7, 4.5, 4.1, 0.12); hand(t, 0.008); }, STU);
+// 2) Tätowierer antwortet (Gegenseite)
+shot(T.s2, T.s3, (lt, t, d) => wide(lt, d, -1.3, -1.1, 4.4, 4.1, 0.3), STU);
+// 3) Frage: Push auf die Gruppe, Flash in die Haut
+shot(T.s3, T.s4, (lt, t, d) => wide(lt, d, -0.45, -0.25, 4.6, 3.9, 0.45), STU);
 // 4) Haut: Kamera taucht von oben auf die Schnittfläche, Nadel hämmert
 shot(T.s4, T.s5, (lt, t, d) => { if (t < T.nah) camSpline(t - T.s4, T.nah - T.s4, [SV(0.2, 5, 2.5), SV(0.4, 1.6, 4.8)], [SV(0, 0, 0), SV(0, -0.8, 0)], ease.out, 60, 52); else camSpline(t - T.nah, T.s5 - T.nah, [SV(1.9, 0.4, 4.4), SV(1.1, -0.3, 3.6)], [SV(0, -0.6, 0), SV(0, -0.9, 0)], ease.sine, 52, 46);
   if (t > T.k3000) camSign(SIGNS.k3000, 0, 0.3, 0.7, (t - T.k3000) / 0.3); hand(t, 0.01); }, SKO);
@@ -477,9 +511,9 @@ shot(T.s6, T.s7, (lt, t, d) => { camSpline(lt, d, [SV(1.8, -0.2, 3.6), SV(0.8, -
 // 7) Wunde: rotes Pulsieren, Fresszellen rollen an (Totale)
 shot(T.s7, T.s8, (lt, t, d) => { camSpline(lt, d, [SV(0, -0.6, 7.2), SV(0.4, -1.0, 5.6)], [SV(0, -1.4, 0)], ease.sine, 52, 48); if (t > T.fress) camSign(SIGNS.fress, 0, 0.3, 0.6, (t - T.fress) / 0.3); }, SKO);
 // 8) Schlucken: Nah an einer Fresszelle
-shot(T.s8, T.s9, (lt, t, d) => { const m = MACS[1].position.clone().add(SK.position); camSpline(lt, d, [m.clone().add(V(1.4, 0.4, 2.0)), m.clone().add(V(0.6, 0.2, 1.4))], [m.clone().add(V(-0.2, 0, 0))], ease.out, 48, 42); }, SKO);
+shot(T.s8, T.s9, (lt, t, d) => { const m = MACS[1].position.clone().add(SK.position); camSpline(lt, d, [m.clone().add(V(1.6, 0.8, 5.4)), m.clone().add(V(0.9, 0.6, 4.8))], [m.clone().add(V(0.6, 0, 0))], ease.out, 54, 52); }, SKO);
 // 9) Aufgegeben: Orbit um die vollgefressenen Zellen
-shot(T.s9, T.s10, (lt, t, d) => { const c = SV(0, -1.6, 0.35); const a = -0.6 + ease.io(clamp(lt / d)) * 1.0; camera.position.set(c.x + Math.sin(a) * 3.0, c.y + 0.6, c.z + Math.cos(a) * 3.0); camera.lookAt(c); camera.fov = 48; camera.updateProjectionMatrix(); if (t > T.lost) camSign(SIGNS.lost, 0, 0.3, 0.42, (t - T.lost) / 0.3); }, SKO);
+shot(T.s9, T.s10, (lt, t, d) => { const c = SV(0, -1.6, 0.35); const a = -0.6 + ease.io(clamp(lt / d)) * 1.0; camera.position.set(c.x + Math.sin(a) * 5.2, c.y + 0.9, c.z + Math.cos(a) * 5.2); camera.lookAt(c); camera.fov = 48; camera.updateProjectionMatrix(); if (t > T.lost) camSign(SIGNS.lost, 0, 0.3, 0.42, (t - T.lost) / 0.3); }, SKO);
 // 10) Lymphe: Fahrt das Gefäß entlang zum Knoten
 shot(T.s10, T.s11, (lt, t, d) => { camSpline(lt, d, [SV(-1.5, -2.6, 2.6), SV(2.2, -3.0, 2.8), SV(4.2, -3.2, 3.0)], [SV(-0.5, -3.5, 0), SV(3, -3.5, 0), SV(5.1, -3.55, 0)], ease.io, 52, 46); if (t > T.lymph) camSign(SIGNS.lymph, 0, 0.3, 0.62, (t - T.lymph) / 0.3); }, SKO);
 // 11) Was ist drin: Farbkörner in Farbe, Rot glüht
@@ -488,17 +522,16 @@ shot(T.s11, T.s12, (lt, t, d) => { camSpline(lt, d, [SV(-1.2, -0.9, 2.6), SV(0.6
 shot(T.s12, T.s13, (lt, t, d) => { camSpline(lt, d, [V(1.6, 1.7, -1.6), V(2.2, 1.6, -2.4)], [V(2.6, 1.5, -3.7)], ease.out, 50, 44); if (t > T.eu) camSign(SIGNS.eu, 0, 0.3, 0.9, (t - T.eu) / 0.3); }, STU);
 // 13) Nachteile: Entzündung, dann Laser zerschießt Farbe
 shot(T.s13, T.s14, (lt, t, d) => { camSpline(lt, d, [SV(-1.4, 0.4, 3.6), SV(0.9, -0.6, 3.0)], [SV(0, -1.4, 0)], ease.sine, 50, 46); if (t > T.laser) { LASERB.visible = true; LASERB.position.copy(SV(0, -1.5, 0.2)); LASERB.quaternion.identity(); LASERB.scale.set(14, 5, 14); camSign(SIGNS.laser, 0, 0.3, 0.86, (t - T.laser) / 0.3); shakeCam(t, 0.006); } }, SKO);
-// 14) Kony: „Was steht auf meiner Stirn?“
-shot(T.s14, T.s15, (lt, t, d) => { const h = headW(KONY); camSpline(lt, d, [h.clone().add(V(-2.61, 2.03, 2.03)), h.clone().add(V(-1.89, 1.74, 1.59))], [h.clone().add(V(0.00, 0.36, 0.00))], ease.out, 46, 42); }, STU);
-// 15) Amina lacht, Push-in auf die Stirn: SUCUK
-shot(T.s15, T.s16, (lt, t, d) => { if (t < T.sucuk) { const h = headW(AMINA); camSpline(t - T.s15, T.sucuk - T.s15, [h.clone().add(V(-2.4, 0.5, -1.4)), h.clone().add(V(-2.0, 0.4, -1.1))], [h.clone().add(V(0, -0.15, 0))], ease.out, 48, 44); }
-  else { const F = FORE(), n = FOREN(); camSpline(t - T.sucuk, T.s16 - T.sucuk, [F.clone().addScaledVector(n, 1.9).add(V(0.15, 0, 0)), F.clone().addScaledVector(n, 1.3)], [F], ease.out, 40, 36); } }, STU);
+// 14) Kony: „Was ist auf meiner Stirn?“
+shot(T.s14, T.s15, (lt, t, d) => wide(lt, d, -0.6, -0.4, 4.5, 4.1, 0.25), STU);
+// 15) „Du selbst“: Tattoo-Insert
+shot(T.s15, T.s16, (lt, t, d) => { wide(lt, d, -0.35, -0.15, 4.3, 4.0, 0.4); if (t > T.sucuk) lupe(t, T.sucuk); }, STU);
 // 16) Kony flippt aus: Froschperspektive
-shot(T.s16, T.s17, (lt, t, d) => { const h = headW(KONY); camSpline(lt, d, [h.clone().add(V(-2.75, 0.51, 1.45)), h.clone().add(V(-2.17, 0.43, 1.16))], [h.clone().add(V(0.00, 0.36, 0.00))], ease.out, 54, 50); shakeCam(t, 0.008); }, STU);
-// 17) Kommentarfrage: Push-in Gesicht (Tattoo sichtbar)
-shot(T.s17, T.s18, (lt, t, d) => { const h = headW(KONY); camSpline(lt, d, [h.clone().add(V(-0.9, 1.75, 1.9)), h.clone().add(V(-0.6, 1.45, 1.45))], [h.clone().add(V(0, 0.25, 0))], ease.out, 44, 40); }, STU);
-// 18) Loop: Weglasern – zurück zur Hook-Einstellung
-shot(T.s18, T.s19, (lt, t, d) => { const F = FORE(); camSpline(lt, d, [F.clone().add(V(-1.2, 1.3, 1.6)), F.clone().add(V(-0.8, 1.0, 1.1))], [F], ease.sine, 46, 40); }, STU);
+shot(T.s16, T.s17, (lt, t, d) => { wide(lt, d, -0.85, -0.65, 4.2, 3.9, 0.04, 60); shakeCam(t, 0.008); }, STU);
+// 17) Kommentarfrage: Totale, Tattoo-Insert
+shot(T.s17, T.s18, (lt, t, d) => { wide(lt, d, 0.0, -0.25, 4.4, 4.1, 0.4); lupe(t, T.s17); }, STU);
+// 18) Loop: Weglasern
+shot(T.s18, T.s19, (lt, t, d) => wide(lt, d, -0.5, -0.75, 4.4, 4.1, 0.45), STU);
 // 19) Outro: raus durch die Tür
 shot(T.s19, T.ende + 1, (lt, t, d) => camSpline(lt, d, [V(0.3, 1.8, 1.4), V(0, 1.9, 4.4), V(0, 2.6, 10)], [V(0, 1.4, -1.2), V(0, 1.6, -1), V(0, 2.4, 0)], ease.io, 48, 54), STU);
 // =====================================================================
@@ -528,7 +561,7 @@ function renderAt(t) {
   composer.render();
 }
 window.DBG = () => ({ shots: S.length });
-window.DBGPOS = () => { const r = (v) => [v.x, v.y, v.z].map((x) => +x.toFixed(2)); return { kh: r(headW(KONY)), ah: r(headW(AMINA)), fore: r(FORE()), n: r(FOREN()), mach: r(MACH.position), hand: r(AMINA.arms[0].localToWorld(V(0, -1.0, 0.05))) }; };
+window.DBGPOS = () => { const r = (v) => [v.x, v.y, v.z].map((x) => +x.toFixed(2)); return { kh: r(headW(KONY)), ah: r(headW(AMINA)), fore: r(FORE()), n: r(FOREN()), mach: r(MACH.position), hand: r(AMINA.arms[0].localToWorld(V(0, -1.0, 0.05))), feet: r(KONY.legs[0].localToWorld(V(0, -1.0, 0))), ahead: r(headW(AMINA)), afeet: r(AMINA.legs[0].localToWorld(V(0, -1.0, 0))) }; };
 let ready = false, pending = 0;
 window.addEventListener("hf-seek", (e) => { pending = e.detail.time; if (ready) renderAt(e.detail.time); });
 export const ready$ = (async () => { await document.fonts.ready; renderer.compile(ZONE, camera); ready = true; renderAt(pending); window.renderAt = renderAt; window.ready = true; })();

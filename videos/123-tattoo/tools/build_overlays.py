@@ -3,7 +3,7 @@
 import json, re, html
 D = json.load(open("tools/_timing.json")); SEG = D["seg"]
 S = json.load(open("skript.json"))
-NAMES = {"K": "KONYGEBONY", "A": "AMINA"}
+NAMES = {"K": "KONYGEBONY", "A": "TÄTOWIERER"}
 NCOL = {"K": "#ffd21a", "A": "#ff7ad8"}
 for k, ws in enumerate(SEG):
     disp = [x for x in S[k]["text"].split() if x != "…"]; SEG[k] = [(disp[j], a, b) for (_, a, b, j) in ws if disp[j] not in ("–", "—")]
