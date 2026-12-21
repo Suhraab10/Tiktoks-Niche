@@ -29,18 +29,18 @@ html, body { width: 1080px; height: 1920px; overflow: hidden; background: #0d0f1
   border: 4px solid #2b2b2b; color: #1b1b1b; font-size: 40px; text-align: center; line-height: 56px; white-space: nowrap; overflow: hidden; }
 #ptr { position: absolute; left: 537px; top: 520px; width: 6px; height: 660px; background: #ff2020; box-shadow: 0 0 18px #ff2020; }
 #ptr:before { content: ""; position: absolute; left: -17px; top: -26px; border: 20px solid transparent; border-top: 30px solid #ff2020; }
-#stamp { position: absolute; left: 540px; top: 900px; transform-origin: center; opacity: 0; white-space: nowrap;
+#stamp { position: absolute; z-index: 10; left: 540px; top: 900px; transform-origin: center; opacity: 0; white-space: nowrap;
   font-size: 92px; color: #ff2424; border: 10px solid #ff2424; border-radius: 14px; padding: 4px 26px; background: rgba(20,0,0,.35);
   translate: -50% -50%; }
-#name { position: absolute; top: 1270px; width: 100%; text-align: center; font-size: 150px; color: #ffe11a; opacity: 0; }
-#punch { position: absolute; top: 1500px; left: 60px; right: 60px; text-align: center; font-size: 86px; color: #fff; line-height: 1.1; }
+#name { position: absolute; z-index: 10; top: 1370px; width: 100%; text-align: center; font-size: 150px; color: #ffe11a; opacity: 0; }
+#punch { position: absolute; z-index: 10; top: 1570px; left: 60px; right: 60px; text-align: center; font-size: 86px; color: #fff; line-height: 1.1; }
 #punch span { display: inline-block; opacity: 0; margin: 0 10px; } #punch span.last { color: #ff3030; }
-#ort { position: absolute; top: 120px; left: 50%; translate: -50% 0; opacity: 0; white-space: nowrap; font-size: 58px; color: #fff;
+#ort { position: absolute; z-index: 10; top: 150px; left: 50%; translate: -50% 0; opacity: 0; white-space: nowrap; font-size: 58px; color: #fff;
   background: #1c1c22; border: 5px solid #ff2b2b; border-radius: 20px; padding: 12px 36px; box-shadow: 0 10px 30px #000; }
 #spark { position: absolute; inset: 0; }
 .sp { position: absolute; width: 14px; height: 14px; border-radius: 50%; background: #ffd04a; box-shadow: 0 0 14px #ff8a00; }
-#flash { position: absolute; inset: 0; background: #fff; opacity: 0; }
-#vig { position: absolute; inset: 0; background: radial-gradient(ellipse at center, transparent 55%, rgba(0,0,0,.75)); }
+#flash { position: absolute; z-index: 20; inset: 0; background: #fff; opacity: 0; }
+#vig { position: absolute; z-index: 9; inset: 0; background: radial-gradient(ellipse at center, transparent 55%, rgba(0,0,0,.75)); }
 </style></head><body>
 <div id="stage"><div id="wall"></div><div id="rays"></div>
   <div id="title"><div class="a st">RÄTSEL</div><div class="b st">ROULETTE</div></div>
@@ -70,7 +70,7 @@ window.seek = (t) => {
     const sel = k == C.K; d.style.display = x < -400 || x > 1480 ? 'none' : '';
     d.style.filter = `blur(${Math.min(9, v / 700)}px)` + (sel && t > C.ts ? ` drop-shadow(0 0 ${30 + 20 * Math.sin(t * 12)}px #ff2020)` : '');
     d.style.opacity = sel ? 1 : 1 - z;
-    if (sel) { d.style.transform = `translateY(${z * 190}px) scale(${1 + 1.75 * z + 0.04 * cl(t - tb - 0.5, 0, 5)})`; d.style.zIndex = 5;
+    if (sel) { d.style.transform = `translateY(${-20 * z}px) scale(${1 + 0.85 * z + 0.04 * cl(t - tb - 0.5, 0, 5)})`; d.style.zIndex = 5;
       const b = sm((t - tb) / 0.35), bl = d.querySelector('.bars.l'), br = d.querySelector('.bars.r'), pl = d.querySelector('.plate');
       bl.style.transform = `translate(${-900 * b}px, ${-300 * b + 900 * b * b}px) rotate(${-70 * b}deg)`;
       br.style.transform = `translate(${900 * b}px, ${-250 * b + 900 * b * b}px) rotate(${80 * b}deg)`;
@@ -89,7 +89,7 @@ window.seek = (t) => {
   [...sp].forEach((s, i) => { const a = cl((t - (C.tPunch + i * (C.tPunchE - C.tPunch) / n)) / 0.12);
     s.style.opacity = a; s.style.transform = `scale(${1.6 - 0.6 * a})`; });
   const oa = sm((t - C.tOrt) / 0.25); $('#ort').style.opacity = oa; $('#ort').style.transform = `translateY(${-160 * (1 - oa)}px)`;
-  $('#flash').style.opacity = Math.max(0.85 * hit(t, C.ts + 0.12, 0.2), hit(t, tb, 0.3), 0.5 * hit(t, C.tName, 0.15), sm((t - C.dur + 0.18) / 0.18));
+  $('#flash').style.opacity = Math.max(0.45 * hit(t, C.ts + 0.12, 0.2), 0.7 * hit(t, tb, 0.3), 0.5 * hit(t, C.tName, 0.15), sm((t - C.dur + 0.18) / 0.18));
 };
 window.READY = document.fonts.ready.then(() => document.fonts.load('100px E', '👽')).then(() => (seek(0), true));
 </script></body></html>
