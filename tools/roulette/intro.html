@@ -1,0 +1,95 @@
+<!doctype html>
+<html lang="de"><head><meta charset="UTF-8">
+<style>
+@font-face { font-family: L; src: url(assets/LilitaOne.ttf); }
+@font-face { font-family: E; src: url(assets/NotoColorEmoji.ttf); }
+* { margin: 0; padding: 0; box-sizing: border-box; }
+html, body { width: 1080px; height: 1920px; overflow: hidden; background: #0d0f13; font-family: L, E; }
+#stage { position: absolute; inset: 0; overflow: hidden;
+  background: radial-gradient(ellipse 70% 40% at 50% 42%, #3a2a2a 0%, #1a1416 55%, #0b0b0e 100%); }
+#wall { position: absolute; inset: 0; opacity: .35;
+  background: repeating-linear-gradient(0deg, transparent 0 58px, #000 58px 62px),
+              repeating-linear-gradient(90deg, transparent 0 118px, #000 118px 122px); }
+#rays { position: absolute; left: 50%; top: 45%; width: 3200px; height: 3200px; margin: -1600px 0 0 -1600px; opacity: 0;
+  background: repeating-conic-gradient(rgba(255,40,40,.35) 0 8deg, transparent 8deg 20deg); border-radius: 50%; }
+#title { position: absolute; top: 110px; width: 100%; text-align: center; line-height: .95; }
+#title .a { font-size: 120px; color: #fff; } #title .b { font-size: 132px; color: #ff2b2b; }
+.st { paint-order: stroke fill; -webkit-text-stroke: 14px #000; text-shadow: 0 8px 0 rgba(0,0,0,.6); }
+#strip { position: absolute; left: 0; top: 560px; width: 100%; height: 560px; }
+.card { position: absolute; top: 0; width: 300px; height: 540px; margin-left: -150px; }
+.box { position: absolute; inset: 70px 0 0 0; border: 12px solid #4a505a; border-radius: 14px; overflow: hidden;
+  background: radial-gradient(ellipse 80% 60% at 50% 35%, #4a3b3b, #17191e 75%); box-shadow: inset 0 0 40px #000, 0 10px 30px #000; }
+.emo { position: absolute; left: 0; right: 0; top: 120px; text-align: center; font-size: 190px; line-height: 1; }
+.ring { position: absolute; left: 30px; right: 30px; bottom: 18px; height: 40px; border-radius: 50%;
+  border: 6px solid #ff2020; box-shadow: 0 0 25px #ff2020, inset 0 0 18px #ff2020; }
+.bars { position: absolute; top: 70px; bottom: 0; width: 150px;
+  background: repeating-linear-gradient(90deg, transparent 0 26px, #7d8592 26px 34px, #3c414a 34px 38px); }
+.bars.l { left: 0; } .bars.r { right: 0; }
+.plate { position: absolute; top: 0; left: 10px; right: 10px; height: 64px; border-radius: 8px; background: linear-gradient(#f2ead8, #cfc4ab);
+  border: 4px solid #2b2b2b; color: #1b1b1b; font-size: 40px; text-align: center; line-height: 56px; white-space: nowrap; overflow: hidden; }
+#ptr { position: absolute; left: 537px; top: 520px; width: 6px; height: 660px; background: #ff2020; box-shadow: 0 0 18px #ff2020; }
+#ptr:before { content: ""; position: absolute; left: -17px; top: -26px; border: 20px solid transparent; border-top: 30px solid #ff2020; }
+#stamp { position: absolute; left: 540px; top: 900px; transform-origin: center; opacity: 0; white-space: nowrap;
+  font-size: 92px; color: #ff2424; border: 10px solid #ff2424; border-radius: 14px; padding: 4px 26px; background: rgba(20,0,0,.35);
+  translate: -50% -50%; }
+#name { position: absolute; top: 1270px; width: 100%; text-align: center; font-size: 150px; color: #ffe11a; opacity: 0; }
+#punch { position: absolute; top: 1500px; left: 60px; right: 60px; text-align: center; font-size: 86px; color: #fff; line-height: 1.1; }
+#punch span { display: inline-block; opacity: 0; margin: 0 10px; } #punch span.last { color: #ff3030; }
+#ort { position: absolute; top: 120px; left: 50%; translate: -50% 0; opacity: 0; white-space: nowrap; font-size: 58px; color: #fff;
+  background: #1c1c22; border: 5px solid #ff2b2b; border-radius: 20px; padding: 12px 36px; box-shadow: 0 10px 30px #000; }
+#spark { position: absolute; inset: 0; }
+.sp { position: absolute; width: 14px; height: 14px; border-radius: 50%; background: #ffd04a; box-shadow: 0 0 14px #ff8a00; }
+#flash { position: absolute; inset: 0; background: #fff; opacity: 0; }
+#vig { position: absolute; inset: 0; background: radial-gradient(ellipse at center, transparent 55%, rgba(0,0,0,.75)); }
+</style></head><body>
+<div id="stage"><div id="wall"></div><div id="rays"></div>
+  <div id="title"><div class="a st">RÄTSEL</div><div class="b st">ROULETTE</div></div>
+  <div id="strip"></div><div id="ptr"></div><div id="spark"></div>
+  <div id="stamp"></div><div id="ort"></div><div id="name" class="st"></div><div id="punch" class="st"></div>
+  <div id="vig"></div><div id="flash"></div></div>
+<script>
+// Deterministisch: window.seek(t) zeichnet den Frame zur Zeit t. Konfiguration kommt als window.CFG.
+const C = window.CFG, P = 340, $ = (q) => document.querySelector(q);
+const cl = (x, a = 0, b = 1) => Math.min(b, Math.max(a, x)), sm = (x) => { x = cl(x); return x * x * (3 - 2 * x); };
+const rnd = (i) => { const s = Math.sin(i * 127.1 + 311.7) * 43758.5453; return s - Math.floor(s); };
+// gleiche Formel wie build.py (Tick-Sounds)
+const off = (t) => { const u = cl(t / C.ts), w = cl((u - 0.8) / 0.2); return C.K * P * (1 - Math.pow(1 - u, 3.5)) + 0.46 * P * Math.sin(Math.PI * w) * (1 - w * 0.3); };
+const cards = C.strip.map((o, k) => { const d = document.createElement('div'); d.className = 'card';
+  d.innerHTML = `<div class="box"><div class="emo">${o.e}</div><div class="ring"></div></div><div class="bars l"></div><div class="bars r"></div><div class="plate">${o.n}</div>`;
+  $('#strip').appendChild(d); return d; });
+$('#stamp').textContent = C.stamp; $('#name').textContent = C.name; $('#ort').textContent = '📍 ' + C.ort;
+$('#punch').innerHTML = C.punch.split(' ').map((w, i, a) => `<span class="${i == a.length - 1 ? 'last' : ''}">${w}</span>`).join(' ');
+const sparks = Array.from({ length: 40 }, (_, i) => { const d = document.createElement('div'); d.className = 'sp'; $('#spark').appendChild(d); return d; });
+const hit = (t, t0, d = 0.35) => t >= t0 && t < t0 + d ? 1 - (t - t0) / d : 0;
+window.seek = (t) => {
+  const tb = C.ts + 0.55, z = sm((t - tb) / 0.5);           // Aufplatzen + Zoom
+  const sh = 26 * hit(t, C.ts + 0.12) + 34 * hit(t, tb, 0.45) + 30 * hit(t, C.tName, 0.4) + 8 * (t < C.ts ? cl(1 - t / C.ts) : 0);
+  $('#stage').style.transform = `translate(${(rnd(t * 60) - .5) * sh}px, ${(rnd(t * 60 + 9) - .5) * sh}px) scale(${1 + 0.04 * z})`;
+  const o = off(t), v = Math.abs(off(t + 1 / 30) - o) * 30;
+  cards.forEach((d, k) => { const x = 540 + k * P - o; d.style.left = x + 'px';
+    const sel = k == C.K; d.style.display = x < -400 || x > 1480 ? 'none' : '';
+    d.style.filter = `blur(${Math.min(9, v / 700)}px)` + (sel && t > C.ts ? ` drop-shadow(0 0 ${30 + 20 * Math.sin(t * 12)}px #ff2020)` : '');
+    d.style.opacity = sel ? 1 : 1 - z;
+    if (sel) { d.style.transform = `translateY(${z * 190}px) scale(${1 + 1.75 * z + 0.04 * cl(t - tb - 0.5, 0, 5)})`; d.style.zIndex = 5;
+      const b = sm((t - tb) / 0.35), bl = d.querySelector('.bars.l'), br = d.querySelector('.bars.r'), pl = d.querySelector('.plate');
+      bl.style.transform = `translate(${-900 * b}px, ${-300 * b + 900 * b * b}px) rotate(${-70 * b}deg)`;
+      br.style.transform = `translate(${900 * b}px, ${-250 * b + 900 * b * b}px) rotate(${80 * b}deg)`;
+      pl.style.transform = `translate(${-200 * b}px, ${1400 * b * b}px) rotate(${-200 * b}deg)`; pl.style.opacity = 1 - b;
+      d.querySelector('.emo').style.transform = `scale(${1 + 0.08 * Math.sin(t * 9) * cl(t - tb)})`; } });
+  $('#title').style.opacity = 1 - sm((t - tb) / 0.25); $('#ptr').style.opacity = 1 - sm((t - tb) / 0.2);
+  $('#strip').style.top = 560 + 'px';
+  $('#rays').style.opacity = 0.9 * z; $('#rays').style.transform = `rotate(${t * 25}deg)`;
+  const sa = t >= C.ts + 0.12 ? cl((t - C.ts - 0.12) / 0.15) : 0, sb = sm((t - tb) / 0.3);
+  $('#stamp').style.opacity = sa * (1 - sb); $('#stamp').style.transform = `rotate(-12deg) scale(${3 - 2 * sa + 0.6 * sb})`;
+  sparks.forEach((s, i) => { const a = rnd(i) * 6.283, sp = 500 + 900 * rnd(i + 50), u = t - tb;
+    s.style.opacity = u > 0 && u < 1.1 ? 1 - u / 1.1 : 0;
+    s.style.left = 540 + Math.cos(a) * sp * u + 'px'; s.style.top = 1000 + Math.sin(a) * sp * u + 700 * u * u + 'px'; });
+  const nm = cl((t - C.tName) / 0.18); $('#name').style.opacity = nm; $('#name').style.transform = `scale(${2.6 - 1.6 * sm(nm) + 0.05 * Math.sin(t * 10) * nm})`;
+  const sp = $('#punch').children, n = sp.length;
+  [...sp].forEach((s, i) => { const a = cl((t - (C.tPunch + i * (C.tPunchE - C.tPunch) / n)) / 0.12);
+    s.style.opacity = a; s.style.transform = `scale(${1.6 - 0.6 * a})`; });
+  const oa = sm((t - C.tOrt) / 0.25); $('#ort').style.opacity = oa; $('#ort').style.transform = `translateY(${-160 * (1 - oa)}px)`;
+  $('#flash').style.opacity = Math.max(0.85 * hit(t, C.ts + 0.12, 0.2), hit(t, tb, 0.3), 0.5 * hit(t, C.tName, 0.15), sm((t - C.dur + 0.18) / 0.18));
+};
+window.READY = document.fonts.ready.then(() => document.fonts.load('100px E', '👽')).then(() => (seek(0), true));
+</script></body></html>
