@@ -405,3 +405,11 @@ Vorlage: `videos/12-superkraefte/` – eigene Canvas-2D-Engine statt Three.js (`
 - Animation: ständiges leichtes **Squash & Stretch** (Atmen), Kopf wackelt beim Sprechen, Zittern bei Angst – alles in `faceUpdate()` (`videos/120-vietnam/tools/parts/p2_people.js`).
 - Achtung: größere Köpfe → Kamerawege und enge Räume neu prüfen (Kopf ragt in Kamera/Decke). Liegende Figuren mit `neck.scale = 1`, `show()` setzt die Kopfgröße jedes Frame zurück.
 - **Piç wieder erlaubt (ab 120 v3):** einmal am Anfang als Catcher, dazu sparsam **Jugendsprache** („Digga“, „Bro“, „komplett krank“, „einfach wild“).
+
+## Roulette-Intro (Wunsch des Creators, ab Video 124 – in JEDEM neuen Video)
+Referenz: „Diktator-Roulette“ (Clip des Creators, Dez 2026). Ablauf der ersten ~10 s:
+1. **0–6 s Roulette:** Titel oben „<THEMA> ROULETTE“ (weiß + rot, fett). Darunter läuft eine Reihe von 10–15 Optionen (Figuren in Käfigen/Kästen mit Namensschild) seitlich durchs Bild, rote Mittellinie als Zeiger. Erst sehr schnell (Motion Blur), dann abbremsen, kurz zwischen zwei Optionen „wackeln“, auf einer stoppen. Tick-Sound pro Option, Spannungs-Riser. Erzähler sagt dazu den Hook („Heute Nacht ist … ausgebrochen. Ab jetzt …“) – die Zuschauer bleiben, um zu sehen, worauf es landet.
+2. **Treffer = krasse Reaktion:** Stempel (z. B. „AUSGEBROCHEN“), Käfig/Kasten platzt auf, Flash + Shake + Impact-Sound, harter Push-in auf die Figur.
+3. **Reveal:** Name groß ausgerufen (gelb/rot, z. B. „MAO ZEDONG!“), Figur mit leuchtenden Augen/Effekt, ein Punchline-Satz in Jugendsprache („Du bist deep fried.“).
+4. Dann Orts-/Zeitkarte („Peking, Juni 1966“) und das eigentliche Video.
+Die Optionen müssen zum Thema passen (z. B. Fallen, Rätsel, Orte); das gewählte Ergebnis ist das Thema des Videos.
