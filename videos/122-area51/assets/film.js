@@ -505,7 +505,7 @@ const eye = (dx = 0, dy = 0, dz = 0) => seatPL.clone().add(V(dx, dy, dz));
 shot(0, T.s1, (lt, t, d) => { const g = U2.position; const k = smooth(0.3, T.hoch, t); camSpline(lt, d, [eye(0.05, 0.05, 0.35), eye(0, 0.02, 0.1)], [eye(0.3, -0.25, -5), g.clone()], ease.sine, 62, 62);
   camera.lookAt(eye(0.3, -0.25, -5).lerp(g, ease.io(k))); camera.fov = lerp(62, 14, ease.io(k)); camera.rotateZ(Math.sin(t * 1.3) * 0.05); camera.updateProjectionMatrix(); hand(t, 0.006); if (t > T.hoch) shakeCam(t, 0.004); }, { sun: [0, 600, 0], fill: 0.6, r: 10 });
 // 1) Pilot funkt: Gegenschuss vom Armaturenbrett
-shot(T.s1, T.s2, (lt, t, d) => { const h = headW(PL); camSpline(lt, d, [h.clone().add(V(1.9, -0.3, -3.4)), h.clone().add(V(1.0, -0.2, -2.5))], [h.clone().add(V(0.15, -0.1, 0)), h.clone().add(V(0.3, -0.1, 0))], ease.out, 54, 44); if (t > T.ufo) camSign(SIGNS.ufo, 0.2, 0.33, 0.45, (t - T.ufo) / 0.3); hand(t, 0.01); }, { sun: [0, 600, 0], fill: 1.4, r: 8 });
+shot(T.s1, T.s2, (lt, t, d) => { const h = headW(PL); camSpline(lt, d, [h.clone().add(V(0.9, 0.3, -6.6)), h.clone().add(V(0.6, 0.2, -6.0))], [h.clone().add(V(0.5, -0.5, 0)), h.clone().add(V(0.5, -0.5, 0))], ease.out, 56, 54); if (t > T.ufo) camSign(SIGNS.ufo, 0.2, 0.33, 0.45, (t - T.ufo) / 0.3); hand(t, 0.01); }, { sun: [0, 600, 0], fill: 1.4, r: 8 });
 // 2) Nacht: Ufo über der Basis, Alien im Strahl
 shot(T.s2, T.s3, (lt, t, d) => { camSpline(lt, d, [V(HX - 26, 1.2, 62), V(HX - 22, 2.4, 50)], [V(HX - 8, 10, 30), V(HX - 8, 24, 30)], ease.sine, 58, 52); if (t > T.aliens) camSign(SIGNS.ali, 0, 0.24, 0.5, (t - T.aliens) / 0.3); if (t > T.mythos + 0.9) camSign(XS, 0, 0.12, 0.42, (t - T.mythos - 0.9) / 0.3); }, { sun: [HX, 0, 30], fill: 0, r: 40 });
 // 3) Totale: Drohne um die Basis
@@ -526,7 +526,7 @@ shot(T.s9, T.s10, (lt, t, d) => { camSpline(lt, d, [V(0, 1000, 1900), V(0, 1200,
 // 10) Ufo-Meldungen regnen auf den Schreibtisch
 shot(T.s10, T.s11, (lt, t, d) => { camSpline(lt, d, [V(1.8, UGY + 2.6, 3.4), V(1.0, UGY + 2.0, 2.4)], [V(0, UGY + 1.5, 0), V(0, UGY + 1.1, 0)], ease.out, 54, 48); if (t > T.haelfte) camSign(SIGNS.half, 0, 0.24, 0.9, (t - T.haelfte) / 0.3); }, { sun: [0, UGY, 0], fill: 1.2, r: 8 });
 // 11) Agent: psst
-shot(T.s11, T.s12, (lt, t, d) => { const h = headW(AGENT); camSpline(lt, d, [h.clone().add(V(-2.4, -0.2, 3.0)), h.clone().add(V(-1.1, -0.1, 2.0))], [h.clone().add(V(0, -0.3, 0)), h.clone().add(V(0, -0.15, 0))], ease.io, 50, 44); }, { sun: [0, UGY, 0], fill: 1.2, r: 8 });
+shot(T.s11, T.s12, (lt, t, d) => { const h = headW(AGENT); camSpline(lt, d, [h.clone().add(V(-3.4, -0.2, 4.6)), h.clone().add(V(-2.6, -0.15, 3.8))], [h.clone().add(V(0, -0.7, 0)), h.clone().add(V(0, -0.6, 0))], ease.io, 50, 48); }, { sun: [0, UGY, 0], fill: 1.2, r: 8 });
 // 12) Tarnkappenjet zieht über die Kamera
 shot(T.s12, T.s13, (lt, t, d) => { const s = STEALTH.position; camera.position.set(HX - 26, 1.4, 20 - lt * 3); camera.up.set(0, 1, 0); camera.lookAt(s); camera.fov = 52; camera.updateProjectionMatrix(); }, { sun: [HX, 0, 0], r: 60 });
 // 13) Fernseher 1989
@@ -534,7 +534,7 @@ shot(T.s13, T.s14, (lt, t, d) => { const p = TV.position; camSpline(lt, d, [p.cl
 // 14) Storm Area 51: Kran von hoch oben auf das Häufchen am Tor
 shot(T.s14, T.s15, (lt, t, d) => { camSpline(lt, d, [V(-30, 60, GZ + 90), V(-8, 12, GZ + 30), V(-1, 2.2, GZ + 14)], [V(0, 0, GZ + 10), V(0, 1, GZ + 8), V(-0.5, 1.4, GZ + 7)], ease.io, 54, 46); if (t > T.millionen && t < T.gekommen) camSign(SIGNS.mio, 0, 0.24, 0.8, (t - T.millionen) / 0.3); if (t > T.gekommen) camSign(SIGNS.real, 0, 0.24, 0.86, (t - T.gekommen) / 0.3); }, { sun: [0, 0, GZ + 8], fill: 0.4, r: 24 });
 // 15) Kommentarfrage: Pilot schaut in die Kamera
-shot(T.s15, T.s16, (lt, t, d) => { const h = headW(PL); camSpline(lt, d, [h.clone().add(V(1.8, 0, -3.3)), h.clone().add(V(1.1, -0.05, -2.5))], [h.clone().add(V(0, -0.1, 0))], ease.sine, 46, 40); hand(t, 0.008); }, { sun: [0, 600, 0], fill: 1.4, r: 8 });
+shot(T.s15, T.s16, (lt, t, d) => { const h = headW(PL); camSpline(lt, d, [h.clone().add(V(0.2, 0.3, -6.6)), h.clone().add(V(0.4, 0.2, -6.0))], [h.clone().add(V(0.5, -0.5, 0))], ease.sine, 56, 54); hand(t, 0.008); }, { sun: [0, 600, 0], fill: 1.4, r: 8 });
 // 16) Loop: zurück im Cockpit, das Glänzen
 shot(T.s16, T.s17, (lt, t, d) => { const g = U2.position; const k = smooth(T.glaenzt - 0.6, T.s17, t); camera.position.copy(eye(0, 0.03, 0.2)); camera.up.set(0, 1, 0); camera.lookAt(eye(0.3, -0.25, -5).lerp(g, ease.io(k))); camera.fov = lerp(62, 22, ease.io(k)); camera.updateProjectionMatrix(); hand(t, 0.006); }, { sun: [0, 600, 0], fill: 0.6, r: 10 });
 // 17) Outro: Nachtflug über die Basis
