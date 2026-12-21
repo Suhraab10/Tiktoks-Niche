@@ -127,7 +127,7 @@ shot(T.s3, T.s4, (lt, t, d) => orbit(lt, d, V(0, 10, 40), 105, 38, -0.1, 0.75, 5
 shot(T.s4, T.s5, (lt, t, d) => camSpline(lt, d, [V(VX + 34, 30, VZ + 42), V(VX + 14, 13, VZ + 20), V(VX + 3, 5.5, VZ + 9)], [V(VX - 6, 0, VZ - 6), V(VX - 4, 1, VZ - 4), V(VX - 3, 1.2, VZ - 2)], ease.io, 50, 46), { sun: [VX, 0, VZ], fill: 0.6, r: 30 });
 // 5) Brot, Bier, Arzt
 shot(T.s5, T.s6, (lt, t, d) => { if (t < T.knochen - 0.2) camSpline(t - T.s5, T.knochen - 0.2 - T.s5, [V(VX - 5.5, 2.2, VZ + 6.5), V(VX - 1.4, 1.9, VZ + 5.0)], [V(VX - 2.2, 1.5, VZ + 0.6), V(VX - 0.6, 1.5, VZ + 0.6)], ease.sine, 44, 40);
-  else camSpline(t - T.knochen + 0.2, T.s6 - T.knochen + 0.2, [V(VX + 4.2, 2.2, VZ + 7.6), V(VX + 3.9, 2.1, VZ + 6.6)], [V(VX + 3.4, 1.2, VZ + 1.2)], ease.sine, 44, 42); }, { sun: [VX, 0, VZ], fill: 1.2, r: 10 });
+  else camSpline(t - T.knochen + 0.2, T.s6 - T.knochen + 0.2, [V(VX + 3.8, 2.6, VZ + 5.4), V(VX + 3.6, 2.4, VZ + 4.8)], [V(VX + 3.4, 1.1, VZ + 1.2)], ease.sine, 56, 54); }, { sun: [VX, 0, VZ], fill: 1.2, r: 10 });
 // 6) Steinbruch
 shot(T.s6, T.s7, (lt, t, d) => camSpline(lt, d, [V(QX - 4, 6, QZ + 8), V(QX - 8, 3.2, QZ + 2.5)], [V(QX - 7, 0.6, QZ - 8), V(QX - 7, 1.1, QZ - 7)], ease.io, 48, 44), { sun: [QX, 0, QZ], fill: 0.6, r: 22 });
 // 7) Boot mit rotem Granit auf dem Nil
@@ -137,7 +137,7 @@ shot(T.s8, T.s9, (lt, t, d) => { const p = PAPY.position; camSpline(lt, d, [p.cl
 // 9) Schlitten + Wasser (Seite)
 shot(T.s9, T.s10, (lt, t, d) => { const z = SZ; camSpline(lt, d, [V(LANE - 8.5, 3.2, z + 4.5), V(LANE - 6.5, 2.6, z - 5.5)], [V(LANE, 1.0, z - 2.5), V(LANE, 0.8, z - 2.2)], ease.sine, 46, 42); }, { sun: [LANE, 0, 100], fill: 0.8, r: 14 });
 // 10) Bodenkamera an den Kufen: nasser Sand
-shot(T.s10, T.s11, (lt, t, d) => { const z = SZ; camSpline(lt, d, [V(LANE - 3.2, 0.9, z - 4.2), V(LANE - 2.6, 0.8, z - 3.4)], [V(LANE - 0.6, 0.3, z - 1.2), V(LANE - 0.6, 0.3, z - 1.0)], ease.sine, 50, 46); if (t > T.halb) camSign(SIGNS.kraft, 0, 0.22, 0.62, (t - T.halb) / 0.35); }, { sun: [LANE, 0, 100], fill: 1.0, r: 8 });
+shot(T.s10, T.s11, (lt, t, d) => { const z = SZ; camSpline(lt, d, [V(LANE - 4.4, 2.0, z - 5.4), V(LANE - 3.8, 1.8, z - 4.6)], [V(LANE - 0.6, 0.8, z - 1.2), V(LANE - 0.6, 0.8, z - 1.0)], ease.sine, 50, 46); if (t > T.halb) camSign(SIGNS.kraft, 0, 0.22, 0.62, (t - T.halb) / 0.35); }, { sun: [LANE, 0, 100], fill: 1.0, r: 8 });
 // 11) Orbit um Pyramide + Rampe, Theorien
 shot(T.s11, T.s12, (lt, t, d) => { orbit(lt, d, V(0, 14, 16), 112, 44, 0.2, 1.5, 48);
   if (t > T.gerade && t < T.zickzack) camSign(SIGNS.ger, 0, 0.22, 0.4, (t - T.gerade) / 0.3);
