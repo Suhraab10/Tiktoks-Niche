@@ -78,7 +78,7 @@ ev = [(f"{A}/riser.mp3", 0.0, 0.35), (f"{A}/stamp.mp3", ts + 0.1, 0.9), (f"{A}/c
 ins, fl = ["-i", fa, "-i", fn, "-i", fp], []
 for k, (f, t, vol) in enumerate([(None, tA, 1.0), (None, tName, 1.0), (None, tPunch, 1.0)] + ev):
     if f: ins += ["-i", f]
-    fl.append(f"[{k}:a]aresample=44100,aformat=channel_layouts=stereo,volume={vol},adelay={int(t * 1000)}:all=1[a{k}]")
+    fl.append(f"[{k + 1}:a]aresample=44100,aformat=channel_layouts=stereo,volume={vol},adelay={int(t * 1000)}:all=1[a{k}]")
 n = 3 + len(ev)
 fl.append("".join(f"[a{k}]" for k in range(n)) + f"amix=inputs={n}:normalize=0:duration=longest,atrim=0:{D},apad=whole_dur={D},loudnorm=I=-15:TP=-1.5:LRA=11[a]")
 intro = f"{WORK}/intro_{V}.mp4"
