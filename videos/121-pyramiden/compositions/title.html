@@ -11,19 +11,19 @@
     #b { display: inline-block; margin-top: 18px; font-size: 76px; color: #fff; background: #2a7ab8; padding: 0 34px 12px; border: 10px solid #1a0f10; border-radius: 28px; box-shadow: 0 10px 0 #1a0f10; transform: rotate(-2deg); }
   </style>
   <div id="root" data-composition-id="title" data-width="1080" data-height="1920">
-    <div id="box" class="clip" data-start="0.00" data-duration="7.55" data-track-index="0">
-      <div id="a">Die Fallen im</div>
-      <div id="b">Vietnamkrieg</div>
+    <div id="box" class="clip" data-start="0.00" data-duration="5.91" data-track-index="0">
+      <div id="a">Wie wurden die</div>
+      <div id="b">Pyramiden gebaut?</div>
     </div>
-    <div id="q" class="clip" data-start="14.46" data-duration="2.76" data-track-index="1">Welche Fallen warteten im <span>Vietnamkrieg?</span></div>
+    <div id="q" class="clip" data-start="15.77" data-duration="1.97" data-track-index="1">Wie wurden die <span>Pyramiden</span> wirklich gebaut?</div>
   </div>
   <script>
     const tl = gsap.timeline({ paused: true });
     tl.fromTo("#a", { y: -80, opacity: 0 }, { y: 0, opacity: 1, duration: 0.25, ease: "back.out(2)" }, 0.00);
     tl.fromTo("#b", { scale: 2.6, opacity: 0 }, { scale: 1, opacity: 1, duration: 0.25, ease: "back.out(2)" }, 0.30);
     tl.to("#b", { x: 8, duration: 0.05, yoyo: true, repeat: 5, ease: "none" }, 0.60);
-    tl.to("#box", { opacity: 0, y: -50, duration: 0.25 }, 7.30);
-    tl.fromTo("#q", { scale: 0.4, opacity: 0 }, { scale: 1, opacity: 1, duration: 0.3, ease: "back.out(2)" }, 14.46);
+    tl.to("#box", { opacity: 0, y: -50, duration: 0.25 }, 5.66);
+    tl.fromTo("#q", { scale: 0.4, opacity: 0 }, { scale: 1, opacity: 1, duration: 0.3, ease: "back.out(2)" }, 15.77);
     window.__timelines["title"] = tl;
   </script>
 </template>
