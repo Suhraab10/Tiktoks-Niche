@@ -173,13 +173,13 @@ function camSign(s, nx, ny, frac, pop = 1) { camera.updateMatrixWorld(true); con
 const SIGNS = {}; const mk = (k, txt, col, w = 4, font = 150, h = 1) => { const s = signMesh(txt, w, h, "#00000000", col, font, { transparent: true, stroke: "#14080c" }); s.material.depthTest = false; s.renderOrder = 10; s.visible = false; ZONE.add(s); SIGNS[k] = s; };
 const card = (k, txt, bg, fg, w, h, font, border) => { const s = signMesh(txt, w, h, bg, fg, font, { border }); s.material.depthTest = false; s.renderOrder = 10; s.visible = false; ZONE.add(s); SIGNS[k] = s; };
 mk("check", "FAKTENCHECK", "#ffe14a", 5, 150); mk("drei", "3 MYTHEN", "#ffffff", 4, 190); mk("q", "?", "#ffe14a", 2, 400, 2);
-mk("m1", "MYTHOS 1: JOBS", "#ffe14a", 5, 130); mk("m2", "MYTHOS 2: AUTO", "#ffe14a", 5, 130); mk("m3", "MYTHOS 3: AUTOBAHN", "#ffe14a", 5.6, 100);
+mk("m1", "MYTHOS 1: JOBS", "#ffe14a", 5, 130); mk("m2", "MYTHOS 2: AUTO", "#ffe14a", 5, 130); mk("m3", "MYTHOS 3: AUTOBAHN", "#ffe14a", 5.6, 115);
 mk("sechs", "6 Mio. ohne Job", "#ff6a5a", 5, 150); mk("y38", "1938: fast 0", "#7aff9a", 5, 160); mk("punkt", "+1 Onkel?", "#7aff9a", 4, 180); mk("warte", "WARTE!", "#ff4a4a", 4, 220);
 mk("welt", "Weltwirtschaft ↑", "#9ad8ff", 5, 150); mk("prog", "Programme schon vorher", "#ffffff", 6, 120);
 mk("frauen", "Frauen raus", "#ff9ad8", 4.4, 170); mk("statistik", "aus der Statistik", "#ffffff", 5, 150); mk("wehr", "Wehrpflicht", "#c8d0a8", 4.4, 170);
 mk("sparer", "300.000 Sparer", "#ffe14a", 5, 160); mk("null", "0 Autos", "#ff4a4a", 4, 230); mk("weg", "Geld weg", "#ff4a4a", 4, 210);
 mk("y1926", "1926", "#ffffff", 3, 260); mk("dagegen", "DAGEGEN", "#ff4a4a", 4.4, 220); mk("y1932", "1932", "#ffffff", 3, 260);
-mk("aden", "Konrad Adenauer", "#ffe14a", 5, 150); mk("vorher", "1 Jahr vor Hitler", "#ffffff", 5, 140); mk("dreist", "DREIST", "#ff4a4a", 4, 230); mk("geklaut", "GEKLAUT", "#ff4a4a", 4.4, 230);
+mk("aden", "Konrad Adenauer", "#ffe14a", 5, 118); mk("vorher", "1 Jahr vor Hitler", "#ffffff", 5, 140); mk("dreist", "DREIST", "#ff4a4a", 4, 230); mk("geklaut", "GEKLAUT", "#ff4a4a", 4.4, 230);
 mk("lohn", "wenig Lohn", "#ffffff", 4.4, 170); mk("zwang", "Zwangsarbeit", "#ff6a5a", 4.6, 160); mk("propa", "PROPAGANDA", "#ff4a4a", 5, 190); mk("mythos", "MYTHOS ✗", "#ff4a4a", 4.4, 200);
 mk("sechzig", "über 60 Mio. Tote", "#f4f2ee", 5.4, 140); mk("juden", "6 Mio. Juden ermordet", "#f4f2ee", 6, 124);
 card("karte", "SPARKARTE\n● ● ● ● ●\n● ● ● ●", "#f0e2c0", "#8a2020", 3.4, 2.2, 120, "#8a2020");

@@ -143,15 +143,15 @@ shot(T.s15, T.s16, (lt, t, d) => { camSpline(lt, d, [LK(RDC.x - 14, 11, RDC.z - 
 // 16) Enthüllung: Orbit nach vorne auf Konrad Adenauer, Band wird durchgeschnitten
 shot(T.s16, T.s17, (lt, t, d) => { orbit(lt, d, LK(RDC.x + 4.75, 1.15, RDC.z - 0.75), 1.1, 0.12, 4.6, 3.6, 0.15, 48); if (t > T.konrad) sg("aden", t, T.konrad + 0.2, 0.68, 0.62); if (t > T.macht - 0.6) { SIGNS.aden.visible = false; sg("vorher", t, T.macht - 0.6, 0.68, 0.62); } });
 // 17) Dreist: Schild AUTOBAHN → LANDSTRASSE
-shot(T.s17, T.s18, (lt, t, d) => { camSpline(lt, d, [LK(RDC.x + 9.6, 1.8, RDC.z - 8), LK(RDC.x + 9.2, 2.1, RDC.z - 2.5)], [LK(RDC.x + 10.2, 3.4, RDC.z + 6)], ease.out, 50, 46); sg("dreist", t, T.dreist, 0.7, 0.5); if (t > T.landstr) { SIGNS.dreist.visible = false; if (t < T.landstr + 0.25) shakeCam(t, 0.025); } });
+shot(T.s17, T.s18, (lt, t, d) => { camSpline(lt, d, [LK(RDC.x + 9.0, 1.9, RDC.z - 11), LK(RDC.x + 9.3, 2.2, RDC.z - 6)], [LK(RDC.x + 10.2, 3.2, RDC.z + 6)], ease.out, 50, 46); sg("dreist", t, T.dreist, 0.7, 0.5); if (t > T.landstr) { SIGNS.dreist.visible = false; if (t < T.landstr + 0.25) shakeCam(t, 0.025); } });
 // 18) Alte Pläne als eigene Idee: Karte von oben, Stempel GEKLAUT
 shot(T.s18, T.s19, (lt, t, d) => { orbit(lt, d, LK(MAPC.x - 1, 0, MAPC.z), 0.2, -0.3, 19, 17, 1.2, 50); sg("geklaut", t, T.plaene, 0.62, 0.62); if (IN(T.plaene, T.plaene + 0.25, t)) shakeCam(t, 0.03); });
 // 19) Baustelle: Arbeiter schuften, es wird dunkler
-shot(T.s19, T.s20, (lt, t, d) => { camSpline(lt, d, [LK(RDC.x - 5, 3.2, RDC.z + 60), LK(RDC.x - 4, 2.2, RDC.z + 72)], [LK(RDC.x, 1.0, RDC.z + 72), LK(RDC.x, 1.0, RDC.z + 86)], ease.sine, 52, 50); sg("lohn", t, T.lohn, 0.66, 0.55); if (t > T.zwang) { SIGNS.lohn.visible = false; sg("zwang", t, T.zwang, 0.66, 0.6); } });
+shot(T.s19, T.s20, (lt, t, d) => { camSpline(lt, d, [LK(RDC.x - 4, 2.2, RDC.z + 66), LK(RDC.x - 3, 1.7, RDC.z + 74)], [LK(RDC.x + 1, 1.0, RDC.z + 74), LK(RDC.x + 1, 1.0, RDC.z + 84)], ease.sine, 52, 50); sg("lohn", t, T.lohn, 0.66, 0.55); if (t > T.zwang) { SIGNS.lohn.visible = false; sg("zwang", t, T.zwang, 0.66, 0.6); } });
 // 20) Fazit: Karte, Stempel MYTHOS ✗ → PROPAGANDA
 shot(T.s20, T.s21, (lt, t, d) => { orbit(lt, d, MDU(), -1.3, -0.6, 4.6, 4.0, 0.3, 50); sg("mythos", t, T.erfunden, 0.66, 0.6); if (t > T.propaganda) { SIGNS.mythos.visible = false; sg("propa", t, T.propaganda, 0.66, 0.66); if (t < T.propaganda + 0.25) shakeCam(t, 0.02); } });
 // 21) Gedenken: Kerzenmeer, Kamera steigt langsam
-shot(T.s21, T.s22, (lt, t, d) => { camSpline(lt, d, [LK(MEMC.x + 2.5, 1.4, MEMC.z + 7), LK(MEMC.x + 1.5, 4.5, MEMC.z + 10)], [LK(MEMC.x + 1.2, 0.9, MEMC.z + 1), LK(MEMC.x + 0.5, 0.3, MEMC.z - 2)], ease.sine, 48, 56); sg("sechzig", t, T.sechzig, 0.68, 0.62); if (t > T.juden21 - 0.3) { SIGNS.sechzig.visible = false; sg("juden", t, T.juden21 - 0.3, 0.68, 0.68); } });
+shot(T.s21, T.s22, (lt, t, d) => { camSpline(lt, d, [LK(MEMC.x + 2.5, 1.4, MEMC.z + 7), LK(MEMC.x + 1.5, 4.5, MEMC.z + 10)], [LK(MEMC.x + 0.6, 0.9, MEMC.z + 1), LK(MEMC.x + 0.2, 0.3, MEMC.z - 2)], ease.sine, 48, 56); sg("sechzig", t, T.sechzig, 0.68, 0.62); if (t > T.juden21 - 0.3) { SIGNS.sechzig.visible = false; sg("juden", t, T.juden21 - 0.3, 0.68, 0.68); } });
 // 22) Kommentarfrage: zurück am Tisch, du schaust in die Kamera
 shot(T.s22, T.s23, (lt, t, d) => camSpline(lt, d, [LK(TABLE.x - 0.6, 2.9, TABLE.z - 1.6), LK(TABLE.x - 0.2, 2.8, TABLE.z - 1.4)], [LK(TABLE.x + 0.2, 0.95, TABLE.z + 1.2)], ease.sine, 50, 46));
 // 23) Loop: der Onkel holt wieder Luft – du greifst dir an die Stirn

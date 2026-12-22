@@ -426,3 +426,7 @@ Die Optionen müssen zum Thema passen (z. B. Fallen, Rätsel, Orte); das gewähl
 
 ## Bildqualität (Creator, ab Video 124: „alles high, gute Schatten“)
 - Composer mit MSAA-Rendertarget (`samples: 4`), Schattenkarte 4096, Key-Licht warm + kühles Fill + Rimlight von hinten, weiche Kontaktschatten unter Figuren/Möbeln, leichte S-Kurve im Grade.
+
+## Länge (Vorgabe des Creators, ab Video 125)
+- Gesamtlänge **1:00–1:30 min inkl. Roulette-Intro** (~9 s) → Film 50–80 s, Skript **~170–200 Wörter**. Längere Videos wirken gestreckt und langweilig.
+- Kürzen statt schneller sprechen: kurze Sätze, Jahreszahlen sparsam (gesprochen sehr lang).
