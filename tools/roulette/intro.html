@@ -59,7 +59,7 @@ const cards = C.strip.map((o, k) => { const d = document.createElement('div'); d
   d.innerHTML = `<div class="box"><div class="emo">${o.e}</div><div class="ring"></div></div><div class="bars l"></div><div class="bars r"></div><div class="plate">${o.n}</div>`;
   $('#strip').appendChild(d); return d; });
 $('#stamp').textContent = C.stamp; $('#title .a').textContent = C.title[0]; $('#title .b').textContent = C.title[1];
-[...document.querySelectorAll('.plate')].forEach(p => p.style.fontSize = Math.min(40, 440 / p.textContent.length) + 'px'); $('#name').textContent = C.name; $('#ort').textContent = '📍 ' + C.ort;
+[...document.querySelectorAll('.plate')].forEach(p => p.style.fontSize = Math.min(40, 440 / p.textContent.length) + 'px'); $('#name').textContent = C.name; $('#name').style.fontSize = Math.min(150, 1750 / C.name.length) + 'px'; $('#ort').textContent = '📍 ' + C.ort;
 $('#punch').innerHTML = C.punch.split(' ').map((w, i, a) => `<span class="${i == a.length - 1 ? 'last' : ''}">${w}</span>`).join(' ');
 const sparks = Array.from({ length: 40 }, (_, i) => { const d = document.createElement('div'); d.className = 'sp'; $('#spark').appendChild(d); return d; });
 const hit = (t, t0, d = 0.35) => t >= t0 && t < t0 + d ? 1 - (t - t0) / d : 0;

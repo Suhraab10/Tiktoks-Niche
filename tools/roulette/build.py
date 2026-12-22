@@ -23,6 +23,9 @@ POOLS = {
     "124-zeitstopp": (("SUPERKRAFT", "ROULETTE"), "Superkraft-Roulette! Was kriegst du heute?",
         [("ZEIT STOPPEN", "⏸️"), ("UNSICHTBAR", "👻"), ("FLIEGEN", "🦅"), ("GEDANKEN LESEN", "🧠"), ("TELEPORTIEREN", "🌀"), ("SUPERSTÄRKE", "💪"),
          ("ZEITREISE", "⏳"), ("RÖNTGENBLICK", "👁️"), ("BLITZSCHNELL", "⚡"), ("FEUER", "🔥"), ("EIS", "❄️"), ("KLONEN", "👯")]),
+    "125-autobahn-mythos": (("MYTHEN", "ROULETTE"), "Mythen-Roulette! Welcher Mythos fliegt heute auf?",
+        [("HITLER & AUTOBAHN", "🛣️"), ("ERDE IST FLACH", "🌍"), ("10 % VOM GEHIRN", "🧠"), ("KAROTTEN & AUGEN", "🥕"), ("GOLDFISCH 3 SEK.", "🐟"), ("BLITZ NIE ZWEIMAL", "⚡"),
+         ("MAUER AUS DEM ALL", "🧱"), ("ZUCKER MACHT HYPER", "🍬"), ("MONDLANDUNG FAKE", "🌕"), ("STIER HASST ROT", "🐂"), ("KAUGUMMI 7 JAHRE", "🍬"), ("NASSE HAARE", "🥶")]),
 }
 CFG = {  # name im Pool, gesprochener Name, Punchline, Orts-/Zeitkarte
     "120-vietnam":   ("VIETNAM", "Vietnam!", "Bro, du bist so cooked.", "Củ Chi · 1967"),
@@ -30,9 +33,10 @@ CFG = {  # name im Pool, gesprochener Name, Punchline, Orts-/Zeitkarte
     "122-area51":    ("AREA 51", "Area einundfünfzig!", "Bro, du weißt zu viel.", "Nevada · 1955"),
     "123-tattoo":    ("TATTOO", "Tattoo!", "Bro, das geht unter die Haut.", "Unter deiner Haut"),
     "124-zeitstopp": ("ZEIT STOPPEN", "Zeit stoppen!", "Jetzt gehört die Zeit dir.", "Mathe-Test · 8:15 Uhr"),
+    "125-autobahn-mythos": ("HITLER & AUTOBAHN", "Hitler und die Autobahn!", "Mythos-Check. Jetzt.", "Deutschland · 1933", "MYTHOS?"),
 }
 TITLE, LINE_A, POOL = POOLS[V]
-name, say, punch, ort = CFG[V]
+name, say, punch, ort, *rest = CFG[V]; STAMP = rest[0] if rest else "GEZOGEN!"
 P = 340
 
 def sh(*a): return subprocess.check_output(a).decode()
@@ -58,7 +62,7 @@ tPunch = tName + dN + 0.12; tOrt = tPunch + dP + 0.05; D = tOrt + 0.85
 pool = POOL[:]; random.Random(V).shuffle(pool); idx = [n for n, _ in pool].index(name)
 K = 2 * len(pool) + idx; strip = [{"n": n, "e": e} for n, e in (pool * 4)[:K + 5]]
 cfg = dict(strip=strip, K=K, ts=ts, tName=tName, tPunch=tPunch, tPunchE=tPunch + dP * 0.8, tOrt=tOrt, dur=D,
-           title=TITLE, name=name + "!", punch=punch, ort=ort, stamp="GEZOGEN!")
+           title=TITLE, name=name + "!", punch=punch, ort=ort, stamp=STAMP)
 json.dump(cfg, open(f"{WORK}/cfg_{V}.json", "w"), ensure_ascii=False)
 
 def off(t):  # = off() in intro.html
