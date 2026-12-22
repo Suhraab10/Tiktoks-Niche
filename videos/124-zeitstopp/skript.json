@@ -79,8 +79,8 @@
   },
   {
     "who": "N",
-    "text": "Stattdessen legst du ihr einen Zettel ins Mäppchen: Pause? Donuts? Reihe vier.",
-    "tts": "Stattdessen legst du ihr einen Zettel ins Mäppchen: Pause? Donats? Reihe vier.",
+    "text": "Stattdessen legst du ihr einen Zettel ins Mäppchen. Darauf steht: Pause. Donuts. Reihe vier.",
+    "tts": "Stattdessen legst du ihr einen Zettel ins Mäppchen. Darauf steht: Pause. Donats. Reihe vier.",
     "pause_after": 0.25
   },
   {
