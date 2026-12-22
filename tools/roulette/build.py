@@ -49,7 +49,7 @@ if FAKE: dur = lambda f: 1.0
 else: fa = tts(LINE_A, f"{WORK}/lineA_{V}.wav"); fn = tts(say, f"{WORK}/name_{V}.wav"); fp = tts(punch, f"{WORK}/punch_{V}.wav")
 if FAKE: fa = fn = fp = ""
 dA, dN, dP = dur(fa), dur(fn), dur(fp)
-tA = 0.1; ts = max(4.3, tA + dA + 0.6); tb = ts + 0.55; tName = tb + 0.1
+tA = 0.1; ts = max(4.3, tA + dA + 0.6); tb = ts + 0.55; tName = tb + 0.4
 tPunch = tName + dN + 0.12; tOrt = tPunch + dP + 0.05; D = tOrt + 0.85
 pool = POOL[:]; random.Random(V).shuffle(pool); idx = [n for n, _ in pool].index(name)
 K = 2 * len(pool) + idx; strip = [{"n": n, "e": e} for n, e in (pool * 4)[:K + 5]]
@@ -73,10 +73,10 @@ if PREVIEW:
 subprocess.run(["node", f"{R}/capture.js", f"{WORK}/cfg_{V}.json", fr], check=True)
 
 A = f"{R}/assets"
-ev = [(f"{A}/riser.mp3", 0.0, 0.35), (f"{A}/stamp.mp3", ts + 0.1, 0.9), (f"{A}/crack.mp3", tb, 0.8), (f"{A}/boom.mp3", tb, 0.7),
-      (f"{A}/whoosh2.mp3", tName - 0.12, 0.6), (f"{A}/swoosh.mp3", tOrt - 0.05, 0.5)] + [(f"{A}/tick.mp3", t, 0.45) for t in ticks]
+ev = [(f"{A}/riser.mp3", 0.0, 0.35), (f"{A}/stamp.mp3", ts + 0.1, 0.9), (f"{A}/crack.mp3", tb, 0.45), (f"{A}/boom.mp3", tb, 0.4),
+      (f"{A}/whoosh2.mp3", tb - 0.3, 0.35), (f"{A}/swoosh.mp3", tOrt - 0.05, 0.5)] + [(f"{A}/tick.mp3", t, 0.45) for t in ticks]
 ins, fl = ["-i", fa, "-i", fn, "-i", fp], []
-for k, (f, t, vol) in enumerate([(None, tA, 1.0), (None, tName, 1.0), (None, tPunch, 1.0)] + ev):
+for k, (f, t, vol) in enumerate([(None, tA, 1.6), (None, tName, 1.8), (None, tPunch, 1.6)] + ev):
     if f: ins += ["-i", f]
     fl.append(f"[{k + 1}:a]aresample=44100,aformat=channel_layouts=stereo,volume={vol},adelay={int(t * 1000)}:all=1[a{k}]")
 n = 3 + len(ev)
