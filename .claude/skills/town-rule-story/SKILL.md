@@ -435,3 +435,4 @@ Die Optionen müssen zum Thema passen (z. B. Fallen, Rätsel, Orte); das gewähl
 - Animationen immer sauber und flüssig: Posen weich überblenden (smooth über 0,2–0,4 s), keine harten Sprünge; Schnipsen mit Hand-Flick + Lichtring.
 - Gesichter: Iris + Pupille, kein Stoppel-Punkte-Bart, Bart aus vielen kleinen Locken am Kinn (Mund frei), Glatze mit Lockenkranz hinten.
 - Klassen-Uhr/Klingel nur kurz beim Szenenwechsel, nie als Dauerschleife.
+- **Mindestens 1:00 min** inkl. Intro (Vorgabe des Creators) – nie kürzer.
