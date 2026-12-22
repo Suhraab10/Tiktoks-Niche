@@ -497,7 +497,7 @@ shot(T.s1, T.s2, (lt, t, d) => { orbit(lt, d, DUC(), PI + 0.45, PI + 0.25, 2.9, 
 // 2) Frage-Banner: Kamera steigt über die eingefrorene Klasse
 shot(T.s2, T.s3, (lt, t, d) => camSpline(lt, d, [LK(1.0, 2.6, 4.6), LK(0.5, 3.4, 3.5)], [DUC(), LK(0.3, 0.8, 0)], ease.io, 52, 60), CL);
 // 3) Eingefroren: Kreide in der Luft, Lehrer im Niesen; „gleich“ → kurzer Blick auf den Nachbarn
-shot(T.s3, T.s4, (lt, t, d) => { if (t < T.gleich) camSpline(t - T.s3, T.gleich - T.s3, [LK(1.4, 1.3, -1.8), LK(0.4, 1.4, -2.2)], [LK(-0.3, 1.4, -3.6)], ease.out, 44, 48); else camSpline(t - T.gleich, T.s4 - T.gleich, [LK(3.6, 1.6, 1.0), LK(3.4, 1.5, 2.2)], [NBC(), NBC()], ease.out, 46, 40); }, CL);
+shot(T.s3, T.s4, (lt, t, d) => { if (t < T.gleich) camSpline(t - T.s3, T.gleich - T.s3, [LK(1.9, 1.4, -0.9), LK(1.0, 1.5, -1.3)], [LK(-0.4, 1.3, -3.7)], ease.out, 44, 48); else camSpline(t - T.gleich, T.s4 - T.gleich, [LK(3.6, 1.6, 1.0), LK(3.4, 1.5, 2.2)], [NBC(), NBC()], ease.out, 46, 40); }, CL);
 // 4) Lösungen? Später → du stehst auf und gehst zu Marie (Kamera fährt mit)
 shot(T.s4, T.s5, (lt, t, d) => { if (t < T.crush) orbit(t - T.s4, T.crush - T.s4, DUC(), PI + 0.6, PI + 0.4, 2.8, 2.6, 0.3, 50); else camSpline(t - T.crush, T.s5 - T.crush, [LK(-0.8, 2.3, 3.6), LK(-1.0, 2.0, 1.4)], [LK(0.6, 1.0, 2.6), LK(1.0, 1.0, 0.1)], ease.io, 54, 50);
   sg("later", t, T.loesungen, 0.66, 0.6); if (t > T.crush) { SIGNS.later.visible = false; sg("crush", t, T.crush + 0.2, 0.66, 0.5); } }, CL);
@@ -528,7 +528,7 @@ shot(T.s15, T.s16, (lt, t, d) => camSpline(lt, d, [LK(4.0, 3.1, 4.6), LK(3.2, 3.
 // 16) Loop: beide schnippen – Freeze
 shot(T.s16, T.s17, (lt, t, d) => { orbit(lt, d, NBC(), -2.5, -2.8, 3.4, 3.0, 0.2, 50); punch(t, T.erauch); if (IN(T.erauch, T.erauch + 0.25, t)) shakeCam(t, 0.02); }, CL);
 // 17) Outro: raus durch die Tür
-shot(T.s17, T.ende + 1, (lt, t, d) => camSpline(lt, d, [LK(3.5, 1.9, 2.6), LK(5.6, 1.9, 2.9), LK(9.5, 2.2, 3.2)], [DUC(), LK(1.5, 1.2, 2.6), LK(2.0, 1.4, 2.8)], ease.io, 50, 56), CL);
+shot(T.s17, T.ende + 1, (lt, t, d) => camSpline(lt, d, [LK(4.6, 2.4, 4.4), LK(6.4, 2.4, 4.0), LK(9.5, 2.6, 3.6)], [LK(1.9, 1.0, 2.9), LK(1.6, 1.1, 2.6), LK(2.0, 1.4, 2.8)], ease.io, 50, 56), CL);
 // =====================================================================
 // Rendern
 // =====================================================================
