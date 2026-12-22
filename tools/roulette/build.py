@@ -93,9 +93,11 @@ intro = f"{WORK}/intro_{V}.mp4"
 subprocess.run(["ffmpeg", "-v", "error", "-y", "-framerate", "30", "-i", f"{fr}/f_%04d.png"] + ins + ["-filter_complex", ";".join(fl),
                 "-map", "0:v", "-map", "[a]", "-c:v", "libx264", "-crf", "18", "-pix_fmt", "yuv420p", "-r", "30", "-c:a", "aac", "-b:a", "192k", "-ar", "44100", "-shortest", intro], check=True)
 dl = f"{ROOT}/downloads/{V}.mp4"; base = f"{WORK}/base_{V}.mp4"
-if not os.path.exists(base): subprocess.run(["cp", dl, base], check=True)
+# neuer Render (downloads jünger als Sicherung) → Sicherung erneuern; nach dem Anhängen wird die Sicherung wieder jünger gestempelt
+if not os.path.exists(base) or os.path.getmtime(dl) > os.path.getmtime(base): subprocess.run(["cp", dl, base], check=True)
 subprocess.run(["ffmpeg", "-v", "error", "-y", "-i", intro, "-i", base, "-filter_complex",
                 "[0:v]fps=30,setsar=1[v0];[1:v]fps=30,scale=1080:1920,setsar=1[v1];[1:a]aresample=44100,aformat=channel_layouts=stereo[a1];[v0][0:a][v1][a1]concat=n=2:v=1:a=1[v][a]",
                 "-map", "[v]", "-map", "[a]", "-c:v", "libx264", "-crf", "21", "-maxrate", "9M", "-bufsize", "18M", "-preset", "medium",
                 "-c:a", "aac", "-b:a", "192k", "-movflags", "+faststart", dl], check=True)
 subprocess.run(["rm", "-rf", fr]); print(V, "Intro", round(D, 2), "s · gesamt", round(dur(dl), 2), "s ·", os.path.getsize(dl) >> 20, "MB")
+os.utime(base)
