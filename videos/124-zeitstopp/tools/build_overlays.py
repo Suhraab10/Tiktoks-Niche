@@ -3,10 +3,10 @@
 import json, re, html
 D = json.load(open("tools/_timing.json")); SEG = D["seg"]
 S = json.load(open("skript.json"))
-NAMES = {"K": "KONYGEBONY", "A": "TÄTOWIERER"}
-NCOL = {"K": "#ffd21a", "A": "#ff7ad8"}
+NAMES = {"B": "SITZNACHBAR"}
+NCOL = {"B": "#7aff9a"}
 for k, ws in enumerate(SEG):
-    disp = [x for x in S[k]["text"].split() if x != "…"]; SEG[k] = [(disp[j], a, b) for (_, a, b, j) in ws if disp[j] not in ("–", "—")]
+    disp = S[k]["text"].split(); SEG[k] = [(disp[j], a, b) for (_, a, b, j) in ws if j < len(disp) and disp[j] not in ("–", "—", "…")]
 # Ab Video 35: immer genau EIN Wort, Pop-Animation, dicke schwarze Kontur
 flat = [(S[k]["who"], w, a, b) for k in range(len(SEG)) for (w, a, b) in SEG[k]]
 subs, tl = [], []

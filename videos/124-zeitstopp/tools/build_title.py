@@ -16,10 +16,10 @@ open("compositions/title.html", "w").write(f'''<template>
   </style>
   <div id="root" data-composition-id="title" data-width="1080" data-height="1920">
     <div id="box" class="clip" data-start="{s:.2f}" data-duration="{d:.2f}" data-track-index="0">
-      <div id="a">Was passiert bei einem</div>
-      <div id="b">Tattoo? 💉</div>
+      <div id="a">Was, wenn du die</div>
+      <div id="b">Zeit stoppst? ⏸️</div>
     </div>
-    <div id="q" class="clip" data-start="{qs:.2f}" data-duration="{qd:.2f}" data-track-index="1">Was passiert bei einem <span>Tattoo</span> unter der Haut?</div>
+    <div id="q" class="clip" data-start="{qs:.2f}" data-duration="{qd:.2f}" data-track-index="1">Was machst du, wenn du die <span>Zeit stoppen</span> kannst?</div>
   </div>
   <script>
     const tl = gsap.timeline({{ paused: true }});

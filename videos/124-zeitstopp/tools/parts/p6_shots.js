@@ -112,14 +112,14 @@ function fx(t) {
 // Shots
 // =====================================================================
 const S = []; const shot = (s, e, f, o = {}) => S.push({ s, e, f, sunP: o.sun || [0, 0, 0], fill: o.fill ?? 0.8, r: o.r || 8 });
-const CL = { sun: [0, 0, 0], fill: 0.9, r: 7 }, KI = { sun: [17, 0, 3], fill: 1.1, r: 6 };
+const CL = { sun: [0, 0, 0], fill: 0.9, r: 7 }, KI = { sun: [17, 0, 3], fill: 0.4, r: 6 };
 const LK = (x, y, z) => V(x, y, z);
 function orbit(lt, d, c, az0, az1, D0, D1, el = 0.3, fov = 50) { const u = ease.io(clamp(lt / d)), a = lerp(az0, az1, u), D = lerp(D0, D1, ease.out(clamp(lt / d)));
   camera.position.set(c.x + Math.sin(a) * D * Math.cos(el), c.y + Math.sin(el) * D, c.z + Math.cos(a) * D * Math.cos(el)); camera.up.set(0, 1, 0); camera.lookAt(c); camera.fov = fov; camera.updateProjectionMatrix(); }
 const DUC = () => LK(1.45, 1.05, 3.1), MAC = () => LK(1.1, 1.0, 0.0), NBC = () => LK(2.0, 1.05, 3.1);
 const sg = (k, t, t0, ny = 0.62, f = 0.6) => { if (t > t0) camSign(SIGNS[k], 0, ny, f, (t - t0) / 0.3); };
 // 0) Hook: schneller Flug über die Klasse auf dich herunter
-shot(0, T.s1, (lt, t, d) => { camSpline(lt, d, [LK(-3.5, 3.2, -3.5), LK(-0.5, 2.6, 0.5), LK(0.4, 2.0, 4.6)], [LK(0, 1.2, 0), LK(1.45, 1.0, 2.8), DUC()], ease.io, 62, 50); hand(t, 0.006); }, CL);
+shot(0, T.s1, (lt, t, d) => { camSpline(lt, d, [LK(-3.5, 3.2, -3.5), LK(-0.6, 2.6, -0.2), LK(0.2, 2.0, 1.2)], [LK(0, 1.2, 0), LK(1.45, 1.0, 2.8), DUC()], ease.io, 62, 52); hand(t, 0.006); }, CL);
 // 1) Uhr → Lehrer → Nachbar: seitlicher Dolly die Reihe entlang (Nachbar + du komplett im Bild)
 shot(T.s1, T.s2, (lt, t, d) => { if (t < T.seite - 0.2) camSpline(t - T.s1, T.seite - 0.2 - T.s1, [LK(3.2, 2.6, -1.4), LK(1.6, 2.2, -1.2)], [LK(3.9, 2.9, -4.9), LK(-0.6, 1.5, -3.9)], ease.io, 44, 50);
   else orbit(t - T.seite + 0.2, T.s2 - T.seite + 0.2, NBC(), PI - 0.75, PI - 0.5, 3.2, 2.9, 0.3, 50); sg("x3", t, 1e9); }, CL);
@@ -135,11 +135,11 @@ shot(T.s5, T.s6, (lt, t, d) => { if (t < T.niesen) camSpline(t - T.s5, T.niesen 
 // 6) Handy: über die Schulter auf Tisch + Handy
 shot(T.s6, T.s7, (lt, t, d) => { camSpline(lt, d, [LK(-0.6, 2.0, 1.2), LK(-0.4, 1.95, 1.4)], [LK(1.45, 1.0, 2.9)], ease.sine, 50, 46); sg("x3", t, T.loesung, 0.6, 0.45); }, CL);
 // 7) Maschine: Draufsicht aufs Blatt (Blatt + Hände), dreht sich
-shot(T.s7, T.s8, (lt, t, d) => { const c = LK(1.42, 0.8, 2.75); const a = lerp(-0.3, 0.5, ease.io(clamp(lt / d))); camera.position.set(c.x + Math.sin(a) * 0.7, 1.8, c.z - 1.45 + Math.cos(a) * 0.1); camera.up.set(0, 1, 0); camera.lookAt(c); camera.fov = 48; camera.updateProjectionMatrix(); }, CL);
+shot(T.s7, T.s8, (lt, t, d) => { const c = LK(1.42, 0.8, 2.75); const a = lerp(-0.3, 0.5, ease.io(clamp(lt / d))); camera.position.set(c.x + Math.sin(a) * 0.8, 2.05, c.z - 1.85 + Math.cos(a) * 0.1); camera.up.set(0, 1, 0); camera.lookAt(c); camera.fov = 48; camera.updateProjectionMatrix(); }, CL);
 // 8) Fertig: die ganze Klasse steht still (Totale von vorne, Tafel-Ecke)
 shot(T.s8, T.s9, (lt, t, d) => { camSpline(lt, d, [LK(3.8, 2.9, -4.4), LK(3.2, 2.6, -3.8)], [LK(0.3, 0.9, 1.5)], ease.sine, 60, 56); sg("sek", t, T.sekunde, 0.62, 0.62); }, CL);
 // 9) Marie: über deine Schulter zwei Reihen nach vorn, dann auf sie
-shot(T.s9, T.s10, (lt, t, d) => { camSpline(lt, d, [LK(2.0, 2.4, 4.4), LK(0.4, 2.3, 1.6), LK(0.0, 2.0, -2.2)], [MAC(), MAC()], ease.io, 50, 44); sg("marie", t, T.marie, 0.62, 0.5); }, CL);
+shot(T.s9, T.s10, (lt, t, d) => { camSpline(lt, d, [LK(2.0, 2.4, 4.4), LK(0.2, 2.7, 1.4), LK(-0.3, 2.2, -2.4)], [MAC(), MAC()], ease.io, 50, 56); sg("marie", t, T.marie, 0.62, 0.5); }, CL);
 // 10) Vierte Wand: Kamera direkt vor dir, dann Schwenk auf Marie
 shot(T.s10, T.s11, (lt, t, d) => { if (t < T.schwarm) { orbit(t - T.s10, T.schwarm - T.s10, DUC(), PI - 0.05, PI + 0.05, 2.4, 2.2, 0.25, 48); } else camSpline(t - T.schwarm, T.s11 - T.schwarm, [LK(1.45, 1.7, 1.0), LK(0.3, 1.6, 1.5)], [DUC(), MAC()], ease.io, 48, 44); }, CL);
 // 11) Näher … noch näher: Seitenprofil, Kamera schiebt mit
@@ -151,7 +151,7 @@ shot(T.s13, T.s14, (lt, t, d) => { camSpline(lt, d, [LK(0.4, 1.8, -2.0), LK(0.6,
 // 14) Pausenverkauf: Fahrt durch den Flur an der eingefrorenen Schlange vorbei
 shot(T.s14, T.s15, (lt, t, d) => { camSpline(lt, d, [LK(7.0, 2.4, 4.6), LK(12.5, 1.9, 1.5), LK(16.0, 1.9, 1.4)], [LK(10, 1.0, 2.6), LK(16.5, 1.0, 3.0), LK(19.0, 1.0, 3.0)], ease.io, 58, 50); }, KI);
 // 15) Donuts: halbnah auf dich an der Theke, Orbit
-shot(T.s15, T.s16, (lt, t, d) => orbit(lt, d, LK(19.0, 1.0, 2.5), 0.25, 0.7, 2.5, 2.3, 0.22, 50), KI);
+shot(T.s15, T.s16, (lt, t, d) => camSpline(lt, d, [LK(17.7, 1.7, 4.8), LK(18.3, 1.6, 4.7)], [LK(19.0, 0.95, 2.4)], ease.sine, 54, 50), KI);
 // 16) Knacken: Blick über deine Schulter zurück den Flur entlang – an der Tür späht jemand
 shot(T.s16, T.s17, (lt, t, d) => { camSpline(lt, d, [LK(19.7, 1.7, 1.7), LK(19.9, 1.6, 1.8)], [LK(5.8, 1.2, 2.2)], ease.out, 40, 30); if (t > T.knacken) { shakeCam(t, 0.006); sg("knack", t, T.knacken, 0.5, 0.42); } }, KI);
 // 17) Umdrehen: Flur leer, nur die Schlange
@@ -163,7 +163,7 @@ shot(T.s19, T.s20, (lt, t, d) => { orbit(lt, d, DUC(), PI - 0.9, PI - 0.5, 3.4, 
 // 20) Lehrer niest, Marie findet den Zettel, dreht sich um, lächelt
 shot(T.s20, T.s21, (lt, t, d) => { if (t < T.findet) orbit(t - T.s20, T.findet - T.s20, LK(-0.6, 1.3, -3.9), 0.4, 0.2, 3.3, 3.1, 0.15, 50); else camSpline(t - T.findet, T.s21 - T.findet, [LK(0.3, 1.7, -2.9), LK(0.5, 1.8, -3.1)], [MAC(), LK(1.3, 1.0, 1.4)], ease.io, 52, 56); }, CL);
 // 21) Alles perfekt … bis der Nachbar sich rüberbeugt: langsamer Push von vorn auf euch beide
-shot(T.s21, T.s22, (lt, t, d) => orbit(lt, d, LK(2.0, 1.05, 3.1), -2.75, -2.95, 3.6, 3.1, 0.15, 48), CL);
+shot(T.s21, T.s22, (lt, t, d) => orbit(lt, d, LK(2.0, 1.05, 3.1), -2.45, -2.6, 3.4, 3.0, 0.4, 50), CL);
 // 22) Nette Donuts: Gegenschuss über deine Schulter auf den Nachbarn
 shot(T.s22, T.s23, (lt, t, d) => orbit(lt, d, NBC(), -2.3, -2.45, 3.6, 3.3, 0.15, 48), CL);
 // 23) Er war nie eingefroren: Froschperspektive, Wackeln, rotes Schild
@@ -185,7 +185,7 @@ function renderAt(t) {
   cast(t); fx(t);
   const fr = FR(t), kiosk = IN(T.s14, T.s19, t);
   ZONE.background.set("#bcd8f0"); ZONE.fog.color.set(fr ? "#c8d8f0" : "#efe6d8"); ZONE.fog.density = kiosk ? 0.012 : 0.006;
-  sunAt(s.sunP[0], s.sunP[1], s.sunP[2], s.r); sun.intensity = kiosk ? 1.2 : 3.4; hemi.intensity = kiosk ? 0.7 : 0.45; rim.intensity = 1.4;
+  sunAt(s.sunP[0], s.sunP[1], s.sunP[2], s.r); sun.intensity = kiosk ? 1.2 : 3.4; hemi.intensity = kiosk ? 0.45 : 0.45; rim.intensity = 1.4;
   s.f(lt, t, d);
   { const w = 1 - ease.out(clamp(lt / 0.45)); camera.fov += w * 10; camera.rotateZ(Math.sin(t * 0.7) * 0.01 + w * 0.03 * (S.indexOf(s) % 2 ? 1 : -1)); camera.updateProjectionMatrix(); }
   if (window.CAMOVR) { const o = window.CAMOVR; camera.position.set(...o.p); camera.up.set(0, 1, 0); camera.lookAt(...o.l); camera.fov = o.f || 50; camera.updateProjectionMatrix(); }
@@ -196,7 +196,7 @@ function renderAt(t) {
   if (IN(T.nie, T.nie + 0.25, t)) { g.flash.value = 0.5 * (1 - (t - T.nie) / 0.25); g.flashCol.value.set("#ff6060"); }
   if (IN(T.knacken, T.knacken + 0.15, t)) { g.flash.value = 0.25; g.flashCol.value.set("#ffffff"); }
   camera.near = 0.02; camera.far = 400; camera.updateProjectionMatrix();
-  bloom.strength = 0.3; bloom.threshold = 0.9;
+  bloom.strength = 0.3; bloom.threshold = 0.9; renderer.toneMappingExposure = kiosk ? 0.8 : 1.0;
   rpass.scene = ZONE; camera.updateMatrixWorld(true);
   composer.render();
 }
