@@ -20,12 +20,16 @@ POOLS = {
     "123-tattoo": (("KÖRPER", "ROULETTE"), "Körper-Roulette! Was trifft dich heute?",
         [("TATTOO", "💉"), ("PIERCING", "💍"), ("ZAHNSPANGE", "🦷"), ("HAARE FÄRBEN", "💇"), ("BOTOX", "💋"), ("SONNENBRAND", "☀️"),
          ("AUGENLASERN", "👁️"), ("BLUTSPENDE", "🩸"), ("NARBEN", "🩹"), ("MUTTERMAL", "🔍"), ("IMPFUNG", "🩺"), ("LIPPEN-FILLER", "👄")]),
+    "124-zeitstopp": (("SUPERKRAFT", "ROULETTE"), "Superkraft-Roulette! Was kriegst du heute?",
+        [("ZEIT STOPPEN", "⏸️"), ("UNSICHTBAR", "👻"), ("FLIEGEN", "🦅"), ("GEDANKEN LESEN", "🧠"), ("TELEPORTIEREN", "🌀"), ("SUPERSTÄRKE", "💪"),
+         ("ZEITREISE", "⏳"), ("RÖNTGENBLICK", "👁️"), ("BLITZSCHNELL", "⚡"), ("FEUER", "🔥"), ("EIS", "❄️"), ("KLONEN", "👯")]),
 }
 CFG = {  # name im Pool, gesprochener Name, Punchline, Orts-/Zeitkarte
     "120-vietnam":   ("VIETNAM", "Vietnam!", "Bro, du bist so cooked.", "Củ Chi · 1967"),
     "121-pyramiden": ("PYRAMIDEN", "Pyramiden!", "Bro, das wird richtig schwer.", "Gizeh · 2560 v. Chr."),
     "122-area51":    ("AREA 51", "Area einundfünfzig!", "Bro, du weißt zu viel.", "Nevada · 1955"),
     "123-tattoo":    ("TATTOO", "Tattoo!", "Bro, das geht unter die Haut.", "Unter deiner Haut"),
+    "124-zeitstopp": ("ZEIT STOPPEN", "Zeit stoppen!", "Jetzt gehört die Zeit dir.", "Mathe-Test · 8:15 Uhr"),
 }
 TITLE, LINE_A, POOL = POOLS[V]
 name, say, punch, ort = CFG[V]
@@ -49,7 +53,7 @@ if FAKE: dur = lambda f: 1.0
 else: fa = tts(LINE_A, f"{WORK}/lineA_{V}.wav"); fn = tts(say, f"{WORK}/name_{V}.wav"); fp = tts(punch, f"{WORK}/punch_{V}.wav")
 if FAKE: fa = fn = fp = ""
 dA, dN, dP = dur(fa), dur(fn), dur(fp)
-tA = 0.1; ts = max(4.3, tA + dA + 0.6); tb = ts + 0.55; tName = tb + 0.4
+tA = 0.1; ts = max(4.3, tA + dA + 0.6); tb = ts + 0.55; tName = tb + 0.75
 tPunch = tName + dN + 0.12; tOrt = tPunch + dP + 0.05; D = tOrt + 0.85
 pool = POOL[:]; random.Random(V).shuffle(pool); idx = [n for n, _ in pool].index(name)
 K = 2 * len(pool) + idx; strip = [{"n": n, "e": e} for n, e in (pool * 4)[:K + 5]]
@@ -73,7 +77,7 @@ if PREVIEW:
 subprocess.run(["node", f"{R}/capture.js", f"{WORK}/cfg_{V}.json", fr], check=True)
 
 A = f"{R}/assets"
-ev = [(f"{A}/riser.mp3", 0.0, 0.35), (f"{A}/stamp.mp3", ts + 0.1, 0.9), (f"{A}/crack.mp3", tb, 0.45), (f"{A}/boom.mp3", tb, 0.4),
+ev = [(f"{A}/riser.mp3", 0.0, 0.35), (f"{A}/stamp.mp3", ts + 0.1, 0.9), (f"{A}/crack.mp3", tb, 0.45), (f"{A}/boom.mp3", tb, 0.4), (f"{A}/scream.mp3", tb - 0.05, 0.9),
       (f"{A}/whoosh2.mp3", tb - 0.3, 0.35), (f"{A}/swoosh.mp3", tOrt - 0.05, 0.5)] + [(f"{A}/tick.mp3", t, 0.45) for t in ticks]
 ins, fl = ["-i", fa, "-i", fn, "-i", fp], []
 for k, (f, t, vol) in enumerate([(None, tA, 1.6), (None, tName, 1.8), (None, tPunch, 1.6)] + ev):

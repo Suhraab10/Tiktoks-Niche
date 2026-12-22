@@ -413,3 +413,16 @@ Referenz: „Diktator-Roulette“ (Clip des Creators, Dez 2026). Ablauf der erst
 3. **Reveal:** Name groß ausgerufen (gelb/rot, z. B. „MAO ZEDONG!“), Figur mit leuchtenden Augen/Effekt, ein Punchline-Satz in Jugendsprache („Du bist deep fried.“).
 4. Dann Orts-/Zeitkarte („Peking, Juni 1966“) und das eigentliche Video.
 Die Optionen müssen zum Thema passen (z. B. Fallen, Rätsel, Orte); das gewählte Ergebnis ist das Thema des Videos.
+
+## Stimme klar + wenig Jugendsprache (Creator, ab Video 124)
+- Sätze dürfen sich nie überlagern, Pausen müssen hörbar bleiben: VoiceStudio `SPD=1.3`, `VS_MAXGAP=0.55` (statt 1.45 / 0.35).
+- **Viel weniger Jugendwörter**: höchstens „Piç“ einmal am Anfang (tts „Pietsch“), sonst normale Sprache. Englische Slangwörter (crashout, Crush, cooked …) vermeiden – die Stimme spricht sie falsch aus.
+
+## Spannungsaufbau für TikTok (Creator, ab Video 124)
+- Früh eine **offene Frage** pflanzen („Aber gleich merkst du: Nicht alles ist …“), die erst am Ende aufgelöst wird.
+- In der Mitte ein **Störsignal** (Geräusch, Bewegung, „Irgendwer bewegt sich.“) → Fehlalarm → Spannung bleibt.
+- Am Ende ein **Twist**, der den Anfang umdreht (z. B. der Sitznachbar war nie eingefroren), dann Kommentarfrage + Loop-Satz, der den Twist weiterträgt.
+- Roulette: Schrei-SFX beim Aufplatzen (`tools/roulette/assets/scream.mp3`), Vitrinen groß (Strip `scale(1.8)`), damit unten nicht viel leer bleibt.
+
+## Bildqualität (Creator, ab Video 124: „alles high, gute Schatten“)
+- Composer mit MSAA-Rendertarget (`samples: 4`), Schattenkarte 4096, Key-Licht warm + kühles Fill + Rimlight von hinten, weiche Kontaktschatten unter Figuren/Möbeln, leichte S-Kurve im Grade.
