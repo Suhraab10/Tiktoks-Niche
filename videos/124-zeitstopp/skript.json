@@ -1,164 +1,110 @@
 [
-  {
-    "who": "N",
-    "text": "Mathe-Test. Aufgabe eins. Und du kannst gar nichts.",
-    "tts": "Mathe-Test. Aufgabe eins. Und du kannst gar nichts.",
-    "pause_after": 0.25
-  },
-  {
-    "who": "N",
-    "text": "Die Uhr tickt. Der Lehrer starrt. Und dein Sitznachbar, dieser Piç, ist schon auf Seite zwei.",
-    "tts": "Die Uhr tickt. Der Lehrer starrt. Und dein Sitznachbar, dieser Pietsch, ist schon auf Seite zwei.",
-    "pause_after": 0.25
-  },
-  {
-    "who": "N",
-    "text": "Du kriegst innerlich die Krise.",
-    "tts": "Du kriegst innerlich die Krise.",
-    "pause_after": 0.25
-  },
-  {
-    "who": "N",
-    "text": "Aber was machst du, wenn du die Zeit stoppen kannst?",
-    "tts": "Aber was machst du, wenn du die Zeit stoppen kannst?",
-    "pause_after": 0.25
-  },
-  {
-    "who": "N",
-    "text": "Du schnippst. Stille. Alles friert ein.",
-    "tts": "Du schnippst. Stille. Alles friert ein.",
-    "pause_after": 0.25
-  },
-  {
-    "who": "N",
-    "text": "Die Kreide hängt in der Luft. Der Lehrer mitten im Niesen. Aber gleich merkst du: Nicht alles ist eingefroren.",
-    "tts": "Die Kreide hängt in der Luft. Der Lehrer mitten im Niesen. Aber gleich merkst du: Nicht alles ist eingefroren.",
-    "pause_after": 0.25
-  },
-  {
-    "who": "N",
-    "text": "Du holst dein Handy raus. Foto von der Aufgabe. Lösung in drei Sekunden.",
-    "tts": "Du holst dein Handy raus. Foto von der Aufgabe. Lösung in drei Sekunden.",
-    "pause_after": 0.25
-  },
-  {
-    "who": "N",
-    "text": "Aufgabe zwei. Drei. Vier. Du schreibst wie eine Maschine.",
-    "tts": "Aufgabe zwei. Drei. Vier. Du schreibst wie eine Maschine.",
-    "pause_after": 0.25
-  },
-  {
-    "who": "N",
-    "text": "Fertig. Für alle anderen ist keine Sekunde vergangen.",
-    "tts": "Fertig. Für alle anderen ist keine Sekunde vergangen.",
-    "pause_after": 0.25
-  },
-  {
-    "who": "N",
-    "text": "Dann siehst du Marie. Zwei Reihen vor dir. Eingefroren mitten im Lachen.",
-    "tts": "Dann siehst du Marie. Zwei Reihen vor dir. Eingefroren mitten im Lachen.",
-    "pause_after": 0.25
-  },
-  {
-    "who": "N",
-    "text": "Jungs … ich weiß genau, was ihr jetzt bei eurem Schwarm machen würdet.",
-    "tts": "Jungs … ich weiß genau, was ihr jetzt bei eurem Schwarm machen würdet.",
-    "pause_after": 0.25
-  },
-  {
-    "who": "N",
-    "text": "Du gehst zu ihr. Beugst dich vor. Näher. Noch näher … und stoppst.",
-    "tts": "Du gehst zu ihr. Beugst dich vor. Näher. Noch näher … und stoppst.",
-    "pause_after": 0.25
-  },
-  {
-    "who": "N",
-    "text": "Nein. Nicht so. Nicht, wenn sie es nicht mal mitkriegt.",
-    "tts": "Nein. Nicht so. Nicht, wenn sie es nicht mal mitkriegt.",
-    "pause_after": 0.25
-  },
-  {
-    "who": "N",
-    "text": "Stattdessen legst du ihr einen Zettel ins Mäppchen. Darauf steht: Pause. Donuts. Reihe vier.",
-    "tts": "Stattdessen legst du ihr einen Zettel ins Mäppchen. Darauf steht: Pause. Donats. Reihe vier.",
-    "pause_after": 0.25
-  },
-  {
-    "who": "N",
-    "text": "Und jetzt: Pausenverkauf. Die Schlange? Eingefroren. Die Verkäuferin? Eingefroren.",
-    "tts": "Und jetzt: Pausenverkauf. Die Schlange? Eingefroren. Die Verkäuferin? Eingefroren.",
-    "pause_after": 0.25
-  },
-  {
-    "who": "N",
-    "text": "Die Donuts? Alle deine. Schoko. Streusel. Vanille. Bis nichts mehr reingeht.",
-    "tts": "Die Donats? Alle deine. Schoko. Streusel. Vanille. Bis nichts mehr reingeht.",
-    "pause_after": 0.25
-  },
-  {
-    "who": "N",
-    "text": "Dann hörst du es. Ein Knacken. Hinter dir. Irgendwer bewegt sich.",
-    "tts": "Dann hörst du es. Ein Knacken. Hinter dir. Irgendwer bewegt sich.",
-    "pause_after": 0.25
-  },
-  {
-    "who": "N",
-    "text": "Du drehst dich um. Nichts. Nur die Schlange. Eingefroren.",
-    "tts": "Du drehst dich um. Nichts. Nur die Schlange. Eingefroren.",
-    "pause_after": 0.25
-  },
-  {
-    "who": "N",
-    "text": "Das Geld legst du hin. Du bist ja kein Dieb.",
-    "tts": "Das Geld legst du hin. Du bist ja kein Dieb.",
-    "pause_after": 0.25
-  },
-  {
-    "who": "N",
-    "text": "Zurück auf deinen Platz. Schnipp. Die Zeit läuft weiter.",
-    "tts": "Zurück auf deinen Platz. Schnipp. Die Zeit läuft weiter.",
-    "pause_after": 0.25
-  },
-  {
-    "who": "N",
-    "text": "Der Lehrer niest. Marie findet den Zettel. Sie dreht sich um. Und lächelt.",
-    "tts": "Der Lehrer niest. Marie findet den Zettel. Sie dreht sich um. Und lächelt.",
-    "pause_after": 0.25
-  },
-  {
-    "who": "N",
-    "text": "Alles perfekt. Bis dein Sitznachbar sich zu dir rüberbeugt und flüstert:",
-    "tts": "Alles perfekt. Bis dein Sitznachbar sich zu dir rüberbeugt und flüstert:",
-    "pause_after": 0.25
-  },
-  {
-    "who": "B",
-    "text": "Nette Donuts. Ich hab dich gesehen.",
-    "tts": "Nette Donats. Ich hab dich gesehen.",
-    "pause_after": 0.25
-  },
-  {
-    "who": "N",
-    "text": "Er war nie eingefroren.",
-    "tts": "Er war nie eingefroren.",
-    "pause_after": 0.25
-  },
-  {
-    "who": "N",
-    "text": "Was würdest du mit Zeit stoppen als Erstes machen? Schreib's in die Kommentare.",
-    "tts": "Was würdest du mit Zeit stoppen als Erstes machen? Schreib's in die Kommentare.",
-    "pause_after": 0.25
-  },
-  {
-    "who": "N",
-    "text": "Nächste Woche: wieder Mathe-Test. Du schnippst … und er auch.",
-    "tts": "Nächste Woche: wieder Mathe-Test. Du schnippst … und er auch.",
-    "pause_after": 0.25
-  },
-  {
-    "who": "N",
-    "text": "Folg mir, sonst verpasst du das nächste Rätsel!",
-    "tts": "Folg mir, sonst verpasst du das nächste Rätsel!",
-    "pause_after": 0.25
-  }
+ {
+  "who": "N",
+  "text": "Mathe-Test. Aufgabe eins. Und du kannst gar nichts.",
+  "tts": "Mathe-Test. Aufgabe eins. Und du kannst gar nichts.",
+  "pause_after": 0.25
+ },
+ {
+  "who": "N",
+  "text": "Dann schnippst du. Und die Zeit bleibt stehen.",
+  "tts": "Dann schnippst du. Und die Zeit bleibt stehen.",
+  "pause_after": 0.25
+ },
+ {
+  "who": "N",
+  "text": "Was machst du, wenn du die Zeit stoppen kannst?",
+  "tts": "Was machst du, wenn du die Zeit stoppen kannst?",
+  "pause_after": 0.25
+ },
+ {
+  "who": "N",
+  "text": "Alle sind eingefroren. Der Lehrer mitten im Niesen. Aber gleich merkst du: nicht alle.",
+  "tts": "Alle sind eingefroren. Der Lehrer mitten im Niesen. Aber gleich merkst du: nicht alle.",
+  "pause_after": 0.25
+ },
+ {
+  "who": "N",
+  "text": "Die Lösungen? Später. Erst gehst du zu deinem Crush. Marie.",
+  "tts": "Die Lösungen? Später. Erst gehst du zu deinem Krasch. Marie.",
+  "pause_after": 0.25
+ },
+ {
+  "who": "N",
+  "text": "Jungs … ich weiß genau, was ihr jetzt machen würdet.",
+  "tts": "Jungs ... ich weiß genau, was ihr jetzt machen würdet.",
+  "pause_after": 0.25
+ },
+ {
+  "who": "N",
+  "text": "Du kommst näher. Noch näher. Ganz nah …",
+  "tts": "Du kommst näher. Noch näher. Ganz nah ...",
+  "pause_after": 0.25
+ },
+ {
+  "who": "N",
+  "text": "Nein! So einer bist du nicht.",
+  "tts": "Nein! So einer bist du nicht.",
+  "pause_after": 0.25
+ },
+ {
+  "who": "N",
+  "text": "Stattdessen legst du ihr einen Zettel ins Mäppchen. Darauf steht: Pause? Reihe vier.",
+  "tts": "Stattdessen legst du ihr einen Zettel ins Mäppchen. Darauf steht: Pause? Reihe vier.",
+  "pause_after": 0.25
+ },
+ {
+  "who": "N",
+  "text": "Dann schreibst du schnell alle Lösungen ab. Fertig in zehn Sekunden.",
+  "tts": "Dann schreibst du schnell alle Lösungen ab. Fertig in zehn Sekunden.",
+  "pause_after": 0.25
+ },
+ {
+  "who": "N",
+  "text": "Zurück auf den Platz. Schnipp. Die Zeit läuft.",
+  "tts": "Zurück auf den Platz. Schnipp. Die Zeit läuft.",
+  "pause_after": 0.25
+ },
+ {
+  "who": "N",
+  "text": "Marie findet den Zettel. Dreht sich um. Und lächelt.",
+  "tts": "Marie findet den Zettel. Dreht sich um. Und lächelt.",
+  "pause_after": 0.25
+ },
+ {
+  "who": "N",
+  "text": "Alles perfekt. Bis dein Sitznachbar flüstert:",
+  "tts": "Alles perfekt. Bis dein Sitznachbar flüstert:",
+  "pause_after": 0.25
+ },
+ {
+  "who": "B",
+  "text": "Ich hab alles gesehen.",
+  "tts": "Ich hab alles gesehen.",
+  "pause_after": 0.25
+ },
+ {
+  "who": "N",
+  "text": "Er war nie eingefroren.",
+  "tts": "Er war nie eingefroren.",
+  "pause_after": 0.25
+ },
+ {
+  "who": "N",
+  "text": "Was hättest du gemacht? Schreib es in die Kommentare.",
+  "tts": "Was hättest du gemacht? Schreib es in die Kommentare.",
+  "pause_after": 0.25
+ },
+ {
+  "who": "N",
+  "text": "Nächste Woche: wieder Mathe-Test. Du schnippst … und er auch.",
+  "tts": "Nächste Woche: wieder Mathe-Test. Du schnippst ... und er auch.",
+  "pause_after": 0.25
+ },
+ {
+  "who": "N",
+  "text": "Folg mir, sonst verpasst du das nächste Rätsel!",
+  "tts": "Folg mir, sonst verpasst du das nächste Rätsel!",
+  "pause_after": 0.25
+ }
 ]

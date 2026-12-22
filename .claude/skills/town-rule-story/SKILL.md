@@ -430,3 +430,8 @@ Die Optionen müssen zum Thema passen (z. B. Fallen, Rätsel, Orte); das gewähl
 ## Länge (Vorgabe des Creators, ab Video 125)
 - Gesamtlänge **1:00–1:30 min inkl. Roulette-Intro** (~9 s) → Film 50–80 s, Skript **~170–200 Wörter**. Längere Videos wirken gestreckt und langweilig.
 - Kürzen statt schneller sprechen: kurze Sätze, Jahreszahlen sparsam (gesprochen sehr lang).
+- **Schlichte Storyline mit rotem Faden**: eine Hauptidee (z. B. der Marie-Moment), keine Nebenhandlungen (Pausenverkauf etc. streichen). Jeder Satz treibt die Geschichte voran, max. 1:30 → man bleibt dran und will weiterschauen.
+- Lustige Kernszene so früh wie möglich (spätestens nach ~15 s).
+- Animationen immer sauber und flüssig: Posen weich überblenden (smooth über 0,2–0,4 s), keine harten Sprünge; Schnipsen mit Hand-Flick + Lichtring.
+- Gesichter: Iris + Pupille, kein Stoppel-Punkte-Bart, Bart aus vielen kleinen Locken am Kinn (Mund frei), Glatze mit Lockenkranz hinten.
+- Klassen-Uhr/Klingel nur kurz beim Szenenwechsel, nie als Dauerschleife.

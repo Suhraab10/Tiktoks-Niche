@@ -13,12 +13,12 @@ def loop(i, f, s, e, v, fi="0.4", fo="0.6"):
 one = lambda i, f, s, v, d=3.0: (i, f, s, d, v, "")
 SCN = [T[k] for k in sorted((k for k in T if k[1:].isdigit() and k[0] == "s" and k != "s0"), key=lambda k: int(k[1:]))]
 CUTS = SCN
-SFX = loop("ck", "clock", T["s0"], T["schnipp"], 0.03, "0.2", "0.1") + loop("kd", "kids", T["s0"], T["schnipp"], 0.012, "0.3", "0.05") + loop("md", "musicdark", T["schnipp"], T["schnipp2"], 0.014, "0.3", "0.3") + loop("hb", "heartbeat", T["s11"], T["s13"], 0.025, "0.3", "0.3") + loop("ck2", "clock", T["schnipp2"], T["erauch"], 0.025, "0.1", "0.2") + loop("kd2", "kids", T["schnipp2"], T["erauch"], 0.012, "0.1", "0.3") + [
-  one("st0", "stamp", T["krise"], 0.04, 0.6), one("sw", "swell", T["s3"] + 0.2, 0.03, 1.5), one("cl", "click", T["schnipp"], 0.08, 0.5), one("pd", "powerdown", T["schnipp"] + 0.05, 0.05, 1.5), one("sl", "slowmo", T["stille"], 0.04, 1.5),
-  one("ri", "riser", T["gleich"], 0.04, 1.2), one("tp", "tap", T["foto"], 0.05, 0.4), one("pa", "paper", T["zwei7"], 0.04, 1.0), one("ch", "chime", T["fertig"], 0.04, 1.0), one("sp", "sparkle", T["marie"], 0.04, 1.2),
-  one("hu", "huh", T["nein"], 0.04, 0.6), one("pp", "pop", T["zettel"], 0.05, 0.5), one("wh", "whoosh3", T["s14"] - 0.3, 0.05, 1.0), one("cr", "crunch", T["schoko"], 0.05, 0.8), one("cr2", "crunch", T["vanille"], 0.05, 0.8),
-  one("kn", "creak", T["knacken"], 0.07, 1.2), one("gs", "gasp", T["drehst"], 0.04, 0.8), one("co", "coins", T["geld"] + 0.3, 0.05, 1.2), one("cl2", "click", T["schnipp2"], 0.08, 0.5), one("rw", "rewind", T["schnipp2"] + 0.05, 0.04, 1.2),
-  one("ac", "huh", T["niest"], 0.05, 0.8), one("dg", "ding", T["laechelt"], 0.04, 1.0), one("ws", "whispers", T["fluestert"], 0.03, 1.8), one("rs", "recordscratch", T["nie"], 0.05, 0.8), one("bm", "boom", T["nie"], 0.04, 1.2),
+SFX = loop("ck", "clock", T["s0"], T["s0"] + 2.0, 0.025, "0.1", "0.6") + loop("kd", "kids", T["s0"], T["schnipp"], 0.012, "0.3", "0.05") + loop("md", "musicdark", T["schnipp"], T["schnipp2"], 0.014, "0.3", "0.3") + loop("hb", "heartbeat", T["s6"], T["s7"], 0.03, "0.3", "0.05") + loop("kd2", "kids", T["schnipp2"], T["erauch"], 0.012, "0.1", "0.3") + [
+  one("st0", "stamp", T["nichts"], 0.04, 0.6), one("cl", "click", T["schnipp"], 0.08, 0.5), one("pd", "powerdown", T["schnipp"] + 0.05, 0.05, 1.5), one("sl", "slowmo", T["steht"], 0.04, 1.5), one("sw", "swell", T["s2"] + 0.1, 0.03, 1.5),
+  one("ri", "riser", T["gleich"], 0.04, 1.2), one("ws0", "whoosh2", T["crush"], 0.04, 0.8), one("sp", "sparkle", T["crush"] + 0.3, 0.04, 1.2), one("hu0", "huh", T["machen"] + 0.4, 0.035, 0.6),
+  one("rs0", "recordscratch", T["nein"], 0.05, 0.8), one("pa", "paper", T["zettel"], 0.04, 1.0), one("pp", "pop", T["reihe"], 0.05, 0.5), one("sl2", "slide", T["s9"] + 1.0, 0.03, 1.5), one("ch", "chime", T["fertig"], 0.04, 1.0),
+  one("cl2", "click", T["schnipp2"], 0.08, 0.5), one("rw", "rewind", T["schnipp2"] + 0.05, 0.04, 1.2), one("ac", "huh", T["schnipp2"] + 0.75, 0.05, 0.8), one("dg", "ding", T["laechelt"], 0.04, 1.0),
+  one("ws", "whispers", T["fluestert"], 0.03, 1.8), one("rs", "recordscratch", T["nie"], 0.05, 0.8), one("bm", "boom", T["nie"], 0.04, 1.2), one("cl4", "click", T["woche"] + 1.6, 0.07, 0.5),
   one("cl3", "click", T["erauch"], 0.08, 0.5), one("pd2", "powerdown", T["erauch"] + 0.05, 0.05, 1.5),
   *[one(f"w{k}", "whoosh", c - 0.15, 0.035, 0.6) for k, c in enumerate(CUTS)]]
 SFX = [x for x in SFX if os.path.exists(f"assets/sfx/{x[1]}.mp3")]

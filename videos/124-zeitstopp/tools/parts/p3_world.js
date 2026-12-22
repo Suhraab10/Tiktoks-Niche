@@ -92,9 +92,13 @@ function camSign(s, nx, ny, frac, pop = 1) { camera.updateMatrixWorld(true); con
   const fwd = V(0, 0, -1).applyQuaternion(camera.quaternion); const dist = d / p.dot(fwd); s.position.copy(camera.position).addScaledVector(p, dist); s.quaternion.copy(camera.quaternion);
   const visW = 2 * d * Math.tan(camera.fov * Math.PI / 360) * camera.aspect; const w = s.geometry.parameters.width; const k = 1 + 0.25 * Math.sin(Math.PI * clamp(pop)) * (pop < 1 ? 1 : 0); s.scale.setScalar(frac * visW / w * Math.min(1, pop * 1.4) * k); s.visible = pop > 0; }
 const SIGNS = {}; const mk = (k, txt, col, w = 4, font = 150, h = 1) => { const s = signMesh(txt, w, h, "#00000000", col, font, { transparent: true, stroke: "#14080c" }); s.material.depthTest = false; s.renderOrder = 10; s.visible = false; ZONE.add(s); SIGNS[k] = s; };
-mk("stop", "ZEIT GESTOPPT", "#9ad8ff", 5, 150); mk("sek", "0,0 Sekunden", "#ffe14a", 5, 160); mk("marie", "Marie", "#ff8ad8", 4, 190); mk("note1", "1+", "#7aff9a", 3, 260);
-mk("geld", "bezahlt ✓", "#ffe14a", 4, 170); mk("crash", "KRISE!", "#ff4a4a", 4, 210); mk("nie", "NIE EINGEFROREN", "#ff4a4a", 5, 112); mk("knack", "KNACK", "#ffffff", 3.4, 220); mk("x3", "3 Sek.", "#ffffff", 3.4, 200);
-{ const s = signMesh("Pause? Donuts?\n– Reihe 4", 3.2, 2.0, "#fff6a8", "#2a2a44", 120, { border: "#e8d870" }); s.material.depthTest = false; s.renderOrder = 10; s.visible = false; ZONE.add(s); SIGNS.zettel = s; }
+mk("stop", "ZEIT GESTOPPT", "#9ad8ff", 5, 150); mk("crush", "CRUSH ♥", "#ff8ad8", 4, 200); mk("note1", "1+", "#7aff9a", 3, 260); mk("sek", "10 Sek.", "#ffe14a", 3.6, 200);
+mk("crash", "KRISE!", "#ff4a4a", 4, 210); mk("nie", "NIE EINGEFROREN", "#ff4a4a", 5, 112); mk("nein", "NEIN!", "#ff4a4a", 3.4, 240); mk("jungs", "Jungs …", "#ffffff", 4, 200); mk("later", "Lösungen? Später.", "#ffe14a", 5, 130);
+{ const s = signMesh("Pause?\n– Reihe 4", 3.2, 2.0, "#fff6a8", "#2a2a44", 140, { border: "#e8d870" }); s.material.depthTest = false; s.renderOrder = 10; s.visible = false; ZONE.add(s); SIGNS.zettel = s; }
+// Schnipp-Effekt: Lichtring an der Hand + Zeitwelle durch den Raum
+const SNAPRING = mesh(new THREE.TorusGeometry(1, 0.06, 10, 48), new THREE.MeshBasicMaterial({ color: new THREE.Color("#bfe8ff").multiplyScalar(2.2), transparent: true, opacity: 0, toneMapped: false, depthWrite: false })); ZONE.add(SNAPRING);
+const WAVE = mesh(new THREE.SphereGeometry(1, 48, 32), new THREE.MeshBasicMaterial({ color: "#9ad0ff", transparent: true, opacity: 0, side: THREE.BackSide, depthWrite: false, blending: THREE.AdditiveBlending })); ZONE.add(WAVE);
+const SPARK = Array.from({ length: 10 }, () => { const g = glow("#dff4ff", 0.12, 0); ZONE.add(g); return g; });
 // ---------- Kontaktschatten ----------
 const blobT = canvasTex(128, 128, (c, w, h) => { const g = c.createRadialGradient(64, 64, 4, 64, 64, 62); g.addColorStop(0, "rgba(0,0,0,0.55)"); g.addColorStop(1, "rgba(0,0,0,0)"); c.fillStyle = g; c.fillRect(0, 0, w, h); });
 const blobM = new THREE.MeshBasicMaterial({ map: blobT, transparent: true, depthWrite: false });

@@ -1,7 +1,7 @@
 # Video 123: Titel
 import json
 T = json.load(open("tools/_timing.json"))["T"]
-s = 0.0; d = T["s1"] + 0.25; qs = T["s3"] + 0.05; qd = T["s4"] - qs
+s = 0.0; d = T["s1"] + 0.25; qs = T["s2"] + 0.05; qd = T["s3"] - qs
 open("compositions/title.html", "w").write(f'''<template>
   <style>
     @font-face {{ font-family: "Nunito"; font-weight: 900; src: url("assets/fonts/Nunito900.woff2") format("woff2"); }}
