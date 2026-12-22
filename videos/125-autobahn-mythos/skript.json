@@ -3,150 +3,150 @@
   "who": "B",
   "text": "Aber der hat doch die Autobahn gebaut!",
   "tts": "Aber der hat doch die Autobahn gebaut!",
-  "pause_after": 0.25
+  "pause_after": 0.15
  },
  {
   "who": "N",
   "text": "Familienfeier. Dein Onkel. Dieser eine Satz.",
   "tts": "Familienfeier. Dein Onkel. Dieser eine Satz.",
-  "pause_after": 0.25
+  "pause_after": 0.15
  },
  {
   "who": "N",
-  "text": "Kennst du, oder?",
-  "tts": "Kennst du, oder?",
-  "pause_after": 0.25
+  "text": "Kennst du.",
+  "tts": "Kennst du.",
+  "pause_after": 0.15
  },
  {
   "who": "N",
   "text": "Hat Hitler wirklich die Autobahn gebaut?",
   "tts": "Hat Hitler wirklich die Autobahn gebaut?",
-  "pause_after": 0.25
+  "pause_after": 0.15
  },
  {
   "who": "N",
-  "text": "Faktencheck. Drei Mythen. Und gleich: wer die erste Autobahn wirklich eröffnet hat.",
-  "tts": "Faktencheck. Drei Mythen. Und gleich: wer die erste Autobahn wirklich eröffnet hat.",
-  "pause_after": 0.25
+  "text": "Faktencheck. Drei Mythen. Und gleich: Wer hat die erste Autobahn eröffnet?",
+  "tts": "Faktencheck. Drei Mythen. Und gleich: Wer hat die erste Autobahn eröffnet?",
+  "pause_after": 0.15
  },
  {
   "who": "N",
   "text": "Mythos eins: Jobs. 1933: sechs Millionen Arbeitslose. 1938: fast keine mehr.",
   "tts": "Mythos eins: Jobs. Neunzehnhundertdreiunddreißig: sechs Millionen Arbeitslose. Neunzehnhundertachtunddreißig: fast keine mehr.",
-  "pause_after": 0.25
+  "pause_after": 0.15
  },
  {
   "who": "N",
   "text": "Punkt für den Onkel? Warte.",
   "tts": "Punkt für den Onkel? Warte.",
-  "pause_after": 0.25
+  "pause_after": 0.15
  },
  {
   "who": "N",
-  "text": "Aber die Weltwirtschaft erholt sich sowieso. Und die Programme gab es schon vorher.",
-  "tts": "Aber die Weltwirtschaft erholt sich sowieso. Und die Programme gab es schon vorher.",
-  "pause_after": 0.25
+  "text": "Die Weltwirtschaft erholt sich sowieso. Programme gab es schon vorher.",
+  "tts": "Die Weltwirtschaft erholt sich sowieso. Programme gab es schon vorher.",
+  "pause_after": 0.15
  },
  {
   "who": "N",
   "text": "Frauen werden rausgedrängt. Juden fallen aus der Statistik. Dazu Wehrpflicht.",
   "tts": "Frauen werden rausgedrängt. Juden fallen aus der Statistik. Dazu Wehrpflicht.",
-  "pause_after": 0.25
+  "pause_after": 0.15
  },
  {
   "who": "N",
   "text": "Bezahlt wird alles auf Pump. Für die Aufrüstung.",
   "tts": "Bezahlt wird alles auf Pump. Für die Aufrüstung.",
-  "pause_after": 0.25
+  "pause_after": 0.15
  },
  {
   "who": "N",
   "text": "Mythos zwei: das Auto fürs Volk. Dreihunderttausend Leute sparen darauf.",
   "tts": "Mythos zwei: das Auto fürs Volk. Dreihunderttausend Leute sparen darauf.",
-  "pause_after": 0.25
+  "pause_after": 0.15
  },
  {
   "who": "N",
   "text": "Autos bekommen sie: keins. Die Fabrik baut für den Krieg. Geld weg.",
   "tts": "Autos bekommen sie: keins. Die Fabrik baut für den Krieg. Geld weg.",
-  "pause_after": 0.25
+  "pause_after": 0.15
  },
  {
   "who": "N",
-  "text": "Mythos drei: die Autobahn. Schon 1921 gibt es in Berlin die AVUS.",
-  "tts": "Mythos drei: die Autobahn. Schon neunzehnhunderteinundzwanzig gibt es in Berlin die Awus.",
-  "pause_after": 0.25
+  "text": "Mythos drei: die Autobahn. 1921 gibt es in Berlin schon die AVUS.",
+  "tts": "Mythos drei: die Autobahn. neunzehnhunderteinundzwanzig gibt es in Berlin schon die Awus.",
+  "pause_after": 0.15
  },
  {
   "who": "N",
-  "text": "1926 plant ein Verein schon eine Autobahn: Hamburg bis Basel.",
-  "tts": "Neunzehnhundertsechsundzwanzig plant ein Verein schon eine Autobahn: Hamburg bis Basel.",
-  "pause_after": 0.25
+  "text": "1926 plant ein Verein eine Autobahn: Hamburg bis Basel.",
+  "tts": "Neunzehnhundertsechsundzwanzig plant ein Verein eine Autobahn: Hamburg bis Basel.",
+  "pause_after": 0.15
  },
  {
   "who": "N",
   "text": "Hitlers Partei? Sogar dagegen.",
   "tts": "Hitlers Partei? Sogar dagegen.",
-  "pause_after": 0.25
+  "pause_after": 0.15
  },
  {
   "who": "N",
   "text": "1932 wird die erste Autobahn eröffnet. Köln bis Bonn.",
   "tts": "Neunzehnhundertzweiunddreißig wird die erste Autobahn eröffnet. Köln bis Bonn.",
-  "pause_after": 0.25
+  "pause_after": 0.15
  },
  {
   "who": "N",
   "text": "Und zwar von … Konrad Adenauer. Ein Jahr vor Hitler.",
   "tts": "Und zwar von ... Konrad Adenauer. Ein Jahr vor Hitler.",
-  "pause_after": 0.25
+  "pause_after": 0.15
  },
  {
   "who": "N",
-  "text": "Dann wird es dreist: Die Nazis stufen sie zur Landstraße runter.",
-  "tts": "Dann wird es dreist: Die Nazis stufen sie zur Landstraße runter.",
-  "pause_after": 0.25
+  "text": "Und dann? Die Nazis stufen sie zur Landstraße runter.",
+  "tts": "Und dann? Die Nazis stufen sie zur Landstraße runter.",
+  "pause_after": 0.15
  },
  {
   "who": "N",
-  "text": "Die alten Pläne verkaufen sie als eigene Idee.",
-  "tts": "Die alten Pläne verkaufen sie als eigene Idee.",
-  "pause_after": 0.25
+  "text": "Die Pläne verkaufen sie als ihre eigene Idee.",
+  "tts": "Die Pläne verkaufen sie als ihre eigene Idee.",
+  "pause_after": 0.15
  },
  {
   "who": "N",
   "text": "Gebaut wird schnell. Für wenig Lohn. Später mit Zwangsarbeitern.",
   "tts": "Gebaut wird schnell. Für wenig Lohn. Später mit Zwangsarbeitern.",
-  "pause_after": 0.25
+  "pause_after": 0.15
  },
  {
   "who": "N",
   "text": "Erfunden hat er die Autobahn nicht. Nur für Propaganda benutzt.",
   "tts": "Erfunden hat er die Autobahn nicht. Nur für Propaganda benutzt.",
-  "pause_after": 0.25
+  "pause_after": 0.15
  },
  {
   "who": "N",
   "text": "Und nie vergessen: Sein Krieg kostet über sechzig Millionen Menschen das Leben. Sechs Millionen Juden werden ermordet.",
   "tts": "Und nie vergessen: Sein Krieg kostet über sechzig Millionen Menschen das Leben. Sechs Millionen Juden werden ermordet.",
-  "pause_after": 0.25
+  "pause_after": 0.15
  },
  {
   "who": "N",
   "text": "Welchen Mythos als Nächstes? Schreib es in die Kommentare.",
   "tts": "Welchen Mythos als Nächstes? Schreib es in die Kommentare.",
-  "pause_after": 0.25
+  "pause_after": 0.15
  },
  {
   "who": "N",
-  "text": "Und beim nächsten Grillen sagt dein Onkel wieder:",
-  "tts": "Und beim nächsten Grillen sagt dein Onkel wieder:",
-  "pause_after": 0.25
+  "text": "Beim nächsten Grillen sagt dein Onkel wieder:",
+  "tts": "Beim nächsten Grillen sagt dein Onkel wieder:",
+  "pause_after": 0.15
  },
  {
   "who": "N",
   "text": "Folg mir, sonst verpasst du das nächste Rätsel!",
   "tts": "Folg mir, sonst verpasst du das nächste Rätsel!",
-  "pause_after": 0.25
+  "pause_after": 0.15
  }
 ]
