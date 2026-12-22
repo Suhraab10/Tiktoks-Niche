@@ -173,7 +173,7 @@ function camSign(s, nx, ny, frac, pop = 1) { camera.updateMatrixWorld(true); con
 const SIGNS = {}; const mk = (k, txt, col, w = 4, font = 150, h = 1) => { const s = signMesh(txt, w, h, "#00000000", col, font, { transparent: true, stroke: "#14080c" }); s.material.depthTest = false; s.renderOrder = 10; s.visible = false; ZONE.add(s); SIGNS[k] = s; };
 const card = (k, txt, bg, fg, w, h, font, border) => { const s = signMesh(txt, w, h, bg, fg, font, { border }); s.material.depthTest = false; s.renderOrder = 10; s.visible = false; ZONE.add(s); SIGNS[k] = s; };
 mk("check", "FAKTENCHECK", "#ffe14a", 5, 150); mk("drei", "3 MYTHEN", "#ffffff", 4, 190); mk("q", "?", "#ffe14a", 2, 400, 2);
-mk("m1", "MYTHOS 1: JOBS", "#ffe14a", 5, 130); mk("m2", "MYTHOS 2: AUTO", "#ffe14a", 5, 130); mk("m3", "MYTHOS 3: AUTOBAHN", "#ffe14a", 5.6, 115);
+mk("m1", "MYTHOS 1: JOBS", "#ffe14a", 5, 130); mk("m2", "MYTHOS 2: AUTO", "#ffe14a", 5, 130); mk("m3", "MYTHOS 3: AUTOBAHN", "#ffe14a", 6.4, 100);
 mk("sechs", "6 Mio. ohne Job", "#ff6a5a", 5, 150); mk("y38", "1938: fast 0", "#7aff9a", 5, 160); mk("punkt", "+1 Onkel?", "#7aff9a", 4, 180); mk("warte", "WARTE!", "#ff4a4a", 4, 220);
 mk("welt", "Weltwirtschaft ↑", "#9ad8ff", 5, 150); mk("prog", "Programme schon vorher", "#ffffff", 6, 120);
 mk("frauen", "Frauen raus", "#ff9ad8", 4.4, 170); mk("statistik", "aus der Statistik", "#ffffff", 5, 150); mk("wehr", "Wehrpflicht", "#c8d0a8", 4.4, 170);
