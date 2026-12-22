@@ -1,0 +1,9 @@
+<!doctype html><html><head><style>
+@font-face { font-family: "PatrickHand"; src: url("assets/fonts/PatrickHand.woff2") format("woff2"); }
+@font-face { font-family: "Nunito"; font-weight: 900; src: url("assets/fonts/Nunito900.woff2") format("woff2"); }
+@font-face { font-family: "Noto Color Emoji"; src: url("assets/fonts/NotoColorEmoji.ttf"); }
+@font-face { font-family: "Lilita One"; src: url("assets/fonts/LilitaFull.woff2") format("woff2"); }
+body{margin:0}</style></head><body>
+<canvas id="film-canvas" width="1080" height="1920"></canvas>
+<script type="module">import("./assets/film.js").then(m=>m.ready$).then(()=>{window.READY=1}).catch(e=>{window.ERR=String(e.stack||e)});</script>
+</body></html>
