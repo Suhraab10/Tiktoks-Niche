@@ -6,7 +6,7 @@ const SET = (k) => [5, 6, 7, 11].includes(k) ? "brain" : k === 9 ? "lab" : "cas"
 const SC = { cas: CAS, brain: BRN, lab: LAB };
 const ENVS = { cas: { bg: "#0a0610", fog: "#0a0610", fd: 0.03, sun: 0.9, sunC: "#ffd0a0", hemi: 0.45, sat: 1.15, warm: 0.08, vig: 0.5, r: 7, bloom: 0.45, thr: 0.85 },
   brain: { bg: "#0a0818", fog: "#0a0818", fd: 0.03, sun: 0.9, sunC: "#c8b8ff", hemi: 0.45, sat: 1.15, warm: 0.0, vig: 0.5, r: 7, bloom: 0.5, thr: 0.8 },
-  lab: { bg: "#e8eef4", fog: "#e8eef4", fd: 0.02, sun: 2.2, sunC: "#ffffff", hemi: 0.8, sat: 1.08, warm: 0.0, vig: 0.35, r: 6, bloom: 0.2, thr: 0.95 } };
+  lab: { bg: "#26303e", fog: "#26303e", fd: 0.03, sun: 1.3, sunC: "#fff2dc", hemi: 0.5, sat: 1.08, warm: 0.0, vig: 0.35, r: 6, bloom: 0.2, thr: 0.95 } };
 const FLASH = [[T.stopp3, "#ff4a4a", 0.3], [T.kirsche10, "#ff4a4a", 0.3], [T.fuenfzig, "#ffe14a", 0.4], [T.feiert, "#ffffff", 0.4], [T.dopamin, "#ffe14a", 0.3]];
 const DUP = V(0.5, 0, 1.15);          // Spieler vor dem Hebel
 // Walzen-Plan: Start, Stoppzeiten, Ergebnis (Symbolindex: 0=7, 1=🍒, 2=🔔, 3=🍋, 4=💎, 5=BAR, 6=🍉, 7=⭐)
@@ -29,7 +29,7 @@ function cast(t) {
     if (k === 3 || k === 4) { d.expr = k === 4 ? "squint" : "fear"; d.root.rotation.y = PI - 0.3; }
     if (k === 8) { d.expr = "squint"; d.arms[1].rotation.set(-1.4, 0, -0.5); }
     if (k === 12) { d.expr = t > T.fuenfzig ? "laugh" : "squint"; }
-    if (k === 13) { d.expr = "laugh"; d.root.rotation.y = PI - 0.4; const j = Math.max(0, Math.sin((t - T.s13) * 7)); if (t < T.feiert + 1.2) { d.root.position.y = j * 0.18; d.arms.forEach((a, i) => a.rotation.set(-2.8, 0, (i ? -1 : 1) * (0.3 + 0.2 * j))); } }
+    if (k === 13) { d.expr = "laugh"; d.root.rotation.y = 0.5; const j = Math.max(0, Math.sin((t - T.s13) * 7)); if (t < T.feiert + 1.2) { d.root.position.y = j * 0.18; d.arms.forEach((a, i) => a.rotation.set(-2.8, 0, (i ? -1 : 1) * (0.3 + 0.2 * j))); } }
     if (k === 14) { d.expr = "squint"; const u = ((t - T.s14) * 1.6) % 1; d.arms[1].rotation.set(-1.2 - 0.4 * Math.sin(u * PI), 0, -0.3); }
     if (k === 15) { const u = smooth(T.s15, T.s15 + 0.5, t); d.root.rotation.y = lerp(PI, 0.4, u); d.expr = t > T.weg ? "fear" : "shock"; d.arms.forEach((a, i) => a.rotation.set(-0.9 * u, 0, (i ? -1 : 1) * 0.7 * u)); d.neck.rotation.set(0.15 * u, 0, 0); }
     if (k === 16) { d.root.rotation.y = 0.35; d.expr = "smile"; d.arms.forEach((a, i) => a.rotation.set(-0.7, 0, (i ? -1 : 1) * 0.9)); d.neck.rotation.set(0, 0, Math.sin(t * 2) * 0.1); }
@@ -40,7 +40,7 @@ function cast(t) {
 const dopa = (t, k) => k === 5 ? 0.3 + 0.5 * smooth(T.dopamin, T.dopamin + 0.6, t) : k === 6 ? 0.55 + 0.2 * smooth(T.vorfreude, T.vorfreude + 0.5, t) : k === 7 ? (t < T.davor ? 0.45 : 1.0) : k === 11 ? 0.4 + 0.55 * smooth(T.gewinn11 - 0.2, T.gewinn11 + 0.3, t) : 0;
 function fx(t) {
   const k = segAt(t), set = SET(k);
-  casL.intensity = set === "cas" ? 16 : 0; brL.intensity = set === "brain" ? 12 : 0; labL.intensity = set === "lab" ? 10 : 0; SLOT.lamp.intensity = set === "cas" ? 3 + (k === 13 ? 4 * Math.abs(Math.sin(t * 10)) : 0) : 0; SLOT2.lamp.intensity = set === "brain" ? 2 : 0;
+  casL.intensity = set === "cas" ? 16 : 0; brL.intensity = set === "brain" ? 12 : 0; labL.intensity = set === "lab" ? 6 : 0; SLOT.lamp.intensity = set === "cas" ? 1.2 + (k === 13 ? 4 * Math.abs(Math.sin(t * 10)) : 0) : 0; SLOT2.lamp.intensity = set === "brain" ? 2 : 0;
   BGSLOTS.forEach((s) => (s.lamp.intensity = 0));
   // Walzen + Hebel
   reels(SLOT, t, SPINS); SLOT.lev.rotation.x = 1.1 * leverU(t);
@@ -64,9 +64,9 @@ function fx(t) {
   GAUGE.visible = false; if (k === 7) { const v = t < T.gewinnen7 - 0.1 ? 0.25 : t < T.davor ? 0.45 : 0.95; gaugeDraw(lerp(0.25, v, smooth(Math.max(T.gewinnen7 - 0.1, t - 0.4), t, t)), t < T.davor ? (t > T.gewinnen7 - 0.1 ? "🏆 Gewinn" : "") : "🎰 kurz davor"); camSign(GAUGE, 0.52, 0.22, 0.34, (t - T.s7) / 0.3); }
   // Taube pickt: erst ruhig, ab „manchmal“ wie verrückt; Futter nur manchmal
   if (set === "lab") { const Tm = T.manchmal, phm = (Tm - T.s9) * 1.4, ph = (Math.min(t, Tm) - T.s9) * 1.4 + Math.max(0, t - Tm) * 4.2; const u = ((ph % 1) + 1) % 1;
-    PIG.neck.rotation.x = 0.9 * Math.max(0, Math.sin(u * PI * 2)) ** 2; PIG.g.rotation.y = PI + Math.sin(t * 1.3) * 0.08; KEY.material.emissiveIntensity = u > 0.15 && u < 0.35 ? 1.6 : 0.5;
+    PIG.neck.rotation.x = 0.9 * Math.max(0, Math.sin(u * PI * 2)) ** 2; PIG.g.rotation.y = PI / 2 + Math.sin(t * 1.3) * 0.08; KEY.material.emissiveIntensity = u > 0.15 && u < 0.35 ? 1.6 : 0.5;
     const tn = (n) => n < phm ? T.s9 + n / 1.4 : Tm + (n - phm) / 4.2; const won = [2, 9, 15, 23].map(tn);
-    GRAINS.forEach((g, i) => { const w = won[Math.floor(i / 6)]; g.visible = t > w; if (!g.visible) return; const u2 = clamp((t - w) / 0.5); g.position.set(LAB.x + 0.3 + Math.sin(i * 2.1) * 0.2 * u2, 0.2 + 0.15 * Math.sin(u2 * PI) - 0.07 * u2, LAB.z - 0.55 + Math.cos(i * 1.3) * 0.12 * u2 + 0.1 * u2); }); }
+    GRAINS.forEach((g, i) => { const w = won[Math.floor(i / 6)]; g.visible = t > w; if (!g.visible) return; const u2 = clamp((t - w) / 0.5); g.position.set(LAB.x + 0.92 - 0.12 * u2 + Math.cos(i * 1.3) * 0.1 * u2, 0.2 + 0.15 * Math.sin(u2 * PI) - 0.07 * u2, LAB.z + 0.4 + Math.sin(i * 2.1) * 0.2 * u2); }); }
   else GRAINS.forEach((g) => (g.visible = false));
   PIG.g.visible = set === "lab";
 }
@@ -75,7 +75,7 @@ function fx(t) {
 // =====================================================================
 const REEL = () => LK(0, 1.3, 0.45);
 // 0) Hook: Spieler zieht am Hebel
-shot(0, T.s1, (lt, t, d) => camSpline(lt, d, [LK(2.3, 1.55, 3.0), LK(1.5, 1.45, 2.3)], [LK(0.25, 1.15, 0.6)], ease.out, 54, 50));
+shot(0, T.s1, (lt, t, d) => camSpline(lt, d, [LK(3.0, 1.5, 2.5), LK(2.6, 1.4, 2.0)], [LK(0.4, 1.0, 0.9)], ease.out, 54, 50));
 // 1) POV Walzen: Stopp, Stopp, Stopp
 shot(T.s1, T.s2, (lt, t, d) => { camSpline(lt, d, [LK(0, 1.36, 2.1), LK(0, 1.33, 1.8)], [REEL()], ease.sine, 46, 44); for (const s of [T.stopp1, T.stopp2, T.stopp3]) if (IN(s + 0.05, s + 0.3, t)) shakeCam(t, 0.006); });
 // 2) Reaktion
@@ -89,15 +89,15 @@ shot(T.s5, T.s6, (lt, t, d) => { camSpline(lt, d, [LK(BRN.x + 0.6, 2.8, 7.0), LK
 shot(T.s6, T.s7, (lt, t, d) => { orbit(lt, d, LK(BRN.x, 2.2, 0), -0.5, 0.4, 5.4, 5.0, 0.1, 50); sg("kein", t, T.kein6, 0.66, 0.7); if (t > T.vorfreude) { SIGNS.kein.visible = false; sg("vor", t, T.vorfreude, 0.66, 0.7); } });
 shot(T.s7, T.s8, (lt, t, d) => camSpline(lt, d, [LK(BRN.x + 0.2, 2.4, 7.2), LK(BRN.x + 0.6, 2.1, 6.2)], [LK(BRN.x + 0.7, 1.6, 0.2)], ease.io, 54, 52));
 // 8) Trick 1
-shot(T.s8, T.s9, (lt, t, d) => { camSpline(lt, d, [LK(-2.4, 1.5, 2.8), LK(-1.8, 1.35, 2.4)], [LK(0.25, 1.1, 0.6)], ease.io, 52, 50); sg("t1", t, T.trick1, 0.68, 0.45); if (t > T.nie) { SIGNS.t1.visible = false; sg("nie", t, T.nie, 0.66, 0.75); } });
+shot(T.s8, T.s9, (lt, t, d) => { camSpline(lt, d, [LK(-1.9, 1.4, 2.0), LK(-1.5, 1.3, 1.7)], [LK(0.4, 0.95, 0.9)], ease.io, 52, 50); sg("t1", t, T.trick1, 0.68, 0.45); if (t > T.nie) { SIGNS.t1.visible = false; sg("nie", t, T.nie, 0.66, 0.75); } });
 // 9) Tauben
-shot(T.s9, T.s10, (lt, t, d) => { camSpline(lt, d, [LK(LAB.x + 1.2, 1.2, LAB.z + 3.2), LK(LAB.x + 0.5, 1.0, LAB.z + 2.5)], [LK(LAB.x - 0.2, 0.6, LAB.z - 0.3)], ease.io, 50, 48); sg("taube", t, T.tauben, 0.66, 0.5); if (t > T.manchmal) { SIGNS.taube.visible = false; sg("manch", t, T.manchmal, 0.66, 0.72); } });
+shot(T.s9, T.s10, (lt, t, d) => { camSpline(lt, d, [LK(LAB.x + 0.2, 1.15, LAB.z + 2.9), LK(LAB.x + 0.5, 1.0, LAB.z + 2.5)], [LK(LAB.x + 0.7, 0.5, LAB.z)], ease.io, 50, 48); sg("taube", t, T.tauben, 0.66, 0.5); if (t > T.manchmal) { SIGNS.taube.visible = false; sg("manch", t, T.manchmal, 0.66, 0.72); } });
 // 10) POV Beinahe-Gewinn
 shot(T.s10, T.s11, (lt, t, d) => { camSpline(lt, d, [LK(-0.1, 1.38, 2.2), LK(0, 1.33, 1.8)], [REEL()], ease.sine, 46, 44); sg("t2", t, T.trick2, 0.68, 0.45); if (t > T.beinahe) { SIGNS.t2.visible = false; sg("beinahe", t, T.beinahe, 0.68, 0.7); } for (const s of [T.sieben1, T.sieben2, T.kirsche10]) if (IN(s + 0.05, s + 0.3, t)) shakeCam(t, 0.006); });
 // 11) Gehirn reagiert
 shot(T.s11, T.s12, (lt, t, d) => { orbit(lt, d, LK(BRN.x, 2.2, 0), 0.5, -0.3, 5.0, 4.6, 0.25, 50); sg("nochmal", t, T.nochmal, 0.66, 0.5); });
 // 12–13) Lichter + Jubel
-shot(T.s12, T.s13, (lt, t, d) => { camSpline(lt, d, [LK(0.4, 1.5, 3.8), LK(0.3, 1.4, 3.1)], [LK(0.25, 1.1, 0.5)], ease.io, 52, 50); sg("t3", t, T.trick3, 0.68, 0.45); if (t > T.euro) { SIGNS.t3.visible = false; sg("einsatz", t, T.euro, 0.68, 0.55); } if (t > T.fuenfzig) { SIGNS.einsatz.visible = false; sg("gew", t, T.fuenfzig, 0.68, 0.6); } });
+shot(T.s12, T.s13, (lt, t, d) => { camSpline(lt, d, [LK(2.9, 1.5, 2.1), LK(2.5, 1.4, 1.8)], [LK(0.4, 1.0, 0.8)], ease.io, 52, 50); sg("t3", t, T.trick3, 0.68, 0.45); if (t > T.euro) { SIGNS.t3.visible = false; sg("einsatz", t, T.euro, 0.68, 0.55); } if (t > T.fuenfzig) { SIGNS.einsatz.visible = false; sg("gew", t, T.fuenfzig, 0.68, 0.6); } });
 shot(T.s13, T.s14, (lt, t, d) => { orbit(lt, d, LK(0.25, 1.1, 0.6), -0.6, 0.5, 4.6, 4.2, 0.15, 54); sg("minus", t, T.verloren, 0.68, 0.65); if (t > T.feiert) SIGNS.minus.visible = false; });
 // 14) Auf Dauer gewinnt der Automat
 shot(T.s14, T.s15, (lt, t, d) => { camSpline(lt, d, [LK(2.6, 3.2, 3.8), LK(1.9, 2.8, 3.2)], [LK(0.25, 0.9, 0.6)], ease.io, 52, 50); sg("haus", t, T.gewinnt14, 0.68, 0.75); });
@@ -105,4 +105,4 @@ shot(T.s14, T.s15, (lt, t, d) => { camSpline(lt, d, [LK(2.6, 3.2, 3.8), LK(1.9, 
 shot(T.s15, T.s16, (lt, t, d) => { camSpline(lt, d, [LK(-1.4, 1.4, 3.4), LK(-1.0, 1.3, 3.0)], [LK(0.3, 1.0, 0.9)], ease.io, 52, 50); sg("weg", t, T.weg, 0.68, 0.5); });
 // 16–17) Kommentare + Outro (endet wie der Anfang)
 shot(T.s16, T.s17, (lt, t, d) => camSpline(lt, d, [LK(0.9, 1.4, 3.8), LK(0.7, 1.3, 3.2)], [LK(0.4, 1.0, 1.0)], ease.sine, 50, 48));
-shot(T.s17, T.ende + 1, (lt, t, d) => camSpline(lt, d, [LK(0.8, 1.35, 3.1), LK(1.6, 1.45, 2.8), LK(2.3, 1.55, 3.0)], [LK(0.4, 1.0, 1.0), LK(0.25, 1.15, 0.6)], ease.io, 48, 54));
+shot(T.s17, T.ende + 1, (lt, t, d) => camSpline(lt, d, [LK(0.8, 1.35, 3.1), LK(2.0, 1.45, 2.8), LK(3.0, 1.5, 2.5)], [LK(0.4, 1.0, 1.0), LK(0.4, 1.0, 0.9)], ease.io, 48, 54));

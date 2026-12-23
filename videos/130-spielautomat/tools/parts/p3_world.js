@@ -14,8 +14,8 @@ function makeSlot(sc = 1) { const g = new THREE.Group(); g.scale.setScalar(sc); 
   const sign = signMesh("777", 0.9, 0.3, "#14081e", "#ffe14a", 220, { glow: 1.4 }); sign.position.set(0, 2.02, 0.41); g.add(sign);
   // Walzenfenster
   plain(0.92, 0.5, 0.08, dark, 0, 1.3, 0.38, g); const reels = [-0.25, 0, 0.25].map((x) => { const R = new THREE.Group(); R.position.set(x, 1.3, 0.3); g.add(R);
-    const dr = cyl(RR * 0.97, RR * 0.97, 0.22, M("#fbf6ea"), 24); dr.rotation.z = PI / 2; R.add(dr);
-    SYMS.forEach((_, j) => { const th = j * 2 * PI / NS; const p = new THREE.Mesh(new THREE.PlaneGeometry(0.22, 2 * RR * Math.tan(PI / NS) * 1.02), new THREE.MeshStandardMaterial({ map: symTex[j], roughness: 0.5 })); p.position.set(0, RR * Math.sin(th), RR * Math.cos(th)); p.rotation.x = -th; R.add(p); }); return R; });
+    const dr = cyl(RR * 0.97, RR * 0.97, 0.22, M("#b8b2a6"), 24); dr.rotation.z = PI / 2; R.add(dr);
+    SYMS.forEach((_, j) => { const th = j * 2 * PI / NS; const p = new THREE.Mesh(new THREE.PlaneGeometry(0.22, 2 * RR * Math.tan(PI / NS) * 1.02), new THREE.MeshBasicMaterial({ map: symTex[j], color: "#c9c3b6" })); p.position.set(0, RR * Math.sin(th), RR * Math.cos(th)); p.rotation.x = -th; R.add(p); }); return R; });
   for (const [w, h, x, y] of [[1.0, 0.09, 0, 1.53], [1.0, 0.09, 0, 1.07], [0.06, 0.5, -0.47, 1.3], [0.06, 0.5, 0.47, 1.3], [0.03, 0.42, -0.125, 1.3], [0.03, 0.42, 0.125, 1.3]]) plain(w, h, 0.06, gold, x, y, 0.45, g);
   const line = box(0.86, 0.012, 0.01, new THREE.MeshBasicMaterial({ color: "#ff2b4a", toneMapped: false })); line.position.set(0, 1.3, 0.495); g.add(line);
   const glass = new THREE.Mesh(new THREE.PlaneGeometry(0.88, 0.38), new THREE.MeshStandardMaterial({ color: "#ffffff", transparent: true, opacity: 0.12, roughness: 0.05, metalness: 0.3 })); glass.position.set(0, 1.3, 0.49); g.add(glass);
@@ -27,7 +27,7 @@ function makeSlot(sc = 1) { const g = new THREE.Group(); g.scale.setScalar(sc); 
   const lev = new THREE.Group(); lev.position.set(0.62, 1.05, 0.05); g.add(lev); const base = cyl(0.08, 0.08, 0.12, gold, 16); base.rotation.z = PI / 2; lev.add(base); const arm = cyl(0.025, 0.025, 0.6, M("#c8ccd4", { metalness: 0.9, roughness: 0.2 }), 10); arm.position.set(0.05, 0.3, 0); lev.add(arm); const ball = sph(0.08, M("#e3262b", { roughness: 0.3 }), 16); ball.position.set(0.05, 0.62, 0); lev.add(ball);
   // Lichterkette
   const bulbs = []; for (let i = 0; i < 22; i++) { const u = i / 21; const bb = sph(0.025, new THREE.MeshBasicMaterial({ color: "#fff2b0", toneMapped: false }), 8); bb.position.set(i < 11 ? -0.56 : 0.56, 0.25 + (i % 11) / 10 * 1.6, 0.42); g.add(bb); bulbs.push(bb); }
-  const lamp = new THREE.PointLight("#ffcf6a", 3, 4, 1.6); lamp.position.set(0, 1.4, 1.0); g.add(lamp);
+  const lamp = new THREE.PointLight("#ffcf6a", 1.2, 4, 1.6); lamp.position.set(0, 1.4, 1.0); g.add(lamp);
   return { g, reels, lev, bulbs, scC, scT, scr, lamp, key: "" }; }
 function screenDraw(S, a, b, col = "#39ff88") { const key = a + b + col; if (S.key === key) return; S.key = key; const c = S.scC.getContext("2d"); c.fillStyle = "#06120a"; c.fillRect(0, 0, 512, 160); c.textAlign = "center";
   c.fillStyle = "#9ab0a0"; c.font = "46px 'Lilita One'"; c.fillText(a, 256, 60); c.fillStyle = col; c.font = "72px 'Lilita One'"; c.fillText(b, 256, 135); S.scT.needsUpdate = true; }
@@ -68,13 +68,13 @@ function gaugeDraw(v, lab) { const key = v.toFixed(2) + lab; if (key === gKey) r
   c.font = "54px 'Lilita One', 'Emoji'"; c.fillStyle = "#fff"; c.fillText(lab, w / 2, h - 70); gT.needsUpdate = true; }
 // ---------- Tauben-Labor ----------
 const LAB = V(400, 0, 0);
-{ const fl = mesh(new THREE.PlaneGeometry(30, 30).rotateX(-PI / 2), M("#d8dce4", { roughness: 0.6 }), LAB.x, 0, LAB.z); fl.receiveShadow = true; ZONE.add(fl); plain(30, 6, 0.3, M("#b8c4d4", { roughness: 0.8 }), LAB.x, 3, LAB.z - 4);
-  const wall = M("#f4f6f8", { roughness: 0.5 }); plain(2.4, 0.1, 1.6, wall, LAB.x, 0.05, LAB.z); plain(2.4, 1.5, 0.08, wall, LAB.x, 0.8, LAB.z - 0.8); plain(0.08, 1.5, 1.6, wall, LAB.x - 1.2, 0.8, LAB.z); plain(0.08, 1.5, 1.6, wall, LAB.x + 1.2, 0.8, LAB.z);
+{ const fl = mesh(new THREE.PlaneGeometry(30, 30).rotateX(-PI / 2), M("#5a6478", { roughness: 0.6 }), LAB.x, 0, LAB.z); fl.receiveShadow = true; ZONE.add(fl); plain(30, 6, 0.3, M("#3c4a5e", { roughness: 0.8 }), LAB.x, 3, LAB.z - 4);
+  const wall = M("#9fd0c8", { roughness: 0.5 }); plain(2.4, 0.1, 1.6, wall, LAB.x, 0.05, LAB.z); plain(2.4, 1.5, 0.08, wall, LAB.x, 0.8, LAB.z - 0.8); plain(0.08, 1.5, 1.6, wall, LAB.x - 1.2, 0.8, LAB.z); plain(0.08, 1.5, 1.6, wall, LAB.x + 1.2, 0.8, LAB.z);
   const gl = new THREE.Mesh(new THREE.PlaneGeometry(2.4, 1.5), new THREE.MeshStandardMaterial({ color: "#cfe8ff", transparent: true, opacity: 0.12, roughness: 0.05 })); gl.position.set(LAB.x, 0.8, LAB.z + 0.8); ZONE.add(gl);
   plain(2.5, 0.08, 1.7, M("#8a94a8", { metalness: 0.5 }), LAB.x, 1.58, LAB.z);
   const desk = M("#6a7a8a"); plain(3.5, 0.9, 1.0, desk, LAB.x - 3.2, 0.45, LAB.z - 2.5); plain(0.9, 0.6, 0.06, M("#1a2030"), LAB.x - 3.2, 1.3, LAB.z - 2.7); }
-const KEY = cyl(0.12, 0.12, 0.04, new THREE.MeshStandardMaterial({ color: "#ff3a3a", emissive: "#ff3a3a", emissiveIntensity: 0.6 }), 20); KEY.rotation.x = PI / 2; KEY.position.set(LAB.x - 0.4, 0.62, LAB.z - 0.74); ZONE.add(KEY);
-const HOPPER = box(0.3, 0.14, 0.2, M("#4a5060", { metalness: 0.5 })); HOPPER.position.set(LAB.x + 0.3, 0.17, LAB.z - 0.66); ZONE.add(HOPPER);
+const KEY = cyl(0.12, 0.12, 0.04, new THREE.MeshStandardMaterial({ color: "#ff3a3a", emissive: "#ff3a3a", emissiveIntensity: 0.6 }), 20); KEY.rotation.z = PI / 2; KEY.position.set(LAB.x + 1.14, 0.62, LAB.z - 0.05); ZONE.add(KEY);
+const HOPPER = box(0.3, 0.14, 0.2, M("#4a5060", { metalness: 0.5 })); HOPPER.position.set(LAB.x + 1.04, 0.17, LAB.z + 0.4); HOPPER.rotation.y = PI / 2; ZONE.add(HOPPER);
 const GRAINS = Array.from({ length: 24 }, () => { const s = sph(0.022, M("#e8b84a"), 8); s.visible = false; ZONE.add(s); return s; });
 function makePigeon() { const g = new THREE.Group(); const grey = clay("#8a92a8", 0.6), dk = clay("#5a6278", 0.6);
   const body = sph(0.22, grey, 20); body.scale.set(0.85, 0.85, 1.25); body.position.y = 0.3; g.add(body); const neck = new THREE.Group(); neck.position.set(0, 0.42, 0.18); g.add(neck);
@@ -83,8 +83,8 @@ function makePigeon() { const g = new THREE.Group(); const grey = clay("#8a92a8"
   for (const s of [-1, 1]) { const e = sph(0.022, M("#ff8a20"), 8); e.position.set(s * 0.06, 0.17, 0.12); neck.add(e); const p = sph(0.011, M("#111"), 6); p.position.set(s * 0.068, 0.17, 0.135); neck.add(p);
     const w = sph(0.16, dk, 14); w.scale.set(0.35, 0.6, 1.1); w.position.set(s * 0.17, 0.32, -0.03); g.add(w); const l = cyl(0.012, 0.012, 0.16, clay("#d86a6a"), 6); l.position.set(s * 0.06, 0.08, 0.02); g.add(l); }
   const tail = sph(0.12, dk, 10); tail.scale.set(0.8, 0.3, 1.4); tail.position.set(0, 0.28, -0.3); g.add(tail); g.traverse((o) => { if (o.isMesh) o.castShadow = true; }); return { g, neck }; }
-const PIG = makePigeon(); PIG.g.position.set(LAB.x - 0.4, 0.1, LAB.z - 0.1); PIG.g.scale.setScalar(1.4); ZONE.add(PIG.g);
-const labL = new THREE.PointLight("#ffffff", 10, 10, 1.4); labL.position.set(LAB.x + 1, 3.2, LAB.z + 2.5); ZONE.add(labL);
+const PIG = makePigeon(); PIG.g.position.set(LAB.x + 0.55, 0.1, LAB.z - 0.05); PIG.g.scale.setScalar(1.4); ZONE.add(PIG.g);
+const labL = new THREE.PointLight("#fff2dc", 6, 10, 1.4); labL.position.set(LAB.x + 1, 3.2, LAB.z + 2.5); ZONE.add(labL);
 // ---------- Schilder ----------
 mk("dopa", "DOPAMIN", "#ffe14a", 4.4, 190); mk("kein", "❌ kein Glücksstoff", "#ff6a6a", 5.4, 105); mk("vor", "✅ Vorfreude-Stoff", "#7aff9a", 5.4, 105);
 mk("t1", "TRICK 1", "#ffffff", 4, 190); mk("t2", "TRICK 2", "#ff6aa8", 4, 190); mk("t3", "TRICK 3", "#6ad8ff", 4, 190); mk("nie", "Wann kommt der Gewinn?", "#ffffff", 5.4, 100);
