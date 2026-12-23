@@ -1,4 +1,4 @@
-# Video 125: Zeitmarken (T: s0…s19 = Satzanfänge + Wort-Marken), Sprechfenster (TALK), Mund-Hüllkurve (MOUTH, 30 fps) → assets/timing.js
+# Video 129: Zeitmarken (T: s0…s19 = Satzanfänge + Wort-Marken), Sprechfenster (TALK), Mund-Hüllkurve (MOUTH, 30 fps) → assets/timing.js
 import json, subprocess
 import numpy as np
 S = json.load(open("skript.json")); W = json.load(open("assets/voice/words.json"))
@@ -6,7 +6,7 @@ seg = [[w for w in W if w["seg"] == k] for k in range(len(S))]
 def word(k, txt, nth=0): return [w for w in seg[k] if w["w"].strip(".,?!…:—").lower().startswith(txt.lower())][nth]["s"]
 st = lambda k: seg[k][0]["s"]; en = lambda k: seg[k][-1]["e"]
 T = {f"s{k}": max(0, st(k) - 0.08) for k in range(len(S))}
-M = {'gebaut0': (0, 'gebaut'), 'grill': (1, 'Onkel'), 'satz': (1, 'Satz'), 'gehoert': (2, 'Kennst'), 'faktencheck': (4, 'Faktencheck'), 'drei': (4, 'Drei'), 'gleich': (4, 'gleich'), 'myth1': (5, 'Mythos'), 'sechs': (5, 'sechs'), 'j1938': (5, '1938'), 'punkt': (6, 'Punkt'), 'warte': (6, 'Warte'), 'welt': (7, 'Weltwirtschaft'), 'programme': (7, 'Programme'), 'frauen': (8, 'Frauen'), 'juden': (8, 'Juden'), 'wehr': (8, 'Wehrpflicht'), 'pump': (9, 'Pump'), 'aufr': (9, 'Aufrüstung'), 'myth2': (10, 'Mythos'), 'auto': (10, 'Auto'), 'marke': (10, 'sparen'), 'kein': (11, 'Kein'), 'fabrik': (11, 'Fabrik'), 'weg': (11, 'weg'), 'myth3': (12, 'Mythos'), 'avus': (12, 'AVUS'), 'nurauto': (12, 'Berlin'), 'verein': (13, 'Verein'), 'hamburg': (13, 'Hamburg'), 'basel': (13, 'Basel'), 'partei': (14, 'Partei'), 'dagegen': (14, 'dagegen'), 'j1932': (15, '1932'), 'eroeffnet': (15, 'eröffnet'), 'koeln': (15, 'Köln'), 'konrad': (16, 'Konrad'), 'macht': (16, 'Jahr'), 'dreist': (17, 'Nazis'), 'landstr': (17, 'Landstraße'), 'plaene': (18, 'Pläne'), 'schnell': (19, 'schnell'), 'lohn': (19, 'Lohn'), 'zwang': (19, 'Zwangsarbeitern'), 'erfunden': (20, 'Erfunden'), 'propaganda': (20, 'Propaganda'), 'sechzig': (21, 'sechzig'), 'juden21': (21, 'Juden'), 'kommentare': (22, 'Kommentare'), 'grillen': (23, 'Grillen'), 'wieder': (23, 'wieder')}
+M = {'welche': (0, 'Welche'), 'eher': (1, 'eher'), 'drei4': (4, 'Drei'), 'zwei4': (4, 'Zwei'), 'eins4': (4, 'Eins'), 'entscheide': (4, 'Entscheide'), 'meisten5': (5, 'meisten'), 'richtig': (6, 'richtig'), 'verteilt': (7, 'verteilt'), 'brand': (8, 'Brandblasen'), 'heikel': (9, 'heikel'), 'ali10': (10, 'Muhammad'), 'zeit10': (10, 'besten'), 'loewen': (11, 'Löwen'), 'drei12': (12, 'Drei'), 'zwei12': (12, 'Zwei'), 'eins12': (12, 'Eins'), 'meisten13': (13, 'meisten'), 'ali13': (13, 'Ali'), 'haut': (14, 'haut'), 'schluss': (14, 'Schluss'), 'keinen': (15, 'keinen'), 'wiegt': (16, 'wiegt'), 'schneller': (16, 'schneller'), 'kommentare': (18, 'Kommentare'), 'drei19': (19, 'drei'), 'heftiger': (19, 'heftiger')}
 T.update({k: word(a, b) - 0.05 for k, (a, b) in M.items()})
 T["ende"] = en(len(S) - 1) + 3.0
 T = {k: round(v, 2) for k, v in T.items()}

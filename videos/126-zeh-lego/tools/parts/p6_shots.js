@@ -2,13 +2,14 @@
 // Video 126 „Zeh vs. Lego“ – Figuren, Effekte, Kamera (reine Funktion von t)
 // =====================================================================
 const ALL = [DU];
+T.SZ = T.s18 + 0.35; T.PB = T.s21 - 0.3;   // Krone gleich bei „Sieger“, Loop-Stoß am Ende von Satz 20
 const SET = (k) => [0, 2, 5, 19, 20, 21].includes(k) ? "room" : [3, 4, 6, 7, 8, 9].includes(k) ? "body" : [10, 11, 12, 13, 14].includes(k) ? "lego" : "arena";
 const SC = { room: V(0, 0, 0), body: V(BODY.x, 0, BODY.z - 2), lego: LG, arena: AR };
 const ENVS = { room: { bg: "#2a1e18", fog: "#3a2a20", fd: 0.02, sun: 2.4, sunC: "#ffb070", hemi: 0.55, sat: 1.12, warm: 0.14, vig: 0.42, r: 7 },
   body: { bg: "#0a0e24", fog: "#0a0e24", fd: 0.018, sun: 1.2, sunC: "#b0c0ff", hemi: 0.4, sat: 1.15, warm: -0.05, vig: 0.55, r: 16, bloom: 0.5, thr: 0.85 },
   lego: { bg: "#9ac0e0", fog: "#b8d0e8", fd: 0.012, sun: 3.2, sunC: "#fff0d8", hemi: 0.6, sat: 1.15, warm: 0.05, vig: 0.4, r: 14 },
   arena: { bg: "#08060e", fog: "#08060e", fd: 0.02, sun: 0.6, sunC: "#c0c8ff", hemi: 0.25, sat: 1.15, warm: 0.02, vig: 0.55, r: 9, bloom: 0.35, thr: 0.85, rim: 1.6 } };
-const FLASH = [[T.bumm, "#ff6060", 0.5], [T.stich, "#fff6c0", 0.55], [T.ecke, "#ff6060", 0.5], [T.reisst, "#ffe14a", 0.4], [T.siegerzeh, "#fff2b0", 0.6], [T.lego0 + 0.55, "#ff6060", 0.45], [T.tisch + 0.25, "#ff6060", 0.45]];
+const FLASH = [[T.bumm, "#ff6060", 0.5], [T.stich, "#fff6c0", 0.55], [T.ecke, "#ff6060", 0.5], [T.reisst, "#ffe14a", 0.4], [T.SZ, "#fff2b0", 0.6], [T.lego0 + 0.55, "#ff6060", 0.45], [T.tisch + 0.25, "#ff6060", 0.45]];
 // Schmerz-Pose: ein Bein hoch, mit beiden Händen am Fuß, hüpfen
 function hurt(c, t, t0, side = 0) { const u = t - t0; if (u < 0) return; const k = backOut(clamp(u / 0.25));
   c.legs[side].rotation.x = -1.3 * k; c.legs[1 - side].rotation.x = 0.1; c.arms.forEach((a, i) => a.rotation.set(-0.9 * k, 0, (i ? -0.5 : 0.5) * k)); c.root.rotation.x = 0.35 * k;
@@ -24,7 +25,7 @@ function cast(t) {
     if (t >= tb) { d.root.position.set(TLEG.x - 0.24, 0, TLEG.z); d.root.rotation.y = PI / 2; d.phone.visible = t < tb + 0.4; d.phone.position.y += (t - tb) * 2; hurt(d, t, tb, 1); } }
   if (k === 19) { show(d); d.root.position.set(0.0, 0.66 - 0.8 * d.sc, -3.45); d.root.rotation.y = 0; d.legs[0].rotation.x = -1.42; d.legs[1].rotation.x = -0.9; d.arms[0].rotation.set(-0.5, 0, 0.3); d.arms[1].rotation.set(-1.9 + Math.sin(t * 2) * 0.1, 0, -0.3);
     d.expr = "squint"; d.neck.rotation.set(0.05, 0, 0.12); d.talk = 0; ICE.visible = true; ICE.position.copy(footW(d, 1)).add(V(0, 0.08, 0)); }
-  if (k === 20) { const tb = T.pass + 1.6; walkTo(d, t, T.s20 - 0.2, tb, [V(-2.6, 0, TLEG.z - 0.05), V(-1.2, 0, TLEG.z), V(TLEG.x - 0.24, 0, TLEG.z)], ease.lin); d.expr = "smile"; POSE.phoneLook(d, t); d.neck.rotation.x = 0.4; if (t >= tb) { d.root.position.set(TLEG.x - 0.24, 0, TLEG.z); d.root.rotation.y = PI / 2; d.phone.visible = false; hurt(d, t, tb, 1); } }
+  if (k === 20) { const tb = T.PB; walkTo(d, t, T.s20 - 0.2, tb, [V(-2.6, 0, TLEG.z - 0.05), V(-1.2, 0, TLEG.z), V(TLEG.x - 0.24, 0, TLEG.z)], ease.lin); d.expr = "smile"; POSE.phoneLook(d, t); d.neck.rotation.x = 0.4; if (t >= tb) { d.root.position.set(TLEG.x - 0.24, 0, TLEG.z); d.root.rotation.y = PI / 2; d.phone.visible = false; hurt(d, t, tb, 1); } }
   if (k === 21) { at(d, -0.6, 0, 0.6, 0.3); POSE.wave(d, t); }
   ALL.forEach((c) => { c.blob.visible = c.root.visible; c.blob.position.set(c.root.position.x, 0.006, c.root.position.z); c.blob.scale.setScalar(c.sc * 1.3); if (c.root.visible) faceUpdate(c, t); });
 }
@@ -33,7 +34,7 @@ function fx(t) {
   STARS.forEach((s) => (s.visible = false)); STAMP.visible = false; SKNOCHEN.visible = SHAUT.visible = false;
   lampL.intensity = set === "room" ? 6 : 0; bodyL.intensity = set === "body" ? 12 : 0; lgL.intensity = set === "lego" ? 40 : 0; spots.forEach((l) => (l.intensity = set === "arena" ? 60 : 0)); SPINE.visible = k === 14;
   if (set === "room") { if (k === 0) { if (t < T.lego0) starsAt(footW(DU, 1).add(V(0, 0.25, 0)), t, T.tisch + 0.25, 1.8, 0.25); else starsAt(footW(DU, 0).add(V(0, 0.25, 0)), t, T.lego0 + 0.55, 1.8, 0.25); }
-    if (k === 2) starsAt(headW(DU).add(V(0, 0.45, 0)), t, T.s2, 9, 0.3); if (k === 5) starsAt(footW(DU, 1).add(V(0, 0.25, 0)), t, T.ueberrascht, 2, 0.25); if (k === 20) starsAt(footW(DU, 1).add(V(0, 0.25, 0)), t, T.pass + 1.6, 2, 0.25); }
+    if (k === 2) starsAt(headW(DU).add(V(0, 0.45, 0)), t, T.s2, 9, 0.3); if (k === 5) starsAt(footW(DU, 1).add(V(0, 0.25, 0)), t, T.ueberrascht, 2, 0.25); if (k === 20) starsAt(footW(DU, 1).add(V(0, 0.25, 0)), t, T.PB, 2, 0.25); }
   // Körper: Gehirn-Karte (Geister-Zeh), Bumm gegen das Riesen-Tischbein
   BFOOT.g.position.set(BODY.x, 0, BODY.z); GHOST.visible = false;
   if (k === 3 || k === 4) { const gp = BFOOT.toes[4].position; const off = smooth(T.genau, T.genau + 0.6, t); GHOST.visible = t > T.genau - 0.1; GHOST.position.set(gp.x - 0.16 * off, gp.y, gp.z - 0.22 * off); GHOST.material.opacity = 0.35 + 0.2 * Math.sin(t * 6);
@@ -61,7 +62,7 @@ function fx(t) {
   const zehBar = k < 17 ? 0.05 : 2.4 * backOut(clamp((t - T.s17) / 0.5)) + (t > T.minuten ? 0.08 * Math.sin(t * 6) : 0);
   BARS[0].scale.y = Math.max(0.05, zehBar); BARS[1].scale.y = Math.max(0.05, legoBar);
   BANDAGE.visible = k >= 17 && set === "arena" && t > T.brechen; ATOE.toes[4].scale.setScalar(k >= 17 ? 1 + 0.12 * Math.max(0, Math.sin(t * 6)) : 1);
-  const cu = k === 18 ? ease.out(clamp((t - T.siegerzeh + 0.4) / 0.5)) : k > 18 ? 1 : 0; CROWN.visible = cu > 0; CROWN.position.set(AR.x - 2.4, lerp(7, 2.15, cu), AR.z); CROWN.rotation.y = t * 1.2;
+  const cu = k === 18 ? ease.out(clamp((t - T.SZ + 0.4) / 0.5)) : k > 18 ? 1 : 0; CROWN.visible = cu > 0; CROWN.position.set(AR.x - 2.4, lerp(7, 2.15, cu), AR.z); CROWN.rotation.y = t * 1.2;
   ALEGO.rotation.y = -0.5 + t * 0.4; ATOE.g.rotation.y = 0.5 + Math.sin(t * 0.8) * 0.2;
 }
 // =====================================================================
@@ -104,7 +105,7 @@ shot(T.s14, T.s15, (lt, t, d) => { camSpline(lt, d, [LK(LG.x + 5, 3, LG.z + 9), 
 shot(T.s15, T.s16, (lt, t, d) => orbit(lt, d, LK(AR.x, 1.6, AR.z), 0.5, -0.1, 10, 9, 0.18, 50));
 shot(T.s16, T.s17, (lt, t, d) => { orbit(lt, d, LK(AR.x + 2.8, 1.8, AR.z), 0.5, 0.25, 6.5, 6, 0.15, 48); sg("kurz", t, T.legokurz, 0.66, 0.6); if (t > T.okay) { SIGNS.kurz.visible = false; sg("ok", t, T.okay, 0.66, 0.5); } });
 shot(T.s17, T.s18, (lt, t, d) => { orbit(lt, d, LK(AR.x - 2.8, 1.8, AR.z), -0.5, -0.25, 6.5, 6, 0.15, 48); sg("bricht", t, T.brechen, 0.66, 0.6); if (t > T.minuten) { SIGNS.bricht.visible = false; sg("min", t, T.minuten, 0.66, 0.6); } });
-shot(T.s18, T.s19, (lt, t, d) => { orbit(lt, d, LK(AR.x - 2.4, 2.0, AR.z), -0.3, 0.1, 6.5, 5.5, 0.2, 50); punch(t, T.siegerzeh + 0.1, 10); if (t > T.siegerzeh + 0.1) { camSign(STAMP, 0, 0.62, 0.7, (t - T.siegerzeh - 0.1) / 0.25); } });
+shot(T.s18, T.s19, (lt, t, d) => { orbit(lt, d, LK(AR.x - 2.4, 2.0, AR.z), -0.3, 0.1, 6.5, 5.5, 0.2, 50); punch(t, T.SZ + 0.1, 10); if (t > T.SZ + 0.1) { camSign(STAMP, 0, 0.62, 0.7, (t - T.SZ - 0.1) / 0.25); } });
 // 19) Kommentarfrage: du auf dem Sofa mit Eis
 shot(T.s19, T.s20, (lt, t, d) => camSpline(lt, d, [LK(0.5, 1.3, -0.6), LK(0.3, 1.2, -1.0)], [LK(0, 0.75, -3.45)], ease.sine, 50, 46));
 // 20) Loop: du läufst wieder Richtung Tisch

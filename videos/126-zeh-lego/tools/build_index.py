@@ -19,8 +19,8 @@ SFX = loop("rt", "roomtone", T["s0"], T["s3"], 0.03, "0.2", "0.3") + loop("md", 
   one("st2", "stamp", T["zweitens"], 0.05, 0.6), one("pp", "notif", T["s5"] + 0.4, 0.04, 1.0), one("b2", "bonk", T["ueberrascht"], 0.08, 0.6), one("st3", "stamp", T["drittens"], 0.05, 0.6), one("b3", "punch", T["knochen"], 0.06, 0.6),
   one("z1", "spark", T["rast"], 0.05, 1.0), one("z2", "ping", T["stich"], 0.05, 0.8), one("dr", "rumble", T["s10"], 0.04, 2.0), one("cr", "crunch", T["ecke"], 0.08, 0.6), one("bm2", "boom", T["ecke"], 0.035, 1.2),
   one("cl", "clink", T["nach"], 0.05, 0.6), one("cl2", "clink", T["nach"] + 0.56, 0.05, 0.6), one("cl3", "clink", T["nach"] + 1.12, 0.05, 0.6), one("bz", "buzz", T["nerven"], 0.03, 1.5), one("rf", "whoosh3", T["reisst"], 0.05, 0.8),
-  one("dr2", "riser", T["gewinnt"] - 0.3, 0.04, 1.2), one("cs", "crowd", T["legokurz"], 0.03, 1.0), one("tr", "trombone", T["okay"], 0.03, 1.5), one("cr2", "crack", T["brechen"], 0.06, 0.8), one("wi", "win", T["siegerzeh"], 0.05, 2.0), one("ap", "applause", T["siegerzeh"] + 0.2, 0.04, 3.0),
-  one("b4", "bonk", T["pass"] + 1.6, 0.08, 0.6),
+  one("dr2", "riser", T["gewinnt"] - 0.3, 0.04, 1.2), one("cs", "crowd", T["legokurz"], 0.03, 1.0), one("tr", "trombone", T["okay"], 0.03, 1.5), one("cr2", "crack", T["brechen"], 0.06, 0.8), one("wi", "win", T["s18"] + 0.35, 0.05, 2.0), one("ap", "applause", T["s18"] + 0.35 + 0.2, 0.04, 3.0),
+  one("b4", "bonk", T["s21"] - 0.3, 0.08, 0.6),
   *[one(f"w{k}", "whoosh", c - 0.15, 0.035, 0.6) for k, c in enumerate(CUTS)]]
 SFX = [x for x in SFX if os.path.exists(f"assets/sfx/{x[1]}.mp3")]
 comp = lambda i, src, s, d, tr, z, kind="graphics": f'      <div id="{i}" data-composition-id="{i}" data-composition-src="compositions/{src}.html" data-start="{s:.2f}" data-duration="{d:.2f}" data-track-index="{tr}" data-track-kind="{kind}" data-width="1080" data-height="1920" style="z-index:{z}"></div>'

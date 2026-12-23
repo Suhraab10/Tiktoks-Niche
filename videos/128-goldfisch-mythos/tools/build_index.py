@@ -1,4 +1,4 @@
-# Video 125: index.html (Film, Hook, Info, Untertitel, Stimme, SFX – keine Musik; SFX sehr leise)
+# Video 128: index.html (Film, Hook, Info, Untertitel, Stimme, SFX – keine Musik; SFX sehr leise)
 import json, subprocess, os
 T = json.load(open("tools/_timing.json"))["T"]
 dur = lambda p: float(subprocess.check_output(["ffprobe", "-v", "error", "-show_entries", "format=duration", "-of", "csv=p=0", p]))
@@ -13,14 +13,12 @@ def loop(i, f, s, e, v, fi="0.4", fo="0.6"):
 one = lambda i, f, s, v, d=3.0: (i, f, s, d, v, "")
 SCN = [T[k] for k in sorted((k for k in T if k[1:].isdigit() and k[0] == "s" and k != "s0"), key=lambda k: int(k[1:]))]
 CUTS = SCN
-SFX = loop("bi", "birds", T["s0"], T["s4"], 0.03, "0.2", "0.4") + loop("sz", "sizzle", T["s0"], T["s4"], 0.02, "0.2", "0.4") + loop("md", "musicdark", T["s5"], T["s21"], 0.012, "0.5", "0.6") + loop("cw", "crowd", T["s5"], T["j1938"], 0.02, "0.3", "0.5")
-SFX += loop("bi2", "birds", T["s6"], T["s7"], 0.03, "0.1", "0.1") + loop("cw2", "crowd", T["s15"], T["s17"], 0.025, "0.3", "0.5") + loop("wi", "wind", T["s21"], T["s22"], 0.04, "0.6", "0.6") + loop("bi3", "birds", T["s22"], T["ende"], 0.03, "0.4", "1.0") + loop("tr", "traffic", T["s17"], T["s18"], 0.02, "0.3", "0.3") + [
-  one("sw", "swell", T["s3"] + 0.1, 0.03, 1.5), one("ri", "riser", T["gleich"], 0.04, 1.2), one("st1", "stamp", T["myth1"], 0.05, 0.6), one("ch", "chime", T["j1938"], 0.04, 1.0),
-  one("dg", "ding", T["punkt"], 0.04, 1.0), one("rs", "recordscratch", T["warte"], 0.05, 0.8), one("pa", "paper", T["juden"], 0.03, 1.0), one("co0", "coins", T["pump"], 0.04, 1.2),
-  one("st2", "stamp", T["myth2"], 0.05, 0.6), one("pa2", "paper", T["marke"] + 0.4, 0.04, 1.0), one("pp", "pop", T["kein"], 0.06, 0.5), one("bm", "boom", T["kein"], 0.035, 1.2), one("co", "coins", T["weg"], 0.05, 1.2),
-  one("st3", "stamp", T["myth3"], 0.05, 0.6), one("en", "engine", T["avus"] - 0.6, 0.05, 2.5), one("st4", "stamp", T["dagegen"], 0.06, 0.6), one("cl", "click", T["konrad"] + 0.95, 0.07, 0.5), one("che", "cheer", T["konrad"] + 1.0, 0.04, 2.5),
-  one("st5", "stamp", T["landstr"], 0.06, 0.6), one("hu", "huh", T["dreist"], 0.04, 0.6), one("st6", "stamp", T["plaene"], 0.06, 0.6), one("st7", "stamp", T["propaganda"], 0.06, 0.6), one("be", "bell", T["s21"] + 0.2, 0.03, 3.0),
-  one("rs2", "recordscratch", T["wieder"] + 0.3, 0.04, 0.8),
+SFX = loop("rt", "roomtone", T["s0"], T["s2"], 0.03, "0.2", "0.3") + loop("wa", "underwater", T["s2"], T["s12"], 0.03, "0.4", "0.4") + loop("rt2", "roomtone", T["s12"], T["s14"], 0.03, "0.3", "0.3") + loop("wa2", "underwater", T["s14"], T["s17"], 0.03, "0.4", "0.4") + loop("rt3", "roomtone", T["s17"], T["ende"], 0.03, "0.3", "1.0") + [
+  one("bl", "blob", T["drei0"], 0.05, 0.8), one("hu", "huh", T["oder"], 0.04, 0.6), one("sw", "swell", T["s2"] + 0.1, 0.03, 1.5), one("ri", "riser", T["gleich"], 0.04, 1.2), one("st", "stamp", T["check"], 0.05, 0.6),
+  one("t1", "beep", T["ton5"], 0.05, 0.8), one("dr", "drip", T["ton5"] + 0.8, 0.05, 1.0), one("t2", "beep", T["tagen"], 0.05, 0.8), one("sp", "splash", T["tagen"] + 0.3, 0.04, 1.0), one("ti", "tick", T["pause"], 0.04, 1.2), one("t3", "beep", T["tonan"], 0.05, 0.8),
+  one("sp2", "splash", T["immer"], 0.04, 1.0), one("ck", "clock", T["uhrzeit"], 0.03, 1.2), one("sw2", "swoosh", T["reifen"], 0.05, 0.8), one("ap", "applause", T["reifen"] + 1.2, 0.03, 2.0), one("ki", "pop", T["tor"] - 0.25, 0.05, 0.5), one("ch", "cheer", T["tor"], 0.04, 2.0),
+  one("ws", "whoosh3", T["monate"], 0.04, 1.0), one("gr", "groan", T["tier"], 0.03, 1.0), one("gg", "gag", T["giftig"], 0.03, 1.0), one("sk", "sparkle", T["jahre"], 0.04, 1.2), one("bb", "water", T["becken"], 0.03, 2.5),
+  one("st2", "stamp", T["durch"] + 0.1, 0.07, 0.6), one("bu", "buzzer", T["durch"] + 0.15, 0.03, 1.0), one("bl2", "blob", T["erinnert"] + 0.3, 0.05, 0.8),
   *[one(f"w{k}", "whoosh", c - 0.15, 0.035, 0.6) for k, c in enumerate(CUTS)]]
 SFX = [x for x in SFX if os.path.exists(f"assets/sfx/{x[1]}.mp3")]
 comp = lambda i, src, s, d, tr, z, kind="graphics": f'      <div id="{i}" data-composition-id="{i}" data-composition-src="compositions/{src}.html" data-start="{s:.2f}" data-duration="{d:.2f}" data-track-index="{tr}" data-track-kind="{kind}" data-width="1080" data-height="1920" style="z-index:{z}"></div>'
