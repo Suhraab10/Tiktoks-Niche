@@ -89,7 +89,7 @@ const SHOTS: Shot[] = [
   sh(off(DUC, [1.6, 1.5, 3.2], [1.0, 1.4, 2.8]), off(DUC, [0, 1.0, 0])),                               // 1 du bist Bronze
   sh(off(DUC, [-1.8, 1.8, 3.6], [-1.2, 1.6, 3.2]), off(DUC, [0.6, 1.4, -1.2])),                        // 2 gleich: ganz nach oben
   sh(lot(0, [-2, 2.4, 6], [1.5, 2.2, 6]), lot(0, [-1.5, 1.2, -1.5], [1.5, 1.4, -1.5])),               // 3 Bronze
-  sh(lot(1, [-1, 2.8, 7], [6, 3.2, 7.5]), lot(1, [0, 1.8, -2], [5, 2.8, -2])),                         // 4 Silber → Gold
+  sh(lot(1, [-1, 2.6, 8.5], [5, 3.6, 10]), lot(1, [0, 1.4, -2], [5, 2.4, -2.6])),                         // 4 Silber → Gold
   sh(lot(3, [-1, 2.4, 7], [6, 2.6, 7.5]), lot(3, [0, 1.4, -1.5], [5, 1.6, -2])),                       // 5 Platin → Diamant
   sh(lot(5, [-1, 3.2, 8], [6, 3.4, 8.5]), lot(5, [0, 1.6, -2], [5, 1.6, -2])),                         // 6 Elite + Champion
   sh(lot(7, [-4, 1.2, 7], [-2, 6, 10]), lot(7, [0, 3, -3], [1, 9, -3])),                               // 7 Unreal
@@ -97,15 +97,15 @@ const SHOTS: Shot[] = [
   sh(off(SCHOOL, [1.8, 1.6, 4.4], [0.6, 1.6, 3.4]), off(SCHOOL, [0, 1.6, -2.3])),                      // 9 Plakat
   sh(off(DUI, [3.0, 2.0, 5.2], [1.8, 1.8, 4.6]), off(DUI, [0.2, 1.0, -0.4])),                            // 10 Runde 1
   sh(off(DUI, [-3, 2.4, 5], [-1.8, 3.6, 4.6]), off(DUI, [0.2, 1.4, -0.6], [0.2, 2.2, -0.6])),                            // 11 Runde 2 Sturm
-  sh(off(HUT, [3.2, 2.0, 6.4], [2.2, 1.8, 5.8]), off(HUT, [0.8, 1.2, 0])),                            // 12 Hütte bekommt Dach
+  sh(off(HUT, [-0.6, 2.4, 7.6], [-0.2, 2.2, 7.0]), off(HUT, [-0.6, 1.2, 0.4])),                            // 12 Hütte bekommt Dach
   sh(off(DUI, [2.6, 2.6, 5.6], [1.2, 2.4, 5.0]), off(DUI, [-0.2, 1.4, -0.4])),                            // 13 Halbfinale
   sh(off(HUT, [-1.6, 2.6, 7.4], [-0.6, 2.4, 6.8]), off(HUT, [0.8, 1.5, 0])),                          // 14 Reihenhaus
   sh(off(FOEP, [2.4, 1.8, 4.2], [1.6, 2.0, 3.6]), off(FOEP, [-0.4, 1.2, 0])),                          // 15 Finale: Gegner
   sh(off(DUI, [-1.6, 1.6, 3.6], [-1.0, 1.5, 3.0]), off(DUI, [0.6, 1.0, -1.2])),                        // 16 letzter Schuss
   sh(off(DUI, [0, 1.5, 4.4], [0.4, 1.8, 4.0]), off(DUI, [0, 1.1, 0])),                                 // 17 Champion Unreal
-  sh(off(HUT, [3, 2, 8], [4, 9, 14]), off(HUT, [0, 2, -0.8], [0, 7, -0.8])),                           // 18 Villa → Penthouse
+  sh(off(HUT, [4, 2.6, 9], [5, 6, 16]), off(HUT, [0.8, 1.6, 0], [0.8, 5, -0.8])),                           // 18 Villa → Penthouse
   sh(off(DUC, [1.2, 1.4, 2.8], [0.9, 1.35, 2.4]), off(DUC, [0, 1.0, 0])),                              // 19 Handy vibriert
-  sh([[-8, 8, 14], [-12, 3, 6]], [[4, 2, -2], [-14, 1, -1]], DUSK),                                    // 20 alles grau
+  sh([[-8, 5, 11], [-12, 2.6, 5.5]], [[-9, 2, -1], [-14, 1.2, 0]], DUSK),                                    // 20 alles grau
   sh(off(DUC, [1.4, 1.4, 3.4], [1.2, 1.35, 3.0]), off(DUC, [0, 1.0, 0])),                              // 21 Kommentar
   sh(off(DUC, [1.2, 1.35, 3.0], [4, 22, 26]), off(DUC, [0, 1.0, 0], [4, 0, -4])),                     // 22 Outro → Start
 ];
@@ -155,7 +155,7 @@ const frame = (t: number, w: any): Frame => {
     duAt(DUI, e, o);
     if (fin && k < 17) { acts.push({ o: FOE, p: FOEP, expr: k === 16 && t > W(16, "Schuss") ? "dazed" : "smug", opts: { arm: "fist", armK: 1 } }); w.foeBadge.visible = true; w.foeBadge.position.copy(FOEP).add(V(0, 1.78, 0)); }
   }
-  if (k === 12 || k === 14) duAt(HUT.clone().add(V(1.6, 0, 1.4)), "delighted", { arm: "up", armK: 1 });
+  if (k === 12 || k === 14) duAt(HUT.clone().add(V(-1.5, 0, 1.4)), "delighted", { arm: "up", armK: 1 });
   if (k === 18) { duAt(HUT.clone().add(V(2.4, 0, 1.6)), "joy", { arm: "up", armK: 1 }); if (t > W(18, "RezonAy")) acts.push({ o: REZON, p: HUT.clone().add(V(3.8, 0, 1.8)), expr: "smile", opts: { wave: Math.sin(t * 12) * 0.5 + 0.5 } }); }
   return { cam: { pos: path(s.pos, u), look: path(s.look, u), fov: 44 }, env: s.env, acts, fx };
 };
