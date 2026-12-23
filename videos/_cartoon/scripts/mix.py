@@ -14,7 +14,7 @@ def thin(fx, gap=4.0, k=0.35):
         out.append((f, t, v * k))
     return out
 C = json.load(open("sfx.json")); FX = thin([(f, at(k, p) + o, v) for f, k, p, o, v in C["sfx"] if os.path.exists(f"assets/sfx/{f}.mp3")])
-ins = ["-i", "assets/voice/voice.wav", "-stream_loop", "-1", "-i", f"assets/sfx/{C['music']}.mp3"] + sum([["-i", f"assets/sfx/{f}.mp3"] for f, _, _ in FX], [])
+ins = ["-i", "assets/voice/voice.wav", *(["-stream_loop", "-1", "-i", f"assets/sfx/{C['music']}.mp3"] if os.path.exists(f"assets/sfx/{C['music']}.mp3") else ["-f", "lavfi", "-i", "anullsrc=r=44100:cl=mono"])]  # Musik ist stumm (Creator-Wunsch) + sum([["-i", f"assets/sfx/{f}.mp3"] for f, _, _ in FX], [])
 fl = [f"[1]atrim=0:{END:.2f},volume=0,afade=t=out:st={END - 1.2:.2f}:d=1.2[m]"] + [f"[{i + 2}]atrim=0:1.5,afade=t=out:st=1.1:d=0.4,volume={v},adelay={int(max(0, t) * 1000)}:all=1[s{i}]" for i, (_, t, v) in enumerate(FX)]
 fl.append("[0]apad[v];[v][m]" + "".join(f"[s{i}]" for i in range(len(FX))) + f"amix=inputs={len(FX) + 2}:normalize=0:duration=first,atrim=0:{END:.2f},loudnorm=I=-15:TP=-1.5:LRA=11[o]")
 os.makedirs("renders", exist_ok=True)

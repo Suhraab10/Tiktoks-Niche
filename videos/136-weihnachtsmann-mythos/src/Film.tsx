@@ -72,7 +72,7 @@ const build = () => {
   const mill = group(N, -5, 0, -4.5); cyl(mill, 0.9, 1.3, 4, "#a8483a", 0, 2, 0, 8); cone(mill, 1.1, 1.2, "#3a2a2a", 0, 4.6, 0, 8); w.blades = group(mill, 0, 4.0, 1.1); for (let i = 0; i < 4; i++) { const b = box(w.blades, 0.35, 2.8, 0.05, "#f4ecd8", 0, 1.4, 0); const p = new THREE.Group(); p.rotation.z = (i * Math.PI) / 2; p.add(b); w.blades.add(p); }
   for (let i = 0; i < 4; i++) { const hh = 2.4 + (i % 2) * 0.5; box(N, 1.4, hh, 1.6, ["#c8603a", "#8a3a2a", "#d8a84a", "#6a3a2a"][i], -9 + i * 1.5, hh / 2, -5.5); cone(N, 0.9, 0.9, "#4a2a1a", -9 + i * 1.5, hh + 0.4, -5.5, 4).rotation.y = Math.PI / 4; }
   for (let i = 0; i < 9; i++) { const r = rnd(i + 120), hh = 6 + r() * 10; const b = box(N, 2.2, hh, 2.2, ["#8a9ab8", "#b8a888", "#6a7a9a", "#c8b8a8"][i % 4], 4 + i * 2.6, hh / 2, -6 - r() * 3); for (let f = 1; f < hh - 0.5; f += 1.1) box(N, 2.24, 0.25, 2.24, T("#ffe9a0", { emissive: "#ffb000", emissiveIntensity: 0.3 }), b.position.x, f, b.position.z); }
-  const ps = group(N, 0, 0, 0.4); cyl(ps, 0.06, 0.06, 3.0, "#5a5a62", 0, 1.5, 0, 8);
+  const ps = group(N, 1.2, 0, 0.4); cyl(ps, 0.06, 0.06, 3.0, "#5a5a62", 0, 1.5, 0, 8);
   w.sinter = sign(ps, "SINTERKLAAS", 2.6, 0.6, "#f08a2c", "#ffffff", 0, 2.7, 0.05); w.santaSign = sign(ps, "SANTA CLAUS", 2.6, 0.6, "#c8102e", "#ffffff", 0, 2.0, 0.05);
   // ---------- Dächer bei Nacht (1823) ----------
   const R = group(root, ROOF.x, 0, 0); box(R, 80, 0.1, 40, "#eef4ff", 0, -0.05, -6).receiveShadow = true;
@@ -125,7 +125,7 @@ type Shot = { pos: K3[]; look: K3[]; env: Env; fov?: number; pov?: boolean };
 const sh = (pos: K3[], look: K3[], env: Env, fov?: number, pov = false): Shot => ({ pos, look, env, fov, pov });
 const SAP = V(-0.55, 0, -0.6), DUP = V(0.55, 0, 0.15), BIP = V(MYRA.x + 0.3, 0, 0.2), SIP = V(NL.x - 1.4, 0, 0.6), NAP = V(STU.x - 0.2, 0, -0.9), PAP = V(ATL.x + 1.5, 0, 0.1), SMP = V(ATL.x - 1.6, 0.42, -1.3);
 const SHOTS: Shot[] = [
-  sh(off(LIV, [0.15, 1.6, 5.0], [0, 1.6, 4.4]), off(LIV, [0, 2.05, -0.4]), COZY),                                              // 0 Hook
+  sh(off(LIV, [0.15, 1.7, 6.3], [0, 1.7, 5.6]), off(LIV, [0, 2.0, -0.4]), COZY),                                              // 0 Hook
   sh(off(LIV, [-1.4, 0.45, 2.4], [-1.1, 0.5, 2.0]), off(LIV, [-0.7, 1.4, -1.0]), COZY),                                        // 1 Froschperspektive Santa
   sh(off(LIV, [-0.7, 4.6, 1.2], [-0.7, 4.0, 1.6]), off(LIV, [-0.7, 0.8, -0.9]), COZY),                                         // 2 von oben: grün → rot
   sh([[MYRA.x - 14, 12, 14], [MYRA.x - 2, 4, 7]], [[MYRA.x, 0, -4], [MYRA.x + 0.6, 1.2, -0.6]], NIGHT),                       // 3 Drohne über Myra
@@ -134,7 +134,7 @@ const SHOTS: Shot[] = [
   sh(off(ROOF, [0, 1.6, 6], [0, 1.6, 5.8]), off(ROOF, [0, 1.6, 0], [0, 4.2, -4]), NIGHT, 62, true),                             // 6 EGO: Gedicht, Schlitten
   sh(off(STU, [1.4, 1.9, 0.9], [1.1, 1.8, 0.6]), off(STU, [0.5, 1.3, -1.6]), ROOM),                                            // 7 über die Schulter: Nast
   sh(off(STU, [-1.0, 1.4, 2.4], [-1.0, 1.4, 2.3]), off(STU, [-0.6, 1.2, -1.0]), ROOM, 62, true),                                // 8 EGO: Zeitschrift 1902
-  sh(off(ST, [-2.4, 0.4, 4.6], [-1.2, 0.5, 4.0]), off(ST, [0, 3.4, -3.6]), DAY),                                               // 9 Froschperspektive Plakat
+  sh(off(ST, [-1.4, 0.5, 7.6], [-0.5, 0.6, 6.6]), off(ST, [0, 3.0, -3.6]), DAY),                                               // 9 Froschperspektive Plakat
   sh(off(ATL, [0.2, 2.2, 6.6], [0.1, 2.0, 5.8]), off(ATL, [0, 1.1, -0.7]), ROOM, 50),                                            // 10 Atelier total
   sh(off(ATL, [2.8, 1.6, 2.6], [-0.2, 1.7, 3.4]), off(ATL, [0.9, 1.5, -0.6]), ROOM),                                            // 11 Orbit um die Staffelei
   sh(off(CITY, [-10, 16, 30], [6, 11, 22]), off(CITY, [-2, 3, 0], [3, 4, -6]), DAY),                                                // 12 Drohne von oben
@@ -142,7 +142,7 @@ const SHOTS: Shot[] = [
   sh(off(LIV, [3.2, 2.4, 5.4], [2.4, 2.0, 4.8]), off(LIV, [0, 1.0, -0.6]), COZY),                                              // 14 Urteil total
   sh(off(LIV, [-1.0, 0.5, 2.0], [-0.4, 0.6, 2.2]), off(LIV, [-0.7, 1.5, -1.0]), COZY),                                         // 15 Froschperspektive: weltberühmt
   sh(off(LIV, [1.4, 1.4, 2.8], [1.2, 1.35, 2.5]), off(LIV, [0.7, 1.0, 0.3]), COZY),                                            // 16 Kommentar
-  sh(off(LIV, [0.6, 1.45, 3.4], [0.15, 1.6, 5.0]), off(LIV, [0.6, 1.1, 0.2], [0, 2.05, -0.4]), COZY),                            // 17 Outro → Start
+  sh(off(LIV, [0.6, 1.45, 3.4], [0.15, 1.7, 6.3]), off(LIV, [0.6, 1.1, 0.2], [0, 2.0, -0.4]), COZY),                            // 17 Outro → Start
 ];
 
 const frame = (t: number, w: any): Frame => {

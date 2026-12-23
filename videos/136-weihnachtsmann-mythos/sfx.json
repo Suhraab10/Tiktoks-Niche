@@ -1,0 +1,5 @@
+{"music": "none", "mvol": 0, "sfx": [
+ ["huh", 0, "stimmt", 0, 0.35], ["tick", 1, "Ende", 0, 0.3], ["pop", 2, "rot", 0, 0.35], ["chime", 4, "Geschenke", 0, 0.3],
+ ["ding", 5, "Santa", 0, 0.35], ["bell", 6, "Schlitten", 0, 0.3], ["pop", 7, "Rauschebart", 0, 0.3], ["ding", 8, "roten", 0, 0.35],
+ ["pop", 9, "Mineralwasser", 0, 0.3], ["coin1", 10, "1931", 0, 0.3], ["chime", 11, "Wangen", 0, 0.3], ["tick", 12, "Plakate", 0, 0.3],
+ ["stamp", 14, "Nein", 0, 0.45], ["chime", 15, "weltberühmt", 0, 0.3], ["pop", 16, "Kommentare", 0, 0.3]]}
