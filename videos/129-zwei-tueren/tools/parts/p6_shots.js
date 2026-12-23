@@ -10,6 +10,10 @@ const ENVS = { hall: { bg: "#0a0814", fog: "#0a0814", fd: 0.03, sun: 1.0, sunC: 
   zoo: { bg: "#f0d8a0", fog: "#f0d8a0", fd: 0.012, sun: 3.4, sunC: "#ffe0a0", hemi: 0.6, sat: 1.12, warm: 0.15, vig: 0.4, r: 12 } };
 const FLASH = [[T.richtig, "#7aff9a", 0.18], [T.haut + 0.2, "#ffffff", 0.6], [T.keinen, "#ff6060", 0.4], [T.wiegt, "#ff8040", 0.3], [T.eins4, "#ffffff", 0.3], [T.eins12, "#ffffff", 0.3]];
 const doorOpen = (k, t) => [k === 13 ? smooth(T.ali13, T.ali13 + 0.6, t) : 0, k === 6 ? smooth(T.richtig - 0.2, T.richtig + 0.5, t) : 0];   // links = Ali (Runde 2), rechts = Nägel (Runde 1)
+// Löwen laufen gegenüber auf einer Ellipse (nie ineinander); in Satz 16 bleiben beide stehen
+function lionAt(i, t) { const frozen = t >= T.s16 && t < T.schneller; const pt = t < T.s16 ? t : frozen ? T.s16 : t - (T.schneller - T.s16); const a = pt * 0.45 + i * PI;
+  const R = t < T.s15 ? 3.4 : lerp(3.4, 2.6, clamp((t - T.s15) / (T.s16 - T.s15))); const P = V(ZOO.x + Math.cos(a) * R, 0, ZOO.z + Math.sin(a) * R * 0.8 - 0.3); return { P, ry: Math.atan2(-Math.sin(a), Math.cos(a) * 0.8), frozen }; }
+const lerpAng = (a, b, u) => { let d = ((b - a + PI) % (2 * PI) + 2 * PI) % (2 * PI) - PI; return a + d * u; };
 const jab = (c, t, rate = 5, amp = 1) => { const a = Math.max(0, Math.sin(t * rate)), b = Math.max(0, Math.sin(t * rate + PI)); c.arms[0].rotation.set(-1.3 - 0.4 * a * amp, 0, 0.35 - 0.2 * a); c.arms[1].rotation.set(-1.3 - 0.4 * b * amp, 0, -0.35 + 0.2 * b); c.root.position.y += Math.abs(Math.sin(t * rate * 0.5)) * 0.03; };
 function cast(t) {
   ALL.forEach((c) => (c.root.visible = false)); ALI.gloves.forEach((g) => (g.visible = true)); DU.gloves.forEach((g) => (g.visible = false)); const k = segAt(t), set = SET(k);
@@ -41,7 +45,12 @@ function fx(t) {
   // Türen: Beschriftung je Runde, Öffnen, Licht
   const tex = k < 2 ? DTEX.q : k < 9 ? DTEX.r1 : DTEX.r2; const op = doorOpen(k, t);
   DOORS.forEach((D, i) => { if (D.d.material.map !== tex[i]) { D.d.material.map = tex[i]; D.d.material.needsUpdate = true; } D.piv.rotation.y = -1.7 * ease.out(op[i]); D.lamp.intensity = set === "hall" ? (op[i] * 10 + ((k === 4 || k === 12) ? 2 + 2 * Math.max(0, Math.sin(t * 8 + i * PI)) : 1)) : 0; });
-  DOOR3.visible = set === "hall" && k >= 19; DOOR3.position.y = k >= 19 ? lerp(-2.6, 0, ease.out(clamp((t - T.drei19) / 0.8))) : -3;
+  const sink = k >= 19 ? ease.io(clamp((t - T.s19) / 0.45)) : 0; DOORS.forEach((D) => { D.G.position.y = -3.2 * sink; D.G.visible = sink < 1; if (sink > 0) D.lamp.intensity = 0; });
+  const rise = k >= 19 ? ease.out(clamp((t - T.drei19) / 0.8)) : 0; DOOR3.visible = set === "hall" && k >= 19; DOOR3.position.y = lerp(-3.3, 0, rise);
+  { const U = DOOR3.userData; U.bulbs.forEach((b, i) => b.material.color.set(Math.floor(t * 10 - i) % 3 === 0 ? "#ffffff" : "#ff6a3a")); U.rays.rotation.z = t * 0.4; U.rays.material.opacity = rise; U.halo.material.opacity = 0.45 * rise + 0.1 * Math.sin(t * 5) * rise; U.floorG.material.opacity = 0.35 * rise;
+    U.flames.forEach((f, i) => { f.scale.set(1, 0.8 + 0.35 * Math.abs(Math.sin(t * 13 + i * 2)), 1); f.visible = rise > 0.6; }); U.lamp.intensity = 14 * rise;
+    U.sparks.forEach((s, i) => { const u = (t * 0.6 + i / U.sparks.length) % 1; s.position.set(Math.sin(i * 7.3) * (1.0 + u * 0.8), 0.2 + u * 3.6, 0.3 + Math.cos(i * 3.1) * 0.4); s.material.opacity = rise * Math.sin(u * PI); }); }
+  fansUpdate(t, set === "hall"); MARQ.visible = set === "hall" && k < 19; MARQ.position.y = 3.08 - 3.2 * sink; BULBS.forEach((b) => (b.visible = MARQ.visible)); BULBS.forEach((b, i) => b.material.color.set((Math.floor(t * 8) + i) % 2 ? "#fff2b0" : "#ff4ad6")); BEAMS.forEach((b, i) => { b.visible = set === "hall"; b.rotation.z = Math.sin(t * 0.9 + i * 1.7) * 0.45; b.rotation.x = 0.35 + Math.sin(t * 0.7 + i) * 0.15; });
   // Abstimmung
   VOTE.visible = false;
   if (k === 5 || k === 13) { const t0 = k === 5 ? T.meisten5 : T.meisten13; const u = ease.out(clamp((t - t0 - 0.2) / 0.9)); if (k === 5) voteDraw(0.35 * u, 0.65 * u, "🔥 Steine", "📌 Nägel", "#ff7a2a", "#8ab0ff", u >= 1 ? 1 : -1); else voteDraw(0.8 * u, 0.2 * u, "🥊 Ali", "🦁 Löwen", "#3a8aff", "#f2b020", u >= 1 ? 0 : -1);
@@ -50,8 +59,8 @@ function fx(t) {
   SMOKE.forEach((s, i) => { const u = ((t * 0.5 + i / SMOKE.length) % 1); s.material.opacity = set === "path" ? 0.35 * Math.sin(u * PI) : 0; s.position.set(PATH.x - 1.6 + Math.sin(i * 2.3) * 0.8, 0.3 + u * 2.2, PATH.z + 1 - (i % 8) * 1.4); s.scale.setScalar(0.6 + u * 1.2); });
   if (k === 8) { STARS.forEach((s) => (s.visible = false)); }
   // Löwen
-  LIONS.forEach((L, i) => { let a = t * 0.45 + i * PI, R = 3.4; if (k === 15) R = lerp(3.4, 2.6, clamp((t - T.s15) / (T.s16 - T.s15))); if (k >= 16) R = 2.4; const P = V(ZOO.x + Math.cos(a) * R, 0, ZOO.z + Math.sin(a) * R * 0.8 - 0.3); const dir = V(-Math.sin(a), 0, Math.cos(a) * 0.8);
-    L.g.position.copy(P); L.g.rotation.y = Math.atan2(dir.x, dir.z); let mode = "walk"; if (k === 16 && i === 0 && t < T.schneller) { L.g.position.set(ZOO.x + 1.6, 0, ZOO.z + 1.6); L.g.rotation.y = -2.3; mode = t > T.wiegt - 0.2 ? "roar" : "stand"; } lionPose(L, t, mode, i); L.g.visible = set === "zoo"; });
+  LIONS.forEach((L, i) => { const S = lionAt(i, t); L.g.position.copy(S.P); L.g.rotation.y = S.ry; let mode = S.frozen ? "stand" : "walk";
+    if (S.frozen && i === 0) { const u = S.P.clone().sub(V(ZOO.x, 0, ZOO.z)).normalize(); L.g.rotation.y = lerpAng(S.ry, Math.atan2(u.x, u.z), smooth(T.s16, T.s16 + 0.6, t)); if (t > T.wiegt - 0.2) mode = "roar"; } lionPose(L, t, mode, i); L.g.visible = set === "zoo"; });
   TIMER.visible = false;
   if (k === 14) { const tp = T.haut + 0.2; DU.root.updateMatrixWorld(true); starsAt(headW(DU).add(V(0, 0.3, 0)), t, tp + 0.3, 3.5, 0.35); } else if (k !== 8) STARS.forEach((s) => (s.visible = false));
 }
@@ -79,16 +88,16 @@ shot(T.s9, T.s10, (lt, t, d) => { camSpline(lt, d, [LK(0, 1.5, 7.0), LK(0, 1.6, 
 // 10) Ring mit Ali
 shot(T.s10, T.s11, (lt, t, d) => { orbit(lt, d, LK(RING.x, RH + 1.0, RING.z), 0.9, 0.3, 7.5, 6.5, 0.2, 50); sg("ali", t, T.ali10, 0.7, 0.55); if (t > T.zeit10) { SIGNS.ali.visible = false; sg("prime", t, T.zeit10, 0.7, 0.6); } });
 // 11) Löwengehege
-shot(T.s11, T.s12, (lt, t, d) => { camSpline(lt, d, [LK(ZOO.x + 2, 2.4, ZOO.z + 9.5), LK(ZOO.x + 0.6, 2.0, ZOO.z + 7.5)], [LK(ZOO.x, 0.9, ZOO.z)], ease.io, 52, 50); sg("loewen", t, T.loewen, 0.7, 0.6); });
+shot(T.s11, T.s12, (lt, t, d) => { camSpline(lt, d, [LK(ZOO.x + 2, 2.4, ZOO.z + 9.5), LK(ZOO.x + 0.6, 2.2, ZOO.z + 8.4)], [LK(ZOO.x, 0.9, ZOO.z)], ease.io, 52, 50); sg("loewen", t, T.loewen, 0.7, 0.6); });
 shot(T.s12, T.s13, (lt, t, d) => { orbit(lt, d, LK(0, 1.2, -1.2), -0.35, 0.35, 6.6, 6.0, 0.12, 50); countdown(t, T.drei12, T.zwei12, T.eins12, null); });
 shot(T.s13, T.s14, (lt, t, d) => camSpline(lt, d, [LK(0, 2.4, 5.6), LK(0, 2.2, 5.0)], [DOORC()], ease.sine, 54, 52));
 // 14) K.o. + Ringrichter
-shot(T.s14, T.s15, (lt, t, d) => { camSpline(lt, d, [LK(RING.x + 2.6, RH + 2.4, RING.z + 6.4), LK(RING.x + 1.8, RH + 2.4, RING.z + 6.4)], [LK(RING.x - 1.2, RH + 0.5, RING.z + 1.1)], ease.io, 54, 52); punch(t, T.haut + 0.2, 5); if (IN(T.haut + 0.2, T.haut + 0.5, t)) shakeCam(t, 0.03); sg("ko", t, T.schluss, 0.7, 0.65); });
+shot(T.s14, T.s15, (lt, t, d) => { camSpline(lt, d, [LK(RING.x + 2.2, RH + 2.8, RING.z + 7.6), LK(RING.x + 1.4, RH + 2.8, RING.z + 7.6)], [LK(RING.x - 1.4, RH + 0.5, RING.z + 1.1)], ease.io, 56, 54); punch(t, T.haut + 0.2, 5); if (IN(T.haut + 0.2, T.haut + 0.5, t)) shakeCam(t, 0.03); sg("ko", t, T.schluss, 0.7, 0.65); });
 // 15–17) Löwen
-shot(T.s15, T.s16, (lt, t, d) => { orbit(lt, d, LK(ZOO.x, 0.9, ZOO.z), -0.6, -0.2, 7, 6, 0.25, 50); sg("kein", t, T.keinen, 0.7, 0.6); });
-shot(T.s16, T.s17, (lt, t, d) => { if (t < T.schneller) camSpline(t - T.s16, T.schneller - T.s16, [LK(ZOO.x + 4.6, 1.6, ZOO.z + 6.4), LK(ZOO.x + 4.2, 1.5, ZOO.z + 5.6)], [LK(ZOO.x + 1.0, 1.0, ZOO.z + 0.8)], ease.out, 52, 48); else orbit(t - T.schneller, T.s17 - T.schneller, LK(ZOO.x, 0.9, ZOO.z), 0.3, 0.8, 6.5, 6, 0.2, 52);
+shot(T.s15, T.s16, (lt, t, d) => { orbit(lt, d, LK(ZOO.x, 0.9, ZOO.z), -0.6, -0.2, 9.6, 8.8, 0.25, 48); sg("kein", t, T.keinen, 0.7, 0.6); });
+shot(T.s16, T.s17, (lt, t, d) => { if (t < T.schneller) { const P0 = lionAt(0, T.s16).P, u = P0.clone().sub(V(ZOO.x, 0, ZOO.z)).normalize(), sd = V(-u.z, 0, u.x); const c0 = P0.clone().addScaledVector(u, 6.4).addScaledVector(sd, 1.2), c1 = P0.clone().addScaledVector(u, 5.6).addScaledVector(sd, 0.6); camSpline(t - T.s16, T.schneller - T.s16, [LK(c0.x, 1.7, c0.z), LK(c1.x, 1.6, c1.z)], [LK(P0.x, 0.9, P0.z)], ease.out, 52, 48); } else orbit(t - T.schneller, T.s17 - T.schneller, LK(ZOO.x, 0.9, ZOO.z), 0.3, 0.8, 9.2, 8.6, 0.2, 50);
   if (IN(T.wiegt - 0.2, T.wiegt + 0.6, t)) shakeCam(t, 0.012); sg("kg", t, T.wiegt + 0.4, 0.7, 0.5); if (t > T.schneller) { SIGNS.kg.visible = false; sg("schnell", t, T.schneller, 0.7, 0.65); } });
-shot(T.s17, T.s18, (lt, t, d) => { orbit(lt, d, LK(ZOO.x, 1.0, ZOO.z), 1.2, 1.7, 7.5, 7, 0.35, 52); TIMER.visible = true; camSign(TIMER, 0, 0.6, 0.6, (t - T.s17) / 0.3); });
+shot(T.s17, T.s18, (lt, t, d) => { orbit(lt, d, LK(ZOO.x, 1.0, ZOO.z), 1.2, 1.7, 9.6, 9.0, 0.35, 50); TIMER.visible = true; camSign(TIMER, 0, 0.6, 0.6, (t - T.s17) / 0.3); });
 // 18–20) Halle
 shot(T.s18, T.s19, (lt, t, d) => camSpline(lt, d, [LK(0.4, 1.3, 4.0), LK(0.2, 1.2, 3.4)], [LK(0, 0.9, 0.4)], ease.sine, 50, 48));
 shot(T.s19, T.s20, (lt, t, d) => { camSpline(lt, d, [LK(0, 1.5, 6.4), LK(0, 1.4, 4.8)], [LK(0, 1.2, -3.0)], ease.io, 54, 50); sg("t3", t, T.heftiger, 0.7, 0.5); });
