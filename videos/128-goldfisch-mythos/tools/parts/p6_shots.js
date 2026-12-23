@@ -12,8 +12,8 @@ function cast(t) {
   ALL.forEach((c) => (c.root.visible = false)); const k = segAt(t), set = SET(k); if (set !== "room") return;
   const b = at(BRUDER, BOWLP.x - 0.15, 0, BOWLP.z + 0.75, PI * 0.95); b.expr = "smile"; b.neck.rotation.set(0.15, 0, 0);
   const d = at(DU, BOWLP.x + 1.0, 0, BOWLP.z + 1.1, -2.3); d.expr = "squint"; d.neck.rotation.set(0.05, 0.2, 0);
-  if (k === 0) { const u = pop(t, T.s0 + 0.2); b.arms[1].rotation.set(-1.9 * u, 0, -0.3); b.talk = speaking("B", t) ? 0.25 + Math.abs(Math.sin(t * 12)) * 0.4 : 0; b.expr = "laugh"; b.neck.rotation.set(-0.1, 0.4, 0); b.root.rotation.y = PI * 0.75; }
-  if (k === 1) { b.arms[0].rotation.set(-1.4, 0, 0.3); b.neck.rotation.set(0.35, 0, 0); if (t > T.oder) { d.expr = "squint"; d.arms[1].rotation.set(-2.0, 0, -0.5); d.neck.rotation.set(-0.1, 0.4, 0.15); } }
+  if (k === 0) { const u = pop(t, T.s0 + 0.2); b.arms[1].rotation.set(-1.9 * u, 0, -0.3); b.talk = speaking("B", t) ? 0.25 + Math.abs(Math.sin(t * 12)) * 0.4 : 0; b.expr = "laugh"; b.neck.rotation.set(-0.1, 0.4, 0); b.root.rotation.y = -0.35; b.root.position.x -= 0.55; }
+  if (k === 1) { b.arms[0].rotation.set(-1.4, 0, 0.3); b.neck.rotation.set(0.35, 0, 0); if (t > T.oder) { d.root.rotation.y = 0.3; d.expr = "squint"; d.arms[1].rotation.set(-2.0, 0, -0.5); d.neck.rotation.set(-0.1, 0.4, 0.15); } }
   if (k === 12 || k === 13) { d.expr = k === 13 ? "angry" : "squint"; b.expr = k === 13 ? "fear" : "neutral"; b.neck.rotation.set(0.3, 0, 0); if (k === 13) { d.arms[1].rotation.set(-1.8, 0, -0.3); } }
   if (k === 17) { d.root.rotation.y = -0.6; d.neck.rotation.set(0, 0.4, 0); d.expr = "smile"; d.arms[1].rotation.set(-1.6, 0, -0.3); }
   if (k === 18) { b.expr = "shock"; b.neck.rotation.set(0.25, 0, 0); b.arms.forEach((a, i) => a.rotation.set(-1.2, 0, i ? -0.4 : 0.4)); }
@@ -47,8 +47,8 @@ function fx(t) {
 // Shots
 // =====================================================================
 const BWC = () => LK(BOWLP.x, 0.65, BOWLP.z); const AQC = () => LK(AQ.x, 2.5, AQ.z);
-shot(0, T.s1, (lt, t, d) => { camSpline(lt, d, [LK(BOWLP.x - 2.4, 1.2, BOWLP.z + 1.4), LK(BOWLP.x - 1.8, 1.0, BOWLP.z + 1.0)], [LK(BOWLP.x - 0.1, 0.7, BOWLP.z + 0.4)], ease.out, 54, 50); sg("drei", t, T.drei0, 0.66, 0.6); });
-shot(T.s1, T.s2, (lt, t, d) => { if (t < T.oder) camSpline(t - T.s1, T.oder - T.s1, [LK(BOWLP.x + 0.7, 0.9, BOWLP.z - 0.5), LK(BOWLP.x + 0.55, 0.85, BOWLP.z - 0.4)], [LK(BOWLP.x, 0.68, BOWLP.z)], ease.sine, 46, 42); else orbit(t - T.oder, T.s2 - T.oder, LK(BOWLP.x + 1.0, 0.95, BOWLP.z + 1.1), -0.5, -0.3, 2.8, 2.5, 0.15, 50); });
+shot(0, T.s1, (lt, t, d) => { camSpline(lt, d, [LK(BOWLP.x - 1.5, 1.2, BOWLP.z + 3.5), LK(BOWLP.x - 1.2, 1.0, BOWLP.z + 3.0)], [LK(BOWLP.x - 0.4, 0.75, BOWLP.z + 0.5)], ease.out, 54, 50); sg("drei", t, T.drei0, 0.66, 0.6); });
+shot(T.s1, T.s2, (lt, t, d) => { if (t < T.oder) camSpline(t - T.s1, T.oder - T.s1, [LK(BOWLP.x - 0.85, 0.88, BOWLP.z - 0.25), LK(BOWLP.x - 0.7, 0.84, BOWLP.z - 0.2)], [LK(BOWLP.x, 0.68, BOWLP.z)], ease.sine, 46, 42); else camSpline(t - T.oder, T.s2 - T.oder, [LK(BOWLP.x + 1.6, 1.1, BOWLP.z + 3.9), LK(BOWLP.x + 1.4, 1.05, BOWLP.z + 3.5)], [LK(BOWLP.x + 1.0, 0.85, BOWLP.z + 1.1)], ease.out, 48, 46); });
 shot(T.s2, T.s3, (lt, t, d) => camSpline(lt, d, [LK(AQ.x + 5, 4.5, AQ.z + 11), LK(AQ.x + 2.5, 3.4, AQ.z + 8.5)], [AQC()], ease.io, 54, 50));
 shot(T.s3, T.s4, (lt, t, d) => { orbit(lt, d, AQC(), 0.4, -0.2, 7.6, 6.8, 0.1, 50); sg("check", t, T.check, 0.66, 0.6); });
 shot(T.s4, T.s5, (lt, t, d) => orbit(lt, d, AQC(), -0.5, -0.1, 7.2, 6.4, 0.15, 50));
@@ -59,7 +59,7 @@ shot(T.s8, T.s9, (lt, t, d) => { orbit(lt, d, AQC(), 0.6, 0.3, 6.8, 6.2, 0.2, 50
 shot(T.s9, T.s10, (lt, t, d) => { orbit(lt, d, LK(AQ.x, 2.6, AQ.z), 0.15, -0.15, 5.2, 4.6, 0.05, 48); sg("reifen", t, T.reifen, 0.66, 0.6); });
 shot(T.s10, T.s11, (lt, t, d) => { orbit(lt, d, LK(AQ.x + 1.2, 1.7, AQ.z), -0.2, 0.15, 4.8, 4.3, 0.1, 48); punch(t, T.tor, 8); sg("tor", t, T.tor, 0.66, 0.45); });
 shot(T.s11, T.s12, (lt, t, d) => { orbit(lt, d, AQC(), 0.8, -0.4, 8.0, 7.2, 0.18, 52); sg("monate", t, T.monate, 0.66, 0.7); });
-shot(T.s12, T.s13, (lt, t, d) => camSpline(lt, d, [LK(BOWLP.x + 0.8, 0.95, BOWLP.z - 0.6), LK(BOWLP.x + 0.6, 0.85, BOWLP.z - 0.45)], [LK(BOWLP.x, 0.68, BOWLP.z)], ease.io, 48, 44));
+shot(T.s12, T.s13, (lt, t, d) => camSpline(lt, d, [LK(BOWLP.x - 0.95, 0.92, BOWLP.z - 0.3), LK(BOWLP.x - 0.75, 0.85, BOWLP.z - 0.22)], [LK(BOWLP.x, 0.68, BOWLP.z)], ease.io, 48, 44));
 shot(T.s13, T.s14, (lt, t, d) => { orbit(lt, d, LK(BOWLP.x + 0.3, 0.8, BOWLP.z + 0.7), -1.7, -1.4, 3.8, 3.4, 0.18, 50); sg("tier", t, T.tier, 0.66, 0.6); if (t > T.giftig - 0.3) { SIGNS.tier.visible = false; sg("gift", t, T.giftig - 0.3, 0.66, 0.6); } });
 shot(T.s14, T.s15, (lt, t, d) => { camSpline(lt, d, [LK(BIG.x + 1.0, 2.6, BIG.z + 7.5), LK(BIG.x + 0.4, 2.5, BIG.z + 6.2)], [LK(BIG.x, 2.2, BIG.z + 2.5)], ease.io, 50, 46); sg("jahre", t, T.jahre, 0.66, 0.6); });
 shot(T.s15, T.s16, (lt, t, d) => { orbit(lt, d, LK(BIG.x, 2.2, BIG.z), 0, 1.0, 11, 10, 0.18, 56); sg("freunde", t, T.pflanzen, 0.66, 0.7); });
