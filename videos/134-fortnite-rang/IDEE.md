@@ -4,3 +4,10 @@
 - Reichster Mensch der Welt: RezonAy (Fortnite-E-Sportler + Streamer) – vorher recherchieren (Look, Insider), Parodie-Figur, keine Stimme imitieren.
 - Story: Ich-Erzähler Bronze → Schul-Turnier „1 Tag Unreal“ → steigt auf (Haus verwandelt sich) → Twist im Finale → Rang-Reset.
 - Kampf kurz zeigen (bauen, editieren, Shotgun, Sturm) – nicht zentral.
+
+## Recherche RezonAy (Stand Dez. 2026, Web)
+- Lennard Sill, „rezon ay“ / Twitch rezonfn, einer der besten deutschen Fortnite-Spieler, Team Exceed (früher FOCUS Clan).
+- Mit 17 Millionär (über 1 Mio € in einem Jahr), Schule dafür abgebrochen (mein-mmo.de).
+- Insider: Wassereinbruch in der Wohnung mitten im Profi-Match – Kollege schreit „spiel weiter!“ (mein-mmo.de).
+- ~1–1,4 Mio Twitch-Follower. Aussehen: in den Quellen nicht beschrieben → Creator nach Foto fragen oder neutral halten.
+- Im Video als Hypothese/Parodie: „Reichster Mensch der Welt wäre …“
