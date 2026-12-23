@@ -1,8 +1,8 @@
 // Gemeinsamer Cartoon-Baukasten (ab Video 129 v3): 2D-Figuren (toon.ts aus dem Skill cartoon-3d-short) in einer 3D-Cartoon-Welt,
 // three.js in Remotion. Jedes Video liefert build() (Welt) und frame(t, w) (Kamera, Licht, Figuren, Effekte) und seine Overlays.
-import React, { useMemo } from "react";
+import React, { useMemo, useState, useEffect } from "react";
 import * as THREE from "three";
-import { AbsoluteFill, staticFile, useCurrentFrame } from "remotion";
+import { AbsoluteFill, staticFile, useCurrentFrame, delayRender, continueRender } from "remotion";
 import { ThreeCanvas } from "@remotion/three";
 import { useThree } from "@react-three/fiber";
 import { Pen, bodyFront, Outfit, ExprIn, FrontOpts } from "./toon";
@@ -163,13 +163,19 @@ export const Stamp: React.FC<{ t: number; a: number; b: number; text: string; co
     <div style={{ border: `16px solid ${col}`, borderRadius: 26, padding: "4px 40px 14px", ...txt(150, col, 0), background: "rgba(255,255,255,0.85)" }}>{text}</div></div>;
 };
 /** Rahmen: 3D-Bühne + Vignette + Overlays */
-export const Shell: React.FC<{ build: () => any; frame: (t: number, w: any) => Frame; children?: React.ReactNode; bg?: string }> = ({ build, frame, children, bg = "#ffd9a0" }) => (
+// Schriften laden, bevor build() Canvas-Texturen (Schilder) zeichnet – sonst greift die Ersatzschrift
+let fontsP: Promise<unknown> | null = null;
+const loadFonts = () => (fontsP ??= Promise.all([["Lilita One", "LilitaFull.woff2"], ["Emoji", "NotoColorEmoji.ttf"]].map(([n, f]) => new FontFace(n, `url(${staticFile(f)})`).load().then((ff) => { document.fonts.add(ff); }))));
+export const Shell: React.FC<{ build: () => any; frame: (t: number, w: any) => Frame; children?: React.ReactNode; bg?: string }> = ({ build, frame, children, bg = "#ffd9a0" }) => {
+  const [ready, setReady] = useState(false); const [h] = useState(() => delayRender("fonts"));
+  useEffect(() => { loadFonts().then(() => { setReady(true); continueRender(h); }); }, []);
+  return (
   <AbsoluteFill style={{ background: bg }}>
-    <ThreeCanvas width={1080} height={1920} shadows camera={{ fov: 42, near: 0.1, far: 600 }} gl={{ antialias: true }}><Inner build={build} frame={frame} /></ThreeCanvas>
+    {ready ? <ThreeCanvas width={1080} height={1920} shadows camera={{ fov: 42, near: 0.1, far: 600 }} gl={{ antialias: true }}><Inner build={build} frame={frame} /></ThreeCanvas> : null}
     <AbsoluteFill style={{ background: "radial-gradient(ellipse 80% 65% at 50% 48%, rgba(0,0,0,0) 60%, rgba(30,15,30,0.28) 100%)" }} />
     <AbsoluteFill style={{ pointerEvents: "none" }}><FontCSS />{children}</AbsoluteFill>
-  </AbsoluteFill>
-);
+  </AbsoluteFill>);
+};
 export const useT = () => useCurrentFrame() / FPS;
 
 // ---------------- Standard-Figuren ----------------

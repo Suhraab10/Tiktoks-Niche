@@ -1,7 +1,7 @@
 // Video 134 „Fortnite-Rang“ (Cartoon-Version): Rang-Stadt mit den Abzeichen des Creators, RezonAy, Schulturnier auf der Insel, Haus wächst, Rang-Reset.
 import React from "react";
 import * as THREE from "three";
-import { Img, delayRender, continueRender, staticFile } from "remotion";
+import { Img, delayRender, continueRender } from "remotion";
 import { Shell, makeTime, V, T, box, cyl, sph, cone, group, sign, glowMat, canvasTex, rnd, path, off, shotU, sm, pop, Pop, Box, txt, useT, DU, people, Frame, Act, FxA, Env, K3, Outfit } from "../../_cartoon/kit";
 import WORDS from "../assets/voice/words.json";
 import bronze from "../assets/ranks/bronze.png"; import silber from "../assets/ranks/silber.png"; import gold from "../assets/ranks/gold.png"; import platin from "../assets/ranks/platin.png";
@@ -194,9 +194,8 @@ const Ov: React.FC = () => { const t = useT(); return (<>
 </>); };
 // Bilder + Schrift laden, bevor die Szene gebaut wird (Canvas-Texturen brauchen beides)
 export const Film: React.FC = () => {
-  const [ready, setReady] = React.useState(false); const [h] = React.useState(() => delayRender("ranks+font"));
-  React.useEffect(() => { const font = new FontFace("Lilita One", `url(${staticFile("LilitaFull.woff2")})`);
-    Promise.all([...RANKS.map((src, i) => new Promise<void>((r) => { const im = new Image(); im.onload = () => { IMG[i] = im; r(); }; im.src = src; })), font.load().then((f) => { document.fonts.add(f); })]).then(() => { setReady(true); continueRender(h); }); }, []);
+  const [ready, setReady] = React.useState(false); const [h] = React.useState(() => delayRender("ranks"));
+  React.useEffect(() => { Promise.all(RANKS.map((src, i) => new Promise<void>((r) => { const im = new Image(); im.onload = () => { IMG[i] = im; r(); }; im.src = src; }))).then(() => { setReady(true); continueRender(h); }); }, []);
   return ready ? <Shell build={build} frame={frameWithCam} bg="#8ad0ff"><Ov /></Shell> : null;
 };
 void sph; void glowMat;
