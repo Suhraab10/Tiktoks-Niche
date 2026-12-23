@@ -2,7 +2,7 @@
 // Zeit kommt aus der Stimme (assets/voice/words.json): jeder Satz (seg) = ein Shot, Ereignisse auf Wörtern.
 import React, { useMemo } from "react";
 import * as THREE from "three";
-import { AbsoluteFill, staticFile, useCurrentFrame, Img } from "remotion";
+import { AbsoluteFill, staticFile, useCurrentFrame, Img, delayRender, continueRender } from "remotion";
 import { ThreeCanvas } from "@remotion/three";
 import { useThree } from "@react-three/fiber";
 import { Pen, bodyFront, Outfit, ExprIn, FrontOpts } from "./toon";
@@ -220,11 +220,15 @@ const Overlays: React.FC = () => {
   );
 };
 
-export const Film: React.FC = () => (
+// Schrift laden, bevor die Welt Schilder zeichnet
+export const Film: React.FC = () => {
+  const [ready, setReady] = React.useState(false); const [h] = React.useState(() => delayRender("font"));
+  React.useEffect(() => { new FontFace("Lilita One", `url(${staticFile("LilitaFull.woff2")})`).load().then((f) => { document.fonts.add(f); setReady(true); continueRender(h); }); }, []);
+  return (
   <AbsoluteFill style={{ background: "#ffd9a0" }}>
-    <ThreeCanvas width={1080} height={1920} shadows camera={{ fov: 42, near: 0.1, far: 300 }} gl={{ antialias: true }}><Inner /></ThreeCanvas>
+    {ready ? <ThreeCanvas width={1080} height={1920} shadows camera={{ fov: 42, near: 0.1, far: 300 }} gl={{ antialias: true }}><Inner /></ThreeCanvas> : null}
     <AbsoluteFill style={{ background: "radial-gradient(ellipse 80% 65% at 50% 48%, rgba(0,0,0,0) 60%, rgba(30,15,30,0.28) 100%)" }} />
     <Overlays />
-  </AbsoluteFill>
-);
+  </AbsoluteFill>);
+};
 void Img;
