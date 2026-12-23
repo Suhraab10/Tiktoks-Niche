@@ -19,7 +19,8 @@ The style reference is a channel studied privately. **Never upload, publish or s
 - Language comes from the script preamble (`Language:` / `Bahasa:`); default English.
 - Voice: one steady tone, flowing without pauses.
 - Jokes are researched real facts.
-- Standard mix (single standard): music +3 dB, SFX -6 dB, voice unchanged. SFX = free recordings only.
+- **Creator rule (overrides the standard mix): NO background music. Few, quiet SFX only** – max. 1 SFX per 4 s, each ≤1.5 s, no beds/ambience/whooshes, volume ×0.35 (`videos/_cartoon/scripts/mix.py`, `thin()`). SFX = free recordings only.
+- **Creator rule (camera): vary perspectives a lot** – include first-person POV shots (we see the protagonist's own hands/arms in the lower frame, looking out through their eyes), plus over-the-shoulder, low angle, top-down, close-up, wide. At least 2 POV shots per video.
 - Review pass threshold: 8.5 per category. One light round for new projects, max 2 for full review.
 - Nobody is ever frozen: idle at all times, extras included.
 - Characters and mobs stay in the Shorts safe zone (top 8, right 16, bottom 25, left 4 %).
