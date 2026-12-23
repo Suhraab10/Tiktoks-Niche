@@ -9,7 +9,7 @@ const ENVS = { hall: { bg: "#0a0814", fog: "#0a0814", fd: 0.03, sun: 1.0, sunC: 
   ring: { bg: "#06050a", fog: "#06050a", fd: 0.025, sun: 0.9, sunC: "#ffffff", hemi: 0.45, sat: 1.12, warm: 0.04, vig: 0.5, r: 8, bloom: 0.2, thr: 0.95 },
   zoo: { bg: "#f0d8a0", fog: "#f0d8a0", fd: 0.012, sun: 3.4, sunC: "#ffe0a0", hemi: 0.6, sat: 1.12, warm: 0.15, vig: 0.4, r: 12 } };
 const FLASH = [[T.richtig, "#7aff9a", 0.18], [T.haut + 0.2, "#ffffff", 0.6], [T.keinen, "#ff6060", 0.4], [T.wiegt, "#ff8040", 0.3], [T.eins4, "#ffffff", 0.3], [T.eins12, "#ffffff", 0.3]];
-const doorOpen = (k, t) => [k === 6 || k === 5 ? smooth(T.richtig - 0.2, T.richtig + 0.5, t) : 0, k === 13 ? smooth(T.ali13, T.ali13 + 0.6, t) : 0];
+const doorOpen = (k, t) => [k === 13 ? smooth(T.ali13, T.ali13 + 0.6, t) : 0, k === 6 ? smooth(T.richtig - 0.2, T.richtig + 0.5, t) : 0];   // links = Ali (Runde 2), rechts = Nägel (Runde 1)
 const jab = (c, t, rate = 5, amp = 1) => { const a = Math.max(0, Math.sin(t * rate)), b = Math.max(0, Math.sin(t * rate + PI)); c.arms[0].rotation.set(-1.3 - 0.4 * a * amp, 0, 0.35 - 0.2 * a); c.arms[1].rotation.set(-1.3 - 0.4 * b * amp, 0, -0.35 + 0.2 * b); c.root.position.y += Math.abs(Math.sin(t * rate * 0.5)) * 0.03; };
 function cast(t) {
   ALL.forEach((c) => (c.root.visible = false)); ALI.gloves.forEach((g) => (g.visible = true)); DU.gloves.forEach((g) => (g.visible = false)); const k = segAt(t), set = SET(k);
@@ -28,9 +28,9 @@ function cast(t) {
   if (set === "ring") { const y = RH + 0.06;
     const a = at(ALI, RING.x + 0.4, y, RING.z - 0.6, 0.1); a.expr = "smile"; jab(a, t, 6); a.neck.rotation.set(0.1, 0, 0);
     const d = at(DU, RING.x - 1.6, y, RING.z + 1.6, PI * 0.85); d.gloves.forEach((g) => (g.visible = true)); d.expr = "fear"; d.arms.forEach((q, i) => q.rotation.set(-2.2, 0, i ? -0.5 : 0.5)); d.root.position.x += Math.sin(t * 30) * 0.01;
-    if (k === 14) { const tp = T.haut + 0.2; a.root.position.set(RING.x - 0.6, y, RING.z + 0.6); a.root.rotation.y = -0.785; if (t > tp - 0.3 && t < tp + 0.3) a.arms[1].rotation.set(-1.6 - 0.6 * Math.sin(clamp((t - tp + 0.3) / 0.6) * PI), 0, -0.1);
+    if (k === 14) { const tp = T.haut + 0.2; d.root.position.set(RING.x - 1.25, y, RING.z + 1.15); a.root.position.set(RING.x - 0.45, y, RING.z + 0.35); a.root.rotation.y = -0.785; if (t > tp - 0.3 && t < tp + 0.3) a.arms[1].rotation.set(-1.6 - 0.6 * Math.sin(clamp((t - tp + 0.3) / 0.6) * PI), 0, -0.1);
       if (t > tp) { const f = ease.out(clamp((t - tp) / 0.5)); d.root.rotation.x = -1.5 * f; d.root.position.y = y + 0.1 * f; d.root.position.z += 0.4 * f; d.expr = "shock"; d.closed = f; d.arms.forEach((q, i) => q.rotation.set(-2.8 * f, 0, (i ? -1 : 1) * 0.9 * f)); }
-      if (t > T.schluss - 0.2) { const r = at(REF, RING.x - 1.1, y, RING.z + 0.7, -0.8); const u = pop(t, T.schluss - 0.2); r.root.position.x -= 0.6 * (1 - u); r.arms.forEach((q, i) => q.rotation.set(-1.6, 0, (i ? -1 : 1) * (0.4 + 0.9 * Math.abs(Math.sin(t * 6))))); r.expr = "angry"; r.talk = 0.3 + Math.sin(t * 14) * 0.15; } } }
+      if (t > T.schluss - 0.2) { const r = at(REF, RING.x - 2.0, y, RING.z + 0.1, 0.9); const u = pop(t, T.schluss - 0.2); r.root.position.x -= 0.6 * (1 - u); r.arms.forEach((q, i) => q.rotation.set(-1.6, 0, (i ? -1 : 1) * (0.4 + 0.9 * Math.abs(Math.sin(t * 6))))); r.expr = "angry"; r.talk = 0.3 + Math.sin(t * 14) * 0.15; } } }
   if (set === "zoo") { const d = at(DU, ZOO.x, 0, ZOO.z, 0); d.expr = "fear"; d.arms.forEach((q, i) => q.rotation.set(-0.4, 0, i ? -0.8 : 0.8)); d.root.position.x += Math.sin(t * 34) * 0.012; d.neck.rotation.y = Math.sin(t * 2.2) * 0.6;
     if (k === 17) { d.arms.forEach((q, i) => q.rotation.set(-2.9, 0, i ? -0.3 : 0.3)); d.expr = "shock"; } }
   ALL.forEach((c) => { c.blob.visible = c.root.visible; c.blob.position.set(c.root.position.x, c.root.position.y > 0.5 ? RH + 0.07 : 0.006, c.root.position.z); c.blob.scale.setScalar(c.sc * 1.3); if (c.root.visible) faceUpdate(c, t); });
@@ -83,7 +83,7 @@ shot(T.s11, T.s12, (lt, t, d) => { camSpline(lt, d, [LK(ZOO.x + 2, 2.4, ZOO.z + 
 shot(T.s12, T.s13, (lt, t, d) => { orbit(lt, d, LK(0, 1.2, -1.2), -0.35, 0.35, 6.6, 6.0, 0.12, 50); countdown(t, T.drei12, T.zwei12, T.eins12, null); });
 shot(T.s13, T.s14, (lt, t, d) => camSpline(lt, d, [LK(0, 2.4, 5.6), LK(0, 2.2, 5.0)], [DOORC()], ease.sine, 54, 52));
 // 14) K.o. + Ringrichter
-shot(T.s14, T.s15, (lt, t, d) => { camSpline(lt, d, [LK(RING.x + 1.6, RH + 1.7, RING.z + 4.4), LK(RING.x + 1.2, RH + 1.5, RING.z + 3.8)], [LK(RING.x - 1.1, RH + 0.6, RING.z + 1.1)], ease.io, 52, 50); punch(t, T.haut + 0.2, 10); if (IN(T.haut + 0.2, T.haut + 0.5, t)) shakeCam(t, 0.03); sg("ko", t, T.schluss, 0.7, 0.65); });
+shot(T.s14, T.s15, (lt, t, d) => { camSpline(lt, d, [LK(RING.x + 2.6, RH + 2.4, RING.z + 6.4), LK(RING.x + 1.8, RH + 2.4, RING.z + 6.4)], [LK(RING.x - 1.2, RH + 0.5, RING.z + 1.1)], ease.io, 54, 52); punch(t, T.haut + 0.2, 5); if (IN(T.haut + 0.2, T.haut + 0.5, t)) shakeCam(t, 0.03); sg("ko", t, T.schluss, 0.7, 0.65); });
 // 15–17) Löwen
 shot(T.s15, T.s16, (lt, t, d) => { orbit(lt, d, LK(ZOO.x, 0.9, ZOO.z), -0.6, -0.2, 7, 6, 0.25, 50); sg("kein", t, T.keinen, 0.7, 0.6); });
 shot(T.s16, T.s17, (lt, t, d) => { if (t < T.schneller) camSpline(t - T.s16, T.schneller - T.s16, [LK(ZOO.x + 4.6, 1.6, ZOO.z + 6.4), LK(ZOO.x + 4.2, 1.5, ZOO.z + 5.6)], [LK(ZOO.x + 1.0, 1.0, ZOO.z + 0.8)], ease.out, 52, 48); else orbit(t - T.schneller, T.s17 - T.schneller, LK(ZOO.x, 0.9, ZOO.z), 0.3, 0.8, 6.5, 6, 0.2, 52);
