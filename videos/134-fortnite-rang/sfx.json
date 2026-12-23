@@ -1,0 +1,9 @@
+{"music": "phonk", "mvol": 0.045, "sfx": [
+ ["city", 0, "", 0, 0.15], ["whoosh3", 0, "", 0, 0.35], ["thud", 1, "Bronze", 0, 0.3], ["riser", 2, "", 0, 0.25], ["whoosh", 3, "", 0, 0.3], ["drip", 3, "Eimer", 0, 0.3],
+ ["pop", 4, "Silber", 0, 0.3], ["pop", 4, "Gold", 0, 0.3], ["pop", 5, "Platin", 0, 0.3], ["pop", 5, "Diamant", 0, 0.3], ["splash", 6, "Pool", 0, 0.25], ["horn", 6, "Sportwagen", 0, 0.2],
+ ["sparkle", 7, "Unreal", 0, 0.35], ["plane", 7, "Privatjet", 0, 0.25], ["crowd", 8, "", 0, 0.2], ["applause", 8, "verbeugen", 0, 0.2], ["notif", 9, "Plakat", 0, 0.3], ["win", 9, "Unreal", 0, 0.25],
+ ["chunk", 10, "Wand", 0, 0.4], ["crate", 10, "editierst", 0, 0.3], ["bang", 10, "Shotgun", 0, 0.3], ["score", 10, "Silber", 0, 0.3], ["storm", 11, "", 0, 0.25], ["chunk", 11, "nach", 0, 0.35], ["chunk", 11, "oben", 0, 0.35], ["score", 11, "Gold", 0, 0.3],
+ ["pop", 12, "Dach", 0, 0.35], ["chunk", 13, "Doppelte", 0, 0.35], ["crate", 13, "Edit", 0, 0.3], ["score", 13, "Diamant", 0, 0.3], ["pop", 14, "Reihenhaus", 0, 0.35],
+ ["heartbeat", 15, "", 0, 0.3], ["chunk", 15, "baut", 0, 0.3], ["bang", 16, "Schuss", 0, 0.4], ["cheer", 16, "Sieg", 0, 0.3], ["win", 17, "", 0, 0.3], ["sparkle", 17, "Unreal", 0, 0.35],
+ ["pop", 18, "Villa", 0, 0.35], ["pop", 18, "Penthouse", 0, 0.35], ["clap", 18, "klatscht", 0, 0.3], ["phone", 19, "vibriert", 0, 0.35], ["powerdown", 20, "grau", 0, 0.35],
+ ["pop", 21, "", 0, 0.35], ["pop", 22, "", 0.1, 0.35]]}
