@@ -21,9 +21,9 @@ const FOG = Array.from({ length: 18 }, (_, i) => { const s = glow("#a8b8d8", 3, 
 { const soil = canvasTex(512, 512, (c, w, h) => { const r = mulberry32(8); const L = ["#5a3e2a", "#4a3222", "#5e4430", "#3e2a1c"]; for (let i = 0; i < 4; i++) { c.fillStyle = L[i]; c.fillRect(0, i * 128, w, 128); } for (let i = 0; i < 300; i++) { c.fillStyle = `rgba(${r() < 0.5 ? "30,20,14" : "120,100,80"},${0.3 + r() * 0.4})`; c.beginPath(); c.arc(r() * w, r() * h, 2 + r() * 8, 0, 7); c.fill(); } });
   const sm = new THREE.MeshStandardMaterial({ map: soil, roughness: 0.95 }); const B = (w, h, d, x, y, z) => { const b = mesh(new THREE.BoxGeometry(w, h, d), sm, x, y, z); b.receiveShadow = true; ZONE.add(b); };
   B(12, 1.2, 3, 0, -0.6, -1.0); B(4.5, 2.2, 3, -3.8, -2.3, -1.0); B(4.5, 2.2, 3, 3.8, -2.3, -1.0); B(12, 2, 3, 0, -4.4, -1.0); B(3.1, 2.2, 0.4, 0, -2.3, -2.3);
-  const wood = M("#6a3a22", { roughness: 0.6 }), sat = M("#f4ecf0", { roughness: 0.8 }); plain(2.6, 0.1, 0.95, wood, 0, -3.15, -1.2); for (const z of [-1.67, -0.73]) plain(2.6, 0.5, 0.06, wood, 0, -2.9, z); for (const x of [-1.3, 1.3]) plain(0.06, 0.5, 0.95, wood, x, -2.9, -1.2); plain(2.45, 0.06, 0.85, sat, 0, -3.07, -1.2);
+  const wood = M("#6a3a22", { roughness: 0.6 }), sat = M("#c8b8c8", { roughness: 0.8 }); plain(2.6, 0.1, 0.95, wood, 0, -3.15, -1.2); plain(2.6, 0.5, 0.06, wood, 0, -2.9, -1.67); plain(2.6, 0.14, 0.06, wood, 0, -3.08, -0.73);  // vordere Sargwand niedrig: Opa bleibt sichtbar for (const x of [-1.3, 1.3]) plain(0.06, 0.5, 0.95, wood, x, -2.9, -1.2); plain(2.45, 0.06, 0.85, sat, 0, -3.07, -1.2);
   const pil = sph(0.22, sat, 12); pil.scale.set(1, 0.4, 1.4); pil.position.set(-1.0, -2.98, -1.2); ZONE.add(pil); const lid = box(2.6, 0.08, 0.95, wood); lid.position.set(0, -2.0, -2.0); lid.rotation.x = 1.2; ZONE.add(lid); }
-const graveL = new THREE.PointLight("#9ab8ff", 0, 6, 1.4); graveL.position.set(0.6, -2.0, 0.6); ZONE.add(graveL);
+const graveL = new THREE.PointLight("#9ab8ff", 0, 6, 1.4); graveL.position.set(0.6, -1.6, 1.4); ZONE.add(graveL);
 const cemL = new THREE.PointLight("#b8c8ff", 0, 20, 1.4); cemL.position.set(-3, 5, 4); ZONE.add(cemL);
 // ---------- Zellen + Blut ----------
 const CELL = V(200, 0, 0);
@@ -62,10 +62,13 @@ mk("nagel", "Nagel wirkt länger", "#ffffff", 5, 130); mk("geschrumpft", "Haut g
 const STAMP = stampSign("FALSCH");
 inst.flush();
 // ---------- Figuren ----------
-const OPA = tagShadow(makeBlock({ seed: 741, top: "#2a2a34", pants: "#2a2a34", shoe: "#111", skin: "#e8d0c0", hair: "#c8c8cc", hairStyle: "short", scale: 0.4 }, ZONE));
+const OPA = tagShadow(makeBlock({ seed: 741, top: "#2a2a34", pants: "#2a2a34", shoe: "#111", skin: "#c9a894", hair: "#8e8e96", hairStyle: "short", scale: 0.4 }, ZONE));
 { const tie = box(0.14, 0.5, 0.05, M("#8a1a2a")); tie.position.set(0, 2.55, 0.42); OPA.root.add(tie); }
-const HL = sph(HR, clay("#c8c8cc", 0.7), 18); HL.position.set(0, HC + 0.2, -0.3); OPA.neck.add(HL);            // wachsende Haare
-const BEARD = sph(0.4, clay("#c8c8cc", 0.7), 16); BEARD.position.set(0, HC - 0.6, 0.35); OPA.neck.add(BEARD);
+const HL = sph(HR, clay("#8e8e96", 0.7), 18); HL.position.set(0, HC + 0.2, -0.3); OPA.neck.add(HL);            // wachsende Haare
+const BEARD = sph(0.4, clay("#8e8e96", 0.7), 16); BEARD.position.set(0, HC - 0.6, 0.35); OPA.neck.add(BEARD); HL.visible = BEARD.visible = false;
+// wachsende Haar- und Bartsträhnen (Länge per scale.y, Ursprung am Kopf)
+const STR = (n, y0, dir, spread) => Array.from({ length: n }, (_, i) => { const g = new THREE.Group(); const a = (i / n - 0.5) * spread, b = Math.sin(i * 2.7) * 0.5; g.position.set(Math.sin(a) * HR * 0.8, y0, Math.cos(a) * HR * 0.5 * b); g.rotation.set(b * 0.4, 0, -a * 0.6 + (dir < 0 ? PI : 0)); const c = mesh(new THREE.CylinderGeometry(0.035, 0.05, 1, 5), clay("#9a9aa2", 0.7)); c.position.y = 0.5; g.add(c); OPA.neck.add(g); return g; });
+const OHAIR = STR(16, HC + HR * 0.85, 1, 2.6), OBEARD = STR(10, HC - HR * 0.75, -1, 1.6);
 const NAILS = OPA.arms.map((a) => { const g = new THREE.Group(); g.position.set(0, -1.08, 0.05); a.add(g); for (let i = 0; i < 4; i++) { const n = mesh(new THREE.ConeGeometry(0.035, 1, 6), M("#f4e4d8", { roughness: 0.3 })); n.position.set(-0.12 + i * 0.08, -0.5, 0.1); n.rotation.x = PI; g.add(n); } return g; });
 const DU = tagShadow(makeBlock({ seed: 742, top: "#8a6a3a", pants: "#4a5a3a", shoe: "#2a1a10", skin: "#e8b890", hair: "#3a2214", hairStyle: "short", beanie: "#3a5a8a", scale: 0.4 }, ZONE));
 const SHOVEL = new THREE.Group(); { const h = cyl(0.04, 0.04, 2.4, M("#8a6a3a"), 8); h.position.y = -0.2; SHOVEL.add(h); const b = box(0.5, 0.6, 0.06, M("#8a8a94", { metalness: 0.7, roughness: 0.3 })); b.position.y = -1.6; SHOVEL.add(b); SHOVEL.position.set(0, -1.0, 0.1); DU.arms[1].add(SHOVEL); }
