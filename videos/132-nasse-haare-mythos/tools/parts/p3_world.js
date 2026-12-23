@@ -52,7 +52,7 @@ const TISS = Array.from({ length: 6 }, () => { const s = sph(0.12, clay("#ffffff
 mk("mama", "Mama sagt …", "#ff8ac8", 4, 150); mk("nicht", "nicht das Wasser!", "#ffe14a", 5, 130); mk("viren", "VIREN 🦠", "#7aff6a", 4.4, 170); mk("kein", "kein Virus = keine Erkältung", "#ffffff", 5.8, 92);
 mk("kalt", "eiskalt ❄️ – kaum Schnupfen", "#6ad8ff", 5.8, 96); mk("neu", "neue Leute = neue Viren", "#ff6a6a", 5.6, 100); mk("aber", "ABER …", "#ffe14a", 4, 190);
 mk("min20", "20 Minuten", "#6ad8ff", 4.4, 160); mk("drittel", "1 von 3 erkältet", "#ff6a6a", 5, 130); mk("zehntel", "ohne: 1 von 10", "#ffffff", 5, 130);
-mk("langsam", "Abwehr: langsamer 🐌", "#ffe14a", 5.4, 110); mk("eng", "eng zusammen = Viren springen", "#ffffff", 5.8, 88);
+mk("langsam", "Abwehr: langsamer 🐌", "#ffe14a", 5.4, 110); mk("eng", "eng zusammen = Viren springen", "#ffe14a", 5.8, 88);
 const STAMP = stampSign("HALB WAHR", "#f2a418");
 inst.flush();
 // ---------- Figuren ----------
