@@ -11,6 +11,7 @@ const ENVS = { home: { bg: "#2a2018", fog: "#3a2a20", fd: 0.015, sun: 2.2, sunC:
 const FLASH = [[T.halb, "#ffb040", 0.45], [T.viren4, "#7aff6a", 0.25]];
 const DUP = V(0.3, 0, -1.0), MAP = V(-1.3, 0, 0.3);
 function cast(t) {
+  STAMP.visible = false;  // vor den Shots zurücksetzen (Shots blenden den Stempel ein, fx läuft danach)
   ALL.forEach((c) => (c.root.visible = false)); const k = segAt(t), set = SET(k); TOWEL.visible = false;
   if (set === "home" && k !== 11) { const d = at(DU, DUP.x, 0, DUP.z, PI * 0.82); TOWEL.visible = true; d.expr = "smile"; const m = at(MAMA, MAP.x, 0, MAP.z, Math.atan2(DUP.x - MAP.x, DUP.z - MAP.z)); m.expr = "angry";
     if (k === 0) { const u = clamp((t - 0.2) / 1.6); d.root.position.z = DUP.z - 0.5 * ease.out(u); walkPose(d, t * 8, 1 - u); m.arms[1].rotation.set(-2.4, 0, -0.2 + 0.25 * Math.sin(t * 10)); }
@@ -27,7 +28,7 @@ function cast(t) {
   ALL.forEach((c) => { c.blob.visible = c.root.visible; c.blob.position.set(c.root.position.x, 0.006, c.root.position.z); c.blob.scale.setScalar(c.sc * 1.3); if (c.root.visible) faceUpdate(c, t); });
 }
 function fx(t) {
-  const k = segAt(t), set = SET(k); STAMP.visible = false;
+  const k = segAt(t), set = SET(k);
   homeL.forEach((l) => (l.intensity = set === "home" ? 11 : 0)); noseL.intensity = set === "nose" ? 14 : 0; antL.intensity = set === "ant" ? 6 : 0; expL.intensity = set === "exp" ? 8 : 0;
   SNOW.forEach((s, i) => { const u = ((t * 0.12 + i * 0.137) % 1); s.visible = set === "home" || set === "ant"; const C = set === "ant" ? ANT : V(0, 0, -6); s.position.set(C.x + Math.sin(i * 7.1) * 7 + Math.sin(t * 0.8 + i) * 0.2, 4.5 - u * 4.5, C.z + Math.cos(i * 3.3) * 4); });
   // Tropfen aus den nassen Haaren

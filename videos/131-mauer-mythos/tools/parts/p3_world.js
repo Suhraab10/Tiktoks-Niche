@@ -17,11 +17,11 @@ const earthMat = new THREE.MeshStandardMaterial({ map: ETEX.day, roughness: 0.7,
 const MOON = V(0, 0, 0);
 { const geo = new THREE.PlaneGeometry(220, 220, 160, 160).rotateX(-PI / 2); const p = geo.attributes.position, r = mulberry32(21); const CR = Array.from({ length: 50 }, () => [(r() - 0.5) * 120, (r() - 0.5) * 120, 1.5 + r() * 6]);
   for (let i = 0; i < p.count; i++) { const x = p.getX(i), z = p.getZ(i); let y = 0.25 * Math.sin(x * 0.3) * Math.cos(z * 0.25); for (const [cx, cz, R] of CR) { const d = Math.hypot(x - cx, z - cz) / R; if (d < 1.4) y += d < 1 ? -0.5 * R * 0.25 * (1 - d * d) : 0.25 * R * 0.25 * Math.sin((d - 1) / 0.4 * PI); } if (Math.hypot(x, z) < 4) y *= 0.15; p.setY(i, y); }
-  geo.computeVertexNormals(); const m = mesh(geo, M("#a8a8a4", { roughness: 0.95, flatShading: true }), MOON.x, 0, MOON.z); m.receiveShadow = true; ZONE.add(m); }
-const EARTH = mesh(new THREE.SphereGeometry(5, 48, 32), earthMat); EARTH.position.set(MOON.x + 6, 24, MOON.z - 60); ZONE.add(EARTH);
-const EGLOW = glow("#6ab0ff", 13, 0.5); EGLOW.position.copy(EARTH.position); ZONE.add(EGLOW);
+  geo.computeVertexNormals(); const m = mesh(geo, M("#8e8e8a", { roughness: 0.95, flatShading: true }), MOON.x, 0, MOON.z); m.receiveShadow = true; ZONE.add(m); }
+const EARTH = mesh(new THREE.SphereGeometry(11, 64, 40), earthMat); EARTH.position.set(MOON.x + 8, 22, MOON.z - 62); ZONE.add(EARTH);
+const EGLOW = glow("#6ab0ff", 27, 0.5); EGLOW.position.copy(EARTH.position); ZONE.add(EGLOW);
 const moonL = new THREE.PointLight("#ffffff", 0, 30, 1.2); moonL.position.set(MOON.x + 3, 5, MOON.z + 4); ZONE.add(moonL);
-const FLAG = new THREE.Group(); { const p = cyl(0.03, 0.03, 2.2, M("#ddd", { metalness: 0.6 }), 8); p.position.y = 1.1; FLAG.add(p); const f = signMesh("MOND-BASIS", 1.2, 0.7, "#2e6ad8", "#ffffff", 170); f.position.set(0.62, 1.8, 0); FLAG.add(f); FLAG.position.set(MOON.x - 2.2, 0, MOON.z - 1.6); ZONE.add(FLAG); }
+const FLAG = new THREE.Group(); { const p = cyl(0.03, 0.03, 2.2, M("#ddd", { metalness: 0.6 }), 8); p.position.y = 1.1; FLAG.add(p); const f = signMesh("MOND-BASIS", 1.2, 0.7, "#2e6ad8", "#ffffff", 170); f.position.set(0.62, 1.8, 0); FLAG.add(f); FLAG.position.set(MOON.x + 3.4, 0, MOON.z - 2.8); ZONE.add(FLAG); }
 const COIN = cyl(0.09, 0.09, 0.012, M("#f2c418", { metalness: 0.85, roughness: 0.25 }), 28); COIN.rotation.x = PI / 2; COIN.visible = false; ZONE.add(COIN);
 // ---------- Chinesische Mauer (1 Einheit ≈ 1 m) ----------
 const WALLZ = V(600, 0, 0);
@@ -64,7 +64,7 @@ mk("zitat", "„Ich habe die Mauer\nnicht gesehen.“", "#ffffff", 5.4, 100, 1.4
 const STAMP = stampSign("FALSCH");
 inst.flush();
 // ---------- Figuren ----------
-function astronaut(seed, flag) { const c = tagShadow(makeBlock({ seed, top: "#f4f4f6", pants: "#f4f4f6", shoe: "#c8c8d0", skin: "#e8b890", hair: "#2a1a10", hairStyle: "short", scale: 0.4 }, ZONE));
+function astronaut(seed, flag) { const c = tagShadow(makeBlock({ seed, top: "#dfe2e8", pants: "#dfe2e8", shoe: "#c8c8d0", skin: "#e8b890", hair: "#2a1a10", hairStyle: "short", scale: 0.4 }, ZONE));
   const hel = sph(HR * 1.22, new THREE.MeshStandardMaterial({ color: "#cfe8ff", transparent: true, opacity: 0.22, roughness: 0.05, metalness: 0.3, depthWrite: false }), 24); hel.position.set(0, HC, 0); c.neck.add(hel);
   const ring = mesh(new THREE.TorusGeometry(HR * 1.1, 0.08, 8, 24).rotateX(PI / 2), M("#c8c8d0", { metalness: 0.6 })); ring.position.set(0, 0.05, 0); c.neck.add(ring);
   const pack = box(0.9, 1.1, 0.45, M("#e0e0e6", { roughness: 0.5 })); pack.position.set(0, 1.85, -0.5); c.root.add(pack); if (flag) { const f = signMesh(flag, 0.3, 0.2, "#e3262b", "#ffe14a", 120); f.position.set(0.32, 2.2, 0.27); c.root.add(f); } return c; }

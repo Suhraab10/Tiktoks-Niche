@@ -9,6 +9,7 @@ const ENVS = { room: { bg: "#2a1e18", fog: "#3a2a20", fd: 0.02, sun: 2.4, sunC: 
   big: { bg: "#1a6aa8", fog: "#2a7ab8", fd: 0.035, sun: 2.4, sunC: "#cfefff", hemi: 0.7, sat: 1.15, warm: -0.05, vig: 0.45, r: 14, bloom: 0.45, thr: 0.8 } };
 const FLASH = [[T.durch + 0.1, "#ff6060", 0.45], [T.tor, "#ffffff", 0.35]];
 function cast(t) {
+  STAMP.visible = false;  // vor den Shots zurücksetzen (Shots blenden den Stempel ein, fx läuft danach)
   ALL.forEach((c) => (c.root.visible = false)); const k = segAt(t), set = SET(k); if (set !== "room") return;
   const b = at(BRUDER, BOWLP.x - 0.15, 0, BOWLP.z + 0.75, PI * 0.95); b.expr = "smile"; b.neck.rotation.set(0.15, 0, 0);
   const d = at(DU, BOWLP.x + 1.0, 0, BOWLP.z + 1.1, -2.3); d.expr = "squint"; d.neck.rotation.set(0.05, 0.2, 0);
@@ -23,7 +24,7 @@ function cast(t) {
 const wander = (i, t) => V(AQ.x + Math.sin(t * 0.35 + i * 1.7) * 2.2, 2.6 + Math.sin(t * 0.5 + i * 2.3) * 0.8, AQ.z + Math.sin(t * 0.27 + i * 0.9) * 1.0);
 const rush = (k, t) => k === 5 ? smooth(T.ton5 + 1.0, T.ton5 + 1.8, t) : k === 6 ? smooth(T.tagen + 0.1, T.tagen + 0.8, t) : k === 7 ? smooth(T.immer - 0.3, T.immer + 0.4, t) : k === 8 ? smooth(T.uhrzeit, T.uhrzeit + 0.6, t) : 0;
 function fx(t) {
-  const k = segAt(t), set = SET(k); STAMP.visible = false; CLOCKS.visible = false;
+  const k = segAt(t), set = SET(k); CLOCKS.visible = false;
   aqL.intensity = set === "aq" ? 30 : 0; bigL.intensity = set === "big" ? 40 : 0;
   // kleines Glas
   { const P = BOWLP.clone().add(V(Math.sin(t * 1.3) * 0.08, 0.17 + Math.sin(t * 2) * 0.02, Math.cos(t * 1.3) * 0.08)); swim(BFISH, t, P, V(Math.cos(t * 1.3), 0, -Math.sin(t * 1.3))); }

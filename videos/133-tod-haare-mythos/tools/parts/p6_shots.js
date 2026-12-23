@@ -11,6 +11,7 @@ const FLASH = [[T.falsch, "#ff6060", 0.45], [T.hoert, "#ff4a4a", 0.3]];
 // Mythos-Wachstum (0 normal … 1 riesig), nach „falsch“ schnurrt alles zurück
 const grow = (t) => clamp((t - 0.6) / (T.s2 - 0.6)) * (1 - smooth(T.falsch, T.falsch + 0.5, t));
 function cast(t) {
+  STAMP.visible = false;  // vor den Shots zurücksetzen (Shots blenden Stempel/Lupe ein, fx läuft danach)
   ALL.forEach((c) => (c.root.visible = false)); const k = segAt(t), set = SET(k);
   if (set === "cem") { const o = at(OPA, 0.85, -2.82, -1.2, 0); o.root.rotation.set(-PI / 2 + 0.45, 0, PI / 2); o.closed = 1; o.expr = "smile"; o.arms.forEach((a, i) => a.rotation.set(-0.5, 0, (i ? -1 : 1) * 0.1));
     const g = grow(t); HL.scale.set(1 + g * 1.2, 1 + g * 0.6, 1 + g * 5.5); HL.position.set(0, HC + 0.15, -0.3 - g * 2.6); BEARD.scale.set(1 + g * 0.4, 1 + g * 4, 1 + g * 0.6); BEARD.position.set(0, HC - 0.6 - g * 1.4, 0.35); NAILS.forEach((n) => n.scale.set(1, 0.05 + g * 1.4, 1));
@@ -23,7 +24,7 @@ function cast(t) {
   ALL.forEach((c) => { c.blob.visible = c === DU && c.root.visible; c.blob.position.set(c.root.position.x, 0.006, c.root.position.z); c.blob.scale.setScalar(c.sc * 1.3); if (c.root.visible) faceUpdate(c, t); });
 }
 function fx(t) {
-  const k = segAt(t), set = SET(k); STAMP.visible = false; RULER.visible = false;
+  const k = segAt(t), set = SET(k); RULER.visible = false;
   graveL.intensity = set === "cem" ? 5 : 0; cemL.intensity = set === "cem" ? 6 : 0; cellL.intensity = set === "cell" ? 12 : 0; hndL.intensity = set === "hand" ? 10 : 0;
   FOG.forEach((s, i) => { s.visible = set === "cem"; s.position.set(Math.sin(i * 2.3 + t * 0.1) * 9, 0.3 + (i % 3) * 0.3, -3 - (i % 6) * 1.5); });
   // Zellen: Blutfluss + Haarbau, ab „hört“ (Satz 6) alles still
