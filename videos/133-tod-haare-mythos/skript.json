@@ -7,8 +7,8 @@
  },
  {
   "who": "N",
-  "text": "Nach dem Tod wachsen Haare und Fingernägel einfach weiter!",
-  "tts": "Nach dem Tod wachsen Haare und Fingernägel einfach weiter!",
+  "text": "Nach dem Tod wachsen Haare und Fingernägel einfach weiter! Manche sagen sogar, Opa Heinz bekommt im Grab noch einen richtigen Bart.",
+  "tts": "Nach dem Tod wachsen Haare und Fingernägel einfach weiter! Manche sagen sogar, Opa Heinz bekommt im Grab noch einen richtigen Bart.",
   "pause_after": 0.2
  },
  {
@@ -37,8 +37,8 @@
  },
  {
   "who": "N",
-  "text": "Nach dem Tod hört das Herz auf zu schlagen. Kein Blut, kein Sauerstoff.",
-  "tts": "Nach dem Tod hört das Herz auf zu schlagen. Kein Blut, kein Sauerstoff.",
+  "text": "Nach dem Tod hört das Herz auf zu schlagen. Kein Blut, kein Sauerstoff. Ohne Sauerstoff sterben die Zellen nach ein paar Stunden ab.",
+  "tts": "Nach dem Tod hört das Herz auf zu schlagen. Kein Blut, kein Sauerstoff. Ohne Sauerstoff sterben die Zellen nach ein paar Stunden ab.",
   "pause_after": 0.2
  },
  {
@@ -55,20 +55,20 @@
  },
  {
   "who": "N",
-  "text": "Die Haut trocknet aus. Und dabei zieht sie sich zusammen.",
-  "tts": "Die Haut trocknet aus. Und dabei zieht sie sich zusammen.",
+  "text": "Die Haut trocknet aus. Und dabei zieht sie sich zusammen. Wie eine Weintraube, die zur Rosine wird.",
+  "tts": "Die Haut trocknet aus. Und dabei zieht sie sich zusammen. Wie eine Weintraube, die zur Rosine wird.",
   "pause_after": 0.2
  },
  {
   "who": "N",
-  "text": "Am Kinn wird die Haut flacher. Die Bartstoppeln stehen dann weiter heraus.",
-  "tts": "Am Kinn wird die Haut flacher. Die Bartstoppeln stehen dann weiter heraus.",
+  "text": "Am Kinn wird die Haut flacher. Die Bartstoppeln stehen dann weiter heraus. Deshalb sah es früher so aus, als hätte der Tote einen Bart bekommen.",
+  "tts": "Am Kinn wird die Haut flacher. Die Bartstoppeln stehen dann weiter heraus. Deshalb sah es früher so aus, als hätte der Tote einen Bart bekommen.",
   "pause_after": 0.2
  },
  {
   "who": "N",
-  "text": "An den Fingern zieht sich die Haut von den Nägeln zurück. So wirken die Nägel länger.",
-  "tts": "An den Fingern zieht sich die Haut von den Nägeln zurück. So wirken die Nägel länger.",
+  "text": "An den Fingern zieht sich die Haut von den Nägeln zurück. So wirken die Nägel länger. Nur ein paar Millimeter, aber man sieht es.",
+  "tts": "An den Fingern zieht sich die Haut von den Nägeln zurück. So wirken die Nägel länger. Nur ein paar Millimeter, aber man sieht es.",
   "pause_after": 0.2
  },
  {

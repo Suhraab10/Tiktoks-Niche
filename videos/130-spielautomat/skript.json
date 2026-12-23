@@ -31,8 +31,8 @@
  },
  {
   "who": "N",
-  "text": "Schuld ist ein Stoff in deinem Kopf: Dopamin.",
-  "tts": "Schuld ist ein Stoff in deinem Kopf: Dopamin.",
+  "text": "Schuld ist ein Stoff in deinem Kopf: Dopamin. Er wird ausgeschüttet, wenn du etwas Gutes erwartest.",
+  "tts": "Schuld ist ein Stoff in deinem Kopf: Dopamin. Er wird ausgeschüttet, wenn du etwas Gutes erwartest.",
   "pause_after": 0.2
  },
  {
@@ -43,8 +43,8 @@
  },
  {
   "who": "N",
-  "text": "Am meisten Dopamin gibt es nicht beim Gewinnen. Sondern kurz davor, wenn die Walzen noch drehen.",
-  "tts": "Am meisten Dopamin gibt es nicht beim Gewinnen. Sondern kurz davor, wenn die Walzen noch drehen.",
+  "text": "Am meisten Dopamin gibt es nicht beim Gewinnen. Sondern kurz davor, wenn die Walzen noch drehen. Genau dieses Kribbeln macht süchtig.",
+  "tts": "Am meisten Dopamin gibt es nicht beim Gewinnen. Sondern kurz davor, wenn die Walzen noch drehen. Genau dieses Kribbeln macht süchtig.",
   "pause_after": 0.2
  },
  {
@@ -55,8 +55,8 @@
  },
  {
   "who": "N",
-  "text": "Forscher haben das mit Tauben getestet. Gab es nur manchmal Futter, pickten sie wie verrückt.",
-  "tts": "Forscher haben das mit Tauben getestet. Gab es nur manchmal Futter, pickten sie wie verrückt.",
+  "text": "Forscher haben das mit Tauben getestet. Gab es nur manchmal Futter, pickten sie wie verrückt. Bekamen sie jedes Mal Futter, wurden sie ganz entspannt.",
+  "tts": "Forscher haben das mit Tauben getestet. Gab es nur manchmal Futter, pickten sie wie verrückt. Bekamen sie jedes Mal Futter, wurden sie ganz entspannt.",
   "pause_after": 0.2
  },
  {
@@ -67,8 +67,8 @@
  },
  {
   "who": "N",
-  "text": "Dein Gehirn reagiert darauf fast wie auf einen echten Gewinn. Also drückst du nochmal.",
-  "tts": "Dein Gehirn reagiert darauf fast wie auf einen echten Gewinn. Also drückst du nochmal.",
+  "text": "Dein Gehirn reagiert darauf fast wie auf einen echten Gewinn. Also drückst du nochmal. Obwohl du in Wahrheit gar nichts gewonnen hast.",
+  "tts": "Dein Gehirn reagiert darauf fast wie auf einen echten Gewinn. Also drückst du nochmal. Obwohl du in Wahrheit gar nichts gewonnen hast.",
   "pause_after": 0.2
  },
  {
@@ -79,14 +79,14 @@
  },
  {
   "who": "N",
-  "text": "Eigentlich hast du verloren. Aber der Automat feiert, als hättest du gewonnen.",
-  "tts": "Eigentlich hast du verloren. Aber der Automat feiert, als hättest du gewonnen.",
+  "text": "Eigentlich hast du verloren. Aber der Automat feiert, als hättest du gewonnen. Dein Gehirn merkt den Unterschied kaum.",
+  "tts": "Eigentlich hast du verloren. Aber der Automat feiert, als hättest du gewonnen. Dein Gehirn merkt den Unterschied kaum.",
   "pause_after": 0.2
  },
  {
   "who": "N",
-  "text": "Und am Ende? Der Automat ist so gebaut, dass auf Dauer immer er gewinnt.",
-  "tts": "Und am Ende? Der Automat ist so gebaut, dass auf Dauer immer er gewinnt.",
+  "text": "Und am Ende? Der Automat ist so gebaut, dass auf Dauer immer er gewinnt. Von jedem Euro behält er im Schnitt einen Teil.",
+  "tts": "Und am Ende? Der Automat ist so gebaut, dass auf Dauer immer er gewinnt. Von jedem Euro behält er im Schnitt einen Teil.",
   "pause_after": 0.2
  },
  {
