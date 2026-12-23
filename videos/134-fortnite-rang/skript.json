@@ -56,13 +56,23 @@
  },
  {
   "who": "N",
-  "text": "Runde zwei. Der Sturm kommt näher. Du baust nach oben. Gold. Deine Hütte bekommt plötzlich ein Dach.",
-  "tts": "Runde zwei. Der Sturm kommt näher. Du baust nach oben. Gold. Deine Hütte bekommt plötzlich ein Dach."
+  "text": "Runde zwei. Der Sturm kommt näher. Du baust nach oben. Gold.",
+  "tts": "Runde zwei. Der Sturm kommt näher. Du baust nach oben. Gold."
  },
  {
   "who": "N",
-  "text": "Halbfinale. Doppelte Rampe, schneller Edit. Diamant. Aus der Hütte wird ein Reihenhaus.",
-  "tts": "Halbfinale. Doppelte Rampe, schneller Edit. Diamant. Aus der Hütte wird ein Reihenhaus."
+  "text": "Deine Hütte bekommt plötzlich ein Dach.",
+  "tts": "Deine Hütte bekommt plötzlich ein Dach."
+ },
+ {
+  "who": "N",
+  "text": "Halbfinale. Doppelte Rampe, schneller Edit. Diamant.",
+  "tts": "Halbfinale. Doppelte Rampe, schneller Edit. Diamant."
+ },
+ {
+  "who": "N",
+  "text": "Aus der Hütte wird ein Reihenhaus.",
+  "tts": "Aus der Hütte wird ein Reihenhaus."
  },
  {
   "who": "N",
@@ -71,8 +81,13 @@
  },
  {
   "who": "N",
-  "text": "Aber du bleibst ruhig. Ein letzter Schuss. Sieg! Champion. Unreal!",
-  "tts": "Aber du bleibst ruhig. Ein letzter Schuss. Sieg! Champion. Unreal!"
+  "text": "Aber du bleibst ruhig. Ein letzter Schuss. Sieg!",
+  "tts": "Aber du bleibst ruhig. Ein letzter Schuss. Sieg!"
+ },
+ {
+  "who": "N",
+  "text": "Champion. Unreal!",
+  "tts": "Champion. Unreal!"
  },
  {
   "who": "N",

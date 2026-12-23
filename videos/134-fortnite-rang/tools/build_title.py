@@ -1,7 +1,7 @@
-# Video 123: Titel
+# Video 134: Titel
 import json
 T = json.load(open("tools/_timing.json"))["T"]
-s = T["s3"]; d = T["s4"] - s + 0.2; qs = T["s4"]; qd = T["s5"] - qs
+s = T["s1"]; d = T["s2"] - s + 0.2; qs = T["s2"]; qd = T["s3"] - qs
 open("compositions/title.html", "w").write(f'''<template>
   <style>
     @font-face {{ font-family: "Nunito"; font-weight: 900; src: url("assets/fonts/Nunito900.woff2") format("woff2"); }}
@@ -16,10 +16,10 @@ open("compositions/title.html", "w").write(f'''<template>
   </style>
   <div id="root" data-composition-id="title" data-width="1080" data-height="1920">
     <div id="box" class="clip" data-start="{s:.2f}" data-duration="{d:.2f}" data-track-index="0">
-      <div id="a">Spielautomaten 🎰</div>
-      <div id="b">Warum so glücklich?</div>
+      <div id="a">Fortnite-Rang = dein Leben 🎮</div>
+      <div id="b">Schaffst du es nach oben?</div>
     </div>
-    <div id="q" class="clip" data-start="{qs:.2f}" data-duration="{qd:.2f}" data-track-index="1">Gleich: der <span>Trick</span> dahinter 👀</div>
+    <div id="q" class="clip" data-start="{qs:.2f}" data-duration="{qd:.2f}" data-track-index="1">Gleich: von Bronze zu <span>Unreal</span> 👀</div>
   </div>
   <script>
     const tl = gsap.timeline({{ paused: true }});

@@ -1,4 +1,4 @@
-# Video 130: Zeitmarken (T: s0…s19 = Satzanfänge + Wort-Marken), Sprechfenster (TALK), Mund-Hüllkurve (MOUTH, 30 fps) → assets/timing.js
+# Video 134: Zeitmarken (T: s0…s19 = Satzanfänge + Wort-Marken), Sprechfenster (TALK), Mund-Hüllkurve (MOUTH, 30 fps) → assets/timing.js
 import json, subprocess
 import numpy as np
 S = json.load(open("skript.json")); W = json.load(open("assets/voice/words.json"))
@@ -6,7 +6,7 @@ seg = [[w for w in W if w["seg"] == k] for k in range(len(S))]
 def word(k, txt, nth=0): return [w for w in seg[k] if w["w"].strip(".,?!…:—").lower().startswith(txt.lower())][nth]["s"]
 st = lambda k: seg[k][0]["s"]; en = lambda k: seg[k][-1]["e"]
 T = {f"s{k}": max(0, st(k) - 0.08) for k in range(len(S))}
-M = {'komm2': (0, 'Komm', 1), 'drei0': (0, 'Drei'), 'stopp1': (1, 'Stopp', 0), 'stopp2': (1, 'Stopp', 1), 'stopp3': (1, 'Stopp', 2), 'kirsche': (2, 'Kirsche'), 'knapp': (2, 'knapp'), 'gleich': (4, 'Gleich'), 'dopamin': (5, 'Dopamin'), 'kein6': (6, 'kein'), 'vorfreude': (6, 'Vorfreude'), 'gewinnen7': (7, 'Gewinnen'), 'davor': (7, 'davor'), 'drehen': (7, 'drehen'), 'trick1': (8, 'Trick'), 'nie': (8, 'nie'), 'tauben': (9, 'Tauben'), 'manchmal': (9, 'manchmal'), 'pickten': (9, 'pickten'), 'trick2': (10, 'Trick'), 'beinahe': (10, 'Beinahe'), 'sieben1': (10, 'Sieben', 0), 'sieben2': (10, 'Sieben', 1), 'kirsche10': (10, 'Kirsche'), 'gewinn11': (11, 'Gewinn'), 'nochmal': (11, 'nochmal'), 'trick3': (12, 'Trick'), 'euro': (12, 'Euro'), 'fuenfzig': (12, 'fünfzig'), 'verloren': (13, 'verloren'), 'feiert': (13, 'feiert'), 'dauer': (14, 'Dauer'), 'gewinnt14': (14, 'gewinnt'), 'echt': (15, 'echt'), 'weg': (15, 'weg'), 'kommentare': (16, 'Kommentare')}
+M = {'bronze1': (1, 'Bronze'), 'eimer': (3, 'Eimer'), 'gold4': (4, 'Gold'), 'diamant5': (5, 'Diamant'), 'pool': (6, 'Pool'), 'unreal7': (7, 'Unreal'), 'rez': (8, 'RezonAy'), 'verbeugen': (8, 'verbeugen'), 'gewinner': (9, 'Gewinner'), 'wand': (10, 'Wand'), 'fenster': (10, 'Fenster'), 'shotgun': (10, 'Shotgun'), 'silber': (10, 'Silber'), 'sturm': (11, 'Sturm'), 'oben': (11, 'oben'), 'gold11': (11, 'Gold'), 'diamant13': (13, 'Diamant'), 'schneller': (15, 'schneller'), 'schuss': (16, 'Schuss'), 'sieg': (16, 'Sieg'), 'champion': (17, 'Champion'), 'unreal17': (17, 'Unreal'), 'villa': (18, 'Villa'), 'penthouse': (18, 'Penthouse'), 'klatscht': (18, 'klatscht'), 'handy': (19, 'Handy'), 'reset': (19, 'Rang'), 'grau': (20, 'grau'), 'huette20': (20, 'Hütte'), 'kommentare': (21, 'Kommentare')}
 T.update({k: word(*v) - 0.05 for k, v in M.items()})
 T["ende"] = en(len(S) - 1) + 3.0
 T = {k: round(v, 2) for k, v in T.items()}
