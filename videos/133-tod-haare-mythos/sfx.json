@@ -1,0 +1,7 @@
+{"music": "musicdark", "mvol": 0.05, "sfx": [
+ ["wind", 0, "", 0, 0.2], ["stamp", 0, "Check", 0, 0.35], ["whoosh", 1, "", 0, 0.3], ["huh", 1, "Bart", 0, 0.3], ["sparkle", 1, "Bart", 0.2, 0.3], ["pop", 2, "", 0, 0.3],
+ ["riser", 3, "", 0, 0.25], ["whoosh3", 4, "", 0, 0.35], ["pop", 4, "Zellen", 0, 0.3], ["water", 5, "Blut", 0, 0.2], ["heartbeat", 5, "", 0, 0.35], ["heartbeat", 6, "", 0, 0.35],
+ ["thud", 6, "schlagen", 0, 0.35], ["clock", 6, "Stunden", 0, 0.25], ["buzzer", 7, "Kein", 0, 0.25], ["whoosh", 8, "", 0, 0.3], ["huh", 8, "länger", 0, 0.25],
+ ["whoosh3", 9, "", 0, 0.3], ["sizzle", 9, "trocknet", 0, 0.12], ["pop", 9, "Rosine", 0, 0.35], ["whoosh", 10, "", 0, 0.3], ["pop", 10, "Bartstoppeln", 0, 0.3],
+ ["whoosh", 11, "", 0, 0.3], ["pop", 11, "Millimeter", 0, 0.3], ["ding", 12, "geschrumpft", 0, 0.3], ["stamp", 13, "falsch", 0, 0.45], ["boom", 13, "falsch", 0, 0.2],
+ ["pop", 14, "", 0, 0.35], ["pop", 15, "", 0.1, 0.35]]}
