@@ -1,0 +1,6 @@
+{"music": "musicdark", "mvol": 0.05, "sfx": [
+ ["wind", 0, "", 0, 0.15], ["sparkle", 0, "", 0.2, 0.3], ["stamp", 0, "Check", 0, 0.35], ["whoosh", 1, "", 0, 0.3], ["huh", 2, "", 0, 0.3], ["riser", 3, "", 0, 0.25],
+ ["whoosh3", 4, "", 0, 0.35], ["pop", 4, "zwanzigtausend", 0, 0.3], ["pop", 4, "sechs", 0, 0.35], ["whoosh", 5, "", 0, 0.3], ["ding", 5, "breit", 0, 0.3],
+ ["whoosh3", 6, "", 0, 0.3], ["coin1", 6, "Münze", 0, 0.4], ["swell", 7, "", 0, 0.3], ["buzzer", 7, "Keine", 0, 0.3], ["whoosh3", 8, "", 0, 0.35], ["pop", 8, "vierhundert", 0, 0.3],
+ ["whoosh", 9, "", 0, 0.3], ["huh", 9, "Farbe", 0, 0.25], ["sparkle", 10, "Haar", 0, 0.3], ["pop", 11, "Ich", 0, 0.3], ["whoosh", 12, "", 0, 0.3], ["sparkle", 12, "Nachts", 0, 0.3], ["ding", 12, "Tagsüber", 0, 0.3],
+ ["stamp", 13, "falsch", 0, 0.45], ["boom", 13, "falsch", 0, 0.25], ["pop", 14, "", 0, 0.35], ["pop", 15, "", 0.1, 0.35]]}
