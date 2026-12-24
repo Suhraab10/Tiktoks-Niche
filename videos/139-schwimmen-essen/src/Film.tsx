@@ -27,17 +27,17 @@ const build = () => {
   const lad = group(P, 3.6, 0, -1.4); for (const x of [-0.2, 0.2]) cyl(lad, 0.03, 0.03, 1.0, "#c8c8d0", x, 0.5, 0, 8);
   const tw = group(P, 5.8, 0, -4.5); for (const [x, z] of [[-0.4, -0.4], [0.4, -0.4], [-0.4, 0.4], [0.4, 0.4]]) box(tw, 0.08, 2.4, 0.08, "#f4f1ea", x, 1.2, z); box(tw, 1.1, 0.1, 1.1, "#f4f1ea", 0, 2.4, 0); box(tw, 1.0, 0.9, 0.08, "#e2453c", 0, 2.9, -0.5);
   const ki = group(P, -5.2, 0, 0.4); box(ki, 2.6, 2.0, 1.4, "#f2c418", 0, 1.0, 0); w.kiosk = sign(ki, "POMMES 🍟", 2.4, 0.6, "#e2453c", "#ffffff", 0, 2.4, 0.72); box(ki, 2.0, 0.8, 0.05, "#2a2a30", 0, 1.3, 0.71);
-  for (let i = 0; i < 4; i++) { const u = group(P, -3.8 + i * 2.6, 0, 3.4); cyl(u, 0.04, 0.04, 2.2, "#f4f1ea", 0, 1.1, 0, 8); cone(u, 1.1, 0.5, ["#e2453c", "#2a7ad8", "#f2c418", "#3ad85a"][i], 0, 2.3, 0, 12); }
+  for (let i = 0; i < 4; i++) { const u = group(P, -9.4 + i * 2.2, 0, 3.4); cyl(u, 0.04, 0.04, 2.2, "#f4f1ea", 0, 1.1, 0, 8); cone(u, 1.1, 0.5, ["#e2453c", "#2a7ad8", "#f2c418", "#3ad85a"][i], 0, 2.3, 0, 12); }
   const lo = group(P, -2.2, 0, 1.8); box(lo, 0.8, 0.25, 1.8, "#f4f1ea", 0, 0.3, 0); box(lo, 0.8, 0.7, 0.1, "#f4f1ea", 0, 0.6, -0.9).rotation.x = 0.4;
   sph(P, 2.4, T("#fff4b0", { emissive: "#ffe060", emissiveIntensity: 1.2 }), 12, 22, -40).castShadow = false;
   w.splash = Array.from({ length: 16 }, () => sph(root, 0.08, T("#bfeaff", { emissive: "#bfeaff", emissiveIntensity: 0.6 }), 0, -9, 0));
   // ---------- Körper-Querschnitt ----------
-  const B = group(root, BODY.x, 0, 0); box(B, 30, 30, 0.2, "#2a1a3a", 0, 2, -3); box(B, 30, 0.1, 30, "#2a1a3a", 0, -1, 0);
-  const sil = T("#f5c8a0", { transparent: true, opacity: 0.25, depthWrite: false });
+  const B = group(root, BODY.x, 0, 0); box(B, 30, 30, 0.2, "#4a3a7a", 0, 2, -3); box(B, 30, 0.1, 30, "#3a2a5a", 0, -1, 0);
+  const sil = T("#ffd8b8", { transparent: true, opacity: 0.5, emissive: "#f5b890", emissiveIntensity: 0.35, depthWrite: false });
   sph(B, 0.65, sil, 0, 4.4, 0); cyl(B, 1.0, 0.85, 2.4, sil, 0, 2.7, 0, 24); for (const s of [-1, 1]) { cyl(B, 0.28, 0.24, 2.4, sil, s * 0.45, 0.4, 0, 16); const a = cyl(B, 0.2, 0.18, 2.0, sil, s * 1.25, 2.9, 0, 16); a.rotation.z = s * 0.25; }
   w.stom = sph(B, 0.48, T("#ff8a9a", { emissive: "#e2453c", emissiveIntensity: 0.3 }), 0.25, 2.7, 0.2); w.stom.scale.set(1.2, 0.8, 0.7);
   sph(B, 0.22, T("#e2202e", { emissive: "#e2202e", emissiveIntensity: 0.5 }), -0.15, 3.4, 0.3);
-  w.blood = Array.from({ length: 40 }, (_, i) => sph(B, 0.06, T("#e2202e", { emissive: "#ff2020", emissiveIntensity: 0.6 }), 0, 0, 0));
+  w.blood = Array.from({ length: 40 }, (_, i) => sph(B, 0.11, T("#ff2a3a", { emissive: "#ff2020", emissiveIntensity: 0.9 }), 0, 0, 0));
   // ---------- unter Wasser (Mythos-Version) ----------
   const U = group(root, UNDER.x, 0, 0); box(U, 40, 0.2, 40, "#2a8ab8", 0, -3, 0); for (let i = 0; i < 4; i++) box(U, 0.1, 0.05, 40, "#1a5a8a", -4 + i * 2.6, -2.88, 0);
   w.bub = Array.from({ length: 20 }, () => sph(root, 0.06, T("#ffffff", { transparent: true, opacity: 0.7, emissive: "#ffffff", emissiveIntensity: 0.5 }), 0, -9, 0));
@@ -53,7 +53,7 @@ const build = () => {
 };
 
 const SUN: Env = { bg: "#8ad0ff", sky: "#eaf6ff", ground: "#6ac84a", hemi: 1.7, sun: 2.8, sunC: "#fff0d8", fog: 0.008 };
-const INSIDE: Env = { bg: "#2a1a3a", sky: "#ffd8e0", ground: "#2a1a3a", hemi: 1.4, sun: 1.4, sunC: "#ffffff" };
+const INSIDE: Env = { bg: "#4a3a7a", sky: "#ffe8f0", ground: "#3a2a5a", hemi: 1.9, sun: 1.4, sunC: "#ffffff" };
 const WET: Env = { bg: "#1a6a9a", sky: "#8ad8ff", ground: "#0a3a5a", hemi: 1.3, sun: 1.2, sunC: "#bfeaff", fog: 0.09 };
 const OLD: Env = { bg: "#8a5a3a", sky: "#ffe0b0", ground: "#6a3a1a", hemi: 1.4, sun: 1.8, sunC: "#ffd8a0" };
 type Shot = { pos: K3[]; look: K3[]; env: Env; fov?: number; pov?: number };
@@ -63,12 +63,12 @@ const SHOTS: Shot[] = [
   sh(off(POOL, [2.6, 2.4, 6.4], [1.6, 1.6, 4.4]), off(POOL, [0, 1.0, -1.0], [0.4, 1.0, 0]), SUN),                         // 0 Hook: Freibad
   sh(off(POOL, [0.6, 1.2, 0.4], [0.6, 1.2, 0.35]), off(POOL, [0.4, 0.6, -3], [-2.2, 1.0, 1.9]), SUN, 62, 1),               // 1 EGO: Pommes → Blick zu Mama
   sh(off(POOL, [-4.0, 1.6, 4.2], [-3.2, 1.5, 3.6]), off(POOL, [-1.2, 1.0, 1.0]), SUN),                                       // 2 seitlich: Mama + du
-  sh(off(BODY, [0, 3.0, 6.2], [0, 2.9, 5.0]), off(BODY, [0, 2.6, 0]), INSIDE),                                               // 3 Körper: Blut zum Magen
-  sh(off(BODY, [2.6, 1.4, 4.6], [1.6, 1.2, 4.2]), off(BODY, [0, 1.4, 0]), INSIDE),                                           // 4 Arme/Beine leer
+  sh(off(BODY, [0.6, 2.8, 10.5], [0.6, 2.7, 9.2]), off(BODY, [0.8, 2.4, 0]), INSIDE),                                               // 3 Körper: Blut zum Magen
+  sh(off(BODY, [3.6, 1.8, 8.0], [2.6, 1.7, 7.4]), off(BODY, [0, 1.4, 0]), INSIDE),                                           // 4 Arme/Beine leer
   sh([[UNDER.x + 1.5, -0.4, 4.0], [UNDER.x + 0.6, -1.6, 3.0]], [[UNDER.x, -0.2, 0], [UNDER.x, -2.0, 0]], WET),            // 5 untergehen (Mythos)
   sh(off(POOL, [3.6, 0.6, 3.0], [2.8, 0.7, 2.4]), off(POOL, [0.6, 1.3, 0.2]), SUN),                                         // 6 Froschperspektive: Moment mal
-  sh(off(BODY, [-2.2, 3.4, 4.0], [-1.4, 3.1, 3.6]), off(BODY, [0.2, 2.6, 0]), INSIDE),                                      // 7 Magen: etwas mehr Blut
-  sh(off(BODY, [0, 2.2, 7.0], [0, 2.6, 6.0]), off(BODY, [0, 2.0, 0]), INSIDE),                                               // 8 genug für beides
+  sh(off(BODY, [-2.6, 3.4, 6.0], [-1.8, 3.2, 5.4]), off(BODY, [0.2, 2.6, 0]), INSIDE),                                      // 7 Magen: etwas mehr Blut
+  sh(off(BODY, [0.8, 2.4, 11.0], [0.8, 2.6, 9.8]), off(BODY, [0.9, 2.2, 0]), INSIDE),                                               // 8 genug für beides
   sh([[6, 6, 7], [5, 4, 3]], [[5.8, 2.6, -4.5], [4.6, 1.5, -2]], SUN),                                                       // 9 Rettungsschwimmer sucht
   sh(off(POOL, [1.6, 1.4, 2.4], [1.2, 1.35, 2.0]), off(POOL, [0.6, 1.0, 0.2]), SUN),                                        // 10 träge
   sh(off(POOL, [-1, 5.5, 3], [1, 5, 2]), off(POOL, [0, 0, -3.5]), SUN),                                                     // 11 von oben: echte Gefahren
@@ -95,7 +95,7 @@ const frame = (t: number, w: any): Frame => {
     if (k === 1 && t > W(1, "Eine")) fx.push({ k: "bang", p: MAP.clone().add(V(0.3, 1.4, 0)), s: 0.45 });
     acts.push({ o: GUARD, p: GUP, expr: k === 9 ? "suspicious" : "content", opts: k === 9 ? { prop: "magnifier", reach: 0.8 } : { arm: "fold" }, s: 0.9, noBlob: true });
     if (k === 9) { acts.push({ o: DOCO, p: DOP, expr: "thinking", opts: { prop: "magnifier", reach: 0.8 } }); fx.push({ k: "q", p: DOP.clone().add(V(0.3, 1.7, 0)), s: 0.4 }); }
-    if (k === 11) { acts.push({ o: people(3), p: V(-2.5, 0, -1.6), expr: "dizzy", opts: { arm: "up", armK: 1 } }); acts.push({ o: people(5), p: V(2.2, 0, -1.6), expr: "tired", opts: { arm: "chest" } }); acts.push({ o: people(1), p: V(-0.4, 0, -1.7), expr: "laugh_xd", opts: { arm: "up", armK: 1 } }); }
+    if (k === 11) { acts.push({ o: people(3), p: V(-2.5, 0, -1.6), expr: "dazed", opts: { arm: "up", armK: 1 } }); acts.push({ o: people(5), p: V(2.2, 0, -1.6), expr: "tired", opts: { arm: "chest" } }); acts.push({ o: people(1), p: V(-0.4, 0, -1.7), expr: "laugh_xd", opts: { arm: "up", armK: 1 } }); }
     for (let i = 0; i < 3; i++) if (k !== 11) acts.push({ o: { ...people(i + 2), jacket: "#f5c8a0" }, p: V(-2.6 + i * 2.4, -0.55, -4.2 - (i % 2) * 1.2 + Math.sin(t + i) * 0.2), expr: "joy", opts: { arm: "up", armK: 1 }, s: 0.8, noBlob: true });
   }
   // Körper: Blutströme

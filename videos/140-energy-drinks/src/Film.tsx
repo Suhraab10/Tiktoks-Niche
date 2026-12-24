@@ -19,7 +19,7 @@ const build = () => {
   // ---------- Zimmer mit Kühlschrank ----------
   const R = group(root, 0, 0, 0); box(R, 12, 0.1, 10, "#8a8aa8", 0, -0.05, 0).receiveShadow = true; box(R, 12, 5, 0.2, "#3a4a8a", 0, 2.5, -3.2); box(R, 0.2, 5, 10, "#3a4a8a", -5, 2.5, 0);
   for (let i = 0; i < 6; i++) box(R, 0.6, 0.06, 0.04, T(["#3aff6a", "#ff3ad8", "#3ad8ff"][i % 3], { emissive: ["#3aff6a", "#ff3ad8", "#3ad8ff"][i % 3], emissiveIntensity: 1.2 }), -3 + i * 1.2, 3.6, -3.08);
-  const fr = group(R, -1.4, 0, -2.5); box(fr, 1.3, 2.2, 0.9, "#f4f4f8", 0, 1.1, 0); w.door = group(fr, 0.65, 0, 0.45); box(w.door, 1.3, 2.2, 0.08, "#e8e8f0", -0.65, 1.1, 0.04); box(w.door, 0.06, 0.6, 0.06, "#8a8a9a", -1.2, 1.3, 0.12);
+  const fr = group(R, -1.4, 0, -2.5); box(fr, 1.3, 2.2, 0.06, "#f4f4f8", 0, 1.1, -0.42); for (const x of [-0.62, 0.62]) box(fr, 0.06, 2.2, 0.9, "#f4f4f8", x, 1.1, 0); box(fr, 1.3, 0.06, 0.9, "#f4f4f8", 0, 2.17, 0); box(fr, 1.3, 0.12, 0.9, "#f4f4f8", 0, 0.06, 0); box(fr, 1.18, 2.0, 0.02, "#c8dcf0", 0, 1.1, -0.38); w.door = group(fr, 0.65, 0, 0.45); box(w.door, 1.3, 2.2, 0.08, "#e8e8f0", -0.65, 1.1, 0.04); box(w.door, 0.06, 0.6, 0.06, "#8a8a9a", -1.2, 1.3, 0.12);
   for (let r = 0; r < 4; r++) { box(fr, 1.2, 0.03, 0.8, "#c8d8e8", 0, 0.35 + r * 0.5, 0); for (let i = 0; i < 6; i++) can(fr, -0.5 + i * 0.2, 0.37 + r * 0.5, 0.2, 0.9); }
   w.frl = new THREE.PointLight("#e0f4ff", 0, 3, 1.6); w.frl.position.set(-1.4, 1.2, -1.6); root.add(w.frl);
   const ds = group(R, 1.6, 0, -2.2); box(ds, 2.0, 0.08, 1.0, "#5a3a2a", 0, 0.9, 0); for (const [x, z] of [[-0.9, -0.4], [0.9, -0.4], [-0.9, 0.4], [0.9, 0.4]]) box(ds, 0.08, 0.9, 0.08, "#4a2a1a", x, 0.45, z); box(ds, 1.0, 0.6, 0.05, T("#4ab8ff", { emissive: "#4ab8ff", emissiveIntensity: 0.8 }), 0, 1.4, -0.3);
@@ -32,10 +32,10 @@ const build = () => {
   w.heart = group(H, 0, 2.3, 0); { const m = T("#e2202e", { emissive: "#c8102e", emissiveIntensity: 0.5 }); sph(w.heart, 0.7, m, -0.42, 0.25, 0); sph(w.heart, 0.7, m, 0.42, 0.25, 0); const c = cone(w.heart, 0.98, 1.4, m, 0, -0.55, 0, 24); c.rotation.z = Math.PI; }
   w.ekg = Array.from({ length: 40 }, (_, i) => box(H, 0.1, 0.06, 0.02, T("#3aff6a", { emissive: "#3aff6a", emissiveIntensity: 1.5 }), -2 + i * 0.1, 0.6, 0.6));
   // ---------- Bett bei Nacht ----------
-  const B = group(root, BED.x, 0, 0); box(B, 12, 0.1, 10, "#3a3a5a", 0, -0.05, 0).receiveShadow = true; box(B, 12, 0.1, 10, "#2a2a4a", 0, 3.2, 0); box(B, 12, 3.2, 0.2, "#2a2a4a", 0, 1.6, -3);
+  const B = group(root, BED.x, 0, 0); box(B, 12, 0.1, 10, "#3a3a5a", 0, -0.05, 0).receiveShadow = true; box(B, 12, 0.1, 10, "#3a3a6a", 0, 3.2, 0); box(B, 12, 3.2, 0.2, "#3a3a6a", 0, 1.6, -3); box(B, 12, 3.2, 0.2, "#3a3a6a", 0, 1.6, 3); box(B, 0.2, 3.2, 6, "#3a3a6a", 3, 1.6, 0); box(B, 0.2, 3.2, 6, "#3a3a6a", -3, 1.6, 0);
   box(B, 1.4, 0.5, 2.4, "#6a4a3a", 0, 0.25, 0); box(B, 1.3, 0.2, 2.3, "#f4f4f8", 0, 0.6, 0); box(B, 1.3, 0.12, 1.5, "#3a7ad8", 0, 0.72, 0.4); box(B, 0.9, 0.18, 0.45, "#f4f4f8", 0, 0.75, -0.85);
   w.clock = sign(B, "03:12", 0.9, 0.4, "#0a0a14", "#ff3a3a", 1.4, 0.9, -1.1); box(B, 0.6, 0.6, 0.6, "#5a3a2a", 1.4, 0.3, -1.1);
-  box(B, 1.2, 1.0, 0.05, T("#1a2a5a", { emissive: "#2a3a8a", emissiveIntensity: 0.6 }), -1.6, 1.9, -2.88); const ml = new THREE.PointLight("#8aa8ff", 2, 5, 1.6); ml.position.set(BED.x - 1, 2, -1); root.add(ml);
+  box(B, 1.2, 1.0, 0.05, T("#1a2a5a", { emissive: "#2a3a8a", emissiveIntensity: 0.6 }), -1.6, 1.9, -2.88); const ml = new THREE.PointLight("#8aa8ff", 5, 7, 1.4); ml.position.set(BED.x - 1, 2, -1); root.add(ml);
   for (let i = 0; i < 5; i++) can(B, -0.9 + i * 0.12, 0, 0.6 - i * 0.2, 1.1).rotation.z = i % 2 ? Math.PI / 2 : 0;
   // ---------- Zähne ----------
   const M = group(root, MOUTH.x, 0, 0); box(M, 30, 30, 0.2, "#8a1a2a", 0, 2, -3);
@@ -53,7 +53,7 @@ const build = () => {
 
 const NEON: Env = { bg: "#1a1a3a", sky: "#c8d8ff", ground: "#3a3a5a", hemi: 1.5, sun: 1.8, sunC: "#e8e0ff" };
 const DARK: Env = { bg: "#2a0a1a", sky: "#ffc0c8", ground: "#2a0a1a", hemi: 1.3, sun: 1.4, sunC: "#ffffff" };
-const NIGHT: Env = { bg: "#0e1430", sky: "#6a7ac8", ground: "#2a2a4a", hemi: 1.0, sun: 0.6, sunC: "#8aa8ff" };
+const NIGHT: Env = { bg: "#1a2048", sky: "#8a9ae8", ground: "#3a3a6a", hemi: 1.6, sun: 0.6, sunC: "#8aa8ff" };
 const PINK: Env = { bg: "#8a1a2a", sky: "#ffe0e8", ground: "#8a1a2a", hemi: 1.6, sun: 2.0, sunC: "#ffffff" };
 const DAY: Env = { bg: "#9ad0ff", sky: "#eaf6ff", ground: "#8a8a92", hemi: 1.6, sun: 2.4, sunC: "#fff0d8", fog: 0.01 };
 type Shot = { pos: K3[]; look: K3[]; env: Env; fov?: number; pov?: number };
@@ -62,11 +62,11 @@ const DUP = V(0.4, 0, 0.3);
 const SHOTS: Shot[] = [
   sh(off(ROOM, [1.4, 1.6, 5.4], [0.8, 1.3, 3.8]), off(ROOM, [-0.2, 1.4, -1.0], [0.2, 1.2, 0]), NEON),                  // 0 Hook
   sh(off(ROOM, [-2.4, 0.5, 2.6], [-1.8, 0.55, 2.2]), off(ROOM, [0.2, 1.3, 0]), NEON),                                   // 1 Froschperspektive
-  sh(off(ROOM, [-1.2, 1.35, -0.9], [-1.3, 1.3, -1.2]), off(ROOM, [-1.4, 1.2, -2.6], [-1.4, 1.0, -2.6]), NEON, 62, 1),   // 2 EGO: Kühlschrank
-  sh(off(ROOM, [1.8, 1.6, 2.8], [1.4, 1.5, 2.4]), off(ROOM, [0.6, 1.0, 0.4]), NEON),                                    // 3 Dose + 9 Würfel
+  sh(off(ROOM, [-1.6, 1.45, 0.4], [-1.6, 1.4, -0.3]), off(ROOM, [-1.4, 1.3, -2.3], [-1.4, 1.1, -2.3]), NEON, 62, 1),   // 2 EGO: Kühlschrank
+  sh(off(ROOM, [2.8, 1.8, 4.4], [2.4, 1.7, 3.8]), off(ROOM, [1.0, 1.0, 0.4]), NEON),                                    // 3 Dose + 9 Würfel
   sh(off(ROOM, [0.4, 4.6, 3.6], [0.4, 3.6, 3.0]), off(ROOM, [0.4, 0.3, 0.6]), NEON),                                    // 4 von oben: 10 Dosen
-  sh(off(HEART, [0, 2.3, 5.6], [0.2, 2.3, 4.2]), off(HEART, [0, 2.0, 0]), DARK),                                         // 5 Herz rast
-  sh(off(BED, [0, 1.0, -0.4], [0, 1.0, -0.4]), off(BED, [0, 3.2, 0.6], [0.3, 3.1, 0.2]), NIGHT, 62, 2),                 // 6 EGO: wach im Bett
+  sh(off(HEART, [0, 2.3, 9.0], [0.3, 2.3, 7.6]), off(HEART, [0, 2.0, 0]), DARK),                                         // 5 Herz rast
+  sh(off(BED, [0, 1.1, -0.6], [0, 1.1, -0.6]), off(BED, [0, 1.6, 3.0], [1.4, 0.9, -1.1]), NIGHT, 62, 2),                 // 6 EGO: wach im Bett
   sh(off(ROOM, [3.2, 2.2, 4.0], [2.4, 1.8, 3.4]), off(ROOM, [0.4, 0.9, 0.3]), NEON),                                    // 7 Tag 3: Absturz
   sh(off(ROOM, [0.8, 1.3, 2.2], [0.6, 1.25, 1.9]), off(ROOM, [0.4, 1.2, 0.3]), NEON),                                   // 8 Kopfweh nah
   sh(off(MOUTH, [0, 2.0, 4.6], [0.6, 2.0, 3.6]), off(MOUTH, [0, 2.0, -1.5]), PINK),                                      // 9 Zähne + Säure
@@ -83,13 +83,13 @@ const SHOTS: Shot[] = [
 const frame = (t: number, w: any): Frame => {
   const k = segAt(t), u = shotU(t, S[k], S[k + 1]), s = SHOTS[k]; const acts: Act[] = [], fx: FxA[] = [];
   const cam = { pos: path(s.pos, u), look: path(s.look, u), fov: s.fov ?? 44 };
-  const open = k === 2 ? sm(S[2] + 0.2, S[2] + 0.9, t) : 0; w.door.rotation.y = -1.8 * open; w.frl.intensity = 4 * open;
+  const open = k === 2 ? sm(S[2] + 0.2, S[2] + 0.9, t) : 0; w.door.rotation.y = 1.8 * open; w.frl.intensity = 1.4 * open;
   const nPile = k < 4 ? 0 : k === 4 ? Math.min(10, Math.floor((t - W(4, "zehn")) * 6)) : k >= 7 ? (k >= 12 ? 30 : 18) : 10;
   w.pile.forEach((c: THREE.Group, i: number) => (c.visible = s.env === NEON && i < nPile));
   // Zuckerwürfel: 9 pro Dose (Satz 3), 90 als Berg (Satz 12)
   const nc = k === 3 ? Math.min(9, Math.max(0, Math.floor((t - W(3, "Zucker")) * 10))) : k === 12 ? Math.min(90, Math.max(0, Math.floor((t - W(12, "Zucker") + 0.2) * 40))) : 0;
-  w.cubes.forEach((c: THREE.Mesh, i: number) => { c.visible = i < nc; if (!c.visible) return; if (k === 3) c.position.set(1.0 + (i % 3) * 0.18, 0.96 + Math.floor(i / 3) * 0.17, 0.6); else { const lay = Math.floor(Math.cbrt(i)); const r = rnd(i + 2); c.position.set(-1.0 + (r() - 0.5) * (1.6 - lay * 0.3), 0.08 + lay * 0.16 + r() * 0.05, 1.2 + (r() - 0.5) * (1.2 - lay * 0.25)); c.rotation.y = r() * 3; } });
-  w.big.visible = k === 3; if (k === 3) { w.big.position.set(0.55, 0, 0.6); w.big.rotation.y = t * 0.8; }
+  w.cubes.forEach((c: THREE.Mesh, i: number) => { c.visible = i < nc; if (!c.visible) return; if (k === 3) c.position.set(0.95 + (i % 3) * 0.18, 0.96 + Math.floor(i / 3) * 0.17, 0.9); else { const lay = Math.floor(Math.cbrt(i)); const r = rnd(i + 2); c.position.set(-1.0 + (r() - 0.5) * (1.6 - lay * 0.3), 0.08 + lay * 0.16 + r() * 0.05, 1.2 + (r() - 0.5) * (1.2 - lay * 0.25)); c.rotation.y = r() * 3; } });
+  w.big.visible = k === 3; if (k === 3) { w.big.position.set(1.6, 0, 0.1); w.big.rotation.y = t * 0.8; }
   if (s.env === NEON) {
     const tired = k >= 7, jitter = k === 0 || k === 1 || k === 11 ? Math.sin(t * 40) * 0.015 : 0;
     let e: any = "delighted", o: any = { arm: "up", armK: 1 }, ou: Outfit = DU;
@@ -113,7 +113,7 @@ const frame = (t: number, w: any): Frame => {
   w.holes.forEach((h: THREE.Mesh) => (h.visible = k === 9 && t > W(9, "Zähne") + 0.6));
   // Notaufnahme
   (w.siren.material as THREE.MeshToonMaterial).emissiveIntensity = 1 + Math.max(0, Math.sin(t * 12)) * 2.5;
-  if (k === 13) { acts.push({ o: DOC, p: V(ER.x - 1.2, 0, -1.6), expr: "stern", opts: { arm: "point", armK: 1 } }); acts.push({ o: DU, p: V(ER.x + 0.4, 0, -1.4), expr: "dizzy", opts: { arm: "chest" } }); fx.push({ k: "stars", p: V(ER.x + 0.4, 1.6, -1.3), s: 0.4 }); }
+  if (k === 13) { acts.push({ o: DOC, p: V(ER.x - 1.2, 0, -1.6), expr: "stern", opts: { arm: "point", armK: 1 } }); acts.push({ o: DU, p: V(ER.x + 0.4, 0, -1.4), expr: "dazed", opts: { arm: "chest" } }); fx.push({ k: "stars", p: V(ER.x + 0.4, 1.6, -1.3), s: 0.4 }); }
   placePov(w.pov, cam.pos, cam.look, t, s.pov === 1, 0.3 + 0.6 * sm(S[2] + 0.8, S[2] + 1.6, t));
   placePov(w.pov2, cam.pos, cam.look, t, s.pov === 2, 0.05);
   return { cam, env: s.env, acts, fx };
