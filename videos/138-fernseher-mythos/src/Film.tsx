@@ -2,9 +2,10 @@
 // → Trick: schlecht sehen → nah ran → wahrer Grund: zu wenig Tageslicht → FALSCH. Ego: Satz 7 (nah am TV) und Satz 13 (draußen).
 import React from "react";
 import * as THREE from "three";
-import { Shell, makeTime, subCut, V, T, box, cyl, sph, cone, group, sign, glowMat, canvasTex, rnd, path, off, shotU, sm, pop, Pop, Box, Stamp, txt, useT, KIRO, people, Frame, Act, FxA, Env, K3, Outfit, makePov, placePov } from "../../_cartoon/kit";
+import { Shell, makeTime, subCut, Num, droneHop, shock, react, V, T, box, cyl, sph, cone, group, sign, glowMat, canvasTex, rnd, path, off, shotU, sm, pop, Pop, Box, Stamp, txt, useT, KIRO, people, Frame, Act, FxA, Env, K3, Outfit, makePov, placePov } from "../../_cartoon/kit";
 import WORDS from "../assets/voice/words.json";
 const { S, W, segAt, END, TOTAL } = makeTime(WORDS);
+const TC = W(4, "Röntgenstrahlung"); // Schock-Frame 0: Höhepunkt des Videos
 export { TOTAL };
 
 const OMA: Outfit = { jacket: "#8a6aa8", pants: "#5a4a6a", boots: "#3a2a2a", build: "stout", hat: "hair", hair: "#e4e4e4", hairdo: "bun", glasses: true, dress: "#8a6aa8", skin: "#f5d8c0" };
@@ -86,6 +87,7 @@ const frame = (t: number, w: any): Frame => {
   const k = segAt(t), u = shotU(t, S[k], S[k + 1]), s = SHOTS[k]; const acts: Act[] = [], fx: FxA[] = [];
   const cam = { pos: path(s.pos, u), look: path(s.look, u), fov: s.fov ?? 44 };
   if (!s.pov && ![1, 4, 15].includes(k)) subCut(cam, t, S[k], S[k + 1], k); // 1, 4, 15: Figuren fielen aus dem Bild
+  const hopEnv = droneHop(cam, t, S, k, SHOTS);
   w.tvLight.intensity = 2.5 + Math.sin(t * 7) * 0.6;
   if (s.env === ROOM) {
     const near = k <= 2 || k === 10 || k === 11 || k === 7, glasses = k === 11 && t > W(11, "Brille") - 0.2;
@@ -117,7 +119,8 @@ const frame = (t: number, w: any): Frame => {
   if (s.env === DAY) { if (k !== 13) acts.push({ o: { ...KIRO, glasses: false }, p: PKP, expr: "joy", opts: { arm: "up", armK: 1 } }); acts.push({ o: people(2), p: V(PARK.x - 2.6, 0, -1.6), expr: "delighted", opts: { wave: Math.sin(t * 8) * 0.5 + 0.5 } }); acts.push({ o: people(5), p: V(PARK.x + 2.6, 0.75, -2.4), expr: "laugh_xd", opts: { mode: "sit" }, noBlob: true }); }
   if (k === 14) fx.push({ k: "stars", p: PKP.clone().add(V(0, 1.6, 0)), s: 0.45 });
   placePov(w.pov, cam.pos, cam.look, t, !!s.pov, k === 13 ? 0.6 + 0.3 * Math.sin(t * 4) : 0.1);
-  return { cam, env: s.env, acts, fx };
+  react(acts, fx, ({ 5: "steam", 15: "stars" } as Record<number, string>)[k]); // Kiro reagiert auf die Zahl
+  return { cam, env: hopEnv ?? s.env, acts, fx };
 };
 
 const Hook: React.FC<{ t: number }> = ({ t }) => { if (t >= S[1]) return null; const p = 1 + 0.03 * Math.sin(t * 6); const out = Math.min(1, Math.max(0, (S[1] - t) / 0.25));
@@ -130,7 +133,7 @@ const Ov: React.FC = () => { const t = useT(); return (<>
   <Pop t={t} a={S[2]} b={S[3]} top={420}><Box>👀 Der wahre Schuldige: am Ende</Box></Pop>
   <Pop t={t} a={S[3] + 0.2} b={S[4]} top={420}><Box bg="#c8a86a">📺 die 60er</Box></Pop>
   <Pop t={t} a={W(4, "Röntgenstrahlung")} b={S[5]} top={420}><Box bg="#3ad85a" col="#fff">☢️ Röntgenstrahlung</Box></Pop>
-  <Pop t={t} a={W(5, "fast")} b={S[6]} top={420}><div style={txt(120, "#ffe14a")}>1967: 90.000 TVs</div></Pop>
+  <Pop t={t} a={W(5, "fast")} b={S[6]} top={420}><div style={txt(120, "#ffe14a")}>1967: <Num t={t} a={W(5, "fast")} v={90000} /> TVs</div></Pop>
   <Pop t={t} a={W(6, "nichts")} b={S[7]} top={420}><Box bg="#3ad85a" col="#fff">✅ heute: keine Strahlung</Box></Pop>
   <Pop t={t} a={W(7, "müde")} b={S[8]} top={420}><Box>😵‍💫 nur müde Augen</Box></Pop>
   <Pop t={t} a={W(8, "blinzelst")} b={W(8, "trocken")} top={420}><Box>😑 weniger blinzeln</Box></Pop>
@@ -145,5 +148,5 @@ const Ov: React.FC = () => { const t = useT(); return (<>
   <Pop t={t} a={S[16]} b={S[17]} top={420}><Box>Was sagt deine<br />Oma immer? 💬</Box></Pop>
   <Pop t={t} a={S[17]} b={END} top={420}><Box bg="#e2453c" col="#fff">Folgen für mehr ➕</Box></Pop>
 </>); };
-export const Film: React.FC = () => <Shell build={build} frame={frame} bg="#e8b86a"><Ov /></Shell>;
+export const Film: React.FC = () => <Shell build={build} frame={shock(frame, TC)} bg="#e8b86a"><Ov /></Shell>;
 void cone;

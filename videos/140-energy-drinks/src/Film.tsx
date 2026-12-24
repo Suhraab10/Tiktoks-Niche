@@ -3,9 +3,10 @@
 // Ego: Satz 2 (Kühlschrank auf, Dose greifen) und Satz 6 (nachts wach im Bett).
 import React from "react";
 import * as THREE from "three";
-import { Shell, makeTime, subCut, V, T, box, cyl, sph, cone, group, sign, glowMat, canvasTex, rnd, path, off, shotU, sm, pop, Pop, Box, Stamp, txt, useT, KIRO, Frame, Act, FxA, Env, K3, Outfit, makePov, placePov } from "../../_cartoon/kit";
+import { Shell, makeTime, subCut, Num, droneHop, shock, react, V, T, box, cyl, sph, cone, group, sign, glowMat, canvasTex, rnd, path, off, shotU, sm, pop, Pop, Box, Stamp, txt, useT, KIRO, Frame, Act, FxA, Env, K3, Outfit, makePov, placePov } from "../../_cartoon/kit";
 import WORDS from "../assets/voice/words.json";
 const { S, W, segAt, END, TOTAL } = makeTime(WORDS);
+const TC = W(5, "Herz"); // Schock-Frame 0: Höhepunkt des Videos
 export { TOTAL };
 
 const DOC: Outfit = { jacket: "#f4f4f4", pants: "#3aa8a0", boots: "#f4f4f4", build: "adult", hat: "hair", hair: "#3a2416", hairdo: "bun", glasses: true };
@@ -95,6 +96,7 @@ const frame = (t: number, w: any): Frame => {
   const k = segAt(t), u = shotU(t, S[k], S[k + 1]), s = SHOTS[k]; const acts: Act[] = [], fx: FxA[] = [];
   const cam = { pos: path(s.pos, u), look: path(s.look, u), fov: s.fov ?? 44 };
   if (!s.pov) subCut(cam, t, S[k], S[k + 1], k);
+  const hopEnv = droneHop(cam, t, S, k, SHOTS);
   const open = k === 2 ? sm(S[2] + 0.2, S[2] + 0.9, t) : 0; w.door.rotation.y = 1.8 * open; w.frl.intensity = 1.4 * open;
   const nPile = k < 4 ? 0 : k === 4 ? Math.min(10, Math.floor((t - W(4, "zehn")) * 6)) : k >= 7 ? (k >= 12 ? 30 : 18) : 10;
   w.pile.forEach((c: THREE.Group, i: number) => (c.visible = s.env === NEON && i < nPile));
@@ -128,7 +130,8 @@ const frame = (t: number, w: any): Frame => {
   if (k === 13) { acts.push({ o: DOC, p: V(ER.x - 1.2, 0, -1.6), expr: "stern", opts: { arm: "point", armK: 1 } }); acts.push({ o: KIRO, p: V(ER.x + 0.4, 0, -1.4), expr: "dazed", opts: { arm: "chest" } }); fx.push({ k: "stars", p: V(ER.x + 0.4, 1.6, -1.3), s: 0.4 }); }
   placePov(w.pov, cam.pos, cam.look, t, s.pov === 1, 0.3 + 0.6 * sm(S[2] + 0.8, S[2] + 1.6, t));
   placePov(w.pov2, cam.pos, cam.look, t, s.pov === 2, 0.05);
-  return { cam, env: s.env, acts, fx };
+  react(acts, fx, ({ 4: "steam", 12: "smoke" } as Record<number, string>)[k]); // Kiro reagiert auf die Zahl
+  return { cam, env: hopEnv ?? s.env, acts, fx };
 };
 
 const Day: React.FC<{ t: number; a: number; b: number; text: string; col: string }> = ({ t, a, b, text, col }) => (t < a || t > b ? null :
@@ -143,7 +146,7 @@ const Ov: React.FC = () => { const t = useT(); const mg = Math.round(80 * Math.m
   <Day t={t} a={S[7]} b={S[10] - 0.1} text="📅 TAG 3" col="#f08a2c" />
   <Day t={t} a={S[10]} b={S[12] - 0.1} text="📅 WOCHE 1" col="#c8402a" />
   <Day t={t} a={S[12]} b={S[14] - 0.1} text="📅 MONAT 1" col="#8a1a2a" />
-  <Pop t={t} a={W(3, "Koffein")} b={W(3, "Zucker")} top={420}><Box bg="#3aff6a">☕ 80 mg Koffein</Box></Pop>
+  <Pop t={t} a={W(3, "Koffein")} b={W(3, "Zucker")} top={420}><Box bg="#3aff6a">☕ <Num t={t} a={W(3, "Koffein")} v={80} /> mg Koffein</Box></Pop>
   <Pop t={t} a={W(3, "Zucker")} b={S[4]} top={420}><Box>🧊 9 Zuckerwürfel</Box></Pop>
   <Pop t={t} a={W(4, "zehn")} b={S[5]} top={420}><div style={txt(130, "#ffe14a")}>{mg} mg</div></Pop>
   <Pop t={t} a={W(4, "doppelt")} b={S[5]} top={590}><Box bg="#e2453c" col="#fff">2 × zu viel ⚠️</Box></Pop>
@@ -154,12 +157,12 @@ const Ov: React.FC = () => { const t = useT(); const mg = Math.round(80 * Math.m
   <Pop t={t} a={W(9, "Säure")} b={S[10]} top={420}><Box bg="#c8ff3a">🦷 Säure-Angriff</Box></Pop>
   <Pop t={t} a={W(10, "Eiweiß")} b={S[11]} top={420}><div style={txt(90)}>❌ Eiweiß<br />❌ Fett<br />❌ Nährstoffe</div></Pop>
   <Pop t={t} a={W(11, "Muskeln")} b={S[12]} top={420}><Box>💪📉 Muskeln weg</Box></Pop>
-  <Pop t={t} a={W(12, "Zucker")} b={S[13]} top={420}><div style={txt(120, "#ffffff")}>270 g Zucker / Tag</div></Pop>
+  <Pop t={t} a={W(12, "Zucker")} b={S[13]} top={420}><div style={txt(120, "#ffffff")}><Num t={t} a={W(12, "Zucker")} v={270} /> g Zucker / Tag</div></Pop>
   <Pop t={t} a={W(13, "Notaufnahme")} b={S[14]} top={420}><Box bg="#e2453c" col="#fff">🚑 Notaufnahme</Box></Pop>
   <Stamp t={t} a={W(14, "Nur")} b={S[15]} text="NUR KURZ" col="#e2453c" />
   <Pop t={t} a={W(15, "Wasser")} b={S[16]} top={420}><Box bg="#4ab8ff" col="#fff">💧 lieber Wasser</Box></Pop>
   <Pop t={t} a={S[16]} b={S[17]} top={420}><Box>Wie viele Dosen<br />pro Woche? 💬</Box></Pop>
   <Pop t={t} a={S[17]} b={END} top={420}><Box bg="#e2453c" col="#fff">Folgen für mehr ➕</Box></Pop>
 </>); };
-export const Film: React.FC = () => <Shell build={build} frame={frame} bg="#1a1a3a"><Ov /></Shell>;
+export const Film: React.FC = () => <Shell build={build} frame={shock(frame, TC)} bg="#1a1a3a"><Ov /></Shell>;
 void glowMat;

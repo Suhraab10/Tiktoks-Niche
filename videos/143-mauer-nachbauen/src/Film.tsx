@@ -3,9 +3,10 @@
 // → 40.000 Leute: 200+ Jahre → 1 Mio.: ~9 Jahre (Ego: im Bagger). Grobe Schätzung, so auch im Text gesagt.
 import React from "react";
 import * as THREE from "three";
-import { Shell, makeTime, subCut, V, T, box, cyl, sph, cone, group, sign, glowMat, canvasTex, rnd, path, off, shotU, sm, pop, Pop, Box, Stamp, txt, useT, KIRO, Frame, Act, FxA, Env, K3, Outfit, makePov, placePov } from "../../_cartoon/kit";
+import { Shell, makeTime, subCut, Num, droneHop, shock, react, V, T, box, cyl, sph, cone, group, sign, glowMat, canvasTex, rnd, path, off, shotU, sm, pop, Pop, Box, Stamp, txt, useT, KIRO, Frame, Act, FxA, Env, K3, Outfit, makePov, placePov } from "../../_cartoon/kit";
 import WORDS from "../assets/voice/words.json";
 const { S, W, segAt, END, TOTAL } = makeTime(WORDS);
+const TC = W(5, "Million"); // Schock-Frame 0: Höhepunkt des Videos
 export { TOTAL };
 
 const MING: Outfit = { jacket: "#3a5a8a", pants: "#2a3a5a", boots: "#2a1a1a", build: "adult", hat: "cap", cap: "#c8a050", skin: "#e8c090" };
@@ -83,6 +84,7 @@ const frame = (t: number, w: any): Frame => {
   const k = segAt(t), u = shotU(t, S[k], S[k + 1]), s = SHOTS[k]; const acts: Act[] = [], fx: FxA[] = [];
   const cam = { pos: path(s.pos, u), look: path(s.look, u), fov: s.fov ?? 44 };
   if (!s.pov && ![1, 13].includes(k)) subCut(cam, t, S[k], S[k + 1], k); // 1, 13: nur Boden bzw. Wand im Bild
+  const hopEnv = droneHop(cam, t, S, k, SHOTS);
   // Zeitraffer-Aufbau (Satz 14): Mauer wächst nach Osten
   const grow = k === 14 ? sm(S[14] + 0.3, S[15], t) : 1; const nVis = k === 13 ? 70 : k === 14 ? Math.round(70 + 20 * grow) : 90;
   w.segs.forEach((sg: THREE.Group, i: number) => { sg.visible = i < nVis; sg.scale.y = k === 14 && i >= nVis - 2 ? Math.max(0.05, (grow * 20) % 1) : 1; });
@@ -112,7 +114,8 @@ const frame = (t: number, w: any): Frame => {
   if (k === 2 || k === 3) acts.push({ o: KIRO, p: V(MAP.x + 4.8, 0, 2.8), expr: k === 3 ? "shock" : "thinking", opts: { arm: "point", armK: 1 } });
   placePov(w.pov, cam.pos, cam.look, t, s.pov === 1, 0.55 + 0.05 * Math.sin(t * 4.4));
   placePov(w.pov2, cam.pos, cam.look, t, s.pov === 2, 0.25 + 0.2 * Math.max(0, Math.sin(t * 3)));
-  return { cam, env: s.env, acts, fx };
+  react(acts, fx, ({ 8: "steam", 13: "smoke", 14: "stars" } as Record<number, string>)[k]); // Kiro reagiert auf die Zahl
+  return { cam, env: hopEnv ?? s.env, acts, fx };
 };
 
 const Hook: React.FC<{ t: number }> = ({ t }) => { if (t >= S[1]) return null; const p = 1 + 0.03 * Math.sin(t * 6); const out = Math.min(1, Math.max(0, (S[1] - t) / 0.25));
@@ -121,24 +124,24 @@ const Hook: React.FC<{ t: number }> = ({ t }) => { if (t >= S[1]) return null; c
 const Ov: React.FC = () => { const t = useT(); return (<>
   <Hook t={t} />
   <Pop t={t} a={S[1]} b={S[2]} top={420}><Box>👀 Die Rechnung: ganz am Ende</Box></Pop>
-  <Pop t={t} a={W(2, "neuntausend")} b={S[3]} top={420}><div style={txt(120, "#ffe14a")}>≈ 9.000 km</div></Pop>
+  <Pop t={t} a={W(2, "neuntausend")} b={S[3]} top={420}><div style={txt(120, "#ffe14a")}>≈ <Num t={t} a={W(2, "neuntausend")} v={9000} /> km</div></Pop>
   <Pop t={t} a={W(3, "Berlin")} b={S[4]} top={420}><Box>🇩🇪 Berlin → Peking 🇨🇳 (7.400 km)</Box></Pop>
   <Pop t={t} a={W(4, "fünf")} b={S[5]} top={420}><Box>🐎×5 nebeneinander</Box></Pop>
-  <Pop t={t} a={W(5, "Million")} b={S[6]} top={420}><div style={txt(96)}>👷 1.000.000 Menschen<br />⏳ 200 Jahre</div></Pop>
+  <Pop t={t} a={W(5, "Million")} b={S[6]} top={420}><div style={txt(96)}>👷 <Num t={t} a={W(5, "Million")} v={1000000} /> Menschen<br />⏳ 200 Jahre</div></Pop>
   <Pop t={t} a={W(6, "Ohne")} b={S[7]} top={420}><Box bg="#b8864a" col="#fff">🧺 nur Muskelkraft</Box></Pop>
   <Pop t={t} a={W(7, "Maschinen")} b={S[8]} top={420}><Box bg="#f2c418">🚜 heute: Maschinen</Box></Pop>
-  <Pop t={t} a={W(8, "dreihundertsiebzig")} b={S[9]} top={420}><div style={txt(110, "#ffe14a")}>≈ 370 Mio. m³</div></Pop>
+  <Pop t={t} a={W(8, "dreihundertsiebzig")} b={S[9]} top={420}><div style={txt(110, "#ffe14a")}>≈ <Num t={t} a={W(8, "dreihundertsiebzig")} v={370} /> Mio. m³</div></Pop>
   <Pop t={t} a={W(9, "hundert")} b={S[10]} top={420}><Box bg="#d8b070">🔺 100+ Cheops-Pyramiden</Box></Pop>
   <Pop t={t} a={W(10, "Staudamm")} b={S[11]} top={420}><Box>🌊 größter Staudamm der Welt</Box></Pop>
-  <Pop t={t} a={W(11, "vierzigtausend")} b={S[12]} top={420}><div style={txt(96)}>👷 40.000 · ⏳ 17 Jahre</div></Pop>
+  <Pop t={t} a={W(11, "vierzigtausend")} b={S[12]} top={420}><div style={txt(96)}>👷 <Num t={t} a={W(11, "vierzigtausend")} v={40000} /> · ⏳ 17 Jahre</div></Pop>
   <Pop t={t} a={W(12, "zehnmal")} b={S[13]} top={420}><div style={txt(130, "#ff8a3a")}>× 13 größer</div></Pop>
   <Pop t={t} a={W(13, "zweihundert")} b={S[14]} top={420}><Box bg="#e2453c" col="#fff">40.000 Leute → 200+ Jahre</Box></Pop>
   <Stamp t={t} a={W(14, "neun")} b={S[15]} text="≈ 9 JAHRE" col="#3ad85a" />
-  <Pop t={t} a={S[14]} b={W(14, "neun")} top={420}><Box bg="#3ad85a" col="#fff">👷 1.000.000 Leute</Box></Pop>
+  <Pop t={t} a={S[14]} b={W(14, "neun")} top={420}><Box bg="#3ad85a" col="#fff">👷 <Num t={t} a={S[14]} v={1000000} /> Leute</Box></Pop>
   <Pop t={t} a={S[15]} b={S[16]} top={420}><div style={txt(110)}>200 Jahre ➜ <span style={{ color: "#3ad85a" }}>9</span></div></Pop>
   <Pop t={t} a={S[16]} b={S[17]} top={420}><Box>Würdest du<br />mitbauen? 💬</Box></Pop>
   <Pop t={t} a={S[17]} b={END} top={420}><Box bg="#e2453c" col="#fff">Folgen für mehr ➕</Box></Pop>
   <div style={{ position: "absolute", top: 250, left: 0, right: 0, textAlign: "center", ...txt(34, "#ffffff", 6), opacity: t > S[8] && t < S[16] ? 0.9 : 0 }}>grobe Schätzung</div>
 </>); };
-export const Film: React.FC = () => <Shell build={build} frame={frame} bg="#8ad0ff"><Ov /></Shell>;
+export const Film: React.FC = () => <Shell build={build} frame={shock(frame, TC)} bg="#8ad0ff"><Ov /></Shell>;
 void glowMat; void cyl;

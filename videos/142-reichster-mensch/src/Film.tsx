@@ -3,9 +3,10 @@
 // → 18 Mio. Jahre → Urzeit. Ego: Satz 6 (Handy mit diesem Video) und Satz 9 (am Schreibtisch, Kalender).
 import React from "react";
 import * as THREE from "three";
-import { Shell, makeTime, subCut, V, T, box, cyl, sph, cone, group, sign, glowMat, canvasTex, rnd, path, off, shotU, sm, pop, Pop, Box, Stamp, txt, useT, KIRO, people, Frame, Act, FxA, Env, K3, Outfit, makePov, placePov } from "../../_cartoon/kit";
+import { Shell, makeTime, subCut, Num, droneHop, shock, react, V, T, box, cyl, sph, cone, group, sign, glowMat, canvasTex, rnd, path, off, shotU, sm, pop, Pop, Box, Stamp, txt, useT, KIRO, people, Frame, Act, FxA, Env, K3, Outfit, makePov, placePov } from "../../_cartoon/kit";
 import WORDS from "../assets/voice/words.json";
 const { S, W, segAt, END, TOTAL } = makeTime(WORDS);
+const TC = W(12, "Millionen"); // Schock-Frame 0: Höhepunkt des Videos
 export { TOTAL };
 
 const RICH: Outfit = { jacket: "#1a1a1e", pants: "#1a1a1e", boots: "#1a1a1e", build: "tall", hat: "hair", hair: "#5a3a2a", skin: "#f5d8c0", bowtie: "#c8102e" };
@@ -81,6 +82,7 @@ const frame = (t: number, w: any): Frame => {
   const k = segAt(t), u = shotU(t, S[k], S[k + 1]), s = SHOTS[k]; const acts: Act[] = [], fx: FxA[] = [];
   const cam = { pos: path(s.pos, u), look: path(s.look, u), fov: s.fov ?? 44 };
   if (!s.pov && ![1, 5].includes(k)) subCut(cam, t, S[k], S[k + 1], k); // 1, 5: Figur zu nah bzw. leere Straße
+  const hopEnv = droneHop(cam, t, S, k, SHOTS);
   // Münzberg wächst über das ganze Video
   w.hill.count = Math.round(300 + 600 * Math.min(1, t / END));
   const rainOn = s.env === GOLD && (k === 0 || k === 4 || k === 6 || k === 11);
@@ -110,7 +112,8 @@ const frame = (t: number, w: any): Frame => {
   if (k === 14) { acts.push({ o: CAVE, p: V(AGE.x - 0.7, 0, 0.4), expr: "determined", opts: { prop: "pouch", reach: 0.7 } }); fx.push({ k: "sweat", p: V(AGE.x - 0.4, 1.5, 0.5), s: 0.4 }); }
   if (false) acts.push({ o: CAVE, p: V(AGE.x + 1.6, 0, -1.0), expr: "awe", opts: { arm: "point", armK: 1 } });
   placePov(w.pov, cam.pos, cam.look, t, s.pov === 1, 0.6); placePov(w.pov2, cam.pos, cam.look, t, s.pov === 2, 0.35 + 0.15 * Math.max(0, Math.sin(t * 14)));
-  return { cam, env: s.env, acts, fx };
+  react(acts, fx, ({ 9: "steam", 10: "smoke", 12: "smoke" } as Record<number, string>)[k]); // Kiro reagiert auf die Zahl
+  return { cam, env: hopEnv ?? s.env, acts, fx };
 };
 
 const fmt = (n: number) => Math.round(n).toLocaleString("de-DE");
@@ -122,14 +125,14 @@ const Ov: React.FC = () => { const t = useT(); const live = 6430 * Math.max(0, t
   <div style={{ position: "absolute", top: 170, left: 0, right: 0, display: "flex", justifyContent: "center" }}><Box bg="#241726" col="#3aff6a" size={58}>💰 seit Videostart: +{fmt(live)} $</Box></div>
   <Pop t={t} a={S[1]} b={S[2]} top={420}><Box>👀 Die absurde Zahl: am Ende</Box></Pop>
   <Pop t={t} a={W(2, "Elon")} b={S[3]} top={420}><div style={txt(110, "#ffe14a")}>900.000.000.000 $</div></Pop>
-  <Pop t={t} a={W(3, "zweihundert")} b={S[4]} top={420}><Box bg="#3ad85a" col="#fff">📈 +200 Mrd. in 2026</Box></Pop>
+  <Pop t={t} a={W(3, "zweihundert")} b={S[4]} top={420}><Box bg="#3ad85a" col="#fff">📈 +<Num t={t} a={W(3, "zweihundert")} v={200} /> Mrd. in 2026</Box></Pop>
   <Pop t={t} a={W(4, "dreihundertachtzigtausend")} b={S[5]} top={420}><div style={txt(120, "#ffe14a")}>380.000 $ / Minute</div></Pop>
   <Pop t={t} a={W(5, "Sekunde")} b={S[6]} top={420}><Box>🚗 6.000 $ / Sekunde</Box></Pop>
   <Pop t={t} a={W(6, "halbe")} b={S[7]} top={420}><Box bg="#3ad85a" col="#fff">📱 ≈ 500.000 $ pro Video</Box></Pop>
   <Pop t={t} a={W(7, "Gehalt")} b={S[8]} top={420}><Box bg="#f08a2c" col="#fff">📊 Aktienwert, kein Gehalt</Box></Pop>
   <Pop t={t} a={W(8, "fünfzigtausend")} b={S[9]} top={420}><Box>👷 50.000 / Jahr</Box></Pop>
-  <Pop t={t} a={W(9, "acht")} b={S[10]} top={420}><div style={txt(120, "#ffe14a")}>1 Minute = 8 Jahre</div></Pop>
-  <Pop t={t} a={W(10, "vierhundertfünfzig")} b={S[11]} top={420}><div style={txt(120, "#ff8a3a")}>1 Stunde = 450 Jahre</div></Pop>
+  <Pop t={t} a={W(9, "acht")} b={S[10]} top={420}><div style={txt(120, "#ffe14a")}>1 Minute = <Num t={t} a={W(9, "acht")} v={8} /> Jahre</div></Pop>
+  <Pop t={t} a={W(10, "vierhundertfünfzig")} b={S[11]} top={420}><div style={txt(120, "#ff8a3a")}>1 Stunde = <Num t={t} a={W(10, "vierhundertfünfzig")} v={450} /> Jahre</div></Pop>
   <Pop t={t} a={S[11]} b={S[12]} top={420}><div style={txt(110)}>Und alles? 😨</div></Pop>
   <Stamp t={t} a={W(12, "achtzehn")} b={S[13]} text="18 MIO. JAHRE" col="#e2453c" />
   <Pop t={t} a={W(13, "Menschen")} b={S[14]} top={420}><Box bg="#8a6a4a" col="#fff">🦣 noch keine Menschen</Box></Pop>
@@ -137,5 +140,5 @@ const Ov: React.FC = () => { const t = useT(); const live = 6430 * Math.max(0, t
   <Pop t={t} a={S[15]} b={S[16]} top={420}><Box>Was machst du mit<br />1 Minute davon? 💬</Box></Pop>
   <Pop t={t} a={S[16]} b={END} top={420}><Box bg="#e2453c" col="#fff">Folgen für mehr ➕</Box></Pop>
 </>); };
-export const Film: React.FC = () => <Shell build={build} frame={frame} bg="#1a1a22"><Ov /></Shell>;
+export const Film: React.FC = () => <Shell build={build} frame={shock(frame, TC)} bg="#1a1a22"><Ov /></Shell>;
 void glowMat; void people;

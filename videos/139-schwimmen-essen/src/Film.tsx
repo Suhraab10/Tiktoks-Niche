@@ -3,9 +3,10 @@
 // Ego: Satz 1 (Pommes in der Hand, Blick zu Mama) und Satz 14 (Sprung ins Becken).
 import React from "react";
 import * as THREE from "three";
-import { Shell, makeTime, subCut, V, T, box, cyl, sph, cone, group, sign, glowMat, canvasTex, rnd, path, off, shotU, sm, pop, Pop, Box, Stamp, txt, useT, KIRO, people, Frame, Act, FxA, Env, K3, Outfit, makePov, placePov } from "../../_cartoon/kit";
+import { Shell, makeTime, subCut, Num, droneHop, shock, react, V, T, box, cyl, sph, cone, group, sign, glowMat, canvasTex, rnd, path, off, shotU, sm, pop, Pop, Box, Stamp, txt, useT, KIRO, people, Frame, Act, FxA, Env, K3, Outfit, makePov, placePov } from "../../_cartoon/kit";
 import WORDS from "../assets/voice/words.json";
 const { S, W, segAt, END, TOTAL } = makeTime(WORDS);
+const TC = W(5, "Stein"); // Schock-Frame 0: Höhepunkt des Videos
 export { TOTAL };
 
 const MAMA: Outfit = { jacket: "#e2453c", pants: "#3a3a5a", boots: "#f4f1ea", build: "adult", hat: "hair", hair: "#8a5a2a", hairdo: "bun", skin: "#ffe2c2", glasses: false };
@@ -83,6 +84,7 @@ const frame = (t: number, w: any): Frame => {
   const k = segAt(t), u = shotU(t, S[k], S[k + 1]), s = SHOTS[k]; const acts: Act[] = [], fx: FxA[] = [];
   const cam = { pos: path(s.pos, u), look: path(s.look, u), fov: s.fov ?? 44 };
   if (!s.pov) subCut(cam, t, S[k], S[k + 1], k);
+  const hopEnv = droneHop(cam, t, S, k, SHOTS);
   w.water.position.y = 0.02 + 0.01 * Math.sin(t * 2);
   if (s.env === SUN) {
     let de: any = "delighted", dop: any = { arm: "chest" }, me: any = "stern", mo: any = { arm: "point", armK: 1, mode: "sit" };
@@ -117,7 +119,8 @@ const frame = (t: number, w: any): Frame => {
   const dive = k === 14 ? sm(W(14, "Spring") - 0.1, W(14, "Spring") + 0.5, t) : 0;
   w.splash.forEach((m: THREE.Mesh, i: number) => { m.visible = dive > 0.6 && dive < 0.999; if (!m.visible) return; const a = (i / 16) * 7, q = (dive - 0.6) / 0.4; m.position.set(0.6 + Math.cos(a) * q * 1.2, 0.1 + Math.sin(q * Math.PI) * 1.0, -3.2 + Math.sin(a) * q * 0.8); });
   placePov(w.pov, cam.pos, cam.look, t, s.pov === 1, 0.45); placePov(w.pov2, cam.pos, cam.look, t, s.pov === 2, 0.2 + 0.7 * dive);
-  return { cam, env: k === 14 && dive > 0.75 ? WET : s.env, acts, fx };
+  react(acts, fx, ({ 9: "bang", 14: "stars" } as Record<number, string>)[k]); // Kiro reagiert auf die Zahl
+  return { cam, env: k === 14 && dive > 0.75 ? WET : hopEnv ?? s.env, acts, fx };
 };
 
 const Hook: React.FC<{ t: number }> = ({ t }) => { if (t >= S[1]) return null; const p = 1 + 0.03 * Math.sin(t * 6); const out = Math.min(1, Math.max(0, (S[1] - t) / 0.25));
@@ -144,5 +147,5 @@ const Ov: React.FC = () => { const t = useT(); return (<>
   <Pop t={t} a={S[15]} b={S[16]} top={420}><Box>Musstest du auch<br />immer warten? 💬</Box></Pop>
   <Pop t={t} a={S[16]} b={END} top={420}><Box bg="#e2453c" col="#fff">Folgen für mehr ➕</Box></Pop>
 </>); };
-export const Film: React.FC = () => <Shell build={build} frame={frame} bg="#8ad0ff"><Ov /></Shell>;
+export const Film: React.FC = () => <Shell build={build} frame={shock(frame, TC)} bg="#8ad0ff"><Ov /></Shell>;
 void glowMat;

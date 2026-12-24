@@ -55,8 +55,8 @@
  },
  {
   "who": "N",
-  "text": "Damit könntest du über hundert Cheops-Pyramiden bauen.",
-  "tts": "Damit könntest du über hundert Cheops-Pyramiden bauen.",
+  "text": "Damit könntest du über hundert Cheops-Pyramiden bauen!",
+  "tts": "Damit könntest du über hundert Cheops-Pyramiden bauen!",
   "pause_after": 0.1
  },
  {
@@ -73,8 +73,8 @@
  },
  {
   "who": "N",
-  "text": "Die Mauer ist aber über zehnmal so groß.",
-  "tts": "Die Mauer ist aber über zehnmal so groß.",
+  "text": "Die Mauer ist aber über zehnmal so groß!",
+  "tts": "Die Mauer ist aber über zehnmal so groß!",
   "pause_after": 0.1
  },
  {

@@ -43,8 +43,8 @@
  },
  {
   "who": "N",
-  "text": "Genau dieses Ploppen hörst du als Knacken.",
-  "tts": "Genau dieses Ploppen hörst du als Knacken.",
+  "text": "Genau dieses Ploppen hörst du als Knacken!",
+  "tts": "Genau dieses Ploppen hörst du als Knacken!",
   "pause_after": 0.1
  },
  {
@@ -73,8 +73,8 @@
  },
  {
   "who": "N",
-  "text": "Das waren über 36.500 Mal Knacken.",
-  "tts": "Das waren über sechsunddreißigtausendfünfhundert Mal Knacken.",
+  "text": "Das waren über 36.500 Mal Knacken!",
+  "tts": "Das waren über sechsunddreißigtausendfünfhundert Mal Knacken!",
   "pause_after": 0.1
  },
  {

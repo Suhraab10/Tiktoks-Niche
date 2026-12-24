@@ -78,6 +78,8 @@ export const FXD: Record<string, (g: CanvasRenderingContext2D, t: number) => voi
   stars: (g, t) => { for (let i = 0; i < 4; i++) { const a = t * 4 + (i * Math.PI) / 2, x = 256 + Math.cos(a) * 180, y = 256 + Math.sin(a) * 60; g.fillStyle = "#ffe14a"; g.strokeStyle = INK; g.lineWidth = 8; g.beginPath(); for (let j = 0; j < 10; j++) { const r = j % 2 ? 22 : 50, b = (j / 10) * Math.PI * 2; g.lineTo(x + Math.cos(b) * r, y + Math.sin(b) * r); } g.closePath(); g.fill(); g.stroke(); } },
   zzz: (g, t) => { g.font = "150px 'Lilita One'"; g.fillStyle = "#ffffff"; g.strokeStyle = INK; g.lineWidth = 12; for (let i = 0; i < 3; i++) { const y = 420 - ((t * 0.5 + i / 3) % 1) * 330; g.strokeText("Z", 150 + i * 90, y); g.fillText("Z", 150 + i * 90, y); } },
   boom: (g) => { g.fillStyle = "#ffe14a"; g.strokeStyle = INK; g.lineWidth = 14; g.beginPath(); for (let j = 0; j < 24; j++) { const r = j % 2 ? 130 : 240, b = (j / 24) * Math.PI * 2; g.lineTo(256 + Math.cos(b) * r, 256 + Math.sin(b) * r); } g.closePath(); g.fill(); g.stroke(); },
+  steam: (g, t) => { for (const sd of [-1, 1]) for (let i = 0; i < 3; i++) { const u = (t * 1.6 + i / 3) % 1, x = 256 + sd * (150 + u * 70), y = 300 - u * 220, r = 26 + u * 38; g.globalAlpha = 1 - u; g.fillStyle = "#ffffff"; g.strokeStyle = INK; g.lineWidth = 8; g.beginPath(); g.arc(x, y, r, 0, 7); g.fill(); g.stroke(); } g.globalAlpha = 1; },
+  smoke: (g, t) => { for (let i = 0; i < 4; i++) { const u = (t * 0.9 + i / 4) % 1, x = 256 + Math.sin(t * 3 + i) * 50, y = 430 - u * 380, r = 40 + u * 60; g.globalAlpha = 0.9 * (1 - u); g.fillStyle = "#8a8a92"; g.strokeStyle = INK; g.lineWidth = 8; g.beginPath(); g.arc(x, y, r, 0, 7); g.fill(); g.stroke(); } g.globalAlpha = 1; },
   notes: (g, t) => { g.font = "170px 'Emoji'"; g.textAlign = "center"; for (let i = 0; i < 2; i++) { const y = 400 - ((t * 0.7 + i / 2) % 1) * 280; g.fillText("🎵", 170 + i * 180, y); } },
 };
 
@@ -226,18 +228,26 @@ export const Num: React.FC<{ t: number; a: number; v: number; d?: number; dec?: 
 };
 
 /** Creator rule: drone flight between sets. At the end of a shot whose next shot is in another set (look targets > 8 apart),
- *  the camera climbs out (last `up` s); the next shot starts high above the old set, flies over to the new set and dives in
- *  (first `down` s). Returns the env to use (the old one for the first half of the dive), or undefined. Call after subCut. */
+ *  the camera climbs up and back out of the old set (last `up` s), then the new shot starts high above the new set and dives
+ *  down into its framing (first `down` s) – the sets float in empty space, so the camera never crosses the void.
+ *  Returns undefined (kept for the env hook). Call after subCut. */
 export const droneHop = <E,>(cam: { pos: THREE.Vector3; look: THREE.Vector3 }, t: number, S: number[], k: number,
-  SH: { pos: K3[]; look: K3[]; env: E; pov?: unknown }[], up = 0.45, down = 0.8): E | undefined => {
-  const end = (q: K3[]) => V(...q[q.length - 1]), high = (l: THREE.Vector3) => l.clone().add(V(0, 9, 7));
+  SH: { pos: K3[]; look: K3[]; env: E; pov?: unknown }[], up = 0.45, down = 0.85): E | undefined => {
+  const end = (q: K3[]) => V(...q[q.length - 1]);
   const far = (a: number, b: number) => !!SH[a] && !!SH[b] && !SH[a].pov && !SH[b].pov && end(SH[a].look).distanceTo(V(...SH[b].look[0])) > 8;
-  if (far(k, k + 1) && t > S[k + 1] - up) { const e = ((t - (S[k + 1] - up)) / up) ** 2; cam.pos.lerp(high(cam.look), e); return undefined; }
-  if (k > 0 && far(k - 1, k) && t < S[k] + down) {
-    const u = (t - S[k]) / down, e = u * u * (3 - 2 * u), la = end(SH[k - 1].look), lb = cam.look.clone();
-    const A = high(la), M = la.clone().lerp(lb, 0.5).add(V(0, 16, 0)), B = cam.pos.clone();
-    cam.pos.copy(A.multiplyScalar((1 - e) ** 2).add(M.multiplyScalar(2 * (1 - e) * e)).add(B.multiplyScalar(e * e)));
-    cam.look.copy(la.lerp(lb, e)); return u < 0.5 ? SH[k - 1].env : undefined;
-  }
+  const aerial = (c: { pos: THREE.Vector3; look: THREE.Vector3 }) => { const d = c.pos.clone().sub(c.look); d.y = 0; const r = Math.max(d.length(), 1); return c.look.clone().add(d.multiplyScalar((r + 5) / r)).add(V(0, 6, 0)); };
+  if (far(k, k + 1) && t > S[k + 1] - up) { const e = ((t - (S[k + 1] - up)) / up) ** 2; cam.pos.lerp(aerial(cam), e); return undefined; }
+  if (k > 0 && far(k - 1, k) && t < S[k] + down) { const u = (t - S[k]) / down, e = 1 - (1 - u) ** 3; cam.pos.copy(aerial(cam).lerp(cam.pos, e)); }
   return undefined;
+};
+
+/** Creator rule: shock frame 0. For the first `d` s the 3D stage shows the climax moment `tc` (the hook text overlay stays
+ *  on real time), then it cuts to the normal opening. */
+export const shock = <W,>(f: (t: number, w: W) => Frame, tc: number, d = 1.2) => (t: number, w: W) => (t < d ? f(tc + t, w) : f(t, w));
+
+/** Creator rules 8/9: Kiro reacts big to the numbers – steam from the ears, a smoking head, stars or a "!" above him, shocked face. */
+export const react = (acts: Act[], fx: FxA[], kind: string | undefined) => {
+  if (!kind) return; const a = acts.find((x) => (x.o as any)?.kiroFace); if (!a) return; const s = a.s ?? 1;
+  fx.push({ k: kind, p: a.p.clone().add(V(0, (kind === "steam" ? 1.55 : 2.15) * s, 0.05)), s: (kind === "steam" ? 1.1 : 0.8) * s });
+  if (kind !== "stars") a.expr = "shock";
 };

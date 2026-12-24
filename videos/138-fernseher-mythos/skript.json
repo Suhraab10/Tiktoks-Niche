@@ -25,8 +25,8 @@
  },
  {
   "who": "N",
-  "text": "Damals strahlten manche Farbfernseher tatsächlich ein bisschen Röntgenstrahlung ab.",
-  "tts": "Damals strahlten manche Farbfernseher tatsächlich ein bisschen Röntgenstrahlung ab.",
+  "text": "Damals strahlten manche Farbfernseher tatsächlich ein bisschen Röntgenstrahlung ab!",
+  "tts": "Damals strahlten manche Farbfernseher tatsächlich ein bisschen Röntgenstrahlung ab!",
   "pause_after": 0.1
  },
  {
@@ -67,8 +67,8 @@
  },
  {
   "who": "N",
-  "text": "Nicht der Fernseher macht die Brille, die Brille fehlte schon vorher.",
-  "tts": "Nicht der Fernseher macht die Brille, die Brille fehlte schon vorher.",
+  "text": "Nicht der Fernseher macht die Brille! Die Brille fehlte schon vorher.",
+  "tts": "Nicht der Fernseher macht die Brille! Die Brille fehlte schon vorher.",
   "pause_after": 0.1
  },
  {

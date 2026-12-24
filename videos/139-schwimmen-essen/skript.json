@@ -31,8 +31,8 @@
  },
  {
   "who": "N",
-  "text": "Die Muskeln verkrampfen, und du gehst unter wie ein Stein.",
-  "tts": "Die Muskeln verkrampfen, und du gehst unter wie ein Stein.",
+  "text": "Die Muskeln verkrampfen, und du gehst unter wie ein Stein!",
+  "tts": "Die Muskeln verkrampfen, und du gehst unter wie ein Stein!",
   "pause_after": 0.1
  },
  {
@@ -55,8 +55,8 @@
  },
  {
   "who": "N",
-  "text": "Rettungsschwimmer und Ärzte haben gesucht und keinen einzigen Fall gefunden, wo jemand deswegen ertrunken ist.",
-  "tts": "Rettungsschwimmer und Ärzte haben gesucht und keinen einzigen Fall gefunden, wo jemand deswegen ertrunken ist.",
+  "text": "Rettungsschwimmer und Ärzte haben gesucht und keinen einzigen Fall gefunden, wo jemand deswegen ertrunken ist!",
+  "tts": "Rettungsschwimmer und Ärzte haben gesucht und keinen einzigen Fall gefunden, wo jemand deswegen ertrunken ist!",
   "pause_after": 0.1
  },
  {

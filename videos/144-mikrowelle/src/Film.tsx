@@ -3,9 +3,10 @@
 // → Propeller-Variante → Schokoladen-Test. Ego: Satz 9 (Blick durch die Tür) und Satz 15 (Lineal an der Schokolade).
 import React from "react";
 import * as THREE from "three";
-import { Shell, makeTime, subCut, V, T, box, cyl, sph, cone, group, glowMat, canvasTex, rnd, path, off, shotU, sm, pop, Pop, Box, Stamp, txt, useT, KIRO, Frame, Act, FxA, Env, K3, makePov, placePov } from "../../_cartoon/kit";
+import { Shell, makeTime, subCut, Num, droneHop, shock, react, V, T, box, cyl, sph, cone, group, glowMat, canvasTex, rnd, path, off, shotU, sm, pop, Pop, Box, Stamp, txt, useT, KIRO, Frame, Act, FxA, Env, K3, makePov, placePov } from "../../_cartoon/kit";
 import WORDS from "../assets/voice/words.json";
 const { S, W, segAt, END, TOTAL } = makeTime(WORDS);
+const TC = W(9, "glühend"); // Schock-Frame 0: Höhepunkt des Videos
 export { TOTAL };
 
 const pizzaTex = () => canvasTex(512, 512, (g, w, h) => { g.clearRect(0, 0, w, h); g.fillStyle = "#e8b86a"; g.beginPath(); g.arc(256, 256, 250, 0, 7); g.fill(); g.fillStyle = "#e2453c"; g.beginPath(); g.arc(256, 256, 215, 0, 7); g.fill();
@@ -82,6 +83,7 @@ const frame = (t: number, w: any): Frame => {
   const k = segAt(t), u = shotU(t, S[k], S[k + 1]), s = SHOTS[k]; const acts: Act[] = [], fx: FxA[] = [];
   const cam = { pos: path(s.pos, u), look: path(s.look, u), fov: s.fov ?? 44 };
   if (!s.pov && k !== 2) subCut(cam, t, S[k], S[k + 1], k); // 2: Magnetron-Nahaufnahme unklar
+  const hopEnv = droneHop(cam, t, S, k, SHOTS);
   const on = (k >= 2 && k <= 3) || (k >= 6 && k <= 12) || k === 0 || (k === 13 && t > W(13, "schalte")) || k === 14;
   w.inLight.intensity = on ? 3 : 0; (w.magGlow.material as THREE.MeshToonMaterial).emissiveIntensity = on ? 1.5 + Math.sin(t * 20) * 0.8 : 0.2;
   const spin = k === 9 ? 0 : k === 10 || k === 11 ? 1.2 : on && k !== 12 && k < 13 ? 0.9 : 0; w.plate.rotation.y += 0; w.plate.rotation.y = (w.plate.userData.a = (t * spin));
@@ -110,7 +112,8 @@ const frame = (t: number, w: any): Frame => {
   if (k === 4 || k === 5) { acts.push({ o: KIRO, p: V(MOL.x + 3.4, 0, 0.6), expr: k === 5 ? "awe" : "puzzled", opts: { arm: "point", armK: 1 }, s: 0.9 }); }
   if (k === 5) fx.push({ k: "stars", p: V(MOL.x, 3.6, 0), s: 0.6 });
   placePov(w.pov, cam.pos, cam.look, t, s.pov === 1, 0.55); placePov(w.pov2, cam.pos, cam.look, t, s.pov === 2, 0.4);
-  return { cam, env: s.env, acts, fx };
+  react(acts, fx, ({ 3: "steam", 14: "bang" } as Record<number, string>)[k]); // Kiro reagiert auf die Zahl
+  return { cam, env: hopEnv ?? s.env, acts, fx };
 };
 
 const Hook: React.FC<{ t: number }> = ({ t }) => { if (t >= S[1]) return null; const p = 1 + 0.03 * Math.sin(t * 6); const out = Math.min(1, Math.max(0, (S[1] - t) / 0.25));
@@ -120,12 +123,12 @@ const Ov: React.FC = () => { const t = useT(); return (<>
   <Hook t={t} />
   <Pop t={t} a={S[1]} b={S[2]} top={420}><Box>🍫 Der Test: ganz am Ende</Box></Pop>
   <Pop t={t} a={W(2, "Magnetron")} b={S[3]} top={420}><Box bg="#ff4a2a" col="#fff">📡 Magnetron</Box></Pop>
-  <Pop t={t} a={W(3, "zweieinhalb")} b={S[4]} top={420}><div style={txt(100, "#ffe14a")}>2,45 Mrd. × pro Sekunde</div></Pop>
+  <Pop t={t} a={W(3, "zweieinhalb")} b={S[4]} top={420}><div style={txt(100, "#ffe14a")}><Num t={t} a={W(3, "zweieinhalb")} v={2.45} dec={2} /> Mrd. × pro Sekunde</div></Pop>
   <Pop t={t} a={W(4, "Wasserteilchen")} b={S[5]} top={420}><Box bg="#2a8ad8" col="#fff">💧 H₂O zappelt</Box></Pop>
   <Pop t={t} a={W(5, "reiben")} b={S[6]} top={420}><Box bg="#ff8a3a" col="#fff">🔥 Reibung = Wärme</Box></Pop>
   <Pop t={t} a={W(6, "Problem")} b={S[7]} top={420}><Box bg="#241726" col="#ffe14a">⚠️ das Problem</Box></Pop>
   <Pop t={t} a={W(7, "heiße")} b={S[8]} top={420}><div style={txt(90)}>🟥 heiß · 🟦 kalt</div></Pop>
-  <Pop t={t} a={W(8, "sechs")} b={S[9]} top={420}><div style={txt(130, "#ffe14a")}>≈ 6 cm</div></Pop>
+  <Pop t={t} a={W(8, "sechs")} b={S[9]} top={420}><div style={txt(130, "#ffe14a")}>≈ <Num t={t} a={W(8, "sechs")} v={6} /> cm</div></Pop>
   <Pop t={t} a={W(9, "glühend")} b={S[10]} top={420}><Box>🥵 heiß  |  🥶 kalt</Box></Pop>
   <Pop t={t} a={W(10, "dreht")} b={S[11]} top={420}><div style={txt(120, "#3ad85a")}>🔄 DESHALB!</div></Pop>
   <Pop t={t} a={W(11, "gleichmäßiger")} b={S[12]} top={420}><Box bg="#3ad85a" col="#fff">✅ gleichmäßiger warm</Box></Pop>
@@ -136,5 +139,5 @@ const Ov: React.FC = () => { const t = useT(); return (<>
   <Pop t={t} a={S[16]} b={S[17]} top={420}><Box>Hast du das<br />gewusst? 💬</Box></Pop>
   <Pop t={t} a={S[17]} b={END} top={420}><Box bg="#e2453c" col="#fff">Folgen für mehr ➕</Box></Pop>
 </>); };
-export const Film: React.FC = () => <Shell build={build} frame={frame} bg="#8ad0c8"><Ov /></Shell>;
+export const Film: React.FC = () => <Shell build={build} frame={shock(frame, TC)} bg="#8ad0c8"><Ov /></Shell>;
 void cone;

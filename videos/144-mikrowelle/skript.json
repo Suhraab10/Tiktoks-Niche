@@ -19,8 +19,8 @@
  },
  {
   "who": "N",
-  "text": "Es schießt unsichtbare Wellen in den Garraum, die zweieinhalb Milliarden Mal pro Sekunde schwingen.",
-  "tts": "Es schießt unsichtbare Wellen in den Garraum, die zweieinhalb Milliarden Mal pro Sekunde schwingen.",
+  "text": "Es schießt unsichtbare Wellen in den Garraum, die zweieinhalb Milliarden Mal pro Sekunde schwingen!",
+  "tts": "Es schießt unsichtbare Wellen in den Garraum, die zweieinhalb Milliarden Mal pro Sekunde schwingen!",
   "pause_after": 0.1
  },
  {
@@ -61,8 +61,8 @@
  },
  {
   "who": "N",
-  "text": "Deshalb dreht sich der Teller.",
-  "tts": "Deshalb dreht sich der Teller.",
+  "text": "Deshalb dreht sich der Teller!",
+  "tts": "Deshalb dreht sich der Teller!",
   "pause_after": 0.1
  },
  {

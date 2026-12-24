@@ -25,14 +25,14 @@
  },
  {
   "who": "N",
-  "text": "Bei zehn Dosen am Tag sind das 800 Milligramm Koffein, doppelt so viel wie für Erwachsene empfohlen.",
-  "tts": "Bei zehn Dosen am Tag sind das achthundert Milligramm Koffein, doppelt so viel wie für Erwachsene empfohlen.",
+  "text": "Bei zehn Dosen am Tag sind das 800 Milligramm Koffein, doppelt so viel wie für Erwachsene empfohlen!",
+  "tts": "Bei zehn Dosen am Tag sind das achthundert Milligramm Koffein, doppelt so viel wie für Erwachsene empfohlen!",
   "pause_after": 0.1
  },
  {
   "who": "N",
-  "text": "Dein Herz rast, deine Hände zittern, und trotzdem fühlst du dich unbesiegbar.",
-  "tts": "Dein Herz rast, deine Hände zittern, und trotzdem fühlst du dich unbesiegbar.",
+  "text": "Dein Herz rast! Deine Hände zittern! Und trotzdem fühlst du dich unbesiegbar.",
+  "tts": "Dein Herz rast! Deine Hände zittern! Und trotzdem fühlst du dich unbesiegbar.",
   "pause_after": 0.1
  },
  {

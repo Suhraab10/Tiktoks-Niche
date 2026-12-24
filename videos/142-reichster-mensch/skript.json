@@ -25,8 +25,8 @@
  },
  {
   "who": "N",
-  "text": "Das sind rund 380.000 Dollar pro Minute.",
-  "tts": "Das sind rund dreihundertachtzigtausend Dollar pro Minute.",
+  "text": "Das sind rund 380.000 Dollar pro Minute!",
+  "tts": "Das sind rund dreihundertachtzigtausend Dollar pro Minute!",
   "pause_after": 0.1
  },
  {
@@ -73,8 +73,8 @@
  },
  {
   "who": "N",
-  "text": "Du müsstest über 18 Millionen Jahre arbeiten, ohne einen einzigen Euro auszugeben.",
-  "tts": "Du müsstest über achtzehn Millionen Jahre arbeiten, ohne einen einzigen Euro auszugeben.",
+  "text": "Du müsstest über 18 Millionen Jahre arbeiten, ohne einen einzigen Euro auszugeben!",
+  "tts": "Du müsstest über achtzehn Millionen Jahre arbeiten, ohne einen einzigen Euro auszugeben!",
   "pause_after": 0.1
  },
  {

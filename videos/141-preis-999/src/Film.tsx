@@ -3,9 +3,10 @@
 // Ego: Satz 2 (Produkt mit 9,99 in der Hand) und Satz 15 (im Kopf aufrunden).
 import React from "react";
 import * as THREE from "three";
-import { Shell, makeTime, subCut, V, T, box, cyl, sph, cone, group, sign, glowMat, canvasTex, rnd, path, off, shotU, sm, pop, Pop, Box, Stamp, txt, useT, KIRO, people, Frame, Act, FxA, Env, K3, Outfit, makePov, placePov } from "../../_cartoon/kit";
+import { Shell, makeTime, subCut, Num, droneHop, shock, react, V, T, box, cyl, sph, cone, group, sign, glowMat, canvasTex, rnd, path, off, shotU, sm, pop, Pop, Box, Stamp, txt, useT, KIRO, people, Frame, Act, FxA, Env, K3, Outfit, makePov, placePov } from "../../_cartoon/kit";
 import WORDS from "../assets/voice/words.json";
 const { S, W, segAt, END, TOTAL } = makeTime(WORDS);
+const TC = W(4, "Neun"); // Schock-Frame 0: Höhepunkt des Videos
 export { TOTAL };
 
 const CASH: Outfit = { jacket: "#f4f1ea", pants: "#3a3a4a", boots: "#2a1a1a", build: "adult", hat: "flatcap", cap: "#5a4a3a", moustache: "#3a2416", bowtie: "#2a2a30" };
@@ -84,7 +85,8 @@ const SHOTS: Shot[] = [
 const frame = (t: number, w: any): Frame => {
   const k = segAt(t), u = shotU(t, S[k], S[k + 1]), s = SHOTS[k]; const acts: Act[] = [], fx: FxA[] = [];
   const cam = { pos: path(s.pos, u), look: path(s.look, u), fov: s.fov ?? 44 };
-  if (!s.pov && ![0, 7, 10].includes(k)) subCut(cam, t, S[k], S[k + 1], k); // 0, 7, 10: leeres Bild bzw. Figur zu nah
+  if (!s.pov && ![0, 7, 10, 16].includes(k)) subCut(cam, t, S[k], S[k + 1], k); // 0, 7, 10: leeres Bild bzw. Figur zu nah
+  const hopEnv = droneHop(cam, t, S, k, SHOTS);
   w.big999.scale.setScalar(k === 0 ? 1 + 0.06 * Math.sin(t * 6) : 1);
   if (s.env === STORE && !s.pov) {
     let e: any = "puzzled", o: any = { arm: "chest" };
@@ -115,7 +117,8 @@ const frame = (t: number, w: any): Frame => {
   if (k >= 11 && k <= 14) { for (let i = 0; i < 3; i++) if (k <= 12 || i === 1) acts.push({ o: people(i + 4), p: V(CAT.x + (k >= 13 ? -0.9 : [-3.3, -1.1, 1.1][i]), 0, 1.4), expr: k >= 13 && i === 1 ? "delighted" : "thinking", opts: k >= 13 && i === 1 ? { prop: "pouch", reach: 0.8 } : { arm: "chest" }, s: 0.9 }); }
   if (k === 14) fx.push({ k: "stars", p: V(CAT.x, 2.6, -1.0), s: 0.5 });
   placePov(w.pov, cam.pos, cam.look, t, s.pov === 1, 0.45); placePov(w.pov2, cam.pos, cam.look, t, s.pov === 2, 0.5);
-  return { cam, env: s.env, acts, fx };
+  react(acts, fx, ({ 13: "bang" } as Record<number, string>)[k]); // Kiro reagiert auf die Zahl
+  return { cam, env: hopEnv ?? s.env, acts, fx };
 };
 
 const Hook: React.FC<{ t: number }> = ({ t }) => { if (t >= S[1]) return null; const p = 1 + 0.03 * Math.sin(t * 6); const out = Math.min(1, Math.max(0, (S[1] - t) / 0.25));
@@ -141,5 +144,5 @@ const Ov: React.FC = () => { const t = useT(); return (<>
   <Pop t={t} a={S[16]} b={S[17]} top={420}><Box>Welcher Preis hat<br />dich reingelegt? 💬</Box></Pop>
   <Pop t={t} a={S[17]} b={END} top={420}><Box bg="#e2453c" col="#fff">Folgen für mehr ➕</Box></Pop>
 </>); };
-export const Film: React.FC = () => <Shell build={build} frame={frame} bg="#f4f1ea"><Ov /></Shell>;
+export const Film: React.FC = () => <Shell build={build} frame={shock(frame, TC)} bg="#f4f1ea"><Ov /></Shell>;
 void cyl; void glowMat;

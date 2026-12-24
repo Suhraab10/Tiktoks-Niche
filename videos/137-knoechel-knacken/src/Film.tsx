@@ -2,9 +2,10 @@
 // → Dr. Unger knackt 60 Jahre nur links → Röntgen: beide Hände gesund → FALSCH. Ego-Perspektiven: Satz 3 und Satz 8.
 import React from "react";
 import * as THREE from "three";
-import { Shell, makeTime, subCut, V, T, box, cyl, sph, group, sign, glowMat, canvasTex, rnd, path, off, shotU, sm, pop, Pop, Box, Stamp, txt, useT, KIRO, Frame, Act, FxA, Env, K3, Outfit, makePov, placePov } from "../../_cartoon/kit";
+import { Shell, makeTime, subCut, Num, droneHop, shock, react, V, T, box, cyl, sph, group, sign, glowMat, canvasTex, rnd, path, off, shotU, sm, pop, Pop, Box, Stamp, txt, useT, KIRO, Frame, Act, FxA, Env, K3, Outfit, makePov, placePov } from "../../_cartoon/kit";
 import WORDS from "../assets/voice/words.json";
 const { S, W, segAt, END, TOTAL } = makeTime(WORDS);
+const TC = W(7, "Ploppen"); // Schock-Frame 0: Höhepunkt des Videos
 export { TOTAL };
 
 const OMA: Outfit = { jacket: "#8a6aa8", pants: "#5a4a6a", boots: "#3a2a2a", build: "stout", hat: "hair", hair: "#e4e4e4", hairdo: "bun", glasses: true, dress: "#8a6aa8", skin: "#f5d8c0" };
@@ -78,6 +79,7 @@ const frame = (t: number, w: any): Frame => {
   const k = segAt(t), u = shotU(t, S[k], S[k + 1]), s = SHOTS[k]; const acts: Act[] = [], fx: FxA[] = [];
   const cam = { pos: path(s.pos, u), look: path(s.look, u), fov: s.fov ?? 44 };
   if (!s.pov) subCut(cam, t, S[k], S[k + 1], k);
+  const hopEnv = droneHop(cam, t, S, k, SHOTS);
   if (k === 3) cam.fov = 62 - 14 * sm(S[3] + 0.4, S[4], t);
   // Wohnzimmer
   if (s.env === ROOM && !s.pov) {
@@ -114,7 +116,8 @@ const frame = (t: number, w: any): Frame => {
   const tryK = k === 8 ? Math.max(0, Math.sin((t - S[8]) * 6)) : k === 3 ? 0.3 + 0.5 * sm(S[3] + 0.3, S[3] + 1.2, t) : 0;
   placePov(w.pov, cam.pos, cam.look, t, !!s.pov, tryK);
   if (s.pov) w.pov.hands.forEach((h: THREE.Object3D, i: number) => { h.position.x = (i ? 1 : -1) * (0.06 + 0.03 * (1 - tryK)); h.position.y = -0.16; });
-  return { cam, env: s.env, acts, fx };
+  react(acts, fx, ({ 12: "steam", 14: "stars" } as Record<number, string>)[k]); // Kiro reagiert auf die Zahl
+  return { cam, env: hopEnv ?? s.env, acts, fx };
 };
 
 const Hook: React.FC<{ t: number }> = ({ t }) => { if (t >= S[1]) return null; const p = 1 + 0.03 * Math.sin(t * 6); const out = Math.min(1, Math.max(0, (S[1] - t) / 0.25));
@@ -133,7 +136,7 @@ const Ov: React.FC = () => { const t = useT(); const n = Math.round(36500 * Math
   <Pop t={t} a={W(6, "Gasblase")} b={S[7]} top={420}><Box bg="#ffffff">🫧 Gasblase</Box></Pop>
   <Pop t={t} a={W(7, "Ploppen")} b={S[8]} top={760}><div style={txt(150, "#ffe14a", 20)}>PLOPP!</div></Pop>
   <Pop t={t} a={W(8, "nicht")} b={S[9]} top={420}><Box>…nichts 🤷</Box></Pop>
-  <Pop t={t} a={W(9, "zwanzig")} b={S[10]} top={420}><Box bg="#241726" col="#ffe14a">⏱️ ca. 20 Minuten</Box></Pop>
+  <Pop t={t} a={W(9, "zwanzig")} b={S[10]} top={420}><Box bg="#241726" col="#ffe14a">⏱️ ca. <Num t={t} a={W(9, "zwanzig")} v={20} /> Minuten</Box></Pop>
   <Pop t={t} a={W(10, "Donald")} b={S[11]} top={420}><Box>👨‍⚕️ Dr. Donald Unger</Box></Pop>
   <Pop t={t} a={W(11, "Sechzig")} b={S[12]} top={420}><div style={txt(96)}>🫲 links: JA<br />🫱 rechts: NIE</div></Pop>
   <Pop t={t} a={S[12]} b={S[13]} top={420}><div style={txt(140, "#ffe14a")}>{n.toLocaleString("de-DE")} ×</div></Pop>
@@ -145,4 +148,4 @@ const Ov: React.FC = () => { const t = useT(); const n = Math.round(36500 * Math
   <Pop t={t} a={S[16]} b={S[17]} top={420}><Box>Knackst du deine<br />Finger? 💬</Box></Pop>
   <Pop t={t} a={S[17]} b={END} top={420}><Box bg="#e2453c" col="#fff">Folgen für mehr ➕</Box></Pop>
 </>); };
-export const Film: React.FC = () => <Shell build={build} frame={frame} bg="#bfe0d8"><Ov /></Shell>;
+export const Film: React.FC = () => <Shell build={build} frame={shock(frame, TC)} bg="#bfe0d8"><Ov /></Shell>;
