@@ -21,7 +21,7 @@ The style reference is a channel studied privately. **Never upload, publish or s
 - Jokes are researched real facts.
 - **Creator rule (overrides the standard mix): NO background music. Few, quiet SFX only** – max. 1 SFX per 4 s, each ≤1.5 s, no beds/ambience/whooshes, volume ×0.35 (`videos/_cartoon/scripts/mix.py`, `thin()`). SFX = free recordings only.
 - **Creator rule (POV motion):** POV shots must move like real eyes: kit `placePov` adds step bob, breathing, slow look-around and small glances (it mutates the camera pos/look, so pass the same vectors you return as `cam`). Let the person look at what the narration names (turn the look path toward it on its word).
-- **Creator rule (captions):** word-by-word captions sit slightly above the middle (`finish.sh` default y 0.42, size 0.05, 1 word) so the viewer reads them without looking up and still sees the scene; keep overlays above (top ≤ 470 px) and faces away from that band.
+- **Creator rule (captions):** word-by-word captions sit in the lower middle of the screen (`finish.sh` default y 0.6, size 0.05, 1 word) so the viewer reads them without looking up and still sees the scene; keep overlays at the top (top ≤ 470 px) and faces above that band.
 - **Creator rule (camera): vary perspectives a lot** – include first-person POV shots (we see the protagonist's own hands/arms in the lower frame, looking out through their eyes), plus over-the-shoulder, low angle, top-down, close-up, wide. At least 2 POV shots per video.
 - Review pass threshold: 8.5 per category. One light round for new projects, max 2 for full review.
 - Nobody is ever frozen: idle at all times, extras included.
