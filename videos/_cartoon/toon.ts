@@ -841,12 +841,12 @@ const faceFront = (p: Pen, cx: number, cy: number, W: number, exprIn: ExprIn, fa
     p.poly([[nx - 4.5 * u, cy - 2 * u], [nx + 4.5 * u, cy - 2 * u], [nx + 3 * u * (facing || 1) + 1.5 * u, cy + 17 * u], [nx + 9 * u * (facing || 1), cy + 21 * u]], skin, 2.6 * u);
   }
   if (FACEX.mole) p.dot(cx + 18 * u, cy + 15 * u, 2.6 * u, "#3a2228");
-  if (FACEX.kiro) { // Kiro's signature face: rosy cheeks, a round button nose, a plaster on the left cheek
+  if (FACEX.kiro) { // Kiro's signature face: rosy cheeks, a round button nose, a scar through the right eye
     for (const sd of [-1, 1]) p.ell(cx + sd * 27 * u, cy + 14 * u, 8 * u, 5 * u, "#ffb3b3", 0);
     p.ell(fx, cy + 6 * u, 4.6 * u, 3.6 * u, "#f4a487", 1.6 * u);
-    const px = cx - 30 * u, py = cy + 2 * u, rot = -0.5, Rp = (x: number, y: number): P2 => [px + x * Math.cos(rot) - y * Math.sin(rot), py + x * Math.sin(rot) + y * Math.cos(rot)];
-    p.poly([Rp(-9 * u, -3.4 * u), Rp(9 * u, -3.4 * u), Rp(9 * u, 3.4 * u), Rp(-9 * u, 3.4 * u)], "#f2c89a", 1.4 * u);
-    p.poly([Rp(-3 * u, -3.4 * u), Rp(3 * u, -3.4 * u), Rp(3 * u, 3.4 * u), Rp(-3 * u, 3.4 * u)], "#fbe3c4", 1 * u);
+    const sx = fx - ex + 1 * u, y0 = ey - 27 * u, y1 = ey + 15 * u; // a vertical scar through his right eye, top to bottom, with stitches
+    p.stroke([[sx + 1.5 * u, y0], [sx, ey], [sx - 1 * u, y1]], 2.6 * u, "#b8505c");
+    for (const yy of [y0 + 6 * u, ey - 9 * u, ey + 8 * u]) p.stroke([[sx - 3.2 * u, yy], [sx + 3.2 * u, yy + 0.8 * u]], 1.5 * u, "#b8505c");
   }
   if (FACEX.freckles) for (const sd of [-1, 1]) for (const [fx, fy] of [[24, 10], [30, 14], [27, 18]]) p.dot(cx + sd * fx * u, cy + fy * u, 1.5 * u, "#c9805a");
   if (FACEX.chops) for (const side of [-1, 1]) { // mutton chops: fat white puffs from the ears down the cheeks, flaring out

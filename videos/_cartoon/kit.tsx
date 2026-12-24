@@ -218,3 +218,26 @@ export const subCut = (cam: { pos: THREE.Vector3; look: THREE.Vector3 }, t: numb
   const d = cam.pos.clone().sub(cam.look); d.applyAxisAngle(new THREE.Vector3(0, 1, 0), v[0] * sg); d.y *= v[1]; d.multiplyScalar(v[2]);
   cam.pos.copy(cam.look).add(d); return i;
 };
+
+/** Creator rule: key numbers count up (0 → v in `d` s from `a`, ease-out) with a pop at the end. German number format. */
+export const Num: React.FC<{ t: number; a: number; v: number; d?: number; dec?: number }> = ({ t, a, v, d = 0.8, dec = 0 }) => {
+  const u = cl((t - a) / d), e = 1 - (1 - u) ** 3, pop = u >= 1 ? 1 + 0.25 * Math.max(0, 1 - (t - a - d) / 0.25) : 1;
+  return <span style={{ display: "inline-block", transform: `scale(${pop})` }}>{(v * e).toLocaleString("de-DE", { minimumFractionDigits: dec, maximumFractionDigits: dec })}</span>;
+};
+
+/** Creator rule: drone flight between sets. At the end of a shot whose next shot is in another set (look targets > 8 apart),
+ *  the camera climbs out (last `up` s); the next shot starts high above the old set, flies over to the new set and dives in
+ *  (first `down` s). Returns the env to use (the old one for the first half of the dive), or undefined. Call after subCut. */
+export const droneHop = <E,>(cam: { pos: THREE.Vector3; look: THREE.Vector3 }, t: number, S: number[], k: number,
+  SH: { pos: K3[]; look: K3[]; env: E; pov?: unknown }[], up = 0.45, down = 0.8): E | undefined => {
+  const end = (q: K3[]) => V(...q[q.length - 1]), high = (l: THREE.Vector3) => l.clone().add(V(0, 9, 7));
+  const far = (a: number, b: number) => !!SH[a] && !!SH[b] && !SH[a].pov && !SH[b].pov && end(SH[a].look).distanceTo(V(...SH[b].look[0])) > 8;
+  if (far(k, k + 1) && t > S[k + 1] - up) { const e = ((t - (S[k + 1] - up)) / up) ** 2; cam.pos.lerp(high(cam.look), e); return undefined; }
+  if (k > 0 && far(k - 1, k) && t < S[k] + down) {
+    const u = (t - S[k]) / down, e = u * u * (3 - 2 * u), la = end(SH[k - 1].look), lb = cam.look.clone();
+    const A = high(la), M = la.clone().lerp(lb, 0.5).add(V(0, 16, 0)), B = cam.pos.clone();
+    cam.pos.copy(A.multiplyScalar((1 - e) ** 2).add(M.multiplyScalar(2 * (1 - e) * e)).add(B.multiplyScalar(e * e)));
+    cam.look.copy(la.lerp(lb, e)); return u < 0.5 ? SH[k - 1].env : undefined;
+  }
+  return undefined;
+};
