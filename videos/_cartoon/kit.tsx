@@ -199,6 +199,11 @@ export const makePov = (root: THREE.Object3D, sleeve = "#f08a2c", item?: THREE.T
 };
 /** Hände an die Kamera hängen; reach 0..1 hebt die Hände (z. B. greifen), bob = leichtes Gehen */
 export const placePov = (p: ReturnType<typeof makePov>, pos: THREE.Vector3, look: THREE.Vector3, t: number, on: boolean, reach = 0) => {
-  p.g.visible = on; if (!on) return; p.g.position.copy(pos); p.g.lookAt(look); p.g.translateY(Math.sin(t * 2.2) * 0.008);
+  p.g.visible = on; if (!on) return;
+  // Kopf wie ein Mensch: Schritt-Wippen, Atmen, langsames Umschauen + kleine Blicksprünge (verändert pos/look der Kamera mit)
+  const fwd = look.clone().sub(pos), d = fwd.length(), side = V(-fwd.z, 0, fwd.x).normalize();
+  pos.y += Math.sin(t * 4.4) * 0.018 + Math.sin(t * 1.3) * 0.006; pos.addScaledVector(side, Math.sin(t * 2.2) * 0.012);
+  look.addScaledVector(side, d * (Math.sin(t * 0.8) * 0.16 + Math.sin(t * 2.9) * 0.03)); look.y += d * (Math.sin(t * 0.6 + 1) * 0.06 + Math.sin(t * 3.7) * 0.01);
+  p.g.position.copy(pos); p.g.lookAt(look); p.g.translateY(Math.sin(t * 2.2) * 0.008);
   p.hands.forEach((h, i) => { h.position.set((i ? 1 : -1) * (0.15 - reach * 0.05), -0.25 + reach * 0.1, 0.6 + reach * 0.05); });
 };
