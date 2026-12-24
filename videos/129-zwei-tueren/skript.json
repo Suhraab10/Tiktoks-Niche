@@ -1,128 +1,128 @@
 [
  {
   "who": "N",
-  "text": "Zwei Türen. Du musst durch eine. Welche nimmst du?",
-  "tts": "Zwei Türen. Du musst durch eine. Welche nimmst du?",
-  "pause_after": 0.2
+  "text": "Zwei Türen, und hinter einer wartet etwas richtig Schlimmes. Welche nimmst du?",
+  "tts": "Zwei Türen, und hinter einer wartet etwas richtig Schlimmes. Welche nimmst du?",
+  "pause_after": 0.1
  },
  {
   "who": "N",
   "text": "Was würdest du eher nehmen?",
   "tts": "Was würdest du eher nehmen?",
-  "pause_after": 0.2
+  "pause_after": 0.1
  },
  {
   "who": "N",
-  "text": "Runde eins. Links: zehn Meter barfuß über glühend heiße Steine.",
-  "tts": "Runde eins. Links: zehn Meter barfuß über glühend heiße Steine.",
-  "pause_after": 0.2
+  "text": "Runde eins: links zehn Meter barfuß über glühend heiße Steine,",
+  "tts": "Runde eins: links zehn Meter barfuß über glühend heiße Steine,",
+  "pause_after": 0.1
  },
  {
   "who": "N",
-  "text": "Rechts: zehn Meter barfuß über ein Nagelbett.",
-  "tts": "Rechts: zehn Meter barfuß über ein Nagelbett.",
-  "pause_after": 0.2
+  "text": "rechts zehn Meter barfuß über ein Nagelbett.",
+  "tts": "rechts zehn Meter barfuß über ein Nagelbett.",
+  "pause_after": 0.1
  },
  {
   "who": "N",
-  "text": "Drei. Zwei. Eins. Entscheide dich!",
-  "tts": "Drei. Zwei. Eins. Entscheide dich!",
-  "pause_after": 0.2
+  "text": "Drei, zwei, eins, entscheide dich!",
+  "tts": "Drei, zwei, eins, entscheide dich!",
+  "pause_after": 0.1
  },
  {
   "who": "N",
-  "text": "Die meisten Leute hätten die Nägel genommen. Fünfundsechzig Prozent.",
-  "tts": "Die meisten Leute hätten die Nägel genommen. Fünfundsechzig Prozent.",
-  "pause_after": 0.2
+  "text": "Die meisten hätten die Nägel genommen, fünfundsechzig Prozent.",
+  "tts": "Die meisten hätten die Nägel genommen, fünfundsechzig Prozent.",
+  "pause_after": 0.1
  },
  {
   "who": "N",
   "text": "Und das ist richtig!",
   "tts": "Und das ist richtig!",
-  "pause_after": 0.2
+  "pause_after": 0.1
  },
  {
   "who": "N",
-  "text": "Bei vielen Nägeln verteilt sich dein Gewicht. Jeder Nagel drückt nur ein bisschen.",
-  "tts": "Bei vielen Nägeln verteilt sich dein Gewicht. Jeder Nagel drückt nur ein bisschen.",
-  "pause_after": 0.2
+  "text": "Bei vielen Nägeln verteilt sich dein Gewicht, und jeder Nagel drückt nur ein bisschen.",
+  "tts": "Bei vielen Nägeln verteilt sich dein Gewicht, und jeder Nagel drückt nur ein bisschen.",
+  "pause_after": 0.1
  },
  {
   "who": "N",
-  "text": "Heiße Steine dagegen speichern Hitze. Nach drei Schritten: Brandblasen.",
-  "tts": "Heiße Steine dagegen speichern Hitze. Nach drei Schritten: Brandblasen.",
-  "pause_after": 0.2
+  "text": "Heiße Steine dagegen speichern die Hitze, und nach drei Schritten hast du Brandblasen.",
+  "tts": "Heiße Steine dagegen speichern die Hitze, und nach drei Schritten hast du Brandblasen.",
+  "pause_after": 0.1
  },
  {
   "who": "N",
-  "text": "Runde zwei. Und die ist heikel.",
-  "tts": "Runde zwei. Und die ist heikel.",
-  "pause_after": 0.2
+  "text": "Runde zwei wird richtig heikel.",
+  "tts": "Runde zwei wird richtig heikel.",
+  "pause_after": 0.1
  },
  {
   "who": "N",
-  "text": "Links: fünf Minuten im Ring gegen Muhammad Ali. In seiner besten Zeit.",
-  "tts": "Links: fünf Minuten im Ring gegen Muhammad Ali. In seiner besten Zeit.",
-  "pause_after": 0.2
+  "text": "Links fünf Minuten im Ring gegen Muhammad Ali in seiner besten Zeit,",
+  "tts": "Links fünf Minuten im Ring gegen Muhammad Ali in seiner besten Zeit,",
+  "pause_after": 0.1
  },
  {
   "who": "N",
-  "text": "Rechts: fünf Minuten im Gehege mit zwei hungrigen Löwen.",
-  "tts": "Rechts: fünf Minuten im Gehege mit zwei hungrigen Löwen.",
-  "pause_after": 0.2
+  "text": "rechts fünf Minuten im Gehege mit zwei hungrigen Löwen.",
+  "tts": "rechts fünf Minuten im Gehege mit zwei hungrigen Löwen.",
+  "pause_after": 0.1
  },
  {
   "who": "N",
-  "text": "Drei. Zwei. Eins!",
-  "tts": "Drei. Zwei. Eins!",
-  "pause_after": 0.2
+  "text": "Drei, zwei, eins!",
+  "tts": "Drei, zwei, eins!",
+  "pause_after": 0.1
  },
  {
   "who": "N",
-  "text": "Die meisten Leute hätten Ali genommen. Achtzig Prozent.",
-  "tts": "Die meisten Leute hätten Ali genommen. Achtzig Prozent.",
-  "pause_after": 0.2
+  "text": "Die meisten hätten Ali genommen, achtzig Prozent.",
+  "tts": "Die meisten hätten Ali genommen, achtzig Prozent.",
+  "pause_after": 0.1
  },
  {
   "who": "N",
-  "text": "Gute Wahl. Ali haut dich vielleicht k. o. Aber dann ist Schluss. Der Ringrichter passt auf.",
-  "tts": "Gute Wahl. Ali haut dich vielleicht kah oh Aber dann ist Schluss. Der Ringrichter passt auf.",
-  "pause_after": 0.2
+  "text": "Gute Wahl, denn Ali haut dich vielleicht k. o., aber dann ist Schluss, weil der Ringrichter aufpasst.",
+  "tts": "Gute Wahl, denn Ali haut dich vielleicht k. o., aber dann ist Schluss, weil der Ringrichter aufpasst.",
+  "pause_after": 0.1
  },
  {
   "who": "N",
   "text": "Bei den Löwen gibt es keinen Ringrichter.",
   "tts": "Bei den Löwen gibt es keinen Ringrichter.",
-  "pause_after": 0.2
+  "pause_after": 0.1
  },
  {
   "who": "N",
-  "text": "Ein Löwe wiegt bis zu zweihundertfünfzig Kilo. Und er ist viel schneller als du.",
-  "tts": "Ein Löwe wiegt bis zu zweihundertfünfzig Kilo. Und er ist viel schneller als du.",
-  "pause_after": 0.2
+  "text": "Ein Löwe wiegt bis zu zweihundertfünfzig Kilo und ist viel schneller als du.",
+  "tts": "Ein Löwe wiegt bis zu zweihundertfünfzig Kilo und ist viel schneller als du.",
+  "pause_after": 0.1
  },
  {
   "who": "N",
-  "text": "Fünf Minuten wären da sehr, sehr lang.",
-  "tts": "Fünf Minuten wären da sehr, sehr lang.",
-  "pause_after": 0.2
+  "text": "Da wären fünf Minuten sehr, sehr lang.",
+  "tts": "Da wären fünf Minuten sehr, sehr lang.",
+  "pause_after": 0.1
  },
  {
   "who": "N",
   "text": "Was hättest du genommen? Schreib es in die Kommentare.",
   "tts": "Was hättest du genommen? Schreib es in die Kommentare.",
-  "pause_after": 0.2
+  "pause_after": 0.1
  },
  {
   "who": "N",
-  "text": "Und Runde drei? Die ist noch heftiger.",
-  "tts": "Und Runde drei? Die ist noch heftiger.",
-  "pause_after": 0.2
+  "text": "Und Runde drei ist noch heftiger.",
+  "tts": "Und Runde drei ist noch heftiger.",
+  "pause_after": 0.1
  },
  {
   "who": "N",
   "text": "Folg mir, sonst verpasst du das nächste Rätsel!",
   "tts": "Folg mir, sonst verpasst du das nächste Rätsel!",
-  "pause_after": 0.2
+  "pause_after": 0.1
  }
 ]

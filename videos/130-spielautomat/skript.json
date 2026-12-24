@@ -1,110 +1,110 @@
 [
  {
   "who": "N",
-  "text": "Komm schon. Komm schon. Drei Siebenen!",
-  "tts": "Komm schon. Komm schon. Drei Siebenen!",
-  "pause_after": 0.2
+  "text": "Dieser Automat trickst dein Gehirn aus, und du merkst es nicht. Komm schon, drei Siebenen!",
+  "tts": "Dieser Automat trickst dein Gehirn aus, und du merkst es nicht. Komm schon, drei Siebenen!",
+  "pause_after": 0.1
  },
  {
   "who": "N",
-  "text": "Stopp. Stopp. Und … Stopp!",
-  "tts": "Stopp. Stopp. Und … Stopp!",
-  "pause_after": 0.2
+  "text": "Stopp, stopp, und stopp!",
+  "tts": "Stopp, stopp, und stopp!",
+  "pause_after": 0.1
  },
  {
   "who": "N",
-  "text": "Kirsche. So knapp!",
-  "tts": "Kirsche. So knapp!",
-  "pause_after": 0.2
+  "text": "Kirsche, so knapp!",
+  "tts": "Kirsche, so knapp!",
+  "pause_after": 0.1
  },
  {
   "who": "N",
   "text": "Warum machen Spielautomaten eigentlich so glücklich?",
   "tts": "Warum machen Spielautomaten eigentlich so glücklich?",
-  "pause_after": 0.2
+  "pause_after": 0.1
  },
  {
   "who": "N",
-  "text": "Gleich siehst du, wie der Automat dich austrickst.",
-  "tts": "Gleich siehst du, wie der Automat dich austrickst.",
-  "pause_after": 0.2
+  "text": "Gleich siehst du, wie genau der Trick funktioniert.",
+  "tts": "Gleich siehst du, wie genau der Trick funktioniert.",
+  "pause_after": 0.1
  },
  {
   "who": "N",
-  "text": "Schuld ist ein Stoff in deinem Kopf: Dopamin. Er wird ausgeschüttet, wenn du etwas Gutes erwartest.",
-  "tts": "Schuld ist ein Stoff in deinem Kopf: Dopamin. Er wird ausgeschüttet, wenn du etwas Gutes erwartest.",
-  "pause_after": 0.2
+  "text": "Schuld ist ein Stoff in deinem Kopf, das Dopamin, und er wird ausgeschüttet, wenn du etwas Gutes erwartest.",
+  "tts": "Schuld ist ein Stoff in deinem Kopf, das Dopamin, und er wird ausgeschüttet, wenn du etwas Gutes erwartest.",
+  "pause_after": 0.1
  },
  {
   "who": "N",
-  "text": "Dopamin ist kein Glücksstoff. Es ist ein Vorfreude-Stoff.",
-  "tts": "Dopamin ist kein Glücksstoff. Es ist ein Vorfreude-Stoff.",
-  "pause_after": 0.2
+  "text": "Dopamin ist kein Glücksstoff, sondern ein Vorfreude-Stoff.",
+  "tts": "Dopamin ist kein Glücksstoff, sondern ein Vorfreude-Stoff.",
+  "pause_after": 0.1
  },
  {
   "who": "N",
-  "text": "Am meisten Dopamin gibt es nicht beim Gewinnen. Sondern kurz davor, wenn die Walzen noch drehen. Genau dieses Kribbeln macht süchtig.",
-  "tts": "Am meisten Dopamin gibt es nicht beim Gewinnen. Sondern kurz davor, wenn die Walzen noch drehen. Genau dieses Kribbeln macht süchtig.",
-  "pause_after": 0.2
+  "text": "Am meisten Dopamin gibt es nicht beim Gewinnen, sondern kurz davor, wenn die Walzen noch drehen. Genau dieses Kribbeln macht süchtig.",
+  "tts": "Am meisten Dopamin gibt es nicht beim Gewinnen, sondern kurz davor, wenn die Walzen noch drehen. Genau dieses Kribbeln macht süchtig.",
+  "pause_after": 0.1
  },
  {
   "who": "N",
   "text": "Trick eins: Du weißt nie, wann der Gewinn kommt.",
   "tts": "Trick eins: Du weißt nie, wann der Gewinn kommt.",
-  "pause_after": 0.2
+  "pause_after": 0.1
  },
  {
   "who": "N",
-  "text": "Forscher haben das mit Tauben getestet. Gab es nur manchmal Futter, pickten sie wie verrückt. Bekamen sie jedes Mal Futter, wurden sie ganz entspannt.",
-  "tts": "Forscher haben das mit Tauben getestet. Gab es nur manchmal Futter, pickten sie wie verrückt. Bekamen sie jedes Mal Futter, wurden sie ganz entspannt.",
-  "pause_after": 0.2
+  "text": "Forscher haben das mit Tauben getestet. Gab es nur manchmal Futter, pickten sie wie verrückt, und bekamen sie jedes Mal Futter, wurden sie ganz entspannt.",
+  "tts": "Forscher haben das mit Tauben getestet. Gab es nur manchmal Futter, pickten sie wie verrückt, und bekamen sie jedes Mal Futter, wurden sie ganz entspannt.",
+  "pause_after": 0.1
  },
  {
   "who": "N",
-  "text": "Trick zwei: der Beinahe-Gewinn. Sieben, Sieben, Kirsche.",
-  "tts": "Trick zwei: der Beinahe-Gewinn. Sieben, Sieben, Kirsche.",
-  "pause_after": 0.2
+  "text": "Trick zwei ist der Beinahe-Gewinn: Sieben, Sieben, Kirsche.",
+  "tts": "Trick zwei ist der Beinahe-Gewinn: Sieben, Sieben, Kirsche.",
+  "pause_after": 0.1
  },
  {
   "who": "N",
-  "text": "Dein Gehirn reagiert darauf fast wie auf einen echten Gewinn. Also drückst du nochmal. Obwohl du in Wahrheit gar nichts gewonnen hast.",
-  "tts": "Dein Gehirn reagiert darauf fast wie auf einen echten Gewinn. Also drückst du nochmal. Obwohl du in Wahrheit gar nichts gewonnen hast.",
-  "pause_after": 0.2
+  "text": "Dein Gehirn reagiert darauf fast wie auf einen echten Gewinn, also drückst du nochmal, obwohl du in Wahrheit gar nichts gewonnen hast.",
+  "tts": "Dein Gehirn reagiert darauf fast wie auf einen echten Gewinn, also drückst du nochmal, obwohl du in Wahrheit gar nichts gewonnen hast.",
+  "pause_after": 0.1
  },
  {
   "who": "N",
-  "text": "Trick drei: Lichter und Musik. Du setzt einen Euro und gewinnst fünfzig Cent.",
-  "tts": "Trick drei: Lichter und Musik. Du setzt einen Euro und gewinnst fünfzig Cent.",
-  "pause_after": 0.2
+  "text": "Trick drei sind Lichter und Musik. Du setzt einen Euro und gewinnst fünfzig Cent.",
+  "tts": "Trick drei sind Lichter und Musik. Du setzt einen Euro und gewinnst fünfzig Cent.",
+  "pause_after": 0.1
  },
  {
   "who": "N",
-  "text": "Eigentlich hast du verloren. Aber der Automat feiert, als hättest du gewonnen. Dein Gehirn merkt den Unterschied kaum.",
-  "tts": "Eigentlich hast du verloren. Aber der Automat feiert, als hättest du gewonnen. Dein Gehirn merkt den Unterschied kaum.",
-  "pause_after": 0.2
+  "text": "Eigentlich hast du verloren, aber der Automat feiert, als hättest du gewonnen, und dein Gehirn merkt den Unterschied kaum.",
+  "tts": "Eigentlich hast du verloren, aber der Automat feiert, als hättest du gewonnen, und dein Gehirn merkt den Unterschied kaum.",
+  "pause_after": 0.1
  },
  {
   "who": "N",
-  "text": "Und am Ende? Der Automat ist so gebaut, dass auf Dauer immer er gewinnt. Von jedem Euro behält er im Schnitt einen Teil.",
-  "tts": "Und am Ende? Der Automat ist so gebaut, dass auf Dauer immer er gewinnt. Von jedem Euro behält er im Schnitt einen Teil.",
-  "pause_after": 0.2
+  "text": "Und am Ende ist der Automat so gebaut, dass auf Dauer immer er gewinnt, denn von jedem Euro behält er im Schnitt einen Teil.",
+  "tts": "Und am Ende ist der Automat so gebaut, dass auf Dauer immer er gewinnt, denn von jedem Euro behält er im Schnitt einen Teil.",
+  "pause_after": 0.1
  },
  {
   "who": "N",
-  "text": "Das Glücksgefühl ist echt. Dein Geld ist trotzdem weg.",
-  "tts": "Das Glücksgefühl ist echt. Dein Geld ist trotzdem weg.",
-  "pause_after": 0.2
+  "text": "Das Glücksgefühl ist echt, aber dein Geld ist trotzdem weg.",
+  "tts": "Das Glücksgefühl ist echt, aber dein Geld ist trotzdem weg.",
+  "pause_after": 0.1
  },
  {
   "who": "N",
   "text": "Bist du auch schon mal auf einen Beinahe-Gewinn reingefallen? Schreib es in die Kommentare.",
   "tts": "Bist du auch schon mal auf einen Beinahe-Gewinn reingefallen? Schreib es in die Kommentare.",
-  "pause_after": 0.2
+  "pause_after": 0.1
  },
  {
   "who": "N",
   "text": "Folg mir, sonst verpasst du das nächste Rätsel!",
   "tts": "Folg mir, sonst verpasst du das nächste Rätsel!",
-  "pause_after": 0.2
+  "pause_after": 0.1
  }
 ]

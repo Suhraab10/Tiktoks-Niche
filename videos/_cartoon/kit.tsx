@@ -185,3 +185,20 @@ export const people = (i: number): Outfit => {
   const H = ["#2a1a10", "#8a5a2a", "#e8c86a", "#5a3420", "#1a1a1a"], SK = ["#fbeadf", "#ffe2c2", "#f5c9a0", "#c99067", "#8a5a3a"];
   return { jacket: J[i % 8], pants: P[i % 4], boots: "#f4f1ea", hat: i % 3 ? "hair" : null, hair: H[i % 5], skin: SK[(i * 3) % 5], build: i % 4 === 0 ? "stout" : i % 4 === 1 ? "tall" : "adult" };
 };
+
+// ---------------- Ego-Perspektive (Creator-Wunsch): eigene Hände unten im Bild ----------------
+/** Hände + Ärmel als Gruppe; `item` (optional) ist eine Textur, die die Hände halten. Mit placePov jedes Frame an die Kamera hängen. */
+export const makePov = (root: THREE.Object3D, sleeve = "#f08a2c", item?: THREE.Texture, itemW = 0.3, itemH = 0.22) => {
+  const g = group(root, 0, 0, 0); const sk = T("#f5c8a0", { emissive: "#f5c8a0", emissiveIntensity: 0.45, own: true }), sl = T(sleeve, { emissive: sleeve, emissiveIntensity: 0.3, own: true });
+  const hands = [-1, 1].map((s) => { const h = group(g, s * 0.15, -0.25, 0.6); const a = V(s * 0.09, -0.24, -0.26), len = a.length(); const arm = cyl(h, 0.026, 0.032, len, sl, a.x / 2, a.y / 2, a.z / 2, 12); arm.quaternion.setFromUnitVectors(V(0, 1, 0), a.clone().normalize());
+    const palm = sph(h, 0.032, sk, 0, 0, 0); palm.scale.set(1, 1.15, 0.7); sph(h, 0.014, sk, -s * 0.03, 0.018, -0.006); for (let f = 0; f < 3; f++) sph(h, 0.011, sk, s * (0.004 - f * 0.012), 0.038, -0.01); return h; });
+  let held: THREE.Mesh | null = null;
+  if (item) { held = new THREE.Mesh(new THREE.PlaneGeometry(itemW, itemH), new THREE.MeshBasicMaterial({ map: item, toneMapped: false })); held.position.set(0, -0.12, 0.6); held.rotation.set(-0.3, Math.PI, 0); g.add(held); }
+  g.traverse((o) => { o.castShadow = false; o.renderOrder = 5; }); g.visible = false;
+  return { g, hands, held };
+};
+/** Hände an die Kamera hängen; reach 0..1 hebt die Hände (z. B. greifen), bob = leichtes Gehen */
+export const placePov = (p: ReturnType<typeof makePov>, pos: THREE.Vector3, look: THREE.Vector3, t: number, on: boolean, reach = 0) => {
+  p.g.visible = on; if (!on) return; p.g.position.copy(pos); p.g.lookAt(look); p.g.translateY(Math.sin(t * 2.2) * 0.008);
+  p.hands.forEach((h, i) => { h.position.set((i ? 1 : -1) * (0.15 - reach * 0.05), -0.25 + reach * 0.1, 0.6 + reach * 0.05); });
+};

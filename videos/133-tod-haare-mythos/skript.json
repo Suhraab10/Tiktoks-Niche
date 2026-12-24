@@ -1,98 +1,98 @@
 [
  {
   "who": "N",
-  "text": "Mythos-Check! Hast du schon mal von diesem Mythos gehört?",
-  "tts": "Mythos-Check! Hast du schon mal von diesem Mythos gehört?",
-  "pause_after": 0.2
+  "text": "Mythos-Check: Wachsen Haare und Nägel nach dem Tod wirklich weiter?",
+  "tts": "Mythos-Check: Wachsen Haare und Nägel nach dem Tod wirklich weiter?",
+  "pause_after": 0.1
  },
  {
   "who": "N",
-  "text": "Nach dem Tod wachsen Haare und Fingernägel einfach weiter! Manche sagen sogar, Opa Heinz bekommt im Grab noch einen richtigen Bart.",
-  "tts": "Nach dem Tod wachsen Haare und Fingernägel einfach weiter! Manche sagen sogar, Opa Heinz bekommt im Grab noch einen richtigen Bart.",
-  "pause_after": 0.2
+  "text": "Viele glauben das, und manche sagen sogar, Opa Heinz bekommt im Grab noch einen richtigen Bart.",
+  "tts": "Viele glauben das, und manche sagen sogar, Opa Heinz bekommt im Grab noch einen richtigen Bart.",
+  "pause_after": 0.1
  },
  {
   "who": "N",
   "text": "Stimmt das wirklich?",
   "tts": "Stimmt das wirklich?",
-  "pause_after": 0.2
+  "pause_after": 0.1
  },
  {
   "who": "N",
-  "text": "Gleich siehst du, was da wirklich passiert. Denn es ist ein Trick.",
-  "tts": "Gleich siehst du, was da wirklich passiert. Denn es ist ein Trick.",
-  "pause_after": 0.2
+  "text": "Gleich siehst du, was da wirklich passiert, denn es ist ein Trick.",
+  "tts": "Gleich siehst du, was da wirklich passiert, denn es ist ein Trick.",
+  "pause_after": 0.1
  },
  {
   "who": "N",
   "text": "Damit ein Haar wächst, muss dein Körper ständig neue Zellen bauen.",
   "tts": "Damit ein Haar wächst, muss dein Körper ständig neue Zellen bauen.",
-  "pause_after": 0.2
+  "pause_after": 0.1
  },
  {
   "who": "N",
-  "text": "Dafür braucht er Energie und Sauerstoff. Beides bringt dein Blut.",
-  "tts": "Dafür braucht er Energie und Sauerstoff. Beides bringt dein Blut.",
-  "pause_after": 0.2
+  "text": "Dafür braucht er Energie und Sauerstoff, und beides bringt dein Blut.",
+  "tts": "Dafür braucht er Energie und Sauerstoff, und beides bringt dein Blut.",
+  "pause_after": 0.1
  },
  {
   "who": "N",
-  "text": "Nach dem Tod hört das Herz auf zu schlagen. Kein Blut, kein Sauerstoff. Ohne Sauerstoff sterben die Zellen nach ein paar Stunden ab.",
-  "tts": "Nach dem Tod hört das Herz auf zu schlagen. Kein Blut, kein Sauerstoff. Ohne Sauerstoff sterben die Zellen nach ein paar Stunden ab.",
-  "pause_after": 0.2
+  "text": "Nach dem Tod hört das Herz auf zu schlagen, kein Blut, kein Sauerstoff, und ohne Sauerstoff sterben die Zellen nach ein paar Stunden ab.",
+  "tts": "Nach dem Tod hört das Herz auf zu schlagen, kein Blut, kein Sauerstoff, und ohne Sauerstoff sterben die Zellen nach ein paar Stunden ab.",
+  "pause_after": 0.1
  },
  {
   "who": "N",
-  "text": "Die Zellen können nichts mehr bauen. Also wächst auch kein Haar mehr. Kein einziger Millimeter.",
-  "tts": "Die Zellen können nichts mehr bauen. Also wächst auch kein Haar mehr. Kein einziger Millimeter.",
-  "pause_after": 0.2
+  "text": "Die Zellen können nichts mehr bauen, also wächst auch kein Haar mehr, kein einziger Millimeter.",
+  "tts": "Die Zellen können nichts mehr bauen, also wächst auch kein Haar mehr, kein einziger Millimeter.",
+  "pause_after": 0.1
  },
  {
   "who": "N",
   "text": "Aber warum sehen Haare und Nägel dann länger aus?",
   "tts": "Aber warum sehen Haare und Nägel dann länger aus?",
-  "pause_after": 0.2
+  "pause_after": 0.1
  },
  {
   "who": "N",
-  "text": "Die Haut trocknet aus. Und dabei zieht sie sich zusammen. Wie eine Weintraube, die zur Rosine wird.",
-  "tts": "Die Haut trocknet aus. Und dabei zieht sie sich zusammen. Wie eine Weintraube, die zur Rosine wird.",
-  "pause_after": 0.2
+  "text": "Die Haut trocknet aus und zieht sich dabei zusammen, wie eine Weintraube, die zur Rosine wird.",
+  "tts": "Die Haut trocknet aus und zieht sich dabei zusammen, wie eine Weintraube, die zur Rosine wird.",
+  "pause_after": 0.1
  },
  {
   "who": "N",
-  "text": "Am Kinn wird die Haut flacher. Die Bartstoppeln stehen dann weiter heraus. Deshalb sah es früher so aus, als hätte der Tote einen Bart bekommen.",
-  "tts": "Am Kinn wird die Haut flacher. Die Bartstoppeln stehen dann weiter heraus. Deshalb sah es früher so aus, als hätte der Tote einen Bart bekommen.",
-  "pause_after": 0.2
+  "text": "Am Kinn wird die Haut flacher, und die Bartstoppeln stehen weiter heraus. Deshalb sah es früher so aus, als hätte der Tote einen Bart bekommen.",
+  "tts": "Am Kinn wird die Haut flacher, und die Bartstoppeln stehen weiter heraus. Deshalb sah es früher so aus, als hätte der Tote einen Bart bekommen.",
+  "pause_after": 0.1
  },
  {
   "who": "N",
-  "text": "An den Fingern zieht sich die Haut von den Nägeln zurück. So wirken die Nägel länger. Nur ein paar Millimeter, aber man sieht es.",
-  "tts": "An den Fingern zieht sich die Haut von den Nägeln zurück. So wirken die Nägel länger. Nur ein paar Millimeter, aber man sieht es.",
-  "pause_after": 0.2
+  "text": "An den Fingern zieht sich die Haut von den Nägeln zurück, so wirken die Nägel länger, nur ein paar Millimeter, aber man sieht es.",
+  "tts": "An den Fingern zieht sich die Haut von den Nägeln zurück, so wirken die Nägel länger, nur ein paar Millimeter, aber man sieht es.",
+  "pause_after": 0.1
  },
  {
   "who": "N",
-  "text": "Die Haare sind also nicht gewachsen. Die Haut ist geschrumpft.",
-  "tts": "Die Haare sind also nicht gewachsen. Die Haut ist geschrumpft.",
-  "pause_after": 0.2
+  "text": "Die Haare sind also nicht gewachsen, die Haut ist geschrumpft.",
+  "tts": "Die Haare sind also nicht gewachsen, die Haut ist geschrumpft.",
+  "pause_after": 0.1
  },
  {
   "who": "N",
   "text": "Mythos-Check: falsch! Nach dem Tod wächst gar nichts mehr.",
   "tts": "Mythos-Check: falsch! Nach dem Tod wächst gar nichts mehr.",
-  "pause_after": 0.2
+  "pause_after": 0.1
  },
  {
   "who": "N",
   "text": "Welchen Mythos soll ich als Nächstes checken? Schreib es in die Kommentare.",
   "tts": "Welchen Mythos soll ich als Nächstes checken? Schreib es in die Kommentare.",
-  "pause_after": 0.2
+  "pause_after": 0.1
  },
  {
   "who": "N",
   "text": "Folg mir, sonst verpasst du das nächste Rätsel!",
   "tts": "Folg mir, sonst verpasst du das nächste Rätsel!",
-  "pause_after": 0.2
+  "pause_after": 0.1
  }
 ]

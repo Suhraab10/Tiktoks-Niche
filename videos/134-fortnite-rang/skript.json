@@ -2,116 +2,139 @@
  {
   "who": "N",
   "text": "In dieser Stadt bestimmt dein Fortnite-Rang, wie du lebst.",
-  "tts": "In dieser Stadt bestimmt dein Fortnite-Rang, wie du lebst."
+  "tts": "In dieser Stadt bestimmt dein Fortnite-Rang, wie du lebst.",
+  "pause_after": 0.1
  },
  {
   "who": "N",
-  "text": "Und du? Du bist Bronze.",
-  "tts": "Und du? Du bist Bronze."
+  "text": "Und du bist leider Bronze.",
+  "tts": "Und du bist leider Bronze.",
+  "pause_after": 0.1
  },
  {
   "who": "N",
   "text": "Gleich siehst du, wie du in einer einzigen Nacht ganz nach oben kommst.",
-  "tts": "Gleich siehst du, wie du in einer einzigen Nacht ganz nach oben kommst."
+  "tts": "Gleich siehst du, wie du in einer einzigen Nacht ganz nach oben kommst.",
+  "pause_after": 0.1
  },
  {
   "who": "N",
-  "text": "Bronze wohnt in Hütten aus Wellblech. Die Dusche ist ein Eimer.",
-  "tts": "Bronze wohnt in Hütten aus Wellblech. Die Dusche ist ein Eimer."
+  "text": "Bronze wohnt in Hütten aus Wellblech, und die Dusche ist ein Eimer.",
+  "tts": "Bronze wohnt in Hütten aus Wellblech, und die Dusche ist ein Eimer.",
+  "pause_after": 0.1
  },
  {
   "who": "N",
-  "text": "Silber bekommt ein kleines Zimmer. Gold schon eine Wohnung mit Balkon.",
-  "tts": "Silber bekommt ein kleines Zimmer. Gold schon eine Wohnung mit Balkon."
+  "text": "Silber bekommt ein kleines Zimmer, Gold schon eine Wohnung mit Balkon.",
+  "tts": "Silber bekommt ein kleines Zimmer, Gold schon eine Wohnung mit Balkon.",
+  "pause_after": 0.1
  },
  {
   "who": "N",
-  "text": "Platin fährt E-Scooter. Diamant wohnt im Reihenhaus mit Garten.",
-  "tts": "Platin fährt E-Scooter. Diamant wohnt im Reihenhaus mit Garten."
+  "text": "Platin fährt E-Scooter, Diamant wohnt im Reihenhaus mit Garten.",
+  "tts": "Platin fährt E-Scooter, Diamant wohnt im Reihenhaus mit Garten.",
+  "pause_after": 0.1
  },
  {
   "who": "N",
   "text": "Elite und Champion haben Villen mit Pool und Sportwagen.",
-  "tts": "Elite und Champion haben Villen mit Pool und Sportwagen."
+  "tts": "Elite und Champion haben Villen mit Pool und Sportwagen.",
+  "pause_after": 0.1
  },
  {
   "who": "N",
-  "text": "Und ganz oben: Unreal. Penthouse, Privatjet und ein roter Teppich vor jeder Tür.",
-  "tts": "Und ganz oben: Unreal. Penthouse, Privatjet und ein roter Teppich vor jeder Tür."
+  "text": "Und ganz oben steht Unreal, mit Penthouse, Privatjet und einem roten Teppich vor jeder Tür.",
+  "tts": "Und ganz oben steht Unreal, mit Penthouse, Privatjet und einem roten Teppich vor jeder Tür.",
+  "pause_after": 0.1
  },
  {
   "who": "N",
-  "text": "Der reichste Mensch der Stadt ist RezonAy. Wenn er die Straße betritt, verbeugen sich alle.",
-  "tts": "Der reichste Mensch der Stadt ist Rezon Ay. Wenn er die Straße betritt, verbeugen sich alle."
+  "text": "Der reichste Mensch der Stadt ist RezonAy, und wenn er die Straße betritt, verbeugen sich alle.",
+  "tts": "Der reichste Mensch der Stadt ist RezonAy, und wenn er die Straße betritt, verbeugen sich alle.",
+  "pause_after": 0.1
  },
  {
   "who": "N",
-  "text": "Aber eines Tages hängt ein Plakat in deiner Schule: Fortnite-Schulturnier. Der Gewinner wird einen Tag lang Unreal.",
-  "tts": "Aber eines Tages hängt ein Plakat in deiner Schule: Fortnite-Schulturnier. Der Gewinner wird einen Tag lang Unreal."
+  "text": "Doch eines Tages hängt ein Plakat in deiner Schule, ein Fortnite-Schulturnier, und der Gewinner wird einen Tag lang Unreal.",
+  "tts": "Doch eines Tages hängt ein Plakat in deiner Schule, ein Fortnite-Schulturnier, und der Gewinner wird einen Tag lang Unreal.",
+  "pause_after": 0.1
  },
  {
   "who": "N",
-  "text": "Runde eins. Du baust eine Wand, editierst ein Fenster und triffst mit der Shotgun. Silber.",
-  "tts": "Runde eins. Du baust eine Wand, editierst ein Fenster und triffst mit der Shotgun. Silber."
+  "text": "Runde eins: Du baust eine Wand, editierst ein Fenster, triffst mit der Shotgun und wirst Silber.",
+  "tts": "Runde eins: Du baust eine Wand, editierst ein Fenster, triffst mit der Shotgun und wirst Silber.",
+  "pause_after": 0.1
  },
  {
   "who": "N",
-  "text": "Runde zwei. Der Sturm kommt näher. Du baust nach oben. Gold.",
-  "tts": "Runde zwei. Der Sturm kommt näher. Du baust nach oben. Gold."
+  "text": "Runde zwei: Der Sturm kommt näher, du baust nach oben und wirst Gold.",
+  "tts": "Runde zwei: Der Sturm kommt näher, du baust nach oben und wirst Gold.",
+  "pause_after": 0.1
  },
  {
   "who": "N",
   "text": "Deine Hütte bekommt plötzlich ein Dach.",
-  "tts": "Deine Hütte bekommt plötzlich ein Dach."
+  "tts": "Deine Hütte bekommt plötzlich ein Dach.",
+  "pause_after": 0.1
  },
  {
   "who": "N",
-  "text": "Halbfinale. Doppelte Rampe, schneller Edit. Diamant.",
-  "tts": "Halbfinale. Doppelte Rampe, schneller Edit. Diamant."
+  "text": "Im Halbfinale baust du eine doppelte Rampe, machst einen schnellen Edit und wirst Diamant.",
+  "tts": "Im Halbfinale baust du eine doppelte Rampe, machst einen schnellen Edit und wirst Diamant.",
+  "pause_after": 0.1
  },
  {
   "who": "N",
   "text": "Aus der Hütte wird ein Reihenhaus.",
-  "tts": "Aus der Hütte wird ein Reihenhaus."
+  "tts": "Aus der Hütte wird ein Reihenhaus.",
+  "pause_after": 0.1
  },
  {
   "who": "N",
-  "text": "Finale. Nur noch du und ein Gegner mit lila Unreal-Abzeichen. Er baut schneller als alle.",
-  "tts": "Finale. Nur noch du und ein Gegner mit lila Unreal-Abzeichen. Er baut schneller als alle."
+  "text": "Im Finale sind nur noch du und ein Gegner mit lila Unreal-Abzeichen, und er baut schneller als alle.",
+  "tts": "Im Finale sind nur noch du und ein Gegner mit lila Unreal-Abzeichen, und er baut schneller als alle.",
+  "pause_after": 0.1
  },
  {
   "who": "N",
-  "text": "Aber du bleibst ruhig. Ein letzter Schuss. Sieg!",
-  "tts": "Aber du bleibst ruhig. Ein letzter Schuss. Sieg!"
+  "text": "Aber du bleibst ruhig, ein letzter Schuss, und Sieg!",
+  "tts": "Aber du bleibst ruhig, ein letzter Schuss, und Sieg!",
+  "pause_after": 0.1
  },
  {
   "who": "N",
-  "text": "Champion. Unreal!",
-  "tts": "Champion. Unreal!"
+  "text": "Champion, und dann Unreal!",
+  "tts": "Champion, und dann Unreal!",
+  "pause_after": 0.1
  },
  {
   "who": "N",
-  "text": "Dein Haus wächst zur Villa, dann zum Penthouse. RezonAy klatscht dir sogar zu.",
-  "tts": "Dein Haus wächst zur Villa, dann zum Penthouse. Rezon Ay klatscht dir sogar zu."
+  "text": "Dein Haus wächst zur Villa, dann zum Penthouse, und RezonAy klatscht dir sogar zu.",
+  "tts": "Dein Haus wächst zur Villa, dann zum Penthouse, und RezonAy klatscht dir sogar zu.",
+  "pause_after": 0.1
  },
  {
   "who": "N",
-  "text": "Doch dann vibriert dein Handy: Neue Saison. Rang-Reset.",
-  "tts": "Doch dann vibriert dein Handy: Neue Saison. Rang-Reset."
+  "text": "Doch dann vibriert dein Handy: Neue Saison, Rang-Reset.",
+  "tts": "Doch dann vibriert dein Handy: Neue Saison, Rang-Reset.",
+  "pause_after": 0.1
  },
  {
   "who": "N",
-  "text": "Alle Abzeichen in der Stadt werden grau. Und du stehst wieder vor deiner Hütte.",
-  "tts": "Alle Abzeichen in der Stadt werden grau. Und du stehst wieder vor deiner Hütte."
+  "text": "Alle Abzeichen in der Stadt werden grau, und du stehst wieder vor deiner Hütte.",
+  "tts": "Alle Abzeichen in der Stadt werden grau, und du stehst wieder vor deiner Hütte.",
+  "pause_after": 0.1
  },
  {
   "who": "N",
   "text": "Welchen Rang hast du? Und wo würdest du wohnen? Schreib es in die Kommentare.",
-  "tts": "Welchen Rang hast du? Und wo würdest du wohnen? Schreib es in die Kommentare."
+  "tts": "Welchen Rang hast du? Und wo würdest du wohnen? Schreib es in die Kommentare.",
+  "pause_after": 0.1
  },
  {
   "who": "N",
   "text": "Folg mir, sonst verpasst du das nächste Rätsel!",
-  "tts": "Folg mir, sonst verpasst du das nächste Rätsel!"
+  "tts": "Folg mir, sonst verpasst du das nächste Rätsel!",
+  "pause_after": 0.1
  }
 ]

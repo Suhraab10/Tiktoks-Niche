@@ -164,33 +164,33 @@ const frame = (t: number, w: any): Frame => {
 const frameWithCam = (t: number, w: any): Frame => { const f = frame(t, w); const c = new THREE.Object3D(); c.position.copy(f.cam.pos); c.lookAt(f.cam.look); w.cam = c; [w.duBadge, w.foeBadge].forEach((b: THREE.Mesh) => b.lookAt(f.cam.pos)); return f; };
 
 const RankPop: React.FC<{ t: number; a: number; b: number; r: number; label: string }> = ({ t, a, b, r, label }) => (
-  <Pop t={t} a={a} b={b} top={230}><div style={{ display: "flex", flexDirection: "column", alignItems: "center" }}><Img src={RANKS[r]} style={{ width: 260 }} /><div style={txt(96, "#ffffff")}>{label}</div></div></Pop>);
+  <Pop t={t} a={a} b={b} top={440}><div style={{ display: "flex", flexDirection: "column", alignItems: "center" }}><Img src={RANKS[r]} style={{ width: 260 }} /><div style={txt(96, "#ffffff")}>{label}</div></div></Pop>);
 const Ov: React.FC = () => { const t = useT(); return (<>
-  <Pop t={t} a={S[0]} b={S[1]} top={240}><div style={txt(88, "#ffffff")}>In dieser Stadt bestimmt<br />dein <span style={{ color: "#a86aff" }}>Fortnite-Rang</span>,<br />wie du lebst 🏙️</div></Pop>
+  <Pop t={t} a={-1} b={S[1]} top={330}><div style={txt(88, "#ffffff")}>In dieser Stadt bestimmt<br />dein <span style={{ color: "#a86aff" }}>Fortnite-Rang</span>,<br />wie du lebst 🏙️</div></Pop>
   <RankPop t={t} a={W(1, "Bronze")} b={S[2]} r={0} label="Bronze 😩" />
-  <Pop t={t} a={S[2]} b={S[3]} top={280} rot={2}><div style={txt(84)}>Gleich: in <span style={{ color: "#ffe14a" }}>1 Nacht</span><br />ganz nach oben 🚀</div></Pop>
+  <Pop t={t} a={S[2]} b={S[3]} top={490} rot={2}><div style={txt(84)}>Gleich: in <span style={{ color: "#ffe14a" }}>1 Nacht</span><br />ganz nach oben 🚀</div></Pop>
   <RankPop t={t} a={S[3]} b={S[4]} r={0} label="Wellblech-Hütte" />
   <RankPop t={t} a={S[4]} b={W(4, "Gold")} r={1} label="kleines Zimmer" />
   <RankPop t={t} a={W(4, "Gold")} b={S[5]} r={2} label="Wohnung + Balkon" />
   <RankPop t={t} a={S[5]} b={W(5, "Diamant")} r={3} label="E-Scooter 🛴" />
   <RankPop t={t} a={W(5, "Diamant")} b={S[6]} r={4} label="Reihenhaus 🏡" />
-  <Pop t={t} a={S[6]} b={S[7]} top={230}><div style={{ display: "flex", justifyContent: "center", gap: 20 }}><Img src={RANKS[5]} style={{ width: 220 }} /><Img src={RANKS[6]} style={{ width: 220 }} /></div><div style={txt(84, "#ffffff")}>Villa + Pool 🏊</div></Pop>
+  <Pop t={t} a={S[6]} b={S[7]} top={440}><div style={{ display: "flex", justifyContent: "center", gap: 20 }}><Img src={RANKS[5]} style={{ width: 220 }} /><Img src={RANKS[6]} style={{ width: 220 }} /></div><div style={txt(84, "#ffffff")}>Villa + Pool 🏊</div></Pop>
   <RankPop t={t} a={W(7, "Unreal")} b={S[8]} r={7} label="Penthouse + Jet ✈️" />
-  <Pop t={t} a={W(8, "RezonAy")} b={S[9]} top={260}><Box bg="#241726" col="#ffe14a">👑 RezonAy</Box></Pop>
-  <Pop t={t} a={W(9, "Fortnite")} b={S[10]} top={250}><Box bg="#7a3ad8" col="#fff">🏆 Schulturnier</Box></Pop>
-  <Pop t={t} a={S[10]} b={W(10, "Silber")} top={240}><Box>Runde 1</Box></Pop>
+  <Pop t={t} a={W(8, "RezonAy")} b={S[9]} top={470}><Box bg="#241726" col="#ffe14a">👑 RezonAy</Box></Pop>
+  <Pop t={t} a={W(9, "Fortnite")} b={S[10]} top={460}><Box bg="#7a3ad8" col="#fff">🏆 Schulturnier</Box></Pop>
+  <Pop t={t} a={S[10]} b={W(10, "Silber")} top={450}><Box>Runde 1</Box></Pop>
   <RankPop t={t} a={W(10, "Silber")} b={S[11]} r={1} label="Silber!" />
-  <Pop t={t} a={S[11]} b={W(11, "Gold")} top={240}><Box bg="#a86aff" col="#fff">Runde 2 · Sturm 🌀</Box></Pop>
+  <Pop t={t} a={S[11]} b={W(11, "Gold")} top={450}><Box bg="#a86aff" col="#fff">Runde 2 · Sturm 🌀</Box></Pop>
   <RankPop t={t} a={W(11, "Gold")} b={S[12] + 1} r={2} label="Gold!" />
-  <Pop t={t} a={S[13]} b={W(13, "Diamant")} top={240}><Box>Halbfinale</Box></Pop>
+  <Pop t={t} a={S[13]} b={W(13, "Diamant")} top={450}><Box>Halbfinale</Box></Pop>
   <RankPop t={t} a={W(13, "Diamant")} b={S[14] + 1} r={4} label="Diamant!" />
-  <Pop t={t} a={S[15]} b={S[16]} top={240}><Box bg="#7a3ad8" col="#fff">FINALE 😳</Box></Pop>
-  <Pop t={t} a={W(16, "Sieg")} b={S[17]} top={260}><div style={txt(150, "#ffe14a")}>SIEG! 🏆</div></Pop>
+  <Pop t={t} a={S[15]} b={S[16]} top={450}><Box bg="#7a3ad8" col="#fff">FINALE 😳</Box></Pop>
+  <Pop t={t} a={W(16, "Sieg")} b={S[17]} top={470}><div style={txt(150, "#ffe14a")}>SIEG! 🏆</div></Pop>
   <RankPop t={t} a={S[17]} b={W(17, "Unreal")} r={6} label="Champion!" />
   <RankPop t={t} a={W(17, "Unreal")} b={S[18] + 1.5} r={7} label="UNREAL!" />
-  <Pop t={t} a={W(19, "Neue")} b={S[20]} top={260}><Box bg="#e2453c" col="#fff">📱 Neue Saison: Rang-Reset</Box></Pop>
-  <Pop t={t} a={S[21]} b={S[22]} top={240}><Box>Welchen Rang hast du?<br />Wo würdest du wohnen? 💬</Box></Pop>
-  <Pop t={t} a={S[22]} b={END} top={260}><Box bg="#e2453c" col="#fff">Folgen für mehr ➕</Box></Pop>
+  <Pop t={t} a={W(19, "Neue")} b={S[20]} top={470}><Box bg="#e2453c" col="#fff">📱 Neue Saison: Rang-Reset</Box></Pop>
+  <Pop t={t} a={S[21]} b={S[22]} top={450}><Box>Welchen Rang hast du?<br />Wo würdest du wohnen? 💬</Box></Pop>
+  <Pop t={t} a={S[22]} b={END} top={470}><Box bg="#e2453c" col="#fff">Folgen für mehr ➕</Box></Pop>
 </>); };
 // Bilder + Schrift laden, bevor die Szene gebaut wird (Canvas-Texturen brauchen beides)
 export const Film: React.FC = () => {

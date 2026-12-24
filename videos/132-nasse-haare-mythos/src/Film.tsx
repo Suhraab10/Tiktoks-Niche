@@ -137,20 +137,20 @@ const cl01 = (x: number) => Math.max(0, Math.min(1, x));
 SHOTS[4].env = SNOW; SHOTS[5].env = SNOW; SHOTS[6].env = POLE; SHOTS[8].env = LABE; SHOTS[9].env = LABE; SHOTS[10].env = PINK;
 
 const Ov: React.FC = () => { const t = useT(); return (<>
-  <Pop t={t} a={S[0]} b={S[1]} top={250}><Box bg="#ffe14a" size={90}>MYTHOS-CHECK 🔍</Box></Pop>
-  <Pop t={t} a={S[1]} b={S[2]} top={250}><div style={txt(84, "#ffffff")}>„Nicht mit <span style={{ color: "#6ad8ff" }}>nassen Haaren</span><br />raus, sonst wirst du krank!“</div></Pop>
-  <Pop t={t} a={W(2, "Aber")} b={S[3]} top={300}><div style={txt(110, "#ffe14a")}>Stimmt das? 🤔</div></Pop>
-  <Pop t={t} a={S[3]} b={S[4]} top={300} rot={2}><div style={txt(84)}>Gleich: der <span style={{ color: "#6ac84a" }}>wahre</span><br />Schuldige 👀</div></Pop>
-  <Pop t={t} a={W(4, "Viren")} b={S[5]} top={300}><Box bg="#6ac84a" col="#fff">🦠 Viren!</Box></Pop>
-  <Pop t={t} a={S[5]} b={S[6]} top={300}><div style={txt(96, "#ffffff")}>Kein Virus =<br /><span style={{ color: "#6ac84a" }}>keine Erkältung ✅</span></div></Pop>
-  <Pop t={t} a={W(6, "Antarktis")} b={W(6, "Bis")} top={280}><Box>🐧 Antarktis: kaum Schnupfen</Box></Pop>
-  <Pop t={t} a={W(6, "Bis")} b={S[7]} top={280}><Box bg="#e2453c" col="#fff">✈️ Neue Leute = neue Viren</Box></Pop>
-  <Pop t={t} a={W(8, "zwanzig")} b={S[9]} top={280}><Box>🧊 20 Minuten Eiswasser</Box></Pop>
-  <Pop t={t} a={W(9, "Dritte")} b={S[10]} top={250}><div style={{ display: "flex", gap: 30, justifyContent: "center" }}><Box bg="#3a7ad8" col="#fff">🧊 1 von 3 🤧</Box>{t > W(9, "Zehnte") ? <Box bg="#8a9aaa" col="#fff">1 von 10</Box> : null}</div></Pop>
-  <Pop t={t} a={W(10, "langsamer")} b={S[11]} top={280}><Box bg="#bfe8ff">🥶 Abwehr wird langsam</Box></Pop>
-  <Pop t={t} a={W(11, "drinnen")} b={S[12]} top={280}><Box>🛋️ Drinnen eng zusammen</Box></Pop>
+  <Pop t={t} a={-1} b={S[1]} top={330}><div style={{ display: "flex", flexDirection: "column", alignItems: "center" }}><Box bg="#ffe14a" size={64}>MYTHOS-CHECK 🔍</Box><div style={{ ...txt(100, "#ffffff"), marginTop: 16 }}>Machen <span style={{ color: "#6ad8ff" }}>nasse Haare</span><br />wirklich krank? 🥶</div></div></Pop>
+  <Pop t={t} a={S[1]} b={S[2]} top={460}><div style={txt(84, "#ffffff")}>„Nicht mit <span style={{ color: "#6ad8ff" }}>nassen Haaren</span><br />raus, sonst wirst du krank!“</div></Pop>
+  <Pop t={t} a={W(2, "Aber")} b={S[3]} top={510}><div style={txt(110, "#ffe14a")}>Stimmt das? 🤔</div></Pop>
+  <Pop t={t} a={S[3]} b={S[4]} top={510} rot={2}><div style={txt(84)}>Gleich: der <span style={{ color: "#6ac84a" }}>wahre</span><br />Schuldige 👀</div></Pop>
+  <Pop t={t} a={W(4, "Viren")} b={S[5]} top={510}><Box bg="#6ac84a" col="#fff">🦠 Viren!</Box></Pop>
+  <Pop t={t} a={S[5]} b={S[6]} top={510}><div style={txt(96, "#ffffff")}>Kein Virus =<br /><span style={{ color: "#6ac84a" }}>keine Erkältung ✅</span></div></Pop>
+  <Pop t={t} a={W(6, "Antarktis")} b={W(6, "Bis")} top={490}><Box>🐧 Antarktis: kaum Schnupfen</Box></Pop>
+  <Pop t={t} a={W(6, "Bis")} b={S[7]} top={490}><Box bg="#e2453c" col="#fff">✈️ Neue Leute = neue Viren</Box></Pop>
+  <Pop t={t} a={W(8, "zwanzig")} b={S[9]} top={490}><Box>🧊 20 Minuten Eiswasser</Box></Pop>
+  <Pop t={t} a={W(9, "Dritte")} b={S[10]} top={460}><div style={{ display: "flex", gap: 30, justifyContent: "center" }}><Box bg="#3a7ad8" col="#fff">🧊 1 von 3 🤧</Box>{t > W(9, "Zehnte") ? <Box bg="#8a9aaa" col="#fff">1 von 10</Box> : null}</div></Pop>
+  <Pop t={t} a={W(10, "langsamer")} b={S[11]} top={490}><Box bg="#bfe8ff">🥶 Abwehr wird langsam</Box></Pop>
+  <Pop t={t} a={W(11, "drinnen")} b={S[12]} top={490}><Box>🛋️ Drinnen eng zusammen</Box></Pop>
   <Stamp t={t} a={W(12, "halb")} b={S[13]} text="HALB WAHR" col="#f2a83a" />
-  <Pop t={t} a={S[13]} b={S[14]} top={250}><Box>Was hat deine Mama<br />dir noch erzählt? 💬</Box></Pop>
-  <Pop t={t} a={S[14]} b={END} top={260}><Box bg="#e2453c" col="#fff">Folgen für mehr ➕</Box></Pop>
+  <Pop t={t} a={S[13]} b={S[14]} top={460}><Box>Was hat deine Mama<br />dir noch erzählt? 💬</Box></Pop>
+  <Pop t={t} a={S[14]} b={END} top={470}><Box bg="#e2453c" col="#fff">Folgen für mehr ➕</Box></Pop>
 </>); };
 export const Film: React.FC = () => <Shell build={build} frame={frame} bg="#2a2230"><Ov /></Shell>;

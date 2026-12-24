@@ -174,20 +174,21 @@ const Meter: React.FC<{ t: number }> = ({ t }) => {
     <div style={{ position: "absolute", top: -70, left: -60, right: -60, ...txt(44, "#ffe14a", 10) }}>Dopamin</div></div>;
 };
 const Ov: React.FC = () => { const t = useT(); return (<>
-  <Pop t={t} a={S[3]} b={S[4]} top={250}><div style={txt(92, "#ffe14a")}>Warum machen<br /><span style={{ color: "#6ad8ff" }}>Spielautomaten</span><br />so glücklich? 🎰</div></Pop>
-  <Pop t={t} a={S[4]} b={S[5]} top={300} rot={2}><div style={txt(84)}>Gleich: der <span style={{ color: "#ffe14a" }}>Trick</span><br />dahinter 👀</div></Pop>
-  <Pop t={t} a={W(5, "Dopamin")} b={S[6]} top={260}><div style={txt(130, "#ffe14a")}>Dopamin 🧠</div></Pop>
-  <Pop t={t} a={W(6, "Vorfreude")} b={S[7]} top={260}><Box bg="#ffe14a">Vorfreude-Stoff ✨</Box></Pop>
+  <Pop t={t} a={-1} b={S[1]} top={330}><div style={txt(100, "#ffffff")}>Dieser Automat<br /><span style={{ color: "#ffe14a" }}>trickst dein Gehirn</span> aus 🧠</div></Pop>
+  <Pop t={t} a={S[3]} b={S[4]} top={460}><div style={txt(92, "#ffe14a")}>Warum machen<br /><span style={{ color: "#6ad8ff" }}>Spielautomaten</span><br />so glücklich? 🎰</div></Pop>
+  <Pop t={t} a={S[4]} b={S[5]} top={510} rot={2}><div style={txt(84)}>Gleich: der <span style={{ color: "#ffe14a" }}>Trick</span><br />dahinter 👀</div></Pop>
+  <Pop t={t} a={W(5, "Dopamin")} b={S[6]} top={470}><div style={txt(130, "#ffe14a")}>Dopamin 🧠</div></Pop>
+  <Pop t={t} a={W(6, "Vorfreude")} b={S[7]} top={470}><Box bg="#ffe14a">Vorfreude-Stoff ✨</Box></Pop>
   <Meter t={t} />
-  <Pop t={t} a={S[8]} b={S[8] + 2.4} top={240}><Chip>Trick 1 · Zufall</Chip></Pop>
-  <Pop t={t} a={S[10]} b={S[10] + 2.0} top={240}><Chip>Trick 2 · Beinahe</Chip></Pop>
-  <Pop t={t} a={W(11, "Obwohl")} b={S[12]} top={300}><div style={txt(96, "#ff5a3a")}>0 € gewonnen ❌</div></Pop>
-  <Pop t={t} a={S[12]} b={S[12] + 2.0} top={240}><Chip>Trick 3 · Lichter</Chip></Pop>
-  <Pop t={t} a={W(12, "fünfzig")} b={S[13]} top={300}><Box>1 € rein → 0,50 € raus</Box></Pop>
-  <Pop t={t} a={W(13, "verloren")} b={S[14]} top={300}><div style={txt(120, "#ff5a3a")}>−50 Cent 📉</div></Pop>
-  <Pop t={t} a={W(14, "immer")} b={S[15]} top={300}><Box bg="#241726" col="#ffe14a">🏦 Der Automat gewinnt</Box></Pop>
-  <Pop t={t} a={W(15, "Geld")} b={S[16]} top={300}><div style={txt(110, "#ffffff")}>Geld weg 💸</div></Pop>
-  <Pop t={t} a={S[16]} b={S[17]} top={240}><Box>Schon mal auf einen<br />Beinahe-Gewinn reingefallen? 💬</Box></Pop>
-  <Pop t={t} a={S[17]} b={END} top={260}><Box bg="#e2453c" col="#fff">Folgen für mehr ➕</Box></Pop>
+  <Pop t={t} a={S[8]} b={S[8] + 2.4} top={450}><Chip>Trick 1 · Zufall</Chip></Pop>
+  <Pop t={t} a={S[10]} b={S[10] + 2.0} top={450}><Chip>Trick 2 · Beinahe</Chip></Pop>
+  <Pop t={t} a={W(11, "Obwohl")} b={S[12]} top={510}><div style={txt(96, "#ff5a3a")}>0 € gewonnen ❌</div></Pop>
+  <Pop t={t} a={S[12]} b={S[12] + 2.0} top={450}><Chip>Trick 3 · Lichter</Chip></Pop>
+  <Pop t={t} a={W(12, "fünfzig")} b={S[13]} top={510}><Box>1 € rein → 0,50 € raus</Box></Pop>
+  <Pop t={t} a={W(13, "verloren")} b={S[14]} top={510}><div style={txt(120, "#ff5a3a")}>−50 Cent 📉</div></Pop>
+  <Pop t={t} a={W(14, "immer")} b={S[15]} top={510}><Box bg="#241726" col="#ffe14a">🏦 Der Automat gewinnt</Box></Pop>
+  <Pop t={t} a={W(15, "Geld")} b={S[16]} top={510}><div style={txt(110, "#ffffff")}>Geld weg 💸</div></Pop>
+  <Pop t={t} a={S[16]} b={S[17]} top={450}><Box>Schon mal auf einen<br />Beinahe-Gewinn reingefallen? 💬</Box></Pop>
+  <Pop t={t} a={S[17]} b={END} top={470}><Box bg="#e2453c" col="#fff">Folgen für mehr ➕</Box></Pop>
 </>); };
 export const Film: React.FC = () => <Shell build={build} frame={frame} bg="#2a0a2a"><Ov /></Shell>;

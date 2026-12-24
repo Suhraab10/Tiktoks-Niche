@@ -132,23 +132,23 @@ const frame = (t: number, w: any): Frame => {
 };
 
 const Ov: React.FC = () => { const t = useT(); return (<>
-  <Pop t={t} a={S[0]} b={S[1]} top={250}><Box bg="#ffe14a" size={90}>MYTHOS-CHECK 🔍</Box></Pop>
-  <Pop t={t} a={S[1]} b={W(1, "Manche")} top={250}><div style={txt(84, "#ffffff")}>„Haare und Nägel<br /><span style={{ color: "#ffe14a" }}>wachsen weiter!</span>“</div></Pop>
-  <Pop t={t} a={W(1, "Bart")} b={S[2]} top={280}><Box>🧔 Bart im Grab?</Box></Pop>
-  <Pop t={t} a={S[2]} b={S[3]} top={300}><div style={txt(110, "#ffe14a")}>Stimmt das? 🤔</div></Pop>
-  <Pop t={t} a={S[3]} b={S[4]} top={300} rot={2}><div style={txt(84)}>Gleich: der <span style={{ color: "#ff5a3a" }}>Trick</span><br />dahinter 👀</div></Pop>
-  <Pop t={t} a={W(4, "Zellen")} b={S[5]} top={260}><Box bg="#ffb070">🧱 neue Zellen</Box></Pop>
-  <Pop t={t} a={W(5, "Energie")} b={S[6]} top={260}><Box bg="#e2302e" col="#fff">🩸 Blut bringt ⚡ + O₂</Box></Pop>
-  <Pop t={t} a={W(6, "schlagen")} b={W(6, "Ohne")} top={260}><Box bg="#241726" col="#fff">💔 Herz stoppt</Box></Pop>
-  <Pop t={t} a={W(6, "Stunden")} b={S[7]} top={260}><Box>⏱️ nach ein paar Stunden</Box></Pop>
-  <Pop t={t} a={W(7, "Kein")} b={S[8]} top={260}><div style={txt(110, "#ff5a3a")}>0 mm ❌</div></Pop>
-  <Pop t={t} a={W(9, "Weintraube")} b={S[10]} top={260}><Box>🍇 → Rosine</Box></Pop>
-  <Pop t={t} a={W(10, "Bartstoppeln")} b={S[11]} top={260}><Box>Stoppeln stehen raus</Box></Pop>
-  <Pop t={t} a={W(11, "Millimeter")} b={S[12]} top={260}><Box>📏 nur ein paar mm</Box></Pop>
-  <Pop t={t} a={W(12, "Haut")} b={S[13]} top={280}><div style={txt(96, "#ffffff")}>Nicht gewachsen –<br /><span style={{ color: "#ffe14a" }}>geschrumpft!</span></div></Pop>
+  <Pop t={t} a={-1} b={S[1]} top={330}><div style={{ display: "flex", flexDirection: "column", alignItems: "center" }}><Box bg="#ffe14a" size={64}>MYTHOS-CHECK 🔍</Box><div style={{ ...txt(100, "#ffffff"), marginTop: 16 }}>Wachsen Haare nach<br />dem Tod <span style={{ color: "#ffe14a" }}>weiter?</span> 💀</div></div></Pop>
+  <Pop t={t} a={S[1]} b={W(1, "Manche")} top={460}><div style={txt(84, "#ffffff")}>„Haare und Nägel<br /><span style={{ color: "#ffe14a" }}>wachsen weiter!</span>“</div></Pop>
+  <Pop t={t} a={W(1, "Bart")} b={S[2]} top={490}><Box>🧔 Bart im Grab?</Box></Pop>
+  <Pop t={t} a={S[2]} b={S[3]} top={510}><div style={txt(110, "#ffe14a")}>Stimmt das? 🤔</div></Pop>
+  <Pop t={t} a={S[3]} b={S[4]} top={510} rot={2}><div style={txt(84)}>Gleich: der <span style={{ color: "#ff5a3a" }}>Trick</span><br />dahinter 👀</div></Pop>
+  <Pop t={t} a={W(4, "Zellen")} b={S[5]} top={470}><Box bg="#ffb070">🧱 neue Zellen</Box></Pop>
+  <Pop t={t} a={W(5, "Energie")} b={S[6]} top={470}><Box bg="#e2302e" col="#fff">🩸 Blut bringt ⚡ + O₂</Box></Pop>
+  <Pop t={t} a={W(6, "schlagen")} b={W(6, "Ohne")} top={470}><Box bg="#241726" col="#fff">💔 Herz stoppt</Box></Pop>
+  <Pop t={t} a={W(6, "Stunden")} b={S[7]} top={470}><Box>⏱️ nach ein paar Stunden</Box></Pop>
+  <Pop t={t} a={W(7, "Kein")} b={S[8]} top={470}><div style={txt(110, "#ff5a3a")}>0 mm ❌</div></Pop>
+  <Pop t={t} a={W(9, "Weintraube")} b={S[10]} top={470}><Box>🍇 → Rosine</Box></Pop>
+  <Pop t={t} a={W(10, "Bartstoppeln")} b={S[11]} top={470}><Box>Stoppeln stehen raus</Box></Pop>
+  <Pop t={t} a={W(11, "Millimeter")} b={S[12]} top={470}><Box>📏 nur ein paar mm</Box></Pop>
+  <Pop t={t} a={W(12, "Haut")} b={S[13]} top={490}><div style={txt(96, "#ffffff")}>Nicht gewachsen –<br /><span style={{ color: "#ffe14a" }}>geschrumpft!</span></div></Pop>
   <Stamp t={t} a={W(13, "falsch")} b={S[14]} text="FALSCH" col="#e2453c" />
-  <Pop t={t} a={S[14]} b={S[15]} top={250}><Box>Welchen Mythos soll<br />ich als Nächstes checken? 💬</Box></Pop>
-  <Pop t={t} a={S[15]} b={END} top={260}><Box bg="#e2453c" col="#fff">Folgen für mehr ➕</Box></Pop>
+  <Pop t={t} a={S[14]} b={S[15]} top={460}><Box>Welchen Mythos soll<br />ich als Nächstes checken? 💬</Box></Pop>
+  <Pop t={t} a={S[15]} b={END} top={470}><Box bg="#e2453c" col="#fff">Folgen für mehr ➕</Box></Pop>
 </>); };
 export const Film: React.FC = () => <Shell build={build} frame={frame} bg="#141a38"><Ov /></Shell>;
 void sign;

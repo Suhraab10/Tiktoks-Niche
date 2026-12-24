@@ -184,24 +184,25 @@ const Bar: React.FC<{ t: number; a: number; b: number; l: string; r: string; p: 
     <div style={{ display: "flex", justifyContent: "space-between", marginTop: 14, ...txt(58) }}><span>{l}</span><span>{r}</span></div></div>;
 };
 const Ov: React.FC = () => { const t = useT(); return (<>
-  <Pop t={t} a={S[1]} b={S[2]} top={260}><div style={txt(96, "#ffe14a")}>Was würdest du<br />eher nehmen? 🤔</div></Pop>
-  <Pop t={t} a={S[2]} b={S[2] + 2.2} top={240}><Chip bg="#e2453c">Runde 1</Chip></Pop>
+  <Pop t={t} a={-1} b={S[1]} top={330}><div style={txt(100, "#ffffff")}>Hinter einer Tür wartet<br /><span style={{ color: "#ff3a3a" }}>etwas Schlimmes</span> 😱</div></Pop>
+  <Pop t={t} a={S[1]} b={S[2]} top={470}><div style={txt(96, "#ffe14a")}>Was würdest du<br />eher nehmen? 🤔</div></Pop>
+  <Pop t={t} a={S[2]} b={S[2] + 2.2} top={450}><Chip bg="#e2453c">Runde 1</Chip></Pop>
   <Pop t={t} a={S[2] + 0.6} b={S[3]} top={420}><Box bg="#ff7a3a" col="#fff">🔥 Glühende Steine</Box></Pop>
   <Pop t={t} a={S[3] + 0.6} b={S[4]} top={420}><Box bg="#9aa8b8" col="#fff">📌 Nagelbett</Box></Pop>
   <CD t={t} k={4} /><Bar t={t} a={S[5]} b={S[6]} l="🔥 Steine" r="📌 Nägel" p={65} win={1} />
-  <Pop t={t} a={S[6]} b={S[7]} top={300}><div style={txt(120, "#7aff6a")}>RICHTIG! ✅</div></Pop>
-  <Pop t={t} a={W(7, "Jeder")} b={S[8]} top={300}><Box>Gewicht verteilt ⚖️</Box></Pop>
-  <Pop t={t} a={W(8, "Brandblasen")} b={S[9]} top={300}><div style={txt(110, "#ff5a3a")}>Brandblasen! 🔥</div></Pop>
-  <Pop t={t} a={S[9]} b={S[10]} top={260}><Chip bg="#7a3ad8">Runde 2 😬</Chip></Pop>
+  <Pop t={t} a={S[6]} b={S[7]} top={510}><div style={txt(120, "#7aff6a")}>RICHTIG! ✅</div></Pop>
+  <Pop t={t} a={W(7, "Jeder")} b={S[8]} top={510}><Box>Gewicht verteilt ⚖️</Box></Pop>
+  <Pop t={t} a={W(8, "Brandblasen")} b={S[9]} top={510}><div style={txt(110, "#ff5a3a")}>Brandblasen! 🔥</div></Pop>
+  <Pop t={t} a={S[9]} b={S[10]} top={470}><Chip bg="#7a3ad8">Runde 2 😬</Chip></Pop>
   <Pop t={t} a={S[10] + 0.6} b={S[11]} top={420}><Box bg="#e2453c" col="#fff">🥊 5 Min. gegen Ali</Box></Pop>
   <Pop t={t} a={S[11] + 0.6} b={S[12]} top={420}><Box bg="#e0a64a" col="#fff">🦁 5 Min. mit 2 Löwen</Box></Pop>
   <CD t={t} k={12} /><Bar t={t} a={S[13]} b={S[14]} l="🥊 Ali" r="🦁 Löwen" p={80} win={0} />
-  <Pop t={t} a={W(14, "Ringrichter")} b={S[15]} top={300}><Box>Ringrichter passt auf 🛑</Box></Pop>
-  <Pop t={t} a={S[15] + 0.3} b={S[16]} top={300}><div style={txt(96, "#ff5a3a")}>Kein Ringrichter! ❌</div></Pop>
-  <Pop t={t} a={W(16, "zweihundertfünfzig")} b={S[17]} top={300}><div style={txt(130, "#ffe14a")}>250 kg 🦁</div></Pop>
-  <Pop t={t} a={S[17]} b={S[18]} top={300}><div style={txt(150, "#ffffff")}>⏱️ {`${4 - Math.min(4, Math.floor((t - S[17]) * 1.2))}:${String(59 - (Math.floor((t - S[17]) * 23) % 60)).padStart(2, "0")}`}</div></Pop>
-  <Pop t={t} a={S[18]} b={S[19]} top={260}><Box>Was hättest du<br />genommen? 💬</Box></Pop>
-  <Pop t={t} a={S[19] + 0.8} b={S[20]} top={250}><Chip bg="#7a3ad8">Runde 3 … 😱</Chip></Pop>
-  <Pop t={t} a={S[20]} b={END} top={260}><Box bg="#e2453c" col="#fff">Folgen für mehr ➕</Box></Pop>
+  <Pop t={t} a={W(14, "Ringrichter")} b={S[15]} top={510}><Box>Ringrichter passt auf 🛑</Box></Pop>
+  <Pop t={t} a={S[15] + 0.3} b={S[16]} top={510}><div style={txt(96, "#ff5a3a")}>Kein Ringrichter! ❌</div></Pop>
+  <Pop t={t} a={W(16, "zweihundertfünfzig")} b={S[17]} top={510}><div style={txt(130, "#ffe14a")}>250 kg 🦁</div></Pop>
+  <Pop t={t} a={S[17]} b={S[18]} top={510}><div style={txt(150, "#ffffff")}>⏱️ {`${4 - Math.min(4, Math.floor((t - S[17]) * 1.2))}:${String(59 - (Math.floor((t - S[17]) * 23) % 60)).padStart(2, "0")}`}</div></Pop>
+  <Pop t={t} a={S[18]} b={S[19]} top={470}><Box>Was hättest du<br />genommen? 💬</Box></Pop>
+  <Pop t={t} a={S[19] + 0.8} b={S[20]} top={460}><Chip bg="#7a3ad8">Runde 3 … 😱</Chip></Pop>
+  <Pop t={t} a={S[20]} b={END} top={470}><Box bg="#e2453c" col="#fff">Folgen für mehr ➕</Box></Pop>
 </>); };
 export const Film: React.FC = () => <Shell build={build} frame={frame} bg="#1a1030"><Ov /></Shell>;

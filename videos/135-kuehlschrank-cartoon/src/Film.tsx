@@ -201,21 +201,22 @@ const Overlays: React.FC = () => {
   return (
     <AbsoluteFill style={{ pointerEvents: "none" }}>
       <style>{font}</style>
-      <Pop t={t} a={S[1]} b={S[2]} top={250}><div style={txt(92, "#ffe14a")}>Wie hat man den<br /><span style={{ color: "#6ad8ff" }}>Kühlschrank</span> erfunden? 🧊</div></Pop>
-      <Pop t={t} a={S[2]} b={S[3]} top={300} rot={2}><div style={txt(84)}>Gleich: Du erfindest<br />ihn <span style={{ color: "#ffe14a" }}>selbst</span> 👀</div></Pop>
-      <Pop t={t} a={S[3]} b={S[3] + 2.4} top={240}><Chip n={1} label="kalt halten" /></Pop>
-      <Pop t={t} a={S[5] + 0.2} b={S[6]} top={250}><div style={txt(96, "#ffe14a")}>Eiskeller 🧊</div></Pop>
-      <Pop t={t} a={S[6]} b={S[6] + 2.4} top={240}><Chip n={2} label="Eis + Salz" /></Pop>
-      <Pop t={t} a={W(7, "minus")} b={S[8]} top={260}><div style={txt(130, "#6ad8ff")}>−20 °C ❄️</div></Pop>
-      <Pop t={t} a={S[9]} b={S[9] + 2.4} top={240}><Chip n={3} label="verdampfen" /></Pop>
-      <Pop t={t} a={W(10, "friert")} b={S[11]} top={260}><div style={txt(96, "#ffffff")}>Wasser friert! 🥶</div></Pop>
-      <Pop t={t} a={S[11]} b={S[11] + 2.4} top={240}><Chip n={4} label="Kompressor" /></Pop>
-      <Pop t={t} a={W(11, "heiß")} b={S[12]} top={260}><div style={txt(110, "#ff7a3a")}>heiß 🔥</div></Pop>
-      <Pop t={t} a={S[12] + 0.2} b={S[13]} top={260}><div style={txt(96, "#ff7a3a")}>hinten warm 🔥</div></Pop>
-      <Pop t={t} a={W(13, "eiskalt")} b={S[14]} top={260}><div style={txt(110, "#6ad8ff")}>innen eiskalt ❄️</div></Pop>
-      <Pop t={t} a={W(14, "Kühlschrank")} b={S[15]} top={240}><div style={txt(100, "#ffe14a")}>Erfunden! 🎉</div></Pop>
-      <Pop t={t} a={S[15]} b={S[16]} top={240}><div style={{ background: "#ffffff", border: "10px solid #241726", borderRadius: 34, padding: "18px 40px 26px", boxShadow: "0 12px 0 #241726", ...txt(70, "#241726", 0), textShadow: "none" }}>Was soll ich als Nächstes<br />erfinden? 💬</div></Pop>
-      <Pop t={t} a={S[16]} b={END} top={260}><div style={{ background: "#e2453c", border: "10px solid #241726", borderRadius: 34, padding: "14px 40px 22px", boxShadow: "0 12px 0 #241726", ...txt(74, "#ffffff", 0), textShadow: "none" }}>Folgen für mehr ➕</div></Pop>
+      <Pop t={t} a={-1} b={S[1]} top={330}><div style={txt(100, "#ffffff")}>Deine Milch ist<br /><span style={{ color: "#8ad84a" }}>schon wieder sauer</span> 🤢</div></Pop>
+      <Pop t={t} a={S[1]} b={S[2]} top={460}><div style={txt(92, "#ffe14a")}>Wie hat man den<br /><span style={{ color: "#6ad8ff" }}>Kühlschrank</span> erfunden? 🧊</div></Pop>
+      <Pop t={t} a={S[2]} b={S[3]} top={510} rot={2}><div style={txt(84)}>Gleich: Du erfindest<br />ihn <span style={{ color: "#ffe14a" }}>selbst</span> 👀</div></Pop>
+      <Pop t={t} a={S[3]} b={S[3] + 2.4} top={450}><Chip n={1} label="kalt halten" /></Pop>
+      <Pop t={t} a={S[5] + 0.2} b={S[6]} top={460}><div style={txt(96, "#ffe14a")}>Eiskeller 🧊</div></Pop>
+      <Pop t={t} a={S[6]} b={S[6] + 2.4} top={450}><Chip n={2} label="Eis + Salz" /></Pop>
+      <Pop t={t} a={W(7, "minus")} b={S[8]} top={470}><div style={txt(130, "#6ad8ff")}>−20 °C ❄️</div></Pop>
+      <Pop t={t} a={S[9]} b={S[9] + 2.4} top={450}><Chip n={3} label="verdampfen" /></Pop>
+      <Pop t={t} a={W(10, "friert")} b={S[11]} top={470}><div style={txt(96, "#ffffff")}>Wasser friert! 🥶</div></Pop>
+      <Pop t={t} a={S[11]} b={S[11] + 2.4} top={450}><Chip n={4} label="Kompressor" /></Pop>
+      <Pop t={t} a={W(11, "heiß")} b={S[12]} top={470}><div style={txt(110, "#ff7a3a")}>heiß 🔥</div></Pop>
+      <Pop t={t} a={S[12] + 0.2} b={S[13]} top={470}><div style={txt(96, "#ff7a3a")}>hinten warm 🔥</div></Pop>
+      <Pop t={t} a={W(13, "eiskalt")} b={S[14]} top={470}><div style={txt(110, "#6ad8ff")}>innen eiskalt ❄️</div></Pop>
+      <Pop t={t} a={W(14, "Kühlschrank")} b={S[15]} top={450}><div style={txt(100, "#ffe14a")}>Erfunden! 🎉</div></Pop>
+      <Pop t={t} a={S[15]} b={S[16]} top={450}><div style={{ background: "#ffffff", border: "10px solid #241726", borderRadius: 34, padding: "18px 40px 26px", boxShadow: "0 12px 0 #241726", ...txt(70, "#241726", 0), textShadow: "none" }}>Was soll ich als Nächstes<br />erfinden? 💬</div></Pop>
+      <Pop t={t} a={S[16]} b={END} top={470}><div style={{ background: "#e2453c", border: "10px solid #241726", borderRadius: 34, padding: "14px 40px 22px", boxShadow: "0 12px 0 #241726", ...txt(74, "#ffffff", 0), textShadow: "none" }}>Folgen für mehr ➕</div></Pop>
     </AbsoluteFill>
   );
 };
