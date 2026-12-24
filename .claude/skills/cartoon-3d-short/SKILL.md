@@ -25,6 +25,18 @@ The style reference is a channel studied privately. **Never upload, publish or s
 - **Creator rule (myths):** myth videos do NOT need to open with "Mythos-Check" — start straight with a strong hook that shows the myth.
 - **Creator rule (shots):** a new shot every ~2–3 s. Call `subCut(cam, t, S[k], S[k + 1], k)` right after computing `cam` (skip POV shots); it cuts long sentence-shots into sub-shots at new angles. Check stills at the sub-shot midpoints for wall clipping.
 - **Creator rule (voice speed):** narration faster but still clear: after TTS (SPD 1.2) run `python3 ../_cartoon/scripts/tempo.py 1.1` in the video folder (atempo, pitch kept, word times rescaled); keep the video ≥ 1:00 and spot-check clarity with Whisper.
+- **Creator rules (TikTok upgrade, from video 145 on) – all mandatory:**
+  1. **Shock frame 0:** the video opens on the most spectacular image of the whole video (exploding heart, burning microwave, money rain), hook text on top – the calm intro shot comes after.
+  2. **Open loop in sentence 2:** e.g. „Die Antwort bei Sekunde 40 hat mich geschockt“ / „Am Ende rechnen wir's aus“ – and the promise is kept at that time.
+  5. **Drone transitions between locations:** no hard cut between sets – the camera rises out of set A, flies a fast drone path over the world (0.6–1.0 s, motion feel, roofs/clouds below) and dives into set B. Within a set: normal cuts / subCut.
+  6. **Animated numbers:** every key number counts up (0 → value, ~0.8 s, ease-out, scale pop at the end) with a quiet tick SFX, never a static box.
+  7. **Mascot „Kiro“ in every video as the protagonist** (see spec below); other roles stay generic.
+  8. **Exaggerated cartoon reactions:** eyes pop out, jaw drops, red cheeks, sweat drops, steam from ears – at every reveal at least one big reaction (use toon expressions + extra props).
+  9. **Characters react to the numbers:** the reveal shot shows the protagonist reacting to the number (head smokes at „18 Mio. Jahre“, knees shake at „800 mg“), not just an info box.
+  11. **More emphasis in the voice:** write key words as short separate sentences or with „!“, questions with „?“, so the TTS raises/lowers; one key word per sentence at the end.
+  14. **Seamless loop:** the last sentence flows grammatically into the first (e.g. outro ends „…denn genau deshalb –“ → hook), last frame = first frame's set and camera.
+  15. **Cover frame:** render `downloads/<v>-cover.png` (1080×1920): shock image + big 3–5-word title in the upper third (Lilita One, white with thick dark outline, 1 yellow key word); also used as frame 0.
+- **Mascot „Kiro“ (fixed design, never change):** round cream head like the other toon characters, **mint-turquoise hoodie (#2ec4b6) with a yellow lightning-bolt emblem on the chest**, **backwards red cap (#e2453c)**, white sneakers with red soles, dark-blue jeans, **one sticking-up hair curl** out of the cap's opening, big expressive eyes, small freckles. Personality: curious, over-reacts, says „Warte mal…“. Shown in the hook, the reactions and the outro (waving „Folg mir!“).
 - **Creator rule (camera): vary perspectives a lot** – include first-person POV shots (we see the protagonist's own hands/arms in the lower frame, looking out through their eyes), plus over-the-shoulder, low angle, top-down, close-up, wide. At least 2 POV shots per video.
 - Review pass threshold: 8.5 per category. One light round for new projects, max 2 for full review.
 - Nobody is ever frozen: idle at all times, extras included.
