@@ -56,25 +56,25 @@ const OFF: Env = { bg: "#c8d8e8", sky: "#ffffff", ground: "#8a8a92", hemi: 1.6, 
 const STONE: Env = { bg: "#f0a060", sky: "#ffe0b0", ground: "#8ab85a", hemi: 1.5, sun: 2.2, sunC: "#ffc080", fog: 0.012 };
 type Shot = { pos: K3[]; look: K3[]; env: Env; fov?: number; pov?: number };
 const sh = (pos: K3[], look: K3[], env: Env, fov?: number, pov = 0): Shot => ({ pos, look, env, fov, pov });
-const RIP = V(-1.6, 0, 0.6), DUP = V(1.6, 0, 1.0), WKP = V(OFFICE.x, 0, -0.4);
+const RIP = V(-0.8, 0, 2.6), DUP = V(0.8, 0, 2.8), WKP = V(OFFICE.x, 0, -0.4);
 const SHOTS: Shot[] = [
-  sh(off(VAULT, [0.4, 2.2, 7.4], [0.2, 1.8, 5.2]), off(VAULT, [0, 1.6, -1.0], [0, 1.3, -0.4]), GOLD),                   // 0 Hook
+  sh(off(VAULT, [0.3, 2.4, 9.6], [0.1, 2.0, 7.6]), off(VAULT, [0, 1.4, 1.0], [0, 1.2, 1.6]), GOLD),                   // 0 Hook
   sh(off(VAULT, [3.6, 0.5, 3.2], [3.0, 0.55, 2.6]), off(VAULT, [0.6, 1.4, -1.0]), GOLD),                                  // 1 Froschperspektive Münzberg
-  sh(off(VAULT, [-3.4, 1.8, 3.6], [-2.6, 1.6, 3.0]), off(VAULT, [-1.6, 1.2, 0.6]), GOLD),                                 // 2 der Reichste
+  sh(off(VAULT, [-2.6, 1.8, 5.8], [-1.9, 1.6, 5.2]), off(VAULT, [-0.8, 1.2, 2.6]), GOLD),                                 // 2 der Reichste
   sh(off(SPACE, [-8, 3, 10], [6, 6, 12]), off(SPACE, [0, 3, -6], [0, 8, -6]), SKY),                                       // 3 Rakete: +200 Mrd
   sh(off(VAULT, [0.6, 7.5, 3.0], [0.6, 6.5, 2.0]), off(VAULT, [0.6, 0.5, -1.2]), GOLD),                                   // 4 von oben: Münzregen
   sh([[CARS.x - 10, 2.0, 4], [CARS.x + 8, 2.4, 4]], [[CARS.x - 9, 0.6, -2], [CARS.x + 9, 0.6, -2]], LOT),                 // 5 Autos am Fließband
-  sh(off(VAULT, [1.6, 1.25, 1.1], [1.6, 1.25, 1.0]), off(VAULT, [1.4, 0.9, 0.0], [0.8, 1.2, -1.2]), GOLD, 62, 1),         // 6 EGO: Handy mit diesem Video
-  sh(off(VAULT, [-2.6, 1.4, 2.6], [-2.2, 1.35, 2.2]), off(VAULT, [-1.6, 1.2, 0.6]), GOLD),                                // 7 nur Aktienwert
+  sh(off(VAULT, [0.8, 1.25, 2.9], [0.8, 1.25, 2.8]), off(VAULT, [0.7, 0.9, 1.8], [0.6, 1.2, -1.2]), GOLD, 62, 1),         // 6 EGO: Handy
+  sh(off(VAULT, [-2.0, 1.5, 5.4], [-1.6, 1.45, 5.0]), off(VAULT, [-0.8, 1.2, 2.6]), GOLD),                                // 7 nur Aktienwert
   sh(off(OFFICE, [2.6, 2.0, 3.6], [1.8, 1.7, 3.0]), off(OFFICE, [0, 1.0, -0.6]), OFF),                                    // 8 Arbeiter
   sh(off(OFFICE, [0, 1.3, -0.35], [0, 1.3, -0.4]), off(OFFICE, [0, 1.15, -1.5], [-1.8, 2.5, -2.9]), OFF, 62, 2),           // 9 EGO: Schreibtisch → Kalender
   sh(off(OFFICE, [-1.0, 0.5, 1.6], [-0.6, 0.55, 1.2]), off(OFFICE, [-1.4, 2.2, -2.6]), OFF),                              // 10 450 Jahre
   sh(off(VAULT, [0, 3.4, 9], [0, 2.4, 6]), off(VAULT, [0.6, 1.2, -1.2]), GOLD),                                           // 11 und sein ganzes Geld?
   sh([[AGE.x - 12, 9, 14], [AGE.x - 3, 3, 6]], off(AGE, [0, 1, -2]), STONE),                                               // 12 18 Mio. Jahre: Zeitreise
-  sh(off(AGE, [4.0, 2.4, 3.6], [3.0, 2.0, 2.8]), off(AGE, [3.5, 1.5, -5.0]), STONE),                                      // 13 Urzeit-Tiere
-  sh(off(AGE, [-0.6, 1.0, 2.0], [-0.4, 1.0, 1.6]), off(AGE, [-0.2, 0.6, -0.2]), STONE),                                   // 14 Steinzeit-Sparer
-  sh(off(VAULT, [1.8, 1.35, 3.0], [1.6, 1.3, 2.6]), off(VAULT, [1.6, 1.0, 1.0]), GOLD),                                   // 15 Kommentar
-  sh(off(VAULT, [1.6, 1.3, 2.6], [0.4, 2.2, 7.4]), off(VAULT, [1.6, 1.0, 1.0], [0, 1.6, -1.0]), GOLD),                    // 16 Outro → Start
+  sh(off(AGE, [3.0, 2.6, 7.0], [2.4, 2.3, 6.0]), off(AGE, [3.0, 1.6, -5.0]), STONE),                                      // 13 Urzeit-Tiere
+  sh(off(AGE, [-0.1, 1.5, 4.2], [-0.2, 1.4, 3.5]), off(AGE, [-0.4, 0.8, 0.1]), STONE),                                   // 14 Steinzeit-Sparer
+  sh(off(VAULT, [1.2, 1.4, 5.4], [1.0, 1.35, 5.0]), off(VAULT, [0.8, 1.0, 2.8]), GOLD),                                   // 15 Kommentar
+  sh(off(VAULT, [1.0, 1.35, 5.0], [0.3, 2.4, 9.6]), off(VAULT, [0.8, 1.0, 2.8], [0, 1.4, 1.0]), GOLD),                    // 16 Outro
 ];
 
 const frame = (t: number, w: any): Frame => {
@@ -105,9 +105,9 @@ const frame = (t: number, w: any): Frame => {
   if (s.env === OFF && k !== 9) acts.push({ o: WORKER, p: WKP, expr: k === 10 ? "dazed" : "tired", opts: { mode: "sit", arm: "reach", armK: 1 } });
   if (k === 8) fx.push({ k: "sweat", p: WKP.clone().add(V(0.3, 1.2, 0.1)), s: 0.4 }); if (k === 10) fx.push({ k: "zzz", p: WKP.clone().add(V(0.3, 1.3, 0.1)), s: 0.4 });
   // Urzeit
-  w.fire.scale.set(1, 0.85 + 0.25 * Math.sin(t * 13), 1); w.mammoth.position.x = AGE.x + 5 - ((t * 0.6) % 6); w.mammoth.rotation.y = Math.PI;
+  w.fire.scale.set(1, 0.85 + 0.25 * Math.sin(t * 13), 1); w.mammoth.position.x = 6 - ((t * 0.5) % 5); w.mammoth.rotation.y = Math.PI;
   if (k === 14) { acts.push({ o: CAVE, p: V(AGE.x - 0.7, 0, 0.4), expr: "determined", opts: { prop: "pouch", reach: 0.7 } }); fx.push({ k: "sweat", p: V(AGE.x - 0.4, 1.5, 0.5), s: 0.4 }); }
-  if (k === 13 || k === 12) acts.push({ o: CAVE, p: V(AGE.x + 1.6, 0, -1.0), expr: "awe", opts: { arm: "point", armK: 1 } });
+  if (false) acts.push({ o: CAVE, p: V(AGE.x + 1.6, 0, -1.0), expr: "awe", opts: { arm: "point", armK: 1 } });
   placePov(w.pov, cam.pos, cam.look, t, s.pov === 1, 0.6); placePov(w.pov2, cam.pos, cam.look, t, s.pov === 2, 0.35 + 0.15 * Math.max(0, Math.sin(t * 14)));
   return { cam, env: s.env, acts, fx };
 };
