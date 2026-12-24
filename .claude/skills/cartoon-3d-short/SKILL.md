@@ -23,6 +23,7 @@ The style reference is a channel studied privately. **Never upload, publish or s
 - **Creator rule (POV motion):** POV shots must move like real eyes: kit `placePov` adds step bob, breathing, slow look-around and small glances (it mutates the camera pos/look, so pass the same vectors you return as `cam`). Let the person look at what the narration names (turn the look path toward it on its word).
 - **Creator rule (captions):** word-by-word captions sit low, below the characters' faces (`finish.sh` default y 0.7, size 0.05, 1 word), still above the TikTok UI; keep overlays at the top (top ≤ 470 px) and faces above y 0.6.
 - **Creator rule (myths):** myth videos do NOT need to open with "Mythos-Check" — start straight with a strong hook that shows the myth.
+- **Creator rule (shots):** a new shot every ~2–3 s. Call `subCut(cam, t, S[k], S[k + 1], k)` right after computing `cam` (skip POV shots); it cuts long sentence-shots into sub-shots at new angles. Check stills at the sub-shot midpoints for wall clipping.
 - **Creator rule (camera): vary perspectives a lot** – include first-person POV shots (we see the protagonist's own hands/arms in the lower frame, looking out through their eyes), plus over-the-shoulder, low angle, top-down, close-up, wide. At least 2 POV shots per video.
 - Review pass threshold: 8.5 per category. One light round for new projects, max 2 for full review.
 - Nobody is ever frozen: idle at all times, extras included.

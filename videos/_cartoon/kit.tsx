@@ -207,3 +207,13 @@ export const placePov = (p: ReturnType<typeof makePov>, pos: THREE.Vector3, look
   p.g.position.copy(pos); p.g.lookAt(look); p.g.translateY(Math.sin(t * 2.2) * 0.008);
   p.hands.forEach((h, i) => { h.position.set((i ? 1 : -1) * (0.15 - reach * 0.05), -0.25 + reach * 0.1, 0.6 + reach * 0.05); });
 };
+
+/** Creator rule: a new shot every ~2–3 s. Splits a long sentence-shot into sub-shots by cutting to a new angle
+ *  around the same look target (orbit ±25–40°, higher/lower, slightly nearer/farther). Call after computing cam. */
+export const subCut = (cam: { pos: THREE.Vector3; look: THREE.Vector3 }, t: number, a: number, b: number, k: number, every = 2.4) => {
+  const n = Math.max(1, Math.round((b - a) / every)), i = Math.min(n - 1, Math.floor(((t - a) / (b - a)) * n));
+  if (i <= 0) return i;
+  const v = [[0, 1, 1], [0.6, 1.35, 0.88], [-0.45, 0.75, 1.12], [0.8, 1.1, 0.95]][i % 4], sg = k % 2 ? -1 : 1;
+  const d = cam.pos.clone().sub(cam.look); d.applyAxisAngle(new THREE.Vector3(0, 1, 0), v[0] * sg); d.y *= v[1]; d.multiplyScalar(v[2]);
+  cam.pos.copy(cam.look).add(d); return i;
+};

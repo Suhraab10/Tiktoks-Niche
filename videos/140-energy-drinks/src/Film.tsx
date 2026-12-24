@@ -3,17 +3,28 @@
 // Ego: Satz 2 (Kühlschrank auf, Dose greifen) und Satz 6 (nachts wach im Bett).
 import React from "react";
 import * as THREE from "three";
-import { Shell, makeTime, V, T, box, cyl, sph, cone, group, sign, glowMat, canvasTex, rnd, path, off, shotU, sm, pop, Pop, Box, Stamp, txt, useT, DU, Frame, Act, FxA, Env, K3, Outfit, makePov, placePov } from "../../_cartoon/kit";
+import { Shell, makeTime, subCut, V, T, box, cyl, sph, cone, group, sign, glowMat, canvasTex, rnd, path, off, shotU, sm, pop, Pop, Box, Stamp, txt, useT, DU, Frame, Act, FxA, Env, K3, Outfit, makePov, placePov } from "../../_cartoon/kit";
 import WORDS from "../assets/voice/words.json";
 const { S, W, segAt, END, TOTAL } = makeTime(WORDS);
 export { TOTAL };
 
 const DOC: Outfit = { jacket: "#f4f4f4", pants: "#3aa8a0", boots: "#f4f4f4", build: "adult", hat: "hair", hair: "#3a2416", hairdo: "bun", glasses: true };
-const label = () => canvasTex(256, 256, (g, w, h) => { g.fillStyle = "#1a1a2e"; g.fillRect(0, 0, w, h); g.fillStyle = "#3aff6a"; g.beginPath(); g.moveTo(140, 20); g.lineTo(80, 140); g.lineTo(125, 140); g.lineTo(100, 236); g.lineTo(180, 100); g.lineTo(132, 100); g.closePath(); g.fill(); g.fillStyle = "#ffffff"; g.font = "54px 'Lilita One'"; g.textAlign = "center"; g.fillText("ZAP", 128, 70); });
-const canFront = () => canvasTex(200, 360, (g, w, h) => { g.fillStyle = "#c8c8d0"; g.fillRect(0, 0, w, h); g.fillStyle = "#1a1a2e"; g.fillRect(10, 40, w - 20, h - 60); g.fillStyle = "#3aff6a"; g.font = "70px 'Lilita One'"; g.textAlign = "center"; g.fillText("ZAP", 100, 130); g.font = "120px 'Emoji'"; g.fillText("⚡", 100, 290); });
-const LAB = label();
+// Parodie-Dose „ROTE KUH“: blau-silbernes Rautenmuster, gelbe Sonne, zwei rote Kühe, die aufeinander zulaufen
+const cow = (g: CanvasRenderingContext2D, x: number, y: number, s: number, dir: number) => { g.save(); g.translate(x, y); g.scale(dir * s, s); g.fillStyle = "#e2202e"; g.strokeStyle = "#7a0a10"; g.lineWidth = 2;
+  g.beginPath(); g.ellipse(0, 0, 34, 16, -0.15, 0, 7); g.fill(); g.beginPath(); g.ellipse(36, -8, 13, 10, -0.5, 0, 7); g.fill();
+  g.beginPath(); g.moveTo(40, -16); g.quadraticCurveTo(52, -30, 60, -24); g.lineTo(46, -14); g.fill(); g.fillRect(-26, 8, 7, 22); g.fillRect(-10, 10, 7, 20); g.fillRect(10, 8, 7, 22); g.fillRect(22, 4, 7, 20);
+  g.beginPath(); g.moveTo(-32, -4); g.quadraticCurveTo(-48, -14, -44, 6); g.stroke(); g.fillStyle = "#ffd8e0"; g.beginPath(); g.ellipse(4, 15, 8, 5, 0, 0, 7); g.fill(); g.restore(); };
+const kuh = (g: CanvasRenderingContext2D, w: number, h: number, top: number) => { const d = 24; g.fillStyle = "#c8ccd8"; g.fillRect(0, 0, w, h); g.save(); g.beginPath(); g.rect(0, 0, w, h); g.clip();
+  for (let y = 0; y < h; y += d) for (let x = (y / d) % 2 ? 0 : d; x < w; x += d * 2) { g.fillStyle = "#1a3a9a"; g.beginPath(); g.moveTo(x, y); g.lineTo(x + d / 2, y + d / 2); g.lineTo(x, y + d); g.lineTo(x - d / 2, y + d / 2); g.fill(); }
+  g.fillStyle = "#1a3a9a"; g.fillRect(0, top - 10, w, h * 0.55); const cx = w / 2, cy = top + h * 0.14; g.fillStyle = "#ffcf1a"; g.beginPath(); g.arc(cx, cy, w * 0.17, 0, 7); g.fill();
+  cow(g, cx - w * 0.22, cy + 6, w / 420, 1); cow(g, cx + w * 0.22, cy + 6, w / 420, -1);
+  g.fillStyle = "#e2202e"; g.strokeStyle = "#ffffff"; g.lineWidth = 4; g.font = `${Math.round(w * 0.2)}px 'Lilita One', 'Arial Black', sans-serif`; g.textAlign = "center"; g.strokeText("ROTE KUH", cx, cy + h * 0.2); g.fillText("ROTE KUH", cx, cy + h * 0.2);
+  g.fillStyle = "#ffffff"; g.font = `${Math.round(w * 0.07)}px 'Lilita One', 'Arial Black', sans-serif`; g.fillText("ENERGY DRINK", cx, cy + h * 0.28); g.restore(); };
+const label = () => canvasTex(512, 256, (g, w, h) => { for (const ox of [0, 256]) { g.save(); g.translate(ox, 0); kuh(g, 256, h, 46); g.restore(); } });
+const canFront = () => canvasTex(220, 360, (g, w, h) => kuh(g, w, h, 90));
+let LAB_: THREE.Texture | undefined; const LAB = () => (LAB_ ??= label()); // lazy: erst nach dem Laden der Schrift zeichnen
 const ROOM = V(0, 0, 0), HEART = V(100, 0, 0), BED = V(200, 0, 0), MOUTH = V(300, 0, 0), ER = V(400, 0, 0);
-const can = (p: THREE.Object3D, x: number, y: number, z: number, sc = 1) => { const g = group(p, x, y, z); g.scale.setScalar(sc); cyl(g, 0.09, 0.09, 0.3, T("#ffffff", { map: LAB }), 0, 0.15, 0, 20); cyl(g, 0.085, 0.09, 0.02, "#c8c8d0", 0, 0.31, 0, 20); return g; };
+const can = (p: THREE.Object3D, x: number, y: number, z: number, sc = 1) => { const g = group(p, x, y, z); g.scale.setScalar(sc); cyl(g, 0.09, 0.09, 0.3, T("#ffffff", { map: LAB() }), 0, 0.15, 0, 20); cyl(g, 0.085, 0.09, 0.02, "#c8c8d0", 0, 0.31, 0, 20); return g; };
 const build = () => {
   const root = new THREE.Group(); const w: any = { root };
   // ---------- Zimmer mit Kühlschrank ----------
@@ -83,6 +94,7 @@ const SHOTS: Shot[] = [
 const frame = (t: number, w: any): Frame => {
   const k = segAt(t), u = shotU(t, S[k], S[k + 1]), s = SHOTS[k]; const acts: Act[] = [], fx: FxA[] = [];
   const cam = { pos: path(s.pos, u), look: path(s.look, u), fov: s.fov ?? 44 };
+  if (!s.pov) subCut(cam, t, S[k], S[k + 1], k);
   const open = k === 2 ? sm(S[2] + 0.2, S[2] + 0.9, t) : 0; w.door.rotation.y = 1.8 * open; w.frl.intensity = 1.4 * open;
   const nPile = k < 4 ? 0 : k === 4 ? Math.min(10, Math.floor((t - W(4, "zehn")) * 6)) : k >= 7 ? (k >= 12 ? 30 : 18) : 10;
   w.pile.forEach((c: THREE.Group, i: number) => (c.visible = s.env === NEON && i < nPile));
