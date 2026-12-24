@@ -66,11 +66,11 @@ const SHOTS: Shot[] = [
   { pos: kk(KITCHEN, [1.6, 1.5, 0.4], [1.3, 1.25, 0.0]), look: kk(KITCHEN, [1.0, 0.85, -0.9]) },                              // 3 Bakterien
   { pos: kk(LAKE, [2.6, 1.9, 4.4], [4.2, 2.4, 4.6]), look: kk(LAKE, [0.2, 0.6, 0.0], [3.0, 0.5, -0.8]) },                     // 4 Eis sägen + schleppen
   { pos: kk(CELLAR, [1.8, 0.6, 7.6], [0.6, 0.2, 6.2]), look: kk(CELLAR, [0, 0.4, -1.0], [0, -0.6, -1.0]) },                  // 5 Eiskeller
-  { pos: kk(LAB, [-0.1, 1.12, -0.3], [-0.15, 1.1, -0.38]), look: kk(LAB, [-0.7, 0.8, -1.0]), fov: 62 },  // 6 EGO: Salz streuen
+  { pos: kk(LAB, [-0.15, 1.6, 0.4], [-0.2, 1.55, 0.25]), look: kk(LAB, [-0.7, 0.8, -1.0]), fov: 62 },  // 6 EGO: Salz streuen
   { pos: kk(LAB, [0.9, 1.4, 2.4], [0.6, 1.35, 2.1]), look: kk(LAB, [-0.2, 1.0, -0.9]) },  // 7 minus 20
   { pos: kk(LAB, [1.8, 1.4, 2.6], [1.4, 1.3, 2.3]), look: kk(LAB, [0.6, 0.9, -0.8]) },  // 8 Speiseeis (dann Keller leer)
   { pos: kk(LAB, [-0.8, 1.3, 2.8], [-1.1, 1.2, 2.4]), look: kk(LAB, [-1.6, 0.8, -0.3]) },  // 9 Schweiß
-  { pos: kk(LAB, [0.5, 1.12, -0.38], [0.52, 1.1, -0.45]), look: kk(LAB, [0.95, 0.85, -1.05]), fov: 62 },  // 10 EGO: verdampfen
+  { pos: kk(LAB, [0.5, 1.6, 0.35], [0.55, 1.55, 0.2]), look: kk(LAB, [0.95, 0.85, -1.05]), fov: 62 },  // 10 EGO: verdampfen
   { pos: kk(LAB, [4.6, 1.5, 2.6], [4.2, 1.4, 2.3]), look: kk(LAB, [2.9, 0.8, -0.8]) },  // 11 Kompressor
   { pos: kk(LOOP, [-2.4, 1.8, -2.6], [-2.0, 1.7, -2.5]), look: kk(LOOP, [-0.4, 1.0, -0.4]) },  // 12 hinten warm
   { pos: kk(LOOP, [3.4, 2.2, 3.4], [4.0, 2.0, 0.4], [3.2, 1.9, -2.2]), look: kk(LOOP, [0, 1.3, 0]) },  // 13 Kreislauf

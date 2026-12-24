@@ -75,7 +75,7 @@ const DUG = V(1.9, 0, -0.9), OPAP = V(0.55, -1.62, -1.4);
 const SHOTS: Shot[] = [
   sh(off(GR, [-1.0, 0.9, 6.6], [-0.2, 0.5, 5.6]), off(GR, [0.6, -0.5, -1.4], [0.6, -0.7, -1.4])),        // 0 Mythos-Check (Friedhof)
   sh(off(GR, [0.2, -1.2, 4.8], [0.0, -1.3, 4.2]), off(GR, [-0.2, -1.7, -1.4])),                          // 1 Opa im Sarg, Bart wächst
-  sh(off(GR, [1.95, 1.08, -0.75], [1.85, 1.05, -0.8]), off(GR, [0.55, -1.2, -1.4])),                    // 2 EGO: Blick ins Grab
+  sh(off(GR, [1.5, 1.3, 0.5], [1.2, 1.25, 0.1]), off(GR, [0, 0.9, -2.7])),                    // 2 EGO: Blick ins Grab
   sh(off(GR, [0, 2.4, 7.2], [0, 1.2, 5.6]), off(GR, [0.8, -0.4, -1.4])),                                // 3 gleich: Trick
   sh(off(BODY, [2.4, 3.2, 6.6], [0.8, 3.0, 5.6]), off(BODY, [0, 2.6, -0.5])),                           // 4 Zellen bauen
   sh(off(BODY, [-1.8, 1.4, 5.4], [0.8, 1.4, 5.0]), off(BODY, [-1, 1.2, 0], [1, 1.2, 0])),               // 5 Blut bringt O2

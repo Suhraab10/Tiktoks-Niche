@@ -74,7 +74,7 @@ const build = () => {
   w.win = box(I, 0.5, 0.5, 0.12, "#bfe8ff", 0, 0, 0); w.win.visible = false;
   w.foeBadge = badge(root, 7, 0, 0, 0, 0.55); w.duBadge = badge(root, 0, 0, 0, 0, 0.55);
   w.conf = Array.from({ length: 50 }, (_, i) => box(root, 0.07, 0.01, 0.11, ["#ffe14a", "#a86aff", "#4ad8ff", "#ff4a8a"][i % 4], 0, -5, 0));
-  w.pov = makePov(root); w.povPhone = makePov(root, "#f08a2c", canvasTex(360, 640, (g, cw, ch) => { g.fillStyle = "#1a1a1e"; g.fillRect(0, 0, cw, ch); g.fillStyle = "#2a2a3a"; g.fillRect(16, 40, cw - 32, ch - 80); g.fillStyle = "#e2453c"; g.fillRect(36, 220, cw - 72, 200); g.fillStyle = "#ffffff"; g.textAlign = "center"; g.font = "52px 'Lilita One'"; g.fillText("Neue Saison", cw / 2, 300); g.fillText("Rang-Reset", cw / 2, 370); g.font = "80px 'Emoji'"; g.fillText("📱", cw / 2, 160); }), 0.13, 0.23);
+  w.pov = makePov(root); w.povPhone = makePov(root, "#f08a2c", canvasTex(360, 640, (g, cw, ch) => { g.fillStyle = "#1a1a1e"; g.fillRect(0, 0, cw, ch); g.fillStyle = "#2a2a3a"; g.fillRect(16, 40, cw - 32, ch - 80); g.fillStyle = "#e2453c"; g.fillRect(36, 220, cw - 72, 200); g.fillStyle = "#ffffff"; g.textAlign = "center"; g.font = "52px 'Lilita One'"; g.fillText("Neue Saison", cw / 2, 300); g.fillText("Rang-Reset", cw / 2, 370); g.font = "80px 'Emoji'"; g.fillText("📱", cw / 2, 160); }), 0.2, 0.36);
   return w;
 };
 
@@ -96,7 +96,7 @@ const SHOTS: Shot[] = [
   sh(lot(7, [-4, 1.2, 7], [-2, 6, 10]), lot(7, [0, 3, -3], [1, 9, -3])),                               // 7 Unreal
   sh(lot(7, [0.6, 1.6, 6.6], [0.3, 1.5, 5.6]), lot(7, [0, 1.2, 1.2])),                                 // 8 RezonAy, alle verbeugen sich
   sh(off(SCHOOL, [1.8, 1.6, 4.4], [0.6, 1.6, 3.4]), off(SCHOOL, [0, 1.6, -2.3])),                      // 9 Plakat
-  sh(off(DUI, [0.05, 1.08, 0.45], [0.05, 1.12, 0.35]), off(DUI, [0.2, 1.0, -3])),                       // 10 EGO: Wand bauen, Shotgun
+  sh(off(DUI, [0, 1.15, 0.5], [0.1, 1.12, 0.4]), off(DUI, [4, 1.7, 1.8])),                       // 10 EGO: Wand bauen, Shotgun
   sh(off(DUI, [-3, 2.4, 5], [-1.8, 3.6, 4.6]), off(DUI, [0.2, 1.4, -0.6], [0.2, 2.2, -0.6])),                            // 11 Runde 2 Sturm
   sh(off(HUT, [-0.6, 2.4, 7.6], [-0.2, 2.2, 7.0]), off(HUT, [-0.6, 1.2, 0.4])),                            // 12 Hütte bekommt Dach
   sh(off(DUI, [2.6, 2.6, 5.6], [1.2, 2.4, 5.0]), off(DUI, [-0.2, 1.4, -0.4])),                            // 13 Halbfinale
@@ -105,7 +105,7 @@ const SHOTS: Shot[] = [
   sh(off(DUI, [-1.6, 1.6, 3.6], [-1.0, 1.5, 3.0]), off(DUI, [0.6, 1.0, -1.2])),                        // 16 letzter Schuss
   sh(off(DUI, [0, 1.5, 4.4], [0.4, 1.8, 4.0]), off(DUI, [0, 1.1, 0])),                                 // 17 Champion Unreal
   sh(off(HUT, [4, 2.6, 9], [5, 6, 16]), off(HUT, [0.8, 1.6, 0], [0.8, 5, -0.8])),                           // 18 Villa → Penthouse
-  sh(off(DUC, [0, 1.08, 0.15], [0, 1.08, 0.12]), off(DUC, [0, 0.55, -1.6])),                            // 19 EGO: Handy in der Hand
+  sh(off(DUC, [0, 1.08, 0.15], [0, 1.08, 0.12]), off(DUC, [0, 0.75, -1.6])),                            // 19 EGO: Handy in der Hand
   sh([[-8, 5, 11], [-12, 2.6, 5.5]], [[-9, 2, -1], [-14, 1.2, 0]], DUSK),                                    // 20 alles grau
   sh(off(DUC, [1.4, 1.4, 3.4], [1.2, 1.35, 3.0]), off(DUC, [0, 1.0, 0])),                              // 21 Kommentar
   sh(off(DUC, [1.2, 1.35, 3.0], [4, 22, 26]), off(DUC, [0, 1.0, 0], [4, 0, -4])),                     // 22 Outro → Start
@@ -149,6 +149,7 @@ const frame = (t: number, w: any): Frame => {
   if (k === 9) acts.push({ o: DU, p: SCHOOL.clone().add(V(-1.0, 0, -0.6)), expr: t > W(9, "Unreal") ? "delighted" : "awe", opts: { arm: "point", armK: 1 } });
   if (isl) {
     const fin = k >= 15; let e: any = "determined", o: any = { arm: "fist", armK: 1 };
+    if (k === 10) { const hit = t > W(10, "Shotgun"); acts.push({ o: people(5), p: DUI.clone().add(V(3.3, 0, 1.5)), expr: hit ? "dazed" : "determined", opts: { arm: "fist", armK: 1 } }); if (hit) fx.push({ k: "stars", p: DUI.clone().add(V(3.3, 1.6, 1.5)), s: 0.5 }); }
     if (k === 10 && t > W(10, "Shotgun")) { o = { arm: "point", armK: 1 }; fx.push({ k: "bang", p: DUI.clone().add(V(0.9, 1.1, 0.2)), s: 0.4 * pop(t, W(10, "Shotgun")) }); }
     if (k === 11) e = "nervous"; if (k === 15) e = "nervous_ring";
     if (k === 16) { e = "determined"; if (t > W(16, "Schuss")) { o = { arm: "point", armK: 1 }; fx.push({ k: "bang", p: DUI.clone().add(V(1.0, 1.1, 0)), s: 0.45 * pop(t, W(16, "Schuss")) }); } if (t > W(16, "Sieg")) { e = "joy"; o = { arm: "up", armK: 1 }; } }
