@@ -21,7 +21,7 @@ const build = () => {
   // ---------- Supermarkt ----------
   const M = group(root, 0, 0, 0); box(M, 30, 0.1, 30, "#e8e4dc", 0, -0.05, 0).receiveShadow = true; box(M, 30, 5, 0.2, "#f4f1ea", 0, 2.5, -4);
   const prices = ["9,99", "4,99", "1,99", "2,49", "0,99", "19,99"]; const tags = prices.map((p) => tagTex(p));
-  for (const z of [-2.6, 1.2]) for (let sx = -1; sx <= 1; sx += 2) { const sh = group(M, sx * 2.0, 0, z); box(sh, 0.6, 2.4, 3.6, "#c8c8d0", 0, 1.2, 0);
+  for (const z of [-2.6, 1.2]) for (let sx = -1; sx <= 1; sx += 2) { const sh = group(M, sx * 2.0, 0, z); box(sh, 0.1, 2.4, 3.6, "#9a9aa8", sx * 0.25, 1.2, 0);
     for (let r = 0; r < 4; r++) { box(sh, 0.7, 0.04, 3.6, "#a8a8b0", sx * -0.05, 0.4 + r * 0.55, 0); for (let i = 0; i < 6; i++) { const r2 = rnd(r * 9 + i + (z > 0 ? 50 : 0) + sx * 7); box(sh, 0.3, 0.38, 0.4, ["#e2453c", "#2a8ad8", "#f2c418", "#3ad85a", "#f08a2c", "#8a4ad8"][(i + r) % 6], sx * -0.12, 0.62 + r * 0.55, -1.5 + i * 0.6); const tg = box(sh, 0.02, 0.12, 0.22, T("#ffffff", { map: tags[Math.floor(r2() * 6)] }), sx * -0.36, 0.48 + r * 0.55, -1.5 + i * 0.6); tg.rotation.y = 0; } } }
   w.big999 = box(M, 0.02, 0.9, 1.6, T("#ffffff", { map: tagTex("9,99 €"), emissive: "#ffffff", emissiveMap: tagTex("9,99 €"), emissiveIntensity: 0.35 }), -1.63, 2.6, -2.6);
   box(M, 0.6, 0.03, 6, T("#f4f4f8", { emissive: "#ffffff", emissiveIntensity: 0.8 }), 0, 4.0, -0.6);
@@ -52,9 +52,9 @@ const build = () => {
   return w;
 };
 
-const STORE: Env = { bg: "#f4f1ea", sky: "#ffffff", ground: "#c8c0b0", hemi: 1.7, sun: 2.2, sunC: "#ffffff" };
+const STORE: Env = { bg: "#e8e0d0", sky: "#fff8ec", ground: "#a89a80", hemi: 1.25, sun: 1.5, sunC: "#ffffff" };
 const HEAD: Env = { bg: "#1a2a5a", sky: "#c8d8ff", ground: "#1a2a5a", hemi: 1.5, sun: 1.6, sunC: "#ffffff" };
-const NOIR: Env = { bg: "#1a1a1e", sky: "#fff4d0", ground: "#1a1a1e", hemi: 0.8, sun: 0.8, sunC: "#fff4d0" };
+const NOIR: Env = { bg: "#2a2a32", sky: "#fff4d0", ground: "#2a2a30", hemi: 1.2, sun: 0.8, sunC: "#fff4d0" };
 const SEPIA: Env = { bg: "#c8a86a", sky: "#ffe8c0", ground: "#8a5a3a", hemi: 1.5, sun: 1.8, sunC: "#ffd8a0" };
 const PINK: Env = { bg: "#f8d8e8", sky: "#ffffff", ground: "#e8c8d8", hemi: 1.7, sun: 2.2, sunC: "#ffffff" };
 type Shot = { pos: K3[]; look: K3[]; env: Env; fov?: number; pov?: number };
@@ -64,18 +64,18 @@ const SHOTS: Shot[] = [
   sh(off(SHOP, [0.8, 2.0, 5.8], [0.3, 1.6, 3.4]), off(SHOP, [-0.8, 2.2, -2.6], [0, 1.3, -0.6]), STORE),                 // 0 Hook: 9,99-Schild
   sh(off(SHOP, [1.4, 0.5, 1.4], [1.1, 0.55, 1.0]), off(SHOP, [0.2, 1.3, -0.6]), STORE),                                 // 1 Froschperspektive
   sh(off(SHOP, [0.2, 1.25, -0.4], [0.2, 1.25, -0.45]), off(SHOP, [-1.6, 1.3, -2.0], [-1.6, 1.1, -3.2]), STORE, 62, 1),  // 2 EGO: Packung 9,99
-  sh(off(MIND, [0, 2.2, 7.6], [0.4, 2.3, 6.6]), off(MIND, [0, 2.1, 0]), HEAD),                                           // 3 Ziffern, links → rechts
+  sh(off(MIND, [-0.2, 2.1, 12.0], [0.2, 2.1, 10.6]), off(MIND, [0, 2.1, 0]), HEAD),                                           // 3 Ziffern, links → rechts
   sh(off(MIND, [-1.8, 3.0, 4.0], [-1.6, 3.0, 3.4]), off(MIND, [-1.6, 3.0, 0]), HEAD),                                    // 4 die Neun zuerst
-  sh(off(MIND, [4.0, 1.6, 6.0], [3.0, 1.4, 5.0]), off(MIND, [0, 1.6, 1.4]), HEAD),                                       // 5 Stufe 9 → 10
-  sh(off(MIND, [0, 4.6, 6.0], [0, 4.0, 5.0]), off(MIND, [0, 2.0, 0.6]), HEAD),                                           // 6 Linke-Ziffer-Effekt
+  sh(off(MIND, [5.0, 2.6, 9.5], [4.0, 2.4, 8.4]), off(MIND, [0, 1.6, 1.4]), HEAD),                                       // 5 Stufe 9 → 10
+  sh(off(MIND, [0, 4.6, 12.0], [0, 4.0, 10.8]), off(MIND, [0, 2.0, 0.6]), HEAD),                                           // 6 Linke-Ziffer-Effekt
   sh(off(SHOP, [-0.2, 2.6, 2.4], [0.8, 2.4, 1.8]), off(SHOP, [-1.4, 1.4, -1.4]), STORE),                                 // 7 krumm = Angebot
   sh(off(LUX, [3.0, 1.6, 3.6], [-2.4, 1.6, 3.4]), off(LUX, [1.6, 1.2, -1.2], [-1.6, 1.2, -1.2]), NOIR),                  // 8 Luxus-Uhren
   sh([[OLD.x - 5, 4, 7], [OLD.x - 1.6, 2, 3.4]], off(OLD, [0, 1.2, -1]), SEPIA),                                         // 9 Laden 1900
-  sh(off(OLD, [1.6, 1.6, 0.8], [1.3, 1.55, 0.5]), off(OLD, [0.6, 1.2, -0.8]), SEPIA),                                    // 10 Kasse geht auf
-  sh(off(CAT, [0, 2.4, 6.6], [0, 2.0, 5.2]), off(CAT, [0, 1.3, -1.2]), PINK),                                            // 11 drei Kleider
-  sh(off(CAT, [-3.6, 1.4, 2.6], [3.6, 1.4, 2.6]), off(CAT, [-2.2, 1.2, -1.2], [2.2, 1.2, -1.2]), PINK),                  // 12 Preise, Fahrt
-  sh(off(CAT, [0.6, 0.6, 2.6], [0.4, 0.7, 2.2]), off(CAT, [0.2, 1.6, -1.0]), PINK),                                       // 13 Froschperspektive: 39 gewinnt
-  sh(off(CAT, [2.8, 2.6, 3.4], [2.2, 2.2, 3.0]), off(CAT, [0, 1.0, -1.0]), PINK),                                         // 14 trotzdem öfter
+  sh(off(OLD, [1.8, 2.0, 2.8], [1.4, 1.9, 2.3]), off(OLD, [0.0, 1.2, -1.0]), SEPIA),                                    // 10 Kasse geht auf
+  sh(off(CAT, [0, 2.6, 10.0], [0, 2.3, 8.8]), off(CAT, [0, 1.3, -1.2]), PINK),                                            // 11 drei Kleider
+  sh(off(CAT, [-2.6, 1.6, 5.4], [2.6, 1.6, 5.4]), off(CAT, [-2.2, 1.2, -1.2], [2.2, 1.2, -1.2]), PINK),                  // 12 Preise, Fahrt
+  sh(off(CAT, [0.4, 0.7, 8.6], [0.4, 0.8, 7.8]), off(CAT, [0.2, 1.5, -1.0]), PINK),                                       // 13 Froschperspektive: 39 gewinnt
+  sh(off(CAT, [3.2, 2.8, 5.6], [2.6, 2.4, 5.0]), off(CAT, [0, 1.0, -1.0]), PINK),                                         // 14 trotzdem öfter
   sh(off(SHOP, [-0.4, 1.25, 0.6], [-0.4, 1.25, 0.5]), off(SHOP, [-1.7, 1.2, 0.6], [-1.7, 1.1, 1.8]), STORE, 62, 2),      // 15 EGO: aufrunden
   sh(off(SHOP, [1.0, 1.3, 1.4], [0.9, 1.25, 1.1]), off(SHOP, [0.2, 1.0, -0.6]), STORE),                                   // 16 Kommentar
   sh(off(SHOP, [0.9, 1.25, 1.1], [0.8, 2.0, 5.8]), off(SHOP, [0.2, 1.0, -0.6], [-0.8, 2.2, -2.6]), STORE),                // 17 Outro → Start
@@ -111,7 +111,7 @@ const frame = (t: number, w: any): Frame => {
   const grow = k === 13 ? sm(W(13, "verkaufte"), W(13, "teurere") + 0.4, t) : k === 14 ? 1 : 0; const H = [1.1, 2.3, 0.8];
   w.bars.forEach((b: THREE.Mesh, i: number) => { const h = Math.max(0.01, H[i] * grow); b.scale.y = h; b.position.y = h / 2; b.visible = k === 13 || k === 14; });
   w.crown.visible = grow > 0.9; if (w.crown.visible) { w.crown.position.set(CAT.x + 0.9, 2.3 * grow + 0.4, -0.6); w.crown.rotation.y = t * 2; }
-  if (k >= 11 && k <= 14) { for (let i = 0; i < 3; i++) acts.push({ o: people(i + 4), p: V(CAT.x - 2.8 + i * 2.6, 0, 1.4), expr: k >= 13 && i === 1 ? "delighted" : "thinking", opts: k >= 13 && i === 1 ? { prop: "pouch", reach: 0.8 } : { arm: "chest" }, s: 0.9 }); }
+  if (k >= 11 && k <= 14) { for (let i = 0; i < 3; i++) if (k <= 12 || i === 1) acts.push({ o: people(i + 4), p: V(CAT.x + (k >= 13 ? -0.9 : [-3.3, -1.1, 1.1][i]), 0, 1.4), expr: k >= 13 && i === 1 ? "delighted" : "thinking", opts: k >= 13 && i === 1 ? { prop: "pouch", reach: 0.8 } : { arm: "chest" }, s: 0.9 }); }
   if (k === 14) fx.push({ k: "stars", p: V(CAT.x, 2.6, -1.0), s: 0.5 });
   placePov(w.pov, cam.pos, cam.look, t, s.pov === 1, 0.45); placePov(w.pov2, cam.pos, cam.look, t, s.pov === 2, 0.5);
   return { cam, env: s.env, acts, fx };
