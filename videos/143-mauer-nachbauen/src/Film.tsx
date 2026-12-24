@@ -61,22 +61,22 @@ const wp = (x: number, dy = 0, dz = 0): K3 => [x, hillY(x, wallX(x)) + dy, wallX
 const SHOTS: Shot[] = [
   sh([[-30, 14, 22], [-14, 8, 14]], [[-4, 2, 0], [-2, 1.5, 0]], DAY),                                                        // 0 Hook: Drohne über die Mauer
   sh([wp(-3, 1.0, 4.0), wp(-1, 1.2, 3.2)], [wp(2, 1.2, 0), wp(4, 1.2, 0)], DAY),                                             // 1 seitlich nah
-  sh(off(MAP, [0, 6, 5], [0, 5.5, 4]), off(MAP, [0, 0, 0]), BOARD),                                                          // 2 Karte: 9.000 km
-  sh(off(MAP, [-3, 2.4, 3.6], [3, 2.4, 3.6]), off(MAP, [-3, 0, 0], [3, 0, 0]), BOARD),                                       // 3 Berlin → Peking
-  sh(off(TOP, [-6, 2.4, 0.4], [-4, 1.8, 0.4]), off(TOP, [0, 1.2, 0]), DAY),                                                  // 4 fünf Pferde nebeneinander
+  sh(off(MAP, [0, 22, 5], [0, 18, 4]), off(MAP, [0, 0, 0]), BOARD),                                                          // 2 Karte: 9.000 km
+  sh(off(MAP, [-3, 6.5, 4.5], [3, 6.5, 4.5]), off(MAP, [-3, 0, -0.2], [3, 0, -0.2]), BOARD),                                       // 3 Berlin → Peking
+  sh(off(TOP, [-1.5, 6.5, 8.5], [0, 5.8, 7.6]), off(TOP, [0, 0.9, 0]), DAY),                                                  // 4 fünf Pferde nebeneinander
   sh([[-6, 4, 10], [6, 5, 10]], [[-6, 1, 0], [6, 1.5, 0]], DUSK),                                                           // 5 Ming-Arbeiter-Kette
   sh([wp(-9, 1.25, 1.4), wp(-3, 1.3, 1.4)], [wp(-6, 1.0, 1.4), wp(1, 1.0, 1.2)], DUSK, 62, 1),                               // 6 EGO: Korb tragen
-  sh([wp(10, 0.4, 3.4), wp(11, 0.5, 2.8)], [wp(8, 2.6, -0.5)], DAY),                                                        // 7 Froschperspektive: heute Maschinen
+  sh([wp(5.0, 5.5, 11.0), wp(6.0, 4.8, 10.0)], [wp(10, 1.0, 1.5)], DAY),                                                        // 7 Froschperspektive: heute Maschinen
   sh([[0, 30, 8], [0, 24, 4]], [[0, 0, 0]], DAY),                                                                            // 8 von oben: 370 Mio m³
   sh(off(PYR, [-18, 5, 10], [10, 6, 12]), off(PYR, [-10, 0, -6], [6, 0, -8]), DESERT),                                       // 9 100+ Pyramiden
-  sh(off(DAM, [-14, 6, 18], [-6, 5, 14]), off(DAM, [0, 4, -4]), DAY),                                                        // 10 Staudamm
+  sh(off(DAM, [-16, 12, 40], [-8, 10, 34]), off(DAM, [0, 4, -4]), DAY),                                                        // 10 Staudamm
   sh(off(DAM, [6, 2.2, 8], [3, 1.8, 6]), off(DAM, [0, 0.6, 2]), DAY),                                                        // 11 40.000 Arbeiter
   sh([[-20, 10, 18], [20, 12, 18]], [[-10, 1, 0], [10, 1, 0]], DAY),                                                        // 12 Mauer: zehnmal so groß
   sh([wp(20, 1.6, 5), wp(16, 1.4, 4)], [wp(22, 1, 0)], DUSK),                                                               // 13 40.000 Leute: 200 Jahre
   sh([wp(26, 2.2, 2.4), wp(28, 2.2, 2.4)], [wp(30, 1.0, 0), wp(33, 1.0, -0.4)], DAY, 62, 2),                                 // 14 EGO: im Bagger, Zeitraffer
   sh([[-26, 16, 20], [-10, 8, 12]], [[0, 2, 0]], DAY),                                                                       // 15 200 vs 9
-  sh([wp(-2, 1.4, 3.0), wp(-1.5, 1.4, 2.6)], [wp(-1, 1.0, 0)], DAY),                                                        // 16 Kommentar
-  sh([wp(-1.5, 1.4, 2.6), [-30, 14, 22]], [wp(-1, 1.0, 0), [-4, 2, 0]], DAY),                                                // 17 Outro → Start
+  sh([wp(1.5, 2.4, 7.4), wp(1.2, 2.3, 6.6)], [wp(0.5, 1.4, 2.0)], DAY),                                                        // 16 Kommentar
+  sh([wp(1.2, 2.3, 6.6), [-30, 14, 22]], [wp(0.5, 1.4, 2.0), [-4, 2, 0]], DAY),                                                // 17 Outro → Start
 ];
 
 const frame = (t: number, w: any): Frame => {
@@ -87,10 +87,10 @@ const frame = (t: number, w: any): Frame => {
   w.segs.forEach((sg: THREE.Group, i: number) => { sg.visible = i < nVis; sg.scale.y = k === 14 && i >= nVis - 2 ? Math.max(0.05, (grow * 20) % 1) : 1; });
   // Karte: Linie wächst
   const L = k === 2 ? sm(W(2, "neuntausend") - 0.3, S[3], t) : k === 3 ? 1 : 0, A = V(MAP.x - 3.6, 0, -0.3), B = V(MAP.x + 3.6, 0, -0.3);
-  w.line.scale.x = Math.max(0.01, 7.2 * (k === 3 ? sm(S[3], W(3, "Peking") + 0.3, t) : 0)); w.line.position.x = MAP.x - 3.6 + w.line.scale.x / 2;
-  w.wline.scale.x = Math.max(0.01, 8.8 * L); w.wline.position.x = MAP.x - 4.4 + w.wline.scale.x / 2; void A; void B;
+  w.line.scale.x = Math.max(0.01, 7.2 * (k === 3 ? sm(S[3], W(3, "Peking") + 0.3, t) : 0)); w.line.position.x = -3.6 + w.line.scale.x / 2;
+  w.wline.scale.x = Math.max(0.01, 8.8 * L); w.wline.position.x = -4.4 + w.wline.scale.x / 2; void A; void B;
   // Pferde traben
-  w.horses.forEach((h: THREE.Group, i: number) => { h.position.x = TOP.x - 4 + ((t * 1.6 + i * 0.1) % 8); h.position.y = Math.abs(Math.sin(t * 8 + i)) * 0.08; });
+  w.horses.forEach((h: THREE.Group, i: number) => { h.position.x = -4 + ((t * 1.6 + i * 0.1) % 8); h.position.y = Math.abs(Math.sin(t * 8 + i)) * 0.08; });
   // Ming-Arbeiter: Kette mit Körben
   if (k === 5 || k === 6) for (let i = 0; i < 12; i++) { const x = -8 + i * 1.3 + ((t * 0.5) % 1.3), z = wallX(x) + 1.4; if (k === 6 && Math.abs(x - path(s.pos, u).x) < 1.2) continue; acts.push({ o: MING, p: V(x, hillY(x, z), z), expr: i % 3 ? "tired" : "determined", opts: { mode: "stroll", phase: t * 2 + i, prop: "box", reach: 0.6 }, s: 0.9 }); }
   if (k === 5) fx.push({ k: "sweat", p: V(-2, hillY(-2, wallX(-2) + 1.4) + 1.6, wallX(-2) + 1.5), s: 0.4 });
