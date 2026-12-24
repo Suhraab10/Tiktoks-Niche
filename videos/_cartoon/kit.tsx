@@ -140,7 +140,7 @@ const Inner: React.FC<{ build: () => any; frame: (t: number, w: any) => Frame }>
   });
   w.fxs.forEach((c: Card, i: number) => {
     const x = fr.fx[i]; c.mesh.visible = !!x && x.s > 0.01; if (!x) return;
-    c.key = ""; c.draw("", 1, (g) => FXD[x.k](g, t)); c.mesh.position.copy(x.p); c.mesh.scale.setScalar(Math.max(0.001, x.s)); c.mesh.quaternion.copy(cam.quaternion);
+    c.key = "-"; c.draw("", 1, (g) => FXD[x.k](g, t)); c.mesh.position.copy(x.p); c.mesh.scale.setScalar(Math.max(0.001, x.s)); c.mesh.quaternion.copy(cam.quaternion);
   });
   return <primitive object={w.root} dispose={null} />;
 };

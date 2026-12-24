@@ -125,14 +125,14 @@ type Shot = { pos: K3[]; look: K3[]; env: Env; fov?: number; pov?: boolean };
 const sh = (pos: K3[], look: K3[], env: Env, fov?: number, pov = false): Shot => ({ pos, look, env, fov, pov });
 const SAP = V(-0.55, 0, -0.6), DUP = V(0.55, 0, 0.15), BIP = V(MYRA.x + 0.3, 0, 0.2), SIP = V(NL.x - 1.4, 0, 0.6), NAP = V(STU.x - 0.2, 0, -0.9), PAP = V(ATL.x + 1.5, 0, 0.1), SMP = V(ATL.x - 1.6, 0.42, -1.3);
 const SHOTS: Shot[] = [
-  sh(off(LIV, [0.15, 1.7, 6.3], [0, 1.7, 5.6]), off(LIV, [0, 2.0, -0.4]), COZY),                                              // 0 Hook
+  sh(off(LIV, [0.6, 1.9, 6.6], [0, 1.6, 4.7]), off(LIV, [0.2, 2.1, -0.4], [0, 1.85, -0.4]), COZY),                                              // 0 Hook
   sh(off(LIV, [-1.4, 0.45, 2.4], [-1.1, 0.5, 2.0]), off(LIV, [-0.7, 1.4, -1.0]), COZY),                                        // 1 Froschperspektive Santa
-  sh(off(LIV, [-0.7, 4.6, 1.2], [-0.7, 4.0, 1.6]), off(LIV, [-0.7, 0.8, -0.9]), COZY),                                         // 2 von oben: grün → rot
+  sh(off(LIV, [0.6, 3.4, 3.4], [0.2, 3.0, 3.0]), off(LIV, [-0.4, 0.9, -0.6]), COZY),                                         // 2 von oben: grün → rot
   sh([[MYRA.x - 14, 12, 14], [MYRA.x - 2, 4, 7]], [[MYRA.x, 0, -4], [MYRA.x + 0.6, 1.2, -0.6]], NIGHT),                       // 3 Drohne über Myra
   sh(off(MYRA, [-2.2, 1.6, 3.6], [-1.6, 1.5, 3.2]), off(MYRA, [0.6, 1.2, -0.8]), NIGHT),                                      // 4 Bischof am Fenster
   sh(off(NL, [-4, 2.2, 8.5], [6, 2.8, 9.5]), off(NL, [-3, 1.8, -2], [5, 3, -3]), DAY),                                            // 5 Mühle → Skyline
-  sh(off(ROOF, [0, 1.6, 6], [0, 1.6, 5.8]), off(ROOF, [0, 1.6, 0], [0, 4.2, -4]), NIGHT, 62, true),                             // 6 EGO: Gedicht, Schlitten
-  sh(off(STU, [1.4, 1.9, 0.9], [1.1, 1.8, 0.6]), off(STU, [0.5, 1.3, -1.6]), ROOM),                                            // 7 über die Schulter: Nast
+  sh(off(ROOF, [0, 1.6, 6], [0, 1.6, 5.8]), off(ROOF, [0, 1.6, 0], [0, 3.6, -3]), NIGHT, 62, true),                             // 6 EGO: Gedicht, Schlitten
+  sh(off(STU, [0.4, 1.9, 2.6], [0.3, 1.8, 2.1]), off(STU, [0.25, 1.3, -1.3]), ROOM),                                            // 7 über die Schulter: Nast
   sh(off(STU, [-1.0, 1.4, 2.4], [-1.0, 1.4, 2.3]), off(STU, [-0.6, 1.2, -1.0]), ROOM, 62, true),                                // 8 EGO: Zeitschrift 1902
   sh(off(ST, [-1.4, 0.5, 7.6], [-0.5, 0.6, 6.6]), off(ST, [0, 3.0, -3.6]), DAY),                                               // 9 Froschperspektive Plakat
   sh(off(ATL, [0.2, 2.2, 6.6], [0.1, 2.0, 5.8]), off(ATL, [0, 1.1, -0.7]), ROOM, 50),                                            // 10 Atelier total
@@ -155,7 +155,7 @@ const frame = (t: number, w: any): Frame => {
   if (s.env === COZY) {
     const green = k === 2 && t < W(2, "rot") ? 1 : 0;
     let se: any = "smile", so: any = { arm: "hips" };
-    if (k === 0) { se = "smug"; so = { prop: "cup", reach: 0.6 }; } if (k === 2) se = green ? "puzzled" : "delighted";
+    if (k === 0) { se = t > W(0, "Weihnachtsmann") ? "laugh_xd" : "smug"; so = { arm: "up", armK: t > W(0, "Weihnachtsmann") ? 1 : 0.3 }; } if (k === 2) se = green ? "puzzled" : "delighted";
     if (k === 14) { se = t > W(14, "Nein") ? "smug" : "thinking"; } if (k === 15) { se = "joy"; so = { arm: "up", armK: 1 }; fx.push({ k: "stars", p: SAP.clone().add(V(0, 2.2, 0)), s: 0.6 }); }
     if (k === 17) { se = "delighted"; so = { wave: Math.sin(t * 9) * 0.5 + 0.5 }; }
     santa(SAP, green ? "#2a8a3a" : "#d8202e", se, so);
@@ -164,7 +164,7 @@ const frame = (t: number, w: any): Frame => {
     if (k === 13) { de = "thinking"; dop = { arm: "chest" }; } if (k === 14) { de = t > W(14, "Nein") ? "delighted" : "puzzled"; dop = {}; } if (k === 15) { de = "awe"; dop = { arm: "up", armK: 1 }; }
     if (k === 16) { de = "thinking"; dop = { arm: "chest" }; fx.push({ k: "q", p: DUP.clone().add(V(0.35, 1.55, 0)), s: 0.32 * pop(t, S[16] + 0.3) }); } if (k === 17) { de = "delighted"; dop = { wave: Math.sin(t * 9 + 1) * 0.5 + 0.5 }; }
     acts.push({ o: DU, p: DUP, expr: de, opts: dop });
-    if (k === 0 && t < W(0, "stimmt")) fx.push({ k: "bang", p: DUP.clone().add(V(0.35, 1.6, 0)), s: 0.3 * pop(t, 0.05) });
+    if (k === 0) fx.push({ k: t < W(0, "stimmt") ? "bang" : "q", p: DUP.clone().add(V(0.12, 1.62, 0.15)), s: 0.55 * (t < W(0, "stimmt") ? 1 : pop(t, W(0, "stimmt"))) });
   }
   w.thought.visible = k === 13; if (k === 13) { w.thought.position.copy(DUP).add(V(0.15, 2.05, 0)); w.thought.scale.setScalar(Math.max(0.01, pop(t, S[13] + 0.3))); w.thought.lookAt(cam.pos); }
   // Myra
@@ -176,15 +176,15 @@ const frame = (t: number, w: any): Frame => {
     acts.push({ o: people(2), p: V(NL.x - 3.2, 0, 1.0), expr: "smile", seed: 2 }); acts.push({ o: people(4), p: V(NL.x + 4.2, 0, 1.0), expr: "awe", seed: 5 }); }
   // Schlitten (1823)
   const sleighOn = k === 6 && t > W(6, "Schlitten") - 0.4; w.sleigh.visible = sleighOn;
-  if (sleighOn) { const q = sm(W(6, "Schlitten") - 0.4, S[7], t); w.sleigh.position.set(ROOF.x - 9 + q * 16, 5.5 + Math.sin(q * 3) * 0.8, -5); w.sleigh.rotation.z = 0.08; acts.push({ o: SANTA("#d8202e"), p: w.sleigh.position.clone().add(V(-0.1, 0.55, 0)), expr: "joy", opts: { arm: "up", armK: 1 }, s: 0.5, noBlob: true }); }
+  if (sleighOn) { const q = sm(W(6, "Schlitten") - 0.4, S[7], t); w.sleigh.position.set(ROOF.x - 7 + q * 12, 3.6 + Math.sin(q * 3) * 0.5, -3); w.sleigh.rotation.z = 0.08; acts.push({ o: SANTA("#d8202e"), p: w.sleigh.position.clone().add(V(-0.1, 0.55, 0)), expr: "joy", opts: { arm: "up", armK: 1 }, s: 0.5, noBlob: true }); }
   // Studio
   if (k === 7) { acts.push({ o: NAST, p: NAP, expr: "content", opts: { prop: "spoon", reach: 0.8 }, yaw: Math.PI * 0.85 }); }
   const drawn = k === 7 ? sm(W(7, "zeichnet"), W(7, "Rauschebart") + 0.4, t) : 1; w.board.scale.set(1, Math.max(0.01, drawn), 1);
   // Straße 1923
-  w.car.visible = k === 9; if (k === 9) { w.car.position.set(ST.x - 6 + (t - S[9]) * 2.2, 0, 1.6); acts.push({ o: people(1), p: V(ST.x + 2.6, 0, 1.0), expr: "awe", opts: { arm: "point", armK: 1 }, seed: 1 }); acts.push({ o: people(3), p: V(ST.x - 2.8, 0, 0.2), expr: "smile", seed: 3 }); }
+  w.car.visible = false; if (k === 9) { w.car.position.set(ST.x - 6 + (t - S[9]) * 2.2, 0, 1.6); acts.push({ o: people(1), p: V(ST.x + 2.6, 0, 1.0), expr: "awe", opts: { arm: "point", armK: 1 }, seed: 1 }); acts.push({ o: people(3), p: V(ST.x - 2.8, 0, 0.2), expr: "smile", seed: 3 }); }
   // Atelier 1931
   const painted = k === 10 ? 0 : k === 11 ? sm(W(11, "malt"), W(11, "Wangen") + 0.3, t) : 1;
-  w.canvasBlank.visible = painted < 0.999; w.canvasBlank.scale.set(1, Math.max(0.001, 1 - painted), 1); w.canvasBlank.position.y = 1.7 + 0.75 * painted;
+  w.canvasBlank.visible = painted < 0.999; w.canvasBlank.scale.set(1, Math.max(0.001, 1 - painted), 1); w.canvasBlank.position.y = 1.7 - 0.75 * painted;
   if (k === 10 || k === 11) { acts.push({ o: PAINTER, p: PAP, expr: k === 10 ? "smile" : "content", opts: { prop: "spoon", reach: k === 11 ? 1 : 0.4 } }); santa(SMP, "#d8202e", "smile", { arm: "hips" }); }
   // Ego-Perspektive
   w.pov.visible = !!s.pov; w.povBook.visible = k === 6; w.povMag.visible = k === 8;
