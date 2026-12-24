@@ -3,7 +3,7 @@
 // Ego: Satz 2 (Kühlschrank auf, Dose greifen) und Satz 6 (nachts wach im Bett).
 import React from "react";
 import * as THREE from "three";
-import { Shell, makeTime, subCut, V, T, box, cyl, sph, cone, group, sign, glowMat, canvasTex, rnd, path, off, shotU, sm, pop, Pop, Box, Stamp, txt, useT, DU, Frame, Act, FxA, Env, K3, Outfit, makePov, placePov } from "../../_cartoon/kit";
+import { Shell, makeTime, subCut, V, T, box, cyl, sph, cone, group, sign, glowMat, canvasTex, rnd, path, off, shotU, sm, pop, Pop, Box, Stamp, txt, useT, KIRO, Frame, Act, FxA, Env, K3, Outfit, makePov, placePov } from "../../_cartoon/kit";
 import WORDS from "../assets/voice/words.json";
 const { S, W, segAt, END, TOTAL } = makeTime(WORDS);
 export { TOTAL };
@@ -58,7 +58,7 @@ const build = () => {
   const E = group(root, ER.x, 0, 0); box(E, 60, 0.1, 30, "#8a8a92", 0, -0.05, -4).receiveShadow = true; box(E, 10, 5, 4, "#f4f4f8", 0, 2.5, -5);
   w.erSign = sign(E, "NOTAUFNAHME", 4.2, 0.8, "#e2453c", "#ffffff", 0, 4.0, -2.95); box(E, 2.4, 2.4, 0.05, T("#bfe8ff", { emissive: "#bfe8ff", emissiveIntensity: 0.5 }), 0, 1.2, -2.97);
   w.siren = sph(E, 0.25, T("#3a8aff", { emissive: "#3a8aff", emissiveIntensity: 2, own: true }), 2.8, 2.2, -1.2); { const am = group(E, 3.2, 0, -1.2); box(am, 3, 1.6, 1.5, "#ffffff", 0, 1.1, 0); box(am, 3.02, 0.25, 1.52, "#e2453c", 0, 1.1, 0); for (const x of [-1, 1]) for (const z of [-0.75, 0.75]) { const wh = cyl(am, 0.3, 0.3, 0.2, "#2a2a2a", x, 0.3, z, 14); wh.rotation.x = Math.PI / 2; } }
-  w.pov = makePov(root, "#f08a2c", canFront(), 0.09, 0.16); w.pov2 = makePov(root, "#3a7ad8");
+  w.pov = makePov(root, "#a8d8f8", canFront(), 0.09, 0.16); w.pov2 = makePov(root, "#3a7ad8");
   return w;
 };
 
@@ -104,11 +104,11 @@ const frame = (t: number, w: any): Frame => {
   w.big.visible = k === 3; if (k === 3) { w.big.position.set(1.6, 0, 0.1); w.big.rotation.y = t * 0.8; }
   if (s.env === NEON) {
     const tired = k >= 7, jitter = k === 0 || k === 1 || k === 11 ? Math.sin(t * 40) * 0.015 : 0;
-    let e: any = "delighted", o: any = { arm: "up", armK: 1 }, ou: Outfit = DU;
+    let e: any = "delighted", o: any = { arm: "up", armK: 1 }, ou: Outfit = KIRO;
     if (k === 0) { e = t > W(0, "Energy") ? "laugh_xd" : "content"; } if (k === 1) { e = "smug"; o = { arm: "hips" }; } if (k === 3) { e = "awe"; o = { arm: "point", armK: 1 }; } if (k === 4) { e = "joy"; }
     if (k === 7) { e = "tired"; o = { arm: "chest" }; } if (k === 8) { e = "pained"; o = { arm: "up", armK: 1 }; fx.push({ k: "boom", p: DUP.clone().add(V(0.3, 1.75, 0.05)), s: 0.35 }); }
-    if (k === 10) { e = "sad"; o = { arm: "chest" }; ou = { ...DU, build: "kid" }; } if (k === 11) { e = "nervous"; o = { arm: "chest" }; fx.push({ k: "sweat", p: DUP.clone().add(V(0.3, 1.5, 0.05)), s: 0.45 }); }
-    if (k === 12) { e = "dazed"; o = { arm: "shrug", armK: 1 }; ou = { ...DU, build: "stout" }; } if (k === 14) { e = "sheepish"; o = { arm: "shrug", armK: 1 }; } if (k === 15) { e = "delighted"; o = { prop: "cup", reach: 0.6 }; }
+    if (k === 10) { e = "sad"; o = { arm: "chest" }; ou = { ...KIRO, build: "kid" }; } if (k === 11) { e = "nervous"; o = { arm: "chest" }; fx.push({ k: "sweat", p: DUP.clone().add(V(0.3, 1.5, 0.05)), s: 0.45 }); }
+    if (k === 12) { e = "dazed"; o = { arm: "shrug", armK: 1 }; ou = { ...KIRO, build: "stout" }; } if (k === 14) { e = "sheepish"; o = { arm: "shrug", armK: 1 }; } if (k === 15) { e = "delighted"; o = { prop: "cup", reach: 0.6 }; }
     if (k === 16) { e = "thinking"; o = { arm: "chest" }; fx.push({ k: "q", p: DUP.clone().add(V(0.32, 1.6, 0)), s: 0.3 * pop(t, S[16] + 0.3) }); } if (k === 17) { e = "delighted"; o = { wave: Math.sin(t * 9) * 0.5 + 0.5 }; }
     if (tired && k < 12 && k !== 10) fx.push({ k: "zzz", p: DUP.clone().add(V(-0.3, 1.7, 0)), s: 0.3 });
     if (!s.pov) acts.push({ o: ou, p: DUP.clone().add(V(jitter, 0, 0)), expr: e, opts: o });
@@ -116,7 +116,7 @@ const frame = (t: number, w: any): Frame => {
   // Herz rast + EKG
   const bpm = k === 5 ? 3.2 : 1.2, beat = Math.pow(Math.max(0, Math.sin(t * bpm * Math.PI)), 8); w.heart.scale.setScalar(1 + 0.18 * beat);
   w.ekg.forEach((b: THREE.Mesh, i: number) => { const x = (i / 40) * 4 - (t * 2) % 0.1; const ph = (i * 0.1 - t * 2.5) * bpm; b.position.y = 0.6 + Math.pow(Math.max(0, Math.sin(ph)), 30) * 0.8 - Math.pow(Math.max(0, Math.sin(ph + 0.4)), 30) * 0.3; void x; });
-  if (k === 5) { acts.push({ o: DU, p: V(HEART.x + 1.9, 0, 0.6), expr: "shock", opts: { arm: "chest" }, s: 0.8 }); fx.push({ k: "bang", p: V(HEART.x + 0.9, 3.4, 0.4), s: 0.4 * beat + 0.2 }); }
+  if (k === 5) { acts.push({ o: KIRO, p: V(HEART.x + 1.9, 0, 0.6), expr: "shock", opts: { arm: "chest" }, s: 0.8 }); fx.push({ k: "bang", p: V(HEART.x + 0.9, 3.4, 0.4), s: 0.4 * beat + 0.2 }); }
   // Bett: Uhr springt weiter
   w.clock.visible = true;
   // Zähne: Säure-Blasen, Löcher ab Monat 1
@@ -125,7 +125,7 @@ const frame = (t: number, w: any): Frame => {
   w.holes.forEach((h: THREE.Mesh) => (h.visible = k === 9 && t > W(9, "Zähne") + 0.6));
   // Notaufnahme
   (w.siren.material as THREE.MeshToonMaterial).emissiveIntensity = 1 + Math.max(0, Math.sin(t * 12)) * 2.5;
-  if (k === 13) { acts.push({ o: DOC, p: V(ER.x - 1.2, 0, -1.6), expr: "stern", opts: { arm: "point", armK: 1 } }); acts.push({ o: DU, p: V(ER.x + 0.4, 0, -1.4), expr: "dazed", opts: { arm: "chest" } }); fx.push({ k: "stars", p: V(ER.x + 0.4, 1.6, -1.3), s: 0.4 }); }
+  if (k === 13) { acts.push({ o: DOC, p: V(ER.x - 1.2, 0, -1.6), expr: "stern", opts: { arm: "point", armK: 1 } }); acts.push({ o: KIRO, p: V(ER.x + 0.4, 0, -1.4), expr: "dazed", opts: { arm: "chest" } }); fx.push({ k: "stars", p: V(ER.x + 0.4, 1.6, -1.3), s: 0.4 }); }
   placePov(w.pov, cam.pos, cam.look, t, s.pov === 1, 0.3 + 0.6 * sm(S[2] + 0.8, S[2] + 1.6, t));
   placePov(w.pov2, cam.pos, cam.look, t, s.pov === 2, 0.05);
   return { cam, env: s.env, acts, fx };

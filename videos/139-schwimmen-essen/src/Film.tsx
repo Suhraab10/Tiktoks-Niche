@@ -3,13 +3,13 @@
 // Ego: Satz 1 (Pommes in der Hand, Blick zu Mama) und Satz 14 (Sprung ins Becken).
 import React from "react";
 import * as THREE from "three";
-import { Shell, makeTime, subCut, V, T, box, cyl, sph, cone, group, sign, glowMat, canvasTex, rnd, path, off, shotU, sm, pop, Pop, Box, Stamp, txt, useT, DU, people, Frame, Act, FxA, Env, K3, Outfit, makePov, placePov } from "../../_cartoon/kit";
+import { Shell, makeTime, subCut, V, T, box, cyl, sph, cone, group, sign, glowMat, canvasTex, rnd, path, off, shotU, sm, pop, Pop, Box, Stamp, txt, useT, KIRO, people, Frame, Act, FxA, Env, K3, Outfit, makePov, placePov } from "../../_cartoon/kit";
 import WORDS from "../assets/voice/words.json";
 const { S, W, segAt, END, TOTAL } = makeTime(WORDS);
 export { TOTAL };
 
 const MAMA: Outfit = { jacket: "#e2453c", pants: "#3a3a5a", boots: "#f4f1ea", build: "adult", hat: "hair", hair: "#8a5a2a", hairdo: "bun", skin: "#ffe2c2", glasses: false };
-const SWIM: Outfit = { ...DU, jacket: "#f5c8a0", pants: "#2a7ad8", boots: "#f5c8a0" };
+const SWIM: Outfit = { ...KIRO, bolt: undefined, jacket: "#f5c8a0", pants: "#2a7ad8", boots: "#f5c8a0" };
 const GUARD: Outfit = { jacket: "#e2453c", pants: "#e2453c", boots: "#f5c8a0", build: "tall", hat: "cap", cap: "#f2c418", skin: "#c88a5a" };
 const DOCO: Outfit = { jacket: "#f4f4f4", pants: "#3a3a4a", boots: "#1a1a1a", build: "adult", hat: "hair", hair: "#3a2416", glasses: true };
 const SCOUT: Outfit = { jacket: "#8a7a3a", pants: "#6a5a2a", boots: "#3a2a1a", build: "adult", hat: "tophat", cap: "#6a5a2a", scarf: "#c8102e", moustache: "#6a4a2a" };

@@ -3,7 +3,7 @@
 // → 40.000 Leute: 200+ Jahre → 1 Mio.: ~9 Jahre (Ego: im Bagger). Grobe Schätzung, so auch im Text gesagt.
 import React from "react";
 import * as THREE from "three";
-import { Shell, makeTime, subCut, V, T, box, cyl, sph, cone, group, sign, glowMat, canvasTex, rnd, path, off, shotU, sm, pop, Pop, Box, Stamp, txt, useT, DU, Frame, Act, FxA, Env, K3, Outfit, makePov, placePov } from "../../_cartoon/kit";
+import { Shell, makeTime, subCut, V, T, box, cyl, sph, cone, group, sign, glowMat, canvasTex, rnd, path, off, shotU, sm, pop, Pop, Box, Stamp, txt, useT, KIRO, Frame, Act, FxA, Env, K3, Outfit, makePov, placePov } from "../../_cartoon/kit";
 import WORDS from "../assets/voice/words.json";
 const { S, W, segAt, END, TOTAL } = makeTime(WORDS);
 export { TOTAL };
@@ -47,7 +47,7 @@ const build = () => {
   const Py = group(root, PYR.x, 0, 0); box(Py, 200, 0.1, 100, "#e8c88a", 0, -0.05, -20).receiveShadow = true;
   w.pyr = []; for (let i = 0; i < 120; i++) { const p = cone(Py, 1.0, 1.4, "#d8b070", -14 + (i % 15) * 2.0, 0.7, -2 - Math.floor(i / 15) * 2.0, 4); p.rotation.y = Math.PI / 4; w.pyr.push(p); }
   w.sun = sph(root, 3, T("#fff4b0", { emissive: "#ffe060", emissiveIntensity: 1.2 }), 30, 30, -80);
-  w.pov = makePov(root, "#3a5a8a", basket(), 0.2, 0.15); w.pov2 = makePov(root, "#f08a2c");
+  w.pov = makePov(root, "#3a5a8a", basket(), 0.2, 0.15); w.pov2 = makePov(root, "#a8d8f8");
   return w;
 };
 
@@ -104,12 +104,12 @@ const frame = (t: number, w: any): Frame => {
   w.pyr.forEach((p: THREE.Mesh, i: number) => { const on = k === 9 ? (t - W(9, "hundert") + 0.4) * 50 > i : false; p.visible = on || k !== 9; p.scale.setScalar(k === 9 ? Math.max(0.01, pop(t, W(9, "hundert") - 0.4 + i / 50)) : 1); });
   // Staudamm-Menge
   w.crowd.visible = k === 11 || k === 10;
-  // DU als Reporter am Rand
+  // KIRO als Reporter am Rand
   if (k === 1 || k === 16 || k === 17 || k === 15) { const x = 0.5, z = wallX(x) + 2.0; let e: any = "awe", o: any = { arm: "point", armK: 1 };
     if (k === 15) { e = "delighted"; o = { arm: "up", armK: 1 }; } if (k === 16) { e = "thinking"; o = { arm: "chest" }; fx.push({ k: "q", p: V(x + 0.32, hillY(x, z) + 1.6, z), s: 0.3 * pop(t, S[16] + 0.3) }); } if (k === 17) { e = "delighted"; o = { wave: Math.sin(t * 9) * 0.5 + 0.5 }; }
-    acts.push({ o: { ...DU, hat: "cap", cap: "#f2c418" }, p: V(x, hillY(x, z), z), expr: e, opts: o }); }
-  if (k === 4) acts.push({ o: DU, p: V(TOP.x - 2, 0, 2.2), expr: "awe", opts: { arm: "point", armK: 1 } });
-  if (k === 2 || k === 3) acts.push({ o: DU, p: V(MAP.x + 4.8, 0, 2.8), expr: k === 3 ? "shock" : "thinking", opts: { arm: "point", armK: 1 } });
+    acts.push({ o: KIRO, p: V(x, hillY(x, z), z), expr: e, opts: o }); }
+  if (k === 4) acts.push({ o: KIRO, p: V(TOP.x - 2, 0, 2.2), expr: "awe", opts: { arm: "point", armK: 1 } });
+  if (k === 2 || k === 3) acts.push({ o: KIRO, p: V(MAP.x + 4.8, 0, 2.8), expr: k === 3 ? "shock" : "thinking", opts: { arm: "point", armK: 1 } });
   placePov(w.pov, cam.pos, cam.look, t, s.pov === 1, 0.55 + 0.05 * Math.sin(t * 4.4));
   placePov(w.pov2, cam.pos, cam.look, t, s.pov === 2, 0.25 + 0.2 * Math.max(0, Math.sin(t * 3)));
   return { cam, env: s.env, acts, fx };

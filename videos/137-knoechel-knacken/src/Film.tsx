@@ -2,7 +2,7 @@
 // → Dr. Unger knackt 60 Jahre nur links → Röntgen: beide Hände gesund → FALSCH. Ego-Perspektiven: Satz 3 und Satz 8.
 import React from "react";
 import * as THREE from "three";
-import { Shell, makeTime, subCut, V, T, box, cyl, sph, group, sign, glowMat, canvasTex, rnd, path, off, shotU, sm, pop, Pop, Box, Stamp, txt, useT, DU, Frame, Act, FxA, Env, K3, Outfit, makePov, placePov } from "../../_cartoon/kit";
+import { Shell, makeTime, subCut, V, T, box, cyl, sph, group, sign, glowMat, canvasTex, rnd, path, off, shotU, sm, pop, Pop, Box, Stamp, txt, useT, KIRO, Frame, Act, FxA, Env, K3, Outfit, makePov, placePov } from "../../_cartoon/kit";
 import WORDS from "../assets/voice/words.json";
 const { S, W, segAt, END, TOTAL } = makeTime(WORDS);
 export { TOTAL };
@@ -89,7 +89,7 @@ const frame = (t: number, w: any): Frame => {
     if (k === 15) { de = "relief"; dop = { arm: "hips" }; oe = "smile"; oo = { arm: "chest" }; }
     if (k === 16) { de = "thinking"; dop = { arm: "chest" }; oe = "smile"; oo = { arm: "fold" }; fx.push({ k: "q", p: DUP.clone().add(V(0.32, 1.65, 0)), s: 0.32 * pop(t, S[16] + 0.3) }); }
     if (k === 17) { de = "delighted"; dop = { wave: Math.sin(t * 9) * 0.5 + 0.5 }; oe = "smile"; oo = { wave: Math.sin(t * 9 + 1) * 0.5 + 0.5 }; }
-    acts.push({ o: DU, p: DUP, expr: de, opts: dop }); acts.push({ o: OMA, p: OMP, expr: oe, opts: oo });
+    acts.push({ o: KIRO, p: DUP, expr: de, opts: dop }); acts.push({ o: OMA, p: OMP, expr: oe, opts: oo });
   }
   // im Finger: Ziehen → Blase → Plopp → löst sich auf
   const pull = k === 5 ? sm(W(5, "ziehst"), W(5, "größer"), t) : k === 6 || k === 7 ? 1 : k === 9 ? 1 - sm(S[9], S[9] + 1.2, t) : 0;

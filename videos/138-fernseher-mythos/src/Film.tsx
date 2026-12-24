@@ -2,7 +2,7 @@
 // → Trick: schlecht sehen → nah ran → wahrer Grund: zu wenig Tageslicht → FALSCH. Ego: Satz 7 (nah am TV) und Satz 13 (draußen).
 import React from "react";
 import * as THREE from "three";
-import { Shell, makeTime, subCut, V, T, box, cyl, sph, cone, group, sign, glowMat, canvasTex, rnd, path, off, shotU, sm, pop, Pop, Box, Stamp, txt, useT, DU, people, Frame, Act, FxA, Env, K3, Outfit, makePov, placePov } from "../../_cartoon/kit";
+import { Shell, makeTime, subCut, V, T, box, cyl, sph, cone, group, sign, glowMat, canvasTex, rnd, path, off, shotU, sm, pop, Pop, Box, Stamp, txt, useT, KIRO, people, Frame, Act, FxA, Env, K3, Outfit, makePov, placePov } from "../../_cartoon/kit";
 import WORDS from "../assets/voice/words.json";
 const { S, W, segAt, END, TOTAL } = makeTime(WORDS);
 export { TOTAL };
@@ -98,14 +98,14 @@ const frame = (t: number, w: any): Frame => {
     if (k === 16) { de = "thinking"; dop = { arm: "chest" }; oe = "smile"; oo = { arm: "fold" }; fx.push({ k: "q", p: V(0.6, 1.6, 2.4), s: 0.3 * pop(t, S[16] + 0.3) }); }
     if (k === 17) { de = "delighted"; dop = { wave: Math.sin(t * 9) * 0.5 + 0.5 }; oe = "smile"; oo = { wave: Math.sin(t * 9 + 1) * 0.5 + 0.5 }; }
     const duP = near ? DUP : V(0.6, 0, 2.2);
-    if (k !== 7) acts.push({ o: glasses || k >= 15 ? { ...DU, glasses: true } : DU, p: duP, expr: de, opts: dop });
+    if (k !== 7) acts.push({ o: glasses || k >= 15 ? { ...KIRO, glasses: true } : KIRO, p: duP, expr: de, opts: dop });
     if (k !== 7) acts.push({ o: OMA, p: OMP, expr: oe, opts: oo });
     if (k === 0 && t > W(0, "Brille")) fx.push({ k: "bang", p: OMP.clone().add(V(0.35, 1.7, 0)), s: 0.45 });
   }
   // 1967: Röntgen-Strahlen
   w.rays.forEach((m: THREE.Mesh) => { const i = m.userData.i, on = k === 4 && t > W(4, "Röntgenstrahlung") - 0.3; m.visible = on; if (!on) return; const a = (i / 10) * Math.PI - Math.PI / 2, p = ((t * 0.8 + i * 0.13) % 1);
     m.position.set(RETRO.x - 0.1 + Math.sin(a) * (0.4 + p * 1.6), 1.27 + Math.cos(a) * 0.3 * p, -1.0 + p * 1.6); m.lookAt(cam.pos); (m.material as THREE.MeshBasicMaterial).opacity = 0.8 * (1 - p); });
-  if (k === 3 || k === 4) { acts.push({ o: { ...DU, jacket: "#c8603a", hair: "#a8642a" }, p: KID60, expr: k === 4 ? "awe" : "content", opts: { mode: "sit" } }); acts.push({ o: DAD60, p: DADP, expr: k === 4 && t > W(4, "Röntgenstrahlung") ? "alarmed" : "content", opts: { mode: "sit" } }); }
+  if (k === 3 || k === 4) { acts.push({ o: { jacket: "#c8603a", pants: "#3b5b9a", boots: "#f4f1ea", build: "kid", hat: "hair", hair: "#a8642a" } as Outfit, p: KID60, expr: k === 4 ? "awe" : "content", opts: { mode: "sit" } }); acts.push({ o: DAD60, p: DADP, expr: k === 4 && t > W(4, "Röntgenstrahlung") ? "alarmed" : "content", opts: { mode: "sit" } }); }
   // Rückruf: Kisten fliegen in den Laster
   if (k === 5) { const q = sm(W(5, "zurückrufen") - 0.4, S[6] - 0.2, t); w.crates.forEach((c: THREE.Mesh, i: number) => { const qq = Math.max(0, Math.min(1, q * 1.6 - i * 0.025)); c.visible = qq < 0.99; c.position.y = 0.45 + Math.floor(i / 8) * 0.92 + Math.sin(qq * Math.PI) * 1.4; });
     acts.push({ o: people(3), p: V(DEP.x - 2, 0, 0.4), expr: "worried", opts: { arm: "chest" } }); acts.push({ o: people(6), p: V(DEP.x + 1.2, 0, 0.8), expr: "alarmed", opts: { arm: "up", armK: 1 } }); }
@@ -114,7 +114,7 @@ const frame = (t: number, w: any): Frame => {
     w.lidT.rotation.x = -0.5 + 1.25 * bl; w.lidB.rotation.x = 0.5 - 1.25 * bl; w.redV.forEach((v: THREE.Mesh) => (v.visible = dry > 0.3)); w.iris.position.x = 0.15 * Math.sin(t * 1.2); w.eye.rotation.y = 0.15 * Math.sin(t * 0.6); }
   // Park
   w.seat.rotation.x = Math.sin(t * 2.4) * 0.5; w.ball.visible = s.env === DAY; if (w.ball.visible) { const q = (t * 0.7) % 1; w.ball.position.set(PARK.x + 1.2 - q * 3, 0.22 + Math.abs(Math.sin(q * Math.PI * 3)) * 1.2, -1.2); }
-  if (s.env === DAY) { if (k !== 13) acts.push({ o: { ...DU, glasses: false }, p: PKP, expr: "joy", opts: { arm: "up", armK: 1 } }); acts.push({ o: people(2), p: V(PARK.x - 2.6, 0, -1.6), expr: "delighted", opts: { wave: Math.sin(t * 8) * 0.5 + 0.5 } }); acts.push({ o: people(5), p: V(PARK.x + 2.6, 0.75, -2.4), expr: "laugh_xd", opts: { mode: "sit" }, noBlob: true }); }
+  if (s.env === DAY) { if (k !== 13) acts.push({ o: { ...KIRO, glasses: false }, p: PKP, expr: "joy", opts: { arm: "up", armK: 1 } }); acts.push({ o: people(2), p: V(PARK.x - 2.6, 0, -1.6), expr: "delighted", opts: { wave: Math.sin(t * 8) * 0.5 + 0.5 } }); acts.push({ o: people(5), p: V(PARK.x + 2.6, 0.75, -2.4), expr: "laugh_xd", opts: { mode: "sit" }, noBlob: true }); }
   if (k === 14) fx.push({ k: "stars", p: PKP.clone().add(V(0, 1.6, 0)), s: 0.45 });
   placePov(w.pov, cam.pos, cam.look, t, !!s.pov, k === 13 ? 0.6 + 0.3 * Math.sin(t * 4) : 0.1);
   return { cam, env: s.env, acts, fx };

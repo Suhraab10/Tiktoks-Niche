@@ -6,6 +6,7 @@ import { AbsoluteFill, staticFile, useCurrentFrame, delayRender, continueRender 
 import { ThreeCanvas } from "@remotion/three";
 import { useThree } from "@react-three/fiber";
 import { Pen, bodyFront, Outfit, ExprIn, FrontOpts } from "./toon";
+export { KIRO } from "./toon";
 export type { Outfit, ExprIn, FrontOpts };
 
 export const FPS = 30;
@@ -188,7 +189,7 @@ export const people = (i: number): Outfit => {
 
 // ---------------- Ego-Perspektive (Creator-Wunsch): eigene Hände unten im Bild ----------------
 /** Hände + Ärmel als Gruppe; `item` (optional) ist eine Textur, die die Hände halten. Mit placePov jedes Frame an die Kamera hängen. */
-export const makePov = (root: THREE.Object3D, sleeve = "#f08a2c", item?: THREE.Texture, itemW = 0.3, itemH = 0.22) => {
+export const makePov = (root: THREE.Object3D, sleeve = "#a8d8f8", item?: THREE.Texture, itemW = 0.3, itemH = 0.22) => {
   const g = group(root, 0, 0, 0); const sk = T("#f5c8a0", { emissive: "#f5c8a0", emissiveIntensity: 0.45, own: true }), sl = T(sleeve, { emissive: sleeve, emissiveIntensity: 0.3, own: true });
   const hands = [-1, 1].map((s) => { const h = group(g, s * 0.15, -0.25, 0.6); const a = V(s * 0.09, -0.24, -0.26), len = a.length(); const arm = cyl(h, 0.026, 0.032, len, sl, a.x / 2, a.y / 2, a.z / 2, 12); arm.quaternion.setFromUnitVectors(V(0, 1, 0), a.clone().normalize());
     const palm = sph(h, 0.032, sk, 0, 0, 0); palm.scale.set(1, 1.15, 0.7); sph(h, 0.014, sk, -s * 0.03, 0.018, -0.006); for (let f = 0; f < 3; f++) sph(h, 0.011, sk, s * (0.004 - f * 0.012), 0.038, -0.01); return h; });

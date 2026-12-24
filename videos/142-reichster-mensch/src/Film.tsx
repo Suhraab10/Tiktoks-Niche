@@ -3,7 +3,7 @@
 // → 18 Mio. Jahre → Urzeit. Ego: Satz 6 (Handy mit diesem Video) und Satz 9 (am Schreibtisch, Kalender).
 import React from "react";
 import * as THREE from "three";
-import { Shell, makeTime, subCut, V, T, box, cyl, sph, cone, group, sign, glowMat, canvasTex, rnd, path, off, shotU, sm, pop, Pop, Box, Stamp, txt, useT, DU, people, Frame, Act, FxA, Env, K3, Outfit, makePov, placePov } from "../../_cartoon/kit";
+import { Shell, makeTime, subCut, V, T, box, cyl, sph, cone, group, sign, glowMat, canvasTex, rnd, path, off, shotU, sm, pop, Pop, Box, Stamp, txt, useT, KIRO, people, Frame, Act, FxA, Env, K3, Outfit, makePov, placePov } from "../../_cartoon/kit";
 import WORDS from "../assets/voice/words.json";
 const { S, W, segAt, END, TOTAL } = makeTime(WORDS);
 export { TOTAL };
@@ -45,7 +45,7 @@ const build = () => {
   w.pot = group(Ag, -0.2, 0, -0.2); cyl(w.pot, 0.3, 0.22, 0.4, "#a85a3a", 0, 0.2, 0, 14); for (let i = 0; i < 3; i++) cyl(w.pot, 0.08, 0.08, 0.02, goldM, -0.08 + i * 0.08, 0.42 + i * 0.02, 0, 10);
   w.mammoth = group(Ag, 5, 0, -6); sph(w.mammoth, 1.3, "#7a4a2a", 0, 1.9, 0).scale.set(1.4, 1, 1); sph(w.mammoth, 0.7, "#7a4a2a", 1.6, 2.4, 0); for (const [x, z] of [[-0.8, -0.5], [0.8, -0.5], [-0.8, 0.5], [0.8, 0.5]]) cyl(w.mammoth, 0.28, 0.28, 1.2, "#6a3a1a", x, 0.6, z, 10);
   for (const s of [-1, 1]) { const tk = cyl(w.mammoth, 0.06, 0.1, 1.2, "#f4ecd8", 2.0, 1.8, s * 0.3, 8); tk.rotation.z = -0.9; }
-  w.pov = makePov(root, "#f08a2c", phoneTex(), 0.11, 0.2); w.pov2 = makePov(root, "#2a7ad8");
+  w.pov = makePov(root, "#a8d8f8", phoneTex(), 0.11, 0.2); w.pov2 = makePov(root, "#2a7ad8");
   return w;
 };
 
@@ -92,7 +92,7 @@ const frame = (t: number, w: any): Frame => {
     if (k === 2) { re = "delighted"; ro = { wave: Math.sin(t * 6) * 0.5 + 0.5 }; } if (k === 4) { re = "laugh_xd"; ro = { arm: "up", armK: 1 }; de = "shock"; }
     if (k === 7) { re = "worried"; ro = { arm: "shrug", armK: 1 }; de = "thinking"; } if (k === 11) { de = "fear"; re = "smug"; }
     if (k === 15) { de = "thinking"; fx.push({ k: "q", p: DUP.clone().add(V(0.32, 1.6, 0)), s: 0.3 * pop(t, S[15] + 0.3) }); } if (k === 16) { de = "delighted"; dop = { wave: Math.sin(t * 9) * 0.5 + 0.5 }; re = "smile"; ro = { wave: Math.sin(t * 9 + 1) * 0.5 + 0.5 }; }
-    acts.push({ o: RICH, p: RIP, expr: re, opts: ro }); if (k !== 6) acts.push({ o: DU, p: DUP, expr: de, opts: dop });
+    acts.push({ o: RICH, p: RIP, expr: re, opts: ro }); if (k !== 6) acts.push({ o: KIRO, p: DUP, expr: de, opts: dop });
     if (k === 7) { fx.push({ k: "sweat", p: RIP.clone().add(V(0.32, 1.7, 0)), s: 0.4 }); }
   }
   // Rakete steigt

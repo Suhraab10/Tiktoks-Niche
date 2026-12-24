@@ -3,7 +3,7 @@
 // Ego: Satz 2 (Produkt mit 9,99 in der Hand) und Satz 15 (im Kopf aufrunden).
 import React from "react";
 import * as THREE from "three";
-import { Shell, makeTime, subCut, V, T, box, cyl, sph, cone, group, sign, glowMat, canvasTex, rnd, path, off, shotU, sm, pop, Pop, Box, Stamp, txt, useT, DU, people, Frame, Act, FxA, Env, K3, Outfit, makePov, placePov } from "../../_cartoon/kit";
+import { Shell, makeTime, subCut, V, T, box, cyl, sph, cone, group, sign, glowMat, canvasTex, rnd, path, off, shotU, sm, pop, Pop, Box, Stamp, txt, useT, KIRO, people, Frame, Act, FxA, Env, K3, Outfit, makePov, placePov } from "../../_cartoon/kit";
 import WORDS from "../assets/voice/words.json";
 const { S, W, segAt, END, TOTAL } = makeTime(WORDS);
 export { TOTAL };
@@ -48,7 +48,7 @@ const build = () => {
   w.bars = []; for (let i = 0; i < 3; i++) { const x = -2.2 + i * 2.2, d = group(C, x, 0, -1.4); cyl(d, 0.04, 0.04, 1.2, "#8a8a92", 0, 0.6, 0, 8); sph(d, 0.18, "#f5d0b0", 0, 2.05, 0); const dr = cone(d, 0.55, 1.1, "#e2453c", 0, 1.3, 0, 24); void dr; cyl(d, 0.2, 0.32, 0.4, "#e2453c", 0, 1.85, 0, 16);
     sign(d, ["34 $", "39 $", "44 $"][i], 0.9, 0.4, i === 1 ? "#ffe14a" : "#ffffff", "#241726", 0, 0.45, 0.62); const bar = box(C, 0.6, 1, 0.3, i === 1 ? T("#3ad85a", { emissive: "#3ad85a", emissiveIntensity: 0.4 }) : "#8ab8e8", x + 0.9, 0.5, -0.6); w.bars.push(bar); }
   w.crown = cone(root, 0.25, 0.35, T("#f2c418", { emissive: "#f2c418", emissiveIntensity: 0.6 }), 0, -9, 0, 5);
-  w.pov = makePov(root, "#f08a2c", pack(), 0.12, 0.15); w.pov2 = makePov(root, "#f08a2c", tagTex("9,99 → 10"), 0.2, 0.11);
+  w.pov = makePov(root, "#a8d8f8", pack(), 0.12, 0.15); w.pov2 = makePov(root, "#a8d8f8", tagTex("9,99 → 10"), 0.2, 0.11);
   return w;
 };
 
@@ -91,7 +91,7 @@ const frame = (t: number, w: any): Frame => {
     if (k === 0) { e = t > W(0, "nicht") ? "skeptic" : "puzzled"; o = { arm: "point", armK: 1 }; fx.push({ k: "q", p: DUP.clone().add(V(0.32, 1.65, 0)), s: 0.32 * pop(t, W(0, "nicht")) }); }
     if (k === 1) { e = "smug"; o = { arm: "hips" }; } if (k === 7) { e = "delighted"; o = { arm: "up", armK: 1 }; fx.push({ k: "hearts", p: DUP.clone().add(V(0.1, 1.6, 0)), s: 0.45 }); }
     if (k === 16) { e = "thinking"; fx.push({ k: "q", p: DUP.clone().add(V(0.32, 1.65, 0)), s: 0.3 * pop(t, S[16] + 0.3) }); } if (k === 17) { e = "delighted"; o = { wave: Math.sin(t * 9) * 0.5 + 0.5 }; }
-    acts.push({ o: DU, p: DUP, expr: e, opts: o });
+    acts.push({ o: KIRO, p: DUP, expr: e, opts: o });
     if (k === 7 || k === 0) { acts.push({ o: people(3), p: V(-0.6, 0, 1.6), expr: k === 7 ? "delighted" : "content", opts: { arm: "chest" } }); acts.push({ o: people(6), p: V(1.6, 0, -1.4), expr: "smile", opts: { arm: "hips" } }); }
   }
   // Ziffern: Spot wandert von links nach rechts, die erste Ziffer pulsiert
@@ -100,8 +100,8 @@ const frame = (t: number, w: any): Frame => {
   w.dB.forEach((m: THREE.Mesh, i: number) => { m.visible = s.env === HEAD && k !== 5 && (k !== 4); m.scale.setScalar(i === 0 && k === 6 ? 1.3 : 0.9); });
   w.spot.visible = k === 3; w.spot.position.set(MIND.x - 1.8 + scan * 3.2, 3.0, 0.05);
   w.steps.visible = k === 5; w.stepLab.forEach((x: THREE.Object3D) => (x.visible = k === 5));
-  if (k === 5) { const up = sm(W(5, "Zehn") - 0.2, W(5, "Stufe") + 0.4, t); acts.push({ o: DU, p: V(MIND.x - 1.2 + up * 2.4, 0.8 + up * 1.6, 1.8), expr: up > 0.5 ? "alarmed" : "content", opts: { mode: up > 0 && up < 1 ? "stroll" : "stand", phase: t * 3, arm: "chest" } }); }
-  if (k === 3 || k === 4) acts.push({ o: DU, p: V(MIND.x + 2.6, 0, 1.4), expr: k === 4 ? "smug" : "thinking", opts: { arm: k === 4 ? "point" : "chest", armK: 1 }, s: 0.9 });
+  if (k === 5) { const up = sm(W(5, "Zehn") - 0.2, W(5, "Stufe") + 0.4, t); acts.push({ o: KIRO, p: V(MIND.x - 1.2 + up * 2.4, 0.8 + up * 1.6, 1.8), expr: up > 0.5 ? "alarmed" : "content", opts: { mode: up > 0 && up < 1 ? "stroll" : "stand", phase: t * 3, arm: "chest" } }); }
+  if (k === 3 || k === 4) acts.push({ o: KIRO, p: V(MIND.x + 2.6, 0, 1.4), expr: k === 4 ? "smug" : "thinking", opts: { arm: k === 4 ? "point" : "chest", armK: 1 }, s: 0.9 });
   // Luxus
   if (k === 8) acts.push({ o: BOSS, p: V(LUX.x + 0.9, 0, 0.6), expr: "smug", opts: { arm: "hips" } });
   // Laden 1900: Kasse klingelt, Schublade fährt auf

@@ -3,7 +3,7 @@
 // → Propeller-Variante → Schokoladen-Test. Ego: Satz 9 (Blick durch die Tür) und Satz 15 (Lineal an der Schokolade).
 import React from "react";
 import * as THREE from "three";
-import { Shell, makeTime, subCut, V, T, box, cyl, sph, cone, group, glowMat, canvasTex, rnd, path, off, shotU, sm, pop, Pop, Box, Stamp, txt, useT, DU, Frame, Act, FxA, Env, K3, makePov, placePov } from "../../_cartoon/kit";
+import { Shell, makeTime, subCut, V, T, box, cyl, sph, cone, group, glowMat, canvasTex, rnd, path, off, shotU, sm, pop, Pop, Box, Stamp, txt, useT, KIRO, Frame, Act, FxA, Env, K3, makePov, placePov } from "../../_cartoon/kit";
 import WORDS from "../assets/voice/words.json";
 const { S, W, segAt, END, TOTAL } = makeTime(WORDS);
 export { TOTAL };
@@ -48,7 +48,7 @@ const build = () => {
   w.mols = Array.from({ length: 9 }, (_, i) => { const g = group(Ml, -2.4 + (i % 3) * 2.4, 0.9 + Math.floor(i / 3) * 1.3, -0.5 - (i % 2) * 0.6); sph(g, 0.4, "#e2453c"); for (const s of [-1, 1]) sph(g, 0.24, "#f4f4f8", s * 0.36, -0.28, 0.1); return g; });
   w.sparks = Array.from({ length: 20 }, () => sph(root, 0.05, T("#ffe14a", { emissive: "#ffe14a", emissiveIntensity: 1.5 }), 0, -9, 0));
   const ml = new THREE.PointLight("#bfe0ff", 6, 12, 1.4); ml.position.set(MOL.x, 4, 3); root.add(ml);
-  w.pov = makePov(root); w.pov2 = makePov(root, "#f08a2c", rulerTex(), 0.3, 0.06);
+  w.pov = makePov(root); w.pov2 = makePov(root, "#a8d8f8", rulerTex(), 0.3, 0.06);
   return w;
 };
 
@@ -99,15 +99,15 @@ const frame = (t: number, w: any): Frame => {
   w.top.visible = !(k === 8 || k === 11 || k === 14 || k === 15 || k === 7);
   // Display zeigt Zeit
   (w.disp.material as THREE.MeshToonMaterial).emissiveIntensity = on ? 1.2 : 0.2;
-  // DU
+  // KIRO
   if (s.env === ROOM && !s.pov && k !== 8 && k !== 11 && k !== 14) {
     let e: any = "puzzled", o: any = { arm: "point", armK: 1 };
     if (k === 0) { e = "puzzled"; fx.push({ k: "q", p: DUP.clone().add(V(0.32, 1.65, 0)), s: 0.35 * pop(t, S[0] + 0.6) }); } if (k === 1) { e = "thinking"; o = { arm: "chest" }; }
     if (k === 10) { e = "aha"; } if (k === 13) { e = "plotting"; o = { arm: "reach" }; } if (k === 16) { e = "thinking"; o = { arm: "chest" }; fx.push({ k: "q", p: DUP.clone().add(V(0.32, 1.65, 0)), s: 0.3 * pop(t, S[16] + 0.3) }); }
     if (k === 17) { e = "delighted"; o = { wave: Math.sin(t * 9) * 0.5 + 0.5 }; }
-    acts.push({ o: DU, p: DUP, expr: e, opts: o });
+    acts.push({ o: KIRO, p: DUP, expr: e, opts: o });
   }
-  if (k === 4 || k === 5) { acts.push({ o: DU, p: V(MOL.x + 3.4, 0, 0.6), expr: k === 5 ? "awe" : "puzzled", opts: { arm: "point", armK: 1 }, s: 0.9 }); }
+  if (k === 4 || k === 5) { acts.push({ o: KIRO, p: V(MOL.x + 3.4, 0, 0.6), expr: k === 5 ? "awe" : "puzzled", opts: { arm: "point", armK: 1 }, s: 0.9 }); }
   if (k === 5) fx.push({ k: "stars", p: V(MOL.x, 3.6, 0), s: 0.6 });
   placePov(w.pov, cam.pos, cam.look, t, s.pov === 1, 0.55); placePov(w.pov2, cam.pos, cam.look, t, s.pov === 2, 0.4);
   return { cam, env: s.env, acts, fx };
