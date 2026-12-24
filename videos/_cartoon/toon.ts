@@ -23,7 +23,7 @@ export type Outfit = {
   sash?: string; sword?: boolean; moustache?: string; skin?: string; head?: number; cap?: string; hair?: string; dress?: string;
   build?: Build;
   /** palace cast: plume colour on a "helm", batik dots on a "blangkon", hairdo on "hair", a spear instead of a rifle */
-  plume?: string; batik?: string; hairdo?: "braid" | "bun"; spear?: boolean; beard?: string;
+  plume?: string; batik?: string; hairdo?: "braid" | "bun" | "surfer"; spear?: boolean; beard?: string;
   /** Javanese dress: a batik wrap (jarik) over the legs (knee length when short), a beskap jacket (diagonal button
    *  line, stand collar), a keris tucked in the sash */
   jarik?: string; jarikShort?: boolean; beskap?: boolean; keris?: boolean;
@@ -87,8 +87,8 @@ export const RIFLEMAN: Outfit = { jacket: "#357650", pants: "#3d4440", boots: IN
 export const OFFICER: Outfit = { ...RIFLEMAN, hat: "shako_tall", buttons: "#e8c45a", sash: "#c0353a", sword: true, moustache: "#4a3020", rifle: false, belt: null, build: "stout" };
 export const KID: Outfit = { jacket: "#f08a2c", pants: "#3b5b9a", boots: "#f4f1ea", hat: "cap", cap: "#e2453c", build: "kid" };
 /** BALD BY DEFAULT (user rule 2026-11-18): no hat = no hair. Add hat: "hair" (+ hair colour) only when the story needs it. */
-/** Channel mascot (creator rule): baby-blue baggy tracksuit, crossbody belt bag, backwards red cap, freckles, red-soled sneakers */
-export const KIRO: Outfit = { jacket: "#a8d8f8", pants: "#a8d8f8", baggy: true, boots: "#f4f1ea", hat: "cap", cap: "#e2453c", capBack: true, sling: "#2a2a34", freckles: true, kiroFace: true, buttons: "#a8d8f8", build: "kid" };
+/** Channel mascot (creator rule): baby-blue baggy tracksuit, crossbody belt bag, brown surfer middle-part hair, freckles, red-soled sneakers */
+export const KIRO: Outfit = { jacket: "#a8d8f8", pants: "#a8d8f8", baggy: true, boots: "#f4f1ea", hat: "hair", hair: "#7a4a24", hairdo: "surfer", sling: "#2a2a34", freckles: true, kiroFace: true, buttons: "#a8d8f8", build: "kid" };
 export const PARENT: Outfit = { jacket: "#7b5ac9", pants: "#3b3f52", boots: "#5a3b2a" };
 export const SKINS = [SKIN, "#ffe2c2", "#f5c9a0", "#ecd0b6", "#c99067"];
 
@@ -844,9 +844,10 @@ const faceFront = (p: Pen, cx: number, cy: number, W: number, exprIn: ExprIn, fa
   if (FACEX.kiro) { // Kiro's signature face: rosy cheeks, a round button nose, a scar through the right eye
     for (const sd of [-1, 1]) p.ell(cx + sd * 27 * u, cy + 14 * u, 8 * u, 5 * u, "#ffb3b3", 0);
     p.ell(fx, cy + 6 * u, 4.6 * u, 3.6 * u, "#f4a487", 1.6 * u);
-    const sx = fx - ex + 1 * u, y0 = ey - 27 * u, y1 = ey + 15 * u; // a vertical scar through his right eye, top to bottom, with stitches
-    p.stroke([[sx + 1.5 * u, y0], [sx, ey], [sx - 1 * u, y1]], 2.6 * u, "#b8505c");
-    for (const yy of [y0 + 6 * u, ey - 9 * u, ey + 8 * u]) p.stroke([[sx - 3.2 * u, yy], [sx + 3.2 * u, yy + 0.8 * u]], 1.5 * u, "#b8505c");
+    const sx = fx - ex + 1 * u, y0 = ey - 27 * u, y1 = ey + 15 * u; // a vertical scar over and under his right eye, with stitches
+    const sc = mix(skin, "#a8604a", 0.35); // a little darker than the skin; it stops above and below the eye, never crosses it
+    p.stroke([[sx + 1.4 * u, y0], [sx + 0.6 * u, ey - 9 * u]], 2.2 * u, sc); p.stroke([[sx, ey + 9 * u], [sx - 1 * u, y1]], 2.2 * u, sc);
+    for (const yy of [y0 + 5 * u, ey - 13 * u, ey + 12 * u]) p.stroke([[sx - 2.6 * u, yy], [sx + 2.6 * u, yy + 0.6 * u]], 1.2 * u, sc);
   }
   if (FACEX.freckles) for (const sd of [-1, 1]) for (const [fx, fy] of [[24, 10], [30, 14], [27, 18]]) p.dot(cx + sd * fx * u, cy + fy * u, 1.5 * u, "#c9805a");
   if (FACEX.chops) for (const side of [-1, 1]) { // mutton chops: fat white puffs from the ears down the cheeks, flaring out
@@ -1000,6 +1001,15 @@ const hatOn = (p: Pen, o: Outfit, hp: P2[], H: Blob, cx: number, hc: number, lig
       p.arc(bx, by, 3.5 * u, 2.8 * u, 200, 500, 1.6 * u);
       const [tx, ty] = R([[cx, yb - ht - 6 * u]])[0];
       p.ell(tx, ty, 7 * u, 7 * u, "#2b7a4b", 2.5 * u); // green tuft
+    }
+  } else if (o.hat === "hair" && o.hairdo === "surfer" && !side) { // Kiro: surfer middle part, two curtains swept to the sides
+    const col = o.hair!, A = H.a, top = crown - 9 * u, s0 = facing * 3 * u;
+    for (const sd of [-1, 1]) {
+      const pts = R([[cx + s0 + sd * 1 * u, top + 4 * u], [cx + s0 + sd * 0.35 * A, top - 3 * u], [cx + sd * 0.78 * A, crown + 8 * u], [cx + sd * 1.06 * A, hc - 0.45 * H.b],
+        [cx + sd * 1.1 * A, hc - 0.05 * H.b], [cx + sd * 1.02 * A, hc + 0.18 * H.b], [cx + sd * 0.9 * A, hc - 0.02 * H.b], [cx + sd * 0.82 * A, edge + 4 * u],
+        [cx + sd * 0.48 * A, edge + 5 * u], [cx + s0 + sd * 0.2 * A, edge + 1 * u], [cx + s0 + sd * 1.5 * u, edge - 4 * u]]);
+      p.shadedFill(pts, col, mul(col, SH_FELT), light, A, 0.35); p.poly(pts, null, ow);
+      p.stroke(R([[cx + s0 + sd * 0.25 * A, crown + 2 * u], [cx + sd * 0.7 * A, crown + 16 * u]]), 1.3 * u, shade(col, 0.7)); // strand
     }
   } else if (o.hat === "cap" || o.hat === "hair") {
     // no bangs: the hair edge stays above the forehead band; the back of the head may go lower, behind the eyes
