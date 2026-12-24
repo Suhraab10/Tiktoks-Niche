@@ -41,7 +41,7 @@ const build = () => {
   const ac = group(D, -0.8, 0, -1.2); box(ac, 1.3, 0.5, 1.1, "#6a3a5a", 0, 0.3, 0); box(ac, 1.3, 1.1, 0.25, "#6a3a5a", 0, 1.0, -0.45); for (const x of [-0.6, 0.6]) box(ac, 0.2, 0.75, 1.1, "#5a2a4a", x, 0.55, 0);
   for (let i = 0; i < 5; i++) box(D, 0.9, 1.1, 0.04, ["#e8d8a8", "#c8d8e8", "#f4e8c8", "#d8c8e8", "#e8c8a8"][i], -3.6 + i * 1.2 + (i > 2 ? 1.6 : 0), 3.6, -2.88);
   w.cal = sign(D, "1950 → 2010", 2.0, 0.55, "#241726", "#ffe14a", -0.8, 3.0, -2.86);
-  w.lightbox = group(D, 2.2, 0, -1.6); box(w.lightbox, 0.1, 1.6, 0.1, "#4a4a52", 0, 0.8, 0); w.xr = box(w.lightbox, 2.4, 1.6, 0.06, T("#ffffff", { map: xray(), emissive: "#ffffff", emissiveMap: xray(), emissiveIntensity: 0.6 }), 0, 2.4, 0.05);
+  w.lightbox = group(D, 2.2, 0, -1.6); box(w.lightbox, 0.1, 1.6, 0.1, "#4a4a52", 0, 0.8, 0); w.xr = box(w.lightbox, 2.4, 1.6, 0.06, T("#ffffff", { map: xray(), emissive: "#ffffff", emissiveMap: xray(), emissiveIntensity: 0.35 }), 0, 2.4, 0.05);
   w.cup = group(root, 0, -9, 0); { cyl(w.cup, 0.18, 0.12, 0.35, T("#f2c418", { emissive: "#c89a00", emissiveIntensity: 0.4 }), 0, 0.5, 0, 16); cyl(w.cup, 0.05, 0.05, 0.25, "#f2c418", 0, 0.22, 0, 8); cyl(w.cup, 0.18, 0.2, 0.08, "#2a2a30", 0, 0.05, 0, 16); }
   w.pov = makePov(root);
   return w;
@@ -60,12 +60,12 @@ const SHOTS: Shot[] = [
   sh(off(HOME, [0.5, 1.2, 0.35], [0.5, 1.18, 0.3]), off(HOME, [0.6, 0.7, -1.2], [0.5, 0.75, -0.6]), ROOM, 62, true),        // 3 EGO: Blick auf die Hände
   sh(off(FING, [-3.5, 4.2, 6.5], [1.5, 3.0, 6.8]), off(FING, [0, 2, 0]), INSIDE),                                            // 4 Querschnitt, seitliche Fahrt
   sh(off(FING, [0, 2.3, 5.2], [0.2, 2.2, 4.4]), off(FING, [0.2, 2, 0]), INSIDE),                                              // 5 Ziehen
-  sh(off(FING, [1.6, 2.6, 3.2], [0.9, 2.3, 2.6]), off(FING, [0.15, 2, 0]), INSIDE),                                           // 6 Blase entsteht (nah)
-  sh(off(FING, [0.1, 2.0, 2.6], [0.1, 2.0, 3.6]), off(FING, [0.1, 2, 0]), INSIDE),                                            // 7 Plopp
+  sh(off(FING, [2.4, 3.0, 5.0], [1.6, 2.6, 4.2]), off(FING, [0.15, 2, 0]), INSIDE),                                           // 6 Blase entsteht (nah)
+  sh(off(FING, [0.1, 2.2, 4.4], [0.1, 2.1, 5.2]), off(FING, [0.1, 2, 0]), INSIDE),                                            // 7 Plopp
   sh(off(HOME, [0.5, 1.2, 0.35], [0.45, 1.2, 0.3]), off(HOME, [0.3, 0.8, -1.2], [0.7, 0.85, -1.0]), ROOM, 62, true),        // 8 EGO: nochmal versuchen
   sh(off(FING, [0, 7.5, 2.0], [0, 6.5, 1.0]), off(FING, [0.1, 2, 0]), INSIDE),                                                // 9 von oben: Gas löst sich
   sh(off(DOC, [3.5, 4.0, 7.5], [1.2, 2.2, 4.4]), off(DOC, [-0.6, 1.2, -1.0]), STUDY),                                         // 10 Drohne ins Zimmer
-  sh(off(DOC, [0.4, 1.4, 1.4], [0.1, 1.3, 1.0]), off(DOC, [-0.8, 0.9, -1.0]), STUDY),                                          // 11 Nah: linke Hand
+  sh(off(DOC, [0.9, 1.6, 2.4], [0.6, 1.5, 2.0]), off(DOC, [-0.8, 0.9, -1.0]), STUDY),                                          // 11 Nah: linke Hand
   sh(off(DOC, [-0.2, 0.4, 1.8], [-0.4, 0.45, 1.5]), off(DOC, [-0.8, 1.3, -1.1]), STUDY),                                      // 12 Froschperspektive
   sh(off(DOC, [2.6, 2.4, 2.6], [2.3, 2.4, 2.0]), off(DOC, [2.2, 2.4, -1.5]), STUDY),                                           // 13 Röntgenbild
   sh(off(DOC, [-3.2, 2.6, 4.4], [-2.2, 2.2, 4.0]), off(DOC, [0.4, 1.3, -1.2]), STUDY),                                         // 14 Urteil total
@@ -92,13 +92,14 @@ const frame = (t: number, w: any): Frame => {
   }
   // im Finger: Ziehen → Blase → Plopp → löst sich auf
   const pull = k === 5 ? sm(W(5, "ziehst"), W(5, "größer"), t) : k === 6 || k === 7 ? 1 : k === 9 ? 1 - sm(S[9], S[9] + 1.2, t) : 0;
-  w.b2.position.x = FING.x + 0.42 * pull; w.fluid.scale.y = 1 + 0.4 * pull; w.fluid.position.x = FING.x + 0.1 + 0.2 * pull; w.caps.scale.y = w.fluid.scale.y;
+  w.b2.position.x = 0.42 * pull; w.fluid.scale.y = 1 + 0.4 * pull; w.fluid.position.x = 0.1 + 0.2 * pull; w.caps.scale.y = w.fluid.scale.y;
   const grow = k === 6 ? sm(W(6, "Gasblase") - 0.3, W(6, "Gasblase") + 0.4, t) : k === 7 ? 1 : 0, popK = k === 7 ? sm(W(7, "Ploppen") - 0.1, W(7, "Ploppen") + 0.35, t) : 0;
   w.bubble.visible = grow > 0.01 && popK < 0.5; w.bubble.scale.setScalar(Math.max(0.01, grow * (1 + 0.6 * popK) * (1 + 0.04 * Math.sin(t * 20))));
   w.ring.visible = k === 7 && popK > 0; w.ring.scale.setScalar(0.4 + popK * 2.2); (w.ring.material as THREE.MeshBasicMaterial).opacity = 0.9 * (1 - popK);
   const dis = k === 7 ? popK : k === 9 ? 1 - sm(S[9] + 0.5, S[10] - 0.3, t) : 0;
   w.mini.forEach((m: THREE.Mesh, i: number) => { const r = rnd(i + 9); m.visible = dis > 0.02; const a = r() * 7, rr = 0.2 + r() * 0.55; m.position.set(0.1 + Math.cos(a) * rr * 0.6, 2 + Math.sin(a) * rr, (r() - 0.5) * 0.8 + 0.1 * Math.sin(t * 3 + i)); m.scale.setScalar(Math.max(0.01, dis)); });
   // Dr. Unger
+  w.cal.visible = k !== 12;
   w.cup.visible = k === 13 && t > W(13, "Preis") - 0.2; if (w.cup.visible) { w.cup.position.set(DOC.x + 0.3, 0, -0.2); w.cup.scale.setScalar(Math.max(0.01, pop(t, W(13, "Preis") - 0.2))); w.cup.rotation.y = t * 1.5; }
   if (s.env === STUDY) {
     const cr = (k === 11 || k === 12) && Math.sin(t * 5) > 0.6;

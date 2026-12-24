@@ -62,9 +62,9 @@ type Shot = { pos: K3[]; look: K3[]; env: Env; fov?: number; pov?: boolean };
 const sh = (pos: K3[], look: K3[], env: Env, fov?: number, pov = false): Shot => ({ pos, look, env, fov, pov });
 const DUP = V(0.2, 0, -1.4), OMP = V(-0.6, 0, 2.2), KID60 = V(RETRO.x + 0.1, 0, -0.5), DADP = V(RETRO.x - 2.3, 0.1, -0.5), PKP = V(PARK.x - 0.6, 0, 0.4);
 const SHOTS: Shot[] = [
-  sh(off(LIV, [2.6, 2.2, 4.4], [1.8, 1.7, 3.2]), off(LIV, [-0.2, 1.1, 0.8], [-0.2, 1.0, 0.6]), ROOM),                   // 0 Hook: Oma schimpft
+  sh(off(LIV, [0.3, 2.6, 5.0], [0.2, 2.4, 4.5]), off(LIV, [-0.4, 0.8, 0.2], [-0.4, 0.75, 0.1]), ROOM),                   // 0 Hook: Oma schimpft
   sh(off(LIV, [0.9, 0.5, 0.2], [0.7, 0.55, -0.1]), off(LIV, [0.0, 1.0, -1.6]), ROOM),                                     // 1 Froschperspektive: Kind vorm TV
-  sh(off(LIV, [-2.6, 1.6, -1.4], [-2.2, 1.5, -0.8]), off(LIV, [0.0, 0.8, -0.6]), ROOM),                                   // 2 seitlich
+  sh(off(LIV, [-2.6, 1.6, -1.4], [-2.2, 1.5, -0.8]), off(LIV, [0.3, 0.7, -1.5]), ROOM),                                   // 2 seitlich
   sh([[RETRO.x - 6, 4.5, 8], [RETRO.x - 2, 2.4, 4.6]], off(RETRO, [0, 1.2, -1.2]), SEP),                                  // 3 Zeitreise 60er
   sh(off(RETRO, [1.4, 1.2, 1.6], [1.0, 1.25, 1.2]), off(RETRO, [-0.1, 1.2, -1.2]), SEP),                                  // 4 Röntgen-Strahlen nah
   sh(off(DEP, [-6, 3.5, 8], [2, 3, 9]), off(DEP, [-1, 1.4, -4], [2, 1.4, -2]), YARD),                                     // 5 Rückruf, Fahrt
@@ -76,10 +76,10 @@ const SHOTS: Shot[] = [
   sh(off(LIV, [0.4, 1.2, 0.2], [0.3, 1.2, -0.2]), off(LIV, [0.2, 0.9, -1.4]), ROOM),                                      // 11 Brille fehlte schon
   sh([[PARK.x - 10, 9, 14], [PARK.x - 3, 3, 7]], off(PARK, [0, 1, -1]), DAY),                                              // 12 Drohne in den Park
   sh(off(PARK, [-0.6, 1.25, 0.5], [-0.3, 1.3, 0.2]), off(PARK, [2.6, 1.0, -2.4], [6, 4, -6]), DAY, 62, true),             // 13 EGO: draußen umschauen
-  sh(off(PARK, [3.6, 0.6, 3.4], [2.8, 0.7, 2.6]), off(PARK, [1.4, 1.6, -1.2]), DAY),                                      // 14 Froschperspektive: 2 Stunden
+  sh(off(PARK, [3.6, 0.6, 3.4], [2.8, 0.7, 2.6]), off(PARK, [-0.4, 1.1, 0.2]), DAY),                                      // 14 Froschperspektive: 2 Stunden
   sh(off(LIV, [-2.2, 2.2, 4.4], [-1.6, 1.8, 3.6]), off(LIV, [-0.2, 1.0, 0.4]), ROOM),                                     // 15 Urteil
-  sh(off(LIV, [0.4, 1.4, 4.0], [0.1, 1.3, 3.6]), off(LIV, [-0.5, 1.2, 2.2]), ROOM),                                      // 16 Kommentar
-  sh(off(LIV, [0.1, 1.3, 3.6], [2.6, 2.2, 4.4]), off(LIV, [-0.5, 1.2, 2.2], [-0.2, 1.1, 0.8]), ROOM),                    // 17 Outro → Start
+  sh(off(LIV, [0.1, 1.7, -2.3], [0.0, 1.65, -2.0]), off(LIV, [0.0, 1.0, 2.2]), ROOM),                                      // 16 Kommentar
+  sh(off(LIV, [0.0, 1.65, -2.0], [0.0, 1.6, -1.6]), off(LIV, [0.0, 1.0, 2.2]), ROOM),                                        // 17 Outro
 ];
 
 const frame = (t: number, w: any): Frame => {
