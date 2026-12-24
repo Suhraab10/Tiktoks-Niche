@@ -2,7 +2,7 @@
 // → Trick: schlecht sehen → nah ran → wahrer Grund: zu wenig Tageslicht → FALSCH. Ego: Satz 7 (nah am TV) und Satz 13 (draußen).
 import React from "react";
 import * as THREE from "three";
-import { Shell, makeTime, V, T, box, cyl, sph, cone, group, sign, glowMat, canvasTex, rnd, path, off, shotU, sm, pop, Pop, Box, Stamp, txt, useT, DU, people, Frame, Act, FxA, Env, K3, Outfit, makePov, placePov } from "../../_cartoon/kit";
+import { Shell, makeTime, subCut, V, T, box, cyl, sph, cone, group, sign, glowMat, canvasTex, rnd, path, off, shotU, sm, pop, Pop, Box, Stamp, txt, useT, DU, people, Frame, Act, FxA, Env, K3, Outfit, makePov, placePov } from "../../_cartoon/kit";
 import WORDS from "../assets/voice/words.json";
 const { S, W, segAt, END, TOTAL } = makeTime(WORDS);
 export { TOTAL };
@@ -85,6 +85,7 @@ const SHOTS: Shot[] = [
 const frame = (t: number, w: any): Frame => {
   const k = segAt(t), u = shotU(t, S[k], S[k + 1]), s = SHOTS[k]; const acts: Act[] = [], fx: FxA[] = [];
   const cam = { pos: path(s.pos, u), look: path(s.look, u), fov: s.fov ?? 44 };
+  if (!s.pov && ![1, 4, 15].includes(k)) subCut(cam, t, S[k], S[k + 1], k); // 1, 4, 15: Figuren fielen aus dem Bild
   w.tvLight.intensity = 2.5 + Math.sin(t * 7) * 0.6;
   if (s.env === ROOM) {
     const near = k <= 2 || k === 10 || k === 11 || k === 7, glasses = k === 11 && t > W(11, "Brille") - 0.2;

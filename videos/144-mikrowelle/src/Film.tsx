@@ -3,7 +3,7 @@
 // → Propeller-Variante → Schokoladen-Test. Ego: Satz 9 (Blick durch die Tür) und Satz 15 (Lineal an der Schokolade).
 import React from "react";
 import * as THREE from "three";
-import { Shell, makeTime, V, T, box, cyl, sph, cone, group, glowMat, canvasTex, rnd, path, off, shotU, sm, pop, Pop, Box, Stamp, txt, useT, DU, Frame, Act, FxA, Env, K3, makePov, placePov } from "../../_cartoon/kit";
+import { Shell, makeTime, subCut, V, T, box, cyl, sph, cone, group, glowMat, canvasTex, rnd, path, off, shotU, sm, pop, Pop, Box, Stamp, txt, useT, DU, Frame, Act, FxA, Env, K3, makePov, placePov } from "../../_cartoon/kit";
 import WORDS from "../assets/voice/words.json";
 const { S, W, segAt, END, TOTAL } = makeTime(WORDS);
 export { TOTAL };
@@ -81,6 +81,7 @@ const SHOTS: Shot[] = [
 const frame = (t: number, w: any): Frame => {
   const k = segAt(t), u = shotU(t, S[k], S[k + 1]), s = SHOTS[k]; const acts: Act[] = [], fx: FxA[] = [];
   const cam = { pos: path(s.pos, u), look: path(s.look, u), fov: s.fov ?? 44 };
+  if (!s.pov && k !== 2) subCut(cam, t, S[k], S[k + 1], k); // 2: Magnetron-Nahaufnahme unklar
   const on = (k >= 2 && k <= 3) || (k >= 6 && k <= 12) || k === 0 || (k === 13 && t > W(13, "schalte")) || k === 14;
   w.inLight.intensity = on ? 3 : 0; (w.magGlow.material as THREE.MeshToonMaterial).emissiveIntensity = on ? 1.5 + Math.sin(t * 20) * 0.8 : 0.2;
   const spin = k === 9 ? 0 : k === 10 || k === 11 ? 1.2 : on && k !== 12 && k < 13 ? 0.9 : 0; w.plate.rotation.y += 0; w.plate.rotation.y = (w.plate.userData.a = (t * spin));

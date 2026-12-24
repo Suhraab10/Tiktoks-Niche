@@ -3,7 +3,7 @@
 // Ego: Satz 2 (Produkt mit 9,99 in der Hand) und Satz 15 (im Kopf aufrunden).
 import React from "react";
 import * as THREE from "three";
-import { Shell, makeTime, V, T, box, cyl, sph, cone, group, sign, glowMat, canvasTex, rnd, path, off, shotU, sm, pop, Pop, Box, Stamp, txt, useT, DU, people, Frame, Act, FxA, Env, K3, Outfit, makePov, placePov } from "../../_cartoon/kit";
+import { Shell, makeTime, subCut, V, T, box, cyl, sph, cone, group, sign, glowMat, canvasTex, rnd, path, off, shotU, sm, pop, Pop, Box, Stamp, txt, useT, DU, people, Frame, Act, FxA, Env, K3, Outfit, makePov, placePov } from "../../_cartoon/kit";
 import WORDS from "../assets/voice/words.json";
 const { S, W, segAt, END, TOTAL } = makeTime(WORDS);
 export { TOTAL };
@@ -84,6 +84,7 @@ const SHOTS: Shot[] = [
 const frame = (t: number, w: any): Frame => {
   const k = segAt(t), u = shotU(t, S[k], S[k + 1]), s = SHOTS[k]; const acts: Act[] = [], fx: FxA[] = [];
   const cam = { pos: path(s.pos, u), look: path(s.look, u), fov: s.fov ?? 44 };
+  if (!s.pov && ![0, 7, 10].includes(k)) subCut(cam, t, S[k], S[k + 1], k); // 0, 7, 10: leeres Bild bzw. Figur zu nah
   w.big999.scale.setScalar(k === 0 ? 1 + 0.06 * Math.sin(t * 6) : 1);
   if (s.env === STORE && !s.pov) {
     let e: any = "puzzled", o: any = { arm: "chest" };

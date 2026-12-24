@@ -3,7 +3,7 @@
 // → 40.000 Leute: 200+ Jahre → 1 Mio.: ~9 Jahre (Ego: im Bagger). Grobe Schätzung, so auch im Text gesagt.
 import React from "react";
 import * as THREE from "three";
-import { Shell, makeTime, V, T, box, cyl, sph, cone, group, sign, glowMat, canvasTex, rnd, path, off, shotU, sm, pop, Pop, Box, Stamp, txt, useT, DU, Frame, Act, FxA, Env, K3, Outfit, makePov, placePov } from "../../_cartoon/kit";
+import { Shell, makeTime, subCut, V, T, box, cyl, sph, cone, group, sign, glowMat, canvasTex, rnd, path, off, shotU, sm, pop, Pop, Box, Stamp, txt, useT, DU, Frame, Act, FxA, Env, K3, Outfit, makePov, placePov } from "../../_cartoon/kit";
 import WORDS from "../assets/voice/words.json";
 const { S, W, segAt, END, TOTAL } = makeTime(WORDS);
 export { TOTAL };
@@ -82,6 +82,7 @@ const SHOTS: Shot[] = [
 const frame = (t: number, w: any): Frame => {
   const k = segAt(t), u = shotU(t, S[k], S[k + 1]), s = SHOTS[k]; const acts: Act[] = [], fx: FxA[] = [];
   const cam = { pos: path(s.pos, u), look: path(s.look, u), fov: s.fov ?? 44 };
+  if (!s.pov && ![1, 13].includes(k)) subCut(cam, t, S[k], S[k + 1], k); // 1, 13: nur Boden bzw. Wand im Bild
   // Zeitraffer-Aufbau (Satz 14): Mauer wächst nach Osten
   const grow = k === 14 ? sm(S[14] + 0.3, S[15], t) : 1; const nVis = k === 13 ? 70 : k === 14 ? Math.round(70 + 20 * grow) : 90;
   w.segs.forEach((sg: THREE.Group, i: number) => { sg.visible = i < nVis; sg.scale.y = k === 14 && i >= nVis - 2 ? Math.max(0.05, (grow * 20) % 1) : 1; });

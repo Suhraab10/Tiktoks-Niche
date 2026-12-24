@@ -3,7 +3,7 @@
 // → 18 Mio. Jahre → Urzeit. Ego: Satz 6 (Handy mit diesem Video) und Satz 9 (am Schreibtisch, Kalender).
 import React from "react";
 import * as THREE from "three";
-import { Shell, makeTime, V, T, box, cyl, sph, cone, group, sign, glowMat, canvasTex, rnd, path, off, shotU, sm, pop, Pop, Box, Stamp, txt, useT, DU, people, Frame, Act, FxA, Env, K3, Outfit, makePov, placePov } from "../../_cartoon/kit";
+import { Shell, makeTime, subCut, V, T, box, cyl, sph, cone, group, sign, glowMat, canvasTex, rnd, path, off, shotU, sm, pop, Pop, Box, Stamp, txt, useT, DU, people, Frame, Act, FxA, Env, K3, Outfit, makePov, placePov } from "../../_cartoon/kit";
 import WORDS from "../assets/voice/words.json";
 const { S, W, segAt, END, TOTAL } = makeTime(WORDS);
 export { TOTAL };
@@ -80,6 +80,7 @@ const SHOTS: Shot[] = [
 const frame = (t: number, w: any): Frame => {
   const k = segAt(t), u = shotU(t, S[k], S[k + 1]), s = SHOTS[k]; const acts: Act[] = [], fx: FxA[] = [];
   const cam = { pos: path(s.pos, u), look: path(s.look, u), fov: s.fov ?? 44 };
+  if (!s.pov && ![1, 5].includes(k)) subCut(cam, t, S[k], S[k + 1], k); // 1, 5: Figur zu nah bzw. leere Straße
   // Münzberg wächst über das ganze Video
   w.hill.count = Math.round(300 + 600 * Math.min(1, t / END));
   const rainOn = s.env === GOLD && (k === 0 || k === 4 || k === 6 || k === 11);
