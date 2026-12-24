@@ -22,8 +22,8 @@ const build = () => {
   box(K, 7, 0.9, 1.2, "#f4f1ea", 0, 0.45, -2.5); box(K, 7.1, 0.08, 1.3, "#5a4a3a", 0, 0.92, -2.5);
   // Mikrowelle (Garraum offen sichtbar: Glas-Tür transparent)
   const M = group(root, MW.x, MW.y, MW.z); const shell = T("#e8e8ee"), wall = T("#c8ccd4");
-  box(M, 2.4, 0.1, 1.5, shell, 0, -0.6, 0); box(M, 2.4, 0.1, 1.5, shell, 0, 0.6, 0); box(M, 0.1, 1.3, 1.5, shell, -1.15, 0, 0); box(M, 0.6, 1.3, 1.5, shell, 0.95, 0, 0); box(M, 2.4, 1.3, 0.1, wall, 0, 0, -0.72);
-  box(M, 1.8, 1.1, 0.02, T("#2a2a30", { transparent: true, opacity: 0.18, depthWrite: false }), -0.25, 0, 0.75); box(M, 1.9, 0.08, 0.06, "#4a4a52", -0.25, 0.56, 0.76); box(M, 1.9, 0.08, 0.06, "#4a4a52", -0.25, -0.56, 0.76);
+  box(M, 2.4, 0.1, 1.5, shell, 0, -0.6, 0); w.top = box(M, 2.4, 0.1, 1.5, shell, 0, 0.6, 0); box(M, 0.1, 1.3, 1.5, shell, -1.15, 0, 0); w.panel = box(M, 0.6, 1.3, 1.5, T("#e8e8ee", { transparent: true, opacity: 0.35, depthWrite: false }), 0.95, 0, 0); box(M, 2.4, 1.3, 0.1, wall, 0, 0, -0.72);
+  box(M, 1.9, 0.08, 0.06, "#4a4a52", -0.25, 0.56, 0.76); box(M, 1.9, 0.08, 0.06, "#4a4a52", -0.25, -0.56, 0.76);
   w.disp = box(M, 0.4, 0.15, 0.02, T("#3aff6a", { emissive: "#3aff6a", emissiveIntensity: 1.2 }), 0.95, 0.35, 0.76); for (let i = 0; i < 3; i++) cyl(M, 0.07, 0.07, 0.04, "#8a8a92", 0.95, 0.05 - i * 0.2, 0.76, 12).rotation.x = Math.PI / 2;
   w.inLight = new THREE.PointLight("#ffe8a0", 0, 2.5, 1.6); w.inLight.position.set(MW.x - 0.3, MW.y + 0.4, MW.z); root.add(w.inLight);
   // Magnetron (hinten rechts im Gehäuse, rot leuchtend)
@@ -34,11 +34,12 @@ const build = () => {
   // Hitzeflecken auf der Pizza (fest im Raum, nicht am Teller)
   w.heat = []; for (let i = 0; i < 9; i++) { const m = new THREE.Mesh(new THREE.CircleGeometry(0.13, 24), glowMat(i % 2 ? "#3a8aff" : "#ff3a1a", 0.65)); m.rotation.x = -Math.PI / 2; m.position.set(-0.25 + ((i % 3) - 1) * 0.3, -0.42, ((Math.floor(i / 3)) - 1) * 0.3); M.add(m); w.heat.push(m); }
   // Wellen: Bänder im Garraum
-  w.waves = Array.from({ length: 6 }, (_, i) => { const pts: THREE.Vector3[] = []; for (let j = 0; j <= 60; j++) pts.push(V(-1.05 + (j / 60) * 1.9, 0, 0)); const geo = new THREE.BufferGeometry().setFromPoints(pts); const ln = new THREE.Line(geo, new THREE.LineBasicMaterial({ color: "#ff8a3a", transparent: true, opacity: 0.9 })); ln.position.set(0, -0.35 + i * 0.14, -0.4 + (i % 3) * 0.3); M.add(ln); return ln; });
+  const wm = T("#ffb03a", { emissive: "#ff8a1a", emissiveIntensity: 1.6 });
+  w.waves = Array.from({ length: 5 }, (_, i) => Array.from({ length: 28 }, (_, j) => sph(M, 0.028, wm, -1.05 + (j / 27) * 1.9, -0.3 + i * 0.16, -0.35 + (i % 3) * 0.3)));
   // Schachbrett aus heißen/kalten Punkten
-  w.grid = []; for (let x = 0; x < 6; x++) for (let y = 0; y < 4; y++) for (let z = 0; z < 4; z++) { const hot = (x + y + z) % 2 === 0; const m = sph(M, 0.07, hot ? T("#ff3a1a", { emissive: "#ff3a1a", emissiveIntensity: 1.4 }) : T("#3a8aff", { emissive: "#3a8aff", emissiveIntensity: 1.0 }), -1.0 + x * 0.3, -0.4 + y * 0.27, -0.55 + z * 0.33); m.userData.hot = hot; w.grid.push(m); }
+  w.grid = []; for (let x = 0; x < 6; x++) for (let y = 0; y < 4; y++) for (let z = 0; z < 4; z++) { const hot = (x + y + z) % 2 === 0; const m = sph(M, 0.045, hot ? T("#ff3a1a", { emissive: "#ff3a1a", emissiveIntensity: 1.4 }) : T("#3a8aff", { emissive: "#3a8aff", emissiveIntensity: 1.0 }), -1.0 + x * 0.3, -0.4 + y * 0.27, -0.55 + z * 0.33); m.userData.hot = hot; w.grid.push(m); }
   // Propeller (Wellenrührer) oben
-  w.stir = group(M, -0.25, 0.5, 0); for (let i = 0; i < 4; i++) { const b = box(w.stir, 0.5, 0.02, 0.12, "#a8a8b0", 0.25, 0, 0); const p = new THREE.Group(); p.rotation.y = (i * Math.PI) / 2; p.add(b); w.stir.add(p); }
+  w.stir = group(M, -0.25, 0.5, 0); for (let i = 0; i < 4; i++) { const b = box(w.stir, 0.55, 0.03, 0.16, "#3a3a48", 0.27, 0, 0); const p = new THREE.Group(); p.rotation.y = (i * Math.PI) / 2; p.add(b); w.stir.add(p); }
   // Schokolade mit geschmolzenen Punkten
   w.choc = group(M, -0.25, -0.5, 0); box(w.choc, 1.4, 0.06, 0.5, "#6a3a1a", 0, 0.06, 0); for (let i = 0; i < 7; i++) box(w.choc, 0.02, 0.07, 0.5, "#4a2a10", -0.6 + i * 0.2, 0.065, 0);
   w.melt = [-0.45, 0, 0.45].map((x) => { const m = sph(w.choc, 0.13, T("#3a1a08", { emissive: "#2a1000", emissiveIntensity: 0.2 }), x, 0.08, 0); m.scale.set(1, 0.25, 1); return m; });
@@ -61,15 +62,15 @@ const SHOTS: Shot[] = [
   sh(off(KIT, [2.6, 0.7, 1.6], [2.2, 0.75, 1.2]), off(C, [0.4, 0, 0])),                                                // 1 Froschperspektive
   sh(off(C, [1.6, 0.8, 1.4], [1.3, 0.6, 1.0]), off(C, [0.95, 0.1, -0.2])),                                              // 2 Magnetron nah
   sh(off(C, [-0.2, 0.3, 2.2], [0.4, 0.2, 1.8]), off(C, [-0.2, 0, -0.2])),                                               // 3 Wellen
-  sh(off(MOL, [0, 2.2, 6.6], [0.4, 2.0, 5.4]), off(MOL, [0, 2.0, -0.5]), DEEP),                                               // 4 Wasserteilchen
-  sh(off(MOL, [2.6, 1.4, 3.0], [1.8, 1.4, 2.4]), off(MOL, [0, 1.6, -0.6]), DEEP),                                             // 5 reiben → Wärme
+  sh(off(MOL, [0, 2.2, 10.5], [0.3, 2.1, 9.4]), off(MOL, [0, 2.0, -0.5]), DEEP),                                               // 4 Wasserteilchen
+  sh(off(MOL, [3.6, 1.9, 7.4], [2.8, 1.8, 6.6]), off(MOL, [0, 1.6, -0.6]), DEEP),                                             // 5 reiben → Wärme
   sh(off(C, [-1.6, 0.3, 1.6], [-1.2, 0.2, 1.4]), off(C, [0, 0, -0.4])),                                                 // 6 prallen ab
-  sh(off(C, [0, 1.6, 1.4], [0, 1.4, 1.0]), off(C, [-0.2, -0.1, -0.1])),                                                 // 7 Schachbrett
-  sh(off(C, [-0.25, 0.9, 0.35], [-0.25, 0.85, 0.3]), off(C, [-0.25, -0.5, 0])),                                         // 8 von oben: 6 cm
-  sh(off(C, [-0.25, 0.1, 1.5], [-0.25, 0.05, 1.3]), off(C, [-0.25, -0.45, 0], [-0.4, -0.4, 0])), ROOM, 62, 1) as any,   // 9 EGO
+  sh(off(C, [0.3, 0.35, 2.1], [0.1, 0.25, 1.8]), off(C, [-0.2, -0.05, -0.1])),                                                 // 7 Schachbrett
+  sh(off(C, [-0.25, 1.7, 0.4], [-0.25, 1.6, 0.35]), off(C, [-0.25, -0.5, 0])),                                         // 8 von oben: 6 cm
+  sh(off(C, [-0.25, 0.1, 1.5], [-0.25, 0.05, 1.3]), off(C, [-0.25, -0.45, 0], [-0.4, -0.4, 0]), ROOM, 62, 1),   // 9 EGO
   sh(off(C, [1.4, 0.4, 2.0], [-1.2, 0.4, 2.0]), off(C, [-0.25, -0.4, 0])),                                              // 10 Teller dreht (Kamerafahrt)
-  sh(off(C, [-0.25, 0.85, 0.4], [-0.25, 0.8, 0.35]), off(C, [-0.25, -0.5, 0])),                                         // 11 gleichmäßig
-  sh(off(C, [-0.25, -0.2, 1.4], [-0.25, -0.3, 1.2]), off(C, [-0.25, 0.5, 0])),                                          // 12 Propeller (Untersicht)
+  sh(off(C, [-0.25, 1.7, 0.4], [-0.25, 1.6, 0.35]), off(C, [-0.25, -0.5, 0])),                                         // 11 gleichmäßig
+  sh(off(C, [-0.25, -0.25, 1.9], [-0.25, -0.3, 1.6]), off(C, [-0.25, 0.45, -0.2])),                                          // 12 Propeller (Untersicht)
   sh(off(KIT, [-1.6, 1.6, 2.6], [-1.2, 1.5, 2.2]), off(C, [0, -0.2, 0])),                                                // 13 Schokoladen-Test
   sh(off(C, [-0.25, 0.7, 0.9], [-0.25, 0.6, 0.7]), off(C, [-0.25, -0.45, 0])),                                          // 14 geschmolzene Punkte
   sh(off(C, [-0.25, 0.25, 0.95], [-0.25, 0.2, 0.85]), off(C, [-0.45, -0.45, 0], [0.0, -0.45, 0]), ROOM, 62, 2),                      // 15 EGO: Lineal
@@ -86,14 +87,15 @@ const frame = (t: number, w: any): Frame => {
   const chocMode = k >= 13 && k <= 15; w.plate.visible = !chocMode && k !== 12; w.choc.visible = chocMode;
   w.melt.forEach((m: THREE.Mesh) => (m.visible = k >= 14 && k <= 15));
   // Wellen: schwingen, ab Satz 6 hin und her
-  w.waves.forEach((ln: THREE.Line, i: number) => { ln.visible = k === 3 || k === 6 || k === 2; const p = ln.geometry.attributes.position as THREE.BufferAttribute; for (let j = 0; j <= 60; j++) { const x = j / 60; p.setY(j, Math.sin(x * 18 - t * 9 * (k === 6 && i % 2 ? -1 : 1) + i) * 0.05); } p.needsUpdate = true; });
+  w.waves.forEach((row: THREE.Mesh[], i: number) => row.forEach((m, j) => { m.visible = k === 3 || k === 6 || k === 2; m.position.y = -0.3 + i * 0.16 + Math.sin((j / 27) * 18 - t * 9 * (k === 6 && i % 2 ? -1 : 1) + i) * 0.05; }));
   w.grid.forEach((m: THREE.Mesh) => { m.visible = k === 7 || k === 8; m.scale.setScalar(m.userData.hot ? 1 + 0.25 * Math.sin(t * 6) : 0.8); });
   const still = k === 9, even = k === 11 ? sm(S[11], S[12] - 0.3, t) : 0;
   w.heat.forEach((m: THREE.Mesh, i: number) => { m.visible = (k >= 8 && k <= 11) && !chocMode; (m.material as THREE.MeshBasicMaterial).color.set(even > 0.5 ? "#ff8a3a" : i % 2 ? "#3a8aff" : "#ff3a1a"); (m.material as THREE.MeshBasicMaterial).opacity = still ? 0.8 : 0.55; });
   w.stir.visible = k === 12; w.stir.rotation.y = t * 4;
   // Moleküle zappeln
-  const jig = k === 4 ? 6 : k === 5 ? 14 : 2; w.mols.forEach((g: THREE.Group, i: number) => { g.rotation.z = Math.sin(t * jig + i) * (k === 5 ? 1.0 : 0.6); g.position.x = MOL.x - 2.4 + (i % 3) * 2.4 + (k === 5 ? Math.sin(t * 20 + i) * 0.08 : 0); });
+  const jig = k === 4 ? 6 : k === 5 ? 14 : 2; w.mols.forEach((g: THREE.Group, i: number) => { g.rotation.z = Math.sin(t * jig + i) * (k === 5 ? 1.0 : 0.6); g.position.x = -2.4 + (i % 3) * 2.4 + (k === 5 ? Math.sin(t * 20 + i) * 0.08 : 0); });
   w.sparks.forEach((m: THREE.Mesh, i: number) => { m.visible = k === 5 && t > W(5, "reiben"); if (!m.visible) return; const r = rnd(i + 4), p = (t * 1.2 + r()) % 1; m.position.set(MOL.x + (r() - 0.5) * 6, 0.6 + p * 3.2, -0.6 + (r() - 0.5)); });
+  w.top.visible = !(k === 8 || k === 11 || k === 14 || k === 15 || k === 7);
   // Display zeigt Zeit
   (w.disp.material as THREE.MeshToonMaterial).emissiveIntensity = on ? 1.2 : 0.2;
   // DU
