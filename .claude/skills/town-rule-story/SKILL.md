@@ -436,5 +436,5 @@ Die Optionen müssen zum Thema passen (z. B. Fallen, Rätsel, Orte); das gewähl
 - Gesichter: Iris + Pupille, kein Stoppel-Punkte-Bart, Bart aus vielen kleinen Locken am Kinn (Mund frei), Glatze mit Lockenkranz hinten.
 - Klassen-Uhr/Klingel nur kurz beim Szenenwechsel, nie als Dauerschleife.
 - **Mindestens 1:00 min** inkl. Intro (Vorgabe des Creators) – nie kürzer.
-- **Mythos-Videos starten immer so:** „Mythos-Check! Hast du schon mal von diesem Mythos gehört?“ → dann den Mythos aussprechen → erst danach ins Video.
+- **Mythos-Videos müssen NICHT mit „Mythos-Check“ anfangen** (neue Vorgabe des Creators). Direkt mit einem starken Hook starten, z. B. einer Szene oder Aussage, die den Mythos zeigt.
 - **Kein Dauer-Hüpfen:** Figuren nicht ständig springen/zappeln lassen – Hüpfer nur an passenden Momenten (Freude, Schmerz, Schreck).
