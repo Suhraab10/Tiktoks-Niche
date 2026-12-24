@@ -8,6 +8,7 @@ import { useThree } from "@react-three/fiber";
 import { Pen, bodyFront, Outfit, ExprIn, FrontOpts } from "./toon";
 import { buildWorld, canvasTex, V, KITCHEN, LAKE, CELLAR, LAB, LOOP } from "./world";
 import WORDS from "../assets/voice/words.json";
+import { makePov, placePov } from "../../_cartoon/kit";
 
 export const FPS = 30;
 type Wd = { w: string; s: number; e: number; seg: number };
@@ -65,11 +66,11 @@ const SHOTS: Shot[] = [
   { pos: kk(KITCHEN, [1.6, 1.5, 0.4], [1.3, 1.25, 0.0]), look: kk(KITCHEN, [1.0, 0.85, -0.9]) },                              // 3 Bakterien
   { pos: kk(LAKE, [2.6, 1.9, 4.4], [4.2, 2.4, 4.6]), look: kk(LAKE, [0.2, 0.6, 0.0], [3.0, 0.5, -0.8]) },                     // 4 Eis sägen + schleppen
   { pos: kk(CELLAR, [1.8, 0.6, 7.6], [0.6, 0.2, 6.2]), look: kk(CELLAR, [0, 0.4, -1.0], [0, -0.6, -1.0]) },                  // 5 Eiskeller
-  { pos: kk(LAB, [0.6, 1.6, 2.4], [0.3, 1.5, 2.0]), look: kk(LAB, [-0.7, 0.95, -0.9]) },  // 6 Salz
+  { pos: kk(LAB, [-0.1, 1.12, -0.3], [-0.15, 1.1, -0.38]), look: kk(LAB, [-0.7, 0.8, -1.0]), fov: 62 },  // 6 EGO: Salz streuen
   { pos: kk(LAB, [0.9, 1.4, 2.4], [0.6, 1.35, 2.1]), look: kk(LAB, [-0.2, 1.0, -0.9]) },  // 7 minus 20
   { pos: kk(LAB, [1.8, 1.4, 2.6], [1.4, 1.3, 2.3]), look: kk(LAB, [0.6, 0.9, -0.8]) },  // 8 Speiseeis (dann Keller leer)
   { pos: kk(LAB, [-0.8, 1.3, 2.8], [-1.1, 1.2, 2.4]), look: kk(LAB, [-1.6, 0.8, -0.3]) },  // 9 Schweiß
-  { pos: kk(LAB, [2.0, 1.4, 2.0], [1.6, 1.3, 1.8]), look: kk(LAB, [0.95, 0.9, -1.0]) },  // 10 verdampfen
+  { pos: kk(LAB, [0.5, 1.12, -0.38], [0.52, 1.1, -0.45]), look: kk(LAB, [0.95, 0.85, -1.05]), fov: 62 },  // 10 EGO: verdampfen
   { pos: kk(LAB, [4.6, 1.5, 2.6], [4.2, 1.4, 2.3]), look: kk(LAB, [2.9, 0.8, -0.8]) },  // 11 Kompressor
   { pos: kk(LOOP, [-2.4, 1.8, -2.6], [-2.0, 1.7, -2.5]), look: kk(LOOP, [-0.4, 1.0, -0.4]) },  // 12 hinten warm
   { pos: kk(LOOP, [3.4, 2.2, 3.4], [4.0, 2.0, 0.4], [3.2, 1.9, -2.2]), look: kk(LOOP, [0, 1.3, 0]) },  // 13 Kreislauf
@@ -172,7 +173,7 @@ const Inner: React.FC = () => {
   if (k === 10) { base = LAB.clone().add(V(0.55, 0, -0.6)); expr = freeze > 0.3 ? "awe" : "thinking"; opts = { mode: "stand", arm: freeze > 0.3 ? "up" : "chest", armK: 1 }; }
   if (k === 11) { base = LAB.clone().add(V(2.6, 0, -0.55)); expr = hot > 0.5 ? "alarmed" : "determined"; opts = { mode: "stand", arm: "reach", lean: 6 * Math.sin(t * 10) * pump }; }
   if (k === 12) { base = LOOP.clone().add(V(-1.2, 0, 0.4)); expr = "alarmed"; opts = { mode: "stand", arm: "point" }; fx = "sweat"; fxPos = V(0, 1.55, 0.05); }
-  if (k === 13) { hide = true; }
+  if (k === 13 || k === 6 || k === 10) { hide = true; }
   if (k === 14) { base = KITCHEN.clone().add(V(-1.4, 0, -1.15)); expr = open > 0.5 ? "delighted" : "determined"; opts = { mode: "stand", arm: open > 0.5 ? "up" : "reach", armK: 1 }; }
   if (k === 15) { expr = "thinking"; opts = { mode: "stand", arm: "chest" }; fx = "q"; fxPos = V(0.32, 1.75, 0); fxS = 0.35 * pop(t, S[15] + 0.3); }
   if (k === 16) { expr = "delighted"; opts = { mode: "stand", wave: Math.sin(t * 9) * 0.5 + 0.5 }; }
@@ -183,6 +184,7 @@ const Inner: React.FC = () => {
   w.blob.visible = !hide; w.blob.position.set(base.x, base.y + 0.012, base.z);
   w.fx.mesh.visible = !!fx && !hide && fxS > 0.01;
   if (fx) { w.fx.draw(1, (g) => FXD[fx](g, t)); w.fx.mesh.position.copy(base).add(fxPos); w.fx.mesh.scale.setScalar(Math.max(0.001, fxS)); w.fx.mesh.quaternion.copy(cam.quaternion); }
+  if (!w.pov) w.pov = makePov(w.root); placePov(w.pov, cp, cq, t, k === 6 || k === 10, k === 6 ? 0.6 + 0.2 * Math.sin(t * 8) : 0.3);
   return <primitive object={w.root} dispose={null} />;
 };
 

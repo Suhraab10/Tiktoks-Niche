@@ -1,7 +1,7 @@
 // Video 129 „Zwei Türen“ (Cartoon-Version): Spielshow-Studio, zwei Türen, dahinter je eine Welt pro Runde.
 import React from "react";
 import * as THREE from "three";
-import { Shell, makeTime, V, T, box, cyl, sph, cone, group, sign, glowMat, rnd, path, off, shotU, sm, cl, pop, Pop, Box, Chip, txt, useT, DU, people, Frame, Act, FxA, Env, K3, Outfit } from "../../_cartoon/kit";
+import { Shell, makeTime, V, T, box, cyl, sph, cone, group, sign, glowMat, rnd, path, off, shotU, sm, cl, pop, Pop, Box, Chip, txt, useT, DU, people, Frame, Act, FxA, Env, K3, Outfit, makePov, placePov } from "../../_cartoon/kit";
 import WORDS from "../assets/voice/words.json";
 const { S, W, segAt, END, TOTAL } = makeTime(WORDS);
 export { TOTAL };
@@ -82,6 +82,7 @@ const build = () => {
   for (let i = 0; i < 5; i++) { const r = rnd(i + 50); const tr = group(W.pen, -4.5 + r() * 9, 0, -4.8); cyl(tr, 0.15, 0.2, 2.4, "#6a4a2a", 0, 1.2, 0, 8); const c = sph(tr, 1.1, "#5a9a3a", 0, 2.8, 0); c.scale.y = 0.6; }
   W.lions = [lion(W.pen), lion(W.pen)];
   W.penL = new THREE.PointLight("#fff2d8", 5, 12); W.penL.position.set(0, 5, 2); W.pen.add(W.penL);
+  W.pov = makePov(root);
   return W;
 };
 
@@ -98,7 +99,7 @@ const SHOTS: Shot[] = [
   sh(off(Z, [4.5, 3.6, 7.5], [1.4, 1.9, 4.4]), off(Z, [0, 2, -2.5], [0, 1.1, 0.4])),                        // 0
   sh(off(Z, [-0.6, 1.6, 5.2], [0.6, 1.7, 5.4]), off(Z, [0, 2.0, -2.5])),                                    // 1
   sh(off(Z, [-1.0, 1.8, 2.6], [-1.8, 1.7, 0.6]), off(Z, [-2.2, 1.6, -3], [-2.2, 1.0, -6])),               // 2
-  sh(off(Z, [1.0, 1.8, 2.6], [1.8, 1.7, 0.6]), off(Z, [2.2, 1.6, -3], [2.2, 1.0, -6])),                   // 3
+  sh(off(Z, [0.1, 1.4, 0.55], [1.5, 1.35, -1.6]), off(Z, [1.4, 1.3, -2], [2.2, 0.6, -6]), STUDIO, 62),     // 3 EGO: zur Nagel-Tür
   sh(off(Z, [-2.8, 1.4, 3.2], [2.8, 1.4, 3.2]), off(Z, [0, 1.3, 0])),                                       // 4
   sh(off(Z, [1.6, 2.0, 2.6], [0.6, 2.2, 3.0]), off(Z, [-5.8, 1.3, -0.4])),  // 5
   sh(off(Z, [1.8, 1.4, 3.2], [1.2, 1.3, 2.6]), off(Z, [0, 1.1, 0.4])),                                     // 6
@@ -106,7 +107,7 @@ const SHOTS: Shot[] = [
   sh(off(TL, [-3.4, 1.6, 0.6], [-3.0, 1.5, -1.4]), off(TL, [0, 0.8, -1.2], [0, 0.8, -2.6]), HOT),                       // 8
   sh(off(Z, [0, 2.6, 6.2], [0, 1.8, 4.2]), off(Z, [0, 1.6, -2], [0, 1.3, 0])),                             // 9
   sh(off(Z, [-1.0, 1.8, 2.6], [-1.8, 1.8, 0.4]), off(Z, [-2.2, 1.6, -3], [-2.2, 1.6, -8])),              // 10
-  sh(off(Z, [1.0, 1.8, 2.6], [1.8, 1.8, 0.4]), off(Z, [2.2, 1.6, -3], [2.2, 1.0, -9])),                  // 11
+  sh(off(Z, [0.1, 1.4, 0.55], [1.5, 1.4, -1.6]), off(Z, [1.4, 1.35, -2], [2.2, 1.0, -9]), STUDIO, 62),    // 11 EGO: zur Löwen-Tür
   sh(off(Z, [2.8, 1.4, 3.2], [-2.8, 1.4, 3.2]), off(Z, [0, 1.3, 0])),                                       // 12
   sh(off(Z, [-1.6, 2.0, 2.6], [-0.6, 2.2, 3.0]), off(Z, [5.8, 1.3, -0.4])),  // 13
   sh(off(RC, [0.5, 2.6, 4.8], [1.2, 2.4, 4.2]), off(RC, [-0.3, 0.8, 0]), RING),                          // 14
@@ -148,7 +149,7 @@ const frame = (t: number, w: any): Frame => {
     if (k === 18) { expr = "thinking"; fx.push({ k: "q", p: DUP.clone().add(V(0.32, 1.75, 0)), s: 0.35 * pop(t, S[18] + 0.3) }); }
     if (k === 19) { expr = "terror"; } if (k === 20) { expr = "delighted"; opts = { wave: Math.sin(t * 9) * 0.5 + 0.5 }; }
     if (k === 0) fx.push({ k: "q", p: DUP.clone().add(V(0.32, 1.75, 0)), s: 0.3 * pop(t, S[0] + 1.2) });
-    acts.push({ o: DU, p: k === 19 ? V(0, 0.3, 1.6) : DUP, expr, opts });
+    if (k !== 3 && k !== 11) acts.push({ o: DU, p: k === 19 ? V(0, 0.3, 1.6) : DUP, expr, opts });
   }
   if (k === 7) { const z = -0.6 - u * 3.0; acts.push({ o: DU, p: TR.clone().add(V(0, 0.3, z)), expr: "content", opts: { mode: "stroll", phase: t * 1.4, arm: "hips" } });
     w.arrows.forEach((a: THREE.Mesh, i: number) => { a.position.z = z - 0.1 - Math.floor(i / 3) * 0.12; a.position.x = -0.3 + (i % 3) * 0.3; a.position.y = 0.55 + 0.05 * Math.sin(t * 8 + i); a.visible = t > W(7, "verteilt"); }); }
@@ -171,7 +172,8 @@ const frame = (t: number, w: any): Frame => {
       const roar = (k === 11 || k === 15) && i === 0 ? Math.max(0, Math.sin(t * 2.5)) : 0; lionPose(L, t, sp > 1 ? 1.6 : 0.8, roar); L.g.scale.setScalar(k === 16 && i === 0 ? 1.25 : 1.1); });
     if (k >= 15 && k <= 17) { acts.push({ o: DU, p: pen.clone().add(V(0, 0.1, 0.6)), expr: k === 15 ? "fear" : "terror", opts: { arm: "up", armK: 1 } }); fx.push({ k: "sweat", p: pen.clone().add(V(0, 1.65, 0.65)), s: 0.5 }); } }
   const look = (k === 7 || k === 8) && acts.length ? acts[acts.length - 1].p.clone().add(V(0, 0.75, 0)) : path(s.look, u);
-  return { cam: { pos: path(s.pos, u), look, fov: s.fov ?? 44 }, env: s.env, acts, fx };
+  const pos = path(s.pos, u); placePov(w.pov, pos, look, t, k === 3 || k === 11, 0.35 + 0.1 * Math.sin(t * 3));
+  return { cam: { pos, look, fov: s.fov ?? 44 }, env: s.env, acts, fx };
 };
 
 const CD: React.FC<{ t: number; k: number }> = ({ t, k }) => (<>{["Drei", "Zwei", "Eins"].map((wd, i) => { const a = W(k, wd), b = i < 2 ? W(k, ["Zwei", "Eins"][i]) : a + 0.9; return <Pop key={wd} t={t} a={a} b={b} top={520}><div style={txt(320, ["#6ad8ff", "#ffe14a", "#ff5a3a"][i], 22)}>{3 - i}</div></Pop>; })}</>);

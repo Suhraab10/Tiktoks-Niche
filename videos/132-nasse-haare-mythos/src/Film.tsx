@@ -1,7 +1,7 @@
 // Video 132 „Nasse Haare“ (Cartoon-Version): Flur mit Mama, Schnee draußen, Antarktis-Station, Eiswasser-Versuch, Nasen-Abwehr, Winter-Sofa.
 import React from "react";
 import * as THREE from "three";
-import { Shell, makeTime, V, T, box, cyl, sph, cone, group, sign, glowMat, rnd, path, off, shotU, sm, pop, Pop, Box, Stamp, txt, useT, DU, people, Frame, Act, FxA, Env, K3, Outfit } from "../../_cartoon/kit";
+import { Shell, makeTime, V, T, box, cyl, sph, cone, group, sign, glowMat, rnd, path, off, shotU, sm, pop, Pop, Box, Stamp, txt, useT, DU, people, Frame, Act, FxA, Env, K3, Outfit, makePov, placePov } from "../../_cartoon/kit";
 import WORDS from "../assets/voice/words.json";
 const { S, W, segAt, END, TOTAL } = makeTime(WORDS);
 export { TOTAL };
@@ -58,6 +58,7 @@ const build = () => {
   w.vir = Array.from({ length: 14 }, () => virus(root));
   w.drops = Array.from({ length: 8 }, () => { const d = sph(root, 0.035, T("#6ab8ff", { emissive: "#2a6ab8", emissiveIntensity: 0.4 }), 0, -5, 0); d.castShadow = false; d.scale.y = 1.4; return d; });
   w.snow = Array.from({ length: 90 }, (_, i) => { const s = sph(root, 0.03, glowMat("#ffffff", 0.95), 0, -5, 0); s.castShadow = false; s.userData.r = [rnd(i + 500)(), rnd(i + 900)(), rnd(i + 1300)()]; return s; });
+  w.pov = makePov(root);
   return w;
 };
 
@@ -71,10 +72,10 @@ const sh = (pos: K3[], look: K3[], env = ROOM): Shot => ({ pos, look, env });
 const DUH = V(0.5, 0, 0.6), MAP = V(-0.9, 0, 0.3), DUO = OUT.clone().add(V(0.2, 0, 0));
 const SHOTS: Shot[] = [
   sh(off(HOME, [2.6, 2.0, 5.4], [1.4, 1.6, 4.4]), off(HOME, [0, 1.2, -0.4], [0, 1.1, 0])),                  // 0 Mythos-Check
-  sh(off(HOME, [-2.8, 1.8, 4.4], [-2.0, 1.6, 3.8]), off(HOME, [-0.4, 1.1, 0.3])),                            // 1 Mama warnt
+  sh(off(HOME, [0.5, 1.12, 0.75], [0.35, 1.12, 0.7]), off(HOME, [-0.9, 1.45, 0.3])),                         // 1 EGO: Mama schimpft dich an
   sh(off(HOME, [1.8, 1.5, 4.6], [1.3, 1.45, 4.2]), off(HOME, [-0.1, 1.0, 0.4])),                              // 2 stimmt das?
   sh(off(HOME, [-0.6, 1.8, 5.0], [-0.3, 1.6, 3.8]), off(HOME, [-0.2, 1.1, -2])),                                      // 3 gleich: wer schuld ist (Tür auf)
-  sh(off(OUT, [2.0, 1.6, 3.4], [1.2, 1.4, 2.6]), off(OUT, [0.2, 1.0, 0])),                                   // 4 Viren
+  sh(off(OUT, [0.2, 1.02, 0.32], [0.2, 1.02, 0.3]), off(OUT, [0.2, 1.15, -3])),                              // 4 EGO: Viren fliegen auf dich zu
   sh(off(OUT, [-2.4, 2.2, 4.2], [-1.6, 1.8, 3.6]), off(OUT, [0.2, 1.0, 0])),                                 // 5 kein Virus
   sh(off(ANT, [5, 3.4, 7], [2, 2.4, 6]), off(ANT, [-1, 1.2, -2])),                                           // 6 Antarktis
   sh(off(HOME, [-1.8, 1.5, 4.8], [-1.3, 1.45, 4.3]), off(HOME, [-0.2, 1.0, 0.4])),                            // 7 aber
@@ -116,12 +117,12 @@ const frame = (t: number, w: any): Frame => {
     if (k === 12) { de = "sheepish"; dopt = { arm: "shrug", armK: 1 }; me = "smug_content"; }
     if (k === 13) { de = "thinking"; fx.push({ k: "q", p: DUH.clone().add(V(0.35, 1.5, 0)), s: 0.32 * pop(t, S[13] + 0.3) }); }
     if (k === 14) { de = "delighted"; dopt = { wave: Math.sin(t * 9) * 0.5 + 0.5 }; }
-    acts.push({ o: DU, p: DUH, expr: de, opts: dopt }); acts.push({ o: MAMA, p: MAP, expr: me, opts: mopt }); wet(DUH);
+    if (k !== 1) { acts.push({ o: DU, p: DUH, expr: de, opts: dopt }); wet(DUH); } acts.push({ o: MAMA, p: MAP, expr: me, opts: mopt });
   }
   if (s.env === SNOW) {
-    if (k === 4) { acts.push({ o: DU, p: DUO, expr: t > W(4, "Nase") ? "disgust" : "puzzled" }); for (let i = 0; i < 6; i++) { const p = cl01((t - S[4] - i * 0.35) / 3.5); const st = V(Math.sin(i * 2.4) * 2.6, 1.4 + Math.cos(i * 1.9) * 0.8, -2 + Math.sin(i) * 1.0).add(OUT); V_(i, st.lerp(DUO.clone().add(V(0, 0.98, 0.15)), p), 1 - p * 0.6); } }
+    if (k === 4) { for (let i = 0; i < 6; i++) { const p = cl01((t - S[4] - i * 0.35) / 3.5); const st = V(Math.sin(i * 2.4) * 2.6, 1.4 + Math.cos(i * 1.9) * 0.8, -2 + Math.sin(i) * 1.0).add(OUT); V_(i, st.lerp(DUO.clone().add(V(0, 0.98, 0.15)), p), 1 - p * 0.6); } }
     if (k === 5) { acts.push({ o: DU, p: DUO, expr: "delighted", opts: { arm: "up", armK: 1 } }); fx.push({ k: "stars", p: DUO.clone().add(V(0, 1.6, 0)), s: 0.45 }); }
-    wet(DUO);
+    if (k !== 4) wet(DUO);
   }
   if (k === 6) { for (let i = 0; i < 3; i++) acts.push({ o: PARKA(i), p: ANT.clone().add(V(-1.6 + i * 1.3, 0, -0.6 + (i % 2) * 0.5)), expr: t < W(6, "Bis") ? "content" : i === 1 ? "pained" : "worried" });
     if (t > W(6, "Bis") + 0.8) { const np = ANT.clone().add(V(2.2, 0, 0.2)); acts.push({ o: { ...PARKA(5), jacket: "#6ac84a" }, p: np, expr: "smile" }); for (let i = 0; i < 5; i++) V_(i, np.clone().add(V(Math.cos(t * 1.5 + i * 1.3) * 0.6, 1.3 + Math.sin(t * 2 + i) * 0.3, Math.sin(t * 1.5 + i * 1.3) * 0.4)), 0.8); } }
@@ -130,7 +131,8 @@ const frame = (t: number, w: any): Frame => {
     if (i < 3 && k === 8) fx.push({ k: "shiver", p: LAB.clone().add(V(x, 1.0, -0.5)), s: 0.5 }); if (sick) fx.push({ k: "sweat", p: LAB.clone().add(V(x + 0.25, 1.5, -0.5)), s: 0.3 }); }
   if (k === 11) { for (let i = 0; i < 5; i++) { const x = -1.8 + i * 0.9; acts.push({ o: i === 2 ? DU : people(i + 1), p: HOME.clone().add(V(x, 0, 2.3)), expr: i === 2 ? "worried" : ["laugh", "content", "", "smile", "pained"][i], yaw: Math.PI, noBlob: true }); }
     for (let i = 0; i < 4; i++) { const p = ((t - S[11]) * 0.6 + i * 0.25) % 1, a = -1.8 + i * 0.9; V_(i, HOME.clone().add(V(a + p * 0.9, 1.4 + Math.sin(p * Math.PI) * 0.6, 2.3)), 0.7); } }
-  return { cam: { pos: path(s.pos, u), look: path(s.look, u), fov: 44 }, env: s.env, acts, fx };
+  const ego = k === 1 || k === 4, pos = path(s.pos, u), look = path(s.look, u); placePov(w.pov, pos, look, t, ego, k === 4 && t > W(4, "Nase") ? 0.9 : 0.2);
+  return { cam: { pos, look, fov: ego ? 62 : 44 }, env: s.env, acts, fx };
 };
 const cl01 = (x: number) => Math.max(0, Math.min(1, x));
 // Umgebung pro Shot korrigieren: Shots 4/5 draußen, 6 Antarktis, 8/9 Labor, 10 Nase

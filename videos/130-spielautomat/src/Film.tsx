@@ -1,7 +1,7 @@
 // Video 130 „Spielautomat“ (Cartoon-Version): Casino mit Riesen-Automat, Gehirn mit Dopamin, Tauben-Labor.
 import React from "react";
 import * as THREE from "three";
-import { Shell, makeTime, V, T, box, cyl, sph, cone, group, sign, glowMat, canvasTex, rnd, path, off, shotU, sm, cl, pop, Pop, Box, Chip, txt, useT, DU, people, Frame, Act, FxA, Env, K3 } from "../../_cartoon/kit";
+import { Shell, makeTime, V, T, box, cyl, sph, cone, group, sign, glowMat, canvasTex, rnd, path, off, shotU, sm, cl, pop, Pop, Box, Chip, txt, useT, DU, people, Frame, Act, FxA, Env, K3, makePov, placePov } from "../../_cartoon/kit";
 import WORDS from "../assets/voice/words.json";
 const { S, W, segAt, END, TOTAL } = makeTime(WORDS);
 export { TOTAL };
@@ -89,6 +89,7 @@ const build = () => {
     return { g, pg, grains, key };
   });
   W2.labL = new THREE.PointLight("#ffffff", 6, 10); W2.labL.position.set(0, 3, 2); P.add(W2.labL);
+  W2.pov = makePov(root);
   return W2;
 };
 
@@ -100,7 +101,7 @@ type Shot = { pos: K3[]; look: K3[]; env: Env };
 const sh = (pos: K3[], look: K3[], env = CASINO): Shot => ({ pos, look, env });
 const SHOTS: Shot[] = [
   sh(off(Z, [3.2, 2.6, 7.4], [1.4, 1.9, 5.4]), off(Z, [0, 2.0, -1.6], [-0.4, 1.5, -0.4])),  // 0 Komm schon
-  sh(off(Z, [0.3, 2.3, 2.6], [0.1, 2.25, 2.0]), off(Z, [0, 2.25, -1.4])),                         // 1 Stopp (Walzen nah)
+  sh(off(Z, [-0.5, 1.3, 1.6], [-0.35, 1.35, 1.25]), off(Z, [0, 2.1, -1.4])),                     // 1 EGO: Stopp drücken
   sh(off(Z, [-2.8, 1.6, 4.6], [-2.3, 1.5, 4.0]), off(Z, [-0.6, 1.2, 0])),  // 2 Kirsche, so knapp
   sh(off(Z, [0, 4.5, 9], [0, 3.2, 6.5]), off(Z, [0, 2, -2])),                                     // 3 Frage
   sh(off(Z, [-0.2, 1.3, 4.0], [-0.4, 1.25, 3.6]), off(Z, [-0.9, 0.95, 0.6])),  // 4 gleich
@@ -112,7 +113,7 @@ const SHOTS: Shot[] = [
   sh(off(Z, [0.3, 2.3, 2.6], [0.1, 2.25, 2.0]), off(Z, [0, 2.25, -1.4])),                         // 10 Beinahe
   sh(off(BR, [0, 2.4, 6.4], [0.8, 2.4, 5.6]), off(BR, [0, 2.2, -1]), BRAIN),  // 11 Gehirn reagiert
   sh(off(Z, [3.4, 2.6, 6.4], [-2.4, 2.4, 6.4]), off(Z, [0, 2.0, -1.2])),  // 12 Lichter + Musik
-  sh(off(Z, [-2.6, 1.7, 4.6], [-2.0, 1.6, 4.0]), off(Z, [-0.6, 1.2, 0.0])),  // 13 verloren
+  sh(off(Z, [-0.6, 1.3, 1.7], [-0.4, 1.35, 1.3]), off(Z, [0, 1.9, -1.2])),  // 13 EGO: Automat feiert
   sh(off(Z, [2.0, 2.2, 3.6], [1.6, 2.0, 3.0]), off(Z, [0, 1.0, -0.8])),  // 14 Haus gewinnt
   sh(off(Z, [-0.4, 1.3, 4.0], [-0.6, 1.25, 3.6]), off(Z, [-0.9, 0.95, 0.6])),  // 15 Geld weg
   sh(off(Z, [-0.4, 1.3, 4.0], [-0.6, 1.25, 3.6]), off(Z, [-0.9, 0.95, 0.6])),  // 16 Kommentar
@@ -161,10 +162,13 @@ const frame = (t: number, w: any): Frame => {
     if (k === 15) { expr = "sad"; opts = { arm: "shrug", armK: 1 }; }
     if (k === 16) { expr = "thinking"; fx.push({ k: "q", p: p.clone().add(V(0.32, 1.75, 0)), s: 0.35 * pop(t, S[16] + 0.3) }); }
     if (k === 17) { expr = "delighted"; opts = { wave: Math.sin(t * 9) * 0.5 + 0.5 }; }
-    acts.push({ o: DU, p, expr, opts });
+    if (k !== 1 && k !== 13) acts.push({ o: DU, p, expr, opts });
   }
   if (k === 11) { fx.push({ k: "stars", p: BR.clone().add(V(0, 3.6, -0.6)), s: 0.9 }); }
-  return { cam: { pos: path(s.pos, u), look: path(s.look, u), fov: 44 }, env: s.env, acts, fx };
+  const ego = k === 1 || k === 13, pos = path(s.pos, u), look = path(s.look, u);
+  const press = k === 1 ? Math.max(...[0, 1, 2].map((n) => Math.max(0, 1 - Math.abs(t - W(1, "Stopp", n)) * 4))) : 0.25 + 0.25 * Math.max(0, Math.sin(t * 7));
+  placePov(w.pov, pos, look, t, ego, press);
+  return { cam: { pos, look, fov: ego ? 62 : 44 }, env: s.env, acts, fx };
 };
 
 const Meter: React.FC<{ t: number }> = ({ t }) => {

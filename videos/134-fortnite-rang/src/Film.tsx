@@ -2,7 +2,7 @@
 import React from "react";
 import * as THREE from "three";
 import { Img, delayRender, continueRender } from "remotion";
-import { Shell, makeTime, V, T, box, cyl, sph, cone, group, sign, glowMat, canvasTex, rnd, path, off, shotU, sm, pop, Pop, Box, txt, useT, DU, people, Frame, Act, FxA, Env, K3, Outfit } from "../../_cartoon/kit";
+import { Shell, makeTime, V, T, box, cyl, sph, cone, group, sign, glowMat, canvasTex, rnd, path, off, shotU, sm, pop, Pop, Box, txt, useT, DU, people, Frame, Act, FxA, Env, K3, Outfit, makePov, placePov } from "../../_cartoon/kit";
 import WORDS from "../assets/voice/words.json";
 import bronze from "../assets/ranks/bronze.png"; import silber from "../assets/ranks/silber.png"; import gold from "../assets/ranks/gold.png"; import platin from "../assets/ranks/platin.png";
 import diamant from "../assets/ranks/diamant.png"; import elite from "../assets/ranks/elite.png"; import champion from "../assets/ranks/champion.png"; import unreal from "../assets/ranks/unreal.png";
@@ -74,6 +74,7 @@ const build = () => {
   w.win = box(I, 0.5, 0.5, 0.12, "#bfe8ff", 0, 0, 0); w.win.visible = false;
   w.foeBadge = badge(root, 7, 0, 0, 0, 0.55); w.duBadge = badge(root, 0, 0, 0, 0, 0.55);
   w.conf = Array.from({ length: 50 }, (_, i) => box(root, 0.07, 0.01, 0.11, ["#ffe14a", "#a86aff", "#4ad8ff", "#ff4a8a"][i % 4], 0, -5, 0));
+  w.pov = makePov(root); w.povPhone = makePov(root, "#f08a2c", canvasTex(360, 640, (g, cw, ch) => { g.fillStyle = "#1a1a1e"; g.fillRect(0, 0, cw, ch); g.fillStyle = "#2a2a3a"; g.fillRect(16, 40, cw - 32, ch - 80); g.fillStyle = "#e2453c"; g.fillRect(36, 220, cw - 72, 200); g.fillStyle = "#ffffff"; g.textAlign = "center"; g.font = "52px 'Lilita One'"; g.fillText("Neue Saison", cw / 2, 300); g.fillText("Rang-Reset", cw / 2, 370); g.font = "80px 'Emoji'"; g.fillText("📱", cw / 2, 160); }), 0.13, 0.23);
   return w;
 };
 
@@ -95,7 +96,7 @@ const SHOTS: Shot[] = [
   sh(lot(7, [-4, 1.2, 7], [-2, 6, 10]), lot(7, [0, 3, -3], [1, 9, -3])),                               // 7 Unreal
   sh(lot(7, [0.6, 1.6, 6.6], [0.3, 1.5, 5.6]), lot(7, [0, 1.2, 1.2])),                                 // 8 RezonAy, alle verbeugen sich
   sh(off(SCHOOL, [1.8, 1.6, 4.4], [0.6, 1.6, 3.4]), off(SCHOOL, [0, 1.6, -2.3])),                      // 9 Plakat
-  sh(off(DUI, [3.0, 2.0, 5.2], [1.8, 1.8, 4.6]), off(DUI, [0.2, 1.0, -0.4])),                            // 10 Runde 1
+  sh(off(DUI, [0.05, 1.08, 0.45], [0.05, 1.12, 0.35]), off(DUI, [0.2, 1.0, -3])),                       // 10 EGO: Wand bauen, Shotgun
   sh(off(DUI, [-3, 2.4, 5], [-1.8, 3.6, 4.6]), off(DUI, [0.2, 1.4, -0.6], [0.2, 2.2, -0.6])),                            // 11 Runde 2 Sturm
   sh(off(HUT, [-0.6, 2.4, 7.6], [-0.2, 2.2, 7.0]), off(HUT, [-0.6, 1.2, 0.4])),                            // 12 Hütte bekommt Dach
   sh(off(DUI, [2.6, 2.6, 5.6], [1.2, 2.4, 5.0]), off(DUI, [-0.2, 1.4, -0.4])),                            // 13 Halbfinale
@@ -104,7 +105,7 @@ const SHOTS: Shot[] = [
   sh(off(DUI, [-1.6, 1.6, 3.6], [-1.0, 1.5, 3.0]), off(DUI, [0.6, 1.0, -1.2])),                        // 16 letzter Schuss
   sh(off(DUI, [0, 1.5, 4.4], [0.4, 1.8, 4.0]), off(DUI, [0, 1.1, 0])),                                 // 17 Champion Unreal
   sh(off(HUT, [4, 2.6, 9], [5, 6, 16]), off(HUT, [0.8, 1.6, 0], [0.8, 5, -0.8])),                           // 18 Villa → Penthouse
-  sh(off(DUC, [1.2, 1.4, 2.8], [0.9, 1.35, 2.4]), off(DUC, [0, 1.0, 0])),                              // 19 Handy vibriert
+  sh(off(DUC, [0, 1.08, 0.15], [0, 1.08, 0.12]), off(DUC, [0, 0.55, -1.6])),                            // 19 EGO: Handy in der Hand
   sh([[-8, 5, 11], [-12, 2.6, 5.5]], [[-9, 2, -1], [-14, 1.2, 0]], DUSK),                                    // 20 alles grau
   sh(off(DUC, [1.4, 1.4, 3.4], [1.2, 1.35, 3.0]), off(DUC, [0, 1.0, 0])),                              // 21 Kommentar
   sh(off(DUC, [1.2, 1.35, 3.0], [4, 22, 26]), off(DUC, [0, 1.0, 0], [4, 0, -4])),                     // 22 Outro → Start
@@ -138,7 +139,7 @@ const frame = (t: number, w: any): Frame => {
     if (k === 0) e = "content"; if (k === 1) { e = "sad"; o = { arm: "shrug", armK: 1 }; } if (k === 2) { e = "determined"; o = { arm: "fist", armK: 1 }; }
     if (k === 19) { e = t > W(19, "Rang") ? "shock" : "puzzled"; o = { prop: "phone", reach: 0.7 }; } if (k === 20) e = "cry"; if (k === 21) { e = "thinking"; fx.push({ k: "q", p: DUC.clone().add(V(0.35, 1.55, 0)), s: 0.32 * pop(t, S[21] + 0.3) }); }
     if (k === 22) { e = "delighted"; o = { wave: Math.sin(t * 9) * 0.5 + 0.5 }; }
-    duAt(DUC, e, o);
+    if (k !== 19) duAt(DUC, e, o);
   }
   if (k === 3) acts.push({ o: people(1), p: V(-12.4, 0, -0.3), expr: "tired", seed: 4 });
   if (k === 5) acts.push({ o: people(3), p: V(LOT[3] + 1.6, 0.16, 0.4), expr: "smug", opts: { arm: "reach", armK: 0.6 } });
@@ -152,12 +153,13 @@ const frame = (t: number, w: any): Frame => {
     if (k === 11) e = "nervous"; if (k === 15) e = "nervous_ring";
     if (k === 16) { e = "determined"; if (t > W(16, "Schuss")) { o = { arm: "point", armK: 1 }; fx.push({ k: "bang", p: DUI.clone().add(V(1.0, 1.1, 0)), s: 0.45 * pop(t, W(16, "Schuss")) }); } if (t > W(16, "Sieg")) { e = "joy"; o = { arm: "up", armK: 1 }; } }
     if (k === 17) { e = "laugh_xd"; o = { arm: "up", armK: 1 }; fx.push({ k: "stars", p: DUI.clone().add(V(0, 1.7, 0)), s: 0.5 }); }
-    duAt(DUI, e, o);
+    if (k !== 10) duAt(DUI, e, o);
     if (fin && k < 17) { acts.push({ o: FOE, p: FOEP, expr: k === 16 && t > W(16, "Schuss") ? "dazed" : "smug", opts: { arm: "fist", armK: 1 } }); w.foeBadge.visible = true; w.foeBadge.position.copy(FOEP).add(V(0, 1.78, 0)); }
   }
   if (k === 12 || k === 14) duAt(HUT.clone().add(V(-1.5, 0, 1.4)), "delighted", { arm: "up", armK: 1 });
   if (k === 18) { duAt(HUT.clone().add(V(2.4, 0, 1.6)), "joy", { arm: "up", armK: 1 }); if (t > W(18, "RezonAy")) acts.push({ o: REZON, p: HUT.clone().add(V(3.8, 0, 1.8)), expr: "smile", opts: { wave: Math.sin(t * 12) * 0.5 + 0.5 } }); }
-  return { cam: { pos: path(s.pos, u), look: path(s.look, u), fov: 44 }, env: s.env, acts, fx };
+  const pos = path(s.pos, u), look = path(s.look, u); placePov(w.pov, pos, look, t, k === 10, t > W(10, "Shotgun") ? 0.9 : 0.5 + 0.3 * Math.max(0, Math.sin(t * 9))); placePov(w.povPhone, pos, look, t, k === 19, 0.3 + (t > W(19, "vibriert") && t < W(19, "Neue") ? 0.05 * Math.sin(t * 90) : 0));
+  return { cam: { pos, look, fov: k === 10 || k === 19 ? 62 : 44 }, env: s.env, acts, fx };
 };
 
 // Abzeichen drehen sich zur Kamera: Billboard über eine eigene kleine Szene-Komponente wäre Overkill → Kamera-Quaternion im Frame merken

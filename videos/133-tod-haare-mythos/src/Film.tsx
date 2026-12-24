@@ -1,7 +1,7 @@
 // Video 133 „Haare nach dem Tod“ (Cartoon-Version): Friedhof mit Querschnitt (Opa Heinz im Sarg), Haar-Fabrik in der Haut, Traube→Rosine, Kinn- und Finger-Querschnitt.
 import React from "react";
 import * as THREE from "three";
-import { Shell, makeTime, V, T, box, cyl, sph, cone, group, sign, glowMat, canvasTex, rnd, path, off, shotU, sm, pop, Pop, Box, Stamp, txt, useT, DU, Frame, Act, FxA, Env, K3, Outfit } from "../../_cartoon/kit";
+import { Shell, makeTime, V, T, box, cyl, sph, cone, group, sign, glowMat, canvasTex, rnd, path, off, shotU, sm, pop, Pop, Box, Stamp, txt, useT, DU, Frame, Act, FxA, Env, K3, Outfit, makePov, placePov } from "../../_cartoon/kit";
 import WORDS from "../assets/voice/words.json";
 const { S, W, segAt, END, TOTAL } = makeTime(WORDS);
 export { TOTAL };
@@ -62,6 +62,7 @@ const build = () => {
   w.nail = box(F, 1.3, 0.16, 0.9, T("#fff8f0", { emissive: "#ffffff", emissiveIntensity: 0.35 }), 1.55, 2.0, -0.6);
   w.cuticle = box(F, 1.0, 0.2, 1.02, "#e8a888", 0.6, 2.02, -0.6);
   const fl = new THREE.PointLight("#ffe0e0", 8, 12); fl.position.set(0, 3.5, 4); F.add(fl);
+  w.pov = makePov(root);
   return w;
 };
 
@@ -74,14 +75,14 @@ const DUG = V(1.9, 0, -0.9), OPAP = V(0.55, -1.62, -1.4);
 const SHOTS: Shot[] = [
   sh(off(GR, [-1.0, 0.9, 6.6], [-0.2, 0.5, 5.6]), off(GR, [0.6, -0.5, -1.4], [0.6, -0.7, -1.4])),        // 0 Mythos-Check (Friedhof)
   sh(off(GR, [0.2, -1.2, 4.8], [0.0, -1.3, 4.2]), off(GR, [-0.2, -1.7, -1.4])),                          // 1 Opa im Sarg, Bart wächst
-  sh(off(GR, [3.4, 1.6, 3.8], [2.8, 1.5, 3.2]), off(GR, [1.9, 1.0, -0.9])),                             // 2 stimmt das?
+  sh(off(GR, [1.95, 1.08, -0.75], [1.85, 1.05, -0.8]), off(GR, [0.55, -1.2, -1.4])),                    // 2 EGO: Blick ins Grab
   sh(off(GR, [0, 2.4, 7.2], [0, 1.2, 5.6]), off(GR, [0.8, -0.4, -1.4])),                                // 3 gleich: Trick
   sh(off(BODY, [2.4, 3.2, 6.6], [0.8, 3.0, 5.6]), off(BODY, [0, 2.6, -0.5])),                           // 4 Zellen bauen
   sh(off(BODY, [-1.8, 1.4, 5.4], [0.8, 1.4, 5.0]), off(BODY, [-1, 1.2, 0], [1, 1.2, 0])),               // 5 Blut bringt O2
   sh(off(BODY, [-5.2, 2.4, 5.0], [-3.4, 2.4, 6.0]), off(BODY, [-5.0, 2.1, 0.4], [-2.2, 1.6, 0])),         // 6 Herz stoppt
   sh(off(BODY, [1.6, 3.6, 6.6], [0.9, 3.5, 6.0]), off(BODY, [0.2, 3.3, 0])),                            // 7 kein Millimeter
   sh(off(GR, [-2.8, 1.5, 4.0], [-2.2, 1.4, 3.4]), off(GR, [1.5, 0.9, -0.9])),                           // 8 aber warum?
-  sh(off(GRAPE, [0.6, 2.1, 5.2], [-0.2, 1.9, 4.6]), off(GRAPE, [-0.8, 1.2, -0.4])),                      // 9 Traube → Rosine
+  sh(off(GRAPE, [-1.7, 1.15, 0.9], [-1.5, 1.1, 0.6]), off(GRAPE, [-0.4, 0.85, -0.3])),                  // 9 EGO: Traube vor dir
   sh(off(CHIN, [2.4, 2.8, 5.6], [0.6, 2.4, 5.0]), off(CHIN, [0, 1.4, -0.6])),                           // 10 Kinn
   sh(off(FING, [-0.6, 2.4, 3.8], [0.2, 2.3, 3.4]), off(FING, [1.0, 1.7, -0.6])),                         // 11 Finger
   sh(off(CHIN, [-2.6, 2.6, 5.2], [-1.2, 2.4, 5.0]), off(CHIN, [0, 1.4, -0.6])),                         // 12 Haut geschrumpft
@@ -124,11 +125,12 @@ const frame = (t: number, w: any): Frame => {
     if (k === 13) { e = "smug"; o = { arm: "hips" }; } if (k === 14) { e = "thinking"; o = { arm: "chest" }; }
     if (k === 15) { e = "delighted"; o = { wave: Math.sin(t * 9) * 0.5 + 0.5 }; }
     if (k === 1) e = "fear";
-    acts.push({ o: DU, p: DUG, expr: e, opts: o });
+    if (k !== 2) acts.push({ o: DU, p: DUG, expr: e, opts: o });
   }
-  if (k === 9) acts.push({ o: DU, p: GRAPE.clone().add(V(-1.9, 0, 0.2)), expr: dry > 0.6 ? "awe" : "content", opts: { arm: "point", armK: 1 } });
+  if (k === 99) acts.push({ o: DU, p: GRAPE.clone().add(V(-1.9, 0, 0.2)), expr: dry > 0.6 ? "awe" : "content", opts: { arm: "point", armK: 1 } });
   if (k === 7) fx.push({ k: "zzz", p: BODY.clone().add(V(0.4, 3.4, 0.4)), s: 0.5 });
-  return { cam: { pos: path(s.pos, u), look: path(s.look, u), fov: 44 }, env: s.env, acts, fx };
+  const ego = k === 2 || k === 9, pos = path(s.pos, u), look = path(s.look, u); placePov(w.pov, pos, look, t, ego, k === 9 ? 0.7 : 0.15);
+  return { cam: { pos, look, fov: ego ? 62 : 44 }, env: s.env, acts, fx };
 };
 
 const Ov: React.FC = () => { const t = useT(); return (<>
