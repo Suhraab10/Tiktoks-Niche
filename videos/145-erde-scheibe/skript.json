@@ -1,92 +1,92 @@
 [
  {
   "who": "N",
-  "text": "Die Erde soll eine Scheibe sein? Diese fünf Beweise sagen Nein.",
-  "tts": "Die Erde soll eine Scheibe sein? Diese fünf Beweise sagen Nein.",
+  "text": "Was wäre, wenn die Erde wirklich eine Scheibe wäre?",
+  "tts": "Was wäre, wenn die Erde wirklich eine Scheibe wäre?",
   "pause_after": 0.1
  },
  {
   "who": "N",
-  "text": "Und den letzten Beweis kannst du gleich selbst am Meer testen.",
-  "tts": "Und den letzten Beweis kannst du gleich selbst am Meer testen.",
+  "text": "Am Rand wird es richtig gruselig. Gleich siehst du, warum.",
+  "tts": "Am Rand wird es richtig gruselig. Gleich siehst du, warum.",
   "pause_after": 0.1
  },
  {
   "who": "N",
-  "text": "Beweis eins: das Foto. 1972 hat die Crew von Apollo 17 die ganze Erde fotografiert.",
-  "tts": "Beweis eins: das Foto. Neunzehnhundertzweiundsiebzig hat die Crew von Apollo siebzehn die ganze Erde fotografiert.",
+  "text": "Erstens: Die Schwerkraft zieht alles zur Mitte der Scheibe, zum Nordpol.",
+  "tts": "Erstens: Die Schwerkraft zieht alles zur Mitte der Scheibe, zum Nordpol.",
   "pause_after": 0.1
  },
  {
   "who": "N",
-  "text": "Rund, blau, und heute sehen Satelliten das jeden Tag.",
-  "tts": "Rund, blau, und heute sehen Satelliten das jeden Tag.",
+  "text": "Am Nordpol stehst du ganz normal. Aber je weiter du nach außen gehst, desto schiefer wird der Boden.",
+  "tts": "Am Nordpol stehst du ganz normal. Aber je weiter du nach außen gehst, desto schiefer wird der Boden.",
   "pause_after": 0.1
  },
  {
   "who": "N",
-  "text": "Beweis zwei: die Mondfinsternis. Dabei wirft die Erde ihren Schatten auf den Mond.",
-  "tts": "Beweis zwei: die Mondfinsternis. Dabei wirft die Erde ihren Schatten auf den Mond.",
+  "text": "In Australien wäre jede Straße so steil wie ein Berg.",
+  "tts": "In Australien wäre jede Straße so steil wie ein Berg.",
   "pause_after": 0.1
  },
  {
   "who": "N",
-  "text": "Und dieser Schatten ist immer rund. Egal, wie die Erde gerade steht. Das schafft nur eine Kugel.",
-  "tts": "Und dieser Schatten ist immer rund. Egal, wie die Erde gerade steht. Das schafft nur eine Kugel.",
+  "text": "Zweitens: Auch das Wasser fließt zur Mitte. Alle Meere werden zu einem riesigen Ozean am Nordpol.",
+  "tts": "Zweitens: Auch das Wasser fließt zur Mitte. Alle Meere werden zu einem riesigen Ozean am Nordpol.",
   "pause_after": 0.1
  },
  {
   "who": "N",
-  "text": "Beweis drei: die Zeitzonen. Wenn bei uns Mittag ist, ist es in Australien schon dunkel.",
-  "tts": "Beweis drei: die Zeitzonen. Wenn bei uns Mittag ist, ist es in Australien schon dunkel.",
+  "text": "Und die Küsten außen? Trocken. Schiffe liegen plötzlich in der Wüste.",
+  "tts": "Und die Küsten außen? Trocken. Schiffe liegen plötzlich in der Wüste.",
   "pause_after": 0.1
  },
  {
   "who": "N",
-  "text": "Auf einer Scheibe würde die Sonne alles gleichzeitig sehen. Auf einer Kugel immer nur eine Hälfte.",
-  "tts": "Auf einer Scheibe würde die Sonne alles gleichzeitig sehen. Auf einer Kugel immer nur eine Hälfte.",
+  "text": "Drittens: Die Sonne über der Scheibe beleuchtet alles auf einmal. Überall ist gleichzeitig Mittag.",
+  "tts": "Drittens: Die Sonne über der Scheibe beleuchtet alles auf einmal. Überall ist gleichzeitig Mittag.",
   "pause_after": 0.1
  },
  {
   "who": "N",
-  "text": "Beweis vier: Vor über 2.200 Jahren hat der Grieche Eratosthenes Schatten gemessen.",
-  "tts": "Beweis vier: Vor über zweitausendzweihundert Jahren hat der Grieche Eratosthenes Schatten gemessen.",
+  "text": "Und nachts ist es überall gleichzeitig dunkel. Zeitzonen gibt es nicht mehr.",
+  "tts": "Und nachts ist es überall gleichzeitig dunkel. Zeitzonen gibt es nicht mehr.",
   "pause_after": 0.1
  },
  {
   "who": "N",
-  "text": "In einer Stadt warf ein Stab mittags keinen Schatten, in einer anderen schon. Daraus hat er den Umfang der Erde berechnet!",
-  "tts": "In einer Stadt warf ein Stab mittags keinen Schatten, in einer anderen schon. Daraus hat er den Umfang der Erde berechnet!",
+  "text": "Viertens: Es gibt keinen Südpol. Dein Kompass zeigt überall zur Mitte.",
+  "tts": "Viertens: Es gibt keinen Südpol. Dein Kompass zeigt überall zur Mitte.",
   "pause_after": 0.1
  },
  {
   "who": "N",
-  "text": "Und jetzt Beweis fünf zum Selbsttesten: Schau am Meer einem Schiff hinterher.",
-  "tts": "Und jetzt Beweis fünf zum Selbsttesten: Schau am Meer einem Schiff hinterher.",
+  "text": "Die Antarktis wäre ein riesiger Eisring um die ganze Welt. Und genau dort ist der Rand.",
+  "tts": "Die Antarktis wäre ein riesiger Eisring um die ganze Welt. Und genau dort ist der Rand.",
   "pause_after": 0.1
  },
  {
   "who": "N",
-  "text": "Es wird nicht nur kleiner. Es verschwindet von unten nach oben. Erst der Rumpf, dann der Mast.",
-  "tts": "Es wird nicht nur kleiner. Es verschwindet von unten nach oben. Erst der Rumpf, dann der Mast.",
+  "text": "Die Luft wird auch zur Mitte gezogen. Am Rand ist sie so dünn wie auf dem Mount Everest.",
+  "tts": "Die Luft wird auch zur Mitte gezogen. Am Rand ist sie so dünn wie auf dem Mount Everest.",
   "pause_after": 0.1
  },
  {
   "who": "N",
-  "text": "Selbst mit dem Fernglas holst du es nicht zurück. Die Erde wölbt sich dazwischen.",
-  "tts": "Selbst mit dem Fernglas holst du es nicht zurück. Die Erde wölbt sich dazwischen.",
+  "text": "Und wer über die Kante schaut, sieht unter sich nur Schwärze. Kein Boden. Nichts.",
+  "tts": "Und wer über die Kante schaut, sieht unter sich nur Schwärze. Kein Boden. Nichts.",
   "pause_after": 0.1
  },
  {
   "who": "N",
-  "text": "Also, ist die Erde eine Scheibe? Falsch! Sie ist eine Kugel, an den Polen nur ein kleines bisschen platt.",
-  "tts": "Also, ist die Erde eine Scheibe? Falsch! Sie ist eine Kugel, an den Polen nur ein kleines bisschen platt.",
+  "text": "Aber das Verrückteste: Die Schwerkraft würde die Scheibe zusammendrücken, bis sie wieder eine Kugel ist!",
+  "tts": "Aber das Verrückteste: Die Schwerkraft würde die Scheibe zusammendrücken, bis sie wieder eine Kugel ist!",
   "pause_after": 0.1
  },
  {
   "who": "N",
-  "text": "Welcher Beweis überzeugt dich am meisten? Schreib's in die Kommentare!",
-  "tts": "Welcher Beweis überzeugt dich am meisten? Schreib's in die Kommentare!",
+  "text": "Wo würdest du auf der Scheibe wohnen? Schreib's in die Kommentare!",
+  "tts": "Wo würdest du auf der Scheibe wohnen? Schreib's in die Kommentare!",
   "pause_after": 0.1
  },
  {
