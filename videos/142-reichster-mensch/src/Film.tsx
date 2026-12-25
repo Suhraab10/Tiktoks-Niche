@@ -2,6 +2,7 @@
 // → 6.000 $/s = Gebrauchtwagen pro Atemzug → Video-Zähler → nur Aktienwert → Arbeiter 50.000/Jahr → 8 Jahre/Minute, 450 Jahre/Stunde
 // → 18 Mio. Jahre → Urzeit. Ego: Satz 6 (Handy mit diesem Video) und Satz 9 (am Schreibtisch, Kalender).
 import React from "react";
+import { AbsoluteFill, OffthreadVideo, Sequence, staticFile } from "remotion";
 import * as THREE from "three";
 import { Shell, makeTime, subCut, Num, droneHop, shock, react, V, T, box, cyl, sph, cone, group, sign, glowMat, canvasTex, rnd, path, off, shotU, sm, pop, Pop, Box, Stamp, txt, useT, KIRO, people, Frame, Act, FxA, Env, K3, Outfit, makePov, placePov } from "../../_cartoon/kit";
 import WORDS from "../assets/voice/words.json";
@@ -120,7 +121,12 @@ const fmt = (n: number) => Math.round(n).toLocaleString("de-DE");
 const Hook: React.FC<{ t: number }> = ({ t }) => { if (t >= S[1]) return null; const p = 1 + 0.03 * Math.sin(t * 6); const out = Math.min(1, Math.max(0, (S[1] - t) / 0.25));
   return (<div style={{ position: "absolute", top: 300, left: 0, right: 0, display: "flex", flexDirection: "column", alignItems: "center", opacity: out, transform: `scale(${p})` }}>
     <div style={{ ...txt(100, "#ffffff") }}>1 Minute von ihm =<br /><span style={{ color: "#ffe14a" }}>7 Jahre</span> von dir 😳</div></div>); };
+// Echter Einstieg: gemeinfreier NASA-Clip (Elon Musk an Startrampe 39A, 2019), dann Schnitt in den Cartoon
+const Real: React.FC<{ t: number }> = ({ t }) => t >= S[1] ? null : (<AbsoluteFill style={{ opacity: Math.min(1, (S[1] - t) / 0.2) }}>
+  <Sequence durationInFrames={Math.ceil(S[1] * 30) + 2}><OffthreadVideo src={staticFile("musk-nasa.mp4")} muted style={{ width: 1080, height: 1920 }} /></Sequence>
+  <div style={{ position: "absolute", top: 1560, left: 0, right: 0, textAlign: "center", ...txt(40, "#ffffff", 6) }}>🎥 Echt: NASA-Video · 2019</div></AbsoluteFill>);
 const Ov: React.FC = () => { const t = useT(); const live = 6430 * Math.max(0, t); return (<>
+  <Real t={t} />
   <Hook t={t} />
   <div style={{ position: "absolute", top: 170, left: 0, right: 0, display: "flex", justifyContent: "center" }}><Box bg="#241726" col="#3aff6a" size={58}>💰 seit Videostart: +{fmt(live)} $</Box></div>
   <Pop t={t} a={S[1]} b={S[2]} top={420}><Box>👀 Die absurde Zahl: am Ende</Box></Pop>
