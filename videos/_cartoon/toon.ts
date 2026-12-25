@@ -1166,6 +1166,8 @@ const BUILD: Record<Build, { a: number; torso: number; legs: number; tw: number 
 
 export type FrontOpts = {
   phase?: number; expr?: ExprIn; mode?: "march" | "stroll" | "stand" | "sit" | "fall"; look?: number; blink?: boolean | number; lift?: number;
+  /** sit: 0..1 how far the right knee/heel is lifted (leg bouncing / Beinwippen) */
+  bounce?: number;
   prop?: Prop; tilt?: number; headTilt?: number; wave?: number;
   /** right-arm poses: an arm round a neighbour's shoulders (to screen right), pointing down-forward, hand on the heart */
   arm?: "hug" | "point" | "chest" | "hips" | "fold" | "up" | "fist" | "reach" | "shrug";
@@ -1412,7 +1414,8 @@ export const bodyFront = (p: Pen, o: Outfit, opts: FrontOpts) => {
   p.rot = null;
   if (mode === "sit") {
     for (const side of [-1, 1]) {
-      const h: P2 = [300 + side * 15 * u, hipY], k: P2 = [300 + side * 36 * u, hipY + 0.2 * HH], f: P2 = [300 + side * 44 * u, sole - 8 * u];
+      const b = side === 1 ? (opts.bounce ?? 0) * 22 * u : 0;
+      const h: P2 = [300 + side * 15 * u, hipY], k: P2 = [300 + side * 36 * u, hipY + 0.2 * HH - b], f: P2 = [300 + side * 44 * u, sole - 8 * u - b * 0.8];
       legS(curve(h, k, f));
       footStroke(p, [f[0] - side * 2 * u, f[1]], [f[0] + side * 12 * u, f[1] - 5 * u], footW, footCol);
     }
