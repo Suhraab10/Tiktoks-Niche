@@ -62,7 +62,7 @@ const BLOOD: Env = { bg: "#3a0a14", sky: "#ff8a8a", ground: "#5a1020", hemi: 1.2
 type Shot = { pos: K3[]; look: K3[]; env: Env; fov?: number; pov?: number };
 const sh = (pos: K3[], look: K3[], env: Env, fov?: number, pov = 0): Shot => ({ pos, look, env, fov, pov });
 const SHOTS: Shot[] = [
-  sh(off(CLASS, [-2.0, 1.15, 2.0], [-1.85, 1.1, 1.6]), off(CLASS, [-1.7, 0.85, 0], [-1.6, 0.85, 0]), ROOM, 46),   // 0 Hook: Kiro im Unterricht … plötzlich sieht er es
+  sh(off(CLASS, [-2.0, 1.15, 2.0], [-1.85, 1.1, 1.6]), off(CLASS, [-1.7, 1.05, 0], [-1.6, 1.05, 0]), ROOM, 50),   // 0 Hook: Kiro im Unterricht … plötzlich sieht er es
   sh(off(CLASS, [0.45, 0.42, 2.1], [0.4, 1.05, 3.0]), off(CLASS, [0, 0.38, 0], [0, 0.8, 0]), ROOM, 46),          // 1 wippendes Bein → alle: nervös?
   sh(off(CLASS, [0, 1.25, 0.15], [0, 1.25, 0.18]), off(CLASS, [0, 0.82, 0.75], [0.05, 0.8, 0.8]), ROOM, 62, 1),   // 2 EGO: Heft auf dem Tisch, Bein wippt
   sh(off(CLASS, [-0.6, 1.5, 1.0], [0.1, 1.6, 1.4]), off(CLASS, [-0.3, 1.6, 6.2], [0.1, 1.6, 6.2]), ROOM),           // 3 Tafel + Lehrer, Gehirn müde
