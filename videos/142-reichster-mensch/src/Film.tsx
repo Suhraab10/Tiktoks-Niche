@@ -74,8 +74,8 @@ const SHOTS: Shot[] = [
   sh([[AGE.x - 12, 9, 14], [AGE.x - 3, 3, 6]], off(AGE, [0, 1, -2]), STONE),                                               // 12 18 Mio. Jahre: Zeitreise
   sh(off(AGE, [3.0, 2.6, 7.0], [2.4, 2.3, 6.0]), off(AGE, [3.0, 1.6, -5.0]), STONE),                                      // 13 Urzeit-Tiere
   sh(off(AGE, [-0.1, 1.5, 4.2], [-0.2, 1.4, 3.5]), off(AGE, [-0.4, 0.8, 0.1]), STONE),                                   // 14 Steinzeit-Sparer
-  sh(off(VAULT, [1.2, 1.4, 5.4], [1.0, 1.35, 5.0]), off(VAULT, [0.8, 1.0, 2.8]), GOLD),                                   // 15 Kommentar
-  sh(off(VAULT, [1.0, 1.35, 5.0], [0.3, 2.4, 9.6]), off(VAULT, [0.8, 1.0, 2.8], [0, 1.4, 1.0]), GOLD),                    // 16 Outro
+  sh(off(VAULT, [1.5, 1.5, 6.3], [1.3, 1.45, 6.0]), off(VAULT, [0.8, 1.0, 2.8]), GOLD),                                   // 15 Kommentar
+  sh(off(VAULT, [1.3, 1.45, 6.0], [0.3, 2.4, 9.6]), off(VAULT, [0.8, 1.0, 2.8], [0, 1.4, 1.0]), GOLD),                    // 16 Outro
 ];
 
 const frame = (t: number, w: any): Frame => {
