@@ -95,7 +95,7 @@ const KB = V(1.6, 0, 4.2); // Kiro am Strand
 const shipAt = (d: number): [THREE.Vector3, number] => { const a = d / R_SEA; return [V(BEACH.x - 2, R_SEA * Math.cos(a) - R_SEA, -R_SEA * Math.sin(a)), a]; };
 const SHOTS: Shot[] = [
   sh(off(BEACH, [4.4, 1.6, 9.0], [3.4, 1.5, 7.8]), off(BEACH, [0.4, 1.3, 0], [0, 1.2, -4]), DAY),                       // 0 Hook: Kiro am Strand, Schiff draußen
-  sh(off(BEACH, [-0.6, 0.6, 7.0], [0.2, 0.7, 6.4]), off(BEACH, [1.8, 1.3, 4.0], [1.0, 1.4, 2.0]), DAY),                    // 1 Froschperspektive: Kiro zeigt aufs Meer
+  sh(off(BEACH, [-0.6, 0.6, 7.4], [-0.2, 0.7, 7.0]), off(BEACH, [1.7, 1.2, 4.0], [1.4, 1.3, 3.0]), DAY),                    // 1 Froschperspektive: Kiro zeigt aufs Meer
   sh(off(SPACE, [-2, 1, 30], [0, 0.4, 19]), off(SPACE, [0, 0, 0]), SPC, 40),                                               // 2 Blue Marble 1972 (Sucher)
   sh(off(SPACE, [16, 7, 16], [6, 8, 19]), off(SPACE, [0, 0, 0], [-1, 1, 0]), SPC),                                         // 3 Satellit umkreist die Erde
   sh(off(ECL, [-2, 2.5, 24], [0, 2, 21]), off(ECL, [-1, 0, -2]), SPC),                                                       // 4 Mondfinsternis Totale
@@ -115,7 +115,7 @@ const SHOTS: Shot[] = [
 const frame = (t: number, w: any): Frame => {
   const k = segAt(t), u = shotU(t, S[k], S[k + 1]), s = SHOTS[k]; const acts: Act[] = [], fx: FxA[] = [];
   const cam = { pos: path(s.pos, u), look: path(s.look, u), fov: s.fov ?? 44 };
-  if (!s.pov && ![2, 11, 12, 15].includes(k)) subCut(cam, t, S[k], S[k + 1], k); // 2 Sucher, 11 Tele, 12 Fernglas: feste Einstellung
+  if (!s.pov && ![1, 2, 10, 11, 12, 15].includes(k)) subCut(cam, t, S[k], S[k + 1], k); // 2 Sucher, 11 Tele, 12 Fernglas: feste Einstellung
   const hopEnv = droneHop(cam, t, S, k, SHOTS);
   // Schiff: fährt aufs Meer hinaus und sinkt hinter die Wölbung
   const d = k <= 1 || k >= 14 ? 26 : k === 10 ? 10 + 18 * cl((t - S[10]) / (S[11] - S[10])) : k === 11 ? 28 + 18 * cl((t - S[11]) / (S[12] - S[11])) : k === 12 ? 46 + 4 * cl((t - S[12]) / (S[13] - S[12])) : 26;
@@ -138,7 +138,7 @@ const frame = (t: number, w: any): Frame => {
   const kiro = (p: THREE.Vector3, expr: any, opts: any = {}, yaw?: number) => acts.push({ o: KIRO, p, expr, opts, yaw });
   if (s.env === DAY && k !== 11 && k !== 12) { const p = KB.clone(); let ex: any = "delighted", o: any = { arm: "point", armK: 1 }, yaw: number | undefined;
     if (k === 0) { ex = "smile"; o = { arm: "hips" }; } if (k === 10) { ex = "joy"; yaw = Math.PI * 0.9; }
-    if (k === 14) { ex = "smile"; o = { arm: "chest" }; fx.push({ k: "q", p: p.clone().add(V(0.32, 1.65, 0)), s: 0.3 * pop(t, S[14] + 0.3) }); }
+    if (k === 14) { ex = "grin"; o = { arm: "chest" }; fx.push({ k: "q", p: p.clone().add(V(0.32, 1.65, 0)), s: 0.3 * pop(t, S[14] + 0.3) }); }
     if (k === 15) { ex = "delighted"; o = { wave: Math.sin(t * 9) * 0.5 + 0.5 }; }
     kiro(p, ex, o, yaw); }
   if (k === 6 || k === 7) kiro(V(CLASS.x + 2.2, 0, 0.9), k === 6 ? "aha" : t < W(7, "Kugel") ? "puzzled" : "delighted", { arm: "point", armK: 1 });
