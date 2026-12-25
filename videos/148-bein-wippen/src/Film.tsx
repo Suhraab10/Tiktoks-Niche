@@ -74,14 +74,14 @@ const SHOTS: Shot[] = [
   sh(off(CLASS, [0, 2.6, 5.6], [1.5, 2.4, 5.4]), off(CLASS, [0, 0.8, -0.8]), ROOM, 52),                          // 9 Gründe
   sh(off(BED, [0.6, 2.4, 3.0], [-0.2, 2.2, 2.6]), off(BED, [0.1, 0.6, 0]), NIGHT),                                // 10 Bett: Kribbeln
   sh(off(CLASS, [0.3, 1.1, 2.4], [0.1, 1.15, 2.0]), off(CLASS, [0, 1.0, 0]), ROOM),                              // 11 Fazit
-  sh(off(CLASS, [-0.8, 1.2, 3.2], [-0.9, 1.25, 2.9]), off(CLASS, [-0.85, 0.9, 0]), ROOM),                        // 12 Kommentar
-  sh(off(CLASS, [-0.9, 1.25, 2.9], [-1.4, 1.2, 2.6]), off(CLASS, [-0.85, 0.9, 0], [-1.6, 0.9, 0]), ROOM),        // 13 Outro
+  sh(off(CLASS, [-0.85, 1.5, 4.2], [-0.85, 1.5, 3.9]), off(CLASS, [-0.85, 0.8, 0]), ROOM, 50),                        // 12 Kommentar
+  sh(off(CLASS, [-0.85, 1.5, 3.9], [-1.3, 1.45, 3.5]), off(CLASS, [-0.85, 0.8, 0], [-1.5, 0.8, 0]), ROOM, 50),        // 13 Outro
 ];
 
 const frame = (t: number, w: any): Frame => {
   const k = segAt(t), u = shotU(t, S[k], S[k + 1]), s = SHOTS[k]; const acts: Act[] = [], fx: FxA[] = [];
   const cam = { pos: path(s.pos, u), look: path(s.look, u), fov: s.fov ?? 44 };
-  if (!s.pov && ![0, 6, 7, 10].includes(k)) subCut(cam, t, S[k], S[k + 1], k);
+  if (!s.pov && ![0, 6, 7, 10, 12, 13].includes(k)) subCut(cam, t, S[k], S[k + 1], k);
   const hopEnv = droneHop(cam, t, S, k, SHOTS);
   // Mia wippt fast die ganze Zeit (Pause nur, wenn sie sich wundert)
   const calm = k === 11 && t < W(11, "Oft"); const b = calm ? 0 : bounce(t);
