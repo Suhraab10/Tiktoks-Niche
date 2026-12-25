@@ -100,7 +100,7 @@ const SHOTS: Shot[] = [
   sh(off(SPACE, [16, 7, 16], [6, 8, 19]), off(SPACE, [0, 0, 0], [-1, 1, 0]), SPC),                                         // 3 Satellit umkreist die Erde
   sh(off(ECL, [-2, 2.5, 24], [0, 2, 21]), off(ECL, [-1, 0, -2]), SPC),                                                       // 4 Mondfinsternis Totale
   sh(off(ECL, [9.5, 1.2, 7.5], [8.4, 1.0, 6.6]), off(ECL, [4.2, 0.3, 0]), SPC),                                             // 5 Mond nah: Schatten rund
-  sh(off(CLASS, [2.8, 2.1, 6.4], [2.2, 2.0, 5.6]), off(CLASS, [0.9, 1.5, 0.3]), ROOM),                                     // 6 Globus + Lampe: Mittag / Australien dunkel
+  sh(off(CLASS, [3.4, 2.2, 7.8], [2.8, 2.1, 7.0]), off(CLASS, [1.3, 1.4, 0.5]), ROOM),                                     // 6 Globus + Lampe: Mittag / Australien dunkel
   sh(off(CLASS, [-2.6, 2.3, 3.2], [-1.8, 2.1, 2.8]), off(CLASS, [-0.6, 1.6, 0], [0.4, 1.9, 0]), ROOM),                   // 7 Scheibe ganz hell → Kugel halb
   sh(off(DES, [-3.5, 2.4, 7.5], [-1.5, 2.0, 6.5]), off(DES, [0.8, 1.0, 0.4]), DESERT),                                                     // 8 Wüste, Eratosthenes
   sh(off(DES, [3.2, 1.6, 1.6], [3.6, 1.5, 1.2]), off(DES, [7.2, 0.2, 0], [7.8, 0.3, 0]), DESERT, 60, 2),                 // 9 EGO: Schatten messen (Lineal)
@@ -115,7 +115,7 @@ const SHOTS: Shot[] = [
 const frame = (t: number, w: any): Frame => {
   const k = segAt(t), u = shotU(t, S[k], S[k + 1]), s = SHOTS[k]; const acts: Act[] = [], fx: FxA[] = [];
   const cam = { pos: path(s.pos, u), look: path(s.look, u), fov: s.fov ?? 44 };
-  if (!s.pov && ![1, 2, 10, 11, 12, 15].includes(k)) subCut(cam, t, S[k], S[k + 1], k); // 2 Sucher, 11 Tele, 12 Fernglas: feste Einstellung
+  if (!s.pov && ![1, 2, 6, 10, 11, 12, 15].includes(k)) subCut(cam, t, S[k], S[k + 1], k); // 2 Sucher, 11 Tele, 12 Fernglas: feste Einstellung
   const hopEnv = droneHop(cam, t, S, k, SHOTS);
   // Schiff: fährt aufs Meer hinaus und sinkt hinter die Wölbung
   const d = k <= 1 || k >= 14 ? 26 : k === 10 ? 10 + 18 * cl((t - S[10]) / (S[11] - S[10])) : k === 11 ? 28 + 18 * cl((t - S[11]) / (S[12] - S[11])) : k === 12 ? 46 + 4 * cl((t - S[12]) / (S[13] - S[12])) : 26;
@@ -141,7 +141,7 @@ const frame = (t: number, w: any): Frame => {
     if (k === 14) { ex = "grin"; o = { arm: "chest" }; fx.push({ k: "q", p: p.clone().add(V(0.32, 1.65, 0)), s: 0.3 * pop(t, S[14] + 0.3) }); }
     if (k === 15) { ex = "delighted"; o = { wave: Math.sin(t * 9) * 0.5 + 0.5 }; }
     kiro(p, ex, o, yaw); }
-  if (k === 6 || k === 7) kiro(V(CLASS.x + 2.2, 0, 0.9), k === 6 ? "aha" : t < W(7, "Kugel") ? "puzzled" : "delighted", { arm: "point", armK: 1 });
+  if (k === 6 || k === 7) kiro(V(CLASS.x + 2.5, 0, 1.5), k === 6 ? "aha" : t < W(7, "Kugel") ? "puzzled" : "delighted", { arm: "point", armK: 1 });
   if (k === 8) { const a = 0.06; acts.push({ o: GREEK, p: V(DES.x + R_DES * Math.sin(a), R_DES * Math.cos(a) - R_DES, 0.9), expr: "smile", opts: { arm: "point", armK: 1 } }); kiro(V(DES.x + 0.3, 0, 3.0), "awe", { arm: "chest" }); }
   if (k === 3) acts.push({ o: ASTRO, p: V(SPACE.x + Math.cos(sA) * 8 + 0.6, 1.4 + Math.sin(sA) * 1.5, Math.sin(sA) * 8), expr: "delighted", opts: { wave: Math.sin(t * 8) * 0.5 + 0.5 }, s: 0.35 });
     const thru = k === 12 && t > W(12, "Fernglas") + 0.5; if (k === 12 && !thru) cam.fov = 44; // erst Fernglas heben, dann durchschauen
