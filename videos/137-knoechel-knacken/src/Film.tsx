@@ -71,8 +71,8 @@ const SHOTS: Shot[] = [
   sh(off(DOC, [2.6, 2.4, 2.6], [2.3, 2.4, 2.0]), off(DOC, [2.2, 2.4, -1.5]), STUDY),                                           // 13 Röntgenbild
   sh(off(DOC, [-3.2, 2.6, 4.4], [-2.2, 2.2, 4.0]), off(DOC, [0.4, 1.3, -1.2]), STUDY),                                         // 14 Urteil total
   sh(off(HOME, [-1.6, 1.4, 3.0], [-1.2, 1.35, 2.6]), off(HOME, [-0.2, 1.0, -0.2]), ROOM),                                     // 15 Oma + du
-  sh(off(HOME, [1.0, 1.25, 2.4], [0.9, 1.2, 2.1]), off(HOME, [0.5, 1.0, 0.2]), ROOM),                                         // 16 Kommentar
-  sh(off(HOME, [0.9, 1.2, 2.1], [0.9, 1.6, 6.0]), off(HOME, [0.5, 1.0, 0.2], [0, 1.5, -0.6]), ROOM),                           // 17 Outro → Start
+  sh(off(HOME, [1.3, 1.4, 3.5], [1.2, 1.35, 3.1]), off(HOME, [0.5, 1.0, 0.2]), ROOM),                                         // 16 Kommentar
+  sh(off(HOME, [1.2, 1.35, 3.1], [0.9, 1.6, 6.0]), off(HOME, [0.5, 1.0, 0.2], [0, 1.5, -0.6]), ROOM),                           // 17 Outro → Start
 ];
 
 const frame = (t: number, w: any): Frame => {
