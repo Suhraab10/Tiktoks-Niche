@@ -809,10 +809,15 @@ let DRAG = 0;
 let TALK = 0;
 const talkMouth = (k: MouthK): MouthK => (TALK > 0.66 ? "O" : TALK > 0.3 ? "o" : k);
 let FACEX: { unibrow?: boolean; longNose?: boolean; mole?: boolean; chops?: string; flare?: number; freckles?: boolean; kiro?: boolean } = {};
+// Kiro soll freundlich wirken (Wunsch des Creators): grimmige Grundgesichter werden zu freundlichen Varianten
+const KIRO_SOFT: Partial<Record<string, Expr>> = { neutral: "content", stern: "smile", thinking: "smile_side", plotting: "joy", slygrin: "grin", skeptic: "smirk",
+  determined: "grin", unimpressed: "smile_side", deadpan: "content", unamused: "smirk", suspicious: "smirk", bored: "content", annoyed: "puzzled", vexed: "puzzled", smug: "smug_content" };
+const kiroExpr = (e: ExprIn): ExprIn => typeof e === "string" ? (KIRO_SOFT[e] ?? e) : { from: kiroExpr(e.from), to: (KIRO_SOFT[e.to] ?? e.to), k: e.k };
 const faceFront = (p: Pen, cx: number, cy: number, W: number, exprIn: ExprIn, facing: number, look: number, lid: number, brim: boolean,
   skin: string, moustache?: string, stout = false, beard?: string, glasses = false, monocle = false) => {
   // emote faces (v3.3): the features a touch smaller than the head (the head is wide) and the whole face set higher, so
   // the eyes sit on the head's middle line with a big chin below the mouth, like the reference sheet
+  if (FACEX.kiro) exprIn = kiroExpr(exprIn);
   const V0 = FACE_V3 ? faceV(exprIn) : null, emo = !!V0?.emote;
   const expr = exprName(exprIn), u = W / 100, F = FACE[expr as ExprV2] ?? FACE.neutral, V = V0, fx = cx + 7 * u * facing;
   if (emo) cy -= 4 * u;
@@ -826,7 +831,7 @@ const faceFront = (p: Pen, cx: number, cy: number, W: number, exprIn: ExprIn, fa
     if (FACEX.unibrow) continue;
     if (!V && (kind === "shock" || kind === "shockHalf")) p.arc(x, by - 6 * u, 9 * u, 3 * u, 200, 340, 4 * u);
     else if (V && V.emote) // emote brow: long, thin, softly arched, sitting high
-      browE(p, [x - side * 8 * u, by + dI * u], [x + side * 10.5 * u, by + dO * u], (FACEX.kiro ? 6.4 : 3.6) * u, -(V.arch ?? 0.5) * 5 * u); // Kiro: bold brows
+      browE(p, [x - side * 8 * u, by + (FACEX.kiro && !/angry|furious|rage|yell|shout/.test(expr) ? Math.min(dI, dO) - 1 : dI) * u], [x + side * 10.5 * u, by + dO * u], (FACEX.kiro ? 5.0 : 3.6) * u, -(V.arch ?? 0.5) * 5 * u); // Kiro: bold brows
     else if (V && V.arch) taperArc(p, [x - side * 8.5 * u, by + dI * u], [x + side * 8.5 * u, by + dO * u], 5.4 * u, 2.6 * u, -V.arch * 3 * u);
     else taper(p, [x - side * 8.5 * u, by + dI * u], [x + side * 8.5 * u, by + dO * u], 5 * u, 2.5 * u);
   }
@@ -881,6 +886,7 @@ const faceFront = (p: Pen, cx: number, cy: number, W: number, exprIn: ExprIn, fa
  *  between and a little below them and the mouth centred under the nose. The whole group sits around FC = 17u, so the
  *  outer edge of the widest eye (shock, 11u) stays at ~39u, well inside the head outline (~50u); the back is empty. */
 const faceSide = (p: Pen, hx: number, hy: number, W: number, exprIn: ExprIn, lid: number, brim: boolean, skin: string, moustache?: string, stout = false, beard?: string) => {
+  if (FACEX.kiro) exprIn = kiroExpr(exprIn);
   const expr = exprName(exprIn), u = W / 100, F = FACE[expr as ExprV2] ?? FACE.neutral, V = FACE_V3 ? faceV(exprIn) : null, fc = hx + 17 * u, ey = hy;
   const ex = (V?.emote ? 13 : !V && F.eye[0] === "shock" ? 10.5 : 11) * u; EMOTE = !!V?.emote;
   const by = ey - BROW_Y * u;
