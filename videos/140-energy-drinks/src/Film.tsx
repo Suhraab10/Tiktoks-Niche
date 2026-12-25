@@ -80,16 +80,16 @@ const SHOTS: Shot[] = [
   sh(off(HEART, [0, 2.3, 9.0], [0.3, 2.3, 7.6]), off(HEART, [0, 2.0, 0]), DARK),                                         // 5 Herz rast
   sh(off(BED, [0, 1.1, -0.6], [0, 1.1, -0.6]), off(BED, [0, 1.6, 3.0], [1.4, 0.9, -1.1]), NIGHT, 62, 2),                 // 6 EGO: wach im Bett
   sh(off(ROOM, [3.2, 2.2, 4.0], [2.4, 1.8, 3.4]), off(ROOM, [0.4, 0.9, 0.3]), NEON),                                    // 7 Tag 3: Absturz
-  sh(off(ROOM, [0.8, 1.3, 2.2], [0.6, 1.25, 1.9]), off(ROOM, [0.4, 1.2, 0.3]), NEON),                                   // 8 Kopfweh nah
+  sh(off(ROOM, [1.2, 1.4, 3.3], [0.9, 1.35, 3.0]), off(ROOM, [0.4, 1.2, 0.3]), NEON),                                   // 8 Kopfweh nah
   sh(off(MOUTH, [0, 2.0, 4.6], [0.6, 2.0, 3.6]), off(MOUTH, [0, 2.0, -1.5]), PINK),                                      // 9 Zähne + Säure
   sh(off(ROOM, [-3.2, 2.0, 3.6], [-2.4, 1.8, 3.0]), off(ROOM, [0.4, 1.0, 0.3]), NEON),                                  // 10 Woche 1
   sh(off(ROOM, [2.0, 0.9, 2.0], [1.6, 0.95, 1.6]), off(ROOM, [0.4, 1.0, 0.3]), NEON),                                   // 11 nervös
   sh(off(ROOM, [0, 2.4, 6.0], [0.3, 1.8, 4.0]), off(ROOM, [0.4, 0.8, 0.6]), NEON),                                      // 12 Monat 1: Zuckerberg
   sh(off(ER, [-6, 3, 8], [-2, 2, 6]), off(ER, [0, 2, -3], [1, 1.6, -2]), DAY),                                           // 13 Notaufnahme
-  sh(off(ROOM, [1.2, 1.4, 2.6], [1.0, 1.35, 2.2]), off(ROOM, [0.4, 1.0, 0.3]), NEON),                                   // 14 Fazit
-  sh(off(ROOM, [-1.0, 1.4, 2.6], [-0.8, 1.35, 2.2]), off(ROOM, [0.4, 1.0, 0.3]), NEON),                                 // 15 Wasser
-  sh(off(ROOM, [0.9, 1.25, 2.2], [0.8, 1.2, 1.9]), off(ROOM, [0.4, 1.0, 0.3]), NEON),                                   // 16 Kommentar
-  sh(off(ROOM, [0.8, 1.2, 1.9], [1.4, 1.6, 5.4]), off(ROOM, [0.4, 1.0, 0.3], [-0.2, 1.4, -1.0]), NEON),                 // 17 Outro → Start
+  sh(off(ROOM, [1.6, 1.45, 3.5], [1.3, 1.4, 3.2]), off(ROOM, [0.4, 1.0, 0.3]), NEON),                                   // 14 Fazit
+  sh(off(ROOM, [-1.2, 1.45, 3.5], [-0.9, 1.4, 3.2]), off(ROOM, [0.4, 1.0, 0.3]), NEON),                                 // 15 Wasser
+  sh(off(ROOM, [1.2, 1.4, 3.3], [1.0, 1.35, 3.1]), off(ROOM, [0.4, 1.0, 0.3]), NEON),                                   // 16 Kommentar
+  sh(off(ROOM, [1.0, 1.35, 3.1], [1.4, 1.6, 5.4]), off(ROOM, [0.4, 1.0, 0.3], [-0.2, 1.4, -1.0]), NEON),                 // 17 Outro → Start
 ];
 
 const frame = (t: number, w: any): Frame => {
