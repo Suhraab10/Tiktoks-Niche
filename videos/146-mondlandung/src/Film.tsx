@@ -152,7 +152,7 @@ const frame = (t: number, w: any): Frame => {
   // Figuren
   const KS = V(STUDIO.x + 1.8, 0, 1.6);
   if (k === 0 || k === 1 || k === 16 || k === 17) { let e: any = "puzzled", o: any = { arm: "point", armK: 1 };
-    if (k === 1) { e = "grin"; } if (k === 16) { e = "smile"; o = { arm: "chest" }; fx.push({ k: "q", p: KS.clone().add(V(0.32, 1.65, 0)), s: 0.3 * pop(t, S[16] + 0.3) }); } if (k === 17) { e = "delighted"; o = { wave: Math.sin(t * 9) * 0.5 + 0.5 }; }
+    if (k === 1) { e = "grin"; } if (k === 16) { e = "grin"; o = { arm: "chest" }; fx.push({ k: "q", p: KS.clone().add(V(0.32, 1.65, 0)), s: 0.3 * pop(t, S[16] + 0.3) }); } if (k === 17) { e = "delighted"; o = { wave: Math.sin(t * 9) * 0.5 + 0.5 }; }
     acts.push({ o: KIRO, p: KS, expr: e, opts: o }); if (k <= 1) acts.push({ o: CREW, p: V(STUDIO.x - 2.0, 0, 2.4), expr: "smile", opts: { arm: "point", armK: 1 } }); }
   if (alt) { const step = sm(tN + 0.3, tN + 1.6, t); astro(ASTRO, V(MOON.x - 3, mH(-3, -0.9) + 0.6 * (1 - step), -0.9 + 0.5 * step), "awe", { arm: "reach", armK: 1 }); }
   if (k === 3) { for (let i = 0; i < 3; i++) acts.push({ o: { ...people(i + 2), skin: undefined } as Outfit, p: V(TV.x - 1.0 + i * 0.9, 0.55, 1.6), expr: i === 1 ? "joy" : "awe", opts: { mode: "sit", arm: i === 1 ? "up" : "chest", armK: 1 }, yaw: Math.PI }); acts.push({ o: KIRO, p: V(TV.x + 1.6, 0, -0.2), expr: "delighted", opts: { arm: "up", armK: 1 } }); }
