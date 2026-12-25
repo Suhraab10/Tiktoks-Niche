@@ -63,7 +63,7 @@ const sh = (pos: K3[], look: K3[], env: Env, fov?: number, pov = 0): Shot => ({ 
 const DUP = V(0.2, 0, -0.6), CAP = V(OLD.x - 0.4, 0, -1.6), BOP = V(OLD.x - 2.2, 0, 0.2);
 const SHOTS: Shot[] = [
   sh(off(SHOP, [0.8, 2.0, 5.8], [0.3, 1.6, 3.4]), off(SHOP, [-0.8, 2.2, -2.6], [0, 1.3, -0.6]), STORE),                 // 0 Hook: 9,99-Schild
-  sh(off(SHOP, [1.4, 0.5, 1.4], [1.1, 0.55, 1.0]), off(SHOP, [0.2, 1.3, -0.6]), STORE),                                 // 1 Froschperspektive
+  sh(off(SHOP, [1.9, 0.55, 2.2], [1.6, 0.6, 1.8]), off(SHOP, [0.2, 1.3, -0.6]), STORE),                                 // 1 Froschperspektive
   sh(off(SHOP, [0.2, 1.25, -0.4], [0.2, 1.25, -0.45]), off(SHOP, [-1.6, 1.3, -2.0], [-1.6, 1.1, -3.2]), STORE, 62, 1),  // 2 EGO: Packung 9,99
   sh(off(MIND, [-0.2, 2.1, 12.0], [0.2, 2.1, 10.6]), off(MIND, [0, 2.1, 0]), HEAD),                                           // 3 Ziffern, links → rechts
   sh(off(MIND, [-1.8, 3.0, 4.0], [-1.6, 3.0, 3.4]), off(MIND, [-1.6, 3.0, 0]), HEAD),                                    // 4 die Neun zuerst
@@ -78,8 +78,8 @@ const SHOTS: Shot[] = [
   sh(off(CAT, [0.4, 0.7, 8.6], [0.4, 0.8, 7.8]), off(CAT, [0.2, 1.5, -1.0]), PINK),                                       // 13 Froschperspektive: 39 gewinnt
   sh(off(CAT, [3.2, 2.8, 5.6], [2.6, 2.4, 5.0]), off(CAT, [0, 1.0, -1.0]), PINK),                                         // 14 trotzdem öfter
   sh(off(SHOP, [-0.4, 1.25, 0.6], [-0.4, 1.25, 0.5]), off(SHOP, [-1.7, 1.2, 0.6], [-1.7, 1.1, 1.8]), STORE, 62, 2),      // 15 EGO: aufrunden
-  sh(off(SHOP, [1.0, 1.3, 1.4], [0.9, 1.25, 1.1]), off(SHOP, [0.2, 1.0, -0.6]), STORE),                                   // 16 Kommentar
-  sh(off(SHOP, [0.9, 1.25, 1.1], [0.8, 2.0, 5.8]), off(SHOP, [0.2, 1.0, -0.6], [-0.8, 2.2, -2.6]), STORE),                // 17 Outro → Start
+  sh(off(SHOP, [1.4, 1.4, 2.4], [1.2, 1.35, 2.1]), off(SHOP, [0.2, 1.0, -0.6]), STORE),                                   // 16 Kommentar
+  sh(off(SHOP, [1.2, 1.35, 2.1], [0.8, 2.0, 5.8]), off(SHOP, [0.2, 1.0, -0.6], [-0.8, 2.2, -2.6]), STORE),                // 17 Outro → Start
 ];
 
 const frame = (t: number, w: any): Frame => {
