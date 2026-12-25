@@ -47,7 +47,7 @@ export type Outfit = {
   /** baggy tracksuit: wide outlined sleeves and legs with a white side stripe */
   baggy?: boolean;
   /** a belt bag worn crossbody: strap from the right shoulder to the left hip, bag on the chest (colour); the bolt goes on the bag */
-  sling?: string; follow?: boolean; kiroFace?: boolean;
+  sling?: string; follow?: boolean; kiroFace?: boolean; noButtons?: boolean;
 };
 type P2 = [number, number];
 
@@ -1602,7 +1602,7 @@ export const bodyFront = (p: Pen, o: Outfit, opts: FrontOpts) => {
         void body;
       } else if (o.bolt) { const bx = tcx, by = chin + 0.34 * HH, k = 0.3 * HH; p.poly([[bx + 0.15 * k, by - 0.6 * k], [bx - 0.35 * k, by + 0.05 * k], [bx - 0.02 * k, by + 0.05 * k], [bx - 0.18 * k, by + 0.6 * k], [bx + 0.38 * k, by - 0.12 * k], [bx + 0.04 * k, by - 0.12 * k]], o.bolt, 1.6 * u); }
       if (o.tie) p.poly([[tcx - 5 * u, chin + 0.03 * HH], [tcx + 5 * u, chin + 0.03 * HH], [tcx + 7 * u, chin + 0.5 * HH], [tcx, chin + 0.58 * HH], [tcx - 7 * u, chin + 0.5 * HH]], o.tie, 1.4 * u);
-      for (let i = 0; i < (o.beskap || o.bolt || o.sling ? 0 : 4); i++) {
+      for (let i = 0; i < (o.beskap || o.bolt || o.sling || o.noButtons ? 0 : 4); i++) {
         const y = chin + 0.12 * HH + i * 0.2 * HH;
         if (o.sash && Math.abs(y - (torsoBot - 0.32 * HH)) < 0.08 * HH) continue;
         p.dot(tcx + 2 * u * facing, y, 2.2 * u + 0.8 * u, INK); p.dot(tcx + 2 * u * facing, y, 2.2 * u, o.buttons ?? shade(o.jacket, 0.7));
@@ -1862,7 +1862,7 @@ export const bodySide = (p: Pen, o: Outfit, opts: SideOpts) => {
   p.clip(tp, () => {
     if (o.belt) p.band([[tcx - 0.65 * T.a, chin - 0.05 * HH], [tcx + 0.75 * T.a, torsoBot - 0.1 * HH]], o.belt!, 5.5 * u, 1.8 * u);
     if (o.sash) p.band([[tcx - 1.3 * T.a, torsoBot - 0.32 * HH], [tcx + 1.3 * T.a, torsoBot - 0.32 * HH]], o.sash, 0.13 * HH, 1.8 * u);
-    if (!o.dress && !o.beskap && !o.bolt && !o.sling) for (let i = 0; i < 3; i++) { const y = chin + 0.16 * HH + i * 0.24 * HH; p.dot(tcx + 0.8 * T.a, y, 3 * u, INK); p.dot(tcx + 0.8 * T.a, y, 2.2 * u, o.buttons ?? shade(o.jacket, 0.7)); }
+    if (!o.dress && !o.beskap && !o.bolt && !o.sling && !o.noButtons) for (let i = 0; i < 3; i++) { const y = chin + 0.16 * HH + i * 0.24 * HH; p.dot(tcx + 0.8 * T.a, y, 3 * u, INK); p.dot(tcx + 0.8 * T.a, y, 2.2 * u, o.buttons ?? shade(o.jacket, 0.7)); }
   });
   p.inkRing(tp, ow, thick);
   if (o.keris) keris(p, tcx - 0.55 * T.a, torsoBot - 0.36 * HH, u, -1);

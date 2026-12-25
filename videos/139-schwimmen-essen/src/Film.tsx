@@ -6,11 +6,11 @@ import * as THREE from "three";
 import { Shell, makeTime, subCut, Num, droneHop, shock, react, V, T, box, cyl, sph, cone, group, sign, glowMat, canvasTex, rnd, path, off, shotU, sm, pop, Pop, Box, Stamp, txt, useT, KIRO, people, Frame, Act, FxA, Env, K3, Outfit, makePov, placePov } from "../../_cartoon/kit";
 import WORDS from "../assets/voice/words.json";
 const { S, W, segAt, END, TOTAL } = makeTime(WORDS);
-const TC = W(5, "Stein"); // Schock-Frame 0: Höhepunkt des Videos
+const TC = S[5] + 1.0; // Schock-Frame 0: Höhepunkt des Videos
 export { TOTAL };
 
 const MAMA: Outfit = { jacket: "#e2453c", pants: "#3a3a5a", boots: "#f4f1ea", build: "adult", hat: "hair", hair: "#8a5a2a", hairdo: "bun", skin: "#ffe2c2", glasses: false };
-const SWIM: Outfit = { ...KIRO, bolt: undefined, jacket: "#f5c8a0", pants: "#2a7ad8", boots: "#f5c8a0" };
+const SWIM: Outfit = { ...KIRO, bolt: undefined, sling: undefined, noButtons: true, jacket: "#f5c8a0", pants: "#2a7ad8", boots: "#f5c8a0" };
 const GUARD: Outfit = { jacket: "#e2453c", pants: "#e2453c", boots: "#f5c8a0", build: "tall", hat: "cap", cap: "#f2c418", skin: "#c88a5a" };
 const DOCO: Outfit = { jacket: "#f4f4f4", pants: "#3a3a4a", boots: "#1a1a1a", build: "adult", hat: "hair", hair: "#3a2416", glasses: true };
 const SCOUT: Outfit = { jacket: "#8a7a3a", pants: "#6a5a2a", boots: "#3a2a1a", build: "adult", hat: "tophat", cap: "#6a5a2a", scarf: "#c8102e", moustache: "#6a4a2a" };
@@ -66,18 +66,18 @@ const SHOTS: Shot[] = [
   sh(off(POOL, [-4.0, 1.6, 4.2], [-3.2, 1.5, 3.6]), off(POOL, [-1.2, 1.0, 1.0]), SUN),                                       // 2 seitlich: Mama + du
   sh(off(BODY, [0.6, 2.8, 10.5], [0.6, 2.7, 9.2]), off(BODY, [0.8, 2.4, 0]), INSIDE),                                               // 3 Körper: Blut zum Magen
   sh(off(BODY, [3.6, 1.8, 8.0], [2.6, 1.7, 7.4]), off(BODY, [0, 1.4, 0]), INSIDE),                                           // 4 Arme/Beine leer
-  sh([[UNDER.x + 1.5, -0.4, 4.0], [UNDER.x + 0.6, -1.6, 3.0]], [[UNDER.x, -0.2, 0], [UNDER.x, -2.0, 0]], WET),            // 5 untergehen (Mythos)
+  sh([[UNDER.x + 1.5, 0.2, 4.6], [UNDER.x + 0.6, -1.0, 3.6]], [[UNDER.x, 0.8, 0], [UNDER.x, -1.0, 0]], WET),            // 5 untergehen (Mythos)
   sh(off(POOL, [3.6, 0.6, 3.0], [2.8, 0.7, 2.4]), off(POOL, [0.6, 1.3, 0.2]), SUN),                                         // 6 Froschperspektive: Moment mal
   sh(off(BODY, [-2.6, 3.4, 6.0], [-1.8, 3.2, 5.4]), off(BODY, [0.2, 2.6, 0]), INSIDE),                                      // 7 Magen: etwas mehr Blut
   sh(off(BODY, [0.8, 2.4, 11.0], [0.8, 2.6, 9.8]), off(BODY, [0.9, 2.2, 0]), INSIDE),                                               // 8 genug für beides
   sh([[6, 6, 7], [5, 4, 3]], [[5.8, 2.6, -4.5], [4.6, 1.5, -2]], SUN),                                                       // 9 Rettungsschwimmer sucht
-  sh(off(POOL, [1.6, 1.4, 2.4], [1.2, 1.35, 2.0]), off(POOL, [0.6, 1.0, 0.2]), SUN),                                        // 10 träge
+  sh(off(POOL, [2.0, 1.5, 3.5], [1.6, 1.45, 3.1]), off(POOL, [0.6, 1.0, 0.2]), SUN),                                        // 10 träge
   sh(off(POOL, [-1, 5.5, 3], [1, 5, 2]), off(POOL, [0, 0, -3.5]), SUN),                                                     // 11 von oben: echte Gefahren
   sh(off(LIB, [-2.0, 1.8, 3.2], [-1.4, 1.6, 2.6]), off(LIB, [0.4, 1.3, -0.8]), OLD),                                         // 12 Pfadfinder-Buch
   sh(off(LIB, [1.0, 1.7, 1.4], [0.8, 1.6, 1.0]), off(LIB, [0.6, 1.3, -0.7]), OLD),                                           // 13 nah: 100 Jahre weitererzählt
   sh(off(POOL, [0.6, 1.3, -0.9], [0.6, 1.25, -1.6], [0.6, 0.1, -3.2]), off(POOL, [0.6, 0.2, -4.0], [0.6, -1.5, -6]), SUN, 62, 2), // 14 EGO: Sprung
-  sh(off(POOL, [1.4, 1.3, 2.4], [1.2, 1.25, 2.1]), off(POOL, [0.6, 1.0, 0.2]), SUN),                                         // 15 Kommentar
-  sh(off(POOL, [1.2, 1.25, 2.1], [2.6, 2.4, 6.4]), off(POOL, [0.6, 1.0, 0.2], [0, 1.0, -1.0]), SUN),                         // 16 Outro → Start
+  sh(off(POOL, [1.8, 1.45, 3.5], [1.6, 1.4, 3.2]), off(POOL, [0.6, 1.0, 0.2]), SUN),                                         // 15 Kommentar
+  sh(off(POOL, [1.6, 1.4, 3.2], [2.6, 2.4, 6.4]), off(POOL, [0.6, 1.0, 0.2], [0, 1.0, -1.0]), SUN),                         // 16 Outro → Start
 ];
 
 const frame = (t: number, w: any): Frame => {
