@@ -2,8 +2,8 @@
 // → Fernsehabend 1969 → Mythos Flagge (Querstange) → Mythos keine Sterne (Ego: Kamera, Blitz) → Mythos Schatten (Hügel)
 // → Staub fliegt in Bögen → 382 kg Mondgestein im Labor → Spiegel auf dem Mond (Ego) → Laser von der Sternwarte
 // → Sondenfoto mit Fußwegen → FALSCH → Kommentar + Outro zurück ins Studio. Alle Aufnahmen nachgestellt.
-import React from "react";
-import { Img, staticFile } from "remotion";
+import React, { useEffect, useState } from "react";
+import { Img, staticFile, delayRender, continueRender } from "remotion";
 import * as THREE from "three";
 import { Shell, makeTime, subCut, Num, droneHop, shock, react, V, T, box, cyl, sph, cone, group, glowMat, canvasTex, rnd, path, off, shotU, sm, cl, pop, Pop, Box, Stamp, txt, useT, KIRO, people, Frame, Act, FxA, Env, K3, Outfit, makePov, placePov } from "../../_cartoon/kit";
 import WORDS from "../assets/voice/words.json";
@@ -32,6 +32,10 @@ const trackTex = () => canvasTex(512, 512, (g, w, h) => { g.clearRect(0, 0, w, h
 const camTex = () => canvasTex(300, 220, (g, w, h) => { g.clearRect(0, 0, w, h); g.fillStyle = "#b8bcc4"; g.beginPath(); g.roundRect(30, 30, 240, 170, 20); g.fill(); g.fillStyle = "#2a2a34"; g.beginPath(); g.arc(150, 120, 60, 0, 7); g.fill(); g.fillStyle = "#4a6a9a"; g.beginPath(); g.arc(150, 120, 36, 0, 7); g.fill(); g.fillStyle = "#2a2a34"; g.fillRect(40, 10, 60, 26); });
 const reflTex = () => canvasTex(300, 220, (g, w, h) => { g.clearRect(0, 0, w, h); g.fillStyle = "#c8a050"; g.fillRect(20, 30, 260, 170); g.fillStyle = "#8ac8f0"; for (let y = 0; y < 5; y++) for (let x = 0; x < 7; x++) { g.beginPath(); g.arc(45 + x * 35, 55 + y * 30, 13, 0, 7); g.fill(); } });
 
+// Echte Texturen (three.js-Beispiele): Mondboden + Erde am Mondhimmel
+const TEX: Record<string, THREE.Texture> = {};
+const texP = Promise.all([["moon", "moon_1024.jpg"], ["atmos", "earth_atmos_2048.jpg"], ["clouds", "earth_clouds_1024.png"]].map(([k, f]) =>
+  new THREE.TextureLoader().loadAsync(staticFile(f)).then((t) => { t.colorSpace = THREE.SRGBColorSpace; t.anisotropy = 8; TEX[k] = t; })));
 const STUDIO = V(0, 0, 0), LAUNCH = V(100, 0, 0), MOON = V(200, 0, 0), TV = V(300, 0, 0), LAB = V(400, 0, 0), OBS = V(500, 0, 0);
 const mH = (x: number, z: number) => 0.35 * Math.sin(x * 0.45) * Math.cos(z * 0.4) + 0.25 * Math.sin(x * 0.17 + z * 0.23);
 const build = () => {
@@ -58,9 +62,9 @@ const build = () => {
   const M = group(root, MOON.x, 0, 0);
   const st = rnd(4), sp = new Float32Array(1500 * 3); for (let i = 0; i < 1500; i++) { const a = st() * 6.28, b = Math.acos(2 * st() - 1); sp.set([240 * Math.sin(b) * Math.cos(a), 240 * Math.cos(b), 240 * Math.sin(b) * Math.sin(a)], i * 3); }
   { const g2 = new THREE.BufferGeometry(); g2.setAttribute("position", new THREE.BufferAttribute(sp, 3)); w.stars = new THREE.Points(g2, new THREE.PointsMaterial({ color: "#ffffff", size: 1.6, sizeAttenuation: false, fog: false })); M.add(w.stars); }
-  const gr = new THREE.Mesh(new THREE.PlaneGeometry(90, 90, 90, 90).rotateX(-Math.PI / 2), T("#b8b8b2")); { const p = gr.geometry.attributes.position; for (let i = 0; i < p.count; i++) p.setY(i, mH(p.getX(i), p.getZ(i))); gr.geometry.computeVertexNormals(); } gr.receiveShadow = true; M.add(gr);
-  for (let i = 0; i < 22; i++) { const r = rnd(i + 20), x = -14 + r() * 28, z = -14 + r() * 18; const c = new THREE.Mesh(new THREE.TorusGeometry(0.4 + r() * 1.3, 0.13, 8, 24).rotateX(Math.PI / 2), T("#a2a29c")); c.position.set(x, mH(x, z) + 0.04, z); c.receiveShadow = true; M.add(c); }
-  w.rocks = Array.from({ length: 9 }, (_, i) => { const r = rnd(i + 50), x = 1 + r() * 7, z = -1 + r() * 5; const k = new THREE.Mesh(new THREE.DodecahedronGeometry(0.22 + r() * 0.25), T("#8a8a84")); k.position.set(x, mH(x, z) + 0.12, z); k.castShadow = true; M.add(k); return k; });
+  const gr = new THREE.Mesh(new THREE.PlaneGeometry(90, 90, 180, 180).rotateX(-Math.PI / 2), (() => { const g = TEX.moon.clone(); g.wrapS = g.wrapT = THREE.RepeatWrapping; g.repeat.set(7, 7); g.needsUpdate = true; return new THREE.MeshStandardMaterial({ map: g, bumpMap: g, bumpScale: 3, color: "#d8d8d4", roughness: 1 }); })()); { const p = gr.geometry.attributes.position; for (let i = 0; i < p.count; i++) p.setY(i, mH(p.getX(i), p.getZ(i))); gr.geometry.computeVertexNormals(); } gr.receiveShadow = true; M.add(gr);
+  for (let i = 0; i < 22; i++) { const r = rnd(i + 20), x = -14 + r() * 28, z = -14 + r() * 18; const c = new THREE.Mesh(new THREE.TorusGeometry(0.4 + r() * 1.3, 0.16, 10, 32).rotateX(Math.PI / 2).scale(1, 0.22, 1), new THREE.MeshStandardMaterial({ map: TEX.moon, bumpMap: TEX.moon, bumpScale: 2, color: "#c4c4c0", roughness: 1 })); c.position.set(x, mH(x, z) + 0.04, z); c.receiveShadow = true; M.add(c); }
+  w.rocks = Array.from({ length: 9 }, (_, i) => { const r = rnd(i + 50), x = 1 + r() * 7, z = -1 + r() * 5; const k = new THREE.Mesh(new THREE.DodecahedronGeometry(0.22 + r() * 0.25, 1), new THREE.MeshStandardMaterial({ map: TEX.moon, bumpMap: TEX.moon, bumpScale: 4, color: "#a8a8a4", roughness: 1, flatShading: true })); k.position.set(x, mH(x, z) + 0.12, z); k.castShadow = true; M.add(k); return k; });
   w.lander = group(M, -3, mH(-3, -2), -2); { const l = w.lander; box(l, 1.6, 0.9, 1.6, T("#e8c84a", { emissive: "#5a4a00", emissiveIntensity: 0.2 }), 0, 1.25, 0); box(l, 1.2, 0.9, 1.2, "#c8ccd4", 0, 2.1, 0); cone(l, 0.4, 0.5, "#9aa0a8", 0, 2.8, 0, 8);
     for (const [x, z] of [[-1, -1], [1, -1], [-1, 1], [1, 1]]) { const leg = cyl(l, 0.04, 0.04, 1.3, "#c8ccd4", x * 0.85, 0.55, z * 0.85, 6); leg.rotation.set(z * 0.3, 0, -x * 0.3); cyl(l, 0.2, 0.2, 0.04, "#c8ccd4", x, 0.03, z, 12); }
     for (let i = 0; i < 6; i++) box(l, 0.5, 0.04, 0.06, "#d8d8dc", 0, 0.15 + i * 0.16, 1.02); box(l, 0.04, 1.0, 0.06, "#d8d8dc", -0.25, 0.55, 1.02); box(l, 0.04, 1.0, 0.06, "#d8d8dc", 0.25, 0.55, 1.02); }
@@ -70,7 +74,11 @@ const build = () => {
   w.print = new THREE.Mesh(new THREE.PlaneGeometry(0.3, 0.3).rotateX(-Math.PI / 2), new THREE.MeshBasicMaterial({ map: printTex(), transparent: true, depthWrite: false })); w.print.position.set(-3, mH(-3, -0.4) + 0.03, -0.4); M.add(w.print);
   w.tracks = new THREE.Mesh(new THREE.PlaneGeometry(14, 14).rotateX(-Math.PI / 2), new THREE.MeshBasicMaterial({ map: trackTex(), transparent: true, depthWrite: false })); w.tracks.position.set(-1, 0.5, 0); M.add(w.tracks);
   w.refl = group(M, 3.4, mH(3.4, 1.2), 1.2); box(w.refl, 0.9, 0.05, 0.6, "#c8a050", 0, 0.3, 0).rotation.x = -0.4; for (const x of [-0.35, 0.35]) cyl(w.refl, 0.02, 0.02, 0.3, "#d8d8dc", x, 0.15, 0, 6);
-  w.earthS = sph(M, 7, new THREE.MeshToonMaterial({ map: earthTex(), emissive: "#ffffff", emissiveMap: earthTex(), emissiveIntensity: 0.4 }), -20, 26, -80); w.earthS.castShadow = false;
+  w.earthS = sph(M, 7, new THREE.MeshStandardMaterial({ map: TEX.atmos, roughness: 0.8, emissive: "#ffffff", emissiveMap: TEX.atmos, emissiveIntensity: 0.15 }), -10, 8, -70); w.earthS.castShadow = false; w.earthS.rotation.y = 2.2;
+  sph(w.earthS, 7.08, new THREE.MeshStandardMaterial({ map: TEX.clouds, transparent: true, opacity: 0.85, depthWrite: false, roughness: 1 }), 0, 0, 0).castShadow = false;
+  w.earthS.add(new THREE.Mesh(new THREE.SphereGeometry(7.5, 64, 48), new THREE.ShaderMaterial({ transparent: true, blending: THREE.AdditiveBlending, depthWrite: false,
+    vertexShader: "varying vec3 n;varying vec3 v;void main(){vec4 p=modelViewMatrix*vec4(position,1.);n=normalize(normalMatrix*normal);v=normalize(-p.xyz);gl_Position=projectionMatrix*p;}",
+    fragmentShader: "varying vec3 n;varying vec3 v;void main(){float f=pow(1.-max(dot(n,v),0.),3.);gl_FragColor=vec4(0.35,0.65,1.,1.)*f*1.8;}" })));
   w.dust = Array.from({ length: 36 }, () => { const d = sph(M, 0.035, "#a8a8a2", 0, -5, 0); d.castShadow = false; return d; });
   // ---------- Fernsehabend 1969 ----------
   const Tv = group(root, TV.x, 0, 0); box(Tv, 20, 0.1, 20, "#8a5a3a", 0, -0.05, 0); box(Tv, 20, 8, 0.2, "#d8a868", 0, 4, -3.4); box(Tv, 0.2, 8, 20, "#c89858", -5, 4, 0);
@@ -94,7 +102,7 @@ const build = () => {
 
 const STU: Env = { bg: "#0a0a12", sky: "#c8c8d8", ground: "#3a3a40", hemi: 1.1, sun: 2.6, sunC: "#fff4d8", sunDir: [2, 6, 5] };
 const DAY: Env = { bg: "#8ad0ff", sky: "#eaf6ff", ground: "#6a8a5a", hemi: 1.6, sun: 2.6, sunC: "#fff0d8", fog: 0.004 };
-const LUNA: Env = { bg: "#02030a", sky: "#d8d8e8", ground: "#b8b8b2", hemi: 0.9, sun: 3.4, sunC: "#ffffff", sunDir: [-7, 3, 3] };
+const LUNA: Env = { bg: "#000003", sky: "#c8c8d8", ground: "#8a8a86", hemi: 0.4, sun: 3.8, sunC: "#ffffff", sunDir: [-7, 3, 3], exp: 1.15 };
 const HOME: Env = { bg: "#2a1a10", sky: "#ffd8a8", ground: "#8a5a3a", hemi: 1.3, sun: 1.6, sunC: "#ffd8a0", sunDir: [3, 6, 6] };
 const LABE: Env = { bg: "#eef2f8", sky: "#ffffff", ground: "#d8dce4", hemi: 1.6, sun: 2.0, sunC: "#ffffff" };
 const NIGHT: Env = { bg: "#060a1a", sky: "#6a7ab8", ground: "#2a3a2a", hemi: 0.8, sun: 1.0, sunC: "#a8b8ff", sunDir: [4, 6, 4] };
@@ -209,5 +217,7 @@ const Ov: React.FC = () => { const t = useT(); return (<>
   <Pop t={t} a={S[17]} b={END} top={420}><Box bg="#e2453c" col="#fff">Folgen für mehr ➕</Box></Pop>
   <div style={{ position: "absolute", top: 250, left: 0, right: 0, textAlign: "center", ...txt(34, "#ffffff", 6), opacity: t > S[2] && t < S[16] ? 0.85 : 0 }}>nachgestellt</div>
 </>); };
-export const Film: React.FC = () => <Shell build={build} frame={shock(frame, TC)} bg="#0a0a12"><Ov /></Shell>;
+export const Film: React.FC = () => { const [ok, setOk] = useState(false); const [h] = useState(() => delayRender("tex")); useEffect(() => { texP.then(() => { setOk(true); continueRender(h); }); }, []); return ok ? <Shell build={build} frame={shock(frame, TC)} bg="#0a0a12"><Ov /></Shell> : null; };
 void cl; void cone;
+
+void earthTex;
