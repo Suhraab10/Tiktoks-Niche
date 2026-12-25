@@ -2,6 +2,7 @@
 // → Mondfinsternis (Schatten immer rund) → Zeitzonen mit Globus + Lampe (Scheibe vs. Kugel) → Eratosthenes in der Wüste
 // → Schiff verschwindet hinterm Horizont (Ego: Fernglas) → FALSCH → Kommentar → Outro zurück zum Strand.
 import React from "react";
+import { Img, staticFile } from "remotion";
 import * as THREE from "three";
 import { Shell, makeTime, subCut, Num, droneHop, shock, react, V, T, box, cyl, sph, cone, group, glowMat, canvasTex, rnd, path, off, shotU, sm, cl, pop, Pop, Box, Stamp, txt, useT, KIRO, Frame, Act, FxA, Env, K3, Outfit, makePov, placePov } from "../../_cartoon/kit";
 import WORDS from "../assets/voice/words.json";
@@ -156,11 +157,16 @@ const Hook: React.FC<{ t: number }> = ({ t }) => { if (t >= S[1]) return null; c
 // Sucher + Blitz fürs nachgestellte Foto (Satz 2)
 const Finder: React.FC<{ t: number }> = ({ t }) => { if (t < S[2] || t >= S[3]) return null; const shot = W(2, "fotografiert"), fl = t > shot ? Math.max(0, 1 - (t - shot) / 0.35) : 0, after = t > shot + 0.35;
   return (<>{!after && <div style={{ position: "absolute", inset: 120, border: "6px solid rgba(255,255,255,0.85)", borderRadius: 30 }}><div style={{ position: "absolute", left: "50%", top: "50%", width: 80, height: 80, marginLeft: -40, marginTop: -40, border: "4px solid rgba(255,255,255,0.8)", borderRadius: 40 }} /><div style={{ position: "absolute", top: 20, left: 30, ...txt(44, "#ff4a3a", 6) }}>● REC</div></div>}
-    {after && <div style={{ position: "absolute", left: 140, right: 140, top: 520, height: 860, border: "26px solid #ffffff", borderBottomWidth: 120, boxShadow: "0 20px 60px rgba(0,0,0,0.6)", transform: `rotate(${-3 + 3 * Math.min(1, (t - shot) * 2)}deg)` }}><div style={{ position: "absolute", bottom: -100, left: 0, right: 0, textAlign: "center", ...txt(62, "#241726", 0) }}>Apollo 17 · 1972</div></div>}
     <div style={{ position: "absolute", inset: 0, background: "#ffffff", opacity: fl }} /></>); };
 const BinoMask: React.FC<{ t: number }> = ({ t }) => (t >= W(12, "Fernglas") + 0.5 && t < S[13] ? <svg width={1080} height={1920} style={{ position: "absolute", inset: 0 }}><defs><mask id="bm"><rect width={1080} height={1920} fill="#fff" /><circle cx={360} cy={860} r={330} fill="#000" /><circle cx={720} cy={860} r={330} fill="#000" /></mask></defs><rect width={1080} height={1920} fill="#000" mask="url(#bm)" /></svg> : null);
+// Echtes Foto (NASA, gemeinfrei) als kurze Einblendung mit Quelle
+const Real: React.FC<{ t: number; a: number; b: number; src: string; label: string }> = ({ t, a, b, src, label }) => { if (t < a || t >= b) return null; const u = Math.min(1, (t - a) / 0.25), o = Math.min(u, Math.max(0, (b - t) / 0.2));
+  return (<div style={{ position: "absolute", left: 110, right: 110, top: 560, opacity: o, transform: `scale(${0.85 + 0.15 * u}) rotate(${-2 + 2 * u}deg)` }}><div style={{ background: "#ffffff", padding: "22px 22px 100px", boxShadow: "0 20px 60px rgba(0,0,0,0.6)" }}><Img src={staticFile(src)} style={{ width: "100%", display: "block" }} />
+    <div style={{ position: "absolute", bottom: 22, left: 0, right: 0, textAlign: "center", ...txt(46, "#241726", 0) }}>{label}</div></div></div>); };
 const Ov: React.FC = () => { const t = useT(); return (<>
   <Finder t={t} />
+  <Real t={t} a={W(2, "fotografiert") + 0.4} b={S[3]} src="nasa-bluemarble.jpg" label="📸 Echt: NASA · Apollo 17 · 1972" />
+  <Real t={t} a={W(5, "Kugel")} b={S[6]} src="nasa-eclipse.jpg" label="📸 Echt: Mondfinsternis 2010 (NASA)" />
   <BinoMask t={t} />
   <Hook t={t} />
   <Pop t={t} a={S[1]} b={S[2]} top={420}><Box>🌊 Beweis 5: gleich selbst testen</Box></Pop>
