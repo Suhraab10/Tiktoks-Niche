@@ -60,7 +60,7 @@ const sh = (pos: K3[], look: K3[], env: Env = ROOM, fov?: number, pov = 0): Shot
 const DUP = V(1.6, 0, -0.4), C = MW;
 const SHOTS: Shot[] = [
   sh(off(KIT, [0.6, 1.8, 4.6], [0.2, 1.4, 2.6]), off(C, [0, 0, 0], [0, -0.1, 0])),                                   // 0 Hook
-  sh(off(KIT, [2.6, 0.7, 1.6], [2.2, 0.75, 1.2]), off(C, [0.4, 0, 0])),                                                // 1 Froschperspektive
+  sh(off(KIT, [3.2, 0.75, 2.6], [2.8, 0.8, 2.2]), off(C, [0.4, 0, 0])),                                                // 1 Froschperspektive
   sh(off(C, [1.6, 0.8, 1.4], [1.3, 0.6, 1.0]), off(C, [0.95, 0.1, -0.2])),                                              // 2 Magnetron nah
   sh(off(C, [-0.2, 0.3, 2.2], [0.4, 0.2, 1.8]), off(C, [-0.2, 0, -0.2])),                                               // 3 Wellen
   sh(off(MOL, [0, 2.2, 10.5], [0.3, 2.1, 9.4]), off(MOL, [0, 2.0, -0.5]), DEEP),                                               // 4 Wasserteilchen
@@ -73,17 +73,17 @@ const SHOTS: Shot[] = [
   sh(off(C, [-0.25, 1.7, 0.4], [-0.25, 1.6, 0.35]), off(C, [-0.25, -0.5, 0])),                                         // 11 gleichmäßig
   sh(off(C, [-0.25, -0.25, 1.9], [-0.25, -0.3, 1.6]), off(C, [-0.25, 0.45, -0.2])),                                          // 12 Propeller (Untersicht)
   sh(off(KIT, [-1.6, 1.6, 2.6], [-1.2, 1.5, 2.2]), off(C, [0, -0.2, 0])),                                                // 13 Schokoladen-Test
-  sh(off(C, [-0.25, 0.7, 0.9], [-0.25, 0.6, 0.7]), off(C, [-0.25, -0.45, 0])),                                          // 14 geschmolzene Punkte
+  sh(off(C, [-0.25, 0.5, 0.95], [-0.25, 0.45, 0.75]), off(C, [-0.25, -0.45, 0])),                                          // 14 geschmolzene Punkte
   sh(off(C, [-0.25, 0.25, 0.95], [-0.25, 0.2, 0.85]), off(C, [-0.45, -0.45, 0], [0.0, -0.45, 0]), ROOM, 62, 2),                      // 15 EGO: Lineal
-  sh(off(KIT, [2.4, 1.4, 2.2], [2.1, 1.35, 1.9]), off(KIT, [1.6, 1.0, -0.4])),                                          // 16 Kommentar
-  sh(off(KIT, [2.1, 1.35, 1.9], [0.6, 1.8, 4.6]), off(KIT, [1.6, 1.0, -0.4], [0, 1.0, -1.6])),                          // 17 Outro → Start
+  sh(off(KIT, [2.8, 1.5, 3.2], [2.5, 1.45, 2.9]), off(KIT, [1.6, 1.0, -0.4])),                                          // 16 Kommentar
+  sh(off(KIT, [2.5, 1.45, 2.9], [1.2, 1.8, 5.2]), off(KIT, [1.6, 1.0, -0.4], [0.6, 1.0, -1.4])),                          // 17 Outro → Start
 ];
 
 const frame = (t: number, w: any): Frame => {
   const k = segAt(t), u = shotU(t, S[k], S[k + 1]), s = SHOTS[k]; const acts: Act[] = [], fx: FxA[] = [];
   const cam = { pos: path(s.pos, u), look: path(s.look, u), fov: s.fov ?? 44 };
-  if (!s.pov && k !== 2) subCut(cam, t, S[k], S[k + 1], k); // 2: Magnetron-Nahaufnahme unklar
-  const hopEnv = droneHop(cam, t, S, k, SHOTS);
+  if (!s.pov && ![1, 2, 14].includes(k)) subCut(cam, t, S[k], S[k + 1], k); // 2: Magnetron-Nahaufnahme unklar
+  const hopEnv = k === 13 || k === 14 ? undefined : droneHop(cam, t, S, k, SHOTS); // kein Drohnenflug durch die Küchendecke
   const on = (k >= 2 && k <= 3) || (k >= 6 && k <= 12) || k === 0 || (k === 13 && t > W(13, "schalte")) || k === 14;
   w.inLight.intensity = on ? 3 : 0; (w.magGlow.material as THREE.MeshToonMaterial).emissiveIntensity = on ? 1.5 + Math.sin(t * 20) * 0.8 : 0.2;
   const spin = k === 9 ? 0 : k === 10 || k === 11 ? 1.2 : on && k !== 12 && k < 13 ? 0.9 : 0; w.plate.rotation.y += 0; w.plate.rotation.y = (w.plate.userData.a = (t * spin));
