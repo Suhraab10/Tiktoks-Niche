@@ -1,13 +1,12 @@
 // Video 145 „Was wäre, wenn die Erde eine Scheibe wäre?“: Scheibenwelt im All → Schwerkraft zur Mitte → Boden wird schief
 // (Australien = Berg) → Wasser sammelt sich am Nordpol, Küsten trocken (Schiff in der Wüste) → Lampe über der Scheibe: überall
 // gleichzeitig Tag/Nacht → Kompass (Ego) → Eisring = Rand → dünne Luft → Blick über die Kante (Ego) → Scheibe wird zur Kugel.
-import React from "react";
-import { Img, staticFile } from "remotion";
+import React, { useEffect, useState } from "react";
+import { Img, staticFile, delayRender, continueRender } from "remotion";
 import * as THREE from "three";
-import { Shell, makeTime, subCut, Num, droneHop, shock, react, V, T, box, cyl, sph, cone, group, glowMat, canvasTex, rnd, path, off, shotU, sm, cl, pop, Pop, Box, Stamp, txt, useT, KIRO, Frame, Act, FxA, Env, K3, makePov, placePov } from "../../_cartoon/kit";
+import { Shell, makeTime, subCut, Num, droneHop, react, V, T, box, cyl, sph, cone, group, glowMat, canvasTex, rnd, path, off, shotU, sm, cl, pop, Pop, Box, Stamp, txt, useT, KIRO, Frame, Act, FxA, Env, K3, makePov, placePov } from "../../_cartoon/kit";
 import WORDS from "../assets/voice/words.json";
 const { S, W, segAt, END, TOTAL } = makeTime(WORDS);
-const TC = W(4, "Berg"); // Schock-Frame 0: Kiro an der steilen Straße in Australien
 export { TOTAL };
 
 const LANDS: [number, number][][] = [
@@ -46,6 +45,18 @@ const compass = () => canvasTex(300, 300, (g, w, h) => { g.clearRect(0, 0, w, h)
   g.fillStyle = "#241726"; g.font = "44px 'Lilita One'"; g.textAlign = "center"; g.fillText("N", 150, 36 + 30); });
 const shipMesh = (p: THREE.Object3D) => { const s = group(p, 0, 0, 0); box(s, 1.0, 0.9, 3.4, "#e2453c", 0, 0.45, 0); box(s, 1.02, 0.25, 3.42, "#f4f4f4", 0, 0.95, 0); box(s, 0.8, 0.7, 1.2, "#f4f4f4", 0, 1.4, 0.6); cyl(s, 0.06, 0.06, 3.2, "#5a3a1a", 0, 2.6, -0.6, 8); box(s, 0.04, 1.8, 1.4, "#ffffff", 0, 2.6, -1.1); return s; };
 
+// Echte Erdtexturen (three.js-Beispiele) vor dem Start laden
+const TEX: Record<string, THREE.Texture> = {};
+const texP = Promise.all([["atmos", "earth_atmos_2048.jpg", 1], ["clouds", "earth_clouds_1024.png", 1], ["normal", "earth_normal_2048.jpg", 0], ["spec", "earth_specular_2048.jpg", 0]].map(([k, f, c]) =>
+  new THREE.TextureLoader().loadAsync(staticFile(f as string)).then((t) => { if (c) t.colorSpace = THREE.SRGBColorSpace; t.anisotropy = 8; TEX[k as string] = t; })));
+// Scheibe ohne Meere: Satellitenbild in Scheibenprojektion (wie das Morph-Gitter), Meer (hell im Specular-Bild) → Sand
+const dryTex = () => { const px = (im: any) => { const c = document.createElement("canvas"); c.width = im.width; c.height = im.height; const g = c.getContext("2d")!; g.drawImage(im, 0, 0); return g.getImageData(0, 0, c.width, c.height); };
+  const A = px(TEX.atmos.image), Sp = px(TEX.spec.image), N = 1024, out = document.createElement("canvas"); out.width = out.height = N; const g = out.getContext("2d")!, D = g.createImageData(N, N);
+  for (let py = 0; py < N; py++) for (let qx = 0; qx < N; qx++) { const x = (qx / N - 0.5) * 2, z = (py / N - 0.5) * 2, r = Math.hypot(x, z); if (r > 1) continue;
+    const u = ((Math.atan2(z, -x) / (2 * Math.PI)) + 1) % 1, v = r; const ix = Math.min(A.width - 1, Math.floor(u * A.width)), iy = Math.min(A.height - 1, Math.floor(v * A.height)), j = (iy * A.width + ix) * 4;
+    const sx = Math.floor(u * Sp.width), sy = Math.floor(v * Sp.height), sea = Sp.data[(sy * Sp.width + sx) * 4] > 100, o = (py * N + qx) * 4;
+    if (sea && r > 0.22) { const n = ((qx * 7 + py * 13) % 17) / 17; D.data.set([214 + n * 20, 170 + n * 14, 96, 255], o); } else D.data.set([A.data[j], A.data[j + 1], A.data[j + 2], 255], o); }
+  g.putImageData(D, 0, 0); const t = new THREE.CanvasTexture(out); t.colorSpace = THREE.SRGBColorSpace; return t; };
 const DISC = V(100, 0, 0), CLASS = V(300, 0, 0), DES = V(400, 0, 0), SURF = V(500, 0, 0), EDGE = V(600, 0, 0);
 const R_D = 8, R_DES = 25;
 const ang = (t: number, k: number) => (k === 3 ? 0.24 * sm(W(3, "Aber"), S[4], t) : k === 4 ? 0.5 + 0.06 * sm(S[4], S[5], t) : 0); // Bodenneigung (Schwerkraft zur Mitte)
@@ -53,15 +64,22 @@ const build = () => {
   const root = new THREE.Group(); const w: any = { root };
   // ---------- Scheibenwelt im All ----------
   const Dg = group(root, DISC.x, 0, 0); stars(Dg, 1600, 250, 3);
+  // realistische Erde: EIN Gitter, das zwischen Kugel (u=0) und Scheibe (u=1) morpht – Kontinente bleiben dabei an ihrem Platz
   w.disc = group(Dg, 0, 0, 0);
-  cyl(w.disc, R_D, R_D * 0.97, 0.9, "#7a5a3a", 0, -0.45, 0, 96);
-  const top = (dry: boolean, y: number) => { const m = new THREE.Mesh(new THREE.CircleGeometry(R_D, 128), new THREE.MeshToonMaterial({ map: discTex(dry), emissive: "#ffffff", emissiveMap: discTex(dry), emissiveIntensity: 0.3, transparent: dry, opacity: dry ? 0 : 1, depthWrite: !dry })); m.rotation.x = -Math.PI / 2; m.position.y = y; w.disc.add(m); return m; };
-  top(false, 0.01); w.dry = top(true, 0.02);
+  w.rim = cyl(w.disc, R_D, R_D * 0.97, 0.9, T("#5a4632", { own: true }), 0, -0.47, 0, 128);
+  const morphMesh = (R: number, y: number, mat: THREE.Material) => { const g = new THREE.SphereGeometry(R, 192, 96), a = g.attributes.position as THREE.BufferAttribute, A = Float32Array.from(a.array as Float32Array), B = new Float32Array(A.length);
+    for (let i = 0; i < a.count; i++) { const x = A[i * 3], yy = A[i * 3 + 1], z = A[i * 3 + 2], az = Math.atan2(x, z), r = (Math.acos(Math.max(-1, Math.min(1, yy / R))) / Math.PI) * R_D; B.set([r * Math.sin(az), y, r * Math.cos(az)], i * 3); }
+    const m = new THREE.Mesh(g, mat); m.userData = { A, B, u: -1 }; w.disc.add(m); return m; };
+  w.globe = morphMesh(5, 0.01, new THREE.MeshStandardMaterial({ map: TEX.atmos, normalMap: TEX.normal, roughness: 0.75, metalness: 0 }));
+  w.clouds = morphMesh(5.06, 0.05, new THREE.MeshStandardMaterial({ map: TEX.clouds, transparent: true, opacity: 0.8, depthWrite: false, roughness: 1 }));
+  w.dry = new THREE.Mesh(new THREE.CircleGeometry(R_D, 128), new THREE.MeshStandardMaterial({ map: dryTex(), transparent: true, opacity: 0, depthWrite: false, roughness: 0.9 })); w.dry.rotation.x = -Math.PI / 2; w.dry.position.y = 0.03; w.disc.add(w.dry);
+  w.atm = new THREE.Mesh(new THREE.SphereGeometry(5.35, 96, 64), new THREE.ShaderMaterial({ transparent: true, blending: THREE.AdditiveBlending, depthWrite: false, uniforms: { o: { value: 1 } },
+    vertexShader: "varying vec3 n;varying vec3 v;void main(){vec4 p=modelViewMatrix*vec4(position,1.);n=normalize(normalMatrix*normal);v=normalize(-p.xyz);gl_Position=projectionMatrix*p;}",
+    fragmentShader: "uniform float o;varying vec3 n;varying vec3 v;void main(){float f=pow(1.-max(dot(n,v),0.),3.);gl_FragColor=vec4(0.35,0.65,1.,1.)*f*1.8*o;}" })); Dg.add(w.atm);
   w.dome = sph(w.disc, 1, T("#2a7ae0", { emissive: "#0a3a8a", emissiveIntensity: 0.4 }), 0, 0, 0); w.dome.castShadow = false;
   w.arrows = Array.from({ length: 8 }, (_, i) => { const a = group(w.disc, 0, 0.3, 0); a.rotation.y = (i / 8) * Math.PI * 2; const m = glowMat("#ffe14a", 0.95); const sh2 = box(a, 0.22, 0.08, 1.1, m, 0, 0, 0.55); const hd = new THREE.Mesh(new THREE.ConeGeometry(0.32, 0.6, 12), m); hd.rotation.x = -Math.PI / 2; a.add(hd); sh2.castShadow = false; return a; });
   w.ice = new THREE.Mesh(new THREE.TorusGeometry(R_D * 0.94, 0.35, 12, 96), glowMat("#9ae8ff", 0.6)); w.ice.rotation.x = Math.PI / 2; w.ice.position.y = 0.1; w.disc.add(w.ice);
-  w.sun = sph(Dg, 0.7, T("#fff4b0", { emissive: "#ffe060", emissiveIntensity: 1.6 }), 2.5, 4.5, -1.5); w.sun.castShadow = false;
-  w.ball = new THREE.Mesh(new THREE.SphereGeometry(5, 64, 48), new THREE.MeshToonMaterial({ map: earthTex(), emissive: "#ffffff", emissiveMap: earthTex(), emissiveIntensity: 0.3 })); w.ball.rotation.x = 0.3; Dg.add(w.ball);
+  w.sunBall = sph(Dg, 0.7, T("#fff4b0", { emissive: "#ffe060", emissiveIntensity: 1.6 }), 2.5, 4.5, -1.5); w.sunBall.castShadow = false;
   // ---------- Klassenzimmer: Lampe über einer Scheibe ----------
   const Cl = group(root, CLASS.x, 0, 0); box(Cl, 30, 0.1, 30, "#8a6a4a", 0, -0.05, 0).receiveShadow = true; box(Cl, 30, 12, 0.2, "#2a3a5a", 0, 6, -6);
   box(Cl, 4.4, 0.12, 2.2, "#a8784a", 0, 1.0, 0); for (const [x, z] of [[-2, -0.9], [2, -0.9], [-2, 0.9], [2, 0.9]]) box(Cl, 0.12, 1.0, 0.12, "#7a5a3a", x, 0.5, z);
@@ -88,7 +106,7 @@ const build = () => {
   return w;
 };
 
-const SPC: Env = { bg: "#02030a", sky: "#c8d8ff", ground: "#202028", hemi: 1.2, sun: 3.0, sunC: "#ffffff", sunDir: [-4, 8, 5] };
+const SPC: Env = { bg: "#000004", sky: "#8aa8ff", ground: "#101018", hemi: 0.35, sun: 3.4, sunC: "#ffffff", sunDir: [-7, 5, 6], exp: 1.35 };
 const ROOM: Env = { bg: "#1a2238", sky: "#8a9ab8", ground: "#8a6a4a", hemi: 0.35, sun: 0.25, sunC: "#ffffff", sunDir: [2, 6, 6] };
 const DESERT: Env = { bg: "#ffd890", sky: "#fff4e0", ground: "#e0c080", hemi: 1.3, sun: 2.8, sunC: "#fff0d8", fog: 0.008, sunDir: [3, 8, 4] };
 const GRASS: Env = { bg: "#8ad0ff", sky: "#eaf6ff", ground: "#6ab84a", hemi: 1.5, sun: 2.6, sunC: "#fff0d8", fog: 0.01, sunDir: [3, 8, 5] };
@@ -96,7 +114,7 @@ const ICE: Env = { bg: "#04050e", sky: "#c8e0ff", ground: "#eaf6ff", hemi: 1.1, 
 type Shot = { pos: K3[]; look: K3[]; env: Env; fov?: number; pov?: number };
 const sh = (pos: K3[], look: K3[], env: Env, fov?: number, pov = 0): Shot => ({ pos, look, env, fov, pov });
 const SHOTS: Shot[] = [
-  sh(off(DISC, [0, 9, 20], [9, 6, 14]), off(DISC, [0, 0, 0]), SPC),                                                    // 0 Hook: Scheibenwelt im All
+  sh(off(DISC, [0, 1.5, 27], [0, 13, 19]), off(DISC, [0, 0.3, 0], [0, -0.5, 0]), SPC),                                                    // 0 Hook: Scheibenwelt im All
   sh(off(EDGE, [-5.2, 1.5, 5.8], [-4.4, 1.4, 4.8]), off(EDGE, [-0.8, 0.8, 0], [0.4, 0.4, 0]), ICE),                      // 1 Teaser: Kiro am Rand
   sh(off(DISC, [0, 16, 9], [0, 14, 5]), off(DISC, [0, 0, 0]), SPC),                                                    // 2 Pfeile zur Mitte
   sh(off(SURF, [-1.6, 1.6, 6.4], [0.4, 1.7, 6.0]), off(SURF, [-1.2, 1.0, 0], [1.2, 1.2, 0]), GRASS),                     // 3 Nordpol: flach → schief
@@ -120,13 +138,15 @@ const frame = (t: number, w: any): Frame => {
   if (!s.pov && ![0, 1, 4, 13, 15].includes(k)) subCut(cam, t, S[k], S[k + 1], k);
   const hopEnv = droneHop(cam, t, S, k, SHOTS);
   // Scheibe: Pfeile (Satz 2), Wasser zur Mitte (Satz 5+), Eisring leuchtet (Satz 10), wird zur Kugel (Satz 13)
-  w.disc.rotation.y = t * 0.05;
   w.arrows.forEach((a: THREE.Group, i: number) => { a.visible = k === 2; a.children.forEach((c) => (c.position.z = (c.position.z % 1.2) + 0)); const r = 6.5 - ((t * 1.6 + i * 0.37) % 4.5); a.children[0].position.z = r + 0.55; a.children[1].position.z = r; });
   const wet = k < 5 ? 0 : k === 5 ? sm(S[5] + 0.3, W(5, "Ozean") + 0.3, t) : 1;
-  (w.dry.material as THREE.MeshToonMaterial).opacity = wet; w.dome.scale.set(0.01 + 2.6 * wet, 0.01 + 0.9 * wet, 0.01 + 2.6 * wet);
+  (w.dry.material as THREE.MeshStandardMaterial).opacity = wet; w.dome.scale.set(0.01 + 2.6 * wet, 0.01 + 0.9 * wet, 0.01 + 2.6 * wet);
   w.ice.visible = k === 10; (w.ice.material as THREE.MeshBasicMaterial).opacity = 0.35 + 0.3 * Math.sin(t * 5);
-  const m = k === 13 ? sm(W(13, "zusammendrücken") - 0.3, W(13, "Kugel") + 0.2, t) : k > 13 ? 1 : 0;
-  w.disc.scale.set(1 - 0.95 * m, 1, 1 - 0.95 * m); w.disc.visible = m < 0.97; w.ball.scale.setScalar(0.001 + m); w.ball.rotation.y = t * 0.3; w.sun.visible = k !== 13;
+  // Intro (Satz 0): Kugel wird plattgedrückt; Satz 13: zurück zur Kugel
+  const flat = k === 0 ? sm(0.7, S[1] - 0.3, t) : k === 13 ? 1 - sm(W(13, "zusammendrücken") - 0.3, W(13, "Kugel") + 0.2, t) : 1;
+  for (const mm of [w.globe, w.clouds]) { const d = mm.userData, a = mm.geometry.attributes.position; if (d.u !== flat) { d.u = flat; const e = flat * flat * (3 - 2 * flat); for (let i = 0; i < a.array.length; i++) a.array[i] = d.A[i] + (d.B[i] - d.A[i]) * e; a.needsUpdate = true; mm.geometry.computeVertexNormals(); } }
+  w.rim.visible = flat > 0.97; w.dry.visible = flat > 0.97; (w.atm.material as THREE.ShaderMaterial).uniforms.o.value = 1 - flat; w.atm.visible = flat < 0.99;
+  w.disc.rotation.y = flat < 1 ? t * 0.15 : t * 0.05; w.sunBall.visible = k !== 13 && k !== 0;
   // Klassenzimmer: Lampe über der Scheibe an (7), aus (8)
   w.light.intensity = k === 7 || (k === 8 && t < S[8] + 0.4) ? 14 : 0; (w.bulb.material as THREE.MeshToonMaterial).emissiveIntensity = w.light.intensity ? 2 : 0;
   // schiefer Boden: Boden kippt, Bäume/Schilder bleiben senkrecht (Schwerkraft zeigt schräg zur Mitte)
@@ -175,5 +195,7 @@ const Ov: React.FC = () => { const t = useT(); return (<>
   <Pop t={t} a={S[14] + 1.2} b={S[15]} top={420}><Box>Wo würdest du<br />wohnen? 💬</Box></Pop>
   <Pop t={t} a={S[15]} b={END} top={420}><Box bg="#e2453c" col="#fff">Folgen für mehr ➕</Box></Pop>
 </>); };
-export const Film: React.FC = () => <Shell build={build} frame={shock(frame, TC)} bg="#02030a"><Ov /></Shell>;
+export const Film: React.FC = () => { const [ok, setOk] = useState(false); const [h] = useState(() => delayRender("tex")); useEffect(() => { texP.then(() => { setOk(true); continueRender(h); }); }, []); return ok ? <Shell build={build} frame={frame} bg="#000004"><Ov /></Shell> : null; };
 void cone;
+
+void earthTex;
