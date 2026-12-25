@@ -104,7 +104,7 @@ const SHOTS: Shot[] = [
   sh(off(DISC, [6, 9, 13], [2, 8, 12]), off(DISC, [0, 0, 0]), SPC),                                                     // 5 Wasser sammelt sich in der Mitte
   sh(off(DES, [3.6, 1.6, 6.8], [2.4, 1.5, 6.0]), off(DES, [-0.6, 0.9, 0]), DESERT),                                      // 6 Schiff in der Wüste
   sh(off(CLASS, [1.4, 2.2, 6.2], [1.0, 2.1, 5.4]), off(CLASS, [0.1, 1.3, 0.6]), ROOM),                                   // 7 Lampe: alles hell
-  sh(off(CLASS, [-2.6, 2.6, 4.6], [-2.0, 2.5, 4.2]), off(CLASS, [0.2, 1.2, 0.9]), ROOM),                                // 8 Licht aus: überall dunkel
+  sh(off(CLASS, [-2.6, 2.6, 4.6], [-2.0, 2.5, 4.2]), off(CLASS, [0.7, 1.2, 1.1]), ROOM),                                // 8 Licht aus: überall dunkel
   sh(off(EDGE, [-7, 1.6, 2], [-7.4, 1.6, 2]), off(EDGE, [-20, 0.8, 2]), ICE, 55, 2),                                     // 9 EGO: Kompass zeigt zur Mitte
   sh(off(DISC, [10, 9, 12], [13, 7, 8]), off(DISC, [4, 0, 4], [6, 0, 2]), SPC),                                                    // 10 Eisring = Rand
   sh(off(EDGE, [-3.6, 1.5, 3.8], [-3.0, 1.45, 3.2]), off(EDGE, [-1.4, 1.0, 0.4]), ICE),                                 // 11 dünne Luft
@@ -156,7 +156,7 @@ const Real: React.FC<{ t: number; a: number; b: number; src: string; label: stri
   return (<div style={{ position: "absolute", left: 110, right: 110, top: 560, opacity: o, transform: `scale(${0.85 + 0.15 * u}) rotate(${-2 + 2 * u}deg)` }}><div style={{ background: "#ffffff", padding: "22px 22px 100px", boxShadow: "0 20px 60px rgba(0,0,0,0.6)" }}><Img src={staticFile(src)} style={{ width: "100%", display: "block" }} />
     <div style={{ position: "absolute", bottom: 22, left: 0, right: 0, textAlign: "center", ...txt(46, "#241726", 0) }}>{label}</div></div></div>); };
 const Ov: React.FC = () => { const t = useT(); return (<>
-  <Real t={t} a={W(13, "Kugel") + 0.6} b={S[14]} src="nasa-bluemarble.jpg" label="📸 Echt: NASA · Apollo 17 · 1972" />
+  <Real t={t} a={W(13, "Kugel") + 0.6} b={S[14] + 1.2} src="nasa-bluemarble.jpg" label="📸 Echt: NASA · Apollo 17 · 1972" />
   <Hook t={t} />
   <Pop t={t} a={S[1]} b={S[2]} top={420}><Box>⚠️ Der Rand: gleich</Box></Pop>
   <Pop t={t} a={S[2]} b={S[3]} top={420}><Box bg="#ffe14a">① Schwerkraft → Mitte</Box></Pop>
@@ -172,7 +172,7 @@ const Ov: React.FC = () => { const t = useT(); return (<>
   <Pop t={t} a={W(11, "Everest")} b={S[12]} top={420}><Box>🏔️ Luft wie auf <Num t={t} a={W(11, "Everest")} v={8849} /> m</Box></Pop>
   <Pop t={t} a={W(12, "Nichts")} b={S[13]} top={420}><div style={txt(120, "#ffffff")}>Nichts.</div></Pop>
   <Stamp t={t} a={W(13, "Kugel")} b={W(13, "Kugel") + 0.6} text="KUGEL!" col="#3ad85a" />
-  <Pop t={t} a={S[14]} b={S[15]} top={420}><Box>Wo würdest du<br />wohnen? 💬</Box></Pop>
+  <Pop t={t} a={S[14] + 1.2} b={S[15]} top={420}><Box>Wo würdest du<br />wohnen? 💬</Box></Pop>
   <Pop t={t} a={S[15]} b={END} top={420}><Box bg="#e2453c" col="#fff">Folgen für mehr ➕</Box></Pop>
 </>); };
 export const Film: React.FC = () => <Shell build={build} frame={shock(frame, TC)} bg="#02030a"><Ov /></Shell>;
