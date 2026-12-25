@@ -20,6 +20,7 @@ The style reference is a channel studied privately. **Never upload, publish or s
 - Voice: one steady tone, flowing without pauses.
 - Jokes are researched real facts.
 - **Creator rule (overrides the standard mix): NO background music. Few, quiet SFX only** – max. 1 SFX per 4 s, each ≤1.5 s, no beds/ambience/whooshes, volume ×0.35 (`videos/_cartoon/scripts/mix.py`, `thin()`). SFX = free recordings only.
+- **Creator rule: Kiro is the main character of EVERY video** – the narration names him (ideally in the hook: „Kiro sitzt im Unterricht – und plötzlich sieht er …“), he discovers/experiences the topic on screen, and he can come back in the comment question.
 - **Creator rule: NO sound in the first seconds** – no SFX in hook or teaser (segments 0/1), and never the "huh" sound. `mix.py` drops them automatically – keep it.
 - **Creator rule (POV motion):** POV shots must move like real eyes: kit `placePov` adds step bob, breathing, slow look-around and small glances (it mutates the camera pos/look, so pass the same vectors you return as `cam`). Let the person look at what the narration names (turn the look path toward it on its word).
 - **Creator rule (captions):** word-by-word captions sit low, below the characters' faces (`finish.sh` default y 0.7, size 0.05, 1 word), still above the TikTok UI; keep overlays at the top (top ≤ 470 px) and faces above y 0.6.

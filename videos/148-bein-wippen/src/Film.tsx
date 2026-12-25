@@ -62,8 +62,8 @@ const BLOOD: Env = { bg: "#3a0a14", sky: "#ff8a8a", ground: "#5a1020", hemi: 1.2
 type Shot = { pos: K3[]; look: K3[]; env: Env; fov?: number; pov?: number };
 const sh = (pos: K3[], look: K3[], env: Env, fov?: number, pov = 0): Shot => ({ pos, look, env, fov, pov });
 const SHOTS: Shot[] = [
-  sh(off(CLASS, [0.45, 0.42, 2.1], [0.4, 1.05, 3.0]), off(CLASS, [0, 0.38, 0], [0, 0.8, 0]), ROOM, 46),          // 0 Hook: wippendes Bein, Zoom raus
-  sh(off(CLASS, [-3.2, 1.4, 3.6], [-2.6, 1.5, 3.2]), off(CLASS, [-0.6, 0.9, 0]), ROOM),                          // 1 alle schauen: nervös?
+  sh(off(CLASS, [-2.0, 1.15, 2.0], [-1.85, 1.1, 1.6]), off(CLASS, [-1.7, 0.85, 0], [-1.6, 0.85, 0]), ROOM, 46),   // 0 Hook: Kiro im Unterricht … plötzlich sieht er es
+  sh(off(CLASS, [0.45, 0.42, 2.1], [0.4, 1.05, 3.0]), off(CLASS, [0, 0.38, 0], [0, 0.8, 0]), ROOM, 46),          // 1 wippendes Bein → alle: nervös?
   sh(off(CLASS, [0, 1.25, 0.15], [0, 1.25, 0.18]), off(CLASS, [0, 0.82, 0.75], [0.05, 0.8, 0.8]), ROOM, 62, 1),   // 2 EGO: Heft auf dem Tisch, Bein wippt
   sh(off(CLASS, [-0.6, 1.5, 1.0], [0.1, 1.6, 1.4]), off(CLASS, [-0.3, 1.6, 6.2], [0.1, 1.6, 6.2]), ROOM),           // 3 Tafel + Lehrer, Gehirn müde
   sh(off(CLASS, [-0.5, 0.45, 2.0], [-0.3, 0.6, 2.4]), off(CLASS, [0, 0.45, 0]), ROOM),                             // 4 Motor
@@ -81,7 +81,7 @@ const SHOTS: Shot[] = [
 const frame = (t: number, w: any): Frame => {
   const k = segAt(t), u = shotU(t, S[k], S[k + 1]), s = SHOTS[k]; const acts: Act[] = [], fx: FxA[] = [];
   const cam = { pos: path(s.pos, u), look: path(s.look, u), fov: s.fov ?? 44 };
-  if (!s.pov && ![0, 6, 7, 10, 12, 13].includes(k)) subCut(cam, t, S[k], S[k + 1], k);
+  if (!s.pov && ![0, 1, 6, 7, 10, 12, 13].includes(k)) subCut(cam, t, S[k], S[k + 1], k);
   const hopEnv = droneHop(cam, t, S, k, SHOTS);
   // Mia wippt fast die ganze Zeit (Pause nur, wenn sie sich wundert)
   const calm = k === 11 && t < W(11, "Oft"); const b = calm ? 0 : bounce(t);
@@ -90,10 +90,11 @@ const frame = (t: number, w: any): Frame => {
   const kidE: Record<number, any> = { 0: "content", 1: "unbothered", 3: "bored", 4: "determined", 8: "smile", 9: "content", 11: "delighted", 12: "grin", 13: "delighted" };
   if (s.env === ROOM && !s.pov) {
     acts.push({ o: MIA, p: MIAP, s: KS, expr: kidE[k] ?? "content", opts: { mode: "sit", bounce: b, arm: k === 11 ? "up" : undefined, armK: 1 } });
-    acts.push({ o: KIRO, p: KIROP, s: KS, expr: k === 1 ? "puzzled" : k === 13 ? "delighted" : k === 12 ? "grin" : "smile", opts: { mode: "sit", wave: k === 13 ? Math.sin(t * 9) * 0.5 + 0.5 : undefined, bounce: k === 9 ? bounce(t + 0.4, 0.7) : 0 } });
+    acts.push({ o: KIRO, p: KIROP, s: KS, expr: k === 0 ? (t < W(0, "plötzlich") ? "bored" : "alarmed") : k === 1 ? "puzzled" : k === 13 ? "delighted" : k === 12 ? "grin" : "smile", opts: { mode: "sit", wave: k === 13 ? Math.sin(t * 9) * 0.5 + 0.5 : undefined, bounce: k === 9 ? bounce(t + 0.4, 0.7) : 0 } });
     SEATS.forEach(([x, z, i], n) => acts.push({ o: people(i), p: V(x, 0.1, z), s: KS, expr: k === 1 ? (n % 2 ? "suspicious" : "skeptic") : k === 3 ? "sleepy" : "neutral", opts: { mode: "sit", bounce: k === 9 && n !== 1 ? bounce(t + n, 0.8) : 0 } }));
     acts.push({ o: LEHRER, p: V(-0.9, 0, 5.5), expr: k === 3 ? "deadpan" : "neutral", opts: { talk: k === 3 ? t * 8 : 0 } });
   }
+  if (k === 0 && t > W(0, "plötzlich")) fx.push({ k: "bang", p: V(-1.7, 1.55, 0.1), s: 0.3 });
   if (k === 3) fx.push({ k: "zzz", p: V(0, 1.75, 0.1), s: 0.35 });
   if (k === 8) fx.push({ k: "steam", p: V(0.2, 0.7, 0.2), s: 0.35 });
   if (k === 10) { acts.push({ o: MIA, p: V(BED.x + 1.1, 0.7, 0.1), s: KS, expr: "tired", opts: { mode: "stand" }, roll: Math.PI / 2, noBlob: true }); }
@@ -104,14 +105,14 @@ const frame = (t: number, w: any): Frame => {
   w.cells.forEach((m: THREE.Mesh) => { const d = m.userData, tt = (d.u + t * flow * d.sp + (k === 7 ? (t - S[7]) * 0.06 : 0)) % 1, p = w.curve.getPointAt(tt), n = new THREE.Vector3(0, Math.cos(d.a), Math.sin(d.a)).multiplyScalar(d.rr);
     m.position.set(p.x + n.x, p.y + n.y, p.z + n.z); m.rotation.set(d.rot + t * 0.5, d.rot, 0); });
   placePov(w.pov, cam.pos, cam.look, t, s.pov === 1, 0.85); placePov(w.povT, cam.pos, cam.look, t, s.pov === 2, 0.9);
-  react(acts, fx, ({ 11: "stars", 1: "q" } as Record<number, string>)[k]);
+  react(acts, fx, ({ 11: "stars" } as Record<number, string>)[k]);
   return { cam, env: hopEnv ?? s.env, acts, fx };
 };
 
 const Bat: React.FC<{ t: number; a: number; b: number; from: number; to: number }> = ({ t, a, b, from, to }) => { const v = from + (to - from) * sm(a, b, t), col = v < 30 ? "#e2453c" : v < 60 ? "#ffcc3a" : "#3ad85a";
   return (<div style={{ display: "flex", alignItems: "center", gap: 18 }}><span style={{ fontSize: 80 }}>🧠</span>
     <div style={{ width: 360, height: 90, border: "10px solid #241726", borderRadius: 18, background: "#fff", padding: 6, boxSizing: "border-box" }}><div style={{ width: `${v}%`, height: "100%", background: col, borderRadius: 8 }} /></div></div>); };
-const Hook: React.FC<{ t: number }> = ({ t }) => { if (t >= S[1]) return null; const p = 1 + 0.03 * Math.sin(t * 6); const out = Math.min(1, Math.max(0, (S[1] - t) / 0.25));
+const Hook: React.FC<{ t: number }> = ({ t }) => { const e = W(1, "Alle"); if (t >= e) return null; const p = 1 + 0.03 * Math.sin(t * 6); const out = Math.min(1, Math.max(0, (e - t) / 0.25));
   return (<div style={{ position: "absolute", top: 300, left: 0, right: 0, display: "flex", justifyContent: "center", opacity: out, transform: `scale(${p})` }}>
     <div style={{ ...txt(104, "#ffffff"), textAlign: "center" }}>Warum <span style={{ color: "#ff6fa8" }}>wippt</span> sie<br />die ganze Zeit? 🦵</div></div>); };
 const Ov: React.FC = () => { const t = useT(); return (<>
