@@ -91,7 +91,7 @@ const sh = (pos: K3[], look: K3[], env: Env, fov?: number, pov = 0): Shot => ({ 
 const SHOTS: Shot[] = [
   sh(off(SPACE, [0, 2, 31], [3, 1.5, 27]), off(SPACE, [0, 0, 0]), SPC),                                                   // 0 Hook: Erde dreht sich … STOPP
   sh(off(CITY, [-3, 1.6, 7.5], [-1.5, 1.5, 6.5]), off(CITY, [1.6, 1.2, 1.5], [2.0, 1.3, 1.6]), DAYC),                       // 1 Teaser: Kiro an der Laterne
-  sh(off(SPACE, [9, 2, 20], [-9, 2.5, 20]), off(SPACE, [0, 0, 0]), SPC),                                                   // 2 Äquator 1.600 km/h
+  sh(off(SPACE, [12, 2, 25], [-12, 2.5, 25]), off(SPACE, [0, 0, 0]), SPC),                                                   // 2 Äquator 1.600 km/h
   sh(off(CITY, [-14, 9, 24], [-11, 8, 22]), off(CITY, [6, 1, 0], [9, 2, 0]), DAYC),                                               // 3 Stopp: alles hebt ab
   sh(off(CITY, [0, 2.5, 13], [0, 2.5, 13]), off(CITY, [0, 2, 0]), DAYC, 50),                                               // 4 Kamera fliegt mit (überschrieben)
   sh(off(CITY, [48, 4, 30], [44, 5, 28]), off(CITY, [0, 10, 0], [8, 12, 0]), WAVE),                                     // 5 Welle rollt heran
