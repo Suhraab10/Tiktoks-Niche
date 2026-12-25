@@ -61,7 +61,7 @@ const sh = (pos: K3[], look: K3[], env: Env, fov?: number, pov = 0): Shot => ({ 
 const wp = (x: number, dy = 0, dz = 0): K3 => [x, hillY(x, wallX(x)) + dy, wallX(x) + dz];
 const SHOTS: Shot[] = [
   sh([[-30, 14, 22], [-14, 8, 14]], [[-4, 2, 0], [-2, 1.5, 0]], DAY),                                                        // 0 Hook: Drohne über die Mauer
-  sh([wp(-3, 1.0, 4.0), wp(-1, 1.2, 3.2)], [wp(2, 1.2, 0), wp(4, 1.2, 0)], DAY),                                             // 1 seitlich nah
+  sh([wp(-3.5, 1.2, 5.6), wp(-1.5, 1.3, 4.8)], [wp(2, 1.2, 0), wp(3.5, 1.2, 0)], DAY),                                             // 1 seitlich nah
   sh(off(MAP, [0, 22, 5], [0, 18, 4]), off(MAP, [0, 0, 0]), BOARD),                                                          // 2 Karte: 9.000 km
   sh(off(MAP, [-3, 6.5, 4.5], [3, 6.5, 4.5]), off(MAP, [-3, 0, -0.2], [3, 0, -0.2]), BOARD),                                       // 3 Berlin → Peking
   sh(off(TOP, [-1.5, 6.5, 8.5], [0, 5.8, 7.6]), off(TOP, [0, 0.9, 0]), DAY),                                                  // 4 fünf Pferde nebeneinander
@@ -103,7 +103,7 @@ const frame = (t: number, w: any): Frame => {
     const cx = k === 14 ? 31 : 13; w.crane.position.set(cx, hillY(cx, wallX(cx) - 4), wallX(cx) - 4); w.jib.rotation.y = Math.sin(t * 0.6) * 0.8; w.hook.position.y = -3 + Math.sin(t * 1.2) * 1.2;
     if (k !== 14) for (let i = 0; i < 3; i++) { const x = bx - 2 + i * 1.6, z = wallX(x) + 1.6; acts.push({ o: BUILDER, p: V(x, hillY(x, z), z), expr: "determined", opts: { arm: "point", armK: 1 } }); } }
   // Pyramiden ploppen auf
-  w.pyr.forEach((p: THREE.Mesh, i: number) => { const on = k === 9 ? (t - W(9, "hundert") + 0.4) * 50 > i : false; p.visible = on || k !== 9; p.scale.setScalar(k === 9 ? Math.max(0.01, pop(t, W(9, "hundert") - 0.4 + i / 50)) : 1); });
+  w.pyr.forEach((p: THREE.Mesh, i: number) => { const on = k === 9 ? (t - S[9]) * 60 > i : false; p.visible = on || k !== 9; p.scale.setScalar(k === 9 ? Math.max(0.01, pop(t, S[9] + i / 60)) : 1); });
   // Staudamm-Menge
   w.crowd.visible = k === 11 || k === 10;
   // KIRO als Reporter am Rand
