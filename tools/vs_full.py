@@ -14,7 +14,8 @@ os.makedirs("assets/voice/tmp", exist_ok=True)
 
 if sys.argv[1:] == ["tts"]:
     form = {"text": " ".join(clean(s["tts"]) for _, s in segs), "language": "German", "profile_id": VOICE,
-            "speed": os.environ.get("VS_SPEED", "1.1"), "num_step": "32", "seed": os.environ.get("VS_SEED", "7")}
+            "speed": os.environ.get("VS_SPEED", "1.15"), "num_step": os.environ.get("VS_STEPS", "64"),
+            "pronounce": os.environ.get("VS_PRONOUNCE", "false"), "seed": os.environ.get("VS_SEED", "7")}  # Probe C (Wahl des Creators): flüssig, kein atempo danach
     bnd = "----vsfull"; data = "".join(f'--{bnd}\r\nContent-Disposition: form-data; name="{k}"\r\n\r\n{v}\r\n' for k, v in form.items()) + f"--{bnd}--\r\n"
     req = urllib.request.Request("http://127.0.0.1:3900/generate", data=data.encode(), headers={"Content-Type": f"multipart/form-data; boundary={bnd}"})
     open("assets/voice/tmp/full.wav", "wb").write(urllib.request.urlopen(req, timeout=14400).read())

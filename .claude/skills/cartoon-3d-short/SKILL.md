@@ -26,7 +26,7 @@ The style reference is a channel studied privately. **Never upload, publish or s
 - **Creator rule (captions):** word-by-word captions sit low, below the characters' faces (`finish.sh` default y 0.7, size 0.05, 1 word), still above the TikTok UI; keep overlays at the top (top ≤ 470 px) and faces above y 0.6.
 - **Creator rule (myths):** myth videos do NOT need to open with "Mythos-Check" — start straight with a strong hook that shows the myth.
 - **Creator rule (shots):** a new shot every ~2–3 s. Call `subCut(cam, t, S[k], S[k + 1], k)` right after computing `cam` (skip POV shots); it cuts long sentence-shots into sub-shots at new angles. Check stills at the sub-shot midpoints for wall clipping.
-- **Creator rule (voice speed):** narration faster but still clear: after TTS (SPD 1.2) run `python3 ../_cartoon/scripts/tempo.py 1.1` in the video folder (atempo, pitch kept, word times rescaled); keep the video ≥ 1:00 and spot-check clarity with Whisper.
+- **Creator rule (voice, „Probe C“):** generate the whole script in ONE VoiceStudio call with `VS_SPEED=1.15`, `num_step 64`, `pronounce false` (defaults in `tools/vs_full.py`). **Never** speed it up afterwards (no `tempo.py`/atempo) – that made it sound choppy and robotic („Wörter einzeln“). Keep the video ≥ 1:00 and spot-check with Whisper.
 - **Creator rules (TikTok upgrade, from video 145 on) – all mandatory:**
   1. **Shock frame 0:** the video opens on the most spectacular image of the whole video (exploding heart, burning microwave, money rain), hook text on top – the calm intro shot comes after.
   2. **Open loop in sentence 2:** e.g. „Die Antwort bei Sekunde 40 hat mich geschockt“ / „Am Ende rechnen wir's aus“ – and the promise is kept at that time.
